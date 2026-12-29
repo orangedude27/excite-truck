@@ -2471,7 +2471,7 @@ void mrModelFlushDisplayEntries(void);
 #define staticObjectsActiveFlag lbl_8055EC3C
     /* Startup finalizer for the StaticGOB/StaticObject subsystem: build the sorted GOB table, serialize the static-object list, run the setup hook, and clear the active flag. */
     buildStaticGobTable();
-    serializeStaticObjects(staticObjectList);
+    fn_801B5D30(staticObjectList);
     finishStaticObjectSetup();
     staticObjectsActiveFlag = 0;
 #undef staticObjectsActiveFlag
