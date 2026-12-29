@@ -54,7 +54,7 @@ double sin(double);
  #pragma scheduling invalid_target
  #pragma push
   #pragma processor 750
-void fn_801B7760(int arg0, int arg1, float farg0, float farg1)
+void fn_801B7760(int arg0, const void *arg1, float farg0, float farg1)
 {
   struct Vector
   {
@@ -70,9 +70,8 @@ void fn_801B7760(int arg0, int arg1, float farg0, float farg1)
     struct Vector *value;
     float t;
   };
-  struct Args *args = (struct Args *) arg1;
-  struct Vector *p = args->value;
-  float t = args->t;
+  struct Vector *p = ((const struct Args *) arg1)->value;
+  float t = ((const struct Args *) arg1)->t;
   float angle = farg1;
   float offset = farg0;
   volatile double temp;
@@ -267,6 +266,7 @@ void fn_801B7BA8(float *arg0, float *arg1, float *arg2) {
     arg0[3] = a[0]; arg0[4] = a[1]; arg0[5] = a[2];
     arg0[6] = b[0]; arg0[7] = b[1]; arg0[8] = b[2];
 }
+#pragma scheduling 603
 void invalidateIndex(void *, float *, float *);
 int probeGroundSurface(void *, float *);
 void queryGroundFromPoint(void *, float *, float *, int *);
@@ -307,8 +307,8 @@ void setupGroundCameraFrame(int arg0, float *arg1, float *arg2)
   float delta2[3];
   struct V2 d;
   struct V2 v;
-  int sp8;
   float *p;
+  int sp8;
   int failed;
   register int i;
   float a;
@@ -319,6 +319,7 @@ void setupGroundCameraFrame(int arg0, float *arg1, float *arg2)
   float p0z;
   float p1x;
   float p1z;
+  float zero = lbl_80562708;
 
   d = *((struct V2 *) arg2);
   z = -d.x;
@@ -328,24 +329,24 @@ void setupGroundCameraFrame(int arg0, float *arg1, float *arg2)
   p1z = (b + (arg2[1] * 0.5f)) + (z * 0.5f);
   p0x = a + (arg2[0] * -0.5f);
   p0z = b + (arg2[1] * -0.5f);
-  xf.p.y = 0.0f;
   xf.p.x = a;
+  xf.p.y = zero;
   xf.p.z = b;
-  normal[0] = 0.0f;
+  normal[0] = zero;
   normal[1] = 1.0f;
-  normal[2] = 0.0f;
+  normal[2] = zero;
   d.x = d.y;
   d.y = z;
   pts[0] = p0x;
-  pts[1] = 0.0f;
+  pts[1] = zero;
   pts[2] = p0z;
   pts[3] = p1x;
-  pts[4] = 0.0f;
+  pts[4] = zero;
   pts[5] = p1z;
   v.x = p1x + (d.x * -1.0f);
   v.y = p1z + (d.y * -1.0f);
   pts[6] = v.x;
-  pts[7] = 0.0f;
+  pts[7] = zero;
   pts[8] = v.y;
   ((void (*)(void *)) invalidateIndex)(((char *) arg0) + 0x40);
   failed = 0;
