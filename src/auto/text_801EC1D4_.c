@@ -89,7 +89,7 @@ extern void boundedSprintf(void *,int,const char *,...);
 extern int createModelHandle(int,const char *,int);
 extern void Abend_Panic(const char *,...);
 extern float sZeroPointZero;
-extern char lbl_8033A060[];
+extern char gVehicleUiStringPool[];
 __declspec(section ".sdata") extern char lbl_8055AFCC[];
 __declspec(section ".sdata") extern char lbl_8055AFD4[];
 extern int sscanf(const char *,...);
@@ -1306,7 +1306,7 @@ extern unsigned char lbl_802F9AE0[]; __declspec(section ".sdata") extern char lb
     float val;
     volatile int idx;
     float fmag;
-    register char *base = lbl_8033A060;
+    register char *base = gVehicleUiStringPool;
     VObj_801EE0E0 *p29, *p3_6, *p15, *p3_10, *found;
     void *node, *obj;
     int i, v, h;
@@ -1515,12 +1515,12 @@ extern void *getQuietValueFile(void *);
 extern void releaseValueFile(void *);
 extern int mrModelCreateFromPath(void *, int, int);
 extern int parseHexString(void);
-extern char lbl_8033A060[];
+extern char gVehicleUiStringPool[];
 extern char lbl_8055B080;
 #pragma cplusplus on
 /* Loads UI/string configuration for the given index from a named resource and fills output fields in output (model handle at +0x488, flags at +0x48C/+0x490/+0x494, hex string at +0x498, 1<<shift at +0x49C) and a name at nameOut+0xEC. */ extern "C" void loadResourceConfig(void *arg0, void *arg1, int arg2, int arg3) {
  /* Loads UI/string configuration for the given index from a named resource and fills output fields. */
- char *base = lbl_8033A060;
+ char *base = gVehicleUiStringPool;
    char pathBuffer[0x100]; char nameBuf[0x100]; ConfigSection *resource; ConfigSection *obj; int objId; int value, shift;
   boundedSprintf(pathBuffer,0x100,base+0x174,arg2);
   resource=(ConfigSection *)getQuietValueFile(pathBuffer);
@@ -1574,7 +1574,7 @@ void MRModel_ReleaseModel(long);
     struct Property {
         virtual int get(int);
     };
-    char *gaugeNames = lbl_8033A060;
+    char *gaugeNames = gVehicleUiStringPool;
     int chassisId;
     void *chassisProps;
     long carValue;
