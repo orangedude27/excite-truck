@@ -1,21 +1,24 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 typedef struct {
-    int unk0;
-    int unk4;
-    int unk8;
-    int unkC;
-    int unk10;
-    int unk14;
+    int data;
+    int count;
+    int limit;
+    int pad0c;
+    int array;
+    int cap;
 } InitObj;
 int sModelGlobalState[4] = {0};
-static InitObj sObj1 = {0};
+static InitObj sInstancePoolObj = {0};
 static int sDtorLink2[4] = {0};
-static InitObj sObj2 = {0};
+static InitObj sRecordContainerObj = {0};
 static int sDtorLink3[4] = {0};
-static InitObj sObj3 = {0};
+static InitObj sEntryContainerObj = {0};
 extern __declspec(section ".sdata") char sModelDtorRecord[];
 extern __declspec(section ".sdata") int sModelInitFlag;
+/* Shared runtime helper that chains a unit's static-destructor record onto the
+   global list; too many units reference it to rename, so alias it here. */
+#define registerDtorRecord fn_8000D838
 void fn_8000D838(char *);
 void destroyModelEntryContainer(void);
 void destroyModelRecordContainer(void);
@@ -28,28 +31,28 @@ void initModelGlobalStatics(void) {
     /* .ctors entry: register this unit's static-destructor record, then zero and
        register the three model-system global objects (instance pool, record
        container, entry container) with their deleting destructors. */
-    fn_8000D838(sModelDtorRecord);
+    registerDtorRecord(sModelDtorRecord);
 
-    sObj1.unk0 = 0;
+    sInstancePoolObj.data = 0;
     sModelInitFlag = 0xFFFF0000;
-    sObj1.unk8 = 0;
-    sObj1.unk4 = 0;
-    sObj1.unk14 = 0;
-    sObj1.unk10 = 0;
-    __register_global_object(&sObj1, destroyModelInstancePool, (InitObj *)sModelGlobalState);
+    sInstancePoolObj.limit = 0;
+    sInstancePoolObj.count = 0;
+    sInstancePoolObj.cap = 0;
+    sInstancePoolObj.array = 0;
+    __register_global_object(&sInstancePoolObj, destroyModelInstancePool, (InitObj *)sModelGlobalState);
 
-    sObj2.unk0 = 0;
-    sObj2.unk8 = 0;
-    sObj2.unk4 = 0;
-    sObj2.unk14 = 0;
-    sObj2.unk10 = 0;
-    __register_global_object(&sObj2, destroyModelRecordContainer, (InitObj *)sDtorLink2);
+    sRecordContainerObj.data = 0;
+    sRecordContainerObj.limit = 0;
+    sRecordContainerObj.count = 0;
+    sRecordContainerObj.cap = 0;
+    sRecordContainerObj.array = 0;
+    __register_global_object(&sRecordContainerObj, destroyModelRecordContainer, (InitObj *)sDtorLink2);
 
-    sObj3.unk0 = 0;
-    sObj3.unk8 = 0;
-    sObj3.unk4 = 0;
-    sObj3.unk14 = 0;
-    sObj3.unk10 = 0;
-    __register_global_object(&sObj3, destroyModelEntryContainer, (InitObj *)sDtorLink3);
+    sEntryContainerObj.data = 0;
+    sEntryContainerObj.limit = 0;
+    sEntryContainerObj.count = 0;
+    sEntryContainerObj.cap = 0;
+    sEntryContainerObj.array = 0;
+    __register_global_object(&sEntryContainerObj, destroyModelEntryContainer, (InitObj *)sDtorLink3);
 }
 #pragma pop
