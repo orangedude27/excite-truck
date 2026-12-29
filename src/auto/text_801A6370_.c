@@ -16,6 +16,9 @@
 // Re-verified later session: release_function still fails "missing
 // target_function"; claim_readable still refused while the ticksToSeconds
 // lease (expires 1798548489) is held; facts/pages/mod queues all empty.
+// Re-verified again next session: get_candidate also strips target_function;
+// facts/pages/mod queues still empty; ticksToSeconds match stands (verified
+// above); nothing to do until the lease expires and the bug is fixed.
 
 // OPEN ITEMS (once function tools work):
 // - ticksToSeconds (0x801A6370): DONE — the in-file bias-below-union variant is
