@@ -1486,102 +1486,103 @@ extern "C" const char lbl_8032AEB4[];
 extern "C" u8 sTocExtSuffixA;
 #pragma push
 #pragma scheduling on
+/* Dev-time TOC reload: for each wildcard in gResSetFilePatterns (*.res/*.trk/*.car) find the files on disk, rebuild the "<name>.toc" path, and refresh the set's loaded 'ETOC' resource from that external TOC file (validating version/size and re-reading the entry array when the entry counts match). */
 extern "C" void reloadResourceTocs(void) {
-    s32 paths[3], header[5], inner, size;
-    s32 handle;
-    s32 *table;
+    s32 patterns[3], tocFileHeader[5], tocHandle, tocSize;
+    s32 searchHandle;
+    s32 *patternTable;
     u32 i;
     char filename[128], name[128];
-    char *src_a1;
-    s32 rem_s1;
-    char *dst_s1;
-    char *src_c;
-    s32 rem_c;
-    char *dst_c;
-    char *src_a2;
-    s32 rem_s2;
-    char *dst_s2;
-    u8 ch1, ch2;
-    u8 ok;
-    u8 *data;
-    s32 *pathPtr;
+    char *suffixSrc;
+    s32 suffixCount;
+    char *suffixDst;
+    char *nameSrc;
+    s32 nameCount;
+    char *nameDst;
+    char *suffix2Src;
+    s32 suffix2Count;
+    char *suffix2Dst;
+    u8 suffixCh, copyCh;
+    u8 tocFound;
+    u8 *toc;
+    s32 *pattern;
     if (gTocLibObject == 0) return;
-    table = gResSetFilePatterns;
-    paths[0] = *table++; paths[1] = *table++; paths[2] = *table;
-    pathPtr = paths; i = 0;
+    patternTable = gResSetFilePatterns;
+    patterns[0] = *patternTable++; patterns[1] = *patternTable++; patterns[2] = *patternTable;
+    pattern = patterns; i = 0;
     do {
-        handle = FileFindFirst(*pathPtr, filename, 0x80);
-        if ((u32)(handle + 0x10000) != 0xFFFF) {
+        searchHandle = FileFindFirst(*pattern, filename, 0x80);
+        if ((u32)(searchHandle + 0x10000) != 0xFFFF) {
             do {
                 *gameStrrchr(filename, '.') = 0;
-                dst_s1 = filename; rem_s1 = 0x80; goto scan_test_1;
+                suffixDst = filename; suffixCount = 0x80; goto scan_test_1;
 scan_step_1:
-                --rem_s1; ++dst_s1;
+                --suffixCount; ++suffixDst;
 scan_test_1:
-                if ((s8)*dst_s1 != 0) goto scan_step_1;
-                if (rem_s1 <= 0) goto suffix_done_1;
-                src_a1 = (char *)&sTocExtSuffixA; goto append_1;
+                if ((s8)*suffixDst != 0) goto scan_step_1;
+                if (suffixCount <= 0) goto suffix_done_1;
+                suffixSrc = (char *)&sTocExtSuffixA; goto append_1;
 limit_1:
-                --rem_s1; if (rem_s1 > 0) goto append_1; dst_s1[-1] = 0; goto suffix_done_1;
+                --suffixCount; if (suffixCount > 0) goto append_1; suffixDst[-1] = 0; goto suffix_done_1;
 append_1:
-                ch1 = *src_a1++; *dst_s1++ = ch1; if ((s8)ch1 != 0) goto limit_1;
+                suffixCh = *suffixSrc++; *suffixDst++ = suffixCh; if ((s8)suffixCh != 0) goto limit_1;
 suffix_done_1:
-                inner = ((s32 (*)(char *))FileLookup)(filename);
-                if (inner != -1) {
-                    fileStreamSeek(inner, 0x14); readFileOrPanic(inner, header, 0x14);
-                    if (header[0] == 0) {
-                        src_c = filename; dst_c = name; rem_c = 0x80; goto copy_name_body;
+                tocHandle = ((s32 (*)(char *))FileLookup)(filename);
+                if (tocHandle != -1) {
+                    fileStreamSeek(tocHandle, 0x14); readFileOrPanic(tocHandle, tocFileHeader, 0x14);
+                    if (tocFileHeader[0] == 0) {
+                        nameSrc = filename; nameDst = name; nameCount = 0x80; goto copy_name_body;
 copy_name_limit:
-                        --rem_c; if (rem_c > 0) goto copy_name_body; dst_c[-1] = 0; goto copy_name_done;
+                        --nameCount; if (nameCount > 0) goto copy_name_body; nameDst[-1] = 0; goto copy_name_done;
 copy_name_body:
-                        ch2 = *src_c++; *dst_c++ = ch2; if ((s8)ch2 != 0) goto copy_name_limit;
+                        copyCh = *nameSrc++; *nameDst++ = copyCh; if ((s8)copyCh != 0) goto copy_name_limit;
 copy_name_done:
                         ;
                         if ((s8)*gameStrrchr(name, '.') != 0) *gameStrrchr(name, '.') = 0;
-                        dst_s2 = name; rem_s2 = 0x80; goto scan_test_2;
+                        suffix2Dst = name; suffix2Count = 0x80; goto scan_test_2;
 scan_step_2:
-                        --rem_s2; ++dst_s2;
+                        --suffix2Count; ++suffix2Dst;
 scan_test_2:
-                        if ((s8)*dst_s2 != 0) goto scan_step_2;
-                        if (rem_s2 <= 0) goto suffix_done_2;
-                        src_a2 = (char *)&sTocExtSuffixB; goto append_2;
+                        if ((s8)*suffix2Dst != 0) goto scan_step_2;
+                        if (suffix2Count <= 0) goto suffix_done_2;
+                        suffix2Src = (char *)&sTocExtSuffixB; goto append_2;
 limit_2:
-                        --rem_s2; if (rem_s2 > 0) goto append_2; dst_s2[-1] = 0; goto suffix_done_2;
+                        --suffix2Count; if (suffix2Count > 0) goto append_2; suffix2Dst[-1] = 0; goto suffix_done_2;
 append_2:
-                        ch1 = *src_a2++; *dst_s2++ = ch1; if ((s8)ch1 != 0) goto limit_2;
+                        suffixCh = *suffix2Src++; *suffix2Dst++ = suffixCh; if ((s8)suffixCh != 0) goto limit_2;
 suffix_done_2:
                         mapStringCharTable(name);
-                        data = (u8 *)getResourceData((s32)name, 0x45544F43, (s32)&size, 0, 0, (s32)&ok);
-                        if (data != 0 && ok != 0) {
-                            u8 t; u32 n; u8 *entry;
-                            t=data[0]; data[0]=data[3]; data[3]=t; t=data[1]; data[1]=data[2]; data[2]=t;
-                            t=data[4]; data[4]=data[7]; data[7]=t; t=data[5]; data[5]=data[6]; data[6]=t;
-                            t=data[8]; data[8]=data[0xB]; data[0xB]=t; t=data[9]; data[9]=data[0xA]; data[0xA]=t;
-                            t=data[0xC]; data[0xC]=data[0xF]; data[0xF]=t; t=data[0xD]; data[0xD]=data[0xE]; data[0xE]=t;
-                            t=data[0x10]; data[0x10]=data[0x13]; data[0x13]=t; t=data[0x11]; data[0x11]=data[0x12]; data[0x12]=t;
-                            u32 magic = *(u32 *)data; if (magic != 0 || *(u32 *)(data+4) != 0x14)
-                                Abend_Panic(lbl_8032AE60, magic, 0, *(u32 *)(data+4), 0x14);
-                            entry = data+0x14; n=0; while (n < *(u32 *)(data+0xC)) { byteSwapResEntry(entry); entry += 0x44; ++n; }
+                        toc = (u8 *)getResourceData((s32)name, 0x45544F43, (s32)&tocSize, 0, 0, (s32)&tocFound);
+                        if (toc != 0 && tocFound != 0) {
+                            u8 b0; u32 entryCount; u8 *swapEntry;
+                            b0=toc[0]; toc[0]=toc[3]; toc[3]=b0; b0=toc[1]; toc[1]=toc[2]; toc[2]=b0;
+                            b0=toc[4]; toc[4]=toc[7]; toc[7]=b0; b0=toc[5]; toc[5]=toc[6]; toc[6]=b0;
+                            b0=toc[8]; toc[8]=toc[0xB]; toc[0xB]=b0; b0=toc[9]; toc[9]=toc[0xA]; toc[0xA]=b0;
+                            b0=toc[0xC]; toc[0xC]=toc[0xF]; toc[0xF]=b0; b0=toc[0xD]; toc[0xD]=toc[0xE]; toc[0xE]=b0;
+                            b0=toc[0x10]; toc[0x10]=toc[0x13]; toc[0x13]=b0; b0=toc[0x11]; toc[0x11]=toc[0x12]; toc[0x12]=b0;
+                            u32 magic = *(u32 *)toc; if (magic != 0 || *(u32 *)(toc+4) != 0x14)
+                                Abend_Panic(lbl_8032AE60, magic, 0, *(u32 *)(toc+4), 0x14);
+                            swapEntry = toc+0x14; entryCount=0; while (entryCount < *(u32 *)(toc+0xC)) { byteSwapResEntry(swapEntry); swapEntry += 0x44; ++entryCount; }
                         }
-                        if (data != 0) {
-                            if ((u32)header[2] != *(u32 *)(data+8)) {
-                                if (*(u32 *)(data+0xC) == (u32)header[3]) {
+                        if (toc != 0) {
+                            if ((u32)tocFileHeader[2] != *(u32 *)(toc+8)) {
+                                if (*(u32 *)(toc+0xC) == (u32)tocFileHeader[3]) {
                                     Abend_Log(lbl_8032AF4C, filename);
-                                    *(u32 *)(data+8)=header[2]; *(u32 *)(data+0x10)=header[4];
-                                    readFileOrPanic(inner, data+0x14, header[3]*0x44);
-                                } else Abend_Log(lbl_8032AF0C, filename, header[3], *(u32 *)(data+0xC));
+                                    *(u32 *)(toc+8)=tocFileHeader[2]; *(u32 *)(toc+0x10)=tocFileHeader[4];
+                                    readFileOrPanic(tocHandle, toc+0x14, tocFileHeader[3]*0x44);
+                                } else Abend_Log(lbl_8032AF0C, filename, tocFileHeader[3], *(u32 *)(toc+0xC));
                             }
-                            releaseResource(data);
+                            releaseResource(toc);
                         } else Abend_Log(lbl_8032AEF4, filename);
                     } else {
                         Abend_Log(lbl_8032AED4, filename);
                     }
-                    closeFileHandle(&inner);
+                    closeFileHandle(&tocHandle);
                 } else Abend_Log(lbl_8032AEB4, filename);
-            } while (fileFindNext(handle, filename, 0x80) != 0);
-            FileFind_Close(handle);
+            } while (fileFindNext(searchHandle, filename, 0x80) != 0);
+            FileFind_Close(searchHandle);
         }
-        ++pathPtr; ++i;
+        ++pattern; ++i;
     } while (i < 3);
 }
 #pragma pop
