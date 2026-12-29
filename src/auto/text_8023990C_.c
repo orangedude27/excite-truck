@@ -5,7 +5,7 @@
 
 extern int sUnitStaticDtorRecord_8023990C_;
 extern unsigned int sModuleStateBlock_8023990C_[];
-extern unsigned int gStateFlag3;
+extern unsigned int sModuleStateFlag_8023990C_;
 extern int fn_8000D838(int *);
 #pragma scheduling invalid_target
 #pragma opt_propagation off
@@ -22,7 +22,7 @@ void initStaticStateBlock3(void) {
     sModuleStateBlock_8023990C_[2] = 0;
     sModuleStateBlock_8023990C_[3] = 0;
     sModuleStateBlock_8023990C_[4] = 0;
-    gStateFlag3 = 0x7F000000;
+    sModuleStateFlag_8023990C_ = 0x7F000000;
 }
 #pragma opt_dead_assignments reset
 #pragma opt_propagation reset
