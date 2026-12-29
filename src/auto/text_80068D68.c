@@ -1495,7 +1495,7 @@ s32 wudHandlePairingDone(void) {
     u8 *record;
     u8 *offset;
     u8 *base = wudCB;
-    
+    u8 *slot;
     s32 interruptState;
     tBTM_PM_PWR_MD mode;
     s32 callback;
@@ -1507,7 +1507,7 @@ s32 wudHandlePairingDone(void) {
             interruptState = OSDisableInterrupts();
             if (callback < 0) goto high_record;
             if (callback >= 0xA) goto high_record;
-            record = (u8 *)((u32)wudCB + (u32)offset + 0x64);
+            record = (u8 *)((u32)offset + (u32)wudCB + 0x64);
             goto selected_record;
         high_record:
             record = (u8 *)((u32)base + ((u32)(callback - 0xA) * 0x60u) + 0x424);
@@ -2166,22 +2166,28 @@ extern void SCFlushAsync(void *);
 }
 
 #pragma use_lmw_stmw off
+/* Populate WUD's device-info slots from the paired-device list stored in
+ * gBtDeviceInfoArray (byte 0 = record count, then 0x46-byte records: 6-byte
+ * BD_ADDR at +1 and a 0x40-byte SCDevInfo config at +7). Each record gets a
+ * fresh slot marked registered; a device whose config name matches the table
+ * string at +0x37C is tagged as a HID subclass-2 device. Returns 3 so the
+ * boot fiber advances to the Bluetooth-enable step. */
 u8 wudPopulateDevInfo(void) {
     char *strings = (char *)gWudStringTable;
-    u8 *entry;
-    u8 *addr;
-    s32 i;
+    u8 *devAddrSrc;
+    u8 *confSrc;
+    s32 slot;
     WUDDevInfoSlot *dev;
 
     memset(gBtDeviceInfoArray, 0, 0x461);
     SCGetBtDeviceInfoArray(gBtDeviceInfoArray);
-    entry = gBtDeviceInfoArray + 1;
-    addr = gBtDeviceInfoArray + 7;
-    i = 0;
-    while (i < gBtDeviceInfoArray[0]) {
+    devAddrSrc = gBtDeviceInfoArray + 1;
+    confSrc = gBtDeviceInfoArray + 7;
+    slot = 0;
+    while (slot < gBtDeviceInfoArray[0]) {
         dev = (WUDDevInfoSlot *)WUDiGetNewDevInfo();
-        memcpy(dev->devAddr, entry, 6);
-        memcpy(dev->conf, addr, 0x40);
+        memcpy(dev->devAddr, devAddrSrc, 6);
+        memcpy(dev->conf, confSrc, 0x40);
         dev->status = 1;
         dev->flags[1] = 0;
         dev->flags[2] = 2;
@@ -2192,9 +2198,9 @@ u8 wudPopulateDevInfo(void) {
         }
         debugPrint(strings + 0x1CC, dev->devAddr[0], dev->devAddr[1], dev->devAddr[2], dev->devAddr[3], dev->devAddr[4], dev->devAddr[5]);
         debugPrint(strings + 0x390, dev->conf);
-        entry += 0x46;
-        addr += 0x46;
-        i++;
+        devAddrSrc += 0x46;
+        confSrc += 0x46;
+        slot++;
     }
     return 3;
 }
@@ -2272,121 +2278,145 @@ typedef struct {
 
 #pragma push
 #pragma opt_common_subexpr off
-s32 wudInit(s32 arg0) {
-    u8 *var_r6;
-    s32 temp_r10;
-    s32 var_r10;
-    void *var_r0;
-    void *var_r0_2;
-    void *var_r0_3;
-    void *var_r0_4;
-    u32 ready;
-    register u8 *setup;
-    u8 *inner;
-    s32 init_zero = 0;
-    register s32 old_state;
-    register s32 lock_state;
-    s32 i;
-    register u32 zero = 0;
-    register u32 one = 1;
-    u64 now;
-    u32 scale;
+s32 wudInit(void) {
+    typedef struct WUDDevInfoLocal {
+        u8 data[0x60];
+    } WUDDevInfoLocal;
+    typedef struct WUDDevListLocal {
+        WUDDevInfoLocal *devInfo;
+        struct WUDDevListLocal *prev;
+        struct WUDDevListLocal *next;
+    } WUDDevListLocal;
+    typedef struct WUDCBLocal {
+        u32 syncStdCB;
+        u32 syncSmpCB;
+        u32 clearDevCB;
+        u8 syncState;
+        u8 deleteState;
+        u8 linkKeyState;
+        u8 stackState;
+        u8 initState;
+        u8 shutdownState;
+        u8 devNums;
+        u8 devSmpNums;
+        WUDDevListLocal *smpListHead;
+        WUDDevListLocal *smpListTail;
+        WUDDevListLocal smpList[6];
+        WUDDevInfoLocal stdDevs[10];
+        WUDDevInfoLocal smpDevs[6];
+        u8 connectedNum;
+        u8 linkedNum;
+        u8 syncedNum;
+        u8 syncSkipChecks;
+        s8 syncLoopNum;
+        u8 syncType;
+        u8 connectable;
+        u8 discoverable;
+        u32 hidRecvCB;
+        u32 hidConnCB;
+        u32 allocFunc;
+        u32 freeFunc;
+        u8 pairAddr[6];
+        u8 hostAddr[6];
+        s8 libStatus;
+        u8 serialPortStatus;
+        u8 pmID;
+        s8 syncRssi;
+        OSAlarm alarm;
+        u32 hhFlags;
+        u16 bufferStatus0;
+        u16 bufferStatus1;
+    } WUDCBLocal;
 
-    if ((ready = gWudReady, setup = s_wudCB_bss, ready != 0)) {
+    WUDCBLocal *p = (WUDCBLocal *)s_wudCB_bss;
+    int i;
+    BOOL enabled;
+    BOOL enabled2;
+    WUDCBLocal *p2;
+
+    if (gWudReady) {
         return 0;
     }
-    old_state = OSDisableInterrupts();
+
+    enabled = OSDisableInterrupts();
+
     for (i = 0; i < 16; i++) {
-        s_wudWords_bss[i] = init_zero;
-        s_wudShorts1_bss[i] = init_zero;
-        s_wudShorts2_bss[i] = init_zero;
+        s_wudWords_bss[i] = 0;
+        s_wudShorts1_bss[i] = 0;
+        s_wudShorts2_bss[i] = 0;
     }
 
-    *(u8 **)(setup + 0x18) = setup + 0x58;
-    *(u8 **)(setup + 0x14) = setup + 0x1C;
-    var_r6 = setup;
-    for (i = 0, var_r10 = 0; i < 3; i++) {
-        *(u8 **)(var_r6 + 0x1C) = setup + (5 - var_r10) * 0x60 + 0x424;
-        if (var_r10 == 0) {
-            var_r0 = 0;
-        } else {
-            var_r0 = (void *)((u32)((var_r10 - 1) * 0xC + 0x1C) + (u32)setup);
-        }
-        *(u8 **)(var_r6 + 0x20) = var_r0;
-        if (var_r10 == 5) {
-            var_r0_2 = 0;
-        } else {
-            var_r0_2 = (void *)((u32)((var_r10 + 1) * 0xC + 0x1C) + (u32)setup);
-        }
-        temp_r10 = var_r10 + 1;
-        *(u8 **)(var_r6 + 0x24) = var_r0_2;
-        *(u8 **)(var_r6 + 0x28) = setup + (5 - temp_r10) * 0x60 + 0x424;
-        if (temp_r10 == 0) {
-            var_r0_3 = 0;
-        } else {
-            var_r0_3 = setup + (temp_r10 - 1) * 0xC + 0x1C;
-        }
-        *(u8 **)(var_r6 + 0x2C) = var_r0_3;
-        if (temp_r10 == 5) {
-            var_r0_4 = 0;
-        } else {
-            var_r0_4 = setup + (temp_r10 + 1) * 0xC + 0x1C;
-        }
-        *(u8 **)(var_r6 + 0x30) = var_r0_4;
-        var_r6 += 0x18;
-        var_r10 = temp_r10 + 1;
+    p->smpListTail = &p->smpList[5];
+    p->smpListHead = &p->smpList[0];
+
+    for (i = 0; i < 6; i++) {
+        p->smpList[i].devInfo = &p->smpDevs[5 - i];
+        p->smpList[i].prev = i == 0 ? 0 : &p->smpList[i - 1];
+        p->smpList[i].next = i == 5 ? 0 : &p->smpList[i + 1];
     }
 
-    *(u32 *)(setup + 0) = zero;
-    *(u32 *)(setup + 4) = zero;
-    *(u32 *)(setup + 8) = zero;
-    *(u32 *)(setup + 0x670) = zero;
-    *(u32 *)(setup + 0x66C) = zero;
-    *(u8 *)(setup + 0xC) = zero;
-    *(u8 *)(setup + 0xE) = zero;
-    *(u8 *)(setup + 0xD) = zero;
-    *(u8 *)(setup + 0xF) = zero;
-    *(u8 *)(setup + 0x10) = zero;
-    *(u8 *)(setup + 0x11) = zero;
-    *(u8 *)(setup + 0x667) = zero;
-    *(u8 *)(setup + 0x669) = zero;
-    *(u8 *)(setup + 0x668) = one;
-    *(u8 *)(setup + 0x66A) = zero;
-    *(u8 *)(setup + 0x66B) = zero;
-    *(u8 *)(setup + 0x688) = zero;
-    *(u8 *)(setup + 0x68A) = zero;
-    *(s8 *)(setup + 0x68B) = -0x41;
-    memset(setup + 0x682, 0, 6);
-    memset(setup + 0x67C, 0, 6);
-    *(u16 *)(setup + 0x6C4) = zero;
-    *(u16 *)(setup + 0x6C6) = 0xA;
+    p->syncStdCB = 0;
+    p->syncSmpCB = 0;
+    p->clearDevCB = 0;
 
-    lock_state = OSDisableInterrupts();
-    inner = s_wudCB_bss;
-    memset(inner + 0x64, 0, 0x3C0);
-    memset(inner + 0x424, 0, 0x240);
-    *(u8 *)(inner + 0x12) = 0;
-    *(u8 *)(inner + 0x13) = 0;
-    *(u8 *)(inner + 0x664) = 0;
-    *(u8 *)(inner + 0x665) = 0;
-    *(u8 *)(inner + 0x666) = 0;
-    OSRestoreInterrupts(lock_state);
-    *(u8 *)(setup + 0x10) = one;
-    OSRestoreInterrupts(old_state);
+    p->hidConnCB = 0;
+    p->hidRecvCB = 0;
+
+    p->syncState = 0;
+    p->linkKeyState = 0;
+    p->deleteState = 0;
+    p->stackState = 0;
+    p->initState = 0;
+    p->shutdownState = 0;
+
+    p->syncSkipChecks = 0;
+    p->syncType = 0;
+    p->syncLoopNum = 1;
+
+    p->connectable = 0;
+    p->discoverable = 0;
+
+    p->libStatus = 0;
+    p->pmID = 0;
+    p->syncRssi = -65;
+
+    memset(p->hostAddr, 0, 6);
+    memset(p->pairAddr, 0, 6);
+
+    p->bufferStatus0 = 0;
+    p->bufferStatus1 = 10;
+
+    enabled2 = OSDisableInterrupts();
+    p2 = (WUDCBLocal *)s_wudCB_bss;
+    memset(p2->stdDevs, 0, sizeof(p2->stdDevs));
+    memset(p2->smpDevs, 0, sizeof(p2->smpDevs));
+    p2->devNums = 0;
+    p2->devSmpNums = 0;
+    p2->connectedNum = 0;
+    p2->linkedNum = 0;
+    p2->syncedNum = 0;
+    OSRestoreInterrupts(enabled2);
+
+    p->initState = 1;
+    OSRestoreInterrupts(enabled);
 
     debugPrint(btaInitStartedStr);
+
     bteInitStack();
     setBtaTraceLevel(gTraceLevel);
     setL2capTraceLevel(gTraceLevel);
     setBteTraceLevel(gTraceLevel);
+
     debugPrint(btaInitDoneStr);
+
     SCInit();
 
-    OSCreateAlarm((OSAlarm *)(setup + 0x690));
-    now = __OSGetSystemTime();
-    scale = ((*(volatile u32 *)0x800000F8 >> 2) / 1000) * 10;
+    OSCreateAlarm(&p->alarm);
     ((void (*)(void *, u64, u32, u32, void (*)(void)))OSSetPeriodicAlarm)(
-        setup + 0x690, now, 0, scale, (void (*)(void))wudBootAlarm);
+        &p->alarm, __OSGetSystemTime(), 0,
+        ((*(volatile u32 *)0x800000F8 >> 2) / 1000) * 10,
+        (void (*)(void))wudBootAlarm);
+
     gWudReady = 1;
     return 1;
 }
@@ -2885,11 +2915,8 @@ void wudRegisterDevice(void) {
     status = BTA_DmAddDevice(info + 0x40, info + 0x46, 0, 0);
     debugPrint((const char *)(base + 0x5D8), status);
     if (memcmp(info, base + 0x1A0, 0x10) == 0) {
-        {
-            register u8 *dsc = base;
-            dscp.dl_len = 0xD9;
-            dscp.dsc_list = dsc;
-        }
+        dscp.dl_len = 0xD9;
+        dscp.dsc_list = base;
         debugPrint((const char *)(base + 0x5F0));
         argData = *(f64 *)&dscp;
         BTA_HhAddDev(info + 0x40, *(u16 *)(info + 0x5E), info[0x57], info[0x58], &argData);
