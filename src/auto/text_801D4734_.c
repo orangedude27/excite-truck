@@ -283,7 +283,7 @@ int actionSequenceHasRumble(void *);
 
 extern void drawScaledText(int, int, const char *, float, float, float, ...);
 extern char gTextDisplayBuffer[];
-extern char lbl_8055AD58[3], sTitlePercentS[3];
+extern char sLinePercentS[3], sTitlePercentS[3];
 extern float sCurrentGameTime, sHudMessageStartY, f32Zero, f32One, sHalfFloat, sHudMessageFadeTime, sMinusOne, sAlphaMax, sTitleTextScale, sTitleTextY, sMessageLineStep;
 extern char *strchr(char *, int);
 #pragma push
@@ -337,7 +337,7 @@ extern char *strchr(char *, int);
         while (part && (signed char)*part) {
             caret = strchr(part, 0x5e);
             if (caret) *caret = 0;
-            drawScaledText(color, 0xC, lbl_8055AD58, f32One, f32Zero, y, part);
+            drawScaledText(color, 0xC, sLinePercentS, f32One, f32Zero, y, part);
             if (caret) part = caret + 1; else part = 0;
             y -= dy;
         }
