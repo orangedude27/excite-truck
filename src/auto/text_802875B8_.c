@@ -55,7 +55,7 @@ typedef float f32;
 extern void emptySubsystemInitStub(void);
 extern void sortCarsByPlayerDistance(void);
 extern void fn_802887EC(void);
-extern f32 sDistanceSortScale;
+extern const f32 sDistanceSortScale;
 extern f32 sUiGroupTimeoutSecondsCopy;
 extern f32 randomMaxFloat;
 #define RNG_SCALE randomMaxFloat /* 0x1FFFF: normalises a 17-bit RNG sample to [0,1] */
