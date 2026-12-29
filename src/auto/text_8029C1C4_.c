@@ -1132,7 +1132,7 @@ extern void emitVehicleSpray(void *, float *, float *, float);
 #pragma scheduling invalid_target
 void WaterPool_SurfaceNormalAt(void *arg0, float *arg1, int x, int z) {
     const float one = 1.0f;
-    extern float waterZero, waterOne, waterHalf, lbl_8056468C;
+    extern float waterZero, waterOne, waterHalf, waterNormalScale;
     extern void PSVECNormalize(float *, float *);
     int width;
 
@@ -1175,8 +1175,8 @@ calculate:
         west = ((short *) heights)[base - 1];
         dz = waterHalf * (float)(west - east);
         dx = waterHalf * (float)(north - south);
-        nx = lbl_8056468C * dz;
-        nz = lbl_8056468C * dx;
+        nx = waterNormalScale * dz;
+        nz = waterNormalScale * dx;
         arg1[0] = nx * *(float *)((char *)arg0 + 0x44) + nz * *(float *)((char *)arg0 + 0x4C);
         arg1[1] = (waterOne - nx * nx) + (waterOne - nz * nz);
         arg1[2] = nx * *(float *)((char *)arg0 + 0x48) + nz * *(float *)((char *)arg0 + 0x50);
@@ -1192,7 +1192,7 @@ extern float lbl_80564690;
 #pragma scheduling on
 void buildWaterGridVertex(void *arg0, void *arg1, int x, int z) {
     extern double mslSqrt(float);
-    extern float lbl_8056468C;
+    extern float waterNormalScale;
     extern void PSVECNormalize(float *, float *);
     char *p = (char *)arg0;
     float *out = (float *)arg1;
