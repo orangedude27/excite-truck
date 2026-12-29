@@ -4,7 +4,7 @@
 extern char gAiSkillSpeedTableBuilt;
 extern int difficultyPrefixes[3];
 extern char gAiSkillSpeedTable[];
-extern int stageRowFractions[];
+typedef struct { int row; float frac; } StageTableRow;
 extern char STR_UNRECOGNIZED_AI_STRENGTH[];
 extern char lbl_8032C364[];
 extern const float DEFAULT_ELEMENT_VALUE;
