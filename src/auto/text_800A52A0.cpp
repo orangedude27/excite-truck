@@ -1578,24 +1578,25 @@ extern "C" void sdNotifyRegisteredDevice(void *, s32);
 }
 
 extern "C" s32 fn_800A68F0(void *arg0, u32 arg1, s32 *arg2) {
-    u32 sp18[4];
-    u32 sp8[4];
-    u32 *a;
-    u32 *b;
+    s32 sp18[4];
+    s32 sp8[4];
+    s32 *a;
+    s32 *b;
     s16 i;
+    s16 i_b;
     u8 *p;
     *arg2 = 0;
     p = (u8 *)arg0;
     if (p[0x1FE] != 0x55 || p[0x1FF] != 0xAA) return 2;
     a = sp18;
     b = sp8;
-    for (i = 0; i < 4; i++) {
+    for (i_b = 0; i_b < 4; i_b++) {
         *a = 0;
         *a = (p[0x1C7] << 8) + p[0x1C6] + (p[0x1C8] << 16) + (p[0x1C9] << 24);
         *b = (p[0x1CB] << 8) + p[0x1CA] + (p[0x1CC] << 16) + (p[0x1CD] << 24);
         if (*a != 0 && *b != 0) {
-            if (i == 0) *arg2 = 1;
-        } else if (i == 0) {
+            if (i_b == 0) *arg2 = 1;
+        } else if (i_b == 0) {
             return 2;
         }
         a++;
@@ -1605,7 +1606,7 @@ extern "C" s32 fn_800A68F0(void *arg0, u32 arg1, s32 *arg2) {
     a = sp8;
     b = sp18;
     for (i = 0; i < 4; i++) {
-        if (*b + *a > arg1) {
+        if ((u32)(*b + *a) > arg1) {
             if (i == 0) *arg2 = 0;
             return 2;
         }
@@ -2098,7 +2099,7 @@ mark_clear:
 extern "C" s32 fn_800A7774(void *a, void *out, void *base, void *data, u16 count, void *sizearg, s32 flag)
 {
   u8 *b = (u8 *) base;
-  u32 d;
+  s32 d;
   u32 stride;
   u32 i;
   u32 advance;
@@ -5952,7 +5953,7 @@ class HomeButtonSoundControl { public: virtual void d0(); virtual void d1(); vir
 extern "C" void *deleteHomeButtonController(void *controller, s32 flag);
 
 
-extern "C" void fn_800C7774(unsigned char *);
+extern "C" void parseHomeButtonConfig(unsigned char *);
 extern "C" void parseQuotedFieldTable(void *);
 extern "C" void *__ct__Q36nw4hbm3lyt19ArcResourceAccessorFv(void *);
 extern "C" s32 fn_800D53FC(void *, void *, const char *);
@@ -7462,7 +7463,7 @@ extern "C" s32 fn_800D53FC(void *arg0, void *arg1, const char *arg2);
 extern u32 gRootParentListHead;
 
 #pragma opt_lifetimes off
-extern "C" void fn_800C7774(u8 *self);
+extern "C" void parseHomeButtonConfig(u8 *self);
 
 #pragma opt_lifetimes reset
 extern "C" void parseQuotedFieldTable(void *arg0);

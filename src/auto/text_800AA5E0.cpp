@@ -2285,7 +2285,7 @@ extern "C" s32 resolvePathToEntry(VFResolveIter *p0, VFResolveEntry *p1, s32 arg
     u32 spC;
     u32 sp8;
     s32 temp_r22;
-    s32 var_r22;
+    
     s32 temp_r27;
     s32 temp_r27_2;
     s32 temp_r3;
@@ -2354,7 +2354,7 @@ extern "C" s32 resolvePathToEntry(VFResolveIter *p0, VFResolveEntry *p1, s32 arg
         p0->entriesPerSectorMask = (s16)((1 << p0->shift) - 1);
         p0->position = 0;
         temp_r3_6 = VFiPFENT_ITER_seek(p0, 0);
-        var_r22 = temp_r3_6;
+        temp_r22 = temp_r3_6;
         if (temp_r3_6 != 0) {
             p0->position = temp_r27;
             VFiPFENT_ITER_seek(p0, 0);
@@ -2368,10 +2368,10 @@ extern "C" s32 resolvePathToEntry(VFResolveIter *p0, VFResolveEntry *p1, s32 arg
                     var_r4 = temp_r3_7;
                 }
             }
-            var_r22 = var_r4 & ((s32)(-var_r4 | var_r4) >> 0x1F);
+            temp_r22 = var_r4 & ((s32)(-var_r4 | var_r4) >> 0x1F);
         }
-        if (var_r22 != 0) {
-            return var_r22;
+        if (temp_r22 != 0) {
+            return temp_r22;
         }
         temp_r27_2 = *p0->unk10;
         temp_r3_3 = fn_800AB528(p0, p1, (s32)&sp20, 0x7F, 0, &sp10);
@@ -4475,7 +4475,7 @@ class HomeButtonSoundControl { public: virtual void d0(); virtual void d1(); vir
 extern "C" void *deleteHomeButtonController(void *controller, s32 flag);
 
 
-extern "C" void fn_800C7774(unsigned char *);
+extern "C" void parseHomeButtonConfig(unsigned char *);
 extern "C" void parseQuotedFieldTable(void *);
 extern "C" void *__ct__Q36nw4hbm3lyt19ArcResourceAccessorFv(void *);
 extern "C" s32 fn_800D53FC(void *, void *, const char *);
@@ -5985,7 +5985,7 @@ extern "C" s32 fn_800D53FC(void *arg0, void *arg1, const char *arg2);
 extern u32 gRootParentListHead;
 
 #pragma opt_lifetimes off
-extern "C" void fn_800C7774(u8 *self);
+extern "C" void parseHomeButtonConfig(u8 *self);
 
 #pragma opt_lifetimes reset
 extern "C" void parseQuotedFieldTable(void *arg0);

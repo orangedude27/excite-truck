@@ -19999,7 +19999,7 @@ extern "C" void* __dt__Q36nw4hbm3lyt19ArcResourceAccessorFv(void* self, s32 dele
     return self;
 }
 
-extern "C" void fn_800C7774(unsigned char *);
+extern "C" void parseHomeButtonConfig(unsigned char *);
 extern "C" void parseQuotedFieldTable(void *);
 extern "C" void *__ct__Q36nw4hbm3lyt19ArcResourceAccessorFv(void *);
 extern "C" s32 fn_800D53FC(void *, void *, const char *);
@@ -20018,7 +20018,7 @@ void fn_800C6CE8(void *arg0)
   p[0x8c] = 0;
   p[0x8d] = 0;
   temp = (unsigned char *) arg0;
-  fn_800C7774(temp);
+  parseHomeButtonConfig(temp);
   parseQuotedFieldTable(arg0);
   acc = MEMAllocFromAllocator(gHomeButtonAllocatorPtr, 0xb0);
   if (acc != 0)
@@ -23285,7 +23285,7 @@ extern "C" void setPaneManagerDrawInfo(void *obj, s32 value) {
 }
 
 #pragma opt_lifetimes reset
-extern "C" void fn_800C7774(u8 *self)
+extern "C" void parseHomeButtonConfig(u8 *self)
 {
     const char *file = (const char *)lbl_8031D840;
     char *start = *(char **)(*(u8 **)(self + 4) + 0xC);

@@ -3422,7 +3422,7 @@ class HomeButtonSoundControl { public: virtual void d0(); virtual void d1(); vir
 extern "C" void *deleteHomeButtonController(void *controller, s32 flag);
 
 
-extern "C" void fn_800C7774(unsigned char *);
+extern "C" void parseHomeButtonConfig(unsigned char *);
 extern "C" void parseQuotedFieldTable(void *);
 extern "C" void *__ct__Q36nw4hbm3lyt19ArcResourceAccessorFv(void *);
 extern "C" s32 fn_800D53FC(void *, void *, const char *);
@@ -4562,7 +4562,7 @@ extern "C" void soundOnCallback__Q210homebutton10ControllerFP7OSAlarmP9OSContext
 extern "C" void *fn_800D0E68(void *arg0, s32 arg1, s32 arg2)
 {
   u8 *base = lbl_80407600;
-  u32 temp_r30;
+  s32 temp_r30;
   s32 zero = 0;
   *((s32 *) (((u8 *) arg0) + 0x20)) = zero;
   *((s32 *) arg0) = arg1;
@@ -4899,14 +4899,14 @@ extern "C" void fn_800D16C4() {
             if (WPADCanSendStreamData(i) != 0) {
                 const s16* src = (const s16*)*(u32*)(p + 0x50);
                 u16* dst = buf;
-                s32 vol = (s8)p[0x5d];
+                s8 vol = (s8)p[0x5d];
                 u32 avail = *(u32*)(p + 0x54) >> 1;
                 u32 n = avail > 0x28 ? 0x28 : avail;
                 for (u32 j = 0; j < n; j++) {
                     *dst++ = (u16)((*src++ * vol) / 10);
                 }
                 if (avail <= 0x28) {
-                    for (u32 j = avail; j < 0x28; j++) {
+                    for (s32 j = 0; (u32)j < 0x28 - avail; j++) {
                         *dst++ = 0;
                     }
                 }
@@ -6211,7 +6211,7 @@ extern "C" s32 fn_800D53FC(void *arg0, void *arg1, const char *arg2);
 extern u32 gRootParentListHead;
 
 #pragma opt_lifetimes off
-extern "C" void fn_800C7774(u8 *self);
+extern "C" void parseHomeButtonConfig(u8 *self);
 
 #pragma opt_lifetimes reset
 extern "C" void parseQuotedFieldTable(void *arg0);

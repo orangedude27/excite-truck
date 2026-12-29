@@ -3412,7 +3412,7 @@ class HomeButtonSoundControl { public: virtual void d0(); virtual void d1(); vir
 extern "C" void *deleteHomeButtonController(void *controller, s32 flag);
 
 
-extern "C" void fn_800C7774(unsigned char *);
+extern "C" void parseHomeButtonConfig(unsigned char *);
 extern "C" void parseQuotedFieldTable(void *);
 extern "C" void *__ct__Q36nw4hbm3lyt19ArcResourceAccessorFv(void *);
 extern "C" s32 fn_800D53FC(void *, void *, const char *);
@@ -4924,7 +4924,7 @@ extern "C" s32 fn_800D53FC(void *arg0, void *arg1, const char *arg2);
 extern u32 gRootParentListHead;
 
 #pragma opt_lifetimes off
-extern "C" void fn_800C7774(u8 *self);
+extern "C" void parseHomeButtonConfig(u8 *self);
 
 #pragma opt_lifetimes reset
 extern "C" void parseQuotedFieldTable(void *arg0);

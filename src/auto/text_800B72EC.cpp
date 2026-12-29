@@ -8513,10 +8513,10 @@ extern "C" void fn_800C2A88(volatile s32 *va, volatile s32 *vb, volatile s32 *vc
     }
     {
         s32 x = *a++;
-        s64 p0 = (s64)x * *k++;
-        s64 p1 = (s64)x * *k++;
-        *c = (s32)(p0 >> 20) + *b++;
-        *d = (s32)(p1 >> 20) + *b_end--;
+        s32 k0 = *k++;
+        s32 k1 = *k++;
+        *c = (s32)(((s64)x * k0) >> 20) + *b++;
+        *d = (s32)(((s64)x * k1) >> 20) + *b_end--;
         c += 64;
         d -= 64;
     }
@@ -8531,10 +8531,10 @@ extern "C" void fn_800C2A88(volatile s32 *va, volatile s32 *vb, volatile s32 *vc
     }
     {
         s32 x = *a++;
-        s64 p0 = (s64)x * *k++;
-        s64 p1 = (s64)x * *k++;
-        *c = (s32)(p0 >> 20) + *b++;
-        *d = (s32)(p1 >> 20) + *b_end--;
+        s32 k0 = *k++;
+        s32 k1 = *k++;
+        *c = (s32)(((s64)x * k0) >> 20) + *b++;
+        *d = (s32)(((s64)x * k1) >> 20) + *b_end--;
         c += 64;
         d -= 64;
     }
@@ -8570,10 +8570,10 @@ extern "C" void fn_800C2C18(s32 *a, s32 *b, s32 *c, s32 *d) {
     }
     {
         s32 v = *a++;
-        s64 p0 = (s64)v * *k++;
-        s64 p1 = (s64)v * *k++;
-        *c = (s32)(p0 >> 20) + *b++;
-        *d = -((s32)(p1 >> 20) + *b_end--);
+        s32 p0 = (s32)(((s64)v * k[0]) >> 20);
+        s32 p1 = (s32)(((s64)v * k[1]) >> 20);
+        *c = p0 + *b++;
+        *d = -(p1 + *b_end--);
         c += 64; d -= 64;
     }
 }
@@ -8822,17 +8822,15 @@ extern "C" void synthSamplePair(s32 *tbl, s32 *coef, u32 idx, s16 *out, u32 mask
     s64 sumA = 0;
     s64 sumB = 0;
     s32 *tbl2 = tbl + 16;
-    s32 i;
+    u32 i;
     s32 a, b;
 
     for (i = 0; i < 16; i += 2) {
-        s32 v0 = tbl[idx & mask];
-        u32 j = (idx + 0x60) & mask;
-        s32 v1 = tbl[j];
-        s32 v2 = tbl2[j];
-        sumA += (s64)v0 * coef[i];
-        sumA += (s64)v1 * coef[i + 1];
-        sumB += (s64)v2 * coef[i + 17];
+        u32 j0 = idx & mask;
+        u32 j1 = (idx + 0x60) & mask;
+        sumA += (s64)tbl[j0] * coef[i];
+        sumA += (s64)tbl[j1] * coef[i + 1];
+        sumB += (s64)tbl2[j1] * coef[i + 17];
         idx += 0x80;
     }
 
@@ -10308,7 +10306,7 @@ extern "C" void* __dt__Q36nw4hbm3lyt19ArcResourceAccessorFv(void* self, s32 dele
     return self;
 }
 
-extern "C" void fn_800C7774(unsigned char *);
+extern "C" void parseHomeButtonConfig(unsigned char *);
 extern "C" void parseQuotedFieldTable(void *);
 extern "C" void *__ct__Q36nw4hbm3lyt19ArcResourceAccessorFv(void *);
 extern "C" s32 fn_800D53FC(void *, void *, const char *);
@@ -10327,7 +10325,7 @@ void fn_800C6CE8(void *arg0)
   p[0x8c] = 0;
   p[0x8d] = 0;
   temp = (unsigned char *) arg0;
-  fn_800C7774(temp);
+  parseHomeButtonConfig(temp);
   parseQuotedFieldTable(arg0);
   acc = MEMAllocFromAllocator(gHomeButtonAllocatorPtr, 0xb0);
   if (acc != 0)
@@ -11904,7 +11902,7 @@ extern "C" void setPaneManagerDrawInfo(void *paneManager, void *drawInfo) {
 #pragma pool_data on
 #pragma pool_strings off
 #pragma readonly_strings off
-extern "C" void fn_800C7774(u8 *self)
+extern "C" void parseHomeButtonConfig(u8 *self)
 {
     char *start = *(char **)(*(u8 **)(self + 4) + 0xC);
     s32 len1 = 0;
