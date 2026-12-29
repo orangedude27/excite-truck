@@ -5,7 +5,7 @@
 
 extern void *sUnitStaticDtorRecord_8022A594_;
 extern s32 lbl_8055EFB8;
-extern s32 lbl_80490920[];
+extern s32 sModuleStateBlock_8022A594_[];
 void fn_8000D838(void *);
 #pragma scheduling invalid_target
 #pragma opt_propagation off
@@ -14,13 +14,13 @@ void fn_8000D838(void *);
     s32 defaultValue;
     s32 *state;
     fn_8000D838(&sUnitStaticDtorRecord_8022A594_);
-    state = lbl_80490920 + 1;
-    lbl_80490920[0] = 0;
+    state = sModuleStateBlock_8022A594_ + 1;
+    sModuleStateBlock_8022A594_[0] = 0;
     defaultValue = 0x7B;
-    lbl_80490920[1] = defaultValue;
-    lbl_80490920[2] = 0;
-    lbl_80490920[3] = 0;
-    lbl_80490920[4] = 0;
+    sModuleStateBlock_8022A594_[1] = defaultValue;
+    sModuleStateBlock_8022A594_[2] = 0;
+    sModuleStateBlock_8022A594_[3] = 0;
+    sModuleStateBlock_8022A594_[4] = 0;
     lbl_8055EFB8 = 0x7F000000;
 }
 #pragma opt_dead_assignments reset

@@ -35,7 +35,7 @@ extern "C" s32 getLocalizedText(void *);
 extern "C" s32 fontGlyphHeight(void *);
 extern "C" void applyTextBoxRotation(void *, f32, f32, f32);
 extern f32 lbl_805634E0;
-extern "C" s32 lbl_80490920[];
+extern "C" s32 sModuleStateBlock_8022A594_[];
 extern "C" s32 lbl_802F9EE0[];
 extern "C" char lbl_8033D9A4[];
 #pragma push
@@ -4636,7 +4636,7 @@ extern "C" void fn_8021F4F0(void *arg0, void *)
   s32 a12;
   a10 = (s32) (&lbl_8055B898);
   a12 = *((s32 *) (((char *) arg0) + 0x26c));
-  values = lbl_80490920;
+  values = sModuleStateBlock_8022A594_;
   v0 = values[0];
   v1 = values[1];
   v2 = values[2];
