@@ -554,66 +554,70 @@ extern double __fabs(double);
 #pragma processor 750
 #pragma use_lmw_stmw off
 #pragma dont_inline on
-s32 runUiGroupScreen(void *arg0) {
-    f32 sp[2];
-    s32 sp8;
-    void *prev;
-    f32 f29;
+/* Drive a UI menu group's whole screen: fade it in over fadeDurations[0], pump the UI
+ * loop (widgets, input, draw) until the mode-exit flag is set, then fade it out over
+ * fadeDurations[1] and restore the previous primary group.
+ * Returns the fade result: 0, or -1 if a mode exit interrupted the screen. */
+s32 runUiGroupScreen(void *menuGroup) {
+    f32 fadeDurations[2];
+    s32 pointerFlags;
+    void *previousGroup;
+    f32 fadeOut;
 f32 __repair_phase_f29;
-    f32 f28;
+    f32 fadeIn;
 f32 __repair_phase_f28;
     f32 f31;
     f32 f30;
-    f32 f2;
-    s32 flag;
-    s32 gt;
+    f32 duration;
+    s32 animeNotified;
+    s32 belowZero;
     s32 old = sUiFrameState;
     sUiFrameState = old + 1;
     if (getModeExitRequest() != 0) return -1;
-    if (*(u8 *)((u8 *)arg0 + 0xDE4) != 0) playUiSound(5);
+    if (*(u8 *)((u8 *)menuGroup + 0xDE4) != 0) playUiSound(5);
     else resumeTimer();
     gxResetFrameCopyState(0);
     *(u8 *)&gUiModeFlag = 1;
-    getPointerPosition(&sPointerScreenX, &sPointerScreenY, &sp8);
-    prev = sPrimaryUiGroup;
-    sp[0] = lbl_80563458;
-    sPrimaryUiGroup = arg0;
-    sp[1] = lbl_80563458;
+    getPointerPosition(&sPointerScreenX, &sPointerScreenY, &pointerFlags);
+    previousGroup = sPrimaryUiGroup;
+    fadeDurations[0] = lbl_80563458;
+    sPrimaryUiGroup = menuGroup;
+    fadeDurations[1] = lbl_80563458;
     appendUiAnimeNode();
-    updateUiGroupWidgetsAndNotify(arg0);
-    UiGroup_Notify(arg0, 0, sp, lbl_80563458);
+    updateUiGroupWidgetsAndNotify(menuGroup);
+    UiGroup_Notify(menuGroup, 0, fadeDurations, lbl_80563458);
     heapFrameCheckpoint();
     sUiFadeActive = 0;
-    if (prev != 0) sUiFadeResult = 0;
+    if (previousGroup != 0) sUiFadeResult = 0;
     UiGroup_PointerMove(sPrimaryUiGroup, sPointerScreenX, sPointerScreenY);
     updateFrameDeltaTime();
     updateFrameDeltaTime();
-    f2 = sp[0] > 0.01f ? sp[0] : 0.01f;
-    __repair_phase_f29 = 1.0f / f2;
-    f28 = (f32)__fabs(sp[0]) <= s_floatEpsilon ? 1.0f : 0.0f;
-    flag = 0;
-    lbl_8055EF94 = f28;
+    duration = fadeDurations[0] > 0.01f ? fadeDurations[0] : 0.01f;
+    __repair_phase_f29 = 1.0f / duration;
+    fadeIn = (f32)__fabs(fadeDurations[0]) <= s_floatEpsilon ? 1.0f : 0.0f;
+    animeNotified = 0;
+    lbl_8055EF94 = fadeIn;
     while (sUiFadeActive == 0) {
         updateTimerState();
         if (sPrimaryUiGroup != 0) {
             void (*cb)(void *) = *(void (**)(void *))((u8 *)sPrimaryUiGroup + 0x434);
             if (cb != 0) cb(sPrimaryUiGroup);
-            if (f28 < 1.0f) {
-                UiGroup_Notify(sPrimaryUiGroup, 1, sp, f28);
+            if (fadeIn < 1.0f) {
+                UiGroup_Notify(sPrimaryUiGroup, 1, fadeDurations, fadeIn);
             } else {
-                if (flag == 0) {
-                    flag = 1;
+                if (animeNotified == 0) {
+                    animeNotified = 1;
                     updateUiAnimationClock(0);
                 }
-                UiGroup_Notify(sPrimaryUiGroup, 2, sp, 1.0f);
+                UiGroup_Notify(sPrimaryUiGroup, 2, fadeDurations, 1.0f);
             }
         }
-        if (f28 < 0.65f) {
+        if (fadeIn < 0.65f) {
             while (isInputPending() != 0) readLatestKey();
         }
         runUiFrame();
-        f28 += __repair_phase_f29 * getFrameDeltaTime();
-        lbl_8055EF94 = f28 < 1.0f ? f28 : 1.0f;
+        fadeIn += __repair_phase_f29 * getFrameDeltaTime();
+        lbl_8055EF94 = fadeIn < 1.0f ? fadeIn : 1.0f;
         if (getModeExitRequest() != 0) {
             sUiFadeResult = -1;
             break;
@@ -622,41 +626,41 @@ f32 __repair_phase_f28;
     getModeExitRequest();
     if (sUiFadeResult == -1) clearUiAnimeDirectionFlag();
     else setUiAnimeDirectionFlag();
-    UiGroup_Notify(arg0, 0, sp, 0.0f);
-    f2 = sp[1] > 0.01f ? sp[1] : 0.01f;
-    __repair_phase_f28 = 1.0f / f2;
-    f29 = (f32)__fabs(sp[1]) <= s_floatEpsilon ? 0.0f : 1.0f;
-    lbl_8055EF94 = f29;
+    UiGroup_Notify(menuGroup, 0, fadeDurations, 0.0f);
+    duration = fadeDurations[1] > 0.01f ? fadeDurations[1] : 0.01f;
+    __repair_phase_f28 = 1.0f / duration;
+    fadeOut = (f32)__fabs(fadeDurations[1]) <= s_floatEpsilon ? 0.0f : 1.0f;
+    lbl_8055EF94 = fadeOut;
     if (*(u8 *)&lbl_8055EF99 == 0) playUiSound(4);
     else *(u8 *)&lbl_8055EF99 = 0;
     for (;;) {
-        gt = 0.0f > f29;
-        f29 = gt ? 0.0f : f29;
-        lbl_8055EF94 = f29;
+        belowZero = 0.0f > fadeOut;
+        fadeOut = belowZero ? 0.0f : fadeOut;
+        lbl_8055EF94 = fadeOut;
         if (getModeExitRequest() != 0) {
             sUiFadeResult = -1;
             break;
         }
-        if (sp[1] > 0.0f) {
+        if (fadeDurations[1] > 0.0f) {
             updateTimerState();
-            if (sPrimaryUiGroup != 0) UiGroup_Notify(sPrimaryUiGroup, 3, sp, f29);
+            if (sPrimaryUiGroup != 0) UiGroup_Notify(sPrimaryUiGroup, 3, fadeDurations, fadeOut);
         }
         updateAllUiGroups(1);
         renderUiFrame();
-        if (0.0f == f29) break;
-        f29 -= __repair_phase_f28 * getFrameDeltaTime();
+        if (0.0f == fadeOut) break;
+        fadeOut -= __repair_phase_f28 * getFrameDeltaTime();
         updateFrameDeltaTime();
     }
     renderThreeUiFrames();
     sUiFadeActive = 0;
-    exitUiGroup(arg0);
-    sPrimaryUiGroup = prev;
-    if (prev != 0) {
-        UiGroup_PointerMove(prev, sPointerScreenX, sPointerScreenY);
-        if (*(u8 *)((u8 *)arg0 + 0xDE4) == 0) emptyUiGroupPostCloseHook(sPrimaryUiGroup);
+    exitUiGroup(menuGroup);
+    sPrimaryUiGroup = previousGroup;
+    if (previousGroup != 0) {
+        UiGroup_PointerMove(previousGroup, sPointerScreenX, sPointerScreenY);
+        if (*(u8 *)((u8 *)menuGroup + 0xDE4) == 0) emptyUiGroupPostCloseHook(sPrimaryUiGroup);
     }
     removeUiAnimeTailNode();
-    if (*(u8 *)((u8 *)arg0 + 0xDE4) == 0) pauseTimer();
+    if (*(u8 *)((u8 *)menuGroup + 0xDE4) == 0) pauseTimer();
     return sUiFadeResult;
 }
 #pragma pop
