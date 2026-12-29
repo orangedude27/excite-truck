@@ -2290,16 +2290,16 @@ extern "C" void scaleRectAboutCenter(void *rectData, f32 scale)
     rect->y -= rect->height * half;
 }
 
-extern "C" void fn_80011630(s32, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32);
+extern "C" void drawScreenSpaceQuads(s32, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32);
 #pragma dont_inline gameYToScreenY
-/* Transform the first two float coordinates and forward the full argument set to fn_80011630. */
-/* Convert game-space (x, y) to screen space, then forward all arguments to fn_80011630 to draw `count` shapes on `layer` with `color`. */ extern "C" void drawScreenSpaceLines(s32 color, s32 count, s32 layer,
+/* Transform the first two float coordinates and forward the full argument set to drawScreenSpaceQuads. */
+/* Convert game-space (x, y) to screen space, then forward all arguments to drawScreenSpaceQuads to draw `count` shapes on `layer` with `color`. */ extern "C" void drawScreenSpaceLines(s32 color, s32 count, s32 layer,
                             f32 x, f32 y, f32 z, f32 scaleX,
                             f32 scaleY, f32 rot, f32 param7, f32 param8,
                             f32 param9, f32 param10) {
     f32 transformedY = gameYToScreenY(y);
     f32 transformedX = ((f32 (*)(s32, f32))gameXToScreenX)(0, x);
-    fn_80011630(color, count, layer, transformedX, transformedY, z, scaleX,
+    drawScreenSpaceQuads(color, count, layer, transformedX, transformedY, z, scaleX,
                 scaleY, rot, param7, param8, param9, param10);
 }
 /* Draw the 9-slice frame the style describes: drawUiFrameAlt lays the default

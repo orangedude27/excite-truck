@@ -1696,7 +1696,7 @@ extern f32 lbl_805602E0;
 extern f32 lbl_805602E4;
  #pragma scheduling on
  #define FPRBIND(n, r) register float n a##sm(r)
-void fn_80011630(s32 arg0, s32 arg1, s32 arg2, register f32 farg0, register f32 farg1, register f32 farg2, register f32 farg3, register f32 farg4, register f32 farg5, register f32 farg6, register f32 farg7, register f32 arg_sp8, register f32 arg_spC)
+void drawScreenSpaceQuads(s32 arg0, s32 arg1, s32 arg2, register f32 farg0, register f32 farg1, register f32 farg2, register f32 farg3, register f32 farg4, register f32 farg5, register f32 farg6, register f32 farg7, register f32 arg_sp8, register f32 arg_spC)
 {
   volatile f32 sp14;
   volatile f32 sp10;
