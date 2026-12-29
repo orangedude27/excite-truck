@@ -22,13 +22,18 @@
 // follow-ups, all blocked on the harness bug.
 
 // OPEN ITEMS (once function tools work):
-// - Next session (readability): claim_readable was still blocked by the held
-//   ticksToSeconds lease (token e11fd7da0762bd74d5f12887, expires 1798551647);
-//   release_function re-confirmed broken (strips target_function, retested this
-//   session). facts/pages/mod queues re-checked empty; file re-read, consistent.
-//   Start with claim_readable once the lease has expired; if it serves
-//   getDriverSteeringValue, updateCatchupStatus or checkTruckWallContact,
-//   make_readable is still broken — leave notes and move on.
+// - 2026-06-27b session: the ticksToSeconds lease EXPIRED by itself (no release
+//   needed — just wait out expires_at, then claim_readable serves the next one).
+//   Claimed initGameMenuDefaults (fn_80005364, src/game/game_menu_init.c) and made
+//   it readable via rename_symbol only: fn_80005364 -> initGameMenuDefaults,
+//   lbl_8055D320 -> sGameMenuDtorRecord, lbl_8034EC40 -> sMenuSelectionBlock,
+//   lbl_802FAFA0 -> sLocaleEntryTable; comment updated with the new names.
+//   fn_8000D838 stays (registerDtorRecord rejected: rebuild limit 50 units, it
+//   touches 354; registerStaticDtorRecord taken). polish_function/make_readable
+//   re-confirmed broken ("missing target_function"), so the readable flag on
+//   initGameMenuDefaults never flips — names/comments are in the source though.
+//   lbl_8055D328/lbl_8055D32C left unnamed (no other C references; same unknown
+//   default-word pair as lbl_8055D338/C in initRaceStateDefaults).
 // - 2026-06-27 session: full-file QA done (all 1029 lines); matched functions all carry
 //   names/purpose comments, no other stale "VERIFIED" claims found. Lease on
 //   ticksToSeconds still blocked claim_readable at session end; header status corrected
