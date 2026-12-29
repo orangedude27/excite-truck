@@ -2903,7 +2903,7 @@ extern u8 BTA_DmAddDevice(u8 *, u8 *, u32, u8);
 extern void BTA_HhAddDev(const u8 *, u16, u8, u8, const void *);
 #pragma push
 #pragma pool_data on
-    /** Registers the USB-HID (WUD) device returned by WUDiGetDevInfo with the Bluetooth
+  /** Registers the USB-HID (WUD) device returned by WUDiGetDevInfo with the Bluetooth
    * stack: BTA_DmAddDevice adds it, and if the device's name matches s_wudRegCntName
    * the HID descriptor list s_wudRegHidDesc is attached with BTA_HhAddDev. Finally the
    * device state is counted (with interrupts disabled) in wudCB at 0x12 for states
