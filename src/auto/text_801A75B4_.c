@@ -1017,7 +1017,7 @@ float fn_801A85E8(void *arg0)
 #pragma push
 #pragma scheduling reset
 int fn_801A8A10(void *arg0) {
-    Rec_801A7A5C snapshot;
+    ControllerInputState snapshot;
     Tail_801A7A5C saved;
     int idx;
     int result;
