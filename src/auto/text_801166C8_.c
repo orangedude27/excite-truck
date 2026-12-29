@@ -8602,7 +8602,7 @@ void fftRealForwardFold(s32 length, s32 samples, s32 cosLen, s32 cosTable) {
 void fftRealPairFold(s32 count, f32 *samples, s32 cosLen, f32 *cosTable)
 {
     s32 j, mirror, cosIdx, cosStep, half;
-    f32 wk1, wk2, xr, xi;
+    f32 wk1, wk2, xr;
 
     half = count >> 1;
     cosStep = cosLen / count;
