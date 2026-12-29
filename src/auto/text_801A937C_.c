@@ -2,16 +2,16 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern unsigned char gControllerConfig[];
-extern unsigned char lbl_80333D18[];
+extern unsigned char sMessageKeyStrings[];
 extern unsigned char sMessageCacheDtorRecord;
 extern void fn_8000D838(void *);
 extern void initLocalizedMessage(void *, void *);
 #pragma scheduling invalid_target
 /* Register the static-destructor record for the global message cache, then bind
- * each cache slot in gControllerConfig to its label-string key in lbl_80333D18. */
+ * each cache slot in gControllerConfig to its label-string key in sMessageKeyStrings. */
 /* Register the message cache's static destructor and bind each cache slot to its label-string key. */ void bindMessageCacheKeys(void) {
     unsigned char * const entries = gControllerConfig;
-    unsigned char * const keys = lbl_80333D18;
+    unsigned char * const keys = sMessageKeyStrings;
     fn_8000D838(&sMessageCacheDtorRecord);
     initLocalizedMessage(entries + 0x338, keys + 0x126C);
     initLocalizedMessage(entries + 0x344, keys + 0x1288);
