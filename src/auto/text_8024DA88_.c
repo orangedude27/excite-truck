@@ -3,7 +3,7 @@
 
 #include <types.h>
 
-extern void *lbl_8055F2B8;
+extern void *sDtorRecord_8055F2B8;
 extern s32 lbl_8055F2C0;
 extern s32 lbl_804989E8[];
 void fn_8000D838(void *);
@@ -14,7 +14,7 @@ void fn_8000D838(void *);
 /* Static constructor (.ctors): give the event-path menu's descriptor state block its boot
  * defaults and register a destructor record so the subsystem tears it down at shutdown. */
 void initEventPathMenuState(void) {
-#define sInitArg lbl_8055F2B8
+#define sInitArg sDtorRecord_8055F2B8
 #define sStateBlock lbl_804989E8
 #define sStateWord lbl_8055F2C0
     s32 value;
