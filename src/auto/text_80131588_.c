@@ -847,7 +847,8 @@ extern "C" s32 invokeSymbolByIndex(void *table, s32 symbolIndex) {
 }
 #pragma small_data on
 #pragma cplusplus on
-/* Build the symbol name "@<symbolIndex>", and when the container has it, pass its value to the handler at +0x18; otherwise return 0. */ extern "C" s32 invokeSymbolByName(void *container, s32 symbolIndex) {
+/* Build the symbol name "@<symbolIndex>", and when the container has it, pass its value to the handler at +0x18; otherwise return 0. */
+extern "C" s32 invokeSymbolByName(void *container, s32 symbolIndex) {
     class A {
     public:
         virtual void f0(); virtual s32 f1(char *); virtual void f2(); virtual s32 f3(char *);
