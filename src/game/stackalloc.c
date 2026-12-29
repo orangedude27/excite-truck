@@ -782,7 +782,7 @@ void StackAlloc_applyCurrent(void *record) {
  * +10 and by -10 (12 floats total) and hand them to the stack allocator as one vec3 queue
  * entry, then apply the resulting record.  Called through the mrmodel.c thunk
  * applyViewBasisToRenderState, which tail-forwards the caller's transform pointer. */
-void fn_802DABA4(const float *basis) {
+void queueViewBasisRecord(const float *basis) {
     float sp[12];
     float s1;
     float pos;
