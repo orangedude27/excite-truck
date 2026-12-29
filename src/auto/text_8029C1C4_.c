@@ -180,7 +180,7 @@ void *__dt__Q34nw4r2ef6EffectFv_8029C3F0(void *effect, int deleteFlags) {
 /* One entry of the list of objects near the players: fn_8028874C fills these
    (object, its index in the object list, its scaled squared distance to the
    nearest player and whether it is still flagged), sorts them by distance and
-   fn_802887EC hands the array and its count to every callback registered with
+   runCarCallbacks hands the array and its count to every callback registered with
    registerCarCallback. */
 typedef struct NearObject {
     void *object;          /* the object itself (4 0x3C-byte wheel entries at +0x70...) */
@@ -194,7 +194,7 @@ typedef struct NearObject {
 #pragma scheduling invalid_target
 #pragma use_lmw_stmw off
 /* Per-frame water callback: initWaterSubsystems registers it with registerCarCallback and
-   fn_802887EC runs it over the sorted list of objects near the players
+   runCarCallbacks runs it over the sorted list of objects near the players
        (records = the NearObject array, recordCount = its count).  Every object that is
    close enough (distance < 2500.0), moving fast enough (speed at +0x50 > 2.5)
    and still flagged is reported to each 3D water pool (waterPools,
@@ -531,7 +531,7 @@ extern "C" void fn_8029CBA0(void) {
     if (isSplashSystemActive() != 0 || numWaterPools > 0 || numShallowWaterAreas > 0) {
         register float zero, high, scale, low, far;
         register int two, five;
-        register unsigned short size;
+        register int size;
         clearEffectArgs((int *)&scratch[6]);
         zero = 1.0f;
         two = 2;
@@ -1129,6 +1129,7 @@ extern void fn_8029E130(void *, float *, float *, float);
 #pragma processor 750
 #pragma scheduling invalid_target
 void fn_8029DA24(void *arg0, float *arg1, int x, int z) {
+    const float one = 1.0f;
     extern float waterZero, waterOne, waterHalf, lbl_8056468C;
     extern void PSVECNormalize(float *, float *);
     int width;
@@ -1197,17 +1198,16 @@ void fn_8029DB78(void *arg0, void *arg1, int x, int z) {
     float diff[3];
     float proj[3];
     short *heights = *(short **)(p + 4);
-    float h = lbl_8056468C * (*(float *)(p + 0x14) * (float)heights[x + z * *(int *)(p + 0xC)]);
     float len, scale, ysq;
     int lo, hi;
-    float temp;
-    float temp2;
+    float vx, vy, vz;
 
-    temp = *(float *)(p + 0x40);
-    temp2 = temp + (float)x * *(float *)(p + 0x48);
-    out[2] = temp2 + (float)z * *(float *)(p + 0x50);
-    out[1] = *(float *)(p + 0x3C) + h;
-    out[0] = *(float *)(p + 0x38) + (float)x * *(float *)(p + 0x44) + (float)z * *(float *)(p + 0x4C);
+    vz = *(float *)(p + 0x40) + (float)x * *(float *)(p + 0x48) + (float)z * *(float *)(p + 0x50);
+    vy = *(float *)(p + 0x3C) + (1.0f / 65535.0f) * (*(float *)(p + 0x14) * (float)heights[x + z * *(int *)(p + 0xC)]);
+    vx = *(float *)(p + 0x38) + (float)x * *(float *)(p + 0x44) + (float)z * *(float *)(p + 0x4C);
+    out[2] = vz;
+    out[1] = vy;
+    out[0] = vx;
     fn_8029DA24(arg0, normal, x, z);
     diff[0] = out[0] - *(float *)(p + 0x64);
     diff[1] = out[1] - *(float *)(p + 0x68);
@@ -1217,8 +1217,11 @@ void fn_8029DB78(void *arg0, void *arg1, int x, int z) {
     proj[1] = diff[1] + normal[1] * scale;
     proj[2] = diff[2] + normal[2] * scale;
     PSVECNormalize(proj, proj);
-    ysq = 1.0f + proj[1];
-    len = (float)mslSqrt(ysq * ysq + (proj[2] * proj[2] + proj[0] * proj[0]));
+    {
+        float xz = proj[0] * proj[0] + proj[2] * proj[2];
+        ysq = 1.0f + proj[1];
+        len = (float)mslSqrt(ysq * ysq + xz);
+    }
     scale = 0.5f / len;
     out[4] = 0.5f + proj[0] * scale;
     out[5] = 0.5f + proj[2] * scale;
@@ -1338,12 +1341,7 @@ int WaterPool_ContainsPoint(void *arg0, void *arg1)
   extern float lbl_805646A0;
   extern float waterHalf;
   extern float waterTenth;
-  struct Delta
-  {
-    float z;
-    float x;
-  };
-  volatile struct Delta delta;
+  float delta[2];
   float x = (*((float *) arg1)) - (*((float *) (((char *) arg0) + 0x38)));
   float z = (*((float *) (((char *) arg1) + 8))) - (*((float *) (((char *) arg0) + 0x40)));
   float v = (x * (*((float *) (((char *) arg0) + 0x4C)))) + (z * (*((float *) (((char *) arg0) + 0x50))));
@@ -1353,8 +1351,8 @@ int WaterPool_ContainsPoint(void *arg0, void *arg1)
   float u = (x * (*((float *) (((char *) arg0) + 0x44)))) + (z * (*((float *) (((char *) arg0) + 0x48))));
   int test = 0;
   result = 0;
-  delta.x = x;
-  delta.z = z;
+  delta[0] = x;
+  delta[1] = z;
   if ((u >= (waterHalf - s_floatEpsilon)) && (u <= (upper + s_floatEpsilon)))
   {
     test = 1;
@@ -1415,22 +1413,22 @@ void fn_8029E130(void *arg0, float *pos, float *vel, float radius) {
  if (1 > ix || ix >= *(int *)(obj+0xc)-1 || 1 > iz || iz >= *(int *)(obj+0x10)-1) return;
  {
  float spread;
- x=0.125f*length;
- perpendicular[0]=direction[1]*inv;
+ x=direction[1]*inv;
  (*(short **)(obj+4))[ix+iz**(int *)(obj+0xc)]=-32768;
- perpendicular[1]=direction[0]*inv;
+ { __typeof__(hit[1]) __load_first = hit[1]; origin[2] = *(float *)(obj+0x40) + __load_first; }
  origin[1]=0.25f+*(float *)(obj+0x3c);
- origin[2]=*(float *)(obj+0x40)+hit[1];
  origin[0]=*(float *)(obj+0x38)+hit[0];
- spread=2.0f < x ? 2.0f : x;
+ perpendicular[0]=x;
+ perpendicular[1]=direction[0]*inv;
+ spread=2.0f < 0.125f*length ? 2.0f : 0.125f*length;
  count=(int)(0.25f*length)<10 ? (int)(0.25f*length):10;
- vertical=0.1f*length;
  for(i=0;i<count;i++) {
-   z=origin[2]+perpendicular[1]*randFloatBetween(-0.5f,0.5f);
-   x=perpendicular[0]*randFloatBetween(-0.5f,0.5f);
-   outpos[0]=origin[0]+x; outpos[1]=origin[1]; outpos[2]=z;
+   x=origin[2]+perpendicular[1]*randFloatBetween(-0.5f,0.5f);
+   cap=origin[1];
+   lift=perpendicular[0]*randFloatBetween(-0.5f,0.5f);
+   outpos[1]=cap; outpos[2]=x; outpos[0]=origin[0]+lift;
    z=direction[1]+perpendicular[1]*(4.0f*randFloatBetween(-spread,spread));
-   x=3.0f<vertical?3.0f:vertical;
+   x=3.0f<0.1f*length?3.0f:0.1f*length;
    x=x+2.0f*randFloatBetween(0.0f,spread);
    scale=4.0f*randFloatBetween(-spread,spread);
    outvel[1]=x; outvel[2]=z; outvel[0]=direction[0]+perpendicular[0]*scale;
@@ -1548,10 +1546,10 @@ void emitWheelSplash(int pool, void *vehicle, int wheelIndex)
 }
 
 #pragma push
-#pragma scheduling 603
+#pragma scheduling on
 void *fn_8029E754(void *arg0, void *arg1, int arg2) {
-    float *out;
     float *in;
+    float *out;
     float u[3];
     float v[3];
     float q[3];
@@ -1604,7 +1602,6 @@ void *fn_8029E754(void *arg0, void *arg1, int arg2) {
     ((int *)arg0)[16] = (int)RegisterTextureByName(arg2, 0);
     return arg0;
 }
-#pragma pop
 void *__dt__Q216J2DAnmTexPattern27J2DAnmTexPatternTIMGPointerFv_8029E888(void *self, int shouldDelete) {
     /* Destroys a J2DAnmTexPatternTIMGPointer instance and optionally deletes it. */
     if (self != 0) {
@@ -1625,6 +1622,8 @@ extern float waterOne, waterHalf;
 #pragma push
 #pragma scheduling 603
 void fn_8029E8E0(float *arg0, int arg1) {
+int __repair_literal;
+
     extern void PSVECNormalize(float *, float *);
     extern double mslSqrt(float);
     struct Vec3 { float x, y, z; };
@@ -1662,7 +1661,9 @@ void fn_8029E8E0(float *arg0, int arg1) {
                 radius = y * y + ((float) (x2 + z2));
                 norm = (float)mslSqrt(radius);
                 norm = f31 / norm;
-                a = (i > 1);
+__repair_literal = 1;
+
+                a = (i > __repair_literal);
                 {
                     float az = f31 + sp8.z * norm;
                     float ax = f31 + sp8.x * norm;

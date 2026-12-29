@@ -54,7 +54,7 @@ typedef unsigned char u8;
 typedef float f32;
 extern void emptySubsystemInitStub(void);
 extern void sortCarsByPlayerDistance(void);
-extern void fn_802887EC(void);
+extern void runCarCallbacks(void);
 extern const f32 sDistanceSortScale;
 extern f32 sUiGroupTimeoutSecondsCopy;
 extern f32 randomMaxFloat;
@@ -405,7 +405,7 @@ void startupGameSubsystems(void) {
     readFrameTime();
     updateStuntCarEffects();
     sortCarsByPlayerDistance();
-    fn_802887EC();
+    runCarCallbacks();
     emptySubsystemInitStub();
 }
 
@@ -1023,7 +1023,7 @@ static u8 s_carSnapshotPool_802887EC[0x10] = {0};
 static u8 s_carDistanceRecords_802887EC[0x80] = {0};
 static void (*s_carCallbacks_802887EC[8])(void *, s32) = {0};
 #pragma scheduling on
-void fn_802887EC(void) {
+void runCarCallbacks(void) {
     s32 i;
     for (i = 0; i < gCarCallbackCount; i++) {
         void *dist = s_carDistanceRecords_802887EC;
