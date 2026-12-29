@@ -32,7 +32,7 @@ static TimedUiGroupWidget sTimedUiGroupObj = {0};
 extern unsigned char sEmptyWidgetVtable[];
 extern unsigned char sTimedUiGroupVtable[];
 extern StaticDtorRecord sTimedUiGroupDtorRecord; /* this unit's static-destructor record, in .sbss */
-extern unsigned int lbl_8055F3E0;                /* menu word written as 0x7F000000 */
+extern unsigned int sTimedUiGroupStateFlag_8055F3E0;                /* menu word written as 0x7F000000 */
 extern float lbl_80563B90;
 
 #pragma push
@@ -50,7 +50,7 @@ void initTimedUiGroup(void) {
     sTimedUiGroupMenuState.unk8 = 0;
     sTimedUiGroupMenuState.unkC = 0;
     sTimedUiGroupMenuState.unk10 = 0;
-    lbl_8055F3E0 = 0x7F000000;
+    sTimedUiGroupStateFlag_8055F3E0 = 0x7F000000;
     sTimedUiGroupObj.unk_14 = 0;
     sTimedUiGroupObj.vtable = sTimedUiGroupVtable;
     __register_global_object(&sTimedUiGroupObj, safeDeleteObject15, sDtorLink_80498F14);
