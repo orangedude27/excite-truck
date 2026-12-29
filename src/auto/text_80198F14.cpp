@@ -5978,24 +5978,24 @@ extern "C" void drawSolidBeam(void*, void*, s32, f32);
    * count at +0xBC), scale x/y/z by the entry's 4th float, transform by the matrix at +0xC,
    * and draw a red (gShapeBeamColor) beam of width sShapeBeamWidth from the matrix
    * translation (the shape's world origin) to the transformed point. */
-  extern "C" void debugDrawPolyBeams(void *arg0, void *arg1)
+  extern "C" void debugDrawPolyBeams(void *shape, void *drawContext)
   {
     struct VecWords { u32 w[3]; };
     VecWords origin;
     f32 scaled[3];
     f32 worldPoint[3];
-    f32 *entry = (f32 *) (((u8 *) arg0) + 0x3C);
-    const f32 *matrix = *((const f32 **) (((u8 *) arg0) + 0xC));
+    f32 *entry = (f32 *) (((u8 *) shape) + 0x3C);
+    const f32 *matrix = *((const f32 **) (((u8 *) shape) + 0xC));
     s32 color = gShapeBeamColor;
     s32 i = 0;
     origin = *((const VecWords *) (matrix + 9));
-    for (; i < *((s32 *) (((u8 *) arg0) + 0xBC)); entry += 4, i++)
+    for (; i < *((s32 *) (((u8 *) shape) + 0xBC)); entry += 4, i++)
     {
       f32 w = entry[3];
       scaled[0] = entry[0] * w;
       scaled[1] = entry[1] * w;
       scaled[2] = entry[2] * w;
-      const f32 *mat = *((const f32 **) (((u8 *) arg0) + 0xC));
+      const f32 *mat = *((const f32 **) (((u8 *) shape) + 0xC));
       if (worldPoint == scaled)
       {
         float m00, m01, m02, m10, m11, m20, m21, m12, m22;
