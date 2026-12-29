@@ -185,7 +185,7 @@ void fn_8020C2AC(void) {
         idx++;
         base = (s32 *)((char *)base + 0x24);
     } while (idx < 3);
-    fn_8020C140();
+    reapplyPreRaceTrackVolumes();
 }
 #pragma pop
 /* Begin pre-race music: initialize the track music, create the goalline SFX sound, and clear the track-selection index and lock. */ /* Pre-race music setup: initialize the track music, create the goalline SFX, and reset track-selection state. */ void beginPreRaceMusic(void) {
