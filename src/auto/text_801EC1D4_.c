@@ -88,7 +88,7 @@ extern double atan2Thunk(float,float);
 extern void boundedSprintf(void *,int,const char *,...);
 extern int createModelHandle(int,const char *,int);
 extern void Abend_Panic(const char *,...);
-extern float lbl_80562E88;
+extern float sZeroPointZero;
 extern char lbl_8033A060[];
 __declspec(section ".sdata") extern char lbl_8055AFCC[];
 __declspec(section ".sdata") extern char lbl_8055AFD4[];
@@ -998,18 +998,18 @@ void drawVehicleInteriorView(void *arg0)
   HomeMenu_applySavedFade(2);
   if (getNoSlotSentinel() != (-1))
   {
-    v[1] = lbl_80562EA8; v[2] = lbl_80562E88; v[0] = lbl_80562EA4;
+    v[1] = lbl_80562EA8; v[2] = sZeroPointZero; v[0] = lbl_80562EA4;
     *((int *) (&v[3])) = -1;
-    v[4] = lbl_80562E88; v[5] = lbl_80562EAC;
-    v[6] = lbl_80562EB0; v[7] = lbl_80562EA8; v[8] = lbl_80562E88;
+    v[4] = sZeroPointZero; v[5] = lbl_80562EAC;
+    v[6] = lbl_80562EB0; v[7] = lbl_80562EA8; v[8] = sZeroPointZero;
     *((int *) (&v[9])) = -1;
     v[10] = lbl_80562E90; v[11] = lbl_80562EAC;
-    v[12] = lbl_80562EB0; v[13] = lbl_80562EB4; v[14] = lbl_80562E88;
+    v[12] = lbl_80562EB0; v[13] = lbl_80562EB4; v[14] = sZeroPointZero;
     *((int *) (&v[15])) = -1;
-    v[16] = lbl_80562E90; v[17] = lbl_80562E88;
-    v[18] = lbl_80562EA4; v[19] = lbl_80562EB4; v[20] = lbl_80562E88;
+    v[16] = lbl_80562E90; v[17] = sZeroPointZero;
+    v[18] = lbl_80562EA4; v[19] = lbl_80562EB4; v[20] = sZeroPointZero;
     *((int *) (&v[21])) = -1;
-    v[22] = lbl_80562E88; v[23] = lbl_80562E88;
+    v[22] = sZeroPointZero; v[23] = sZeroPointZero;
     for (i = 0; i < 12; i++)
     {
       ((double *) dv)[i] = *((double *) (&v[i * 2]));
@@ -1048,11 +1048,11 @@ void drawVehicleInteriorView(void *arg0)
   {
     for (i = 0; i < 23; i++)
     {
-      big[i].x = lbl_80562E88;
-      big[i].y = lbl_80562E88;
-      big[i].z = lbl_80562E88;
+      big[i].x = sZeroPointZero;
+      big[i].y = sZeroPointZero;
+      big[i].z = sZeroPointZero;
     }
-    dir2.x = lbl_80562E88;
+    dir2.x = sZeroPointZero;
     dir2.y = sInchToMeter;
     dir2.z = lbl_80562EC4;
     {
@@ -1185,7 +1185,7 @@ extern float __fabsf(float);
 #pragma opt_loop_invariants reset
 #pragma scheduling on
 
-extern float lbl_80562E88, lbl_80562E90, lbl_80562E9C, lbl_80562EC8;
+extern float sZeroPointZero, lbl_80562E90, lbl_80562E9C, lbl_80562EC8;
 float DrawList_squaredDistanceToCamera(void*);
 long GetPlayerConfigFlag2(long);
 short getGroundIndex(void*, long);
@@ -1222,18 +1222,18 @@ process:
     settings.second.bits = secondValue;
     settings.third = *(volatile long*)((char*)arg0 + 0x30);
     entry = getGroundIndex(arg0, settings.first);
-    vector[0] = lbl_80562E88;
+    vector[0] = sZeroPointZero;
     vector[1] = lbl_80562E90;
-    vector[2] = lbl_80562E88;
+    vector[2] = sZeroPointZero;
     result = 0;
-    if (queryGroundFromPoint(&entry, &settings, vector, &result, lbl_80562E88) != 0) {
+    if (queryGroundFromPoint(&entry, &settings, vector, &result, sZeroPointZero) != 0) {
         dot = -PSVECDotProduct(vector, DrawList_getGlobalDrawDirection());
         limit = lbl_80562E9C;
         var_f29 = *(float*)((char*)arg0 + 0x2C) - settings.second.value;
         limit = limit > dot ? limit : dot;
         var_f30 = lbl_80562E90 / limit;
     } else {
-        var_f29 = lbl_80562E88;
+        var_f29 = sZeroPointZero;
         var_f30 = lbl_80562EC8;
     }
     mrModelDrawIfVisible(*(long*)((char*)arg0 + index * 8 + 0x400),
@@ -1379,7 +1379,7 @@ loop16:
             *(float *)((char *)arg0 + 0x484) = *(float *)((char *)obj + 0x1C) + fmag;
             ((void (*)(void *))registerShadowListener)(arg0);
         } else {
-            *(float *)((char *)arg0 + 0x484) = lbl_80562E88;
+            *(float *)((char *)arg0 + 0x484) = sZeroPointZero;
         }
     } else {
         *(int *)((char *)arg0 + 0x480) = 0;
@@ -1567,7 +1567,7 @@ void MRModel_ReleaseModel(long);
     extern char lbl_8055B088;
     extern char lbl_8055B090;
     extern float lbl_80562E90;
-    extern float lbl_80562E88;
+    extern float sZeroPointZero;
     extern float sGaugeRangeFraction;
     extern float sTempGaugeRangeHigh;
     extern float sTempGaugeRangeLow;
@@ -1588,20 +1588,20 @@ void MRModel_ReleaseModel(long);
 
     setupGaugeFromConfig((void *)(vehicle + 0x384), (void *)chassisId,
                 *(int *)((char *)vehicle + 0x178), gaugeNames + 0x1E4,
-                (int)&lbl_8055B088, lbl_80562E90, lbl_80562E88);
+                (int)&lbl_8055B088, lbl_80562E90, sZeroPointZero);
     setupGaugeFromConfig((void *)(vehicle + 0x18C), (void *)chassisId,
                 *(int *)((char *)vehicle + 0x178), gaugeNames + 0x1F0,
-                *(int *)((char *)vehicle + 0x3C) + 0x4C, sGaugeRangeFraction, lbl_80562E88);
+                *(int *)((char *)vehicle + 0x3C) + 0x4C, sGaugeRangeFraction, sZeroPointZero);
     setupSlopeFromPoints((void *)(vehicle + 0x3D8), (void *)chassisId,
                 (int)(gaugeNames + 0x1FC),
                 *(int *)((char *)vehicle + 0x3C) + 0x4C,
-                sGaugeRangeFraction, lbl_80562E88);
+                sGaugeRangeFraction, sZeroPointZero);
     setupGaugeFromConfig((void *)(vehicle + 0x1E0), (void *)chassisId,
                 *(int *)((char *)vehicle + 0x178), gaugeNames + 0x20C,
-                *(int *)((char *)vehicle + 0x3C) + 0x34, lbl_80562E90, lbl_80562E88);
+                *(int *)((char *)vehicle + 0x3C) + 0x34, lbl_80562E90, sZeroPointZero);
     setupGaugeFromConfig((void *)(vehicle + 0x234), (void *)chassisId,
                 *(int *)((char *)vehicle + 0x178), gaugeNames + 0x218,
-                *(int *)((char *)vehicle + 0x3C) + 0x2B0, lbl_80562E90, lbl_80562E88);
+                *(int *)((char *)vehicle + 0x3C) + 0x2B0, lbl_80562E90, sZeroPointZero);
     setupGaugeFromConfig((void *)(vehicle + 0x288), (void *)chassisId,
                 *(int *)((char *)vehicle + 0x178), gaugeNames + 0x22C,
                 *(int *)((char *)vehicle + 0x3C) + 0x2AC, sTempGaugeRangeHigh, sTempGaugeRangeLow);
@@ -1610,7 +1610,7 @@ void MRModel_ReleaseModel(long);
                 *(int *)((char *)vehicle + 0x3C) + 0x2A0, sTempGaugeRangeHigh, sTempGaugeRangeLow);
     setupGaugeFromConfig((void *)(vehicle + 0x330), (void *)chassisId,
                 *(int *)((char *)vehicle + 0x178), gaugeNames + 0x250,
-                *(int *)((char *)vehicle + 0x3C) + 0x2B8, lbl_80562E90, lbl_80562E88);
+                *(int *)((char *)vehicle + 0x3C) + 0x2B8, lbl_80562E90, sZeroPointZero);
 }
 #pragma cplusplus reset
 #pragma pop
