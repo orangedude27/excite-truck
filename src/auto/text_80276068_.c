@@ -524,7 +524,7 @@ extern double cos(double);
 extern void transformPoint(void *, void *, void *);
 extern void mat33Mul(void *, void *, void *);
 extern void transpose3x3Matrix(void *);
-extern void fn_80144CD0(void *, void *, void *);
+extern void transformVecByMatrix(void *, void *, void *);
 extern float lbl_802FA818[];
 extern float lbl_80564064, lbl_80564068, lbl_8056406C;
   u32 fn_8027656C(void *, void *, u32);
@@ -829,7 +829,7 @@ void copyCameraSourceState(int arg0)
   trans[2][0] = v[2].x; trans[2][1] = v[2].y; trans[2][2] = v[2].z;
   transpose3x3Matrix(trans);
   mat33Mul(target, target, trans);
-  fn_80144CD0(((char *) target) + 0x24, ((char *) target) + 0x24, &v[0]);
+  transformVecByMatrix(((char *) target) + 0x24, ((char *) target) + 0x24, &v[0]);
   setupCameraBlendRecord(((char *) src) + 0x58, rot, src->unk_BC, lbl_80564068 * lbl_802FA818[6], lbl_80564060, arg0, 0x22);
 }
 /* Return a camera blend's interpolation factor (elapsed / duration), or -1.0f if it is inactive. */

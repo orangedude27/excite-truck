@@ -74,15 +74,15 @@ void fn_8014452C(f32 *m, f32 ax, f32 ay, f32 az)
   {
     m[0] = c;
     m[1] = 0.0f;
-    m[2] = -s;
+    bp = b;
     m[3] = 0.0f;
+    m[2] = -s;
     m[4] = 1.0f;
     m[5] = 0.0f;
     m[6] = s;
     m[7] = 0.0f;
     m[8] = c;
   }
-  bp = b;
   c = cos(ay);
   s = sin(ay);
   {
@@ -217,7 +217,7 @@ extern f32 lbl_805615C0;
     return value * value;
 }
 
-void fn_80144CD0(float *out, float *vec, float (*m)[4])
+void transformVecByMatrix(float *out, float *vec, float (*m)[4])
 {
   float x = vec[0] - m[2][1];
   float y = vec[1] - m[2][2];

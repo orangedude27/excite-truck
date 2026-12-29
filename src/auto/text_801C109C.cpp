@@ -10,7 +10,7 @@ extern "C" {
 void setLightAttenuation(void *, float, float, float);
 void noopVec3ElementInit(float *);
 float floatMax(float, float);
-void fn_80144CD0(float *, float *, int);
+void transformVecByMatrix(float *, float *, int);
 void intVec3Copy(int *, int *);
 void vec3Copy(void *, float *);
 float absFloat(float);
@@ -54,21 +54,19 @@ extern "C" int initParticleSim(int arg0, int arg1, int arg2, int arg3, int arg4)
     int total = size3 + size4;
     int size = size2 + size1;
     int memory = operatorNewArray(size + total, lbl_80336AF0);
-    int step12 = arg1 * 0xC;
-    int p = memory + step12;
     base[0] = memory;
     base[9] = memory;
+    int p = memory + arg1 * 0xC;
     base[10] = p;
-    p += step12;
+    p += arg1 * 0xC;
     base[11] = p;
-    p += step12;
+    p += arg1 * 0xC;
     base[12] = p;
-    int step4 = arg1 * 4;
-    p += step4;
+    p += arg1 * 4;
     base[13] = p;
-    p += step4;
+    p += arg1 * 4;
     base[14] = p;
-    p += step4;
+    p += arg1 * 4;
     base[18] = p;
     p += size1;
     base[19] = p;
@@ -94,7 +92,7 @@ extern "C" int initParticleSim(int arg0, int arg1, int arg2, int arg3, int arg4)
     *(float *)(arg0 + 0x58) = c;
     *(float *)(arg0 + 0x5C) = c;
     *(float *)(arg0 + 0x60) = c;
-    return;
+    return arg0;
 }
 #pragma pop
 /* J2DAnmTexPattern::J2DAnmTexPatternTIMGPointer::~J2DAnmTexPatternTIMGPointer()
@@ -955,12 +953,12 @@ extern "C" void ImpactEffect_calcHitAndNormal(void *effect, int mtx, float *orig
             f24 = f31 + z;
             intVec3Copy((int *)localPos, (int *)(*(int *)((char *)effect + 0x24) + vecOff));
             noopVec3ElementInit(viewPos);
-            fn_80144CD0(viewPos, localPos, mtx);
+            transformVecByMatrix(viewPos, localPos, mtx);
             noopVec3ElementInit(worldVec);
             noopVec3ElementInit(scaledVec);
             intVec3Copy((int *)matVec, (int *)vecA);
             scaleAddVec3(scaledVec, (float *)(*(int *)((char *)effect + 0x28) + vecOff), matVec, lbl_80562900);
-            fn_80144CD0(worldVec, scaledVec, mtx);
+            transformVecByMatrix(worldVec, scaledVec, mtx);
             if (!(absFloat(viewPos[0]) < f22))
                 continue;
             if (!(absFloat(viewPos[1]) < f23))

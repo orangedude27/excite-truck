@@ -4143,7 +4143,7 @@ extern f32 lbl_805629D0;
 extern f32 lbl_805629BC;
 extern char lbl_80336EA8[];
 extern double acosThunk(double);
-extern void fn_80144CD0(f32 *, f32 *, f32 *);
+extern void transformVecByMatrix(f32 *, f32 *, f32 *);
 extern void transpose3x3Matrix(void *);
 extern double fabs(double);
 #pragma push
@@ -4160,7 +4160,7 @@ void fn_801C6E40(void) {
     } Transform_t;
     typedef struct {
         f32 f00;
-        s32 f04;
+        u32 f04;
         s32 f08;
         Vec pos;
         Vec r[3];
@@ -4205,7 +4205,7 @@ void fn_801C6E40(void) {
         swz = *(Mtx33_t *)&bss_468;
         transpose3x3Matrix(&swz);
         mat33Mul((s32)&delta.rot, &bss_498, (s32)&swz);
-        fn_80144CD0((f32 *)&delta.vec, (f32 *)&bss_498.pos, (f32 *)&bss_468);
+        transformVecByMatrix((f32 *)&delta.vec, (f32 *)&bss_498.pos, (f32 *)&bss_468);
         {
             f32 (*m)[3] = delta.rot.m;
             trace = delta.rot.m[0][0] + delta.rot.m[1][1] + delta.rot.m[2][2];
@@ -4218,7 +4218,7 @@ void fn_801C6E40(void) {
                 quat[1] = invRoot * (delta.rot.m[2][0] - delta.rot.m[0][2]);
                 quat[2] = invRoot * (delta.rot.m[0][1] - delta.rot.m[1][0]);
             } else {
-                s32 i, j, k;
+                s32 i, k, j;
                 f32 *qp = quat;
                 f32 invRoot;
                 i = 0;
