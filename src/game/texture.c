@@ -1462,7 +1462,7 @@ extern void TexClearRequestRefs(void *, unsigned int);
 extern void prepareTextureRequest(int **, int *, int);
 extern int evictLoadedTextureRecord(void *, int, int, int);
 extern int getTextureHeap(void *);
-extern void *fn_802CC2C8(void *, int);
+extern void *texHeapAlloc(void *, int);
 /* Service the texture manager's active request: split the priority-sorted node list so lower-priority textures can be evicted, allocate the request's texture from the heap (freeing nodes until it fits), and mark the texture active on success. */ void texAllocPending(void *texMgr) {
     // Queue the pending texture by priority, allocate it, evicting lower-priority entries until it fits.
     char *base;
@@ -1510,7 +1510,7 @@ scan_done:
             *(int *)(request + 0x10) = zero;
         alloc_loop:
             *(void **)(request + 8) =
-                fn_802CC2C8((void *)getTextureHeap(base),
+                texHeapAlloc((void *)getTextureHeap(base),
                             *(int *)(record + 0x3C));
             if (*(void **)(request + 8) == 0 && freeTex != 0 &&
                 evictLoadedTextureRecord(base, *(int *)freeTex,
@@ -1677,7 +1677,7 @@ char *__repair_phase_joined;
 #pragma optimization_level reset
 
 extern char lbl_8034BB28[];
-void *fn_802CC2C8(void *arg0, int arg1)
+void *texHeapAlloc(void *arg0, int arg1)
 {
     typedef struct SimpleHeapNode {
         unsigned int magic;
