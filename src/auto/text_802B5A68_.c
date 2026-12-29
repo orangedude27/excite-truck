@@ -2138,7 +2138,7 @@ public:
     ((DebugViewerInputState *)&gDebugInputState)->str2[0] = emptyStringByte;
     if (selectedNameChar == 0)
         return;
-    if (((Struct804BFF80 *)&gDebugInputState)->unk0[3] & 1)
+    if (((DebugViewerInputState *)&gDebugInputState)->unk0[3] & 1)
         return;
     ((Struct804BFF80 *)&gDebugInputState)->str1[0] = emptyStringByte;
 }
