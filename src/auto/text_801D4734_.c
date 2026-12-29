@@ -2925,10 +2925,6 @@ extern "C" char lbl_803385D0[];
 
 #pragma pop
 
-/* RealName: UnkObj_ClearField28_DestroyIfFlag
- * If object is non-null, clears its int field at +0x28. If arg1 > 0, also
- * calls fn_80128668() (object destruction/finalization path), then returns arg0.
- */
 /* Deleting-destructor helper for an action-sequence element: reset its state word at +0x28, then free it through the C++ delete entry point (fn_80128668) when deleteFlag > 0; returns the element. */ int destroyObjectElement(int object, int deleteFlag) {
 #define DestroyObject fn_80128668
     if (object != 0) {
