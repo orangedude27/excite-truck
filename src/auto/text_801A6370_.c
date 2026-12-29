@@ -17,7 +17,7 @@
 // OPEN ITEMS (once function tools work):
 // - ticksToSeconds (0x801A6370): DONE — the in-file bias-below-union variant is
 //   a VERIFIED byte-identical match (edit_file guard re-verified). Claim
-//   c0954cf8951fa5606f790980 is still open; release_function is broken, so
+//   the ticksToSeconds claim (676bb8e496895a99dcaf947f, re-claimed this pass) is still open; release_function is broken, so
 //   let the lease expire (it blocks claim_readable until then). The old
 //   89-point scheduler-order residual is gone; do NOT touch the bias
 //   placement or the extern intToDoubleMagic form again (matching notes in
