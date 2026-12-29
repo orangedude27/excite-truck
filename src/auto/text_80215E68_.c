@@ -205,7 +205,7 @@ extern f32 sUiZeroAlpha;
 extern f64 lbl_80563460;
 extern f32 sUiProjNear;
 extern f32 sUiProjFar;
-extern f32 lbl_80563470;
+extern f32 sUiProjFov;
 extern f32 sViewCenterX;
 extern f32 sViewCenterY;
 #pragma push
@@ -230,7 +230,7 @@ extern f32 sViewCenterY;
   {
     goto done;
   }
-  setCameraProjection(sUiProjNear, sUiProjFar, lbl_80563470);
+  setCameraProjection(sUiProjNear, sUiProjFar, sUiProjFov);
   initDefaultViewMatrix(viewMatrix);
   DrawList_loadMatrix(viewMatrix);
   x = (f32)(sPointerScreenX ^ 0x80000000u);
@@ -321,7 +321,7 @@ s32 drawUiWindowGroups(void)
       obj = (u8 *) (*p);
       DrawList_setViewport(0, 0, sScreenWidth, sScreenHeight);
       initDefaultViewMatrix(matrix);
-      setCameraProjection(sUiProjNear, sUiProjFar, lbl_80563470);
+      setCameraProjection(sUiProjNear, sUiProjFar, sUiProjFov);
       raw = *((u32 *) (obj + 0x454));
       x = -((f32) ((s32) raw));
       raw = *((u32 *) (obj + 0x458));
