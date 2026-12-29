@@ -345,7 +345,7 @@ void musicPreRaceUpdate(void) {
     s32 elapsed, now, track;
            void *musicObj;
            /* The three track tables start at gSelectedSongReady and must be set up. */
-           if ((u8)gSelectedSongReady == 0 || (u8)gPostRaceSngReady == 0 || (u8)gPreRaceSngReady == 0) fn_8020C2AC();
+           if ((u8)gSelectedSongReady == 0 || (u8)gPostRaceSngReady == 0 || (u8)gPreRaceSngReady == 0) loadPreRaceSongSounds();
            lbl_8055EE58 = hasSelectedTrackMusicSong();
            lbl_8055EE40 = Sound_isActive();
            active = 0;
