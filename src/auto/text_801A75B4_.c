@@ -342,8 +342,8 @@ static inline void copy_recs_801A7A5C(ControllerInputState *src, ControllerInput
         dst++;
     }
     {
-        Tail_801A7A5C *u = (Tail_801A7A5C *)(base + 0x320);
-        Tail_801A7A5C *vv = (Tail_801A7A5C *)(base + 0x32C);
+        PointerStateCopy *u = (PointerStateCopy *)(base + 0x320);
+        PointerStateCopy *vv = (PointerStateCopy *)(base + 0x32C);
         vv->x = u->x;
         vv->y = u->y;
         vv->a = u->a;
