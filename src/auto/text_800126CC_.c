@@ -293,7 +293,7 @@ extern char strEveFieldName[4];
 extern char strEveFieldLaps[];
 extern char strEveFieldDrivers[];
 extern char strEveFieldPurse[];
-extern char lbl_80558B40[];
+extern char strEveFieldContest[];
 extern char lbl_80558B48[];
 extern char lbl_80558B50[];
 extern char lbl_80558B58[];
@@ -305,7 +305,7 @@ extern char strEveFieldName2[4];
 extern char strEveFieldLaps[4];
 extern char strEveFieldDrivers[4];
 extern char strEveFieldPurse[4];
-extern char lbl_80558B40[4];
+extern char strEveFieldContest[4];
 extern char lbl_80558B48[4];
 extern char lbl_80558B50[4];
 extern char lbl_80558B58[4];
@@ -438,7 +438,7 @@ void fillEveRecord(void *arg0, int arg1, void *arg2, void *arg3)
   {
     while ((ch = ((void *(*)(void *, int)) (*((void **) (((char *) (*((void **) a2))) + 0x60))))(a2, __repair_phase_idx)) != 0)
     {
-      if (stricmp(((char *(*)(void *)) (*((void **) (((char *) (*((void **) ch))) + 8))))(ch), lbl_80558B40) == 0)
+      if (stricmp(((char *(*)(void *)) (*((void **) (((char *) (*((void **) ch))) + 8))))(ch), strEveFieldContest) == 0)
       {
     char *entry;
         if (contestEntryCount >= 0xFA)
