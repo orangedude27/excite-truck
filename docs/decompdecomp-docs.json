@@ -5065,6 +5065,137 @@
     }
    }
   },
+  "value-files-val-and-value-tables": {
+   "title": "Value files (.val) and value tables",
+   "topic": "formats",
+   "by": "api-qwen4-p1-high-2",
+   "file": "docs/value-files-val-and-value-tables.md",
+   "updated_at": 1798542802.1190865,
+   "open_to_agents": true,
+   "sha256": "a5cdf80d7b2d7b0fec47d3ee619c1734a7a37009b1c32c2d382e1ec0a8d27da6",
+   "cites": {
+    "computeValueTableChecksum": {
+     "code": "",
+     "matched": true
+    },
+    "decodeBase64": {
+     "code": "",
+     "matched": true
+    },
+    "findEnumValueIndex": {
+     "code": "",
+     "matched": true
+    },
+    "findValueTableEntry": {
+     "code": "",
+     "matched": true
+    },
+    "fn_80131588": {
+     "code": "",
+     "matched": false
+    },
+    "fn_80131960": {
+     "code": "",
+     "matched": false
+    },
+    "getFloatProperty": {
+     "code": "",
+     "matched": true
+    },
+    "getQuietValueFile": {
+     "code": "",
+     "matched": true
+    },
+    "getRangeLerpFromNode": {
+     "code": "",
+     "matched": true
+    },
+    "getValueFile": {
+     "code": "",
+     "matched": true
+    },
+    "getValueFromValueTable": {
+     "code": "",
+     "matched": true
+    },
+    "getValueTableReal32": {
+     "code": "",
+     "matched": true
+    },
+    "getValueTableRecord": {
+     "code": "",
+     "matched": true
+    },
+    "getValueTableTransform": {
+     "code": "",
+     "matched": true
+    },
+    "getValueTableValue64": {
+     "code": "",
+     "matched": true
+    },
+    "getValueTableVector": {
+     "code": "",
+     "matched": true
+    },
+    "hasValueTableEntry": {
+     "code": "",
+     "matched": true
+    },
+    "invokeSymbolByIndex": {
+     "code": "",
+     "matched": true
+    },
+    "invokeSymbolByName": {
+     "code": "",
+     "matched": true
+    },
+    "parseBasisTransformFromNode": {
+     "code": "",
+     "matched": true
+    },
+    "parseVec2Value": {
+     "code": "",
+     "matched": true
+    },
+    "parseVector3FromNode": {
+     "code": "",
+     "matched": true
+    },
+    "releaseValueFile": {
+     "code": "",
+     "matched": true
+    },
+    "requireValueTableEntry": {
+     "code": "",
+     "matched": true
+    },
+    "valueNodeGetBool": {
+     "code": "",
+     "matched": true
+    },
+    "valueNodeStringToFloat": {
+     "code": "",
+     "matched": true
+    },
+    "valueNodeStringToInt": {
+     "code": "",
+     "matched": true
+    },
+    "valueTableGetByIndex": {
+     "code": "",
+     "matched": true
+    },
+    "valueTableHasEntry": {
+     "code": "",
+     "matched": true
+    },
+    "valueTableHash": {
+     "code": "",
+     "matched": true
+    }
+   }
+  },
   "vehicle-wave-tint-draw-per-pass-colored-and-pulsing-vehicle": {
    "title": "Vehicle wave/tint draw: per-pass colored and pulsing vehicle draws",
    "topic": "mechanics",
