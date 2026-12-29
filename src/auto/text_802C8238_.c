@@ -2,12 +2,12 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern void fn_8000D838(void *);
-__declspec(section ".sdata") extern unsigned char lbl_8055FC18;
+__declspec(section ".sdata") extern unsigned char sDtorRecord_8055FC18;
 extern char gDisplayEntryPool[];
 #pragma push
 #pragma scheduling 603
 /* Static initialiser of the model-display unit: register its static-destructor
- * record (the record at lbl_8055FC18, tagged 0x31 and pushed on the chain head by
+ * record (the record at sDtorRecord_8055FC18, tagged 0x31 and pushed on the chain head by
  * fn_8000D838), then clear the display-entry pool and the per-model instance,
  * display-entry and name-override pools.  The static arrays below are what place
  * those pools at their original .bss offsets. */
@@ -18,7 +18,7 @@ void initModelDisplayStatics(void) {
     static int gModelInstances_local[3];
     static int gModelDisplayEntryPool_local[3];
     static int gModelNameOverrideTable_local[3];
-    fn_8000D838(&lbl_8055FC18);
+    fn_8000D838(&sDtorRecord_8055FC18);
     gDisplayEntryPool_local[0] = 0;
     gDisplayEntryPool_local[2] = 0;
     gDisplayEntryPool_local[1] = 0;
