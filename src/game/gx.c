@@ -1736,7 +1736,7 @@ void gxApplyCullMode(int cullMode) {
 }
 
 #pragma use_lmw_stmw on
-/* Write the 18-byte header for the tile-capture file opened by fn_802D09E8:
+/* Write the 18-byte header for the tile-capture file opened by processTileCapture:
    format byte 2, then big-endian 16-bit width and height (the per-word byte
    swaps turn the little-endian stores into big-endian), and a 0x18 tag at
    offset 16. */
@@ -1759,12 +1759,12 @@ void writeCaptureHeader(int fileHandle, short width, short height) {
     { unsigned char t = header[14]; header[14] = header[15]; header[15] = t; }
     File_writeExact(fileHandle, header, sizeof(header));
 }
-/* No-op hook in the tiled movie renderer (fn_802D09E8): called when its tile
+/* No-op hook in the tiled movie renderer (processTileCapture): called when its tile
    counter has been reset to -1 (movie playback stopped); nothing to clean up. */
 /* No-op hook in the tiled movie renderer: called when its tile counter has been reset to -1 (movie playback stopped); nothing to clean up. */ void movieRenderNoopHook(void) {
 }
 
-void fn_802D09E8(void) {
+void processTileCapture(void) {
     char *base = gxMessageStrings;
     int temp_r0, div, rem, val;
     union { double d; unsigned int w[2]; } cvt;
@@ -1849,7 +1849,7 @@ extern void GXSetDispCopySrc(int, int, int, int);
 extern void GXSetDispCopyDst(unsigned short, unsigned short);
 extern void GXSetCopyFilter(unsigned char, unsigned char *, unsigned char, unsigned char *);
 extern void GXCopyDisp(void *, int);
-extern void fn_802D09E8(void);
+extern void processTileCapture(void);
 extern void gxMarkAllStateDirty(void);
 void copyEfbToFramebuffer(void) {
     extern int gBlackFrameCountdown, gViFrameCount;
@@ -1864,7 +1864,7 @@ void copyEfbToFramebuffer(void) {
     gViFrameCount = temp_r30;
     GXSetZMode(1, 3, 1);
     GXSetColorUpdate(1);
-    fn_802D09E8();
+    processTileCapture();
     GXSetColorUpdate(lbl_8055D0C4);
     lbl_8055FD74 |= 1;
     GXSetZMode(1, 7, 1);
