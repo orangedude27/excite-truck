@@ -1149,7 +1149,7 @@ void buildCameraBasis(float *);
 char *GetRacerEntry(int);
 float PSVECSquareDistance(void *, void *);
 void fn_802DCAE4(int, float *, float);
-void fn_802DC8B4(void);
+void flushLightBatch(void);
 void DrawList_RestoreNormalMode(void);
 void disableCpuLighting(void);
 
@@ -1639,7 +1639,7 @@ extern "C" void drawTreeVolumes(void)
       }
     }
 
-    fn_802DC8B4();
+    flushLightBatch();
     DrawList_RestoreNormalMode();
     groups = entry->data->secondPass;
     instances = entry->data->instances;
@@ -1698,7 +1698,7 @@ extern "C" void drawTreeVolumes(void)
         }
       }
 
-      fn_802DC8B4();
+      flushLightBatch();
       DrawList_RestoreNormalMode();
     }
   }

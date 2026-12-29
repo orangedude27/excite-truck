@@ -776,9 +776,7 @@ extern "C" void fn_802DC71C(int arg0, int arg1) {
     int useAlt;
     void **base;
     void *tex1;
-    int texFlag;
-    void *info;
-    
+    int wrapS;
     cpulightResetGxCache();
     lbl_8055FEB4 = 0;
     bindTextureSlotToUnit(arg1, 1);
@@ -786,11 +784,9 @@ extern "C" void fn_802DC71C(int arg0, int arg1) {
     base = gCpuLightTextures;
     tex1 = base[1];
     useAlt = *((unsigned char *)tex1 + 0xCC);
-    info = ((void *(*)(int))cpuLightLookupIdentityStub)(arg0);
-    texFlag = *((unsigned char *)info + 8);
-    *(bool *)&lbl_8055FEBB = (texFlag == 0x1D);
-    texFlag = GXGetTexObjWrapS((unsigned char *)base[0] + 0x24);
-    *(bool *)&lbl_8055FEB9 = (texFlag == 0x200);
+    *(bool *)&lbl_8055FEBB = (*((unsigned char *)((void *(*)(int))cpuLightLookupIdentityStub)(arg0) + 8) == 0x1D);
+    wrapS = GXGetTexObjWrapS((unsigned char *)base[0] + 0x24);
+    *(bool *)&lbl_8055FEB9 = (wrapS == 0x200);
     GXLoadTexObj((unsigned char *)base[0] + 0x24, 0);
     GXLoadTexObj((unsigned char *)tex1 + 0x24, 1);
     if (useAlt != 0) GXLoadTexObj((unsigned char *)tex1 + 0x78, 2);
@@ -818,7 +814,7 @@ extern "C" void fn_802DC71C(int arg0, int arg1) {
 #pragma cplusplus off
 #pragma push
 #pragma processor 750
-void fn_802DC8B4(void)
+void flushLightBatch(void)
 {
 int __repair_literal;
 
