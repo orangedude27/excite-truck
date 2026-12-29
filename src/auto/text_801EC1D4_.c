@@ -239,17 +239,22 @@ struct Property {
     virtual Vec3 getVector(char *);
 };
 extern "C" {
-static inline void *fn_801EC59C_parent_get(void *parent, int index) {
+/* Thunks onto the car part property objects: Parent::get(index) returns a child
+ * part, Property::getVector(label) reads one of its named 3-float vectors. */
+static inline void *getPartChild(void *parent, int index) {
     return ((Parent *)parent)->get(index);
 }
-static inline void fn_801EC59C_property_get(void *out, void *property, char *label) {
+static inline void setVectorFromProperty(void *out, void *property, char *label) {
     *(Vec3 *)out = ((Property *)property)->getVector(label);
 }
-static inline Vec3 fn_801EC59C_getv(void *property, char *label) {
+static inline Vec3 getPropertyVector(void *property, char *label) {
     return ((Property *)property)->getVector(label);
 }
 }
 #pragma cplusplus reset
+/* Builds the slope record (+0x00 value, +0x04/+0x0C polynomial slopes,
+ * +0x08/+0x10 intercepts) for one car part from the "top"/"bottom" vectors of
+ * the part returned by Parent::get(index); zeroes it when the part is absent. */
 void setupSlopeFromPoints(void *out, void *parent, int index, int value, float scale, float bias) {
     extern char lbl_8055AFDC, lbl_8055AFE4;
     extern float lbl_80562E8C;
@@ -262,12 +267,12 @@ void setupSlopeFromPoints(void *out, void *parent, int index, int value, float s
     float temp5;
 
     *(volatile int *)out = value;
-    result = fn_801EC59C_parent_get(parent, index);
+    result = getPartChild(parent, index);
     if (result != 0) {
         float temp;
         float temp6;
-        first = fn_801EC59C_getv(result, &lbl_8055AFDC);
-        second = fn_801EC59C_getv(result, &lbl_8055AFE4);
+        first = getPropertyVector(result, &lbl_8055AFDC);
+        second = getPropertyVector(result, &lbl_8055AFE4);
         temp6 = first.f.x * scale - bias;
         temp = temp6;
         first.f.x = temp;
