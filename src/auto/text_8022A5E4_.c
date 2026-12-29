@@ -247,23 +247,29 @@ extern int __rlwimi(int, int, int, int, int);
     return -1;
 }
 #pragma scheduling invalid_target
-void UIStyle_release(int arg0) {
-    unsigned long offset;
-    unsigned char *entry;
+/**
+ * Release the UI text style record at styleIndex: drop the resources it owns
+ * (bitmap font, font block, stamp, image art and two art sets), then reset the
+ * record's fields to the default style template (gUIStyleDefaultRecord) and
+ * clear the active flag. Counterpart of UIStyle_allocate/UIStyle_initRecord.
+ */
+void UIStyle_release(int styleIndex) {
+    unsigned long byteOffset;
+    unsigned char *record;
     struct Record74 *dst;
     const struct Record74 *src;
 
-    offset = arg0 * 0x74;
-    entry = (unsigned char *)gUIStyleRecords + offset;
-    if (*(void **)(entry + 4) != 0) destroyBitmapFont(*(void **)(entry + 4));
-    if (*(void **)(entry + 8) != 0) releaseFontBlock(*(void **)(entry + 8));
-    if (*(void **)(entry + 0x64) != 0) releaseStamp(*(void **)(entry + 0x64));
-    if (*(void **)(entry + 0x68) != 0) releaseImageArt(*(void **)(entry + 0x68));
-    if (*(void **)(entry + 0x6c) != 0) releaseArtSet(*(void **)(entry + 0x6c));
-    if (*(void **)(entry + 0x70) != 0) releaseArtSet(*(void **)(entry + 0x70));
+    byteOffset = styleIndex * 0x74;
+    record = (unsigned char *)gUIStyleRecords + byteOffset;
+    if (*(void **)(record + 4) != 0) destroyBitmapFont(*(void **)(record + 4));
+    if (*(void **)(record + 8) != 0) releaseFontBlock(*(void **)(record + 8));
+    if (*(void **)(record + 0x64) != 0) releaseStamp(*(void **)(record + 0x64));
+    if (*(void **)(record + 0x68) != 0) releaseImageArt(*(void **)(record + 0x68));
+    if (*(void **)(record + 0x6c) != 0) releaseArtSet(*(void **)(record + 0x6c));
+    if (*(void **)(record + 0x70) != 0) releaseArtSet(*(void **)(record + 0x70));
 
-    entry[0] = gUIStyleDefaultRecord[0];
-    dst = (struct Record74 *)(gUIStyleRecords + arg0 * 0x74);
+    record[0] = gUIStyleDefaultRecord[0];
+    dst = (struct Record74 *)(gUIStyleRecords + styleIndex * 0x74);
     src = (const struct Record74 *)gUIStyleDefaultRecord;
     dst->w4 = src->w4;
     dst->w8 = src->w8;
@@ -293,7 +299,7 @@ void UIStyle_release(int arg0) {
     dst->w68 = src->w68;
     dst->w6C = src->w6C;
     dst->w70 = src->w70;
-    entry[0] = 0;
+    record[0] = 0;
 }
 #pragma scheduling reset
 extern void *UIStyle_get();   /* the 0x74-byte style record for the given index (gUIStyleRecords + index * 0x74) */
