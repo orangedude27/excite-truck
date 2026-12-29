@@ -595,8 +595,11 @@ void *__ct__Q46nw4hbm3snd6detail9AxManagerFv(void *arg0)
   ((LLTmp *) (p + 0x14))->next = &((LLTmp *) (p + 0x14))->next;
   ((LLTmp *) (p + 0x14))->prev = &((LLTmp *) (p + 0x14))->next;
   ((LLTmp *) (p + 0x20))->a = 0;
-  ((LLTmp *) (p + 0x20))->next = &((LLTmp *) (p + 0x20))->next;
-  ((LLTmp *) (p + 0x20))->prev = &((LLTmp *) (p + 0x20))->next;
+  {
+    void **q = (void **) (p + 0x24);
+    q[0] = q;
+    q[1] = q;
+  }
   fn_8002F53C(p + 0x2C, &__ct__Q46nw4hbm3snd6detail7AxVoiceFv, &__dt__Q46nw4hbm3snd6detail7AxVoiceFv, 0x1B0, 0x40);
   p[0x6C30] = 0;
   p[0x6C31] = 1;
@@ -616,16 +619,8 @@ void *__ct__Q46nw4hbm3snd6detail9AxManagerFv(void *arg0)
   *((int *) (p + 0x6C60)) = 0;
   *((int *) (p + 0x6C64)) = 0;
   *((int *) (p + 0x6C68)) = -1;
-  *((float *) (p + 0x6C6C)) = 0.0f;
-  *((float *) (p + 0x6C70)) = 0.0f;
-  *((int *) (p + 0x6C74)) = 0;
-  *((int *) (p + 0x6C78)) = 0;
-  FillTmp((ElemTmp *) (p + 0x6C9C), (ElemTmp *) (p + 0x6C7C), 0.0f);
-  *((float *) (p + 0x6C9C)) = 0.0f;
-  *((float *) (p + 0x6CA0)) = 0.0f;
-  *((int *) (p + 0x6CA4)) = 0;
-  *((int *) (p + 0x6CA8)) = 0;
-  FillTmp((ElemTmp *) (p + 0x6CCC), (ElemTmp *) (p + 0x6CAC), 0.0f);
+  FillTmp((ElemTmp *) (p + 0x6C9C), (ElemTmp *) (p + 0x6C6C), 0.0f);
+  FillTmp((ElemTmp *) (p + 0x6CCC), (ElemTmp *) (p + 0x6C9C), 0.0f);
   fn_8002F53C(p + 0x6CCC, &initLinkList, &__dt__Q36nw4hbm3snd18MemorySoundArchiveFv_800E2CB8, 0xC, 3);
   {
     *((int *) (p + 0x6C3C)) = 0;
@@ -874,8 +869,8 @@ extern "C" void TRKSetCCMask2(unsigned short);
 extern "C" void TRKSetCCMask3(unsigned short);
 extern "C" void Update__Q46nw4hbm3snd6detail9AxManagerFv(void *arg0)
 {
-  int status;
   unsigned char temp;
+  int status;
   unsigned char *temp2;
   status = DVDGetDriveStatus();
   if (status == 0)
@@ -894,7 +889,7 @@ extern "C" void Update__Q46nw4hbm3snd6detail9AxManagerFv(void *arg0)
       interruptState = OSDisableInterrupts();
       current = *((unsigned char **) (temp2 + 0x18));
       sentinel = ((unsigned char *) arg0) + 0x18;
-      while (current != sentinel)
+      while (sentinel != current)
       {
         node = current;
         current = *((unsigned char **) current);
@@ -920,18 +915,18 @@ extern "C" void Update__Q46nw4hbm3snd6detail9AxManagerFv(void *arg0)
   {
     struct { unsigned int irq; } irqState;
     unsigned int &interruptState = irqState.irq;
-    unsigned char *current;
     struct { unsigned char *sentinel; } sentinelHolder;
     unsigned char *&sentinel = sentinelHolder.sentinel;
     unsigned char *node;
     *(((unsigned char *) arg0) + 0x6C33) = 1;
     interruptState = OSDisableInterrupts();
-    current = *((unsigned char **) (((unsigned char *) arg0) + 0x18));
-    sentinel = ((unsigned char *) arg0) + 0x18;
-    while (current != sentinel)
+    temp2 = *((unsigned char **) (((unsigned char *) arg0) + 0x18));
+    sentinel = ((unsigned char *) arg0);
+    sentinel += 0x18;
+    while (temp2 != sentinel)
     {
-      node = current;
-      current = *((unsigned char **) current);
+      node = temp2;
+      temp2 = *((unsigned char **) temp2);
       if (node == 0)
       {
         Panic__Q26nw4hbm2dbFPCciPCce(lbl_803220C4, 0x23D, lbl_803220A0);
@@ -1254,19 +1249,35 @@ struct AxAutoInterruptLock {
 #pragma push
 #pragma scheduling on
 #pragma dont_inline off
-extern "C" void *AllocVoice__Q46nw4hbm3snd6detail9AxManagerFiiiPFPQ46nw4hbm3snd6detail7AxVoiceQ56nw4hbm3snd6detail7AxVoice14CallbackStatusPv_vPv(char *self, int count, int columns, int priority, void (*callback)(void *, int, void *), void *callbackArg) {
+extern "C" void *AllocVoice__Q46nw4hbm3snd6detail9AxManagerFiiiPFPQ46nw4hbm3snd6detail7AxVoiceQ56nw4hbm3snd6detail7AxVoice14CallbackStatusPv_vPv(void *selfPtr, int count, int columns, int priority, void (*callback)(void *, int, void *), void *callbackArg) {
+    struct LinkListNode {
+        LinkListNode *next;
+        LinkListNode *prev;
+    };
+    struct LinkListImpl {
+        int size;
+        LinkListNode node;
+    };
+    struct AxManager {
+        char pad0[0x14];
+        LinkListImpl mVoiceList;
+        LinkListImpl mFreeList;
+        char pad1[0x6C31 - 0x2C];
+        unsigned char mUpdateVoicePriorityFlag;
+    };
 
+    AxManager *self = (AxManager *)selfPtr;
+    AxAutoInterruptLock lock;
     int stolen;
     void *node;
     void *voice;
     void *oldVoice;
-    unsigned int interruptState = OSDisableInterrupts();
 
-    if (*(int *)((char *)self + 0x20) != 0) goto acquire_setup;
+    if (self->mFreeList.size != 0) goto acquire_setup;
     stolen = 0;
-    if (*(int *)((char *)self + 0x20) != 0) goto stolen_result;
-    if (*(int *)((char *)self + 0x14) == 0) Panic__Q26nw4hbm2dbFPCciPCce(lbl_80322124, 0x1F1, lbl_80322100);
-    node = *(void **)((char *)self + 0x18);
+    if (self->mFreeList.size != 0) goto stolen_result;
+    if (self->mVoiceList.size == 0) Panic__Q26nw4hbm2dbFPCciPCce(lbl_80322124, 0x1F1, lbl_80322100);
+    node = self->mVoiceList.node.next;
     if (node == 0) Panic__Q26nw4hbm2dbFPCciPCce(lbl_803220C4, (unsigned short)0x23D, lbl_803220A0);
     oldVoice = (char *)node - 0x1A8;
     if (!oldVoice) Panic__Q26nw4hbm2dbFPCciPCce(lbl_803220F4, 0x193, lbl_803220D0);
@@ -1283,43 +1294,44 @@ steal_voice:
     }
 stolen_result:
     if (!stolen) {
-        OSRestoreInterrupts(interruptState);
         return 0;
     }
 acquire_setup:
-    if (*(int *)((char *)self + 0x20) == 0) Panic__Q26nw4hbm2dbFPCciPCce(lbl_80322124, 0x1F1, lbl_80322100);
-    node = *(void **)((char *)self + 0x24);
+    if (self->mFreeList.size == 0) Panic__Q26nw4hbm2dbFPCciPCce(lbl_80322124, 0x1F1, lbl_80322100);
+    node = self->mFreeList.node.next;
     if (node == 0) Panic__Q26nw4hbm2dbFPCciPCce(lbl_803220C4, 0x23D, lbl_803220A0);
     voice = (char *)node - 0x1A8;
     if (voice == 0) Panic__Q26nw4hbm2dbFPCciPCce(lbl_803220F4, 0x193, lbl_803220D0);
     if (!Acquire__Q46nw4hbm3snd6detail7AxVoiceFiiiPFPQ46nw4hbm3snd6detail7AxVoiceQ56nw4hbm3snd6detail7AxVoice14CallbackStatusPv_vPv(voice, count, columns, priority, callback, callbackArg)) {
         Warning__Q26nw4hbm2dbFPCciPCce(sndAxManagerCppName, 0x1F1, lbl_80321FC8);
-        OSRestoreInterrupts(interruptState);
         return 0;
     }
     *(unsigned int *)((char *)voice + 0x124) = (unsigned char)priority;
-    columns = (int)OSDisableInterrupts();
-    if (!voice) Panic__Q26nw4hbm2dbFPCciPCce(lbl_80322154, 0x233, lbl_80322130);
-    register void *link = (char *)voice + 0x1A8;
-    void *sentinel = (char *)self + 0x18;
-    Erase__Q46nw4hbm2ut6detail12LinkListImplFPQ36nw4hbm2ut12LinkListNode((char *)sentinel + 8, link);
-    node = *(void **)((char *)self + 0x18);
-    while (node != sentinel) {
-        if (!node) Panic__Q26nw4hbm2dbFPCciPCce(lbl_803220C4, 0x23D, lbl_803220A0);
-        if (*(int *)((char *)node - 0x84) > *(int *)((char *)voice + 0x124)) break;
-        node = *(void **)node;
+    {
+        AxAutoInterruptLock innerLock;
+        if (!voice) Panic__Q26nw4hbm2dbFPCciPCce(lbl_80322154, 0x233, lbl_80322130);
+        LinkListNode *link = (LinkListNode *)((char *)voice + 0x1A8);
+        Erase__Q46nw4hbm2ut6detail12LinkListImplFPQ36nw4hbm2ut12LinkListNode(&self->mFreeList, link);
+        struct Iter { LinkListNode *p; };
+        Iter it = { self->mVoiceList.node.next };
+        LinkListNode *end = &self->mVoiceList.node;
+        while (it.p != end) {
+            if (!it.p) Panic__Q26nw4hbm2dbFPCciPCce(lbl_803220C4, 0x23D, lbl_803220A0);
+            if (*(int *)((char *)it.p - 0x84) > *(int *)((char *)voice + 0x124)) break;
+            it.p = it.p->next;
+        }
+        if (voice == 0) Panic__Q26nw4hbm2dbFPCciPCce(lbl_80322154, 0x233, lbl_80322130);
+        void *iterator = it.p;
+        Insert__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12LinkListImpl8IteratorPQ36nw4hbm2ut12LinkListNode(&self->mVoiceList, &iterator, link);
     }
-    if (voice == 0) Panic__Q26nw4hbm2dbFPCciPCce(lbl_80322154, 0x233, lbl_80322130);
-    void *iterator = node;
-    Insert__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12LinkListImpl8IteratorPQ36nw4hbm2ut12LinkListNode((char *)self + 0x14, &iterator, link);
-    OSRestoreInterrupts(columns);
-    if (*((unsigned char *)self + 0x6C31) != 0) {
-        node = *(void **)(self += 0x18);
-        while (node != (void *)self) {
-            if (node == 0) Panic__Q26nw4hbm2dbFPCciPCce(lbl_803220C4, 0x23D, lbl_803220A0);
-            if (*(int *)((char *)node - 0x84) != 0xFF) {
-                if (!node) Panic__Q26nw4hbm2dbFPCciPCce(lbl_803220C4, 0x23D, lbl_803220A0);
-                void *entryVoice = (char *)node - 0x1A8;
+    if (self->mUpdateVoicePriorityFlag != 0) {
+        struct Iter { LinkListNode *p; };
+        Iter it = { self->mVoiceList.node.next };
+        while (it.p != &self->mVoiceList.node) {
+            if (it.p == 0) Panic__Q26nw4hbm2dbFPCciPCce(lbl_803220C4, 0x23D, lbl_803220A0);
+            if (*(int *)((char *)it.p - 0x84) != 0xFF) {
+                if (!it.p) Panic__Q26nw4hbm2dbFPCciPCce(lbl_803220C4, 0x23D, lbl_803220A0);
+                void *entryVoice = (char *)it.p - 0x1A8;
                 int row = 0;
                 char *rowData = (char *)entryVoice;
                 while (row < *(int *)((char *)entryVoice + 0x104)) {
@@ -1328,17 +1340,16 @@ acquire_setup:
                     while (column < *(int *)((char *)entryVoice + 0x108)) {
                         void *input = *(void **)(buffer + 0xC);
                         if (input) TRKProcessInput(input, 0x10);
-                        column += 1;
                         buffer += 4;
+                        column += 1;
                     }
-                    row++;
                     rowData += 0x10;
+                    row++;
                 }
             }
-            node = *(void **)node;
+            it.p = it.p->next;
         }
     }
-    OSRestoreInterrupts(interruptState);
     return voice;
 }
 #pragma pop
@@ -1377,27 +1388,26 @@ extern "C" void ChangeVoicePriority__Q46nw4hbm3snd6detail9AxManagerFPQ46nw4hbm3s
     char pad1[8];
     void *head;
     char pad2[0x6c31 - 0x1c];
-    unsigned char flag;
+    char flag;
   };
-  register void *self = arg0;
-  register void *voice = arg1;
+  Mgr *m = (Mgr *) arg0;
   void *it1;
   void *it2;
-  register unsigned int outerLevel = OSDisableInterrupts();
-  register unsigned int level = OSDisableInterrupts();
-  if (voice == 0)
+  unsigned int outerLevel = OSDisableInterrupts();
+  unsigned int level = OSDisableInterrupts();
+  if (arg1 == 0)
   {
     Panic__Q26nw4hbm2dbFPCciPCce(lbl_80322154, 0x233, lbl_80322130);
   }
-  register void *link = ((char *) voice) + 0x1A8;
-  Erase__Q46nw4hbm2ut6detail12LinkListImplFPQ36nw4hbm2ut12LinkListNode(((char *) self) + 0x14, link);
-  void *end = ((char *) self) + 0x24;
-  if (voice == 0)
+  void *link = ((char *) arg1) + 0x1A8;
+  Erase__Q46nw4hbm2ut6detail12LinkListImplFPQ36nw4hbm2ut12LinkListNode(m->activeList, link);
+  void *end = ((char *) arg0) + 0x24;
+  if (arg1 == 0)
   {
     Panic__Q26nw4hbm2dbFPCciPCce(lbl_80322154, (short) 0x233, lbl_80322130);
   }
   it1 = end;
-  Insert__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12LinkListImpl8IteratorPQ36nw4hbm2ut12LinkListNode(((char *) self) + 0x20, &it1, link);
+  Insert__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12LinkListImpl8IteratorPQ36nw4hbm2ut12LinkListNode(((char *) arg0) + 0x20, &it1, link);
   OSRestoreInterrupts(level);
   level = OSDisableInterrupts();
   if (arg1 == 0)
@@ -1560,19 +1570,21 @@ extern "C" void UpdateAllVoices__Q46nw4hbm3snd6detail9AxManagerFv(void *manager)
 #pragma use_lmw_stmw reset
 extern "C" void AxCallbackFunc__Q46nw4hbm3snd6detail9AxManagerFv(void)
 {
+  struct { void *node; } cursor;
+  void *&node = cursor.node;
   if (((signed char) lbl_8055DE18) == 0)
   {
     __ct__Q46nw4hbm3snd6detail9AxManagerFv(&lbl_80407F6C);
     __register_global_object(&lbl_80407F6C, (void *) deleteEmissionManager, &lbl_80407F60);
     lbl_8055DE18 = 1;
   }
-  register void *node = *((void **) (lbl_80407F6C + 0xC));
-  register char *base = lbl_80407F6C;
+  node = *((void **) (lbl_80407F6C + 0xC));
+  char *base = lbl_80407F6C;
   goto loop_cond;
   do
   {
     void *current = node;
-    node = *((void **) current);
+    node = *((void **) node);
     if (current == 0)
     {
       Panic__Q26nw4hbm2dbFPCciPCce(lbl_80322034, 0x23D, lbl_80322010);
@@ -1586,7 +1598,7 @@ loop_cond:
       lbl_8055DE18 = 1;
     }
   }
-  while (((void *) (base + 0xC)) != node);
+  while (node != ((void *) (base + 0xC)));
   if (((signed char) lbl_8055DE18) == 0)
   {
     __ct__Q46nw4hbm3snd6detail9AxManagerFv(base);
