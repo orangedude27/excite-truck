@@ -61,7 +61,6 @@ typedef struct RoadObjectPool {
     int capacity;  /* 0x08: total record capacity */
     int itemArray; /* 0x0C: the array itself (cookie at itemArray - 0x10) */
 } RoadObjectPool;
-#define gRoadObjectPool lbl_8055FA78
 /* One record of the "roadobject[]" pool (0x54 bytes): a racing-line road piece.
  * buildFallbackRoadObjectList (XLAddRacingLines) builds the pool, fn_802BA010 hands the records
  * out in order and links each into the texture entry's list at +0xC through the
