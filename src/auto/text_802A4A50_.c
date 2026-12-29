@@ -1512,11 +1512,15 @@ extern float lbl_80564850, lbl_8056485C, lbl_80564860, lbl_80564890, lbl_805648B
 #pragma push
 #pragma optimization_level 4
 #pragma processor 750
-void updateRainDepthRange(void *arg0) {
-    f32 sp14;
-    f32 sp10;
-    s32 spC;
-    f32 sp8;
+/** Set a rain object's camera-derived depth/scale fields: +0x14 = tan(fov/2)
+ *  lateral spread, +0x18 = near plane + 1 (nearest drop depth), +0x1C = the far
+ *  drop depth (larger root of a quadratic built from the near/far planes, the
+ *  viewport right edge and tan(fov/2)), so generated drops stay in the frustum. */
+void updateRainDepthRange(void *rain) {
+    f32 viewLeft;
+    f32 viewTop;
+    s32 viewRight;
+    f32 viewBottom;
     f32 halfFov;
     f32 nearPlane;
     f32 farPlane;
@@ -1526,24 +1530,24 @@ void updateRainDepthRange(void *arg0) {
     f32 b;
     f32 c;
     f32 disc;
-    s32 *id = (s32 *)((u8 *)arg0 + 0x10);
+    s32 *playerId = (s32 *)((u8 *)rain + 0x10);
     f32 temp;
 
-    halfFov = getPlayerProgress(*id) * 0.5f;
-    nearPlane = getPlayerNearPlane(*id);
-    farPlane = getPlayerFarPlane(*id);
-    getPlayerViewportRect(&sp14, &sp10, &spC, &sp8, *id);
+    halfFov = getPlayerProgress(*playerId) * 0.5f;
+    nearPlane = getPlayerNearPlane(*playerId);
+    farPlane = getPlayerFarPlane(*playerId);
+    getPlayerViewportRect(&viewLeft, &viewTop, &viewRight, &viewBottom, *playerId);
 
     tanHalfFov = (f32)__ieee754_tan(halfFov);
-    *((f32 *)((u8 *)arg0 + 0x14)) = tanHalfFov;
+    *((f32 *)((u8 *)rain + 0x14)) = tanHalfFov;
 
     b = (-0.5f * (sum = farPlane + nearPlane)) - ((2.0f * farPlane) * nearPlane);
     c = (nearPlane * (farPlane / 8.0f)) -
-        ((0.015f * ((f32)spC * (4.0f * nearPlane))) * (farPlane - nearPlane) / (2.0f * tanHalfFov));
-    *((f32 *)((u8 *)arg0 + 0x18)) = 1.0f + nearPlane;
+        ((0.015f * ((f32)viewRight * (4.0f * nearPlane))) * (farPlane - nearPlane) / (2.0f * tanHalfFov));
+    *((f32 *)((u8 *)rain + 0x18)) = 1.0f + nearPlane;
     temp = b * b;
     disc = temp - ((4.0f * sum) * c);
-    *((f32 *)((u8 *)arg0 + 0x1C)) =
+    *((f32 *)((u8 *)rain + 0x1C)) =
         (f32)(((-b) + (f32)mslSqrt(disc)) / (2.0f * sum));
 }
 #pragma pop
