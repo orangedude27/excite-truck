@@ -783,30 +783,30 @@ void StackAlloc_applyCurrent(void *record) {
  * entry, then apply the resulting record.  Called through the mrmodel.c thunk
  * applyViewBasisToRenderState, which tail-forwards the caller's transform pointer. */
 void queueViewBasisRecord(const float *basis) {
-    float sp[12];
-    float s1;
-    float pos;
-    float temp;
+    float scaledBasis[12];
+    float scaled;
+    float scale;
+    float tmp;
     do {
-    temp = basis[0];
-    pos = 10.0f;
-    sp[0] = temp * pos;
-    s1 = basis[1] * pos;
-    sp[1] = s1;
-    s1 = basis[2] * pos;
-    sp[2] = s1;
-    temp = -10.0f;
-    sp[3] = basis[0] * temp;
-    sp[4] = basis[1] * temp;
-    sp[5] = basis[2] * temp;
-    sp[6] = basis[3] * pos;
-    sp[7] = basis[4] * pos;
-    sp[8] = basis[5] * pos;
-    sp[9] = basis[3] * temp;
-    sp[10] = basis[4] * temp;
-    sp[11] = basis[5] * temp;
+    tmp = basis[0];
+    scale = 10.0f;
+    scaledBasis[0] = tmp * scale;
+    scaled = basis[1] * scale;
+    scaledBasis[1] = scaled;
+    scaled = basis[2] * scale;
+    scaledBasis[2] = scaled;
+    tmp = -10.0f;
+    scaledBasis[3] = basis[0] * tmp;
+    scaledBasis[4] = basis[1] * tmp;
+    scaledBasis[5] = basis[2] * tmp;
+    scaledBasis[6] = basis[3] * scale;
+    scaledBasis[7] = basis[4] * scale;
+    scaledBasis[8] = basis[5] * scale;
+    scaledBasis[9] = basis[3] * tmp;
+    scaledBasis[10] = basis[4] * tmp;
+    scaledBasis[11] = basis[5] * tmp;
     } while (0);
-    StackAlloc_applyCurrent(StackAlloc_queueVec3(0x4C, sp, 4));
+    StackAlloc_applyCurrent(StackAlloc_queueVec3(0x4C, scaledBasis, 4));
 }
 
 /* Set the initialized flag of the global BoneHandleAlloc stack allocator. */
