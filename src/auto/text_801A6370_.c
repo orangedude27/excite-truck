@@ -15,20 +15,13 @@
 // lease is held.
 
 // OPEN ITEMS (once function tools work):
-// - ticksToSeconds (lease 71f68be47e512c1c445930be): in-file source is the
-//   bias-above-union variant, rev bcf5962e27109ce6244d, UNSCORED. Score it vs
-//   the 89-point/13-insn baseline (historical best 200 on the pre-bcf5962 rev);
-//   if regressed, move `double bias` below the two union writes, then release
-//   with notes. Diff evidence:
-//   .decomp/diagnostics/m2c-screen/functions/2149213072/comparison.json
-//   (fn_801A6390, 62.9%): target does `subf r0, r4, r3; xoris r3, r0, 0x8000`
-//   (not reusing r3), hoists `lfd f2, lbl_80562420@sda21` above `lis r0,
-//   0x4330`, and puts `lfs f0, lbl_8056241C@sda21` between the two stw. The
-//   plain form `return secondsPerTick * (float)(nowTick - startTick);` compiles
-//   to the target's exact idiom (no frsp); only bias pooling (@8@sda21 vs
-//   extern) and scheduler order differ. Do NOT blind-edit this open function
-//   (edit_file does not guard-match it; file_status "still to do X (N insns)"
-//   is the FUNCTION SIZE, not diff feedback).
+// - ticksToSeconds (0x801A6370): DONE — the in-file bias-below-union variant is
+//   a VERIFIED byte-identical match (edit_file guard re-verified). Claim
+//   c0954cf8951fa5606f790980 is still open; release_function is broken, so
+//   let the lease expire (it blocks claim_readable until then). The old
+//   89-point scheduler-order residual is gone; do NOT touch the bias
+//   placement or the extern intToDoubleMagic form again (matching notes in
+//   the function's comment explain why each is load-bearing).
 // - getDriverSteeringValue (0x80181498), updateCatchupStatus (0x8013B950) and
 //   checkTruckWallContact (0x801A5C4C): source-readable via guarded edits,
 //   matches kept, but readable flags never recorded — when tools work:
