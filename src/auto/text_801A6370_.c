@@ -22,6 +22,15 @@
 // follow-ups, all blocked on the harness bug.
 
 // OPEN ITEMS (once function tools work):
+// - 2026-06-28 session: initGameMenuDefaults readability finished as far as the bug
+//   allows (lbl_8055D328/C -> sGameMenuDefaultFlagA/B, comment cleaned). Tidy files
+//   text_8016B6DC_ (unlinked: full tidy incl. InitObj field names + registerDtorRecord
+//   alias), text_8017B0A8_, text_80181854_, text_8018FACC_ (already tidy),
+//   text_80198EAC_, text_801A75AC_, text_801A937C_: placeholder globals renamed via
+//   rename_symbol (works on LINKED units; edit_file does NOT — its whole-game-link
+//   guard fails on the pre-existing text_80039424.o multiply-defined errors). Linked
+//   units therefore keep duplicate extern blocks / stale comment wording; fix when
+//   the dump units are trimmed or the link guard stops running whole-game.
 // - 2026-06-27b session: the ticksToSeconds lease EXPIRED by itself (no release
 //   needed — just wait out expires_at, then claim_readable serves the next one).
 //   Claimed initGameMenuDefaults (fn_80005364, src/game/game_menu_init.c) and made
