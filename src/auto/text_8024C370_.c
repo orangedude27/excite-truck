@@ -4,7 +4,7 @@
 extern int fn_8024CC54(void *, void *, int);
 extern unsigned int runProfileSelectMenu(void);
 extern signed char gProfileDialogOpen;
-int fn_8024CEF0(void);
+int confirmProfileOverwrite(void);
 extern int selectIdentSlot(int);
 extern void clearIdentSlots(void);
 extern char *getIdentName(int); /* per-slot display name, 0x12 bytes */
@@ -623,7 +623,7 @@ extern char lbl_80343FC4[];
 extern char lbl_80343FF0[];
 #pragma push
 #pragma opt_propagation off
-int fn_8024CEF0(void) {
+int confirmProfileOverwrite(void) {
     void *body;
     void *title;
     if (((int (*)(void))isIdentSlotEmpty)() != 0)
@@ -633,12 +633,12 @@ int fn_8024CEF0(void) {
     return ((int (*)(void *, void *, int))showConfirmBox)(title, body, 0);
 }
 #pragma pop
-/* "New profile" action: run the slot-select dialog with the overwrite prompt (fn_8024CEF0) and store the chosen slot in *selectedSlot (0 = cancelled). */ int pickNewProfileSlot(int *selectedSlot) {
+/* "New profile" action: run the slot-select dialog with the overwrite prompt (confirmProfileOverwrite) and store the chosen slot in *selectedSlot (0 = cancelled). */ int pickNewProfileSlot(int *selectedSlot) {
     /* "New profile" action of the player-select menu: run the slot-select
-     * dialog with the overwrite-confirmation prompt (fn_8024CEF0, "Do you
+     * dialog with the overwrite-confirmation prompt (confirmProfileOverwrite, "Do you
      * really want overwrite this profile?") and store the chosen slot in
      * *selectedSlot (0 = cancelled). */
-    fn_8024CC54(selectedSlot, fn_8024CEF0, 1);
+    fn_8024CC54(selectedSlot, confirmProfileOverwrite, 1);
 }
 #pragma pop
 /* Open the save-slot select dialog (no confirmation callback) for the "Use existing profile" action and write the chosen slot to *selectedSlot (0 = cancelled). */
