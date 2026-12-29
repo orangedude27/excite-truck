@@ -355,11 +355,11 @@ static inline void copyInputState(ControllerInputState *src, ControllerInputStat
         vv->c = u->c;
     }
 }
-/* Reset the input module's snapshot before a dialog opens: zero the pointer copy,
- * re-read and reset the four controller configs and the pointer (the original
- * calls updatePointerState twice), then copy the current controller rows and the
- * current pointer copy over the previous ones so the next poll sees no stale edge.
- * The ping-pong temporaries are what the original source's inline copy expanded to. */
+/** Reset the input snapshot before a dialog opens: clears the pointer copy, reloads
+ *  the four controller configs and the pointer state (the original calls
+ *  updatePointerState twice), then copies the current controller rows and the
+ *  current pointer copy over the previous ones so the next poll sees no stale edge.
+ *  The ping-pong temporaries are what the original source's inline copy expanded to. */
 void resetInputState(void)
 {
   float zero = 0.0f;
