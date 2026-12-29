@@ -7329,7 +7329,8 @@ void fn_800678DC(s32 chan, u8 *data)
     OSRestoreInterrupts(irqState);
 }
 
-// decodeInputReport3f: WPAD data processing
+/* Handler for HID input report 0x3F, the second of the two reports the extended DPD
+ * format sends: it fills accY, the remaining accZ bits and DPD objects 2 and 3. */
 void decodeInputReport3f(s32 chan, u8 *data)
 {
     typedef struct {
