@@ -255,7 +255,7 @@ void *buildInlineLayout(const LayoutDesc *desc) {
     entry = (LaytEntry *)(*(unsigned char **)(layout + 0x64)) + slot;
     entry->type = 0x21;              /* image */
     entry->mode = 6;
-    entry->x = slot;
+    entry->x = slot;               /* slot is 0 here: the background sits at the origin */
     entry->y = slot;
     entry->width = 0x280;
     entry->height = 0x1e0;
