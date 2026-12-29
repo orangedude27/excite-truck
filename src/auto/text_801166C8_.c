@@ -7568,8 +7568,6 @@ void fftApplyTwiddles(s32 arg0, volatile f32 *input, f32 *arg2)
   *((f32 *) (((u8 *) arg1) + temp_r3)) = temp_f2_4 * (temp_f6_8 - temp_f5_8);
 }
 
-#pragma pop
-#pragma scheduling off
 #pragma scheduling reset
 void fftApplyConjTwiddles(s32 n, void *arg1, void *arg2) {
     u8 *a = (u8 *)arg1;
