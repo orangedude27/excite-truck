@@ -4,7 +4,7 @@
 extern char sFmtPercentD[4];
 
 extern void getSavedMem1Region(u32* saveStart, u32* saveEnd);
-extern void fn_8004E538(s32 doloffset, u32 restartCode, void* regionStart,
+extern void __OSBootDolInternal(s32 doloffset, u32 restartCode, void* regionStart,
                         void* regionEnd, BOOL argsUseDefault, s32 argc,
                         char** argv);
 
@@ -33,6 +33,6 @@ void __OSBootDol(u32 doloffset, u32 restartCode, const char** argv) {
     for (i = 1; i < argvlen; i++)
         argvToPass[i] = (char*)argv[i - 1];
 
-    fn_8004E538(-1, restartCode, saveStart, saveEnd, FALSE, argvlen,
+    __OSBootDolInternal(-1, restartCode, saveStart, saveEnd, FALSE, argvlen,
                 argvToPass);
 }
