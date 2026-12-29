@@ -19,7 +19,27 @@ extern int waitForMp3ThreadExit(void);
 long gMp3Stream[16] = {0};
 static char sMp3TrackTitle[0x60] = {0};
 static long sMp3MemStreams[6] = {0};
-static char sMp3BssPad[0x1160] = {0};
+typedef struct {
+    long unk0;
+    void *cacheConfig;
+    signed char driveLetter;
+    unsigned char flags;
+    unsigned short unkA;
+} Mp3VfDriveState;
+
+typedef struct {
+    void *cachePages;
+    void *cacheBuffers;
+    unsigned short fatPages;
+    unsigned short dataPages;
+    unsigned long mode;
+    long unk10;
+} Mp3VfCacheConfig;
+
+static Mp3VfDriveState sMp3VfDriveState = {0};
+static Mp3VfCacheConfig sMp3VfCacheConfig = {0};
+static char sMp3VfCachePages[0x140] = {0};
+static char sMp3VfCacheBuffers[0x1000] = {0};
 static char sMp3SongTable[100 * 0x610] = {0};
 extern char mp3MemoryStreamVtable[];
 __declspec(section ".rodata") extern long lbl_8034E9B0;
@@ -518,46 +538,39 @@ extern "C" long *fn_802EA834(long arg0, long *arg1) {
         virtual long callback();
     };
     char buffer[0x410];
-    register long *result;
-    register char *messageBase;
-    register char *globalBase;
+    char *messageBase;
+    long *result;
     long selector = arg0;
     long index;
-    long *table;
     char *base;
-    register char *copy;
-    register char *destination;
+    char *copy;
 
     result = 0;
-    globalBase = (char *)gMp3Stream;
     messageBase = (char *)&lbl_8034E260;
     if (selector <= -2) {
         index = -2 - selector;
         if ((index >= 0) && (index < 3)) {
-            long off = index * 8;
-            table = (long *)(globalBase + 0xA0);
-            if (*(long *)((char *)table + (unsigned)off) != 0) {
-                result = openMp3StreamMemory(*(long *)((char *)table + (int)off),
-                                     *(long *)((char *)table + off + 4));
+            if (sMp3MemStreams[index * 2] != 0) {
+                result = openMp3StreamMemory(sMp3MemStreams[index * 2],
+                                             sMp3MemStreams[index * 2 + 1]);
             }
         }
         if (result != 0) {
-            destination = strncpy(globalBase + 0x40, &lbl_8055D2A4, 0x1F);
-            destination[0x1F] = 0;
+            strncpy(sMp3TrackTitle, &lbl_8055D2A4, 0x1F);
+            sMp3TrackTitle[0x1F] = 0;
         }
     } else {
-        long off = arg0 * 0x610;
-        base = globalBase + 0x1218;
-        base += off;
-        copy = base + 0x200;
+        SongEntry *entry = &((SongEntry *)sMp3SongTable)[arg0];
+        base = entry->dirPath.bytes;
+        copy = entry->fileName.bytes;
         boundedSprintf(buffer, 0x40A, &lbl_8055D294, base, copy);
         ((long (*)(char *, ...))Abend_Log)(messageBase + 0x280, buffer);
         result = openMp3StreamFile((long)buffer);
         ((long (*)(char *, ...))Abend_Log)(messageBase + 0x290, buffer, result);
         if (result != 0) {
             ((long (*)(char *, ...))Abend_Log)(messageBase + 0x2A0, buffer, ((Obj *)result)->callback());
-            destination = strncpy(globalBase + 0x40, copy, 0x1F);
-            destination[0x1F] = 0;
+            strncpy(sMp3TrackTitle, copy, 0x1F);
+            sMp3TrackTitle[0x1F] = 0;
         } else {
             ((long (*)(char *, ...))Abend_Log)(messageBase + 0x2BC, buffer);
         }
