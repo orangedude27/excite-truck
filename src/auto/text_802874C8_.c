@@ -45,7 +45,7 @@ extern void resetAndFreeObjectCopy(void);
 extern void resetAndFreeObject(void);
 extern void __register_global_object(void *, void (*)(void), void *);
 extern int sModuleStateFlag_8055F678;
-extern float lbl_80564200;
+extern float sZeroFloat_80564200;
 extern unsigned char sEmptyWidgetVtable[];
 extern unsigned char sDerivedWidgetVtable_803489C0[];
 extern int sDtorRecord_8055F670;
@@ -56,7 +56,7 @@ extern int sDtorRecord_8055F670;
     fn_8000D838(&sDtorRecord_8055F670);
 
     sObj1.vtable = sEmptyWidgetVtable;
-    sObj1.unk18 = lbl_80564200;
+    sObj1.unk18 = sZeroFloat_80564200;
     gUiMenuState.unk0 = 0;
     gUiMenuState.unk4 = 0x7b;
     gUiMenuState.unk8 = 0;
