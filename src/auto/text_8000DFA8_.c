@@ -500,6 +500,16 @@ extern "C" void drawRaceCountdown(void)
 }
 #pragma cplusplus reset
 #pragma use_lmw_stmw off
+/* Initialise the dashboard/HUD module. Loads the arrow model, both HUD
+ * display-list art sets, the 3-2-1 countdown, the interlude banner resources,
+ * the HUD icon / continue-prompt art, the 9-slice frame art, the dash font and
+ * the save-data object; then sets up the row-picture box the per-driver rows are
+ * drawn from ("centerrows2.art" for two or more drivers, "center_rows.art" for
+ * one): it caches the width and height of up to eight pictures out of that art
+ * set and the height of a row (13 or 23 pixels). Finally it picks the maximum
+ * width of a centre-item text (128 pixels for 3+ drivers, 240 otherwise), points
+ * the glyph table's first record at the matching row layout and resets the
+ * countdown's last-shown-digit cache. */
 void initUiModule(void) {
     extern s32 getRecordEntryCount();
     extern s32 createSaveObject(s32);
@@ -507,19 +517,19 @@ void initUiModule(void) {
     extern f32 getPictureWidth(s32, s32);
     extern f32 getPictureHeight(s32, s32);
     extern void Abend_Log(const char *, ...);
-    extern char lbl_802FC5CC[];
-    extern char lbl_802FC590[];
-    extern s32 lbl_80558AA0;
-    extern s32 lbl_80558A9C;
-    extern f32 lbl_8055D4D8;
-    extern f32 lbl_805602E8, lbl_805602EC, lbl_805602F0, lbl_805602F4;
-    s32 count;
-    u32 id;
-    u32 id2;
-    s32 handle;
-    f32 c;
-    u8 *p;
-    s32 n;
+    extern char lbl_802FC5CC[]; /* "init_box_info: art resource %s was not found!" */
+    extern char lbl_802FC590[]; /* "init_box_info: art resource %s doesn't have enough parts!" */
+    extern s32 lbl_80558AA0;    /* "centerrows2.art": rows for 2+ drivers */
+    extern s32 lbl_80558A9C;    /* "center_rows.art": row for a single driver */
+    extern f32 lbl_8055D4D8;    /* maximum width of a centred HUD text */
+    extern f32 lbl_805602E8, lbl_805602EC, lbl_805602F0, lbl_805602F4; /* 13.0f, 23.0f, 128.0f, 240.0f */
+    s32 driverCount;
+    u32 artName;
+    u32 soloArtName;
+    s32 artSet;
+    f32 rowHeight;
+    u8 *picture;
+    s32 pictureIndex;
 
     ((void (*)(s32))loadDashArrowModel)((s32)s_hlparrow_mod);
     ((void (*)(s32, s32))loadHudArtSets)((s32)s_uiStr_1E0, (s32)s_uiStr_1F0);
@@ -530,68 +540,70 @@ void initUiModule(void) {
     ((void (*)(s32))openFrameArt)((s32)s_uiStr_244);
     dashFont = loadFontTexture((s32)s_uiStr_250);
     saveDataObject = (UnkF22C *)createSaveObject((s32)s_uiStr_260);
-    count = getRecordEntryCount();
-    if (count > 1) {
-        id = lbl_80558AA0;
-        handle = ArtSetGet(id);
-        sArtSetHolderObject[0x14] = handle;
-        if (handle == 0) {
-            Abend_Log(lbl_802FC5CC, id);
-        } else if (countArtSetEntries(handle) < 4) {
-            Abend_Log(lbl_802FC590, id);
+    driverCount = getRecordEntryCount();
+    if (driverCount > 1) {
+        artName = lbl_80558AA0;
+        artSet = ArtSetGet(artName);
+        sArtSetHolderObject[0x14] = artSet; /* the box's art-set handle */
+        if (artSet == 0) {
+            Abend_Log(lbl_802FC5CC, artName);
+        } else if (countArtSetEntries(artSet) < 4) {
+            Abend_Log(lbl_802FC590, artName);
             releaseArtSet(sArtSetHolderObject[0x14]);
         } else {
-            sArtSetHolderObject[0x15] = 0x66000000;
-            handle = countArtSetEntries(sArtSetHolderObject[0x14]);
-            n = 8;
-            if (handle < 8) n = handle;
-            p = (u8 *)sArtSetHolderObject + n * 8;
-            while (p -= 8, n-- > 0) {
-                *(f32 *)(p + 0x10) = getPictureWidth(sArtSetHolderObject[0x14], n);
-                *(f32 *)(p + 0x14) = getPictureHeight(sArtSetHolderObject[0x14], n);
+            sArtSetHolderObject[0x15] = 0x66000000; /* translucent black tint */
+            artSet = countArtSetEntries(sArtSetHolderObject[0x14]);
+            pictureIndex = 8;
+            if (artSet < 8) pictureIndex = artSet;
+            picture = (u8 *)sArtSetHolderObject + pictureIndex * 8;
+            /* Cache width/height of up to eight pictures, back to front. */
+            while (picture -= 8, pictureIndex-- > 0) {
+                *(f32 *)(picture + 0x10) = getPictureWidth(sArtSetHolderObject[0x14], pictureIndex);
+                *(f32 *)(picture + 0x14) = getPictureHeight(sArtSetHolderObject[0x14], pictureIndex);
             }
-            c = lbl_805602E8;
-            ((f32 *)sArtSetHolderObject)[0] = c;
-            ((f32 *)sArtSetHolderObject)[1] = c;
-            ((f32 *)sArtSetHolderObject)[3] = c;
-            ((f32 *)sArtSetHolderObject)[2] = c;
+            rowHeight = lbl_805602E8; /* 13.0f: height of one of several rows */
+            ((f32 *)sArtSetHolderObject)[0] = rowHeight;
+            ((f32 *)sArtSetHolderObject)[1] = rowHeight;
+            ((f32 *)sArtSetHolderObject)[3] = rowHeight;
+            ((f32 *)sArtSetHolderObject)[2] = rowHeight;
         }
     } else {
-        id2 = lbl_80558A9C;
-        handle = ArtSetGet(id2);
-        sArtSetHolderObject[0x14] = handle;
-        if (handle == 0) {
-            Abend_Log(lbl_802FC5CC, id2);
-        } else if (countArtSetEntries(handle) < 4) {
-            Abend_Log(lbl_802FC590, id2);
+        soloArtName = lbl_80558A9C;
+        artSet = ArtSetGet(soloArtName);
+        sArtSetHolderObject[0x14] = artSet; /* the box's art-set handle */
+        if (artSet == 0) {
+            Abend_Log(lbl_802FC5CC, soloArtName);
+        } else if (countArtSetEntries(artSet) < 4) {
+            Abend_Log(lbl_802FC590, soloArtName);
             releaseArtSet(sArtSetHolderObject[0x14]);
         } else {
-            sArtSetHolderObject[0x15] = 0x66000000;
-            handle = countArtSetEntries(sArtSetHolderObject[0x14]);
-            n = 8;
-            if (handle < 8) n = handle;
-            p = (u8 *)sArtSetHolderObject + n * 8;
-            while (p -= 8, n-- > 0) {
-                *(f32 *)(p + 0x10) = getPictureWidth(sArtSetHolderObject[0x14], n);
-                *(f32 *)(p + 0x14) = getPictureHeight(sArtSetHolderObject[0x14], n);
+            sArtSetHolderObject[0x15] = 0x66000000; /* translucent black tint */
+            artSet = countArtSetEntries(sArtSetHolderObject[0x14]);
+            pictureIndex = 8;
+            if (artSet < 8) pictureIndex = artSet;
+            picture = (u8 *)sArtSetHolderObject + pictureIndex * 8;
+            /* Cache width/height of up to eight pictures, back to front. */
+            while (picture -= 8, pictureIndex-- > 0) {
+                *(f32 *)(picture + 0x10) = getPictureWidth(sArtSetHolderObject[0x14], pictureIndex);
+                *(f32 *)(picture + 0x14) = getPictureHeight(sArtSetHolderObject[0x14], pictureIndex);
             }
-            c = lbl_805602EC;
-            ((f32 *)sArtSetHolderObject)[0] = c;
-            ((f32 *)sArtSetHolderObject)[1] = c;
-            ((f32 *)sArtSetHolderObject)[3] = c;
-            ((f32 *)sArtSetHolderObject)[2] = c;
+            rowHeight = lbl_805602EC; /* 23.0f: height of the single row */
+            ((f32 *)sArtSetHolderObject)[0] = rowHeight;
+            ((f32 *)sArtSetHolderObject)[1] = rowHeight;
+            ((f32 *)sArtSetHolderObject)[3] = rowHeight;
+            ((f32 *)sArtSetHolderObject)[2] = rowHeight;
         }
     }
-    if (count > 2) {
-        lbl_8055D4D8 = lbl_805602F0;
+    if (driverCount > 2) {
+        lbl_8055D4D8 = lbl_805602F0; /* 128.0f: centred text must fit beside 3+ rows */
     } else {
-        lbl_8055D4D8 = lbl_805602F4;
+        lbl_8055D4D8 = lbl_805602F4; /* 240.0f */
     }
-    if (count == 1) {
-        gGlyphIndexTable[1] = 0;
+    if (driverCount == 1) {
+        gGlyphIndexTable[1] = 0; /* glyph row for the single padded row */
         gGlyphIndexTable[2] = 4;
     } else {
-        gGlyphIndexTable[1] = 3;
+        gGlyphIndexTable[1] = 3; /* glyph row for the compact multi-row layout */
         gGlyphIndexTable[2] = 7;
     }
     sCountdownLastNumber = -1;
