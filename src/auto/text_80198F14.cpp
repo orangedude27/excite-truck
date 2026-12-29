@@ -5974,7 +5974,7 @@ extern int resolveShapeContact(void *, int, void *, void *, int, int, float, flo
     }
 extern f32 lbl_80562314;
 extern "C" void drawSolidBeam(void*, void*, s32, f32);
-extern "C" void fn_801A3BE0(void *arg0, void *arg1)
+extern "C" void debugDrawPolyBeams(void *arg0, void *arg1)
 {
   struct VecWords { u32 w[3]; };
   VecWords pos;
