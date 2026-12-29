@@ -6,7 +6,7 @@ extern void __register_global_object(void *, void (*)(void), void *);
 extern void destroyGlobalRenderEntryList(void);
 extern void destroyGlobalRenderEntry(void);
 extern char sDtorRecord_8055FA60;
-extern int lbl_8055FA68;
+extern int sFlagWord_8055FA68;
 
 typedef struct {
     void *data;
@@ -33,7 +33,7 @@ static GlobalList4 sObj2 = {0};
     fn_8000D838(&sDtorRecord_8055FA60);
 
     sObj1.data = sObj1.storage;
-    lbl_8055FA68 = 0xFFFF0000;
+    sFlagWord_8055FA68 = 0xFFFF0000;
     sObj1.capacity = 16;
     sObj1.count = 0;
     __register_global_object(&sObj1, destroyGlobalRenderEntryList, lbl_804BFFE8);
