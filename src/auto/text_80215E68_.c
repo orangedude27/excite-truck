@@ -59,7 +59,7 @@ typedef struct {
 extern s32 deletePooledUiObjectWhenDeleting(s32, s32);
 extern char sPooledUiObjectArray[];
 extern void __array_delete(void *, void *, s32, s32);
-extern f32 lbl_8055EF94;
+extern f32 sScreenFadeFactor;
 extern s32 sUiFadeResult;
 extern s32 destroyUiGroup(s32);
 extern s32 Abend_Panic(const char *, ...);
@@ -596,7 +596,7 @@ f32 __repair_phase_f28;
     __repair_phase_f29 = 1.0f / duration;
     fadeIn = (f32)__fabs(fadeDurations[0]) <= s_floatEpsilon ? 1.0f : 0.0f;
     animeNotified = 0;
-    lbl_8055EF94 = fadeIn;
+    sScreenFadeFactor = fadeIn;
     while (sUiFadeActive == 0) {
         updateTimerState();
         if (sPrimaryUiGroup != 0) {
@@ -617,7 +617,7 @@ f32 __repair_phase_f28;
         }
         runUiFrame();
         fadeIn += __repair_phase_f29 * getFrameDeltaTime();
-        lbl_8055EF94 = fadeIn < 1.0f ? fadeIn : 1.0f;
+        sScreenFadeFactor = fadeIn < 1.0f ? fadeIn : 1.0f;
         if (getModeExitRequest() != 0) {
             sUiFadeResult = -1;
             break;
@@ -630,13 +630,13 @@ f32 __repair_phase_f28;
     duration = fadeDurations[1] > 0.01f ? fadeDurations[1] : 0.01f;
     __repair_phase_f28 = 1.0f / duration;
     fadeOut = (f32)__fabs(fadeDurations[1]) <= s_floatEpsilon ? 0.0f : 1.0f;
-    lbl_8055EF94 = fadeOut;
+    sScreenFadeFactor = fadeOut;
     if (*(u8 *)&lbl_8055EF99 == 0) playUiSound(4);
     else *(u8 *)&lbl_8055EF99 = 0;
     for (;;) {
         belowZero = 0.0f > fadeOut;
         fadeOut = belowZero ? 0.0f : fadeOut;
-        lbl_8055EF94 = fadeOut;
+        sScreenFadeFactor = fadeOut;
         if (getModeExitRequest() != 0) {
             sUiFadeResult = -1;
             break;
@@ -675,5 +675,5 @@ void requestSpeakerRefreshSkip(void) {
 }
 
 /* Return the current screen-transition fade/progress factor, ramped by the transition update and read elsewhere (e.g. as "time") to scale fade and animation alpha. */
-/* Returns the current screen-transition fade/progress factor (lbl_8055EF94), ramped by the transition update and read as "time" to scale fade/animation alpha. */ f32 getScreenFadeFactor(void) { return lbl_8055EF94; }
+/* Returns the current screen-transition fade/progress factor (sScreenFadeFactor), ramped by the transition update and read as "time" to scale fade/animation alpha. */ f32 getScreenFadeFactor(void) { return sScreenFadeFactor; }
 
