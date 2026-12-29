@@ -774,27 +774,7 @@ extern const char lbl_803220F4[];
 extern const char lbl_803220D0[];
 #pragma push
 #pragma use_lmw_stmw off
-#pragma dont_inline off
-#pragma always_inline on
-static inline char *AxManagerGetFrontVoice(char *base)
-{
-  if ((*((int *) (base + 0x14))) == 0)
-  {
-    Panic__Q26nw4hbm2dbFPCciPCce(lbl_80322124, 0x1F1, lbl_80322100);
-  }
-  void *node = *((void **) (base + 0x18));
-  if (node == 0)
-  {
-    Panic__Q26nw4hbm2dbFPCciPCce(lbl_803220C4, 0x23D, lbl_803220A0);
-  }
-  char *voice = ((char *) node) - 0x1A8;
-  if (voice == 0)
-  {
-    Panic__Q26nw4hbm2dbFPCciPCce(lbl_803220F4, 0x193, lbl_803220D0);
-  }
-  return voice;
-}
-#pragma always_inline reset
+#pragma opt_lifetimes on
 extern "C" void Shutdown__Q46nw4hbm3snd6detail9AxManagerFv(void *self)
 {
   char *base = (char *) self;
@@ -816,7 +796,20 @@ extern "C" void Shutdown__Q46nw4hbm3snd6detail9AxManagerFv(void *self)
     *((int *) (base + 4)) = 0;
     while ((*((int *) (base + 0x14))) != 0)
     {
-      char *voice = AxManagerGetFrontVoice(base);
+      if ((*((int *) (base + 0x14))) == 0)
+      {
+        Panic__Q26nw4hbm2dbFPCciPCce(lbl_80322124, 0x1F1, lbl_80322100);
+      }
+      void *node = *((void **) (base + 0x18));
+      if (node == 0)
+      {
+        Panic__Q26nw4hbm2dbFPCciPCce(lbl_803220C4, 0x23D, lbl_803220A0);
+      }
+      char *voice = ((char *) node) - 0x1A8;
+      if (voice == 0)
+      {
+        Panic__Q26nw4hbm2dbFPCciPCce(lbl_803220F4, 0x193, lbl_803220D0);
+      }
       Stop__Q46nw4hbm3snd6detail7AxVoiceFv(voice);
       Free__Q46nw4hbm3snd6detail7AxVoiceFv(voice);
       void (*callback)(void *, int, void *) = *((void (**)(void *, int, void *)) (voice + 0x10C));
