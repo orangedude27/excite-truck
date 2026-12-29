@@ -1470,7 +1470,12 @@ extern int stricmp(const char *, const char *);
 __declspec(section ".sdata") extern char lbl_8055B928[];
 extern char lbl_80340070[];
 extern int sscanf(const char *, const char *, ...);
-int parseStyleColor(char *arg0) {
+/**
+ * Parse a style color string: a single hex value (lbl_8055B928) wins; otherwise
+ * 3 or 4 comma-separated byte values (lbl_80340070) pack as R,G,B(,A) with a
+ * 0xFF alpha; anything else yields the magenta 0xFFFF00FF default.
+ */
+int parseStyleColor(char *colorText) {
     extern int __rlwimi(int, int, int, int, int);
     volatile int sp18;
     int sp14;
@@ -1482,10 +1487,10 @@ int parseStyleColor(char *arg0) {
     unsigned low;
     int temp;
 
-    if (sscanf(arg0, lbl_8055B928, (int *)&sp18) == 1)
+    if (sscanf(colorText, lbl_8055B928, (int *)&sp18) == 1)
         return sp18;
 
-    result = sscanf(arg0, lbl_80340070, &sp14, &sp10, &spC, &sp8);
+    result = sscanf(colorText, lbl_80340070, &sp14, &sp10, &spC, &sp8);
     if (result == 3) {
         low = (unsigned)((sp10 & 0xFF) << 8);
         temp = (sp14 & 0xFF) << 16;
