@@ -2093,6 +2093,8 @@ int startSoundEffectAse(int element) {
     return 0;
 }
 
+#pragma push
+#pragma scheduling 603
 void fn_801D6C68(void *arg0)
 {
   s32 remaining;
@@ -2140,6 +2142,7 @@ void fn_801D6C68(void *arg0)
     *((s32 *) (((u8 *) arg0) + 4)) = 3;
   }
 }
+#pragma pop
 
 #pragma scheduling invalid_target
 /* SoundEffect_ASE reset: stop its Sound (held at +0x30) if that Sound is still active (byte 0x19), then put the element back in the ready state (1). */ void resetSoundEffectASE(void* soundEffect) {
