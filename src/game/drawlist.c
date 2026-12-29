@@ -110,7 +110,7 @@ extern float lbl_8055FC48;
 
 extern int lbl_8055FC70;
 extern void HomeMenu_drawUIAndFlush(void);
-extern void fn_802CC770(void);
+extern void evictUnusedTextures(void);
 extern void resetTextureSlots(void);
 extern void HomeMenu_beginFrame(void);
 extern int gCurrentModelColor;
@@ -280,7 +280,7 @@ void DrawList_UnregisterCallbackAndShutdown(void) {
 void DrawList_shutdown(void) {
 #define RENDER_MODE_SHUTDOWN 0
     HomeMenu_drawUIAndFlush();
-    fn_802CC770();
+    evictUnusedTextures();
     sRenderMode = RENDER_MODE_SHUTDOWN;
 #undef RENDER_MODE_SHUTDOWN
 }

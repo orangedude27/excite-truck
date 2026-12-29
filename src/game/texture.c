@@ -1845,7 +1845,7 @@ void clampTextureSlotWeight(int textureIndex, float minWeight, float scale) {
 #pragma dont_inline off
 /* Marks a texture slot as used this pass: raises its keep-alive weight (+0x38)
  * to the floor clampTextureSlotWeight keeps (the 1.0f / 1e-5f pair in .sdata2) and stamps
- * its use count (+0x48) with 1000000, so the eviction pass fn_802CC770 - which
+ * its use count (+0x48) with 1000000, so the eviction pass evictUnusedTextures - which
  * only weighs slots whose count is positive - leaves it resident.
  * The slot index -1 (no texture) is ignored. */
 /* Mark a texture slot as used: raise its keep-alive weight and stamp a large use count so the eviction pass leaves it resident (-1 is ignored). */ void markTextureSlotUsed(int textureIndex) {
@@ -1961,7 +1961,7 @@ static inline void texUpdatePriorityNode(char *root, TexPriorityNode *node, floa
     }
 }
 
-void fn_802CC770(void)
+void evictUnusedTextures(void)
 {
   typedef struct TexNode
   {
