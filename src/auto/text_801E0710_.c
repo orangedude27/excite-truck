@@ -233,7 +233,7 @@ typedef struct BoostDrawColors {
 /* BoostMan (boostMan, allocated 0xB78 bytes under the name "BoostMan"):
  * subdivides every boost area into a grid of cells and redraws the grids into
  * two draw lists, the area outlines (bstrlines.tex) and the arrows on them
- * (bstrarrows.tex).  constructBoostMan builds it, fn_801E1710 updates the colours. */
+ * (bstrarrows.tex).  constructBoostMan builds it, updateBoostSlotGlow updates the colours. */
 typedef struct BoostMan_801E0710 {
     void *vtable;                  /* +0x00 */
     void *lineList;                /* +0x04 draw list of the outlines */
@@ -564,7 +564,7 @@ s32 fn_801E1048(void) {
     s32 offset;
     u8 *p;
     u8 *obj = (u8 *)boostMan;
-    u32 valid = (u32)(-(s32)obj | (s32)obj) >> 31;
+    s32 valid = (obj != 0);
     if (valid != 0) {
         player = (u8 *)getRegisteredObject();
         vec = player + 0x23AC;
@@ -584,10 +584,10 @@ s32 fn_801E1048(void) {
                     m10 = rotation[3]; m11 = rotation[4]; m12 = rotation[5];
                     m00 = rotation[0]; m01 = rotation[1]; m02 = rotation[2];
                     m20 = rotation[6]; m21 = rotation[7]; m22 = rotation[8];
-                    x = v.x; y = v.y; z = v.z;
-                    v.x = z * m20 + (x * m00 + y * m10);
-                    v.y = z * m21 + (x * m01 + y * m11);
-                    v.z = z * m22 + (x * m02 + y * m12);
+                    x = src[0]; y = src[1]; z = src[2];
+                    dst[0] = z * m20 + (x * m00 + y * m10);
+                    dst[1] = z * m21 + (x * m01 + y * m11);
+                    dst[2] = z * m22 + (x * m02 + y * m12);
                 } else {
                     const volatile f32 *rotation = (const volatile f32 *)m;
                     f32 m10, x, m00, y, m20, z, m11, m01, m21, m12, m02, m22;
@@ -654,7 +654,7 @@ extern void DrawList_ResetAndBeginMode2(void *);
 extern void DrawList_RestoreNormalMode(void);
 #pragma scheduling invalid_target
 /* Redraw every boost area into the two boost draw lists, tinted with the
- * colours the current player's slot holds (fn_801E1710 works out their RGBA
+ * colours the current player's slot holds (updateBoostSlotGlow works out their RGBA
  * from how much boost that player has built up). */
 /* Redraw every boost area into the outline and arrow draw lists, tinted with the current player's slot colors. */ void redrawBoostAreas(void) {
     BoostMan_801E0710 *boost = (BoostMan_801E0710 *)boostMan;
@@ -884,7 +884,7 @@ extern s32 GetRacerCount(void);
 extern f32 lbl_80562C78, lbl_80562C7C, lbl_80562C8C, lbl_80562CA0, lbl_80562CA4;
 #pragma processor 750
 #pragma use_lmw_stmw off
-void fn_801E1710(void *arg0) {
+void updateBoostSlotGlow(void *arg0) {
     u8 *base = (u8 *)arg0;
     u8 *row = (u8 *)arg0;
     s32 i;
