@@ -20,34 +20,11 @@ struct Header
   unsigned int d;
   unsigned int e;
 };
-static inline void copy29(struct Copy29 *d, const struct Copy29 *s)
-{
-  *d = *s;
-}
-static inline void initHeaderTail(struct Header *h)
-{
-  h->b = 0x7B;
-  h->c = 0;
-  h->d = 0;
-  h->e = 0;
-}
 #pragma push
 #pragma opt_propagation off
 #pragma scheduling 603
 void fn_80131444(void)
 {
-  struct Copy29
-  {
-    unsigned int w[29];
-  };
-  struct Header
-  {
-    unsigned int a;
-    unsigned int b;
-    unsigned int c;
-    unsigned int d;
-    unsigned int e;
-  };
   unsigned char *upper;
   unsigned char *base = lbl_80423040;
   unsigned char *strings = messageStrings;
@@ -57,8 +34,8 @@ void fn_80131444(void)
   upper = base + 0x10000;
   fn_8000D838(&lbl_8055E038);
   gLocaleInfo = base + 0x14;
-  *(unsigned int *)base = 0;
-  h = (struct Header *)(base + 0);
+  h = (struct Header *)base;
+  h->a = 0;
   h->b = 0x7B;
   h->c = 0;
   h->d = 0;
