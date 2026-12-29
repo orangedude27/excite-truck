@@ -2116,12 +2116,16 @@ int startSoundEffectAse(int element) {
    0x4A=1/0x4C=0) once remaining time passes its +8 length; the +0x15 flag clear
    path finishes the element immediately after one playing frame. */
 void updateSoundEffectASE(void *soundEffect) {
-    s32 remaining;
+    /* Per-frame timing: start time at +0xC, delay at +0x10, length at +8 (frames),
+       running state 2 at +4, flag 0x15 "wait for length", 0x16 "force full volume",
+       and the Sound object pointer at +0x30 (volume float at +8, playback flags
+       0x49-0x4D). */
+    s32 framesRemaining;
     void *sound;
     f32 targetVolume;
-    remaining = gFrameCount - (*(s32 *)((u8 *)soundEffect + 0x10) + *(s32 *)((u8 *)soundEffect + 0xC));
+    framesRemaining = gFrameCount - (*(s32 *)((u8 *)soundEffect + 0x10) + *(s32 *)((u8 *)soundEffect + 0xC));
     if (*(s32 *)((u8 *)soundEffect + 4) != 2) return;
-    if (remaining <= 0) return;
+    if (framesRemaining <= 0) return;
     if (*(u8 *)((u8 *)soundEffect + 0x16) != 0) {
         sound = *(void **)((u8 *)soundEffect + 0x30);
         targetVolume = f32One;
@@ -2135,7 +2139,7 @@ void updateSoundEffectASE(void *soundEffect) {
         *(u8 *)((u8 *)sound + 0x4A) = 0;
         *(u8 *)((u8 *)sound + 0x4B) = 1;
         *(u8 *)((u8 *)sound + 0x49) = 1;
-        if (remaining >= *(s32 *)((u8 *)soundEffect + 8)) {
+        if (framesRemaining >= *(s32 *)((u8 *)soundEffect + 8)) {
             sound = *(void **)((u8 *)soundEffect + 0x30);
             *(s32 *)((u8 *)soundEffect + 4) = 3;
             *(u8 *)((u8 *)sound + 0x4A) = 1;
