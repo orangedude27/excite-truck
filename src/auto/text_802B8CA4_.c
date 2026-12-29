@@ -77,3 +77,6 @@ __declspec(section ".sdata") extern float gTerrainRebuildInterval;
     ((void (*)(void *, void *, void *))__register_global_object)(&sRenderList2, destroyRenderEntryCache, sDtorLink2);
 }
 #pragma pop
+
+#include <types.h>
+DECL_SECTION(".ctors") funcptr_t D_802ED564 = initRenderGlobals;
