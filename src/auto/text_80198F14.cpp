@@ -2220,81 +2220,36 @@ extern "C" void PSVECCrossProduct(const Vec *, const Vec *, Vec *);
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
-extern "C" s32 intersectMovingLines(const Vec *p0, const Vec *v0, const Vec *p1, const Vec *v1, f32 *out0, f32 *out1)
-{
-  extern f32 lbl_80562348;
-  volatile struct 
-  {
-    Vec normal;
+extern "C" s32 intersectMovingLines(const Vec *p0, const Vec *v0, const Vec *p1, const Vec *v1, f32 *out0, f32 *out1) {
     Vec delta;
-    f32 h[9];
-  } s;
-  f32 den;
-  f32 cx;
-  f32 i1;
-  f32 temp3;
-  f32 i2;
-  f32 dx;
-  f32 dy;
-  f32 dz;
-  f32 nx;
-  f32 nz;
-  f32 v1x;
-  f32 ny;
-  f32 v1y;
-  f32 v1z;
-  f32 v0x;
-  f32 v0z;
-  s.delta.x = p1->x - p0->x;
-  s.delta.y = p1->y - p0->y;
-  s.delta.z = p1->z - p0->z;
-  PSVECCrossProduct(v0, v1, (Vec *) (&s.normal));
-  den = PSVECDotProduct((Vec *) (&s.normal), (Vec *) (&s.normal));
-  if (den > lbl_80562348)
-  {
-    f32 temp;
-    temp3 = v1->y;
-    dy = s.delta.y;
-    dx = s.delta.x;
-    temp = temp3;
-    dz = s.delta.z;
-    nx = s.normal.x;
-    ny = s.normal.y;
-    nz = s.normal.z;
-    v1x = v1->x;
-    v1y = temp;
-    v1z = v1->z;
-    s.h[0] = dx;
-    s.h[1] = nx;
-    s.h[2] = dy;
-    s.h[3] = v1x;
-    s.h[4] = ny;
-    s.h[5] = dz;
-    s.h[6] = v1y;
-    s.h[7] = v1z;
-    s.h[8] = nz;
-    {
-      f32 q0 = dy * dz;
-      f32 q1 = (dy * dz) * v1z;
-      f32 q3 = v1y * nz;
-      f32 q2 = ny;
-      f32 q4 = v1z;
-      f32 q5 = (v1y * ny) * nz;
-      cx = q2 - q0;
-      i1 = q1 - q3;
-      i2 = q5 - q4;
+    Vec normal;
+    f32 den;
+    delta.x = p1->x - p0->x;
+    delta.y = p1->y - p0->y;
+    delta.z = p1->z - p0->z;
+    PSVECCrossProduct(v0, v1, &normal);
+    den = PSVECDotProduct(&normal, &normal);
+    if (den > 1e-6f) {
+        f32 m[3][3];
+        f32 det0;
+        f32 det1;
+        m[0][0] = delta.x; m[0][1] = v1->x; m[0][2] = normal.x;
+        m[1][0] = delta.y; m[1][1] = v1->y; m[1][2] = normal.y;
+        m[2][0] = delta.z; m[2][1] = v1->z; m[2][2] = normal.z;
+        det0 = m[0][0] * (m[1][1] * m[2][2] - m[1][2] * m[2][1]) +
+               m[0][1] * (m[1][2] * m[2][0] - m[1][0] * m[2][2]) +
+               m[0][2] * (m[1][0] * m[2][1] - m[1][1] * m[2][0]);
+        *out0 = det0 / den;
+        m[0][1] = v0->x;
+        m[1][1] = v0->y;
+        m[2][1] = v0->z;
+        det1 = m[0][0] * (m[1][1] * m[2][2] - m[1][2] * m[2][1]) +
+               m[0][1] * (m[1][2] * m[2][0] - m[1][0] * m[2][2]) +
+               m[0][2] * (m[1][0] * m[2][1] - m[1][1] * m[2][0]);
+        *out1 = det1 / den;
+        return 1;
     }
-    *out0 = ((nx * i1) + ((dx * i2) + (v1x * cx))) / den;
-    v0x = v0->x;
-    v1x = v0->y;
-    v0z = v0->z;
-    s.h[3] = v0x;
-    s.h[6] = v1x;
-    s.h[7] = v0z;
-    *out1 = ((nx * ((dy * v0z) - (v1x * dz))) + ((0, (dx * ((v1x * nz) - (ny * v0z))) + (v0x * cx)))) / den;
-    return 1;
-  }
-  return 0;
+    return 0;
 }
 
 /** Capsule-vs-capsule contact: each shape is a capsule collider (transform at +0xC with its
@@ -2871,8 +2826,8 @@ main:
     Fn8019E874Xf a = **(Fn8019E874Xf**)((u8*)arg0 + 0xC);
     f32 dx = a.pos.x - b.pos.x;
     f32 dy = a.pos.y - b.pos.y;
-    p.x = a.pos.x;
     f32 dz = a.pos.z - b.pos.z;
+    p.x = a.pos.x;
     p.y = a.pos.y;
     p.z = a.pos.z;
     d.x = dx;
@@ -3797,7 +3752,8 @@ extern "C" void fn_801A01E0(void* arg0, void* arg1, void* arg2) {
     second[2] = z1;
 }
 
-#pragma optimization_level reset
+#pragma push
+#pragma processor 750
 extern "C" void fn_801A0258(void *arg0, void *arg1, f32 farg0, f32 farg1, f32 farg2) {
     struct Object {
         void *vtable; s32 field4; s32 field8; s32 fieldC; f32 field10; f32 field14;
@@ -3830,11 +3786,14 @@ extern "C" void fn_801A0258(void *arg0, void *arg1, f32 farg0, f32 farg1, f32 fa
         object->field44 = zero; object->field48 = zero;
         object->field4C = 0; object->field50 = zero;
         object->field28 = x; object->field2C = y; object->field30 = z;
-        if (object->field4 != 0) addOffsetVector((void *)object->field4, (Vec *)((u8 *)object + 0x28));
+        if (type == 0) {
+        } else {
+            addOffsetVector((void *)type, (Vec *)((u8 *)object + 0x28));
+        }
     }
     addCollisionGroupChild(arg0, object);
 }
-
+#pragma pop
 /* Store an effect in the manager, dispatch its setup callback, and expand the bounding radius. */
 extern "C" void addCollisionGroupChild(void* group, void* shape) {
     extern f32 PSVECMag(const Vec*);
@@ -5222,6 +5181,8 @@ extern "C" void extractPolyShapeData(void*, s32*, f32**, s32*);
 #pragma push
 #pragma processor 750
 extern "C" void fn_801A26FC(void* arg0, void* arg1) {
+char *__repair_addr;
+
     Fn801A26FCMtx mtx;
     Vec pos;
     f32 vecA[3];
@@ -5264,7 +5225,9 @@ extern "C" void fn_801A26FC(void* arg0, void* arg1) {
             vecB[0] = s_floatZero; vecB[1] = s_floatZero; vecB[2] = s_floatZero;
             owner = *(u8**)((u8*)arg1 + 4);
             if (owner != 0) {
-                vecA[0] = *(f32*)(owner + 0x118);
+__repair_addr = (char *)(owner + 0x118);
+
+                vecA[0] = *(f32*)(__repair_addr);
                 vecA[1] = *(f32*)(owner + 0x11C);
                 vecA[2] = *(f32*)(owner + 0x120);
                 vecB[0] = *(f32*)(owner + 0x124);
@@ -5796,6 +5759,8 @@ extern "C" void *fn_801A324C(void *arg0, int arg1, void *arg2, f32 farg0, f32 fa
     releaseValueFile(list);
     return arg0;
 }
+#pragma push
+#pragma opt_lifetimes on
 extern "C" void fn_801A34D0(void *arg0, Vec *arg1, Vec *arg2) {
     extern f32 lbl_80562380;
     struct Bounds { u8 pad0[0xC]; f32 *matrix; u8 pad1[0x14]; Vec min; Vec max; };
@@ -5803,12 +5768,10 @@ extern "C" void fn_801A34D0(void *arg0, Vec *arg1, Vec *arg2) {
     f32 sp14[3];
     f32 sp8[3];
     f32 *mat = box->matrix;
-    f32 temp;
     if (&sp8[0] == &box->min.x) {
         f32 x, y, z;
         f32 m0, m3, m6, m1, m4, m7, m2, m5, m8;
-        temp = mat[3];
-        m3 = temp; m4 = mat[4]; m5 = mat[5];
+        m3 = mat[3]; m4 = mat[4]; m5 = mat[5];
         m0 = mat[0]; m1 = mat[1]; m2 = mat[2];
         m6 = mat[6]; m7 = mat[7]; m8 = mat[8];
         x = box->min.x; y = box->min.y; z = box->min.z;
@@ -5889,34 +5852,16 @@ extern "C" void fn_801A34D0(void *arg0, Vec *arg1, Vec *arg2) {
     arg1->y = arg2->y;
     arg1->z = arg2->z;
     {
-        f32 p = arg1->x; f32 m = sp14[0];
-        p = (p < m) ? p : m;
-        arg1->x = p;
-    }
-    {
-        f32 m = sp14[1]; f32 p = arg1->y;
-        p = (p < m) ? p : m;
-        arg1->y = p;
-    }
-    {
-        f32 m = sp14[2]; f32 p = arg1->z;
-        p = (p < m) ? p : m;
-        arg1->z = p;
-    }
-    {
-        f32 m = sp14[0]; f32 p = arg2->x;
-        p = (p > m) ? p : m;
-        arg2->x = p;
-    }
-    {
-        f32 m = sp14[1]; f32 p = arg2->y;
-        p = (p > m) ? p : m;
-        arg2->y = p;
-    }
-    {
-        f32 m = sp14[2]; f32 p = arg2->z;
-        p = (p > m) ? p : m;
-        arg2->z = p;
+        struct H {
+            static inline f32 minF(f32 a, f32 b) { return a < b ? a : b; }
+            static inline f32 maxF(f32 a, f32 b) { return a > b ? a : b; }
+        };
+        arg1->x = H::minF(arg1->x, sp14[0]);
+        arg1->y = H::minF(arg1->y, sp14[1]);
+        arg1->z = H::minF(arg1->z, sp14[2]);
+        arg2->x = H::maxF(arg2->x, sp14[0]);
+        arg2->y = H::maxF(arg2->y, sp14[1]);
+        arg2->z = H::maxF(arg2->z, sp14[2]);
     }
     f32 pad = 1.5f;
     arg2->x = arg2->x + pad;
@@ -5924,8 +5869,7 @@ extern "C" void fn_801A34D0(void *arg0, Vec *arg1, Vec *arg2) {
     arg1->x = arg1->x - pad;
     arg1->z = arg1->z - pad;
 }
-#pragma fp_contract on
-#pragma scheduling invalid_target
+#pragma pop
 /* Return the length of the larger of the two basis vectors at offsets 0x30 and 0x24. */ extern "C" f32 getMaxBasisVectorLength(s32 self) {
     /* Return the length of the larger of the two basis vectors at offsets 0x30 and 0x24. */
     f32 sqLen1 = PSVECDotProduct((Vec *)(self + 0x30), (Vec *)(self + 0x30));
@@ -6683,17 +6627,30 @@ extern "C" void* initSoeventNode(void* node, s32 instanceId, s32 classId, void* 
    unknown tags leave the child slot null.  Returns the group shape. */
 extern "C" void* initGroupShape(void* groupShape, s32 byteSwap, void* childShape) {
     u8* p = (u8*)groupShape;
-    u8* q = p + 4;
     s32 magic;
     *(void**)groupShape = lbl_803336F8;
     if (byteSwap) {
-        s32 i;
-        Swap4(p + 0x34);
-        Swap4(p + 0x38);
-        for (i = 0; i < 2; i++) {
+        u8 b3a, b3b, b36, b37, b34, b38, b35, b39;
+        b34 = p[0x34];
+        b37 = p[0x37];
+        b35 = p[0x35];
+        b36 = p[0x36];
+        b38 = p[0x38];
+        b3b = p[0x3B];
+        b39 = p[0x39];
+        b3a = p[0x3A];
+        p[0x34] = b37;
+        p[0x37] = b34;
+        p[0x35] = b36;
+        p[0x36] = b35;
+        p[0x38] = b3b;
+        p[0x3B] = b38;
+        p[0x39] = b3a;
+        p[0x3A] = b39;
+        for (s32 i = 0; i < 2; i++) {
+            u8* q = p + 4 + i * 0x18;
             Swap4(q); Swap4(q + 4); Swap4(q + 8);
             Swap4(q + 0xC); Swap4(q + 0x10); Swap4(q + 0x14);
-            q += 0x18;
         }
     }
     *(s32*)(p + 0x48) = 0;
