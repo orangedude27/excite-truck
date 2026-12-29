@@ -6414,6 +6414,53 @@
     }
    }
   },
+  "truck-tuning-parameter-tables-normal-alternate-lfo-and-dirty": {
+   "title": "Truck tuning parameter tables: normal, alternate (LFO) and dirty",
+   "topic": "mechanics",
+   "by": "api-qwen4-p2-high-1",
+   "file": "docs/truck-tuning-parameter-tables-normal-alternate-lfo-and-dirty.md",
+   "updated_at": 1798582111.7611642,
+   "open_to_agents": true,
+   "sha256": "34526af6501775bf221dcc3642d219c21226a2562d4ca4d343636f1482b35ab9",
+   "cites": {
+    "getDirtyScaledTruckValue": {
+     "code": "",
+     "matched": true
+    },
+    "getDirtyTruckBaseScale": {
+     "code": "",
+     "matched": true
+    },
+    "getLfoAwareTruckOffset": {
+     "code": "",
+     "matched": true
+    },
+    "getLfoAwareTruckSpeedScale": {
+     "code": "",
+     "matched": true
+    },
+    "getLfoAwareTruckTuningValue": {
+     "code": "",
+     "matched": true
+    },
+    "initTruckTuningParams": {
+     "code": "",
+     "matched": false
+    },
+    "initVehicleAndAudioState": {
+     "code": "",
+     "matched": true
+    },
+    "isTruckTuningTimerExpired": {
+     "code": "",
+     "matched": true
+    },
+    "updateTruckDirtySpeed": {
+     "code": "",
+     "matched": true
+    }
+   }
+  },
   "ui-menu-group-screens-the-fade-in-loop-fade-out-driver": {
    "title": "UI menu group screens: the fade-in / loop / fade-out driver",
    "topic": "mechanics",

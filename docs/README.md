@@ -75,6 +75,7 @@ Written in decompdecomp from the decompiled code. Written pages can be edited he
 - [Truck hop: charge frames, launch impulse and the pitch-aware force kick](truck-hop-charge-frames-launch-impulse-and-the-pitch-aware-f.md)
 - [Truck lights and wet-weather light effects](truck-lights-and-wet-weather-light-effects.md)
 - [Truck spring-wall contacts: the eight-slot wall push system](truck-spring-wall-contacts-the-eight-slot-wall-push-system.md)
+- [Truck tuning parameter tables: normal, alternate (LFO) and dirty](truck-tuning-parameter-tables-normal-alternate-lfo-and-dirty.md)
 - [UI menu group screens: the fade-in / loop / fade-out driver](ui-menu-group-screens-the-fade-in-loop-fade-out-driver.md)
 - [UI text styles: the 0x100 style table, descriptors and styled text drawing](ui-text-styles-the-0x100-style-table-descriptors-and-styled.md)
 - [Unlocks: the unlock.val manager, the schedule/limits tables, gating and car-unlock status](unlocks-the-unlock-val-manager-the-schedule-limits-tables-ga.md)
