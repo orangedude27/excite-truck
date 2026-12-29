@@ -1019,16 +1019,24 @@ extern void qsort(void *, unsigned int, unsigned int, int (*)(const void *, cons
 #pragma opt_loop_invariants on
 #pragma ppc_psq_save on
 #pragma pop
-static u8 s_carSnapshotPool_802887EC[0x10] = {0};
-static u8 s_carDistanceRecords_802887EC[0x80] = {0};
-static void (*s_carCallbacks_802887EC[8])(void *, s32) = {0};
+/* Local views of the module's per-car data: the snapshot-pool descriptor (record base at
+ * +0, active count at +4), the 0x10-byte near-object distance records, and the callback
+ * list registered through registerCarCallback. */
+static u8 carSnapshotPoolDesc[0x10] = {0};
+static u8 carDistanceRecords[0x80] = {0};
+static void (*carCallbacks[8])(void *, s32) = {0};
+/* Run every per-car callback registered with registerCarCallback over the frame's sorted
+ * near-object list (carDistanceRecords) and its active count (carSnapshotPoolDesc + 4).
+ * startupGameSubsystems calls this once per frame after sortCarsByPlayerDistance; the
+ * registered callbacks include waterSplashCallback, updateCarSmokeEffects and the
+ * wheel-trail and race-effect updaters. */
 #pragma scheduling on
 void runCarCallbacks(void) {
     s32 i;
     for (i = 0; i < gCarCallbackCount; i++) {
-        void *dist = s_carDistanceRecords_802887EC;
-        s32 count = ((s32 *)s_carSnapshotPool_802887EC)[1];
-        s_carCallbacks_802887EC[i](dist, count);
+        void *dist = carDistanceRecords;
+        s32 count = ((s32 *)carSnapshotPoolDesc)[1];
+        carCallbacks[i](dist, count);
     }
 }
 /* Set the seed of the module's 31-bit LCG random generator (state randomState, advanced by nextRandom). */
