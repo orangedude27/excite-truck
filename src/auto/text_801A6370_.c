@@ -15,6 +15,12 @@
 // The ticksToSeconds claim (0x801A6370, open, best 482) is STILL HELD and blocks
 // claim_readable; release_function
 // is broken, so just let the lease expire (get_claims shows the live token).
+// 2026-06-29 session: claim_function("easiest") while the lease was held did NOT
+// claim anything but DID renew the lease — get_claims shows token unchanged
+// (cd3a39305b1420511d47b413) with expires_at moved 1798578775 -> 1798579442,
+// despite the reply saying "unchanged". Confirmed: never call claim_function
+// while any lease is held; only poll claim_readable (refusals do not renew).
+// Wait until epoch 1798579442, then claim_readable serves the next readable.
 // offsetResourceVertices (0x801C27D8) comment/naming work is DONE via guard-verified
 // edit_file in src/auto/text_801C109C.cpp (WAVE_PUSH_SCALE + block comment); the
 // readable flag only flips via make_readable/polish_function, which stay broken.
