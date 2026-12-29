@@ -4942,19 +4942,19 @@ extern "C" s32 findArcFileByName(ARCHandle *handle, const char *name) {
     s32 result = -1;
     register const char *n = name;
     register ARCHandle *h = handle;
-    const char *panicFile;
+    ARCHandle *h2;
 
     if (!ARCOpenDir(h, sArcCurrentDir, &dir))
         Panic__Q26nw4hbm2dbFPCciPCce(sArcResourceAccessorFile, 0x30, sArcResourceAssertMsg);
 
-    panicFile = sArcResourceAccessorFile;
+    h2 = h;
 
     while (ARCReadDir(&dir, &entry)) {
         if (entry.isDir) {
-            if (!ARCChangeDir(h, entry.name))
-                Panic__Q26nw4hbm2dbFPCciPCce(panicFile, 0x39, sArcResourceAssertMsg);
-            result = findArcFileByName(h, n);
-            if (!ARCChangeDir(h, sArcParentDir))
+            if (!ARCChangeDir(h2, entry.name))
+                Panic__Q26nw4hbm2dbFPCciPCce(sArcResourceAccessorFile, 0x39, sArcResourceAssertMsg);
+            result = findArcFileByName(h2, n);
+            if (!ARCChangeDir(h2, sArcParentDir))
                 Panic__Q26nw4hbm2dbFPCciPCce(sArcResourceAccessorFile, 0x3C, sArcResourceAssertMsg);
             if (result == -1) continue;
             break;
