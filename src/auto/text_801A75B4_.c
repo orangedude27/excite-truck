@@ -366,8 +366,8 @@ static inline void copy_recs_801A7A5C(ControllerInputState *src, ControllerInput
 void resetInputState(void)
 {
   float zero = 0.0f;
-  Rec_801A7A5C *currRows;
-  Rec_801A7A5C *prevRows;
+  ControllerInputState *currRows;
+  ControllerInputState *prevRows;
   int controller;
   float nextValue;
   unsigned char byteValue;
