@@ -299,7 +299,7 @@ extern "C" char lbl_803369A0[];
 extern "C" void *memcpy(void *, const void *, unsigned long);
 #pragma push
 #pragma scheduling on
-extern "C" void fn_801B8CC0(Vec *arg0, int arg1, int *arg2, Vec arg3) {
+extern "C" void getModelNodeWorldPos(Vec *arg0, int arg1, int *arg2, Vec arg3) {
     *arg0 = arg3;
     if (hasMRJTItem(arg1, (int)arg2) != 0) {
         void *p = createModelHandle(arg1, (int)arg2, -1);
@@ -540,7 +540,7 @@ extern "C" void fn_801B92F0(void *arg0, int arg1)
     car->towed = (((unsigned int *)getRaceStateBlock())[1] >> 12) & 1;
     initVehicleFromSetup(car, arg1);
 
-    car->anchorPos = ((Vec3 (*)(int, const char *, Vec3))fn_801B8CC0)(
+    car->anchorPos = ((Vec3 (*)(int, const char *, Vec3))getModelNodeWorldPos)(
         car->model,
         (const char *)&lbl_8055A918,
         Vec3(0.0f, 0.0f, 3.0f));
@@ -555,7 +555,7 @@ extern "C" void fn_801B92F0(void *arg0, int arg1)
         ? Vec3(0.0f, 0.0f, bbox2[4] - 0.1524f)
         : Vec3(0.0f, 0.4318f, bbox2[4] - 0.2032f);
 
-    car->carPos = ((Vec3 (*)(int, const char *, Vec3))fn_801B8CC0)(
+    car->carPos = ((Vec3 (*)(int, const char *, Vec3))getModelNodeWorldPos)(
         car->player->model,
         (const char *)&lbl_8055A918,
         defaultPos);
