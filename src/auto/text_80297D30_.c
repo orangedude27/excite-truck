@@ -8,6 +8,7 @@ extern void fn_8000D838(void *record);
 #define registerStaticDtorRecord fn_8000D838 /* tag the record 0x31 and push it on gStaticDtorListHead */
 #pragma push
 #pragma scheduling on
+#pragma opt_propagation off
 /* Startup constructor of this auto unit (entry _ctor_fn_80297D30_0 in .ctors):
    pushes the 4-byte block at sStaticDtorRecord55F798 onto a static registration list
    (the registrar links the block in behind the gStaticDtorListHead chain head), then
