@@ -12,7 +12,7 @@ extern void MRModel_SubmitInstanceAt(int, void *, int, int);
 extern int queueVec3Thunk(int, void *, int, float);
 extern float *DrawList_getCurrentMatrix();
 extern float lbl_80562E98;
-extern float lbl_80562E90;
+extern float sUnitFloatOne;
 void updateVehicleModel(void *);
 void drawVehicleParts(void *);
 void drawVehicleWheels(void *);
@@ -605,7 +605,7 @@ void drawVehiclesForPass(long renderObj, long pass) {
             count++;
         }
     }
-    sSavedRenderState[2] = ((float (*)(float))setGlobalDrawScalar)(lbl_80562E90);
+    sSavedRenderState[2] = ((float (*)(float))setGlobalDrawScalar)(sUnitFloatOne);
     savedDrawColor = setDrawListColor(((int *)sSavedRenderState)[0]);
     savedAmbientColor = setLightAmbientColor(((int *)sSavedRenderState)[1]);
     /* Attached effect objects of the other vehicles. */
@@ -1003,10 +1003,10 @@ void drawVehicleInteriorView(void *arg0)
     v[4] = sZeroPointZero; v[5] = lbl_80562EAC;
     v[6] = lbl_80562EB0; v[7] = lbl_80562EA8; v[8] = sZeroPointZero;
     *((int *) (&v[9])) = -1;
-    v[10] = lbl_80562E90; v[11] = lbl_80562EAC;
+    v[10] = sUnitFloatOne; v[11] = lbl_80562EAC;
     v[12] = lbl_80562EB0; v[13] = lbl_80562EB4; v[14] = sZeroPointZero;
     *((int *) (&v[15])) = -1;
-    v[16] = lbl_80562E90; v[17] = sZeroPointZero;
+    v[16] = sUnitFloatOne; v[17] = sZeroPointZero;
     v[18] = lbl_80562EA4; v[19] = lbl_80562EB4; v[20] = sZeroPointZero;
     *((int *) (&v[21])) = -1;
     v[22] = sZeroPointZero; v[23] = sZeroPointZero;
@@ -1068,7 +1068,7 @@ void drawVehicleInteriorView(void *arg0)
       big[2].z = dir2.z * s2;
     }
     {
-      float s3 = lbl_80562E90 - *(float *)(*(char **)(o + 0x3C) + 0x44);
+      float s3 = sUnitFloatOne - *(float *)(*(char **)(o + 0x3C) + 0x44);
       big[3].x = dir2.x * s3;
       big[3].y = dir2.y * s3;
       big[3].z = dir2.z * s3;
@@ -1109,7 +1109,7 @@ void drawVehicleInteriorView(void *arg0)
 
 extern void copyTransformFields(void *, void *);
 extern void updateWheelEffectTransform(long, long, void *, float);
-extern float lbl_80562E90;
+extern float sUnitFloatOne;
 extern float __fabsf(float);
 #pragma opt_common_subs off
 #pragma opt_loop_invariants off
@@ -1185,7 +1185,7 @@ extern float __fabsf(float);
 #pragma opt_loop_invariants reset
 #pragma scheduling on
 
-extern float sZeroPointZero, lbl_80562E90, lbl_80562E9C, lbl_80562EC8;
+extern float sZeroPointZero, sUnitFloatOne, lbl_80562E9C, lbl_80562EC8;
 float DrawList_squaredDistanceToCamera(void*);
 long GetPlayerConfigFlag2(long);
 short getGroundIndex(void*, long);
@@ -1223,7 +1223,7 @@ process:
     settings.third = *(volatile long*)((char*)arg0 + 0x30);
     entry = getGroundIndex(arg0, settings.first);
     vector[0] = sZeroPointZero;
-    vector[1] = lbl_80562E90;
+    vector[1] = sUnitFloatOne;
     vector[2] = sZeroPointZero;
     result = 0;
     if (queryGroundFromPoint(&entry, &settings, vector, &result, sZeroPointZero) != 0) {
@@ -1231,7 +1231,7 @@ process:
         limit = lbl_80562E9C;
         var_f29 = *(float*)((char*)arg0 + 0x2C) - settings.second.value;
         limit = limit > dot ? limit : dot;
-        var_f30 = lbl_80562E90 / limit;
+        var_f30 = sUnitFloatOne / limit;
     } else {
         var_f29 = sZeroPointZero;
         var_f30 = lbl_80562EC8;
@@ -1566,7 +1566,7 @@ void MRModel_ReleaseModel(long);
     extern void setCarMgrEntryValue(int, int);
     extern char lbl_8055B088;
     extern char lbl_8055B090;
-    extern float lbl_80562E90;
+    extern float sUnitFloatOne;
     extern float sZeroPointZero;
     extern float sGaugeRangeFraction;
     extern float sTempGaugeRangeHigh;
@@ -1588,7 +1588,7 @@ void MRModel_ReleaseModel(long);
 
     setupGaugeFromConfig((void *)(vehicle + 0x384), (void *)chassisId,
                 *(int *)((char *)vehicle + 0x178), gaugeNames + 0x1E4,
-                (int)&lbl_8055B088, lbl_80562E90, sZeroPointZero);
+                (int)&lbl_8055B088, sUnitFloatOne, sZeroPointZero);
     setupGaugeFromConfig((void *)(vehicle + 0x18C), (void *)chassisId,
                 *(int *)((char *)vehicle + 0x178), gaugeNames + 0x1F0,
                 *(int *)((char *)vehicle + 0x3C) + 0x4C, sGaugeRangeFraction, sZeroPointZero);
@@ -1598,10 +1598,10 @@ void MRModel_ReleaseModel(long);
                 sGaugeRangeFraction, sZeroPointZero);
     setupGaugeFromConfig((void *)(vehicle + 0x1E0), (void *)chassisId,
                 *(int *)((char *)vehicle + 0x178), gaugeNames + 0x20C,
-                *(int *)((char *)vehicle + 0x3C) + 0x34, lbl_80562E90, sZeroPointZero);
+                *(int *)((char *)vehicle + 0x3C) + 0x34, sUnitFloatOne, sZeroPointZero);
     setupGaugeFromConfig((void *)(vehicle + 0x234), (void *)chassisId,
                 *(int *)((char *)vehicle + 0x178), gaugeNames + 0x218,
-                *(int *)((char *)vehicle + 0x3C) + 0x2B0, lbl_80562E90, sZeroPointZero);
+                *(int *)((char *)vehicle + 0x3C) + 0x2B0, sUnitFloatOne, sZeroPointZero);
     setupGaugeFromConfig((void *)(vehicle + 0x288), (void *)chassisId,
                 *(int *)((char *)vehicle + 0x178), gaugeNames + 0x22C,
                 *(int *)((char *)vehicle + 0x3C) + 0x2AC, sTempGaugeRangeHigh, sTempGaugeRangeLow);
@@ -1610,7 +1610,7 @@ void MRModel_ReleaseModel(long);
                 *(int *)((char *)vehicle + 0x3C) + 0x2A0, sTempGaugeRangeHigh, sTempGaugeRangeLow);
     setupGaugeFromConfig((void *)(vehicle + 0x330), (void *)chassisId,
                 *(int *)((char *)vehicle + 0x178), gaugeNames + 0x250,
-                *(int *)((char *)vehicle + 0x3C) + 0x2B8, lbl_80562E90, sZeroPointZero);
+                *(int *)((char *)vehicle + 0x3C) + 0x2B8, sUnitFloatOne, sZeroPointZero);
 }
 #pragma cplusplus reset
 #pragma pop
