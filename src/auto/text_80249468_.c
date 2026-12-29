@@ -19,7 +19,7 @@ static struct MenuFooterObj_80249468 sMenuFooterObj = {0};
 extern void fn_8000D838(void *);
 extern void __register_global_object(void *, void *, void *);
 extern void safeDeleteObject7(void);
-extern unsigned char lbl_803438C0[];
+extern unsigned char sMenuFooterQueryTable[];
 extern int sMenuFooterStateHandle;
 extern int sMenuFooterStateStatus;
 
@@ -37,7 +37,7 @@ extern int sMenuFooterStateStatus;
     sMenuFooterObj.f14 = 0;
     sMenuFooterObj.f18 = -1;
     sMenuFooterObj.f1c = 0;
-    sMenuFooterObj.f20 = lbl_803438C0;
+    sMenuFooterObj.f20 = sMenuFooterQueryTable;
     sMenuFooterObj.f24 = &sMenuFooterObj;
     __register_global_object(&sMenuFooterObj, safeDeleteObject7, sDtorLink_80498948);
 }
