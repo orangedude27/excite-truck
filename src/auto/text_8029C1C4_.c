@@ -1130,7 +1130,7 @@ extern void fn_8029E130(void *, float *, float *, float);
 #pragma push
 #pragma processor 750
 #pragma scheduling invalid_target
-void fn_8029DA24(void *arg0, float *arg1, int x, int z) {
+void WaterPool_SurfaceNormalAt(void *arg0, float *arg1, int x, int z) {
     const float one = 1.0f;
     extern float waterZero, waterOne, waterHalf, lbl_8056468C;
     extern void PSVECNormalize(float *, float *);
@@ -1210,7 +1210,7 @@ void fn_8029DB78(void *arg0, void *arg1, int x, int z) {
     out[2] = vz;
     out[1] = vy;
     out[0] = vx;
-    fn_8029DA24(arg0, normal, x, z);
+    WaterPool_SurfaceNormalAt(arg0, normal, x, z);
     diff[0] = out[0] - *(float *)(p + 0x64);
     diff[1] = out[1] - *(float *)(p + 0x68);
     diff[2] = out[2] - *(float *)(p + 0x6C);
