@@ -3191,7 +3191,11 @@ extern "C" void VFiPFCACHE_FreeFATPage(void *cache, void *pagePtr) {
 }
 
 extern "C" void VFiPFCACHE_FreeFATPage_800A8E10(void *cache, void *pagePtr) {
-    /* Clear a FAT cache page and remove or relink it in the cache's page list at offset 0x1634. */
+    /* The SDK's VFiPFCACHE_FreeDataPage (pf_cache.h): clears a data cache page and
+     * removes or relinks it in the volume's data-page list at cache+0x1634. The
+     * address suffix only marks it apart from the SDK's VFiPFCACHE_FreeFATPage at
+     * 0x800A8D80, which works on the FAT-list at +0x1630; the two bodies differ
+     * only in that list offset. */
     u8 *page = (u8 *)pagePtr;
     void *head = *(void **)((u8 *)cache + 0x1634);
     void *nextHead;
