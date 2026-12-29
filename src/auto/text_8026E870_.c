@@ -203,30 +203,16 @@ extern f32 lbl_80563E40, lbl_80563E44, lbl_80563E48, lbl_80563E4C;
 f32 getCameraPitchForMode(s32 arg0, void *arg1, f32 farg0) {
     f32 value;
     switch (arg0) {
-    case 6:
-        return lbl_80563E48;
     case 4:
+    case 8:
+    default:
         return lbl_80563E40;
     case 5:
-        return lbl_80563E44;
     case 7:
-    case 8:
-    case 9:
-    case 10:
-    case 11:
-    case 12:
-    case 13:
-    case 14:
-    case 15:
-    case 16:
-    case 17:
-    case 18:
-    case 19:
-    case 20:
-    case 21:
-    case 22:
+        return lbl_80563E44;
+    case 6:
+        return lbl_80563E48;
     case 23:
-    default:
         value = lbl_80563E48 + lbl_80563E4C * farg0;
         if (value < lbl_80563E40)
             return value;
@@ -443,7 +429,7 @@ void fn_8026EF48(void *arg0, void *arg1, void *arg2, f32 farg0) {
         f30 = sp48.z;
         f31 = sp48.y;
         rec = (char *)sub + 0x6C;
-        f29 = QueryGroundHeightAtXZ(rec, lbl_80563E84 + sp48.x, lbl_80563E84 + f30);
+        f29 = QueryGroundHeightAtXZ(rec, sp48.x + lbl_80563E84, lbl_80563E84 + f30);
         sp3C.x = lbl_80563E84 + sp48.x;
         sp3C.y = f31;
         sp3C.z = lbl_80563E84 + f30;
@@ -464,7 +450,7 @@ void fn_8026EF48(void *arg0, void *arg1, void *arg2, f32 farg0) {
         if (raycastGroundDown(&sp24, &spC, 0, 0, (s32)isGroundItemTypeAllowed, sp48.x - lbl_80563E84, lbl_80563E84) != 0) {
             f27 = f27 > spC ? f27 : spC;
         }
-        f26 = QueryGroundHeightAtXZ(rec, lbl_80563E84 + sp48.x, f30 - lbl_80563E84);
+        f26 = QueryGroundHeightAtXZ(rec, sp48.x + lbl_80563E84, f30 - lbl_80563E84);
         sp18.x = lbl_80563E84 + sp48.x;
         sp18.y = f31;
         sp18.z = f30 - lbl_80563E84;
@@ -484,28 +470,34 @@ void fn_8026EF48(void *arg0, void *arg1, void *arg2, f32 farg0) {
         f3 = f3 < f0 ? f3 : f0;
         f3 = f3 > floatZeroConst ? f3 : floatZeroConst;
         f1_1 = lbl_80563E88 * (lbl_80563E8C + f3 * lbl_80563E90);
-        if (flag) {
-            f2 = lbl_80563E94;
-        } else {
-            f2 = lbl_80563E98;
+        {
+            f32 stepDown;
+            if (flag) {
+                stepDown = lbl_80563E94;
+            } else {
+                stepDown = lbl_80563E98;
+            }
+            if (f4_1 < entry[1]) {
+                f0 = entry[1] - stepDown;
+                f4_1 = f4_1 > f0 ? f4_1 : f0;
+                entry[1] = f4_1;
+            } else {
+                f0 = entry[1] + f1_1;
+                f4_1 = f4_1 < f0 ? f4_1 : f0;
+                entry[1] = f4_1;
+            }
         }
-        if (f4_1 < entry[1]) {
-            f0 = entry[1] - f2;
-            f4_1 = f4_1 > f0 ? f4_1 : f0;
-            entry[1] = f4_1;
-        } else {
-            f0 = entry[1] + f1_1;
-            f4_1 = f4_1 < f0 ? f4_1 : f0;
-            entry[1] = f4_1;
-        }
-        if ((f32)(unsigned int)(Camera_GetTimer(*(s32 *)((char *)sub + 0x1EC)) > floatZeroConst) != floatZeroConst) {
-            f1_2 = lbl_80563E9C + entry[3];
-            f1_3 = f1_2 < floatOneConst ? f1_2 : floatOneConst;
-            entry[3] = f1_3;
-        } else {
-            f0 = entry[3] - lbl_80563EA0;
-            f0 = f0 > floatZeroConst ? f0 : floatZeroConst;
-            entry[3] = f0;
+        {
+            f32 t = (f32)(unsigned int)(Camera_GetTimer(*(s32 *)((char *)sub + 0x1EC)) > floatZeroConst);
+            if (t != floatZeroConst) {
+                f1_2 = lbl_80563E9C + entry[3];
+                f1_3 = f1_2 < floatOneConst ? f1_2 : floatOneConst;
+                entry[3] = f1_3;
+            } else {
+                f0 = entry[3] - lbl_80563EA0;
+                f0 = f0 > floatZeroConst ? f0 : floatZeroConst;
+                entry[3] = f0;
+            }
         }
     }
     f0 = entry[1];
@@ -518,13 +510,13 @@ void fn_8026EF48(void *arg0, void *arg1, void *arg2, f32 farg0) {
     f1_4 = (f2 - ((f32 *)gCameraShakeProfile)[2]) / (f3 - ((f32 *)gCameraShakeProfile)[2]);
     f4_3 = f4_2 < f1_4 ? f4_2 : f1_4;
     f4_4 = f4_3 > floatZeroConst ? f4_3 : floatZeroConst;
-    f4_5 = floatZeroConst + f4_4 * floatOneConst;
+    f1_6 = floatOneConst;
+    f4_5 = floatZeroConst + f4_4 * f1_6;
     f0 = lbl_80563E4C * f4_5;
     ((Vec *)arg1)->y = ((Vec *)arg1)->y + ((f32 *)gCameraShakeProfile)[0] * f4_5;
     ((Vec *)arg2)->y = ((Vec *)arg2)->y + ((f32 *)gCameraShakeProfile)[1] * f4_5;
-    f1_5 = f1_4 < f0 ? f1_4 : f0;
-    f1_6 = floatOneConst;
-    fn_8026ED64((s32 *)arg0, (Vec *)arg1, (Vec *)arg2, f1_6);
+    f1_5 = f1_6 < f0 ? f1_6 : f0;
+    fn_8026ED64((s32 *)arg0, (Vec *)arg1, (Vec *)arg2, f1_5);
 }
 #pragma pop
 
@@ -1118,93 +1110,94 @@ extern f32 lbl_80563F28;
 void fn_802704E4(Car *car) {
     f32 f0;
     register f32 f7;
-    Vec spC;
-    Vec sp18;
     Vec sp48;
     f32 f30;
     Vec sp3C;
     unsigned int cond;
     Vec sp30;
     f32 f29;
-    f32 sp8;
     f32 f1;
     unsigned cond29;
     Vec sp24;
+    volatile Vec sp18;
+    Vec spC;
+    f32 sp8;
     f32 f6;
     f32 f31;
     f32 f2;
     cond = getActiveRacerCount() > 1;
-    f0 = floatOneConst - car->unk13C * lbl_80563ED0;
+    {
+        f32 c = car->unk13C;
+        f0 = 1.0f - 0.35f * c;
+    }
     f1 = *(f32 *)((char *)car->sub + 0x5B4);
-    f2 = cond ? lbl_80563ED8 : lbl_80563EC0;
+    f2 = cond ? 8.0f : 4.0f;
     f1 = f2 + f1 * f0;
     sp8 = f1;
-    f29 = (*(f32 *)((char *)car->sub + 0x5B8)) + (lbl_80563F20);
+    f29 = 2.1f + (*(f32 *)((char *)car->sub + 0x5B8));
     if (car->state != 9) {
-        *(s32 *)&car->v114.x = *(s32 *)&car->vE4.x;
-        *(s32 *)&car->v114.y = *(s32 *)&car->vE4.y;
-        f7 = car->v114.x + car->vD8.x * lbl_80563E44;
-        f6 = car->v114.y + car->vD8.y * lbl_80563E44;
-        f2 = car->v114.z + car->vD8.z * lbl_80563E44;
-        *(s32 *)&car->v114.z = *(s32 *)&car->vE4.z;
-        car->mF0[0] = car->mC0[0];
-        car->mF0[1] = car->mC0[1];
-        car->mF0[2] = car->mC0[2];
-        car->mF0[3] = car->mC0[3];
-        car->mF0[4] = car->mC0[4];
-        car->mF0[5] = car->mC0[5];
-        *(s32 *)&car->v108.x = *(s32 *)&car->vD8.x;
-        *(s32 *)&car->v108.y = *(s32 *)&car->vD8.y;
-        *(s32 *)&car->v108.z = *(s32 *)&car->vD8.z;
+        f32 s = -10.0f;
+        car->v114 = car->vE4;
+        f7 = car->v114.x + car->vD8.x * s;
+        f6 = car->v114.y + car->vD8.y * s;
+        f2 = car->v114.z + car->vD8.z * s;
+        *(Mat3x3 *)car->mF0 = *(Mat3x3 *)car->mC0;
         car->v114.x = f7;
         car->v114.y = f6;
         car->v114.z = f2;
     }
-    f31 = (*(u8 *)((char *)car->sub + 0x260C) != 0) ? floatOneConst : floatZeroConst;
+    f31 = (*(u8 *)((char *)car->sub + 0x260C) != 0) ? 1.0f : 0.0f;
     car->unkBC = scaleScalarByCameraPitch(car, &sp8);
     sp48 = car->vE4;
     f0 = *(f32 *)((char *)car->sub + 0x5E4);
-    f1 = cond ? lbl_80563F24 : lbl_80563E58;
-    sp48.y += f0 * f1;
+    {
+        f32 chosen;
+        if (cond) {
+            chosen = 2.5f;
+        } else {
+            chosen = 2.0f;
+        }
+        sp48.y += chosen * f0;
+    }
     if ((f32)__fabs(f31 - car->unk19C) <= s_floatEpsilon[0]) {
-        cond29 = *(f32 *)((char *)car->sub + 0x25D8) < lbl_80563F28;
+        cond29 = *(f32 *)((char *)car->sub + 0x25D8) < -0.1f;
         cond = !((f32)__fabs(f31) <= s_floatEpsilon[0]);
         sp3C.x = sp48.x - car->v114.x;
         sp3C.y = sp48.y - car->v114.y;
         sp3C.z = sp48.z - car->v114.z;
         f1 = PSVECMag(&sp3C);
-        f1 = f1 > lbl_80563EA8 ? f1 : lbl_80563EA8;
-        f1 = floatOneConst / f1;
+        f1 = f1 > 0.1f ? f1 : 0.1f;
+        f1 = 1.0f / f1;
         car->v108.x = sp3C.x * f1;
         car->v108.y = sp3C.y * f1;
         car->v108.z = sp3C.z * f1;
         f1 = PSVECMag(&car->v12C);
-        f0 = (f1 - lbl_80563F00) / lbl_80563F04;
-        f1 = floatOneConst;
+        f0 = (f1 - (4.0f / 3.0f)) / (80.0f / 3.0f);
+        f1 = 1.0f;
         f1 = f1 < f0 ? f1 : f0;
-        f1 = f1 > floatZeroConst ? f1 : floatZeroConst;
+        f1 = f1 > 0.0f ? f1 : 0.0f;
         if (((cond) && (!cond29)) || ((cond29) && (!cond))) {
-            f1 *= lbl_80563EA8;
+            f1 *= 0.1f;
         } else {
-            f1 = quadraticLerp(f1, lbl_80563F08);
+            f1 = quadraticLerp(f1, -0.5f);
         }
-        f30 = f1 + lbl_80563F0C * (car->unk198 - f1);
+        f30 = f1 + 0.9f * (car->unk198 - f1);
         car->unk198 = f30;
         sp30 = car->vD8;
         if (cond) {
-            sp30.x *= lbl_80563E6C;
-            sp30.y *= lbl_80563E6C;
-            sp30.z *= lbl_80563E6C;
+            sp30.x *= -1.0f;
+            sp30.y *= -1.0f;
+            sp30.z *= -1.0f;
         }
-        sp30.y *= lbl_80563EA4;
+        sp30.y *= 0.2f;
         f1 = PSVECMag(&sp30);
-        f0 = lbl_80563E60;
+        f0 = 0.05f;
         f0 = f0 > f1 ? f0 : f1;
-        f7 = floatOneConst / f0;
+        f7 = 1.0f / f0;
         sp30.x *= f7;
         sp30.y *= f7;
         sp30.z *= f7;
-        f6 = f30 + lbl_80563F14 * (floatOneConst - f30);
+        f6 = f30 + 0.7f * (1.0f - f30);
         f2 = sp30.z + f6 * (car->v108.z - sp30.z);
         f1 = sp30.y + f6 * (car->v108.y - sp30.y);
         f0 = sp30.x + f6 * (car->v108.x - sp30.x);
@@ -1215,26 +1208,25 @@ void fn_802704E4(Car *car) {
         car->v108.y = f1;
         car->v108.z = f2;
     } else {
-        f2 = lbl_80563E6C;
-        f0 = car->v108.x * f2;
-        f1 = car->v108.y * f2;
-        f2 = car->v108.z * f2;
+        f0 = car->v108.x * -1.0f;
+        f1 = car->v108.y * -1.0f;
+        f2 = car->v108.z * -1.0f;
         car->v108.y = f1;
         car->v108.x = f0;
         car->v108.z = f2;
     }
-    f2 = *(f32 *)((char *)car->sub + 0x5E4) * lbl_80563F18;
+    f2 = -13.0f * *(f32 *)((char *)car->sub + 0x5E4);
     car->v114.x = sp48.x + car->v108.x * f2;
     car->v114.y = sp48.y + car->v108.y * f2;
     car->v114.z = sp48.z + car->v108.z * f2;
-    f1 = *(f32 *)((char *)car->sub + 0x5E4) * -sp8;
+    f1 = -sp8 * *(f32 *)((char *)car->sub + 0x5E4);
     car->v7C.x = car->vE4.x + car->v108.x * f1;
     car->v7C.y = car->vE4.y + car->v108.y * f1;
     car->v7C.z = car->vE4.z + car->v108.z * f1;
     car->v7C.y += f29 * *(f32 *)((char *)car->sub + 0x5E4);
     sp24 = car->v7C;
     if (fn_801EA03C((char *)car->sub + 0x6C, &sp24) != 0) {
-        f0 = (lbl_80563E50 + sp24.y) * *(f32 *)((char *)car->sub + 0x5E4);
+        f0 = (0.5f + sp24.y) * *(f32 *)((char *)car->sub + 0x5E4);
         f2 = car->v7C.y;
         f2 = f2 > f0 ? f2 : f0;
         sp24.y = f2;
@@ -1244,9 +1236,9 @@ void fn_802704E4(Car *car) {
         sp24.z = car->v7C.z;
     }
     ((void (*)(void *, Vec *, Vec *))fn_8026EF48)(car, &sp24, &sp48);
-    spC.x = floatZeroConst;
-    spC.y = floatOneConst;
-    spC.z = floatZeroConst;
+    spC.x = 0.0f;
+    spC.y = 1.0f;
+    spC.z = 0.0f;
     fn_8026E870(&sp24, &sp48, car, &spC);
     car->unk19C = f31;
 }
