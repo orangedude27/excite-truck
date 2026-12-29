@@ -91,7 +91,7 @@ extern void releaseValueFile(void*);
 extern float PSVECDotProduct(float*, float*, float);
 extern void* destroyModelInstanceElement(void*, s32);
 extern char sRadiusScoreModeKey[];
-extern char lbl_80330528[];
+extern char sMechaSimpleArrayTypeName[];
 extern char lbl_80330688[];
 extern char lbl_803306A0[];
 extern char lbl_803306B4[];
@@ -493,7 +493,7 @@ extern "C" void buildModelEntryPool(void* alarm) {
         gModelEntryPool.limit = 0;
     }
     gModelEntryPool.cap = 5;
-    gModelEntryPool.ptr10 = (Entry28*)constructNewArray((void*)operatorNewArray(gModelEntryPool.cap * 0x28 + 0x10, &lbl_80330528), initModelEntryElement, destroyModelInstanceElement, 0x28, gModelEntryPool.cap);
+    gModelEntryPool.ptr10 = (Entry28*)constructNewArray((void*)operatorNewArray(gModelEntryPool.cap * 0x28 + 0x10, &sMechaSimpleArrayTypeName), initModelEntryElement, destroyModelInstanceElement, 0x28, gModelEntryPool.cap);
     gModelEntryPool.data = gModelEntryPool.ptr10;
     gModelEntryPool.limit = gModelEntryPool.cap;
     gModelEntryPool.count = 0;
