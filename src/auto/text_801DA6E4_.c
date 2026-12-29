@@ -5,12 +5,12 @@ extern char sDtorRecord_8055E970[4];
 extern void fn_8000D838(void *queue);
 /* .ctors entry: register this unit's static-destructor record (sDtorRecord_8055E970, .sbss)
  * on the global destructor list headed by gStaticDtorListHead (see fn_8000D838). */
-void registerStaticDtorRecord55E970(void) {
+void registerDtorRecord_801DA6E4(void) {
 #define gStaticDtorRecord sDtorRecord_8055E970
     fn_8000D838(gStaticDtorRecord);
 #undef gStaticDtorRecord
 }
 
 #pragma force_active on
-__declspec(section ".ctors") void (* const _ctor_fn_801DA6E4_0)(void) = registerStaticDtorRecord55E970;
+__declspec(section ".ctors") void (* const _ctor_fn_801DA6E4_0)(void) = registerDtorRecord_801DA6E4;
 #pragma force_active reset
