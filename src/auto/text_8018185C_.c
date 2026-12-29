@@ -309,16 +309,20 @@ float getDirtyScaledTruckValue(void *truck) {
     return *((float *)((unsigned char *)truck + 0x2d8)) * factor;
 }
 
-float getLfoAwareTruckOffset(void *arg0) {
-    float f;
-    if (*((unsigned char *)arg0 + 0x259D) != 0) {
-        f = sDirtyTruckParams[7];
+/* Return the truck's field +0x2D0 plus a tuning offset chosen by state: the dirty-table
+ * value sDirtyTruckParams[7] when the truck's dirty flag (+0x259D) is set, otherwise the
+ * LFO-mode value alternateTruckParams[13] when gLfoModeFlag is set, otherwise
+ * normalTruckParams[7]. Callers scale the result by a fixed tuning coefficient. */
+float getLfoAwareTruckOffset(void *truck) {
+    float tuningOffset;
+    if (*((unsigned char *)truck + 0x259D) != 0) {
+        tuningOffset = sDirtyTruckParams[7];
     } else if (gLfoModeFlag != 0) {
-        f = alternateTruckParams[13];
+        tuningOffset = alternateTruckParams[13];
     } else {
-        f = normalTruckParams[7];
+        tuningOffset = normalTruckParams[7];
     }
-    return *((float *)((unsigned char *)arg0 + 0x2D0)) + f;
+    return *((float *)((unsigned char *)truck + 0x2D0)) + tuningOffset;
 }
 /* Return a truck tuning value from the alternate parameter table when the LFO mode flag is set, otherwise from the normal table. */
 float getLfoAwareTruckTuningValue(void) {
