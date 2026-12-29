@@ -778,29 +778,33 @@ void StackAlloc_applyCurrent(void *record) {
     }
     alloc->status = entry->status;
 }
-void fn_802DABA4(const float *arg0) {
+/* Queue the view-basis draw record: scale each of the two input 3-float basis vectors by
+ * +10 and by -10 (12 floats total) and hand them to the stack allocator as one vec3 queue
+ * entry, then apply the resulting record.  Called through the mrmodel.c thunk
+ * applyViewBasisToRenderState, which tail-forwards the caller's transform pointer. */
+void fn_802DABA4(const float *basis) {
     float sp[12];
     float s1;
     float pos;
     float temp;
     do {
-    temp = arg0[0];
+    temp = basis[0];
     pos = 10.0f;
     sp[0] = temp * pos;
-    s1 = arg0[1] * pos;
+    s1 = basis[1] * pos;
     sp[1] = s1;
-    s1 = arg0[2] * pos;
+    s1 = basis[2] * pos;
     sp[2] = s1;
     temp = -10.0f;
-    sp[3] = arg0[0] * temp;
-    sp[4] = arg0[1] * temp;
-    sp[5] = arg0[2] * temp;
-    sp[6] = arg0[3] * pos;
-    sp[7] = arg0[4] * pos;
-    sp[8] = arg0[5] * pos;
-    sp[9] = arg0[3] * temp;
-    sp[10] = arg0[4] * temp;
-    sp[11] = arg0[5] * temp;
+    sp[3] = basis[0] * temp;
+    sp[4] = basis[1] * temp;
+    sp[5] = basis[2] * temp;
+    sp[6] = basis[3] * pos;
+    sp[7] = basis[4] * pos;
+    sp[8] = basis[5] * pos;
+    sp[9] = basis[3] * temp;
+    sp[10] = basis[4] * temp;
+    sp[11] = basis[5] * temp;
     } while (0);
     StackAlloc_applyCurrent(StackAlloc_queueVec3(0x4C, sp, 4));
 }
