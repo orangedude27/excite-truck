@@ -7375,26 +7375,22 @@ void fn_80067ECC(s32 chan, u8 *data)
     }
     pStatus->dev = cb->extType;
     cb->extDisconnected = 0;
-    pStatus->accY = (s16)((s16)((s16)(report[3] << 2) & ~3) | (s16)((s16)(report[1] >> 6) & 2)) - cb->accY0g;
-    pStatus->accZ |= (s16)((s16)((s16)(report[2] >> 1) & 0x30) | (s16)((s16)(report[1] >> 3) & 0xC));
+    pStatus->accY = (s16)((s16)((s16)((s16)((s16)report[3] << 2) & (s16)0xFFFC) | (s16)((s16)(u16)(report[1] >> 6) & (s16)0x0002)) - cb->accY0g);
+    pStatus->accZ |= (s16)((s16)((s16)((s16)report[2] >> 1) & (s16)0x0030) | (s16)((s16)(u16)(report[1] >> 3) & (s16)0x000C));
 
-    pStatus->obj[2].x = (s16)(u16)report[4] | ((report[6] << 4) & 0x300);
-    pStatus->obj[2].y = WPAD_MAX_DPD_Y - (s16)((s16)(u16)report[5] | ((report[6] << 2) & 0x300));
-    pStatus->exp[2].pixel = (u16)((((s16)((report[11] << 8) & 0xFF00)) | report[12]) << 6) & 0xFFC0;
-    pStatus->exp[2].radius = report[6] & 0xF;
-    {
-        s16 x2;
-        pStatus->exp[2].range_x1 = ((s8)report[7] == -1) ? 0 : report[7];
-        pStatus->exp[2].range_y1 = ((s8)report[8] == -1) ? 0 : report[8];
-        x2 = ((s8)report[9] == -1) ? 0 : report[9];
-        pStatus->exp[2].range_x2 = x2;
-        pStatus->exp[2].range_y2 = ((s8)report[10] == -1) ? 0 : report[10];
-        pStatus->exp[2].range_x1 = pStatus->exp[2].range_x1 * 8;
-        pStatus->exp[2].range_y1 = WPAD_MAX_DPD_Y - (s16)(pStatus->exp[2].range_y1 * 8);
-        pStatus->exp[2].range_x2 = x2 * 8;
-        pStatus->exp[2].range_y2 = WPAD_MAX_DPD_Y - (s16)(pStatus->exp[2].range_y2 * 8);
-    }
-    pStatus->obj[2].size = (u16)(lbl_80560CD8 * ((f32)pStatus->exp[2].radius * (f32)pStatus->exp[2].radius));
+    pStatus->obj[2].x = (s16)((s16)((u16)report[4] & 0xFF) | (u16)((u16)(report[6] & 0x30) << 4));
+    pStatus->obj[2].y = (s16)(WPAD_MAX_DPD_Y - (s16)((s16)(((u16)(report[5])) & 0xFF) | (u16)(((u16)(report[6] & 0xC0)) << 2)));
+    pStatus->exp[2].pixel = (u16)(((s16)((s16)(((u16)(report[11]) << 8) & 0xFF00) | (u16)(report[12] & 0xFF))) * 64);
+    pStatus->exp[2].radius = (s8)((report[6] & 0x0f));
+    pStatus->exp[2].range_x1 = (s16)(((s8)(report[7]) == -1) ? 0 : report[7]);
+    pStatus->exp[2].range_y1 = (s16)(((s8)(report[8]) == -1) ? 0 : report[8]);
+    pStatus->exp[2].range_x2 = (s16)(((s8)(report[9]) == -1) ? 0 : report[9]);
+    pStatus->exp[2].range_y2 = (s16)(((s8)(report[10]) == -1) ? 0 : report[10]);
+    pStatus->exp[2].range_x1 = (s16)(pStatus->exp[2].range_x1 * 8);
+    pStatus->exp[2].range_y1 = (s16)((s16)WPAD_MAX_DPD_Y - (s16)(pStatus->exp[2].range_y1 * 8));
+    pStatus->exp[2].range_x2 = (s16)(pStatus->exp[2].range_x2 * 8);
+    pStatus->exp[2].range_y2 = (s16)((s16)WPAD_MAX_DPD_Y - (s16)(pStatus->exp[2].range_y2 * 8));
+    pStatus->obj[2].size = (u16)((f32)pStatus->exp[2].radius * (f32)pStatus->exp[2].radius * 3.14159f);
     if (pStatus->obj[2].size == 0 || pStatus->obj[2].x == WPAD_MAX_DPD_X || pStatus->obj[2].y == WPAD_MAX_DPD_Y || pStatus->exp[2].radius == 0xF) {
         pStatus->obj[2].x = 0;
         pStatus->obj[2].y = WPAD_MAX_DPD_Y;
