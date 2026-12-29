@@ -6,16 +6,16 @@
 extern void fn_8000D838(void *);
 extern void *gCtorStateDtorRecord;
 extern s32 lbl_8055EFC8;
-extern s32 lbl_80490950[];
+extern s32 gCtorStateArray[];
 
 #pragma scheduling invalid_target
 #pragma opt_propagation off
 #pragma opt_dead_assignments off
 /* Registers a static-destructor record for gCtorStateDtorRecord and initializes
- * the associated global state: lbl_80490950[0..4] = {0, 0x7B, 0, 0, 0} and
+ * the associated global state: gCtorStateArray[0..4] = {0, 0x7B, 0, 0, 0} and
  * lbl_8055EFC8 = 0x7F000000. Registered as a static constructor in .ctors. */
 void ctorInitGlobalState(void) {
-#define gStateArray lbl_80490950
+#define gStateArray gCtorStateArray
 #define gStateValue lbl_8055EFC8
     s32 stateWord;
     s32 *unusedBase;
