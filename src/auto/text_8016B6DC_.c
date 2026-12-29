@@ -14,7 +14,7 @@ static int sDtorLink2[4] = {0};
 static InitObj sObj2 = {0};
 static int sDtorLink3[4] = {0};
 static InitObj sObj3 = {0};
-extern __declspec(section ".sdata") char lbl_8055E358[];
+extern __declspec(section ".sdata") char sModelDtorRecord[];
 extern __declspec(section ".sdata") int lbl_8055E360;
 void fn_8000D838(char *);
 void destroyModelEntryContainer(void);
@@ -28,7 +28,7 @@ void initModelGlobalStatics(void) {
     /* .ctors entry: register this unit's static-destructor record, then zero and
        register the three model-system global objects (instance pool, record
        container, entry container) with their deleting destructors. */
-    fn_8000D838(lbl_8055E358);
+    fn_8000D838(sModelDtorRecord);
 
     sObj1.unk0 = 0;
     lbl_8055E360 = 0xFFFF0000;
