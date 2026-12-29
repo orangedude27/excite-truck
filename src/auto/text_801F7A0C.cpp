@@ -3214,55 +3214,59 @@ extern "C" void fn_801FC048(void *__restrict arg0) {
 extern f32 lbl_80563014, lbl_80563018;
 extern u8 sBoxShapeVtable[], sWallvolShapeName[];
 extern "C" f64 mslSqrt(void);
-extern u8 sBoxShapeVtable[], lbl_3B55C[], sWallvolShapeName[];
 #pragma scheduling invalid_target
-extern "C" void *createBoxShape(void *__restrict arg0) {
+/* Spawner for a box ("wall") collision volume: allocate a 0x38-byte shape tagged
+ * "BOX " (radius 50000, factor 0.2, 100 segments), store half of the spawn record's
+ * size floats (+0x58/+0x5C/+0x60) as its half-extents and set its bounding radius to
+ * 0.2 + the length of that half-extent vector. Returns the new shape, or 0 when the
+ * allocation failed. */
+extern "C" void *createBoxShape(void *__restrict spawn) {
     struct SpawnBox {
         u8 pad[0x58];
         f32 sizeX;
         f32 sizeY;
         f32 sizeZ;
     };
-    struct BoxShape {
-        void **vtable;
-        s32 field04;
-        s32 field08;
-        s32 matrix;
-        f32 radius;
-        f32 factor;
-        u32 tag;
-        s32 field1C;
-        s32 segments;
-        f32 halfX;
-        f32 halfY;
-        f32 halfZ;
-        f32 boundRadius;
-        s32 field34;
+    struct BoxVolumeShape {
+        void **vtable;      /* 0x00: base-class vtable during construction */
+        s32 field04;        /* 0x04 */
+        s32 field08;        /* 0x08 */
+        s32 matrix;         /* 0x0C: matrix handle, attached after construction */
+        f32 radius;         /* 0x10: collision radius (50000 for the volume primitives) */
+        f32 factor;         /* 0x14: radius factor (0.2) */
+        u32 tag;            /* 0x18: four-character shape tag, "BOX " */
+        s32 field1C;        /* 0x1C */
+        s32 segments;       /* 0x20: tessellation count (100) */
+        f32 halfX;          /* 0x24: half-extent along X */
+        f32 halfY;          /* 0x28: half-extent along Y */
+        f32 halfZ;          /* 0x2C: half-extent along Z */
+        f32 boundRadius;    /* 0x30: 0.2 + length of the half-extent vector */
+        s32 field34;        /* 0x34 */
     };
-    SpawnBox *__restrict node = (SpawnBox *)arg0;
+    SpawnBox *__restrict spawnBox = (SpawnBox *)spawn;
     f32 radius = 50000.0f;
-    BoxShape *__restrict shape = (BoxShape *)operatorNew(0x38, sWallvolShapeName);
+    BoxVolumeShape *__restrict shape = (BoxVolumeShape *)operatorNew(0x38, sWallvolShapeName);
     if (shape != 0) {
         shape->vtable = (void **)sBaseShapeVtable;
         shape->matrix = 0;
         shape->field04 = 0;
         shape->field08 = 0;
-        shape->tag = 0x424F5820;
+        shape->tag = 0x424F5820; /* "BOX " */
         shape->radius = radius;
         shape->factor = 0.2f;
         shape->segments = 100;
         shape->field1C = 0;
         f32 half = 0.5f;
-        f32 x, y;
-        y = node->sizeY * half;
-        x = node->sizeX * half;
-        f32 z = node->sizeZ * half;
+        f32 halfX, halfY;
+        halfY = spawnBox->sizeY * half;
+        halfX = spawnBox->sizeX * half;
+        f32 halfZ = spawnBox->sizeZ * half;
         shape->vtable = (void **)sBoxShapeVtable;
-        shape->halfX = x;
-        shape->halfY = y;
-        shape->halfZ = z;
+        shape->halfX = halfX;
+        shape->halfY = halfY;
+        shape->halfZ = halfZ;
         shape->field34 = 0;
-        shape->boundRadius = 0.2f + (f32)((f64 (*)(f32))mslSqrt)((z * z) + ((x * x) + (y * y)));
+        shape->boundRadius = 0.2f + (f32)((f64 (*)(f32))mslSqrt)((halfZ * halfZ) + ((halfX * halfX) + (halfY * halfY)));
     }
     return shape;
 }
