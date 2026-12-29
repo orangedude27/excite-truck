@@ -8595,24 +8595,28 @@ void fftRealForwardFold(s32 length, s32 samples, s32 cosLen, s32 cosTable) {
     }
 }
 #pragma pop
-void fftRealPairFold(s32 n, f32 *a, s32 nc, f32 *c)
+/* Final combine pass of the Ooura real FFT/DCT: for each bin j it pairs sample j with
+ * its mirror bin count-j through the cos table (wk1 = c[cosIdx]-c[cosLen-cosIdx],
+ * wk2 = c[cosIdx]+c[cosLen-cosIdx]), then scales the Nyquist bin by c[0], leaving the
+ * folded real spectrum in samples.  Called by fftDct after the inverse complex FFT. */
+void fftRealPairFold(s32 count, f32 *samples, s32 cosLen, f32 *cosTable)
 {
-    s32 j, k, kk, ks, m;
-    f32 wkr, wki, xr, xi;
+    s32 j, mirror, cosIdx, cosStep, half;
+    f32 wk1, wk2, xr, xi;
 
-    m = n >> 1;
-    ks = nc / n;
-    kk = 0;
-    for (j = 1; j < m; j++) {
-        k = n - j;
-        kk += ks;
-        wkr = c[kk] - c[nc - kk];
-        wki = c[kk] + c[nc - kk];
-        xr = wki * a[j] - wkr * a[k];
-        a[j] = wkr * a[j] + wki * a[k];
-        a[k] = xr;
+    half = count >> 1;
+    cosStep = cosLen / count;
+    cosIdx = 0;
+    for (j = 1; j < half; j++) {
+        mirror = count - j;
+        cosIdx += cosStep;
+        wk1 = cosTable[cosIdx] - cosTable[cosLen - cosIdx];
+        wk2 = cosTable[cosIdx] + cosTable[cosLen - cosIdx];
+        xr = wk2 * samples[j] - wk1 * samples[mirror];
+        samples[j] = wk1 * samples[j] + wk2 * samples[mirror];
+        samples[mirror] = xr;
     }
-    a[m] *= c[0];
+    samples[half] *= cosTable[0];
 }
 #pragma pop
 void fn_80125664(void *outp, void *stridep, void *inp, void *quantp) {
