@@ -1,4 +1,15 @@
 //   Session log (condensed; latest first):
+//   - This session (latest): harness bug unchanged — get_candidate,
+//     polish_function and compile_and_diff all fail 'missing target_function'
+//     despite two live claims (6c8887f7 parseBasisTransformFromNode, already
+//     readable, flag unrecordable; c0954cf8 ticksToSeconds, granted via
+//     claim_function). claim_readable still serves the stuck
+//     parseBasisTransformFromNode claim. Rev bcf5962e27109ce6244d remains
+//     UNSCORED; NO blind edit made (per OPEN ITEMS edit_file does not
+//     guard-match this open function). USER ACTION unchanged: fix the
+//     param-stripping bug; then score rev bcf5962 vs the 89-point baseline
+//     (move `double bias` below the two union writes if regressed) and
+//     release ticksToSeconds.
 //   - This session: param-stripping bug unchanged (get_candidate, get_function,
 //     release_function with token f6feac4d69e72c4e338a285f all fail 'missing
 //     target_function'). claim_readable refused (lease still held). facts_to_write
