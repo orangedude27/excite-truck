@@ -2,7 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern char sStaticDtorRecord55F798[4];
-extern volatile float s_piQuarter;
+extern float s_piQuarter;
 extern float sPiQuarterConst; /* .sdata2 float pi/4 = 0.785398 */
 extern void fn_8000D838(void *record);
 #define registerStaticDtorRecord fn_8000D838 /* tag the record 0x31 and push it on gStaticDtorListHead */
