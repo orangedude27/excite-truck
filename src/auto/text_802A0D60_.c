@@ -29,12 +29,6 @@ extern void destroyZoneLiteDisplay(void);
 extern void *getTrackRootObject(void);
 extern s32 isChallengeTaskActive(void);
 extern char showGroundSflineOption[];
-#pragma push
-#pragma ppc_psq_save off
-#pragma paired off
-#pragma paired_single off
-#pragma processor 750
-#pragma use_lmw_stmw off
 void fn_802A0D60(s32 arg0, float *arg1, float *arg2, float *arg3, s32 arg4, float farg0, float farg1) {
     float sp10[5];
     float v;
