@@ -230,7 +230,7 @@ extern f32 sCurrentGameTime;
 #pragma pop
 extern f32 PSVECSquareDistance(void *, void *);
 extern s32 getRegisteredObject(void);
-extern u8 lbl_8055E364;
+extern u8 gRadiusScoreMode;
 extern f64 lbl_80561968;
 extern f32 lbl_80561960;
 #pragma push
@@ -272,7 +272,7 @@ extern f32 lbl_80561960;
       if (candidate)
       {
         radius = (f32)(*(s32 *)(entry + 4));
-        if (lbl_8055E364)
+        if (gRadiusScoreMode)
         {
           radius += *radiusBonusPtr;
         }
@@ -483,7 +483,7 @@ extern "C" void buildModelEntryPool(void* alarm) {
     s32 n;
     s32 var24;
     obj = *(void**)((char*)getTrackRootObject() + 0x20);
-    lbl_8055E364 = ((ObjVt*)obj)->f(&lbl_80330460, 0);
+    gRadiusScoreMode = ((ObjVt*)obj)->f(&lbl_80330460, 0);
     if (gModelEntryPool.ptr10 != 0) {
         freeArrayWithCallback(gModelEntryPool.ptr10, destroyModelInstanceElement);
         gModelEntryPool.ptr10 = 0;
@@ -504,7 +504,7 @@ extern "C" void buildModelEntryPool(void* alarm) {
             MRModel_ReleaseModel((void*)entry->handle);
             entry->flag = 0;
         }
-        if (lbl_8055E364 != 0) {
+        if (gRadiusScoreMode != 0) {
             boundedSprintf(entry->name, 0x1e, &lbl_803306B4, var24);
         } else {
             boundedSprintf(entry->name, 0x1e, &lbl_803306A0, var24);
