@@ -6,7 +6,7 @@ extern int strlen(const char *);
 extern int strncmp(const char *, const char *, unsigned int);
 extern unsigned char __current_locale[];
 #pragma use_lmw_stmw off
-char *fn_80019898(const char *s, const char *needle)
+char *findWordStartMatch(const char *s, const char *needle)
 {
   register const char *nd = needle;
   register char *p = (char *) s;
@@ -116,14 +116,14 @@ char *fn_80019898(const char *s, const char *needle)
 }
 #pragma use_lmw_stmw reset
 extern unsigned char lbl_802FD528[];
-extern char *fn_80019898(const char *, const char *);
+extern char *findWordStartMatch(const char *, const char *);
 extern unsigned char lbl_802FD528[];
-extern char *fn_80019898(const char *, const char *);
+extern char *findWordStartMatch(const char *, const char *);
 #pragma scheduling invalid_target
 #pragma optimize_for_size on
 #pragma use_lmw_stmw off
 #pragma unroll off
-/* Scan the boot-option string against the {name, flagBit, callback} table at lbl_802FD528: set gBootOptionMask bits for names found, and for a name with a callback pass the text after "name:" (trimmed of trailing whitespace) to it. Bits 0x24 together also set bit 0 (direct-to-track). */ void parseBootOptions(const char *optionString) {
+void parseBootOptions(const char *arg0) {
     register unsigned int *entry;
     register char *result;
     register const char *name;
@@ -134,20 +134,20 @@ extern char *fn_80019898(const char *, const char *);
     register unsigned int *clear;
     register char *src;
     register int count;
-    int flag;
     register char *dst;
     unsigned int i;
     register int c;
+    int flag;
     void *tableRoot;
     const unsigned short *table;
     unsigned int *temp;
     gBootOptionMask = 0;
     temp = (unsigned int *)lbl_802FD528;
     entry = temp;
-    input = (unsigned char *)optionString;
+    input = (unsigned char *)arg0;
     localeBase = __current_locale;
     while (entry[0] != 0) {
-        result = ((char *(*)(const char *))fn_80019898)((const char *)input);
+        result = findWordStartMatch((const char *)input, (const char *)entry[0]);
         if (result != 0) {
             gBootOptionMask |= entry[1];
             if (entry[2] != 0) {
