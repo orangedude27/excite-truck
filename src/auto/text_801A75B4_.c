@@ -29,13 +29,10 @@ typedef struct Rec2_801A7A5C {
     unsigned char pad[3];
 } Rec2_801A7A5C;
 typedef struct Tail_801A7A5C { float x, y; unsigned char a, b, c; } Tail_801A7A5C;
-#pragma push
-#pragma force_active on
-static Rec_801A7A5C sCurrControllerRows[4];
-static Rec_801A7A5C sPrevControllerRows[4];
-static Tail_801A7A5C sCurrPointerCopy;
-static Tail_801A7A5C sPrevPointerCopy;
-#pragma pop
+Rec_801A7A5C sCurrControllerRows[4];
+Rec_801A7A5C sPrevControllerRows[4];
+Tail_801A7A5C sCurrPointerCopy;
+Tail_801A7A5C sPrevPointerCopy;
 extern unsigned char sPointerState[]; /* pointer state: f32 x @0, f32 y @4, button bits @8..10 */
 extern int sScreenWidth; /* screen width (640) */
 extern int sScreenHeight; /* screen height (480) */
@@ -360,8 +357,8 @@ void fn_801A7A5C(void)
   float zero = 0.0f;
   Rec_801A7A5C *src;
   Rec_801A7A5C *dst;
-  float fb;
   int i;
+  float fb;
   unsigned char ba;
   float fa;
   unsigned char bb;
