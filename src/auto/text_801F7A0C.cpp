@@ -530,7 +530,7 @@ extern "C" void initPlacedObjectDropHeight(void *node, void *object) {
 }
 #pragma scheduling on
 extern u8 lbl_8033AFE8[];
-extern s32 lbl_8055B2A0;
+extern s32 gFrame64Key;
 extern f32 lbl_80562FFC;
 s32 transformPoint(void *, void *, s32);
 extern "C" void transformPoint(void *, void *, void *);
@@ -570,7 +570,7 @@ extern "C" s32 buildPlacementMatrix(void *placement, void *node, s32 parentTrans
     };
     s32 localFrame = ((VCall *)node)->get(lbl_8033AFE8); /* "local_frame" */
     if (localFrame != 0) {
-        ((s32 (*)(void *, void *, s32))loadFrameFromRecord)(placement, (void *)localFrame, (s32)&lbl_8055B2A0); /* "frame64" */
+        ((s32 (*)(void *, void *, s32))loadFrameFromRecord)(placement, (void *)localFrame, (s32)&gFrame64Key); /* "frame64" */
     } else {
         /* No local frame: the identity 3x4 matrix, one on the diagonal. */
         f32 zero = gZero;
