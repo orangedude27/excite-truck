@@ -4,7 +4,7 @@
 #include <macros.h>
 
 extern void *sDbgTimesDtorRecord;
-extern s32 lbl_8055F3D0;
+extern s32 sDbgTimesStateStatus;
 extern s32 sDbgTimesEndMenuItem[];
 void fn_8000D838(void *);
 
@@ -13,7 +13,7 @@ void fn_8000D838(void *);
 #pragma opt_dead_assignments off
 /* Static constructor for the debug times-screen state: registers the destructor record
  * sDbgTimesDtorRecord, resets the sDbgTimesEndMenuItem sentinel to
- * {label=0, type=0x7B, value=0, flags=0, id=0} and sets lbl_8055F3D0 to 0x7F000000. */
+ * {label=0, type=0x7B, value=0, flags=0, id=0} and sets sDbgTimesStateStatus to 0x7F000000. */
 void ctorInitDbgTimesScreenState(void) {
     s32 itemType;
     s32 *unusedBase;
@@ -25,5 +25,5 @@ void ctorInitDbgTimesScreenState(void) {
     sDbgTimesEndMenuItem[2] = 0;
     sDbgTimesEndMenuItem[3] = 0;
     sDbgTimesEndMenuItem[4] = 0;
-    lbl_8055F3D0 = 0x7F000000;
+    sDbgTimesStateStatus = 0x7F000000;
 }
