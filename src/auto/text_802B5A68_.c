@@ -2134,7 +2134,7 @@ public:
     /* Clear the shared UI state's secondary name filter (str2); clear its
      * primary filter (str1) too unless the flag bit at +0xC is set. */
     s8 emptyStringByte = 0;
-    s8 selectedNameChar = (s8)((Struct804BFF80 *)&gDebugInputState)->str1[0];
+    s8 selectedNameChar = (s8)((DebugViewerInputState *)&gDebugInputState)->str1[0];
     ((Struct804BFF80 *)&gDebugInputState)->str2[0] = emptyStringByte;
     if (selectedNameChar == 0)
         return;
