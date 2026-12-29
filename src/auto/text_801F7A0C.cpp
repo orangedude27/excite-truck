@@ -3221,12 +3221,18 @@ extern "C" f64 mslSqrt(void);
  * 0.2 + the length of that half-extent vector. Returns the new shape, or 0 when the
  * allocation failed. */
 extern "C" void *createBoxShape(void *__restrict spawn) {
+    /* The static-object spawner's record; only the volume size floats at
+       +0x58/+0x5C/+0x60 are used (a tube takes the first two, a box all three). */
     struct SpawnBox {
         u8 pad[0x58];
         f32 sizeX;
         f32 sizeY;
         f32 sizeZ;
     };
+    /* A box volume is a 0x38-byte volume shape: the fields at +0x00..+0x28 have the
+       same layout as the 0x2C-byte VolumeShape used by the tube/ring spawners, and the
+       box adds an explicit half-extent vector (+0x24..+0x2C, reusing the curve slots)
+       plus the bounding radius at +0x30. */
     struct BoxVolumeShape {
         void **vtable;      /* 0x00: base-class vtable during construction */
         s32 field04;        /* 0x04 */
