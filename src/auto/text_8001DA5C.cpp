@@ -107,6 +107,12 @@ extern f64 lbl_80560468;
 #define sOverlayTime      sCurrentGameTime  /* the overlay module's clock, getGameElapsedSeconds() */
 #define STR_PERCENT_S     sHudPercentSFormat  /* "%s" */
 #define overlayPulse      overlaySinePulse   /* the 0..1 sine pulse getSinePulse(0x40) */
+/* Offsets into the hudOverlayStrings table: the lap banner's message keys (drawLapTitle),
+ * the texts the locale table supplies for the left and right name panes. */
+#define STR_LAP_LABEL_KEY 0x278   /* "Lap" label, left pane while the race is in progress */
+#define STR_LAP_COUNT_FMT 0x28C   /* lap-number message format ("%d"), right pane */
+#define STR_FINAL_LAP_KEY 0x2A4   /* text of the left pane on the final lap */
+#define STR_GOAL_KEY      0x2B8   /* text of the right pane on the final lap */
 #pragma push
 #pragma scheduling invalid_target
 /* 0..1 sine pulse over `period` frames: 0.5 + 0.5 * sin(2*pi*(frameCount % period)/period). */
