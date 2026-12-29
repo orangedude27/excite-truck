@@ -58,7 +58,7 @@ extern f32 sPitchTangentScale;
 extern f32 floatTwoConst;
 extern f32 sCurrentGameTime;
 extern f32 sCameraPitch23Slope;
-extern f32 lbl_80563E6C;
+extern f32 floatNegOneConst;
 extern f32 lbl_80563E70;
 extern f32 lbl_80563E74;
 extern f32 lbl_80563E84;
@@ -383,7 +383,7 @@ void fn_8026ED64(s32 *arg0, Vec *arg1, Vec *arg2, f32 farg0) {
         a = lbl_80563E70 * curve2; b = lbl_80563E74 * curve2;
         a *= curve2; b *= curve2; a *= curve2; curve2 = a - b;
     }
-    blend = lbl_80563E6C - floatHalfConst * curve2;
+    blend = floatNegOneConst - floatHalfConst * curve2;
     arg1->x = arg2->x + delta.x * blend;
     arg1->y = arg2->y + delta.y * blend;
     arg1->z = arg2->z + delta.z * blend;
@@ -621,8 +621,8 @@ f32 temp;
     f0 = lbl_80563EC8 * *(f32 *)((char *)arg2 + 0xC);
     f2 = (f2 >= f0) ? f0 : f2;
     f2 = (floatZeroConst >= f2) ? floatZeroConst : f2;
-    f30 = lbl_80563E6C;
-    if (f2 >= lbl_80563E6C) {
+    f30 = floatNegOneConst;
+    if (f2 >= floatNegOneConst) {
         f30 = floatOneConst;
         if (f2 <= floatOneConst) {
             f1_poly = lbl_80563E70 * f2;
@@ -689,7 +689,7 @@ f32 temp;
             *(f32 *)((char *)arg2 + 0x80) += *(f32 *)((char *)arg2 + 0x5C) * scale;
             *(f32 *)((char *)arg2 + 0x84) += *(f32 *)((char *)arg2 + 0x60) * scale;
         } else {
-            sign = PSVECDotProduct(&sp3C, (Vec *)((char *)arg2 + 0x58)) > floatZeroConst ? floatOneConst : lbl_80563E6C;
+            sign = PSVECDotProduct(&sp3C, (Vec *)((char *)arg2 + 0x58)) > floatZeroConst ? floatOneConst : floatNegOneConst;
             scale = lbl_80563ECC * sign;
             *(f32 *)((char *)arg2 + 0x7C) += *(f32 *)((char *)arg2 + 0x58) * scale;
             *(f32 *)((char *)arg2 + 0x80) += *(f32 *)((char *)arg2 + 0x5C) * scale;
