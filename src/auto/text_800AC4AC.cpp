@@ -2001,32 +2001,36 @@ extern s32 VFiPFCACHE_WriteData(void *, s32, s32, s32, u16, u32 *, s32);
 extern s32 vfMemset(s32, s32);
 #pragma push
 #pragma opt_strength_reduction off
-extern "C" s32 zeroFatClusterData(void *arg0, s32 arg1) {
-    void *sp10;
-    s32 spC;
-    u32 sp8;
-    s32 base;
-    s32 i;
-    s32 ret;
+/* Zero the data sectors of one FAT cluster: claim a cache page, then for each of
+ * the volume's sectors-per-cluster read the sector into the page, wipe it and
+ * write it back. Called before a freed cluster is handed to a new file. */
+extern "C" s32 zeroFatClusterData(void *volume, s32 cluster) {
+    void *page;      /* cache page holding the sector being cleared */
+    s32 pageIndex;   /* page's slot in the cache */
+    u32 transferred; /* sectors the read/write actually moved */
+    s32 firstSector; /* volume sector of this cluster's first sector */
+    s32 sectorOffset;
+    s32 result;
 
-    ret = vfClaimCachePage(arg0, -1, &sp10, &spC);
-    if (ret != 0)
-        return ret;
+    result = vfClaimCachePage(volume, -1, &page, &pageIndex);
+    if (result != 0)
+        return result;
 
-    base = *(s32 *)((u8 *)arg0 + 0x30) + ((arg1 - 2) << *((u8 *)arg0 + 0x21));
-    for (i = 0; (u32)i < *((u8 *)arg0 + 6); i++) {
-        if (readVolumeData(arg0, *(s32 *)((u8 *)sp10 + 8), base + i,
-                        0, *(u16 *)arg0, &sp8, 1) != 0 ||
-            sp8 != *(u16 *)arg0)
+    firstSector = VF_VOL_DATA_START(volume) +
+                  ((cluster - VF_FAT_FIRST_CLUSTER) << VF_VOL_CLUSTER_SHIFT(volume));
+    for (sectorOffset = 0; (u32)sectorOffset < VF_VOL_SECTORS_PER_CLUSTER(volume); sectorOffset++) {
+        if (readVolumeData(volume, *(s32 *)((u8 *)page + 8), firstSector + sectorOffset,
+                        0, *(u16 *)volume, &transferred, 1) != 0 ||
+            transferred != *(u16 *)volume)
             break;
-        vfMemset((const char *)*(void **)((u8 *)sp10 + 8), 0, *(u16 *)arg0);
-        if (VFiPFCACHE_WriteData(arg0, *(s32 *)((u8 *)sp10 + 8), base + i,
-                        0, *(u16 *)arg0, &sp8, 1) != 0 ||
-            sp8 != *(u16 *)arg0)
+        vfMemset((const char *)*(void **)((u8 *)page + 8), 0, *(u16 *)volume);
+        if (VFiPFCACHE_WriteData(volume, *(s32 *)((u8 *)page + 8), firstSector + sectorOffset,
+                        0, *(u16 *)volume, &transferred, 1) != 0 ||
+            transferred != *(u16 *)volume)
             break;
     }
 
-    VFiPFCACHE_FreeFATPage_800A8E10(arg0, sp10);
+    VFiPFCACHE_FreeFATPage_800A8E10(volume, page);
     return 0;
 }
 #pragma pop
