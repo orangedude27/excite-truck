@@ -24,6 +24,8 @@ extern "C" f32 F32_ONE, F32_ZERO, lbl_8056177C, lbl_80561788, lbl_8056178C, lbl_
  #define FRAME_TIME  lbl_8056177C // .sdata2: 0.0166834f, one 60 Hz frame
  #define BONUS_MIN_TIME  lbl_8056179C // .sdata2: 0.0333667f, two frames, the least combo window left at rest
  #define BONUS_AWARD_TIME lbl_805617A8 // .sdata2: 0.8f, accrued combo time that awards the pending jump count
+#define TREE_RUN_STOP_LIMIT lbl_805617A0 // .sdata2: 10.0f, a started tree-run latch older than this is cleared
+#define TREE_RUN_MIN_AGE lbl_805617A4 // .sdata2: 0.1f, an event must be this old before it can be scored
  // Constants of the drift test, shared with updateDriftSound.
  #define DRIFT_EPSILON     s_floatEpsilon[0] // .sdata: 2^-23, the "is zero" tolerance
  #define DRIFT_MIN_SPEED   lbl_80561788    // .sdata2: 5.0f, least speed a drift counts at
@@ -1122,6 +1124,7 @@ extern "C" f32 lbl_8056176C;
 #pragma push
 #pragma scheduling 603
 extern "C" void* DriftTracker_create(void* arg0, s32 arg1, s32 arg2, void* arg3) {
+#pragma scheduling reset
     struct Tail {
         u8 pad244[0x244];
         u32 field244;
