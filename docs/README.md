@@ -24,6 +24,7 @@ Written in decompdecomp from the decompiled code. Written pages can be edited he
 - [Contest grade records and the grade-info block](contest-grade-records-and-the-grade-info-block.md)
 - [Contest high-score records: the stat-record table, lookup and ranking](contest-high-score-records-the-stat-record-table-lookup-and.md)
 - [Dashboard/HUD module startup: initUiModule and the row-picture box](dashboard-hud-module-startup-inituimodule-and-the-row-pictur.md)
+- [Debug material viewer: object selection and tweaker editing](debug-material-viewer-object-selection-and-tweaker-editing.md)
 - [Detached wheel mods: the wheel class .val, the record pool and the LOD tables](detached-wheel-mods-the-wheel-class-val-the-record-pool-and.md)
 - [Draw-list renderer: view matrix, viewport, projection, render modes, mrDrawList pool](draw-list-renderer-view-matrix-viewport-projection-render-mo.md)
 - [DVD drive error handling: the \_\_ErrorInfo ring, DI status dispatch and the retry/motor/cover paths](dvd-drive-error-handling-the-errorinfo-ring-di-status-dispat.md)

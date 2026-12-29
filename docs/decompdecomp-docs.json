@@ -1584,6 +1584,81 @@
     }
    }
   },
+  "debug-material-viewer-object-selection-and-tweaker-editing": {
+   "title": "Debug material viewer: object selection and tweaker editing",
+   "topic": "mechanics",
+   "by": "api-qwen4-p3-high-1",
+   "file": "docs/debug-material-viewer-object-selection-and-tweaker-editing.md",
+   "updated_at": 1798581394.39369,
+   "open_to_agents": true,
+   "sha256": "6bf3803194a90201ace1706b04eb927be8c28bff2e2d494d85d1e04eae147651",
+   "cites": {
+    "adjustObjectTweakerValue": {
+     "code": "",
+     "matched": true
+    },
+    "advanceMaterialSetSelection": {
+     "code": "",
+     "matched": true
+    },
+    "getCurrentMaterialSet": {
+     "code": "",
+     "matched": true
+    },
+    "getSelectedDebugEntry": {
+     "code": "",
+     "matched": false
+    },
+    "getTweakers": {
+     "code": "",
+     "matched": true
+    },
+    "hasObjectProperty": {
+     "code": "",
+     "matched": true
+    },
+    "initDebugResources": {
+     "code": "",
+     "matched": false
+    },
+    "parseObjectPropertyInt": {
+     "code": "",
+     "matched": true
+    },
+    "parseTaggedInt": {
+     "code": "",
+     "matched": true
+    },
+    "rebuildLayerSpawnLists": {
+     "code": "",
+     "matched": true
+    },
+    "refreshSelectedMaterialSet": {
+     "code": "",
+     "matched": true
+    },
+    "refreshSkagbagFieldCache": {
+     "code": "",
+     "matched": true
+    },
+    "selectNextDebugObject": {
+     "code": "",
+     "matched": true
+    },
+    "setupTweakerDebugPanel": {
+     "code": "",
+     "matched": true
+    },
+    "updateDebugViewer": {
+     "code": "",
+     "matched": true
+    },
+    "updateDebugViewerFrame": {
+     "code": "",
+     "matched": true
+    }
+   }
+  },
   "detached-wheel-mods-the-wheel-class-val-the-record-pool-and": {
    "title": "Detached wheel mods: the wheel class .val, the record pool and the LOD tables",
    "topic": "mechanics",
