@@ -839,7 +839,8 @@ extern "C" void drawLapTitle(s32 records, s32 player) {
             s32 nextIndex = index + 1;
             f32 high = work.thresholds.time[nextIndex];
             f32 t = (delta - work.thresholds.time[index]) / (high - work.thresholds.time[index]);
-            f32 clamped = (lbl_80560470 < t) ? lbl_80560470 : t;
+            f32 one = lbl_80560470;
+            f32 clamped = (one < t) ? one : t;
             clamped = (clamped > lbl_80560474) ? clamped : lbl_80560474;
             f32 value = lbl_80560474 + clamped * lbl_80560470;
             setFontTemplateWord(-1);
