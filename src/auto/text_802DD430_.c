@@ -4,7 +4,7 @@
 extern void fn_8000D838(void *);
 extern void __register_global_object(void *, void *, void *, int, int);
 extern int gCpuLightStaticDtor;
-extern short lbl_8055FE98;
+extern short sCpuLightRequestedBlendMode;
 extern short lbl_8055FE9A;
 extern short lbl_8055FE9C;
 extern int gCpuLightBillboardBatch[];
@@ -22,7 +22,7 @@ void initCpuLightBillboardBatch(void) {
      * its inline record buffer (capacity 10, count 0) and register
      * destroyCpuLightBillboardBatch to run for it at exit. */
     fn_8000D838(&gCpuLightStaticDtor);
-    lbl_8055FE98 = 0x100; /* shared render defaults, same values the texture module seeds */
+    sCpuLightRequestedBlendMode = 0x100; /* shared render defaults, same values the texture module seeds */
     lbl_8055FE9A = 0x405;
     lbl_8055FE9C = 0x401;
     *(void **)&gCpuLightBillboardBatch = (char *)&gCpuLightBillboardBatch + 12; /* records start past the header */
