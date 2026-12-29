@@ -59,13 +59,13 @@ extern "C" void readGradeInfoFromRecord(int *gradeInfo, void *gradeRecord) {
         virtual int getInt(char *key, int fallback);
     };
     extern char *gradeNames[];   /* {"S", "A", "B", "C", "D"} */
-    extern char lbl_802FDB44[]; /* ROM string key for the grade name lookup */
-    extern char lbl_802FDB54[]; /* ROM string key for the grade name fallback */
+    extern char gradeNameKey[];    /* ROM string at 0x802FDB44: record key for the grade name */
+    extern char gradeNameFallback[]; /* ROM string at 0x802FDB54: fallback value when the key is absent */
     int gradeIndex;
     char *recordName;
 
     gradeInfo[5] = -1;
-    recordName = ((GradeRecord *)gradeRecord)->getString(lbl_802FDB44, lbl_802FDB54);
+    recordName = ((GradeRecord *)gradeRecord)->getString(gradeNameKey, gradeNameFallback);
     for (gradeIndex = 0; gradeIndex < 5; gradeIndex++) {
         if (stricmp(gradeNames[gradeIndex], recordName) == 0)
             gradeInfo[5] = gradeIndex;
