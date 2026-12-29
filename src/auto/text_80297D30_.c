@@ -7,6 +7,8 @@ extern float sPiQuarterConst; /* .sdata2 float pi/4 = 0.785398 */
 extern void fn_8000D838(void *record);
 #define registerStaticDtorRecord fn_8000D838 /* tag the record 0x31 and push it on gStaticDtorListHead */
 #pragma push
+#pragma scheduling on
+#pragma opt_propagation off
 /* Startup constructor of this auto unit (entry _ctor_fn_80297D30_0 in .ctors):
    pushes the 4-byte block at sStaticDtorRecord55F798 onto a static registration list
    (the registrar links the block in behind the gStaticDtorListHead chain head), then
@@ -17,8 +19,16 @@ extern void fn_8000D838(void *record);
      stwu/mflr/stw | addi r3,r13,rec@sda21 | bl | lfs f0,c@sda21 |
      lwz r0,12(r1) | mtlr r0 | stfs f0,q@sda21 | addi r1 | blr
    i.e. the quarter store is sunk *after* the LR restore; our build keeps
-   "lfs; stfs" adjacent. Tried: pragma scheduling/opt_propagation on-off,
-   const/volatile globals, pointer temporaries - all stay at 200. */
+   "lfs; stfs" adjacent.
+
+   Tried and still 0/1 (each verified by building the unit and reading file_status,
+   which reports the function's match status even though the diff tools are unavailable):
+   pragma scheduling/opt_propagation on-off and both removed, const extern constant,
+   float literal (creates a .sdata2 entry the original unit does not have, so the
+   extern is right), load-before-call temporary, do{}while(0) around the call, around
+   the store and around both. Data: the unit's .sdata/.sdata2/.sbss are empty in the
+   original - only .ctors is present - so the record, the global and the constant all
+   belong to other units and must stay extern. */
 void initPiQuarterDefault55F7A0(void) {
     registerStaticDtorRecord(&sStaticDtorRecord55F798);
     s_piQuarter = sPiQuarterConst; /* pi/4 from .sdata2 */
