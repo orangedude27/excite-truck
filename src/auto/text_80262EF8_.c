@@ -33,7 +33,7 @@ extern unsigned char sEmptyWidgetVtable[];
 extern unsigned char sTimedUiGroupVtable[];
 extern StaticDtorRecord sTimedUiGroupDtorRecord; /* this unit's static-destructor record, in .sbss */
 extern unsigned int sTimedUiGroupStateFlag_8055F3E0;                /* menu word written as 0x7F000000 */
-extern float lbl_80563B90;
+extern float sTimedUiGroupPayloadFloat_80563B90;
 
 #pragma push
 #pragma scheduling 603
@@ -44,7 +44,7 @@ extern float lbl_80563B90;
 void initTimedUiGroup(void) {
     fn_8000D838(&sTimedUiGroupDtorRecord);
     sTimedUiGroupObj.vtable = sEmptyWidgetVtable;
-    sTimedUiGroupObj.unk_18 = lbl_80563B90;
+    sTimedUiGroupObj.unk_18 = sTimedUiGroupPayloadFloat_80563B90;
     sTimedUiGroupMenuState.unk4 = 0x7B;
     sTimedUiGroupMenuState.unk0 = 0;
     sTimedUiGroupMenuState.unk8 = 0;
