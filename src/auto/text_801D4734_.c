@@ -2100,38 +2100,38 @@ int startSoundEffectAse(int element) {
    +0x16 flag asks, mark it playing (0x49/0x4B) and finish the element (state 3,
    0x4A=1/0x4C=0) once remaining time passes its +8 length; the +0x15 flag clear
    path finishes the element immediately after one playing frame. */
-void updateSoundEffectASE(void *arg0) {
+void updateSoundEffectASE(void *soundEffect) {
     s32 remaining;
-    void *obj;
-    f32 value;
-    remaining = gFrameCount - (*(s32 *)((u8 *)arg0 + 0x10) + *(s32 *)((u8 *)arg0 + 0xC));
-    if (*(s32 *)((u8 *)arg0 + 4) != 2) return;
+    void *sound;
+    f32 targetVolume;
+    remaining = gFrameCount - (*(s32 *)((u8 *)soundEffect + 0x10) + *(s32 *)((u8 *)soundEffect + 0xC));
+    if (*(s32 *)((u8 *)soundEffect + 4) != 2) return;
     if (remaining <= 0) return;
-    if (*(u8 *)((u8 *)arg0 + 0x16) != 0) {
-        obj = *(void **)((u8 *)arg0 + 0x30);
-        value = f32One;
-        if (value != *(f32 *)((u8 *)obj + 8)) {
-            *(u8 *)((u8 *)obj + 0x4D) = 1;
-            *(f32 *)((u8 *)obj + 8) = value;
+    if (*(u8 *)((u8 *)soundEffect + 0x16) != 0) {
+        sound = *(void **)((u8 *)soundEffect + 0x30);
+        targetVolume = f32One;
+        if (targetVolume != *(f32 *)((u8 *)sound + 8)) {
+            *(u8 *)((u8 *)sound + 0x4D) = 1;
+            *(f32 *)((u8 *)sound + 8) = targetVolume;
         }
     }
-    if (*(u8 *)((u8 *)arg0 + 0x15) != 0) {
-        obj = *(void **)((u8 *)arg0 + 0x30);
-        *(u8 *)((u8 *)obj + 0x4A) = 0;
-        *(u8 *)((u8 *)obj + 0x4B) = 1;
-        *(u8 *)((u8 *)obj + 0x49) = 1;
-        if (remaining >= *(s32 *)((u8 *)arg0 + 8)) {
-            obj = *(void **)((u8 *)arg0 + 0x30);
-            *(s32 *)((u8 *)arg0 + 4) = 3;
-            *(u8 *)((u8 *)obj + 0x4A) = 1;
-            *(u8 *)((u8 *)obj + 0x4C) = 0;
+    if (*(u8 *)((u8 *)soundEffect + 0x15) != 0) {
+        sound = *(void **)((u8 *)soundEffect + 0x30);
+        *(u8 *)((u8 *)sound + 0x4A) = 0;
+        *(u8 *)((u8 *)sound + 0x4B) = 1;
+        *(u8 *)((u8 *)sound + 0x49) = 1;
+        if (remaining >= *(s32 *)((u8 *)soundEffect + 8)) {
+            sound = *(void **)((u8 *)soundEffect + 0x30);
+            *(s32 *)((u8 *)soundEffect + 4) = 3;
+            *(u8 *)((u8 *)sound + 0x4A) = 1;
+            *(u8 *)((u8 *)sound + 0x4C) = 0;
         }
     } else {
-        obj = *(void **)((u8 *)arg0 + 0x30);
-        *(u8 *)((u8 *)obj + 0x49) = 1;
-        *(u8 *)((u8 *)obj + 0x4B) = 0;
-        *(u8 *)((u8 *)obj + 0x4A) = 0;
-        *(s32 *)((u8 *)arg0 + 4) = 3;
+        sound = *(void **)((u8 *)soundEffect + 0x30);
+        *(u8 *)((u8 *)sound + 0x49) = 1;
+        *(u8 *)((u8 *)sound + 0x4B) = 0;
+        *(u8 *)((u8 *)sound + 0x4A) = 0;
+        *(s32 *)((u8 *)soundEffect + 4) = 3;
     }
 }
 #pragma pop
