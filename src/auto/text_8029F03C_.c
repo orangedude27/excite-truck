@@ -911,23 +911,23 @@ extern float effectJitterSpread;
 #pragma cplusplus off
 extern float randFloatBetween(float, float);
 #pragma push
-#pragma processor 750
-#pragma scheduling 603
-#pragma cplusplus off
+#pragma cplusplus on
+extern "C" int emitEffectEntryFullSpread(int, float *, float *);
+extern "C" int emitEffectEntryJittered(int, float *, float *, float);
+extern "C" float effectJitterSpread;
 /* Emit one track effect's particles: compute the emission parameters, then for each
    particle pick jittered start and end positions around them (jittered or full spread
    depending on the entry's flag at +0x68) and hand them to the effect object's emit
    method found at +0x70 (spawned object handle at +0x64). */
-void emitEffectParticles(void *tableEntry, EffectEventParams *params) {
+extern "C" void emitEffectParticles(void *tableEntry, EffectEventParams *params) {
     EffectEmitParams out;
     float start[3];
     float end[3];
     float startX, startY, startZ;
     float endX, endY, endZ;
     int i;
-    unsigned char jittered;
 
-    computeEffectEmitParams(&out, (const float *)tableEntry, params);
+    ((void (*)(EffectEmitParams *, const float *, EffectEventParams *))computeEffectEmitParams)(&out, (const float *)tableEntry, params);
     for (i = 0; i < out.count; i++) {
         startZ = out.data[2] + randFloatBetween(-out.data[6], out.data[6]);
         startY = out.data[1] + randFloatBetween(-out.data[7], out.data[7]);
@@ -939,15 +939,18 @@ void emitEffectParticles(void *tableEntry, EffectEventParams *params) {
         endZ = out.data[5] + randFloatBetween(-out.data[8], out.data[8]);
         endY = out.data[4] + randFloatBetween(-out.data[9], out.data[9]);
         endX = out.data[3] + randFloatBetween(-out.data[8], out.data[8]);
-        end[1] = endY;
-        jittered = *(unsigned char *)((char *)tableEntry + 0x68);
-        end[0] = endX;
-        end[2] = endZ;
+        {
+            unsigned char jittered;
+            end[1] = endY;
+            jittered = *(unsigned char *)((char *)tableEntry + 0x68);
+            end[2] = endZ;
+            end[0] = endX;
 
-        if (jittered != 0) {
-            emitEffectEntryJittered(*(int *)((char *)tableEntry + 0x64), start, end, effectJitterSpread);
-        } else {
-            emitEffectEntryFullSpread(*(int *)((char *)tableEntry + 0x64), start, end);
+            if (jittered != 0) {
+                emitEffectEntryJittered(*(int *)((char *)tableEntry + 0x64), start, end, effectJitterSpread);
+            } else {
+                emitEffectEntryFullSpread(*(int *)((char *)tableEntry + 0x64), start, end);
+            }
         }
     }
 }
