@@ -1477,7 +1477,7 @@ extern "C" s32 readFileOrPanic(s32, void *, s32);
 extern "C" s32 fileFindNext(s32, char *, s32);
 extern "C" void FileFind_Close(s32);
 extern "C" void releaseResource(void *);
-extern "C" s32 lbl_802F8E50[3];
+extern "C" s32 gResSetFilePatterns[3];
 extern "C" const char lbl_8032AF4C[];
 extern "C" const char lbl_8032AF0C[];
 extern "C" const char lbl_8032AEF4[];
@@ -1506,7 +1506,7 @@ extern "C" void reloadResourceTocs(void) {
     u8 *data;
     s32 *pathPtr;
     if (gTocLibObject == 0) return;
-    table = lbl_802F8E50;
+    table = gResSetFilePatterns;
     paths[0] = *table++; paths[1] = *table++; paths[2] = *table;
     pathPtr = paths; i = 0;
     do {
