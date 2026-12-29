@@ -541,7 +541,7 @@ void fillEveRecord(void *arg0, int arg1, void *arg2, void *arg3)
 #pragma cplusplus reset
 extern char strEveFieldName[4];
 extern char strEveFieldInclude[4];
-extern char lbl_80558B70[4];
+extern char strEveFieldEve[4];
 extern char lbl_80558B78[4];
 extern int stricmp();
 extern int isResourceRegistered();
@@ -566,7 +566,7 @@ extern "C" void initEveValueFields(int a0, int arg1) {
                     Abend_Panic(evesValStrings + 0x488, obj->get(strEveFieldName));
                 obj->set(strEveFieldName, 0);
                 ((void (*)())registerResourceObject)();
-            } else if (stricmp(obj->name(), lbl_80558B70) == 0) {
+            } else if (stricmp(obj->name(), strEveFieldEve) == 0) {
                 if ((int)eveCount >= 0x23)
                     Abend_Panic(evesValStrings + 0x4B4, (int)eveCount - 1);
                 if (fieldMatchesCurrentMode(obj) != 0) {
