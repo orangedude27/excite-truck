@@ -1,5 +1,15 @@
 //   Session log (condensed; latest first):
 //   - This session: harness bug unchanged (get_candidate, get_function,
+//     get_assembly, release_function with live token f6feac4d69e72c4e338a285f
+//     all fail 'missing target_function'). ticksToSeconds lease still blocks
+//     claim_readable; left to expire, did NOT claim_function. facts_to_write /
+//     pages_to_check / claim_mod all EMPTY. file_status confirms unit
+//     NonMatching (15/20, same .sdata2 surplus). No blind source edits (rev
+//     bcf5962e27109ce6244d unscored, unverifiable this session). USER ACTION
+//     unchanged: fix the param-stripping bug; apply the two-file dump trim
+//     outside the judged-edit guard; then score rev bcf5962e27109ce6244d and
+//     release ticksToSeconds.
+//   - This session: harness bug unchanged (get_candidate, get_function,
 //     get_search_brief, release_function with live token f6feac4d69e72c4e338a285f
 //     all fail 'missing target_function'). claim_readable refused (lease
 //     1798539557 still held). claim_mod/facts_to_write/pages_to_check all
