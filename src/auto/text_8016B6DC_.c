@@ -15,7 +15,7 @@ static InitObj sObj2 = {0};
 static int sDtorLink3[4] = {0};
 static InitObj sObj3 = {0};
 extern __declspec(section ".sdata") char sModelDtorRecord[];
-extern __declspec(section ".sdata") int lbl_8055E360;
+extern __declspec(section ".sdata") int sModelInitFlag;
 void fn_8000D838(char *);
 void destroyModelEntryContainer(void);
 void destroyModelRecordContainer(void);
@@ -31,7 +31,7 @@ void initModelGlobalStatics(void) {
     fn_8000D838(sModelDtorRecord);
 
     sObj1.unk0 = 0;
-    lbl_8055E360 = 0xFFFF0000;
+    sModelInitFlag = 0xFFFF0000;
     sObj1.unk8 = 0;
     sObj1.unk4 = 0;
     sObj1.unk14 = 0;
