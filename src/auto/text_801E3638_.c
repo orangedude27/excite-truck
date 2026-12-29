@@ -4,12 +4,12 @@
 extern char sDtorRecord_8055EA48[4];
 extern void fn_8000D838(void *queue);
 /* Ctor-section initializer: register this unit's tagged static object with the runtime's static-destructor list (tag 0x31). */
-void registerGlobalStaticObject(void) {
+void registerDtorRecord_801E3638(void) {
 #define gStaticObject sDtorRecord_8055EA48
     fn_8000D838(gStaticObject);
 #undef gStaticObject
 }
 
 #pragma force_active on
-__declspec(section ".ctors") void (* const _ctor_fn_801E3638_0)(void) = registerGlobalStaticObject;
+__declspec(section ".ctors") void (* const _ctor_fn_801E3638_0)(void) = registerDtorRecord_801E3638;
 #pragma force_active reset
