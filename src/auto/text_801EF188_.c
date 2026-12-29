@@ -3,11 +3,11 @@
 
 extern char sUnitStaticDtorRecord_801EF188_[4];
 extern void fn_8000D838(void *queue);
-void registerStaticDtorRecord55EBD0(void) {
+void registerUnitDtorRecord_801EF188_(void) {
     /* .ctors startup thunk: register this unit's static-destructor record sUnitStaticDtorRecord_801EF188_ (tagged 0x31) on the global dtor chain. */
     fn_8000D838(sUnitStaticDtorRecord_801EF188_);
 }
 
 #pragma force_active on
-__declspec(section ".ctors") void (* const _ctor_fn_801EF188_0)(void) = registerStaticDtorRecord55EBD0;
+__declspec(section ".ctors") void (* const _ctor_fn_801EF188_0)(void) = registerUnitDtorRecord_801EF188_;
 #pragma force_active reset
