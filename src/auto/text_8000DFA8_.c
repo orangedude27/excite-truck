@@ -528,7 +528,7 @@ void initUiModule(void) {
     extern s32 gMultiRowArtName;    /* "centerrows2.art": rows for 2+ drivers */
     extern s32 gSingleRowArtName;    /* "center_rows.art": row for a single driver */
     extern f32 gCenterItemMaxWidth;    /* maximum width of a centred HUD text */
-    extern f32 sRowHeightThirteen, sRowHeightTwentyThree, lbl_805602F0, lbl_805602F4; /* 13.0f, 23.0f, 128.0f, 240.0f */
+    extern f32 sRowHeightThirteen, sRowHeightTwentyThree, sCenterItemMaxWidthNarrow, lbl_805602F4; /* 13.0f, 23.0f, 128.0f, 240.0f */
     s32 driverCount;
     u32 artName;
     u32 soloArtName;
@@ -601,7 +601,7 @@ void initUiModule(void) {
         }
     }
     if (driverCount > 2) {
-        gCenterItemMaxWidth = lbl_805602F0; /* 128.0f: centred text must fit beside 3+ rows */
+        gCenterItemMaxWidth = sCenterItemMaxWidthNarrow; /* 128.0f: centred text must fit beside 3+ rows */
     } else {
         gCenterItemMaxWidth = lbl_805602F4; /* 240.0f */
     }
