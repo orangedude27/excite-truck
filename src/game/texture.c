@@ -339,10 +339,10 @@ char *getMaterialTypeName(unsigned int matType) {
 }
 
 #pragma dont_inline textureCompatAlwaysOk
-/* Default texture-compatibility callback used by fn_802CA898 (called through an
+/* Default texture-compatibility callback used by findOrAllocTextureSlot (called through an
  * int(*)(int,int,int) cast): always reports true (1), so a matched slot's state
  * is never reset. */
-/* Default texture-compatibility callback (called via an int(*)(int,int,int) cast from fn_802CA898): always reports 1, so a matched slot's state is never reset. */ char textureCompatAlwaysOk(void) { return 1; }
+/* Default texture-compatibility callback (called via an int(*)(int,int,int) cast from findOrAllocTextureSlot): always reports 1, so a matched slot's state is never reset. */ char textureCompatAlwaysOk(void) { return 1; }
 /* True when the path's first byte is '*' (0x2A), marking a special extraction name. */
 int texIsExtractionName(const unsigned char *path) {
     /* True when the path begins with '*' (0x2A), the marker for a special texture extraction name. */
@@ -373,7 +373,7 @@ extern unsigned int strlen(const char *);
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
 #pragma dont_inline on
-int fn_802CA898(int arg0, int arg1, int arg2, int arg3) {
+int findOrAllocTextureSlot(int arg0, int arg1, int arg2, int arg3) {
     struct Entry {
         int refCount;
         char name[0x20];
@@ -518,17 +518,17 @@ copy2_done:
 #pragma use_lmw_stmw reset
 /* Register a texture slot from its name and scene id (type 0), with no backing resource and fixed category 0xE; returns the slot index. */ void RegisterTextureByName(int name, int sceneId) {
     /* Register a named texture with a scene id and fixed type 0xE, with no backing resource. */
-    fn_802CA898(name, sceneId, 0, 0xE);
+    findOrAllocTextureSlot(name, sceneId, 0, 0xE);
 }
 
 void RegisterTextureWithResource(int textureName, int resourceHandle) {
     /* Register a named texture backed by an existing resource handle, with no scene id and fixed type 0xE. */
-    fn_802CA898(textureName, 0, resourceHandle, 0xE);
+    findOrAllocTextureSlot(textureName, 0, resourceHandle, 0xE);
 }
 
 /* Register a named texture slot with no scene id and no backing resource, stamping category into the new entry; returns the slot index (the void declaration hides it). */ void registerTexture(int name, int category) {
     /* Register a named texture with no scene id and no backing resource, using type as its category. */
-    fn_802CA898(name, 0, 0, category);
+    findOrAllocTextureSlot(name, 0, 0, category);
 }
 
 extern void releaseResource(void *);
@@ -715,7 +715,7 @@ void TextureSlot_setModes(int textureSlot, signed char mode8, signed char mode9)
 int Texture_RenderTargetTraceHook(int);
 void prepareTextureResource(void *, int, int, int);
 int createNamedTexture(int, int, int, int, int);
-int fn_802CA898(int, int, int, int);
+int findOrAllocTextureSlot(int, int, int, int);
 #pragma push
 #pragma small_data on
 DECL_SECTION(".sdata") extern int gTextureSlotTable;
