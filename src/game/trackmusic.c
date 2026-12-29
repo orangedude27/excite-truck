@@ -218,24 +218,28 @@ void TrackMusic_onIdentityEvent(long contextIndex, long event) {
 #pragma scheduling 603
 void trackMusicShufflePlayOrder(void)
 {
-  long count = gTrackMusicPathList.m_count;
+  long count;
   long i;
+  count = gTrackMusicPathList.m_count;
   gTrackMusicPlayOrder.m_count = 0;
   if (count != 0)
   {
     for (i = 0; i < count; i++)
     {
-      long *p = &gTrackMusicPlayOrder.m_entries[gTrackMusicPlayOrder.m_count++];
+      long *p;
+      p = &gTrackMusicPlayOrder.m_entries[gTrackMusicPlayOrder.m_count++];
       *p = i;
     }
 
     for (i = 0; i < gTrackMusicPlayOrder.m_count; i++)
     {
-      long index = randomInt(6);
-      long temp = gTrackMusicPlayOrder.m_entries[i];
-      long *e = gTrackMusicPlayOrder.m_entries;
+      long index;
+      long *e;
+      
+      index = randomInt(6, gTrackMusicPlayOrder.m_count);
+      count = (e = gTrackMusicPlayOrder.m_entries)[i];
       e[i] = e[index];
-      e[index] = temp;
+      e[index] = count;
     }
     gTrackMusicOrderCursor = 0;
   }
