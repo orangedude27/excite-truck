@@ -162,7 +162,7 @@ DECL_SECTION(".sdata") extern const char resPathPrefix[];
 extern u8 interludeModeFlag;
 extern const char kDirectToTrackMenuName[];
 extern const char kEventMenuNameFormat[];
-extern u32 lbl_8034EC40[];
+extern u32 sMenuSelectionBlock[];
 extern u32 sGameMenuDtorRecord;
 extern u8 lbl_8055D328[4];
 extern u8 lbl_8055D32C[4];
@@ -493,14 +493,14 @@ extern "C" u32 getVirtualValue(GameVirtualObject* object, u32 argument, u32 fall
 #pragma cplusplus reset
 /* Unit .ctors initializer, same shape as initRaceStateDefaults: chains this
    unit's destructor record (sGameMenuDtorRecord) onto the global dtor list, stores
-   localeEntryId at lbl_802FAFA0[1], clears the lbl_8034EC40 table header
+   localeEntryId at lbl_802FAFA0[1], clears the sMenuSelectionBlock table header
    (word 1 = 0x7B) and writes the 0xFFFF0000 / 0x7F000000 defaults into
    lbl_8055D328 / lbl_8055D32C. */
 void initGameMenuDefaults(void) {
     fn_8000D838(&sGameMenuDtorRecord);
-    *(u32 *)&lbl_8055D328 = 0xFFFF0000; lbl_8034EC40[1] = 0x7B; lbl_8034EC40[0] = 0; lbl_802FAFA0[1] = localeEntryId;
-    lbl_8034EC40[3] = lbl_8034EC40[2] = 0;
-    lbl_8034EC40[4] = 0;
+    *(u32 *)&lbl_8055D328 = 0xFFFF0000; sMenuSelectionBlock[1] = 0x7B; sMenuSelectionBlock[0] = 0; lbl_802FAFA0[1] = localeEntryId;
+    sMenuSelectionBlock[3] = sMenuSelectionBlock[2] = 0;
+    sMenuSelectionBlock[4] = 0;
     *(u32 *)&lbl_8055D32C = 0x7F000000;
 }
 
