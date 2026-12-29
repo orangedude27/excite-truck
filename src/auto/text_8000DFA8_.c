@@ -518,7 +518,6 @@ extern "C" void drawRaceCountdown(void)
  * countdown's last-shown-digit cache. */
 void initUiModule(void) {
     extern s32 getRecordEntryCount();
-    extern s32 getRecordEntryCount();
     extern UnkF22C *createSaveObject(const char *); /* OverlayLayout object for a ".val" file name */
     extern s32 countArtSetEntries(s32);
     extern f32 getPictureWidth(s32, s32);
