@@ -40,6 +40,14 @@ extern char lbl_80349CAC[];
 extern s32 lbl_8055CBC0;
 extern char lbl_80349CA0[];
 extern s32 lbl_8055CBB8, lbl_8055CBBC;
+/* Weather drop object whose camera-depth fields updateRainDepthRange fills in. */
+typedef struct RainDepthObj {
+    u8 pad0[0x10];
+    s32 playerId;    /* +0x10: also the model/draw-list index in fn_802A6A7C */
+    f32 tanHalfFov;  /* +0x14: lateral spread tan(fov/2) */
+    f32 dropNear;    /* +0x18: nearest drop depth (near plane + 1) */
+    f32 dropFar;     /* +0x1C: farthest drop depth (quadratic root) */
+} RainDepthObj;
 typedef union { double d; struct { f32 x, z; }; } Vec2_802A775C;
 typedef struct {
     void *points;
