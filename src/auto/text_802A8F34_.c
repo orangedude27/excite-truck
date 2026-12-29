@@ -19,7 +19,7 @@ typedef struct ModelGroupRegistry {
 #define MODEL_GROUP_CAPACITY 10
 
 extern unsigned char sModelGroupDtorRecord;
-extern int lbl_8055F8D0; /* written once here as 0xFFFF0000; nothing else reads it */
+extern int sUnusedFFFF0000; /* written once here as 0xFFFF0000; nothing else reads it */
 extern ModelGroupRegistry gModelGroupRegistry;
 extern unsigned char sModelGroupDtorLink[];
 extern void fn_8000D838(void *);
@@ -36,7 +36,7 @@ void initModelGroupRegistry(void) {
      * header with count 0, and register destroyModelGroupRegistry as its
      * global destructor. */
     RegisterStaticDtor(&sModelGroupDtorRecord);
-    lbl_8055F8D0 = 0xFFFF0000;
+    sUnusedFFFF0000 = 0xFFFF0000;
     gModelGroupRegistry.groups = (void **)((char *)&gModelGroupRegistry + sizeof(ModelGroupRegistry));
     gModelGroupRegistry.capacity = MODEL_GROUP_CAPACITY;
     gModelGroupRegistry.count = 0;
