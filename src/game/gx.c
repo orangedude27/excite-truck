@@ -2257,19 +2257,19 @@ void gxInitPointLight(void *light, const float *viewDir, const float *pos, const
 #define gxNegOne lbl_80564F90 /* -1.0f */
 #define gxHalf lbl_80564F94 /* 0.5f */
     unsigned char rgba[4];
-    float vec[3];
-    float x, y, z, mag, k;
+    float dir[3];
+    float x, y, z, mag, invMag;
     rgba[0]=color[0]; rgba[1]=color[1]; rgba[2]=color[2]; rgba[3]=color[3];
     GXInitLightColor(light, rgba);
     x=viewDir[0]+pos[0];
     y=viewDir[1]+pos[1];
     z=viewDir[2]+pos[2];
-    vec[0]=x; vec[1]=y; vec[2]=z;
-    mag=PSVECMag(vec);
+    dir[0]=x; dir[1]=y; dir[2]=z;
+    mag=PSVECMag(dir);
     mag = mag > gxLightMagMin ? mag : gxLightMagMin; /* clamp length to 0.001f */
-    k=gxNegOne/mag; /* -1.0f / length */
-    vec[0]*=k; vec[1]*=k; vec[2]*=k;
-    GXGetLightDir_Internal(light,pos[0],pos[1],-pos[2],vec[0],vec[1],-vec[2]);
+    invMag=gxNegOne/mag; /* -1.0f / length */
+    dir[0]*=invMag; dir[1]*=invMag; dir[2]*=invMag;
+    GXGetLightDir_Internal(light,pos[0],pos[1],-pos[2],dir[0],dir[1],-dir[2]);
     {
         float v=scale*gxHalf; /* scale * 0.5f */
         GXInitLightAttn(light,gxAttenZero,gxAttenZero,gxAttenOne,v,gxAttenZero,gxAttenOne-v); /* 0, 0, 1, v, 0, 1-v */
