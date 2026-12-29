@@ -574,10 +574,9 @@ extern "C" s32 getValueFromValueTable(void *table, const char *name) {
 }
 #pragma cplusplus reset
 extern int atoi(const char*);
-extern int atoi();
 #pragma cplusplus on
-/* Read this value node's string via its virtual getString and convert it to an integer with atoi. */ extern "C" s32 valueNodeStringToInt(void **valueNode) {
-    /* Read this value node's string and convert it to an integer. */
+/* Read this value node's string via its virtual getString and convert it to an integer with atoi. */
+extern "C" s32 valueNodeStringToInt(void **valueNode) {
     class ValueNode {
     public:
         virtual void v0();
