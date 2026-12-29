@@ -13,7 +13,7 @@ extern void destroyTextureResourceList(void);
 extern short sRequestedBlendMode;
 extern short sBlendModeNormal;
 extern short sBlendModeAdditive;
-extern int lbl_8055ECF8;
+extern int sDefaultTintColor;
   extern void __register_global_object(void *, void *, void *, int, int);
 
 #pragma push
@@ -26,7 +26,7 @@ void initTextureResourceDefaults(void) {
     sRequestedBlendMode = 0x100;
     sBlendModeNormal = 0x405;
     sBlendModeAdditive = 0x401;
-    lbl_8055ECF8 = (int)0xFFFF0000;
+    sDefaultTintColor = (int)0xFFFF0000;
     *(void **)&gNumberedTextureList = (char *)&gNumberedTextureList + 12;  /* header points just past itself */
     gNumberedTextureList[2] = 0x40;  /* capacity */
     gNumberedTextureList[1] = 0;     /* count */
