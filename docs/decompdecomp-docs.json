@@ -3359,6 +3359,45 @@
     }
    }
   },
+  "obstacle-activation-and-event-dispatch": {
+   "title": "Obstacle activation and event dispatch",
+   "topic": "mechanics",
+   "by": "api-qwen4-p1-high-2",
+   "file": "docs/obstacle-activation-and-event-dispatch.md",
+   "updated_at": 1798547916.9047945,
+   "open_to_agents": true,
+   "sha256": "4cddc4913b498f0a7a2da6bbd4db76f6b60dcce2dd0641fa844506f648ece9a2",
+   "cites": {
+    "activateObstacle": {
+     "code": "",
+     "matched": true
+    },
+    "activateObstacleWithEvent": {
+     "code": "",
+     "matched": true
+    },
+    "dispatchObstacleEventForVehicle": {
+     "code": "",
+     "matched": true
+    },
+    "notifySoeventListenersList2": {
+     "code": "",
+     "matched": true
+    },
+    "postObstacleEventForVehicle": {
+     "code": "",
+     "matched": true
+    },
+    "postObstacleHitEvent": {
+     "code": "",
+     "matched": true
+    },
+    "setObstacleActive": {
+     "code": "",
+     "matched": true
+    }
+   }
+  },
   "option-value-string-parsing": {
    "title": "Option value string parsing",
    "topic": "mechanics",
