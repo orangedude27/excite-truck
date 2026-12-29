@@ -10,7 +10,7 @@ extern void fn_8000D838(void *);
 extern void resetEventContext(void *);
 extern void __register_global_object(void *, void *, void *);
 extern void deleteObjectIfFlagged(void);
-__declspec(section ".sdata") extern unsigned char lbl_8055F628[];
+__declspec(section ".sdata") extern unsigned char sDtorRecord_8055F628[];
 extern int sModuleStateFlag_8055F630;
 
 typedef struct Last8027AB54 {
@@ -45,7 +45,7 @@ static inline void initLast_8027AB54(Last8027AB54 *last) {
 #pragma scheduling 603
 #pragma opt_propagation off
 /* Module static initializer (.ctors): chains the static-destructor record, resets the shared 5-word state block and global word, then initializes and registers two global objects for deletion at exit and resets a trailing event context. */ void initGlobalObjectStatics(void) {
-    fn_8000D838(lbl_8055F628);
+    fn_8000D838(sDtorRecord_8055F628);
     sState_804A21E8[0] = 0;
     sState_804A21E8[1] = 0x7B;
     sState_804A21E8[2] = 0;
