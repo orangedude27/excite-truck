@@ -6,7 +6,7 @@ extern void __dt__Q36PSGame10SoundTable11CategoryMgrFv(void);
 extern unsigned char gCategoryMgrDtorLink[];
 extern unsigned char gCategoryMgr[];
 extern unsigned char sCategoryMgrDtorRecord;
-extern int lbl_8055E538;
+extern int sSoundTableSentinelA;
 extern int lbl_8055E53C;
 extern void fn_8000D838(void *);
 extern void __register_global_object(void *, void *, void *);
@@ -14,7 +14,7 @@ extern void __dt__Q36PSGame10SoundTable11CategoryMgrFv(void);
 extern unsigned char gCategoryMgrDtorLink[];
 extern unsigned char gCategoryMgr[];
 extern unsigned char sCategoryMgrDtorRecord;
-extern int lbl_8055E538;
+extern int sSoundTableSentinelA;
 extern int lbl_8055E53C;
 
 #pragma scheduling invalid_target
@@ -24,7 +24,7 @@ extern int lbl_8055E53C;
  * then chains its destructor on the global destructor chain. */
 void constructCategoryMgr(void) {
     fn_8000D838(&sCategoryMgrDtorRecord);
-    lbl_8055E538 = 0xFFFF0000;
+    sSoundTableSentinelA = 0xFFFF0000;
     lbl_8055E53C = 0xFFFF0000;
     *(int *)(gCategoryMgr + 4) = 0x80;
     *(void **)gCategoryMgr = gCategoryMgr + 0x10;
