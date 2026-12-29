@@ -574,7 +574,7 @@ static inline void MlistCallV3(void *object, void *context) {
 }
 #pragma cplusplus off
 #pragma opt_propagation off
-void fn_802CDB5C(int arg0)
+void runMlistSlot(int arg0)
 {
   struct Item
   {

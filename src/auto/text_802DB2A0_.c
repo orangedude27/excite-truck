@@ -19,7 +19,7 @@ void noopBlurEffectPreHook(void) {
 }
 
 /* No-op stub marking the end of a list-building run; slotCount is the number of
-   slots finalized via reserveListSlotRunCursor/finishListSlotRun in fn_802CDB5C. */
+   slots finalized via reserveListSlotRunCursor/finishListSlotRun in runMlistSlot. */
 /* No-op: finalizes a started display-list slot run (callbackCount slots) before DrawList_RestoreNormalMode; this build has no end-of-run behavior. */ void finishListSlotRun(s32 callbackCount) {}
 
 /* No-op model-manager hook forwarded by mrModelHookNoopThunk; this build leaves it empty. */

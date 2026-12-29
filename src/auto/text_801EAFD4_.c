@@ -779,7 +779,7 @@ extern void scaleClipPlanes(f32);
 extern void DrawList_reapplyProjection(void);
 extern void setupMlistDraw(s32, s32, s32, s32, f32, f32);
 extern void MlistClearCurrentContext(void);
-extern void fn_802CDB5C(s32);
+extern void runMlistSlot(s32);
 extern f32 gClipPlaneScale;
 /* Step the EB scene: build the camera basis, cull and draw the material lists,
    run the model/race/cloth passes and submit the model batches; fall back when
@@ -801,27 +801,27 @@ void stepEBScene(void) {
             materialList = gEBSceneContext[1];
         }
         setupMlistDraw(materialList, 0, 0, 0, gRenderScaleFactors[0], gRenderScaleFactors[1]);
-        fn_802CDB5C(0);
+        runMlistSlot(0);
         mrModelSubmitDisplayGroup(1);
         if (!isFixedView) {
             scaleClipPlanes(gClipPlaneScale);
-            fn_802CDB5C(1);
+            runMlistSlot(1);
             mrModelSubmitDisplayGroup(2);
             mrModelSubmitDisplayGroup(3);
             resetRaceSubsystems(0);
             DrawList_reapplyProjection();
-            fn_802CDB5C(2);
+            runMlistSlot(2);
             drawWorldGeometryPass(0);
             mrModelSubmitDisplayGroup(4);
         }
         submitStaticGobModels();
         applyViewBasisToRenderState(&cameraBasis[0]);
-        fn_802CDB5C(3);
+        runMlistSlot(3);
         submitModelBatch();
         if (!isFixedView) {
             drawShadowVolumes(0);
             drawClothEntries();
-            fn_802CDB5C(4);
+            runMlistSlot(4);
         }
         mrModelFlushDisplayEntries();
         MlistClearCurrentContext();
