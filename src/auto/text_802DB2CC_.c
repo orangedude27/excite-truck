@@ -6,12 +6,12 @@ extern void fn_8000D838(void *queue);
 /* .ctors entry: registers this unit's record sDtorRecord_8055FE88 (zeros at boot) with the
  * shared static-destructor registrar, which tags it and pushes it on the chain head
  * gDtorChainHead. */
-void registerStaticDtorRecord55FE88(void) {
+void registerDtorRecord_802DB2CC(void) {
 #define record55FE88 sDtorRecord_8055FE88
     fn_8000D838(record55FE88);
 #undef record55FE88
 }
 
 #pragma force_active on
-__declspec(section ".ctors") void (* const _ctor_fn_802DB2CC_0)(void) = registerStaticDtorRecord55FE88;
+__declspec(section ".ctors") void (* const _ctor_fn_802DB2CC_0)(void) = registerDtorRecord_802DB2CC;
 #pragma force_active reset
