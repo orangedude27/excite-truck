@@ -1378,7 +1378,6 @@ signed long fn_801186B8(void* arg0) {
     signed long tmp;
     signed long tmp2;
     signed long curTick;
-    signed long found;
     m = (unsigned char*)arg0;
     needClose = 0;
     if (m == 0) return 0;
@@ -1455,10 +1454,9 @@ signed long fn_801186B8(void* arg0) {
                         if ((unsigned long)size > (unsigned long)amount) { size = amount; sp8 = amount; }
                         amount -= size;
                         if ((unsigned long)size > (unsigned long)space) {
-                            over = size - space;
-                            *(signed long*)((found * 0x17C) + *(signed long*)(m + 0x2F0) + 0x38) = *(signed long*)((found * 0x17C) + *(signed long*)(m + 0x2F0) + 0x38) + over;
+                            *(signed long*)(*(signed long*)(m + 0x2F0) + (found * 0x17C) + 0x38) = *(signed long*)((found * 0x17C) + *(signed long*)(m + 0x2F0) + 0x38) + (size - space);
                             irq = OSDisableInterrupts();
-                            *(signed long*)(*(signed long*)(m + 0x2F0) + (found * 0x17C) + 0x40) -= over;
+                            *(signed long*)(*(signed long*)(m + 0x2F0) + (found * 0x17C) + 0x40) -= (size - space);
                             OSRestoreInterrupts(irq);
                             if ((unsigned long)*(signed long*)((found * 0x17C) + *(signed long*)(m + 0x2F0) + 0x38) >= (unsigned long)*(signed long*)((found * 0x17C) + *(signed long*)(m + 0x2F0) + 0x30))
                                 *(signed long*)((found * 0x17C) + *(signed long*)(m + 0x2F0) + 0x38) -= *(signed long*)((found * 0x17C) + *(signed long*)(m + 0x2F0) + 0x28);
@@ -5717,9 +5715,9 @@ void fn_80120834(s32 n, s32 *info, f32 *table)
   register s32 stage;
   s32 half;
   s32 j;
+  f32 angle2;
   f32 endpoint;
   f32 angle;
-  f32 angle2;
   f32 stage_scale;
   f32 stage_zero;
   info[0] = n;
@@ -5755,7 +5753,7 @@ void fn_80120834(s32 n, s32 *info, f32 *table)
   while (half > 2)
   {
     f32 *stagep;
-    stage = i; stage += half;
+    stage = i + half;
     half >>= 1;
     stagep = table + stage;
     stagep[0] = stage_zero;
@@ -8597,40 +8595,24 @@ void fftRealForwardFold(s32 length, s32 samples, s32 cosLen, s32 cosTable) {
     }
 }
 #pragma pop
-void fftRealPairFold(s32 arg0, f32 *arg1, s32 arg2, f32 *arg3)
+void fftRealPairFold(s32 n, f32 *a, s32 nc, f32 *c)
 {
-  f32 *tw = arg3;
-  f32 *out = arg1 + 1;
-  s32 i;
-  s32 j = 0;
-  s32 step = arg2 / arg0;
-  s32 half = arg0 >> 1;
-  f32 temp;
-  f32 temp2;
-  f32 temp3;
-  for (i = 1; i < half; i++)
-  {
-    f32 b;
-    f32 a;
-    f32 e;
-    f32 f;
-    f32 c;
-    f32 d;
-    j += step;
-    b = *(tw += step);
-    temp3 = arg3[arg2 - j];
-    temp = temp3;
-    a = temp;
-    e = b - a;
-    f = b + a;
-    c = *out;
-    d = arg1[arg0 - i];
-    *(out++) = ((b + a) * d) + (e * c);
-    temp2 = f * c;
-    arg1[arg0 - i] = temp2 - (e * d);
-  }
+    s32 j, k, kk, ks, m;
+    f32 wkr, wki, xr, xi;
 
-  arg1[half] *= *arg3;
+    m = n >> 1;
+    ks = nc / n;
+    kk = 0;
+    for (j = 1; j < m; j++) {
+        k = n - j;
+        kk += ks;
+        wkr = c[kk] - c[nc - kk];
+        wki = c[kk] + c[nc - kk];
+        xr = wki * a[j] - wkr * a[k];
+        a[j] = wkr * a[j] + wki * a[k];
+        a[k] = xr;
+    }
+    a[m] *= c[0];
 }
 #pragma pop
 void fn_80125664(void *outp, void *stridep, void *inp, void *quantp) {
@@ -9325,7 +9307,7 @@ void fn_80126018(void *arg0, BitReader8011 *arg1) {
 #pragma opt_lifetimes on
 void fn_80126A10(s8 *arg0, void *arg1, u32 arg2) {
     u8 buf[0xC0];
-    s32 temp_r7_2;
+    u32 temp_r7_2;
     s32 var_r8;
     u8 *var_r9;
     u8 *var_r10;
@@ -9382,7 +9364,7 @@ void fn_80126A10(s8 *arg0, void *arg1, u32 arg2) {
             var_r26 += 1;
         }
         var_r11_2 = var_r9;
-        while ((u32)var_r11_2 < (u32)var_r10) {
+        while (var_r11_2 < var_r10) {
             temp_r26 = *var_r11_2;
             if ((s32)temp_r26 != 0) {
                 RB8011(var_r24);
