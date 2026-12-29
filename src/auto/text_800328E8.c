@@ -38,7 +38,6 @@ extern void TRKAppendBuffer(void *);
 #define __AXMaxDspCycles      lbl_8055D7E8     /* budget: SI clock / 667 */
 #define __AXGetStackHead      TRKReadBuffer_ui8 /* head of a priority's voice stack */
 #define __AXPushCallbackStack TRKAppendBuffer  /* queue a voice for its callback */
-#define __AXUpdatePB          fn_800328F0      /* vpb->pb -> DSP PB, per vpb->sync */
 #define __AXGetMixCycles      getCCMessageItemCount      /* mixer command list's cycles */
 
 /* Return __AXNumVoices: the number of AX voice parameter blocks copied this frame. */
