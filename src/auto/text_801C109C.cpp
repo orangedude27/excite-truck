@@ -891,25 +891,25 @@ extern "C" float PSQUATMultiply(void *, void *, void *);
 /* Store the two anchors at +0x58/+0x64, add push*0.0110011 to every
  * accumulator (+0x2C array, count +0x14), then step the resource's particle sim. */
 extern "C" void offsetResourceVertices(void *sim, const Vec3 *anchorA, const Vec3 *anchorB, const Vec3 *push) {
-    float scaled[3];
+    float pushScaled[3];
     int i;
-    float *p;
-    int off;
-    float temp;
+    float *acc;
+    int byteOffset;
+    float scale;
 
     *(Vec3 *)((char *)sim + 0x58) = *anchorA;
     *(Vec3 *)((char *)sim + 0x64) = *anchorB;
     float x = push->x;
-    temp = 0.0110011f;
-    scaled[0] = x * temp;
-    scaled[1] = push->y * temp;
-    scaled[2] = push->z * temp;
+    scale = 0.0110011f;
+    pushScaled[0] = x * scale;
+    pushScaled[1] = push->y * scale;
+    pushScaled[2] = push->z * scale;
 
-    for (i = 0, off = 0; i < *(int *)((char *)sim + 0x14); i++, off += 0xC) {
-        p = (float *)(*(char **)((char *)sim + 0x2C) + off);
-        p[0] += scaled[0];
-        p[1] += scaled[1];
-        p[2] += scaled[2];
+    for (i = 0, byteOffset = 0; i < *(int *)((char *)sim + 0x14); i++, byteOffset += 0xC) {
+        acc = (float *)(*(char **)((char *)sim + 0x2C) + byteOffset);
+        acc[0] += pushScaled[0];
+        acc[1] += pushScaled[1];
+        acc[2] += pushScaled[2];
     }
 
     stepParticleSim((int)sim);
