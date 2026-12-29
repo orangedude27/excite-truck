@@ -1565,7 +1565,7 @@ void MRModel_ReleaseModel(long);
 /* Sets up the vehicle dashboard: stores a car-manager value, reads the "Chassis" property, then builds seven gauges and the slope record from the gauge-name string pool. */ extern "C" void setupVehicleDashboard(long vehicle, long baseValue) {
     extern void setCarMgrEntryValue(int, int);
     extern char lbl_8055B088;
-    extern char lbl_8055B090;
+    extern char sChassisPropertyLabel;
     extern float sUnitFloatOne;
     extern float sZeroPointZero;
     extern float sGaugeRangeFraction;
@@ -1584,7 +1584,7 @@ void MRModel_ReleaseModel(long);
     setCarMgrEntryValue(*(int *)((char *)vehicle + 0x40), carValue);
 
     chassisProps = *(void **)((char *)*(void **)((char *)vehicle + 0x188) + 0x2134);
-    chassisId = ((Property *)chassisProps)->get((int)&lbl_8055B090);
+    chassisId = ((Property *)chassisProps)->get((int)&sChassisPropertyLabel);
 
     setupGaugeFromConfig((void *)(vehicle + 0x384), (void *)chassisId,
                 *(int *)((char *)vehicle + 0x178), gaugeNames + 0x1E4,
