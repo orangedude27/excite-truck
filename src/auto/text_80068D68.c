@@ -2903,35 +2903,40 @@ extern u8 BTA_DmAddDevice(u8 *, u8 *, u32, u8);
 extern void BTA_HhAddDev(const u8 *, u16, u8, u8, const void *);
 #pragma push
 #pragma pool_data on
+/* Registers the USB-HID (WUD) device returned by WUDiGetDevInfo with the Bluetooth
+ * stack: BTA_DmAddDevice adds it, and if the device's name matches s_wudRegCntName
+ * the HID descriptor list s_wudRegHidDesc is attached with BTA_HhAddDev. Finally the
+ * device state is counted (with interrupts disabled) in wudCB at 0x12 for states
+ * 0/2/4/5 and at 0x13 otherwise. */
 void wudRegisterDevice(void) {
     struct WudDscp {
         u16 dl_len;
         u8 *dsc_list;
     };
     u8 *control = wudCB;
-    u8 *info = (u8 *)((void *(*)(void))WUDiGetDevInfo)();
-    u8 status;
-    BOOL interrupt;
-    u8 state;
-    struct WudDscp dscp;
+    u8 *devInfo = (u8 *)((void *(*)(void))WUDiGetDevInfo)();
+    u8 addStatus;
+    BOOL interruptsWereOn;
+    u8 devState;
+    struct WudDscp hidDesc;
     f64 argData;
-    status = BTA_DmAddDevice(info + 0x40, info + 0x46, 0, 0);
-    debugPrint(s_wudRegFmt1, status);
-    if (memcmp(info, s_wudRegCntName, 0x10) == 0) {
-        dscp.dl_len = 0xD9;
-        dscp.dsc_list = s_wudRegHidDesc;
+    addStatus = BTA_DmAddDevice(devInfo + 0x40, devInfo + 0x46, 0, 0);
+    debugPrint(s_wudRegFmt1, addStatus);
+    if (memcmp(devInfo, s_wudRegCntName, 0x10) == 0) {
+        hidDesc.dl_len = 0xD9;
+        hidDesc.dsc_list = s_wudRegHidDesc;
         debugPrint(s_wudRegFmt2);
-        argData = *(f64 *)&dscp;
-        BTA_HhAddDev(info + 0x40, *(u16 *)(info + 0x5E), info[0x57], info[0x58], &argData);
+        argData = *(f64 *)&hidDesc;
+        BTA_HhAddDev(devInfo + 0x40, *(u16 *)(devInfo + 0x5E), devInfo[0x57], devInfo[0x58], &argData);
     }
-    interrupt = OSDisableInterrupts();
-    state = info[0x5B];
-    if (state == 0 || state == 4 || state == 2 || state == 5) {
+    interruptsWereOn = OSDisableInterrupts();
+    devState = devInfo[0x5B];
+    if (devState == 0 || devState == 4 || devState == 2 || devState == 5) {
         control[0x12]++;
     } else {
         control[0x13]++;
     }
-    OSRestoreInterrupts(interrupt);
+    OSRestoreInterrupts(interruptsWereOn);
 }
 #pragma pop
 extern void BTA_HhRemoveDev(u8);
