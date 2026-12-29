@@ -3213,37 +3213,55 @@ extern u8 sBoxShapeVtable[], lbl_8033B55C[];
 extern "C" f64 mslSqrt(void);
 extern u8 sBoxShapeVtable[], lbl_3B55C[], lbl_8033B55C[];
 #pragma scheduling invalid_target
-extern "C" void *fn_801FC12C(void *arg0) {
-    f32 save = lbl_80563010;
-    u8 *obj = (u8 *)operatorNew(0x38, lbl_8033B55C);
-    if (obj) {
-        f32 half = lbl_80563018;
-        f32 val14 = lbl_80563014;
-        f32 x, y, z;
-        register f32 sum;
-        void **temp;
-        temp = (void **)obj;
-        *temp = sBaseShapeVtable;
-        *(u32 *)(obj + 0xC) = 0;
-        *(u32 *)(obj + 0x4) = 0;
-        x = *(f32 *)((u8 *)arg0 + 0x58) * half;
-        *(u32 *)(obj + 0x8) = 0;
-        y = *(f32 *)((u8 *)arg0 + 0x5C) * half;
-        *(u32 *)(obj + 0x18) = 0x424F5820;
-        z = *(f32 *)((u8 *)arg0 + 0x60) * half;
-        *(f32 *)(obj + 0x10) = save;
-        *(f32 *)(obj + 0x14) = val14;
-        *(u32 *)(obj + 0x20) = 100;
-        *(u32 *)(obj + 0x1C) = 0;
-        *(void **)obj = sBoxShapeVtable;
-        *(f32 *)(obj + 0x28) = y;
-        *(f32 *)(obj + 0x24) = x;
-        *(f32 *)(obj + 0x2C) = z;
-        *(u32 *)(obj + 0x34) = 0;
-        sum = (z * z) + ((x * x) + (y * y));
-        *(f32 *)(obj + 0x30) = lbl_80563014 + (f32)((f64 (*)(f32))mslSqrt)(sum);
+extern "C" void *fn_801FC12C(void *__restrict arg0) {
+    struct SpawnBox {
+        u8 pad[0x58];
+        f32 sizeX;
+        f32 sizeY;
+        f32 sizeZ;
+    };
+    struct BoxShape {
+        void **vtable;
+        s32 field04;
+        s32 field08;
+        s32 matrix;
+        f32 radius;
+        f32 factor;
+        u32 tag;
+        s32 field1C;
+        s32 segments;
+        f32 halfX;
+        f32 halfY;
+        f32 halfZ;
+        f32 boundRadius;
+        s32 field34;
+    };
+    SpawnBox *__restrict node = (SpawnBox *)arg0;
+    f32 radius = 50000.0f;
+    BoxShape *__restrict shape = (BoxShape *)operatorNew(0x38, lbl_8033B55C);
+    if (shape != 0) {
+        shape->vtable = (void **)sBaseShapeVtable;
+        shape->matrix = 0;
+        shape->field04 = 0;
+        shape->field08 = 0;
+        shape->tag = 0x424F5820;
+        shape->radius = radius;
+        shape->factor = 0.2f;
+        shape->segments = 100;
+        shape->field1C = 0;
+        f32 half = 0.5f;
+        f32 x, y;
+        y = node->sizeY * half;
+        x = node->sizeX * half;
+        f32 z = node->sizeZ * half;
+        shape->vtable = (void **)sBoxShapeVtable;
+        shape->halfX = x;
+        shape->halfY = y;
+        shape->halfZ = z;
+        shape->field34 = 0;
+        shape->boundRadius = 0.2f + (f32)((f64 (*)(f32))mslSqrt)((z * z) + ((x * x) + (y * y)));
     }
-    return obj;
+    return shape;
 }
 
 #pragma pop
