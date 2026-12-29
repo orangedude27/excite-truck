@@ -289,7 +289,7 @@ extern float lbl_8056035C;
 extern char strEveFieldLeague[];
 extern char strEveFieldTrack[];
 extern char strEveFieldName2[];
-extern char lbl_80558B1C[4];
+extern char strEveFieldName[4];
 extern char lbl_80558B24[];
 extern char lbl_80558B30[];
 extern char lbl_80558B38[];
@@ -386,7 +386,7 @@ void fillEveRecord(void *arg0, int arg1, void *arg2, void *arg3)
   }
   else
   {
-    s = ((char *(*)(void *, char *)) (*((void **) (((char *) (*((void **) a2))) + 0x14))))(a2, lbl_80558B1C);
+    s = ((char *(*)(void *, char *)) (*((void **) (((char *) (*((void **) a2))) + 0x14))))(a2, strEveFieldName);
   }
   strncpy(obj + 0x28, s, 0x40);
   obj[0x67] = 0;
@@ -539,7 +539,7 @@ void fillEveRecord(void *arg0, int arg1, void *arg2, void *arg3)
     return result;
 }
 #pragma cplusplus reset
-extern char lbl_80558B1C[4];
+extern char strEveFieldName[4];
 extern char lbl_80558B68[4];
 extern char lbl_80558B70[4];
 extern char lbl_80558B78[4];
@@ -562,9 +562,9 @@ extern "C" void initEveValueFields(int a0, int arg1) {
     if (a0 != 0) {
         for (i = 0; (obj = (Dummy *)((Dummy *)a0)->child(i)) != 0; i++) {
             if (stricmp(obj->name(), lbl_80558B68) == 0) {
-                if (isResourceRegistered(obj->get(lbl_80558B1C)) == 0)
-                    Abend_Panic(evesValStrings + 0x488, obj->get(lbl_80558B1C));
-                obj->set(lbl_80558B1C, 0);
+                if (isResourceRegistered(obj->get(strEveFieldName)) == 0)
+                    Abend_Panic(evesValStrings + 0x488, obj->get(strEveFieldName));
+                obj->set(strEveFieldName, 0);
                 ((void (*)())registerResourceObject)();
             } else if (stricmp(obj->name(), lbl_80558B70) == 0) {
                 if ((int)eveCount >= 0x23)
