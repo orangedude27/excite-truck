@@ -383,7 +383,7 @@ extern "C" void OSLockMutex(void*);
 extern "C" void OSUnlockMutex(void*);
 extern "C" void Panic__Q26nw4hbm2dbFPCciPCce(const char *, s32, const char *, ...) __attribute__((noreturn));
 extern "C" const char sConsoleSourceFile[];
-extern "C" const char lbl_8031EA90[];
+extern "C" const char sConsoleNotNullMsg[];
 extern "C" char gConsoleMutex[];
 extern "C" s32 VFiPFVOL_IsMediaPresent(void *);
 extern "C" const char sArcResourceAccessorFile[];
@@ -5285,7 +5285,7 @@ extern "C" void Panic__Q26nw4hbm2dbFPCciPCce(const char *, s32, const char *, ..
 extern "C" void OSLockMutex(void*);
 extern "C" void OSUnlockMutex(void*);
 extern "C" const char sConsoleSourceFile[];
-extern "C" const char lbl_8031EA90[];
+extern "C" const char sConsoleNotNullMsg[];
 extern "C" const char lbl_8031EA40[];
 extern "C" const char sPointerMustNotBeNullConsole[];
 extern "C" void fillDebugRect(s32, s32, s32, s32);
@@ -7465,11 +7465,11 @@ extern "C" void Console_Printf__Q26nw4hbm2dbFPQ46nw4hbm2db6detail11ConsoleHeadPC
 s32 nw4hbm::db::Console_GetTotalLines(nw4hbm::db::detail::ConsoleHead *console) {
     /* Returns the total number of lines currently stored in the debug console (ring buffer count plus printed lines), with the console mutex held. */
     if (console == 0) {
-        Panic__Q26nw4hbm2dbFPCciPCce(sConsoleSourceFile, 0x41A, lbl_8031EA90);
+        Panic__Q26nw4hbm2dbFPCciPCce(sConsoleSourceFile, 0x41A, sConsoleNotNullMsg);
     }
     OSLockMutex(&gConsoleMutex);
     if (console == 0) {
-        Panic__Q26nw4hbm2dbFPCciPCce(sConsoleSourceFile, 0x70, lbl_8031EA90);
+        Panic__Q26nw4hbm2dbFPCciPCce(sConsoleSourceFile, 0x70, sConsoleNotNullMsg);
     }
     s32 lines = (s32)M2C_FIELD(console, u16 *, 0x0C) - (s32)M2C_FIELD(console, u16 *, 0x12);
     if (lines < 0) lines += M2C_FIELD(console, u16 *, 0x06);
@@ -7505,7 +7505,7 @@ extern "C" void hideDebugConsole(void);
         skip = 0;
     } else {
         if (consoleHead == 0) {
-            Panic__Q26nw4hbm2dbFPCciPCce(sConsoleSourceFile, 0x70, lbl_8031EA90);
+            Panic__Q26nw4hbm2dbFPCciPCce(sConsoleSourceFile, 0x70, sConsoleNotNullMsg);
         }
         /* Lines in the ring, plus the unterminated one being written. */
         stored = console->writeLine - console->readLine;
@@ -7655,7 +7655,7 @@ extern "C" void OSLockMutex(void*);
 extern "C" void OSUnlockMutex(void*);
 extern "C" void Panic__Q26nw4hbm2dbFPCciPCce(const char *, s32, const char *, ...) __attribute__((noreturn));
 extern "C" const char sConsoleSourceFile[];
-extern "C" const char lbl_8031EA90[];
+extern "C" const char sConsoleNotNullMsg[];
 extern "C" void recordRequestResult(void *, s32);
 
 extern "C" s32 sdCommandIoctlv(s32 fd, s32 command, s32 type, s32 responseKind, s32 argument, s32 dataBuffer, s32 count, s32 blockSize, s32 writeFlag, s32 responseOut, s32 callback, s32 callbackArg);

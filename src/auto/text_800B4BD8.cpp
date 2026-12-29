@@ -433,7 +433,7 @@ extern "C" void OSLockMutex(void*);
 extern "C" void OSUnlockMutex(void*);
 extern "C" void Panic__Q26nw4hbm2dbFPCciPCce(const char *, s32, const char *, ...) __attribute__((noreturn));
 extern "C" const char sConsoleSourceFile[];
-extern "C" const char lbl_8031EA90[];
+extern "C" const char sConsoleNotNullMsg[];
 extern "C" char gConsoleMutex[];
 extern "C" s32 VFiPFVOL_IsMediaPresent(void *);
 extern "C" const char sArcResourceAccessorFile[];
@@ -21967,7 +21967,7 @@ extern "C" void Panic__Q26nw4hbm2dbFPCciPCce(const char *, s32, const char *, ..
 extern "C" void OSLockMutex(void*);
 extern "C" void OSUnlockMutex(void*);
 extern "C" const char sConsoleSourceFile[];
-extern "C" const char lbl_8031EA90[];
+extern "C" const char sConsoleNotNullMsg[];
 extern "C" const char lbl_8031EA40[];
 extern "C" const char sPointerMustNotBeNullConsole[];
 extern "C" void fillDebugRect(s32, s32, s32, s32);
@@ -26930,7 +26930,7 @@ zero: return 0;
 /* Draws an nw4hbm debug console directly (background + contents) if initialized and visible. */
 extern "C" void Console_DrawDirect__Q26nw4hbm2dbFPQ46nw4hbm2db6detail11ConsoleHead(void *consoleHead) {
     if (consoleHead == NULL) {
-        Panic__Q26nw4hbm2dbFPCciPCce(sConsoleSourceFile, 0x26D, lbl_8031EA90);
+        Panic__Q26nw4hbm2dbFPCciPCce(sConsoleSourceFile, 0x26D, sConsoleNotNullMsg);
     }
     void *head = consoleHead;
     if (fn_800D2E14() != 0) {
@@ -27133,12 +27133,12 @@ extern "C" { DECL_SECTION(".sdata") extern const char lbl_805597E4[]; }
 // Formats a message into the shared debug console buffer and outputs it to the selected console targets.
 extern "C" void Console_VFPrintf__Q26nw4hbm2dbFQ36nw4hbm2db17ConsoleOutputTypePQ46nw4hbm2db6detail11ConsoleHeadPCcP16__va_list_struct(void *outputType, void *console, const char *format, void *args) {
     if (console == 0) {
-        Panic__Q26nw4hbm2dbFPCciPCce(sConsoleSourceFile, 0x368, lbl_8031EA90);
+        Panic__Q26nw4hbm2dbFPCciPCce(sConsoleSourceFile, 0x368, sConsoleNotNullMsg);
     }
     OSLockMutex(&gConsoleMutex);
     vsnprintf(lbl_804077D8, 0x400, format, (VaList1 *)args);
     if (console == 0) {
-        Panic__Q26nw4hbm2dbFPCciPCce(sConsoleSourceFile, 0x34B, lbl_8031EA90);
+        Panic__Q26nw4hbm2dbFPCciPCce(sConsoleSourceFile, 0x34B, sConsoleNotNullMsg);
     }
     if (((u32)outputType & 2) != 0) {
         OSReport(lbl_805597E4, lbl_804077D8);
@@ -27155,12 +27155,12 @@ extern "C" void Console_Printf__Q26nw4hbm2dbFPQ46nw4hbm2db6detail11ConsoleHeadPC
     va_list args;
     va_start(args, format);
     if (consoleHead == 0) {
-        Panic__Q26nw4hbm2dbFPCciPCce(sConsoleSourceFile, 0x368, lbl_8031EA90);
+        Panic__Q26nw4hbm2dbFPCciPCce(sConsoleSourceFile, 0x368, sConsoleNotNullMsg);
     }
     OSLockMutex(&gConsoleMutex);
     vsnprintf(lbl_804077D8, 0x400, format, args);
     if (consoleHead == 0) {
-        Panic__Q26nw4hbm2dbFPCciPCce(sConsoleSourceFile, 0x34B, lbl_8031EA90);
+        Panic__Q26nw4hbm2dbFPCciPCce(sConsoleSourceFile, 0x34B, sConsoleNotNullMsg);
     }
     OSReport(lbl_805597E4, lbl_804077D8);
     fn_800D272C(consoleHead, lbl_804077D8);
@@ -27171,11 +27171,11 @@ extern "C" void Console_Printf__Q26nw4hbm2dbFPQ46nw4hbm2db6detail11ConsoleHeadPC
 s32 nw4hbm::db::Console_GetTotalLines(nw4hbm::db::detail::ConsoleHead *console) {
     /* Returns the total number of lines currently stored in the debug console (ring buffer count plus printed lines), with the console mutex held. */
     if (console == 0) {
-        Panic__Q26nw4hbm2dbFPCciPCce(sConsoleSourceFile, 0x41A, lbl_8031EA90);
+        Panic__Q26nw4hbm2dbFPCciPCce(sConsoleSourceFile, 0x41A, sConsoleNotNullMsg);
     }
     OSLockMutex(&gConsoleMutex);
     if (console == 0) {
-        Panic__Q26nw4hbm2dbFPCciPCce(sConsoleSourceFile, 0x70, lbl_8031EA90);
+        Panic__Q26nw4hbm2dbFPCciPCce(sConsoleSourceFile, 0x70, sConsoleNotNullMsg);
     }
     s32 lines = (s32)M2C_FIELD(console, u16 *, 0x0C) - (s32)M2C_FIELD(console, u16 *, 0x12);
     if (lines < 0) lines += M2C_FIELD(console, u16 *, 0x06);
@@ -27221,7 +27221,7 @@ extern "C" void hideDebugConsole(void) {
         skip = 0;
     } else {
         if (consoleHead == 0) {
-            Panic__Q26nw4hbm2dbFPCciPCce(sConsoleSourceFile, 0x70, lbl_8031EA90);
+            Panic__Q26nw4hbm2dbFPCciPCce(sConsoleSourceFile, 0x70, sConsoleNotNullMsg);
         }
         /* Lines in the ring, plus the unterminated one being written. */
         stored = console->writeLine - console->readLine;
@@ -27375,7 +27375,7 @@ extern "C" void OSLockMutex(void*);
 extern "C" void OSUnlockMutex(void*);
 extern "C" void Panic__Q26nw4hbm2dbFPCciPCce(const char *, s32, const char *, ...) __attribute__((noreturn));
 extern "C" const char sConsoleSourceFile[];
-extern "C" const char lbl_8031EA90[];
+extern "C" const char sConsoleNotNullMsg[];
 extern "C" void recordRequestResult(void *, s32);
 
 /* Sends an SD command via IOS ioctlv 7 (sync or async): builds a 0x40-byte command block plus a 6-entry ioctlv vector in the shared buffer, and when callback is set allocates an async request for sdCommandAsyncComplete and leaves it running; otherwise issues a synchronous ioctlv, copies the first response word to responseOut if provided, and frees the command block on the sync/error path. */ extern "C" s32 sdCommandIoctlv(s32 fd, s32 command, s32 type, s32 responseKind, s32 argument, s32 dataBuffer, s32 count, s32 blockSize, s32 writeFlag, s32 responseOut, s32 callback, s32 callbackArg) {
