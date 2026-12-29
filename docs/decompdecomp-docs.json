@@ -6813,6 +6813,24 @@
     }
    }
   },
+  "5998a9573c934f5ba2a6db6fb1f2ed32": {
+   "basis": "matched",
+   "page": "unit-ctors-initializers-and-the-static-destructor-chain",
+   "status": "proposed",
+   "created_at": 1798559014.8669145,
+   "updated_at": 1798559014.8669145,
+   "written": false,
+   "aside": "",
+   "by": "api-deepseek-v4.1-flash-1017-6",
+   "text": "The render words most .ctors inits seed, as in [[initTextureResourceDefaults]], are GX blend-factor pairs packed like the SDK's poke-blend layout (source factor bits 8-10, destination bits 0-2): 0x405 = SRCALPHA/INVSRCALPHA (normal alpha blend), 0x401 = SRCALPHA/ONE (additive), 0x100 = SRCALPHA/ZERO (alpha only).",
+   "evidence": "[[initTextureResourceDefaults]] (src/auto/text_80203F10_.c) seeds 0x100/0x405/0x401 into three adjacent 16-bit .sbss slots; the same trio recurs in ~15 module inits (text_80234BD0_.c, text_802D3ED4_.c, text_802C2C70_.c). Decoded with GXBlendFactor (SRCALPHA=4, INVSRCALPHA=5, ONE=1) and the GXPokeBlendMode bit layout in src/revolution/GX/GXMisc.c:207 (src bits 8-10, dst bits 0-2).",
+   "cites": {
+    "initTextureResourceDefaults": {
+     "code": "",
+     "matched": true
+    }
+   }
+  },
   "5d216ac1992f40b59268e73a126944ea": {
    "basis": "matched",
    "page": "",
