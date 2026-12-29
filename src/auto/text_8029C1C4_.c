@@ -509,6 +509,11 @@ extern unsigned char splashTexDefaultPath[], splashTextureParamName[];
 #pragma processor 750
 #pragma scheduling 603
 #pragma cplusplus on
+/* Create the water-splash particle effect: look up the "splash_texture" and "shading"
+ * params on the "water" param object (defaults "splash.tex" and 0.75), and if the
+ * splash system is active or any water pools / shallow areas exist, fill an effect
+ * descriptor and spawn the "splash" effect, caching its handle in waterSplashEmitter
+ * (cleared otherwise). Paired with destroyWaterSplashEmitter. */
 extern "C" void createWaterSplashEmitter(void) {
     extern void **findParamObject(void *);
     struct Dummy {
