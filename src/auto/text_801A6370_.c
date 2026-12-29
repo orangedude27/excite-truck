@@ -35,6 +35,11 @@
 // ticksToSeconds lease (expires 1798548489) still blocks claim_readable. The
 // function is fully readable and byte-identical (this guarded edit verifies);
 // nothing else actionable until the lease lapses and the bug is fixed.
+// Next session re-verified the same bug (get_function/get_candidate/release_function
+// strip target_function; read_file/edit_file/search_code work); claim_readable
+// still refused while the lease stands; facts/pages/mod queues still empty.
+// The ticksToSeconds lease (token 676bb8e496895a99dcaf947f) blocks claim_readable;
+// it must lapse before any new readable work can be claimed.
 
 // OPEN ITEMS (once function tools work):
 // - ticksToSeconds (0x801A6370): DONE — the in-file bias-below-union variant is
