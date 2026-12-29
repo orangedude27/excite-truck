@@ -3,7 +3,7 @@
 
 extern void fn_8000D838(void *);
 extern int sUnitStaticDtorRecord_8020DE24_;
-extern int lbl_80489C70[5];
+extern int sModuleStateBlock_8020DE24_[5];
 extern int lbl_8055EE70;
 #pragma scheduling invalid_target
 #pragma opt_propagation off
@@ -11,18 +11,18 @@ extern int lbl_8055EE70;
 /* .ctors constructor for the volume-menu unit: registers a static-destructor
  * record at sUnitStaticDtorRecord_8020DE24_ (fn_8000D838 tags it 0x31 and links it onto the
  * global dtor chain) and initializes the adjacent sound-menu state words
- * lbl_80489C70[0..4] = {0, 0x7B, 0, 0, 0} and lbl_8055EE70 = 0x7F000000. */
+ * sModuleStateBlock_8020DE24_[0..4] = {0, 0x7B, 0, 0, 0} and lbl_8055EE70 = 0x7F000000. */
 void initVolumeMenuStatics(void) {
     int v;
     int *p;
     fn_8000D838(&sUnitStaticDtorRecord_8020DE24_);
-    p = lbl_80489C70 + 1;
-    lbl_80489C70[0] = 0;
+    p = sModuleStateBlock_8020DE24_ + 1;
+    sModuleStateBlock_8020DE24_[0] = 0;
     v = 0x7B;
-    lbl_80489C70[1] = v;
-    lbl_80489C70[2] = 0;
-    lbl_80489C70[3] = 0;
-    lbl_80489C70[4] = 0;
+    sModuleStateBlock_8020DE24_[1] = v;
+    sModuleStateBlock_8020DE24_[2] = 0;
+    sModuleStateBlock_8020DE24_[3] = 0;
+    sModuleStateBlock_8020DE24_[4] = 0;
     lbl_8055EE70 = 0x7F000000;
 }
 #pragma opt_dead_assignments reset
