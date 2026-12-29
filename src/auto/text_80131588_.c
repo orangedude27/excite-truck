@@ -525,10 +525,8 @@ s32 findValueTableEntry(void *table, const char *name) {
     return (s32)found;
 }
 #pragma pop
-/* Looks up entry `index` of a named-value table (RealName: ValueTable_GetByIndex):
-   writes the entry's name word and value word to outName/outValue, returning 1;
-   returns 0 when the index is out of range. */
-/* ValueTable_GetByIndex: write entry `index`'s name and value words to outName/outValue, returning 1; 0 if index is out of range. */ s32 valueTableGetByIndex(void* valueTable, s32 index, void* outName, void* outValue) {
+/* ValueTable_GetByIndex: write entry `index`'s name and value words to outName/outValue, returning 1; 0 if index is out of range. */
+s32 valueTableGetByIndex(void* valueTable, s32 index, void* outName, void* outValue) {
     u32 (*entries)[2];
     if (index >= 0 && index < *(s32*)((char*)valueTable + 0xC)) {
         entries = (u32 (*)[2])*(u32*)((char*)valueTable + 0x10);
