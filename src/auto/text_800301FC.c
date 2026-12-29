@@ -13,7 +13,7 @@ extern void OSRegisterVersion(s32);
 extern void noopAxHelper(void);
 extern void noopAxSpbHook(void);
 extern void usr_puts_serial(void);
-extern void fn_800331A0(void);
+extern void __AXVPBInit(void);
 extern void __AXSPBInit(void);
 extern void TRKGetInput(void);
 extern void AXOutInit(s32);
