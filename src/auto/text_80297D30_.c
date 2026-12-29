@@ -1,4 +1,4 @@
-// Code of main that had no source file yet: decomp.wtf gave it this one. (probe)
+// Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern char sStaticDtorRecord55F798[4]; /* static-dtor registration record (4 bytes, defined in another unit) */
