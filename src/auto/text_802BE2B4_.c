@@ -9,15 +9,15 @@ extern void destroyTreeVolumeList(void);
 extern int lbl_804C00C8[];
 #pragma pop
 extern int sTreeVolumeList[];
-extern unsigned char lbl_8055FAA0;
+extern unsigned char sDtorRecord_8055FAA0;
 # pragma scheduling invalid_target
 # pragma opt_propagation off
 # pragma opt_dead_assignments off
-/* Static initializer: constructs lbl_8055FAA0, initializes the global object
+/* Static initializer: constructs sDtorRecord_8055FAA0, initializes the global object
  * record at sTreeVolumeList, and registers its destroying destructor destroyTreeVolumeList
  * with the global destructor chain (lbl_804C00C8). */
 /* Static initializer for the tree-volume list: constructs the sTreeVolumeList header {items, count, capacity} and registers its destructor destroyTreeVolumeListObject (destroyTreeVolumeList) with the global destructor chain. */ void initTreeVolumeList(void) {
-    fn_8000D838(&lbl_8055FAA0);
+    fn_8000D838(&sDtorRecord_8055FAA0);
     sTreeVolumeList[0] = (int)((char *)sTreeVolumeList + 12);
     sTreeVolumeList[2] = 0x10;
     sTreeVolumeList[1] = 0;
