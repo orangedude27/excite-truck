@@ -6,7 +6,7 @@
 #pragma small_data off
 extern void fn_8000D838(void*);
 extern int lbl_80507288[3];
-extern int lbl_80560018;
+extern int gRmemcardStaticObject;
 void constructRmemcardModule(void);
 DECL_SECTION(".ctors") funcptr_t D_802ED61C = constructRmemcardModule;
 #pragma scheduling invalid_target
@@ -15,7 +15,7 @@ DECL_SECTION(".ctors") funcptr_t D_802ED61C = constructRmemcardModule;
  * first async step 1). */
 /* Static constructor for the rmemcard (NAND save) module: register its static destructor record, then reset the async state machine (state 0, first async step 1). */ void constructRmemcardModule(void) {
 #define registerStaticDtor fn_8000D838
-#define gRmemcardStatic lbl_80560018
+#define gRmemcardStatic gRmemcardStaticObject
 #define gRmemcardAsyncState lbl_80507288
     registerStaticDtor(&gRmemcardStatic);
     gRmemcardAsyncState[0] = 0;
