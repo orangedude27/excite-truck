@@ -500,7 +500,7 @@ extern int shallowWaterAreas[];
 extern int createParticleEffect(void *, void *, void *, float, float, float, float);
 extern void clearEffectArgs(int *);
 extern int numWaterPools, numShallowWaterAreas, waterSplashEmitter;
-extern int waterParamName, shadingParamName, lbl_8055CAD8;
+extern int waterParamName, shadingParamName, splashEffectName;
 extern float lbl_8056464C, lbl_80564654, waterOne, waterHalf, waterMinusOne;
 #pragma push
 #pragma small_data off
@@ -569,7 +569,7 @@ extern "C" void createWaterSplashEmitter(void) {
         desc.f84 = 1.0f;
         desc.f7c = 1.0f;
         desc.f94 = 1.0f;
-        waterSplashEmitter = ((int (*)(void *, void *, int *))createParticleEffect)(&desc.mode, &lbl_8055CAD8, var_r31);
+        waterSplashEmitter = ((int (*)(void *, void *, int *))createParticleEffect)(&desc.mode, &splashEffectName, var_r31);
         return;
     }
     waterSplashEmitter = 0;
