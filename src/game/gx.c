@@ -986,7 +986,7 @@ void gxShutdown(void) {
     extern unsigned int gGxDynamicHighWater;
     extern void freeNewArrayBlock();
     extern void StackAlloc_destroyGlobal(void);
-    extern void fn_802D0C98(void);
+    extern void copyEfbToFramebuffer(void);
     extern void freeDebugFontResources(void);
     extern void drTexCacheShutdown(void);
     extern char sGxDynamicDataUsedMsg[];
@@ -1000,7 +1000,7 @@ void gxShutdown(void) {
     freeNewArrayBlock(GX_SCREEN_TEX_BUFFER); /* the full-screen texture */
     GX_SCREEN_TEX_BUFFER = 0;
     StackAlloc_destroyGlobal();                     /* destroy the BoneHandleAlloc stack allocator */
-    fn_802D0C98();                     /* copy the EFB to the frame buffer and present it */
+    copyEfbToFramebuffer();                     /* copy the EFB to the frame buffer and present it */
     VISetBlack(1);                     /* blank the screen and wait for it */
     VIFlush();
     VIWaitForRetrace();
@@ -1169,7 +1169,7 @@ extern void HomeMenu_beginFrame(void*);
 
 extern unsigned long lbl_8055FD44;
 extern unsigned long gGxRecordIndex;
-extern void fn_802D0C98(void);
+extern void copyEfbToFramebuffer(void);
 extern void gxSetViewportFromRenderTarget(void);
 #pragma peephole off
 /* Reset per-frame GX state at the end of a home-menu frame: clear the draw-sync
@@ -1182,7 +1182,7 @@ void HomeMenu_endFrame(void) {
     int zero = 0;
     sFrameCounter = zero;
     gxStateResetNoopHook();
-    fn_802D0C98();
+    copyEfbToFramebuffer();
     gxSetViewportFromRenderTarget();
     sDynDataIndex = zero;
     sThresholdFlag = zero;
@@ -1851,7 +1851,7 @@ extern void GXSetCopyFilter(unsigned char, unsigned char *, unsigned char, unsig
 extern void GXCopyDisp(void *, int);
 extern void fn_802D09E8(void);
 extern void gxMarkAllStateDirty(void);
-void fn_802D0C98(void) {
+void copyEfbToFramebuffer(void) {
     extern int gBlackFrameCountdown, gViFrameCount;
     extern unsigned int lbl_8055FD74;
     extern unsigned char lbl_8055D0C4;
