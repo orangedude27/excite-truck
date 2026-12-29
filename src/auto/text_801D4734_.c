@@ -1840,7 +1840,7 @@ void clampAseStateToReady(AseElementHeader *element) {
 /* Scalar deleting destructor for an action-sequence element (name table at +0,
  * state at +4): clear the element's state and, when deleteFlag > 0, free it
  * (see fn_80128668). */
-UnkStruct_801D701C *destroyActionSequenceElement(AseElementHeader *element, int deleteFlag) {
+AseElementHeader *destroyActionSequenceElement(AseElementHeader *element, int deleteFlag) {
     if (element != 0) {
         element->state = 0;
         if (deleteFlag > 0) fn_80128668();
