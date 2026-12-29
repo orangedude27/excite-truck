@@ -1072,7 +1072,7 @@ extern void emitVehicleSpray(void *, float *, float *, float);
     extern void getRenderObjectModel(int);
     extern void *mrModelGetInstanceGroupList(void);
     extern int gCarEffectIdTable[];
-    extern float lbl_80564688;
+    extern float waterSprayRadiusScale;
     /* For a vehicle inside this 3D water pool, emit wheel splashes and place an
        effect at its transformed position. */
     char *poolObj = (char *)pool;
@@ -1122,7 +1122,7 @@ extern void emitVehicleSpray(void *, float *, float *, float);
     sp[0] += matrix[9];
     sp[1] += matrix[10];
     sp[2] += matrix[11];
-    emitVehicleSpray((void *)pool, sp, (float *)(near[0] + 0x34), lbl_80564688 * pose[7]);
+    emitVehicleSpray((void *)pool, sp, (float *)(near[0] + 0x34), waterSprayRadiusScale * pose[7]);
 }
 
 #pragma pop
