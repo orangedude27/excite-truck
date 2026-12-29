@@ -4467,8 +4467,4 @@ void stepTriggerActionSequence(void *eventPtr) {
     }
 }
 
-extern char lbl_803385D0[];
 
-#pragma push
-#pragma scheduling invalid_target
-#pragma cplusplus on
