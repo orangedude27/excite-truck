@@ -6,14 +6,14 @@
 extern void fn_8000D838(void *);
 extern s32 sMRollEndMenuEntry[];
 extern s32 sMRollDtorRecord;
-extern s32 lbl_8055F1F0;
+extern s32 sMRollStateFlags;
 #pragma scheduling invalid_target
 #pragma opt_propagation off
 #pragma opt_dead_assignments off
 /* Static initializer for the mroll menu state (.ctors slot 0x802ED418): registers the
  * destructor record sMRollDtorRecord, resets the sMRollEndMenuEntry sentinel's
  * MRollMenuEntry fields ({label=0, type=0x7B, value=0, flags=0, id=0}) and sets
- * lbl_8055F1F0 to 0x7F000000. */
+ * sMRollStateFlags to 0x7F000000. */
 void MRollStaticInit(void) {
     s32 entryType;
     s32 *unusedBase;
@@ -28,7 +28,7 @@ void MRollStaticInit(void) {
     sMRollEndMenuEntry[3] = 0;
     sMRollEndMenuEntry[4] = 0;
 
-    lbl_8055F1F0 = 0x7F000000;
+    sMRollStateFlags = 0x7F000000;
 }
 #pragma opt_dead_assignments reset
 #pragma opt_propagation reset
