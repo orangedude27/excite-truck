@@ -11,7 +11,6 @@ extern void *memset(void *, int, unsigned int);
 
 /* Allocates from the size-class pools (sizes up to 0x44 bytes). */
 extern void *fn_80022188(unsigned int, int);
-#define allocSmallBlock fn_80022188
 
 /* Allocates a large block from the system heap. */
 extern void *memAlloc(unsigned int, int);
