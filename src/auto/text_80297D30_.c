@@ -15,7 +15,7 @@ extern void fn_8000D838(void *record);
    sets the shared s_piQuarter global to pi/4 (0.785398), a .sdata2 float constant. */
 void initPiQuarterDefault55F7A0(void) {
     registerStaticDtorRecord(&sStaticDtorRecord55F798);
-    s_piQuarter = 0.785398163f;
+    s_piQuarter = lbl_8056458C;
 }
 #pragma pop
 
