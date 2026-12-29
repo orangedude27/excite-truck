@@ -148,7 +148,7 @@ extern void __register_global_object(void*, void (*)(void*), void*);
 extern void Abend_Panic(const char*, ...);
 extern s32 decodeBase64(void*, s32, const char*);
 __declspec(section ".sdata") extern char vecParseFormat[7]; /* "%f, %f" */
-__declspec(section ".sdata") extern char lbl_80559B2C[], strBasisZ[], strBasisY[], strBasisX[];
+__declspec(section ".sdata") extern char strOrigin[], strBasisZ[], strBasisY[], strBasisX[];
 extern char badVecValueFormat[]; /* "Bad vector value \"%s\" for \"%s\" i" */
 extern char strBadReal64Value[]; /* "Bad real64 value \"%s\" for \"%s\" i" */
 #pragma push
@@ -769,7 +769,7 @@ extern "C" void parseBasisTransformFromNode(void *arg0, void *arg1, const char *
   out[8] = v3.z;
   }
   {
-  const Vec3 &v4 = ((A *)arg1)->f11(lbl_80559B2C);
+  const Vec3 &v4 = ((A *)arg1)->f11(strOrigin);
   out[9] = v4.x;
   out[10] = v4.y;
   out[11] = v4.z;
