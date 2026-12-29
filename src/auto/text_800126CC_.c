@@ -28,7 +28,7 @@ extern void loadCarClassObjects(void);
 extern void freeCarClassObjects(void);
 extern int fn_8019B3C(void);
 extern int fn_8019B54(void);
-extern void fn_80013724(void);
+extern void sortEveTables(void);
 extern int getEventNameById(int);
 extern int boundedSprintf(void *, int, const char *, ...);
 void loadModeResources();
@@ -225,7 +225,7 @@ void loadModeResources(int modeId) {
     if (fn_8019B54() != 0) {
         registerResourceObject((int)(strBase + 0x138));
     }
-    fn_80013724();
+    sortEveTables();
     savedEveCount = (int)eveCount;
     savedContestCount = contestEntryCount;
 
@@ -559,24 +559,23 @@ extern "C" void fn_8001335C(int a0, int arg1) {
     int i;
     Dummy *obj;
     char *base = evesValStrings;
-    char *s = base + 0x524;
     if (a0 != 0) {
         for (i = 0; (obj = (Dummy *)((Dummy *)a0)->child(i)) != 0; i++) {
             if (stricmp(obj->name(), lbl_80558B68) == 0) {
                 if (isResourceRegistered(obj->get(lbl_80558B1C)) == 0)
-                    Abend_Panic(base + 0x488, obj->get(lbl_80558B1C));
+                    Abend_Panic(evesValStrings + 0x488, obj->get(lbl_80558B1C));
                 obj->set(lbl_80558B1C, 0);
                 ((void (*)())registerResourceObject)();
             } else if (stricmp(obj->name(), lbl_80558B70) == 0) {
                 if ((int)eveCount >= 0x23)
-                    Abend_Panic(base + 0x4B4, (int)eveCount - 1);
+                    Abend_Panic(evesValStrings + 0x4B4, (int)eveCount - 1);
                 if (fieldMatchesCurrentMode(obj) != 0) {
                     fn_80012B50(eveRecordTable + (int)eveCount * 0x84, (int)eveCount, obj, arg1);
                     eveCount = (void *)((int)eveCount + 1);
                 }
             } else if (stricmp(obj->name(), lbl_80558B78) == 0) {
                 if (myoEveCount >= 0x23)
-                    Abend_Panic(base + 0x4E4, myoEveCount - 1);
+                    Abend_Panic(evesValStrings + 0x4E4, myoEveCount - 1);
                 if (fieldMatchesCurrentMode(obj) != 0) {
                     fn_80012B50(myoEveRecordTable + myoEveCount * 0x88, -1 - myoEveCount, obj, arg1);
                     *(int *)(myoEveRecordTable + myoEveCount * 0x88 + 0x84) = 0;
@@ -655,7 +654,7 @@ extern void fn_8001335C(int, int);
     return lhsPrimary - rhsPrimary;
 }
 
-void fn_80013724(void)
+void sortEveTables(void)
 {
   char *base = lbl_80351828;
     long i;
