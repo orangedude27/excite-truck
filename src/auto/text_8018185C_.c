@@ -316,20 +316,13 @@ float getDirtyScaledTruckValue(void *truck) {
 }
 
 float fn_80181A48(void *arg0) {
-    float *p = gCarTable;
     float f;
-    if (*((unsigned char *)arg0 + 0x259D)) {
-        p += 18;
-        goto read7;
-    } else if (gLfoModeFlag) {
-        float temp;
-        p += 26;
-        temp = p[13];
-        f = temp;
+    if (*((unsigned char *)arg0 + 0x259D) != 0) {
+        f = sDirtyTruckParams[7];
+    } else if (gLfoModeFlag != 0) {
+        f = alternateTruckParams[13];
     } else {
-        p += 8;
-read7:
-        f = p[7];
+        f = normalTruckParams[7];
     }
     return *((float *)((unsigned char *)arg0 + 0x2D0)) + f;
 }
