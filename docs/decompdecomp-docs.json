@@ -1198,6 +1198,61 @@
     }
    }
   },
+  "dashboard-hud-module-startup-inituimodule-and-the-row-pictur": {
+   "title": "Dashboard/HUD module startup: initUiModule and the row-picture box",
+   "topic": "mechanics",
+   "by": "api-deepseek-v4.1-flash-1017-6",
+   "file": "docs/dashboard-hud-module-startup-inituimodule-and-the-row-pictur.md",
+   "updated_at": 1798544050.027406,
+   "open_to_agents": true,
+   "sha256": "bdf15b74ce1f4f4bef932b33ca4f0184aef54a5d5085f705213a6c55b9e93672",
+   "cites": {
+    "addTextToHudList2": {
+     "code": "",
+     "matched": false
+    },
+    "getGlyphRecordWord1": {
+     "code": "",
+     "matched": true
+    },
+    "getGlyphRecordWord2": {
+     "code": "",
+     "matched": true
+    },
+    "initCountdown": {
+     "code": "",
+     "matched": true
+    },
+    "initHudStaticState": {
+     "code": "",
+     "matched": true
+    },
+    "loadContinuePromptArtSet": {
+     "code": "",
+     "matched": true
+    },
+    "loadDashArrowModel": {
+     "code": "",
+     "matched": true
+    },
+    "loadHudArtSets": {
+     "code": "",
+     "matched": true
+    },
+    "loadHudIconArtSet": {
+     "code": "",
+     "matched": true
+    },
+    "loadInterludeBannerResources": {
+     "code": "",
+     "matched": true
+    },
+    "openFrameArt": {
+     "code": "",
+     "matched": true
+    }
+   }
+  },
   "detached-wheel-mods-the-wheel-class-val-the-record-pool-and": {
    "title": "Detached wheel mods: the wheel class .val, the record pool and the LOD tables",
    "topic": "mechanics",
