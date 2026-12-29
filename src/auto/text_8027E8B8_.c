@@ -4,7 +4,7 @@
 #include <types.h>
 
 extern void *sGlobalStateDtorRecord;
-extern s32 lbl_8055F668;
+extern s32 sGlobalStateListEnd;
 extern s32 sGlobalStateWords[];
 void fn_8000D838(void *);
 
@@ -12,7 +12,7 @@ void fn_8000D838(void *);
 #pragma opt_propagation off
 #pragma opt_dead_assignments off
 /* Static constructor: registers the destructor record sGlobalStateDtorRecord, resets the
- * sGlobalStateWords state block to {0, 0x7B, 0, 0, 0} and sets lbl_8055F668 to 0x7F000000. */
+ * sGlobalStateWords state block to {0, 0x7B, 0, 0, 0} and sets sGlobalStateListEnd to 0x7F000000. */
 void ctorInitGlobalStateBlock(void) {
     s32 stateValue;
     s32 *unusedBase;
@@ -24,7 +24,7 @@ void ctorInitGlobalStateBlock(void) {
     sGlobalStateWords[2] = 0;
     sGlobalStateWords[3] = 0;
     sGlobalStateWords[4] = 0;
-    lbl_8055F668 = 0x7F000000;
+    sGlobalStateListEnd = 0x7F000000;
 }
 #pragma opt_dead_assignments reset
 #pragma opt_propagation reset
