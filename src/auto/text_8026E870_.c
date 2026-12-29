@@ -245,7 +245,7 @@ extern f32 lbl_80563E5C;
 extern f32 cameraPitchAngleB;
 extern f32 cameraPitchAngleA;
 extern f32 cameraPitchBlendBase;
-extern f32 lbl_80563E60;
+extern f32 sElevatedPitchBlend;
 extern f32 lbl_80563E64;
 extern f32 adjustCameraPitchForSplitScreen(f32);
 extern int isPhysicsReady(void);
@@ -313,7 +313,7 @@ extern "C" f32 selectCameraPitch(void *__restrict camera) {
             void *res = ((Obj *)obj)->getMethod();
             if (*(s32 *)((char *)res + 0x24) != 1) {
                 blendBase = *(f32 *)((char *)camera + 0x194);
-                pitch = blendBase + lbl_80563E60 * (pitch - blendBase);
+                pitch = blendBase + sElevatedPitchBlend * (pitch - blendBase);
                 goto end;
             }
         }
