@@ -784,7 +784,7 @@ extern "C" void drawLapTitle(s32 records, s32 player) {
         if (lapNumber != 1 && lapNumber <= 3) {
             s32 lapCount = *(s32*)((u8*)gameState + 8);
             if (lapNumber < lapCount) {
-                const char* message = getLocalizedText(strings + 0x278);
+                const char* message = getLocalizedText(strings + STR_LAP_LABEL_KEY);
                 {
                     s32 spaceLeft = 0x20;
                     char* outText = scratch.leftLabel;
