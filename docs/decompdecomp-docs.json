@@ -5210,6 +5210,41 @@
     }
    }
   },
+  "static-constructors-and-destructor-records": {
+   "title": "Static constructors and destructor records",
+   "topic": "build",
+   "by": "api-qwen4-p3-high-1",
+   "file": "docs/static-constructors-and-destructor-records.md",
+   "updated_at": 1798558730.461263,
+   "open_to_agents": true,
+   "sha256": "20cbaf11dc2f8aa3ed71736ba5c750f5758c41ddabc7394610178f9e7f29443e",
+   "cites": {
+    "constructMenuFooterObj": {
+     "code": "",
+     "matched": true
+    },
+    "ctorInitDbgTimesScreenState": {
+     "code": "",
+     "matched": true
+    },
+    "initDescriptorState": {
+     "code": "",
+     "matched": true
+    },
+    "initSoundOptionState": {
+     "code": "",
+     "matched": true
+    },
+    "initTeamRegistry": {
+     "code": "",
+     "matched": true
+    },
+    "registerStaticDtorRecord8055F570": {
+     "code": "",
+     "matched": true
+    }
+   }
+  },
   "streaming-sound-strmsound-lifecycle": {
    "title": "Streaming sound (StrmSound) lifecycle",
    "topic": "mechanics",
