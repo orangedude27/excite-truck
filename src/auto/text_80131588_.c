@@ -709,7 +709,7 @@ extern "C" Vec2 parseVec2Value(void *node, s32 index) {
 #pragma cplusplus on
 #pragma push
 #pragma opt_lifetimes off
-extern "C" void fn_80132584(void *arg0, void *arg1, const char *arg2)
+extern "C" void parseBasisTransformFromNode(void *arg0, void *arg1, const char *arg2)
 {
   typedef struct
   {
