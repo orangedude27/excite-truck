@@ -5,7 +5,7 @@
 
 /* This module's static record -- tag byte 0x31 at +0, next pointer at +4 -- which
  * fn_8000D838 pushes onto the static-record list headed by gDtorChainHead. */
-extern int lbl_8055F088;
+extern int sDtorRecord_8055F088;
 /* A record of the node-entry class findLayoutNode searches by name (+0x00) and type
  * (+0x04), 0x14 bytes wide: the name and three words, then the handle at +0x10,
  * the fields destroyLayoutBuilder releases when the entry goes away.  A record with no
@@ -28,7 +28,7 @@ void initLayoutNodeStatics(void) {
                               * table it is walking when it reads it */
     s32 type;
     unsigned int *record;
-    fn_8000D838(&lbl_8055F088);
+    fn_8000D838(&sDtorRecord_8055F088);
     record = lbl_80498638 + 1; /* the record's base the stores below run off; dead,
                                 * kept by the opt_dead_assignments pragma above */
     lbl_80498638[0] = 0;       /* +0x00 name: none */
