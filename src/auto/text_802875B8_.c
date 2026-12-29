@@ -1034,9 +1034,9 @@ static void (*carCallbacks[8])(void *, s32) = {0};
 void runCarCallbacks(void) {
     s32 i;
     for (i = 0; i < gCarCallbackCount; i++) {
-        void *dist = carDistanceRecords;
+        void *records = carDistanceRecords;
         s32 count = ((s32 *)carSnapshotPoolDesc)[1];
-        carCallbacks[i](dist, count);
+        carCallbacks[i](records, count);
     }
 }
 /* Set the seed of the module's 31-bit LCG random generator (state randomState, advanced by nextRandom). */
