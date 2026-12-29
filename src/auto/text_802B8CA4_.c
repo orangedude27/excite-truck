@@ -36,7 +36,7 @@ extern void __register_global_object(void *, void *, void *, void *, void *, voi
 __declspec(section ".sdata") extern unsigned char sRenderDtorNode[];
 __declspec(section ".sdata") extern int sRenderStateWord0;
 __declspec(section ".sdata") extern int sRenderStateWord1;
-extern unsigned char lbl_804BE7B8[];
+extern unsigned char sRenderGlobalsBlock[];
 __declspec(section ".sdata") extern float sRefSeconds[];
 __declspec(section ".sdata") extern float gBrushRefreshWindow[];
 __declspec(section ".sdata") extern float gDebugTextureRefreshTimer[];
