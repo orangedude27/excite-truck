@@ -702,7 +702,7 @@ extern "C" f32 getGameTimeSeconds(void);
 extern "C" void* getGameStateSub(void);
 extern "C" void boundedSprintf(char*, s32, const char*, ...);
 extern "C" s32 hudDrawFormatted(s32, s32, const char*, f64, ...);
-extern "C" u32 lbl_802ED840[];
+extern "C" u32 sLapTitleFadeSeconds[];
 extern "C" char lbl_80558D14[];
 extern "C" char lbl_80558D1C[];
 extern "C" char lbl_80558D24[];
@@ -711,7 +711,7 @@ __declspec(section ".sdata") extern char lbl_80558D1C[];
 __declspec(section ".sdata") extern char lbl_80558D24[];
 #pragma push
 #pragma dont_inline off
-/* The four lap-title fade thresholds (seconds) at lbl_802ED840. */
+/* The four lap-title fade thresholds (seconds) at sLapTitleFadeSeconds. */
 struct LapTitleThresholds {
     f32 time[4];
 };
@@ -763,7 +763,7 @@ extern "C" void drawLapTitle(s32 records, s32 player) {
         char text[32];
     } work;
     LapWidget* widget = (LapWidget*)laptitleLayout;
-    work.thresholds = *(LapTitleThresholds*)lbl_802ED840;
+    work.thresholds = *(LapTitleThresholds*)sLapTitleFadeSeconds;
     if (widget != 0 && delta < work.thresholds.time[3]) {
         for (s32 row = 0; row < 2; row++) {
             s32* out = (row == 0) ? work.idsB : work.idsA;
