@@ -508,6 +508,11 @@ void initGameMenuDefaults(void) {
     *(u32 *)&lbl_8055D32C = 0x7F000000;
 }
 
+/* .ctors entry: run initGameMenuDefaults at boot (original slot 0x802ED064). */
+#pragma force_active on
+__declspec(section ".ctors") void (* const _ctor_initGameMenuDefaults)(void) = initGameMenuDefaults;
+#pragma force_active reset
+
 #pragma push
 #pragma use_lmw_stmw off
 /* Look up the race event whose track name matches `trackName` case-insensitively:
