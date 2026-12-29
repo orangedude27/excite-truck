@@ -784,27 +784,27 @@ void StackAlloc_applyCurrent(void *record) {
  * applyViewBasisToRenderState, which tail-forwards the caller's transform pointer. */
 void queueViewBasisRecord(const float *basis) {
     float scaledBasis[12];
-    float scaled;
-    float scale;
-    float tmp;
+    float element;
+    float factor;
+    float value;
     do {
-    tmp = basis[0];
-    scale = 10.0f;
-    scaledBasis[0] = tmp * scale;
-    scaled = basis[1] * scale;
-    scaledBasis[1] = scaled;
-    scaled = basis[2] * scale;
-    scaledBasis[2] = scaled;
-    tmp = -10.0f;
-    scaledBasis[3] = basis[0] * tmp;
-    scaledBasis[4] = basis[1] * tmp;
-    scaledBasis[5] = basis[2] * tmp;
-    scaledBasis[6] = basis[3] * scale;
-    scaledBasis[7] = basis[4] * scale;
-    scaledBasis[8] = basis[5] * scale;
-    scaledBasis[9] = basis[3] * tmp;
-    scaledBasis[10] = basis[4] * tmp;
-    scaledBasis[11] = basis[5] * tmp;
+    value = basis[0];
+    factor = 10.0f;
+    scaledBasis[0] = value * factor;
+    element = basis[1] * factor;
+    scaledBasis[1] = element;
+    element = basis[2] * factor;
+    scaledBasis[2] = element;
+    value = -10.0f;
+    scaledBasis[3] = basis[0] * value;
+    scaledBasis[4] = basis[1] * value;
+    scaledBasis[5] = basis[2] * value;
+    scaledBasis[6] = basis[3] * factor;
+    scaledBasis[7] = basis[4] * factor;
+    scaledBasis[8] = basis[5] * factor;
+    scaledBasis[9] = basis[3] * value;
+    scaledBasis[10] = basis[4] * value;
+    scaledBasis[11] = basis[5] * value;
     } while (0);
     StackAlloc_applyCurrent(StackAlloc_queueVec3(0x4C, scaledBasis, 4));
 }
