@@ -343,7 +343,8 @@ double sin(double);
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
-void fn_80177F40(void)
+#pragma cplusplus on
+extern "C" void fn_80177F40(void)
 {
   extern void *lbl_8055E458;
   extern unsigned char gGlobalModeFlag;
@@ -351,12 +352,24 @@ void fn_80177F40(void)
   extern long gFrameCount;
   extern float sCurrentGameTime;
   extern int gExtImpTabCount;
-  extern float lbl_80561B50;
-  extern float lbl_80561B54;
-  extern float lbl_80561B58;
-  extern float lbl_80561B5C;
-  int other;
+  struct Obj {
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual void v5();
+    virtual void v6();
+    virtual void v7();
+    virtual void v8();
+    virtual void v9();
+    virtual void v10();
+    virtual void v11();
+    virtual void v12();
+    virtual char *v13();
+  };
   unsigned char saved;
+  int other;
   char *base = (char *) sRacerObjectTable;
   float *dst;
   unsigned active;
@@ -418,8 +431,9 @@ void fn_80177F40(void)
     cur = lbl_8055A300;
     if ((cur >= 0) && (cur < 0x4B))
     {
-      float s = (float) sin((sCurrentGameTime * lbl_80561B58) * lbl_80561B54);
-      setMorphAudioWeight(cur, lbl_80561B5C + (lbl_80561B5C * s));
+      float t = sCurrentGameTime;
+      float s = (float) sin(6.2831855f * (0.25f * t));
+      setMorphAudioWeight(cur, 0.5f + (0.5f * s));
     }
     DispatchAlarmEvents();
     if (isDebugModeEnabled() == 0)
@@ -455,8 +469,8 @@ void fn_80177F40(void)
     zero = 0;
     while (registeredElementCount > __repair_phase_i)
     {
-      void **obj = *((void ***) (((char *) registeredElements) + off));
-      char *r = ((char *(*)(void **)) (*((char ***) obj))[0x3C / 4])(obj);
+      Obj *obj = (Obj *) *((void **) (((char *) registeredElements) + off));
+      char *r = obj->v13();
       if (r != 0)
       {
         *((int *) (r + 0x1E4)) = zero;
@@ -1806,6 +1820,8 @@ extern float animLerpFraction;
 extern char s_floatEpsilon[];
 #pragma push
 #pragma opt_common_subs on
+#pragma processor 750
+#pragma scheduling on
 void fn_80179AF4(void *arg0, int arg1)
 {
   struct WordPair
