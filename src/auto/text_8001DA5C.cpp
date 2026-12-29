@@ -72,7 +72,7 @@ extern "C" s32 GetRacerCount(void);
 extern "C" void setFontTemplateWord(s32);
 extern "C" void resetFontTemplateWord(void);
 
-extern char lbl_802FDB68[], overheatOverlayVTable[];
+extern char hudOverlayStrings[], overheatOverlayVTable[];
 extern f32 lbl_80560478;
 extern char lbl_802FDC84[], lbl_802FDC5C[], lbl_802FDC48[], lbl_802FDC34[];
 extern "C" int lbl_802FDC98[];
@@ -325,7 +325,7 @@ extern "C" u32 lbl_80558D00;
  * reports one of the two plain score modes.
  */
 /* Update the ScoreOverlay HUD: pick the difficulty's score art, set the star row and write the score (and denominator where shown) into the layout's panes. */ extern "C" void updateScoreOverlay(void* overlay, s32 arg1, s32 score) {
-    register char *strings = lbl_802FDB68;
+    register char *strings = hudOverlayStrings;
     register s32 colorRow;
     register s32 texHandle;
     register PaneContainer *layout;
@@ -428,7 +428,7 @@ extern "C" u32 lbl_80558D00;
     PaneData warnData;
     PaneData textData;
     f32* slot;
-    const char* strings = lbl_802FDB68;
+    const char* strings = hudOverlayStrings;
     void* truck = getRegisteredObject(playerIndex);
     slot = (f32*)slots + playerIndex * 3;
     f32 zero;
@@ -582,7 +582,7 @@ extern "C" void updatePlayerHudSlot(void *slots, s32 playerIndex, s32 slotId) {
     Slot *slot = (Slot *)slots;
     PaneData barPane;
     PaneData textPane;
-    register char *stringTable = lbl_802FDB68;
+    register char *stringTable = hudOverlayStrings;
     register PaneContainer *layout;
     register s32 value;
     s32 pick;
@@ -743,7 +743,7 @@ extern "C" void drawLapTitle(s32 records, s32 player) {
         virtual void v0();
         virtual s32 findPane(const char*);
     };
-    char* base = lbl_802FDB68;
+    char* base = hudOverlayStrings;
     void* object = getCarRecord(player);
     f32 now = getGameTimeSeconds();
     LapRecord* rec = (LapRecord*)records;
