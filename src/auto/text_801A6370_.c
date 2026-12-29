@@ -23,6 +23,11 @@
 // get_candidate still strip target_function; file_status unchanged (15/20,
 // .sdata2 @86/@87 still listed); facts/pages/mod queues still empty. The
 // OPEN ITEMS below remain the only follow-ups, all blocked on the harness bug.
+// Next session re-verified the same bug (get_function/get_assembly/get_search_brief
+// strip target_function; rename_symbol/resolve_addresses/edit_file/search_code work);
+// facts_to_write, pages_to_check and claim_mod all report nothing left. Nothing
+// actionable until the ticksToSeconds lease (expires 1798548489) lapses and the
+// function-tool bug is fixed.
 
 // OPEN ITEMS (once function tools work):
 // - ticksToSeconds (0x801A6370): DONE — the in-file bias-below-union variant is
