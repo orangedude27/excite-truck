@@ -94,7 +94,7 @@ extern char sRadiusScoreModeKey[];
 extern char sMechaSimpleArrayTypeName[];
 extern char sRingCreatedLogMsg[];
 extern char sStuntRingModelFmt[];
-extern char lbl_803306B4[];
+extern char sFreestyleRingModelFmt[];
 typedef struct { f32 f[9]; s32 w[3]; } Blk8016A438;
 typedef struct { f32 f[9]; } Mat9_8016A438;
 typedef struct { s32 w[3]; } Vec3_8016A438;
@@ -505,7 +505,7 @@ extern "C" void buildModelEntryPool(void* alarm) {
             entry->flag = 0;
         }
         if (gRadiusScoreMode != 0) {
-            boundedSprintf(entry->name, 0x1e, &lbl_803306B4, var24);
+            boundedSprintf(entry->name, 0x1e, &sFreestyleRingModelFmt, var24);
         } else {
             boundedSprintf(entry->name, 0x1e, &sStuntRingModelFmt, var24);
         }
