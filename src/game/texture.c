@@ -1423,7 +1423,7 @@ void texUnlinkNode();
  * through the node's +0x10 link; tex_unlink_node reports
  * "tex:unlink_node: can't find node!" if the node was not on srcHead's list. */
 /* Move one texture node from the source manager list to the front of the destination list; panic if the node is not on the source list. */ void texMoveNode(void **destHead, void **srcHead, void *node) {
-    /* One node of those two lists (evictTextureNodes and fn_802CC10C build and retire them). */
+    /* One node of those two lists (evictTextureNodes and evictLoadedTextureRecord build and retire them). */
     typedef struct TexNode {
         /* 0x00 */ char *name;        /* the texture table entry's name (+0x04) */
         /* 0x04 */ int texHandle;     /* the entry's +0x40; released by freeTextureRecord */
@@ -1460,7 +1460,7 @@ extern int drTexPoolHasFreeSlot(void);
 extern void startTextureRequestRead(void *, void *);
 extern void TexClearRequestRefs(void *, unsigned int);
 extern void prepareTextureRequest(int **, int *, int);
-extern int fn_802CC10C(void *, int, int, int);
+extern int evictLoadedTextureRecord(void *, int, int, int);
 extern int getTextureHeap(void *);
 extern void *fn_802CC2C8(void *, int);
 /* Service the texture manager's active request: split the priority-sorted node list so lower-priority textures can be evicted, allocate the request's texture from the heap (freeing nodes until it fits), and mark the texture active on success. */ void texAllocPending(void *texMgr) {
@@ -1513,7 +1513,7 @@ scan_done:
                 fn_802CC2C8((void *)getTextureHeap(base),
                             *(int *)(record + 0x3C));
             if (*(void **)(request + 8) == 0 && freeTex != 0 &&
-                fn_802CC10C(base, *(int *)freeTex,
+                evictLoadedTextureRecord(base, *(int *)freeTex,
                             *(int *)(freeTex + 0xC) + 2, (int)request) != 0) {
                 *(int *)(freeTex + 4) = zero;
                 freeTex = *(char **)(freeTex + 0x10);
@@ -1532,7 +1532,7 @@ scan_done:
         } else if (freeTex != 0 &&
                    *(int *)((char *)gTextureSlotTable +
                             *(int *)freeTex * 0x4C + 0x44) != zero &&
-                   fn_802CC10C(base, *(int *)freeTex,
+                   evictLoadedTextureRecord(base, *(int *)freeTex,
                                *(int *)(freeTex + 0xC) + 2, zero) != 0) {
             *(int *)(freeTex + 4) = zero;
         }
@@ -1591,7 +1591,7 @@ int drAllocHandleTexSlot(void);
 
 #pragma optimization_level 2
 #pragma opt_common_subs off
-int fn_802CC10C(void *arg0, int arg1, int arg2, int arg3)
+int evictLoadedTextureRecord(void *arg0, int arg1, int arg2, int arg3)
 {
   int result = 0;
 char *__repair_phase_joined;
