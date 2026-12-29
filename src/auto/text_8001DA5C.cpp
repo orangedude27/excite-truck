@@ -5,7 +5,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern f32 sCurrentGameTime;
-extern f32 lbl_80560470;
+extern f32 sOneFloat_80560470;
 extern f32 lbl_80560474;
 extern f32 gOverheatNotStartedTime;
 
@@ -96,7 +96,7 @@ extern f64 lbl_80560468;
  * 3 (resetOverheatOverlaySlots clears them): [1] the time the truck started overheating, [2]
  * the 0..1 level of its OVERHEAT text and [3] the truck's own warning level.
  */
-#define OVERLAY_ONE       lbl_80560470  /* 1.0f: a full overheat, and the top of every clamp */
+#define OVERLAY_ONE       sOneFloat_80560470  /* 1.0f: a full overheat, and the top of every clamp */
 #define OVERLAY_ZERO      lbl_80560474  /* 0.0f: no overheat, and the bottom of every clamp */
 #define OVERLAY_COOL_RATE lbl_8056047C  /* 0.0333667: what a level loses per frame */
 #define OVERLAY_SHOW_MIN  lbl_80560480  /* 0.01: below this the OVERHEAT text is dropped */
@@ -134,7 +134,7 @@ extern "C" f32 getGameElapsedSeconds(void) {
 #pragma dont_inline on
 /* Normalized progress: (elapsed seconds - timer.start) / timer.duration, clamped to [0, 1]. */ extern "C" f32 getTimerFraction(void *timer) {
     f32 rawProgress = (getGameElapsedSeconds() - *(f32 *)((u8 *)timer + 4)) / *(f32 *)timer;
-    f32 result = lbl_80560470;
+    f32 result = sOneFloat_80560470;
     result = result < rawProgress ? result : rawProgress;
     result = result > lbl_80560474 ? result : lbl_80560474;
     return result;
@@ -656,13 +656,13 @@ extern "C" void updatePlayerHudSlot(void *slots, s32 playerIndex, s32 slotId) {
                 if (fadingIn != 0) {
                     stringTable = (char *)((s32 (*)(s32))__AXGetStackHead)(value);
                     if (getTimerFraction(&slot->startTime) > sFloatHalf) {
-                        t = (getTimerFraction(&slot->startTime) - lbl_80560470) / lbl_80560498;
-                        t = (lbl_80560470 < t) ? lbl_80560470 : t;
+                        t = (getTimerFraction(&slot->startTime) - sOneFloat_80560470) / lbl_80560498;
+                        t = (sOneFloat_80560470 < t) ? sOneFloat_80560470 : t;
                         t = (t > lbl_80560474) ? t : lbl_80560474;
-                        textPane.f10 *= lbl_80560470 + t * lbl_8056049C;
+                        textPane.f10 *= sOneFloat_80560470 + t * lbl_8056049C;
                     } else {
                         t = (getTimerFraction(&slot->startTime) - sFloatHalf) / lbl_80560498;
-                        t = (lbl_80560470 < t) ? lbl_80560470 : t;
+                        t = (sOneFloat_80560470 < t) ? sOneFloat_80560470 : t;
                         t = (t > lbl_80560474) ? t : lbl_80560474;
                         textPane.f10 *= lbl_805604A0 + t * lbl_805604A4;
                     }
@@ -839,10 +839,10 @@ extern "C" void drawLapTitle(s32 records, s32 player) {
             s32 nextIndex = index + 1;
             f32 high = work.thresholds.time[nextIndex];
             f32 t = (delta - work.thresholds.time[index]) / (high - work.thresholds.time[index]);
-            f32 one = lbl_80560470;
+            f32 one = sOneFloat_80560470;
             f32 clamped = (one < t) ? one : t;
             clamped = (clamped > lbl_80560474) ? clamped : lbl_80560474;
-            f32 value = lbl_80560474 + clamped * lbl_80560470;
+            f32 value = lbl_80560474 + clamped * sOneFloat_80560470;
             setFontTemplateWord(-1);
             hudDrawFormatted(work.idsB[index], work.idsB[nextIndex], sHudPercentSFormat, value, work.nameA);
             hudDrawFormatted(work.idsA[index], work.idsA[nextIndex], sHudPercentSFormat, value, work.nameB);
