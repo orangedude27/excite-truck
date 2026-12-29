@@ -1280,51 +1280,52 @@ extern void removeFromSecondDispatchList(void *);
  *  sub-object's vtable, unlink the element from the second dispatch list, clear the
  *  two inline list headers, and free the element when shouldFree > 0.
  *  Returns the element. */
-void *destroyObstacleASE(void *obstacle, int shouldFree) {
+void *destroyObstacleASE(void *element, int shouldFree) {
     char *listNode;
     void *dispatchVtable;
-    void *obstacleVtable;
-    if (obstacle != 0) {
+    void *elementVtable;
+    if (element != 0) {
         /* Reinstall the element's own vtable and the vtable of the dispatch
          * sub-object embedded at +4 (so the virtuals called below dispatch here). */
-        obstacleVtable = vtable_Obstacle_ASE;
-        dispatchVtable = (char *)obstacleVtable + 0x38;
-        *(void **)obstacle = obstacleVtable;
-        *(void **)((char *)obstacle + 4) = dispatchVtable;
+        elementVtable = vtable_Obstacle_ASE;
+        dispatchVtable = (char *)elementVtable + 0x38;
+        *(void **)element = elementVtable;
+        *(void **)((char *)element + 4) = dispatchVtable;
         /* +8 is nonzero while the element sits in the second dispatch list; the
          * node handed to the list is the sub-object at +4. */
-        if (*(int *)((char *)obstacle + 8) != 0) {
-            *(int *)((char *)obstacle + 8) = 0;
-            listNode = (char *)obstacle;
-            if (obstacle != 0) listNode += 4;
+        if (*(int *)((char *)element + 8) != 0) {
+            *(int *)((char *)element + 8) = 0;
+            listNode = (char *)element;
+            if (element != 0) listNode += 4;
             removeFromSecondDispatchList(listNode);
-            *(int *)((char *)obstacle + 0xC) = -1;
+            *(int *)((char *)element + 0xC) = -1;
         }
         /* Inline list 2 header at +0x70: storage at +0x7C, capacity 0x40.
-         * The doubled "(unsigned int)obstacle + 0x70 != 0" test is the inlined
+         * The doubled "(unsigned int)element + 0x70 != 0" test is the inlined
          * clear helper's null check on the embedded list address: always true, and
          * kept because it is what the compiler emitted. */
-        if ((unsigned int)obstacle + 0x70 != 0) {
-            if ((unsigned int)obstacle + 0x70 != 0) {
-                *(int *)((char *)obstacle + 0x70) = 0;
-                *(int *)((char *)obstacle + 0x74) = 0;
-                *(int *)((char *)obstacle + 0x78) = 0;
+        if ((unsigned int)element + 0x70 != 0) {
+            if ((unsigned int)element + 0x70 != 0) {
+                *(int *)((char *)element + 0x70) = 0;
+                *(int *)((char *)element + 0x74) = 0;
+                *(int *)((char *)element + 0x78) = 0;
             }
         }
         /* Inline list 1 header at +0x10: storage +0x1C, capacity 4. */
-        if ((unsigned int)obstacle + 0x10 != 0) {
-            if ((unsigned int)obstacle + 0x10 != 0) {
-                *(int *)((char *)obstacle + 0x10) = 0;
-                *(int *)((char *)obstacle + 0x14) = 0;
-                *(int *)((char *)obstacle + 0x18) = 0;
+        if ((unsigned int)element + 0x10 != 0) {
+            if ((unsigned int)element + 0x10 != 0) {
+                *(int *)((char *)element + 0x10) = 0;
+                *(int *)((char *)element + 0x14) = 0;
+                *(int *)((char *)element + 0x18) = 0;
             }
         }
-        /* shouldFree > 0 means the element itself is owned by the caller. */
+        /* shouldFree > 0 means the element itself is owned by the caller: hand it to
+         * the game's operator delete, fn_80128668, i.e. MemFreeRing(element, 3). */
         if (shouldFree > 0) {
-            ((int (*)(void *))fn_80128668)(obstacle);
+            ((int (*)(void *))fn_80128668)(element);
         }
     }
-    return obstacle;
+    return element;
 }
 
 #pragma push
