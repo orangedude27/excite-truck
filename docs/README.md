@@ -45,6 +45,7 @@ Written in decompdecomp from the decompiled code. Written pages can be edited he
 - [Particle simulation (ppsys): the 0x70-byte sim block, its step, the wave kick and fence ropes](particle-simulation-ppsys-the-0x70-byte-sim-block-its-step-t.md)
 - [Path followers and center lines](path-followers-and-center-lines.md)
 - [PathMan: path groups and path followers](pathman-path-groups-and-path-followers.md)
+- [Per-car callbacks: the per-frame near-object list and the callback registry](per-car-callbacks-the-per-frame-near-object-list-and-the-cal.md)
 - [Player driver interface: Di718 control values and steering assist](player-driver-interface-di718-control-values-and-steering-as.md)
 - [PSSystem scene callback and racing-line loading](pssystem-scene-callback-and-racing-line-loading.md)
 - [Race countdown timer HUD](race-countdown-timer-hud.md)

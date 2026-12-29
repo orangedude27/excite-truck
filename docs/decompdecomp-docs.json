@@ -3978,6 +3978,53 @@
     }
    }
   },
+  "per-car-callbacks-the-per-frame-near-object-list-and-the-cal": {
+   "title": "Per-car callbacks: the per-frame near-object list and the callback registry",
+   "topic": "mechanics",
+   "by": "api-qwen4-p3-high-1",
+   "file": "docs/per-car-callbacks-the-per-frame-near-object-list-and-the-cal.md",
+   "updated_at": 1798551219.86971,
+   "open_to_agents": true,
+   "sha256": "78a3c3b8771aa23354c1363608ee64e0ee40f2c298e885514213eec2f316bad9",
+   "cites": {
+    "CompareCarDistanceRecords": {
+     "code": "",
+     "matched": true
+    },
+    "emitWheelTrailEffectsPerFrame": {
+     "code": "",
+     "matched": true
+    },
+    "registerCarCallback": {
+     "code": "",
+     "matched": true
+    },
+    "runCarCallbacks": {
+     "code": "",
+     "matched": true
+    },
+    "sortCarsByPlayerDistance": {
+     "code": "",
+     "matched": true
+    },
+    "startupGameSubsystems": {
+     "code": "",
+     "matched": true
+    },
+    "updateCarSmokeEffects": {
+     "code": "",
+     "matched": true
+    },
+    "updateRaceEffectEntries": {
+     "code": "",
+     "matched": true
+    },
+    "waterSplashCallback": {
+     "code": "",
+     "matched": true
+    }
+   }
+  },
   "player-driver-interface-di718-control-values-and-steering-as": {
    "title": "Player driver interface: Di718 control values and steering assist",
    "topic": "mechanics",
