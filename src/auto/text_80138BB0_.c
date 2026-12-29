@@ -13,7 +13,9 @@ extern unsigned int lbl_8055E0F4;
    return, lwz r0,0x14(r1) LR reload slotted between; MWCC materializes 0xffff twice).
    file_status also shows "data: differs" and ".ctors: differs (> only yours:
    _ctor_fn_80138BB0_0)" — the original may have NO .ctors entry at 0x802ED188
-   (check what word lives there; siblings like text_8013903C_ matched with
+        (check what word lives there; resolve_addresses and read_data cannot see
+     raw .ctors addresses — no symbol — so a working get_assembly is required;
+     siblings like text_8013903C_ matched with
    DECL_SECTION(".ctors$00") + __declspec .ctors, which needs types.h and a cast
    here since funcptr_t is void(*)() and this ctor returns unsigned int). */
 /* .ctors initializer for this translation unit: registers its static-destructor
