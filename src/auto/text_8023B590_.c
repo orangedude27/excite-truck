@@ -2,7 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern void *sUnitStaticDtorRecord_8023B590_;
-extern int gStateFlag4;
+extern int sModuleStateFlag_8023B590_;
 extern int sModuleStateBlock_8023B590_[];
 void fn_8000D838(void *);
 #pragma scheduling invalid_target
@@ -21,7 +21,7 @@ void initStaticStateBlock4(void) {
     sModuleStateBlock_8023B590_[2] = 0;
     sModuleStateBlock_8023B590_[3] = 0;
     sModuleStateBlock_8023B590_[4] = 0;
-    gStateFlag4 = 0x7F000000;
+    sModuleStateFlag_8023B590_ = 0x7F000000;
 }
 #pragma opt_dead_assignments reset
 #pragma opt_propagation reset
