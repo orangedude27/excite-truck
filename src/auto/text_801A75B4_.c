@@ -352,7 +352,7 @@ static inline void copy_recs_801A7A5C(Rec_801A7A5C *src, Rec_801A7A5C *dst, char
         vv->c = u->c;
     }
 }
-void fn_801A7A5C(void)
+void resetInputState(void)
 {
   float zero = 0.0f;
   Rec_801A7A5C *src;

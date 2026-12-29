@@ -4598,7 +4598,7 @@ typedef struct KeyPrompt {
     return 0;
 }
 #pragma pop
-extern "C" void fn_801A7A5C(void);
+extern "C" void resetInputState(void);
 extern "C" s32 runDescriptorUiFlow(void *, s32, s32, s32, void *, s32, s32, s32);
 extern "C" void clearMenuScreenSelection(void *);
 #pragma use_lmw_stmw off
@@ -4624,7 +4624,7 @@ extern "C" void fn_8021F4F0(void *arg0, void *)
   s32 v2;
   s32 v3;
   s32 v4;
-  fn_801A7A5C();
+  resetInputState();
   strcpy((char *) lbl_80490934, 0x254 + ((char *) arg0));
   *((s32 *) (((char *) lbl_80490934) + 0x18)) = (((((((((*((s32 *) (((char *) arg0) + 0x270))) & 0xFFu) & 0xFFu) & 0xFFu) & 0xFFu) & 0xFFu) & 0xFFu) & 0xFFu) & 0xFFu) & 0xFFu;
   args[7] = (s32) lbl_8033D9A4;
