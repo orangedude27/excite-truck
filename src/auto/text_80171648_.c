@@ -2,18 +2,18 @@
 extern void fn_8000D838(void *);
 extern int sModuleDtorRecord_8055E368;
 extern int sModuleState_8055E370;
-extern int lbl_80430358[5];
+extern int sModuleParams_80430358[5];
 
 
 extern void fn_8000D838(void *);
 extern int sModuleDtorRecord_8055E368;
 extern int sModuleState_8055E370;
-extern int lbl_80430358[5];
+extern int sModuleParams_80430358[5];
 
 extern void fn_8000D838(void *);
 extern int sModuleDtorRecord_8055E368;
 extern int sModuleState_8055E370;
-extern int lbl_80430358[5];
+extern int sModuleParams_80430358[5];
 #pragma scheduling invalid_target
 #pragma opt_propagation off
 /* Static constructor (.ctors) of this module: register its static-destructor
@@ -21,7 +21,7 @@ extern int lbl_80430358[5];
 void initModuleStaticState(void) {
 #define sStaticDtorRecord sModuleDtorRecord_8055E368 /* this module's static-destructor record */
 #define sModuleState      sModuleState_8055E370 /* module state word, 0xFFFF0000 at startup */
-#define sModuleParams     lbl_80430358 /* five state parameters, {0, 0x7B, 0, 0, 0} */
+#define sModuleParams     sModuleParams_80430358 /* five state parameters, {0, 0x7B, 0, 0, 0} */
     int value;
 
     fn_8000D838(&sStaticDtorRecord);
