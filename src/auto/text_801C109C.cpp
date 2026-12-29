@@ -888,8 +888,12 @@ extern "C" void updateFenceRopeSim(void *sim, float *outPoints, int *outCount, c
 extern float lbl_80562930;
 extern float lbl_80562928;
 extern "C" float PSQUATMultiply(void *, void *, void *);
-/* Store the two anchors at +0x58/+0x64, add push*0.0110011 to every
- * accumulator (+0x2C array, count +0x14), then step the resource's particle sim. */
+/** Kick a wave animation into a resource's particle sim: store the wave's two
+ *  anchor points at +0x58/+0x64, add push*0.0110011 (the wave strength scale)
+ *  to every per-point accumulator (+0x2C array, count +0x14, stride 0xC), then
+ *  run one stepParticleSim step.  applyWaveAnimationOffsets calls it for the
+ *  fall/up wave vectors; updateFenceRopeSim is the same kick that also copies
+ *  the stepped point cloud back out. */
 extern "C" void offsetResourceVertices(void *sim, const Vec3 *anchorA, const Vec3 *anchorB, const Vec3 *push) {
     float pushScaled[3];
     int i;
