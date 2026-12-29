@@ -4497,6 +4497,11 @@ extern "C" u8 lbl_80559D8C, lbl_80559D94, lbl_80559D98, lbl_80559D9C;
 extern "C" f32 lbl_805615B4;
 #pragma push
 #pragma cplusplus off
+/* Constructs the ArtAnim sub-state at +0x134 of an owner (the ArtAnim manager
+   created by createArtAnimManager): builds the 17-entry animation-parameter table
+   that maps zoneHudLayout string-block names to the state's fields, seeds three
+   0x14-byte name buffers and the formatted time/difficulty fields, then adds the
+   animation by name and creates the state's six sound objects. */
 void initArtAnimState(void *arg0) {
     struct Obj {
         u8 pad0[0xC];
