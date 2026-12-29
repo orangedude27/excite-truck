@@ -201,7 +201,7 @@ extern void setCameraProjection(f32, f32, f32);
 extern void gxDrawPictureAt(s32, s32, f32, f32, f32);
 extern u32 sPointerScreenX;
 extern u32 sPointerScreenY;
-extern f32 lbl_80563458;
+extern f32 sUiZeroAlpha;
 extern f64 lbl_80563460;
 extern f32 lbl_80563468;
 extern f32 lbl_8056346C;
@@ -240,11 +240,11 @@ extern f32 sViewCenterY;
   y = sViewCenterY - y;
   if (widgetHandle != 0)
   {
-    gxDrawPictureAt(widgetHandle, 0, x, y, lbl_80563458);
+    gxDrawPictureAt(widgetHandle, 0, x, y, sUiZeroAlpha);
   }
   else
   {
-    gxDrawPictureAt(lbl_8055EF7C, 0, *xPtr, y, lbl_80563458);
+    gxDrawPictureAt(lbl_8055EF7C, 0, *xPtr, y, sUiZeroAlpha);
   }
   done:
   ;
@@ -580,12 +580,12 @@ f32 __repair_phase_f28;
     *(u8 *)&gUiModeFlag = 1;
     getPointerPosition(&sPointerScreenX, &sPointerScreenY, &pointerFlags);
     previousGroup = sPrimaryUiGroup;
-    fadeDurations[0] = lbl_80563458;
+    fadeDurations[0] = sUiZeroAlpha;
     sPrimaryUiGroup = menuGroup;
-    fadeDurations[1] = lbl_80563458;
+    fadeDurations[1] = sUiZeroAlpha;
     appendUiAnimeNode();
     updateUiGroupWidgetsAndNotify(menuGroup);
-    UiGroup_Notify(menuGroup, 0, fadeDurations, lbl_80563458);
+    UiGroup_Notify(menuGroup, 0, fadeDurations, sUiZeroAlpha);
     heapFrameCheckpoint();
     sUiFadeActive = 0;
     if (previousGroup != 0) sUiFadeResult = 0;
