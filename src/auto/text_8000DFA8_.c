@@ -356,7 +356,7 @@ extern void DrawList_saveViewport(void *, s32, s32, s32, s32);
 extern void DrawList_restoreViewport(void *, s32);
 extern s32 lbl_80558A98;
 extern s32 sScreenWidth, sScreenHeight;
-extern f32 gFloatThree, gFloatZeroPointZeroOne, lbl_805602D4;
+extern f32 gFloatThree, gFloatZeroPointZeroOne, gFloatZeroPointSeven;
 #pragma cplusplus on
 #pragma processor 750
 extern "C" void drawRaceCountdown(void)
@@ -443,10 +443,10 @@ extern "C" void drawRaceCountdown(void)
       temp = gFloatZero + (x * gFloatOne);
       scale = temp;
       y = gFloatOnePointFive - (-time);
-      if (y < lbl_805602D4)
+      if (y < gFloatZeroPointSeven)
       {
         f32 temp2;
-        temp2 = y / lbl_805602D4;
+        temp2 = y / gFloatZeroPointSeven;
         alpha = (s32)(((f32)alpha) * temp2);
       }
       src = getLocalizedTextThunk(strBase + 0x1A4);
