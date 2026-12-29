@@ -292,7 +292,7 @@ void fn_800328F0(void *arg0) {
                     __AXPushCallbackStack(vpb);
                 }
             } else {
-                __AXUpdatePB(vpb);
+                fn_800328F0(vpb);
             }
             vpb->sync = 0;
             vpb->depop = 0;
