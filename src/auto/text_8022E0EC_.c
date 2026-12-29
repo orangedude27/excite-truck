@@ -166,11 +166,27 @@ static char sLayoutCorruptErr[] = "Corrupt layout %s";
  * downward from y = 0x5A. A record is a name pointer at +0x00 followed by its
  * type at +0x04; the list ends at type 0x7B. Returns the layout block, whose
  * +0x64 points at the first entry. */
-void *buildInlineLayout(const void *desc) {
+/* One 0x14-byte record of an inline layout description: the label of a UI item
+ * and the kind of item to build for it. The list is terminated by type 0x7B. */
+typedef struct LayoutSourceRecord {
+    char *name;  /* +0x00 item label (or '|' string-table reference) */
+    int type;    /* +0x04 record type, see buildInlineLayout */
+    int arg8;
+    int argC;
+    int arg10;
+} LayoutSourceRecord;
+
+/* An inline layout description: the screen's title and its first record. */
+typedef struct LayoutDesc {
+    const char *title;         /* +0x00 title drawn at the top of the screen */
+    LayoutSourceRecord *head;  /* +0x04 first source record */
+} LayoutDesc;
+
+void *buildInlineLayout(const LayoutDesc *desc) {
     unsigned char *layout;
     int y;
     unsigned char *entry;
-    unsigned char *src;
+    LayoutSourceRecord *src;
     int lineStep;
     int useDefaultFont;
     int entryCount;
@@ -199,7 +215,7 @@ void *buildInlineLayout(const void *desc) {
     {
         int offset = slot * LAYT_ENTRY_SIZE;
         unsigned char *entries = *(unsigned char **)(layout + 0x64);
-        char *title = *(char **)desc;
+        const char *title = desc->title;
         *(int *)(entries + offset) = 0x1c; /* type: text */
         entry = entries + offset;
         entryCount = 2;
@@ -217,9 +233,9 @@ void *buildInlineLayout(const void *desc) {
     *(int *)(entry + 0xb0) = 0x1a;
     *(int *)(entry + 0x84) = 2;
     /* One item per description record, walked top to bottom. */
-    src = *(unsigned char **)((unsigned char *)desc + 4);
+    src = desc->head;
     y = 0x5a;
-    for (; (srcType = *(int *)(src + 4)) != 0x7b; src += 0x14) {
+    for (; (srcType = src->type) != 0x7b; src++) {
         lineStep = 0x1e;
         useDefaultFont = 1;
         if (srcType == 6) {
@@ -233,12 +249,12 @@ void *buildInlineLayout(const void *desc) {
             *(int *)(item + 0x0c) = y;
             *(int *)(item + 0x14) = 0x8a;
             *(int *)(item + 0x18) = 0xe;
-            strcpy((char *)(item + 0x20), *(char **)src);
+            strcpy((char *)(item + 0x20), src->name);
         } else if (srcType == 3) {
             item = *(unsigned char **)(layout + 0x64) + entryCount * LAYT_ENTRY_SIZE;
             entryCount++;
             *(int *)(item + 0x00) = 0x1c;
-            sprintf((char *)(item + 0x40), "#%s", *(char **)src);
+            sprintf((char *)(item + 0x40), "#%s", src->name);
             *(int *)(item + 0x08) = 0x12c;
             *(int *)(item + 0x0c) = y;
             *(int *)(item + 0x14) = 0x20;
@@ -258,7 +274,7 @@ void *buildInlineLayout(const void *desc) {
             *(int *)(item + 0x0c) = y;
             *(int *)(item + 0x14) = 0x72;
             *(int *)(item + 0x18) = 0x23;
-            strcpy((char *)(item + 0x20), *(char **)src);
+            strcpy((char *)(item + 0x20), src->name);
             strcpy((char *)(item + 0x40), "Multi");
         } else if (srcType == 0) {
             /* Already a label: it draws its own text, so no font helper follows. */
@@ -271,14 +287,14 @@ void *buildInlineLayout(const void *desc) {
             *(int *)(item + 0x0c) = y;
             *(int *)(item + 0x14) = 0x72;
             *(int *)(item + 0x18) = 0x23;
-            strcpy((char *)(item + 0x20), *(char **)src);
-            strcpy((char *)(item + 0x40), *(char **)src);
+            strcpy((char *)(item + 0x20), src->name);
+            strcpy((char *)(item + 0x40), src->name);
         } else if (srcType == 2) {
             /* A number field following a text field of the same name is that
              * text's value, so only a number on its own gets an item. */
-            if (src == *(unsigned char **)((unsigned char *)desc + 4)
-                || *(int *)(src - 0x10) != 9
-                || strcmp(*(char **)src, *(char **)(src - 0x14)) != 0) {
+            if (src == desc->head
+                || (src - 1)->type != 9
+                || strcmp(src->name, (src - 1)->name) != 0) {
                 item = *(unsigned char **)(layout + 0x64) + entryCount * LAYT_ENTRY_SIZE;
                 entryCount++;
                 *(int *)(item + 0x00) = 7;
@@ -286,7 +302,7 @@ void *buildInlineLayout(const void *desc) {
                 *(int *)(item + 0x0c) = y;
                 *(int *)(item + 0x14) = 0x72;
                 *(int *)(item + 0x18) = 0x23;
-                strcpy((char *)(item + 0x20), *(char **)src);
+                strcpy((char *)(item + 0x20), src->name);
                 strcpy((char *)(item + 0x40), "%d"); /* text: number placeholder */
             } else {
                 continue;
@@ -299,7 +315,7 @@ void *buildInlineLayout(const void *desc) {
             *(int *)(item + 0x0c) = y;
             *(int *)(item + 0x14) = 0x72;
             *(int *)(item + 0x18) = 0x23;
-            strcpy((char *)(item + 0x20), *(char **)src);
+            strcpy((char *)(item + 0x20), src->name);
             strcpy((char *)(item + 0x40), "text");
         } else if (srcType == 0xa) {
             /* A multi-line block: its height, plus a little air, is the step. */
@@ -310,12 +326,12 @@ void *buildInlineLayout(const void *desc) {
             *(int *)(item + 0x0c) = y;
             *(int *)(item + 0x14) = 0xc8;
             *(int *)(item + 0x18) = 0x50;
-            strcpy((char *)(item + 0x20), *(char **)src);
+            strcpy((char *)(item + 0x20), src->name);
             lineStep = *(int *)(item + 0x18) + 5;
         } else if (srcType == 5) {
             /* Empty entries are skipped - and since nothing was added, the
              * default font helper is not added either. */
-            if (*(char **)src != 0) {
+            if (src->name != 0) {
                 item = *(unsigned char **)(layout + 0x64) + entryCount * LAYT_ENTRY_SIZE;
                 entryCount++;
                 *(int *)(item + 0x00) = 0x1a;
@@ -323,16 +339,16 @@ void *buildInlineLayout(const void *desc) {
                 *(int *)(item + 0x0c) = y;
                 *(int *)(item + 0x14) = 0xc8;
                 *(int *)(item + 0x18) = 0x32;
-                strcpy((char *)(item + 0x20), *(char **)src);
+                strcpy((char *)(item + 0x20), src->name);
                 lineStep = 0x32;
             }
         }
         /* The text helper that follows most items. */
-        if (useDefaultFont && *(char **)src != 0) {
+        if (useDefaultFont && src->name != 0) {
             item = *(unsigned char **)(layout + 0x64) + entryCount * LAYT_ENTRY_SIZE;
             entryCount++;
             *(int *)(item + 0x00) = 0x1c;
-            strcpy((char *)(item + 0x40), *(char **)src);
+            strcpy((char *)(item + 0x40), src->name);
             *(int *)(item + 0x08) = 0x64;
             *(int *)(item + 0x0c) = y;
             *(int *)(item + 0x14) = 0x20;
