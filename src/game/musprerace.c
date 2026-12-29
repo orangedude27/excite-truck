@@ -118,7 +118,13 @@ void reapplyPreRaceTrackVolumes(void) {
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
-void fn_8020C2AC(void) {
+/* Load the three pre-race/post-race song sounds: reset the audio-active flag and the fade
+ * state (master volume = saved setting, fade = 1.0), then for each of the three track-table
+ * slots whose song resource set is registered but not yet ready, wait for the named resource,
+ * notify the mixer, create the slot's sound object (when the slot names one) and stamp the
+ * initial volume (lbl_805632DC) into its +0x64/+0x68 fields with the +0x6C/+0x6D changed
+ * flags, mark the slot ready, and finally reapply the track volumes. */
+void loadPreRaceSongSounds(void) {
     s32 *sel;
     s32 *base;
     s32 idx;
