@@ -1,4 +1,13 @@
 //   Session log (condensed; latest first):
+//   - This session: harness bug unchanged (get_candidate, get_function,
+//     get_assembly, release_function with live token f6feac4d69e72c4e338a285f
+//     all fail 'missing target_function'). claim_readable refused twice
+//     (lease expires_at 1798539557 still held; refusals do not renew).
+//     claim_mod/facts_to_write/pages_to_check all EMPTY. Rev
+//     bcf5962e27109ce6244d still UNSCORED; OPEN ITEMS unchanged. No source
+//     changes beyond this log. USER ACTION unchanged: fix the param-stripping
+//     bug; apply the two-file dump trim outside the judged-edit guard; then
+//     score rev bcf5962e27109ce6244d and release.
 //   - This session: harness bug unchanged (get_candidate, release_function with
 //     live token f6feac4d69e72c4e338a285f both fail 'missing target_function').
 //     claim_readable refused (lease expires 1798539557; left to expire, did NOT
