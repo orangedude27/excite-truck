@@ -889,38 +889,45 @@ extern "C" void fn_802B9B68(void)
 }
 
 #pragma force_active on
+/* Render-subsystem shutdown (called from runUIFallbackCleanup): destroys the tree-shadow-list
+   and road-object pools, releases the texture refs held by the render entries in the global
+   entry list, resets both entry-list counts, frees the global object-grid pool ("gpobject"),
+   clears the XLFanEmitter entry cache and shuts down the record manager. */
 void shutdownRenderSystem(void) {
-    static int sBssHead[3];
-    static struct { void **items; int count; int cap; } sList1;
-    static int sPad1[19];
-    static struct { void **items; int count; int cap; } sList2;
-    static int sPad2[12];
-    static char sCache[0x10];
-    register void *node;
-    register int offset;
-    register long i;
+    /* The statics model the original's .bss block at lbl_804BFFE8: the entry-list header sits
+       at +0xC, the second list at +0x64 and the 0x10-byte cache at +0xA0 (the same buffer as
+       sRenderEntryCache). */
+    static int sRegistryHead[3];   /* +0x00: first three words of the block */
+    static struct { void **items; int count; int cap; } sEntryList;      /* +0x0C: render entry list */
+    static int sGap1[19];          /* +0x18: block padding */
+    static struct { void **items; int count; int cap; } sEntryList2;     /* +0x64: second entry list */
+    static int sGap2[12];          /* +0x70: block padding */
+    static char sEntryCache[0x10]; /* +0xA0: XLFanEmitter entry cache */
+    register void *entry;
+    register int byteOffset;
+    register long index;
     destroyTreeShadowListPool(&gTreeShadowListPool);
-    destroyRoadObjectPool(&lbl_8055FA78);
-    i = 0;
-    offset = 0;
-    while (i < sList1.count) {
-        node = *(void **)((char *)sList1.items + offset);
-        if (node) {
-            int v;
-            *(int *)((char *)node + 0x0C) = 0;
-            v = *(int *)((char *)node + 4);
-            if (v != -2) {
-                ((int (*)(int))releaseTextureRef)(v);
+    destroyRoadObjectPool(&gRoadObjectPool);
+    index = 0;
+    byteOffset = 0;
+    while (index < sEntryList.count) {
+        entry = *(void **)((char *)sEntryList.items + byteOffset);
+        if (entry) {
+            int textureState; /* struct Entry { char *name; int state; void *data; u64 reserved; } */
+            *(int *)((char *)entry + 0x0C) = 0; /* reserved = 0 */
+            textureState = *(int *)((char *)entry + 4); /* state */
+            if (textureState != -2) {
+                ((int (*)(int))releaseTextureRef)(textureState);
             }
-            fn_80128668(node);
+            Mem_freeObject(entry);
         }
-        offset += 4;
-        i += 1;
+        byteOffset += 4;
+        index += 1;
     }
-    sList1.count = 0;
-    sList2.count = 0;
-    destroyRenderEntry(&lbl_8055FA80);
-    memset(sCache, 0, 0x10);
+    sEntryList.count = 0;
+    sEntryList2.count = 0;
+    destroyRenderEntry(&lbl_8055FA80); /* global object-grid pool */
+    memset(sEntryCache, 0, 0x10);
     destroyRecordManager(&gRecordManager);
 }
 /* Destroy the tree-shadow-list entry pool (*poolSlot), freeing its
