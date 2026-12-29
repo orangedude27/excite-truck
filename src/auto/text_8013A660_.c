@@ -529,16 +529,20 @@ extern char aiSpeedUseFallback;
 extern float getAiConfigFloat(float *, float);
 extern float getJitteredElementTime(int, int);
 extern void *getAiSkillSpeedEntry(int);
-void getStageTableRow(int *arg0, float *arg1, int arg2) {
-    if (arg2 <= 4) {
-        *arg0 = stageRowFractions[arg2].row;
-        *arg1 = stageRowFractions[arg2].frac;
+/** Turn a race stage (0-4) into a difficulty interpolation pair: stageRowFractions[stage]
+ *  gives the row index and fraction that getInterpolatedElement lerps between the
+ *  "easy_"/"medium_"/"hard_" table elements. Stages above 4 panic with
+ *  "Unrecognized AI Strength %d" and fall back to row 0 / DEFAULT_ELEMENT_VALUE. */
+void getStageTableRow(int *outRow, float *outFraction, int raceStage) {
+    if (raceStage <= 4) {
+        *outRow = stageRowFractions[raceStage].row;
+        *outFraction = stageRowFractions[raceStage].frac;
     } else {
-        Abend_Panic(STR_UNRECOGNIZED_AI_STRENGTH, arg2);
+        Abend_Panic(STR_UNRECOGNIZED_AI_STRENGTH, raceStage);
         {
             float fallback = DEFAULT_ELEMENT_VALUE;
-            *arg0 = 0;
-            *arg1 = fallback;
+            *outRow = 0;
+            *outFraction = fallback;
         }
     }
 }
