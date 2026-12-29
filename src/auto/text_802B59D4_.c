@@ -39,3 +39,7 @@ void initGlobalDebugArrays(void)
     __register_global_object(&sDebugArray2, destroySecondDebugArray, sDebugArrayLink2);
 }
 #pragma pop
+
+#pragma force_active on
+__declspec(section ".ctors") void (* const _ctor_fn_802B59D4_0)(void) = initGlobalDebugArrays;
+#pragma force_active reset
