@@ -2635,23 +2635,24 @@ void byteSwapWords(u32 *data, u32 size) {
     union { u32 *p; u32 i; } u;
     u32 count;
     u32 groups;
+    void *zero = 0;
     u.p = data;
     count = (size + 3) >> 2;
     if (count == 0) return;
     groups = count >> 3;
     while (groups--) {
-        *(u32 *)u.i = __lwbrx(0, u.i); u.i += 4;
-        *(u32 *)u.i = __lwbrx(0, u.i); u.i += 4;
-        *(u32 *)u.i = __lwbrx(0, u.i); u.i += 4;
-        *(u32 *)u.i = __lwbrx(0, u.i); u.i += 4;
-        *(u32 *)u.i = __lwbrx(0, u.i); u.i += 4;
-        *(u32 *)u.i = __lwbrx(0, u.i); u.i += 4;
-        *(u32 *)u.i = __lwbrx(0, u.i); u.i += 4;
-        *(u32 *)u.i = __lwbrx(0, u.i); u.i += 4;
+        *(u32 *)u.i = __lwbrx(zero, u.i); u.i += 4;
+        *(u32 *)u.i = __lwbrx(zero, u.i); u.i += 4;
+        *(u32 *)u.i = __lwbrx(zero, u.i); u.i += 4;
+        *(u32 *)u.i = __lwbrx(zero, u.i); u.i += 4;
+        *(u32 *)u.i = __lwbrx(zero, u.i); u.i += 4;
+        *(u32 *)u.i = __lwbrx(zero, u.i); u.i += 4;
+        *(u32 *)u.i = __lwbrx(zero, u.i); u.i += 4;
+        *(u32 *)u.i = __lwbrx(zero, u.i); u.i += 4;
     }
-    count %= 8;
+    count &= 7;
     while (count--) {
-        *(u32 *)u.i = __lwbrx(0, u.i); u.i += 4;
+        *(u32 *)u.i = __lwbrx(zero, u.i); u.i += 4;
     }
 }
 #pragma scheduling on
@@ -3040,16 +3041,12 @@ u32 fn_8011A8FC(void *arg0, s32 arg1, s32 arg2, void *arg3, u32 arg4) {
             dvdStreamCancel(arg0);
             en = OSDisableInterrupts();
             {
-                volatile DvdStream *locked = stream;
-                u32 start = locked->bufferStart;
-                u32 capacity;
-                locked->readOffset = seek;
-                capacity = locked->capacity;
-                locked->consumerOffset = seek;
-                locked->freeSpace = capacity;
-                locked->writePtr = start;
-                locked->consumerPtr = start;
-                locked->fill = 0;
+                ((volatile DvdStream *)stream)->readOffset = seek;
+                stream->consumerOffset = seek;
+                stream->freeSpace = ((volatile DvdStream *)stream)->capacity;
+                stream->fill = 0;
+                stream->consumerPtr = stream->bufferStart;
+                stream->writePtr = stream->bufferStart;
             }
             OSRestoreInterrupts(en);
         }
@@ -3482,8 +3479,6 @@ outer_test:
 #pragma push
 #pragma opt_dead_assignments off
 s32 fn_8011B2AC(s32 size, u32 channels, s32 flags, s32 arg3, s32 arg4, s32 output, u32 *input, u32 bands, f32 gain_in, s32 arg8) {
-int __repair_literal;
-
   f32 gain;
     f32 buffer[4096];
     f32 factors[26];
@@ -3499,9 +3494,7 @@ int __repair_literal;
     bits.count = 0;
     bits.value = 0;
     if (mode) {
-__repair_literal = 2;
-
-        if (bits.count < __repair_literal) {
+        if (bits.count < 2) {
             bits.value = *bits.next >> (2 - bits.count);
             bits.count += 30;
             bits.next++;
@@ -5495,11 +5488,6 @@ typedef struct { u32 old; u32 cur; } Idx8011FC2C;
 void fn_8011FE20(u32 **arg0, u32 arg1) {
     void *newBuffer;
     void *newSizes;
-    u32 rounded;
-    u32 base;
-    u32 extra;
-    u32 baseRem;
-    u32 rem;
     if (lbl_80559950 == gAxfxBufferCount) {
         newBuffer = axfxAllocBlock(lbl_80559950 << 4);
         newSizes = (u8 *)newBuffer + (lbl_80559950 << 3);
@@ -5512,14 +5500,9 @@ void fn_8011FE20(u32 **arg0, u32 arg1) {
         gAxfxBufferPtrs = (void **)newBuffer;
         gAxfxBufferSizes = (u32 *)newSizes;
     }
-    base = (u32)gAxfxPendingSize;
-    rounded = arg1 + 0x1F;
-    baseRem = (base >> 5) & 0x1F;
-    rem = (rounded >> 5) & 0x1F;
-    extra = (baseRem + 0x21 - rem) & 0x1F;
-    arg1 = rounded & ~0x1F;
-    arg1 += extra << 5;
-    gAxfxPendingSize = (void *)(base + arg1);
+    arg1 = (arg1 + 0x1F) & ~0x1F;
+    arg1 += (((((u32)gAxfxPendingSize / 32) % 32) + 33 - ((arg1 / 32) % 32)) % 32) * 32;
+    gAxfxPendingSize = (void *)((u32)gAxfxPendingSize + arg1);
     gAxfxBufferSizes[gAxfxBufferCount] = arg1;
     gAxfxBufferPtrs[gAxfxBufferCount++] = arg0;
 }
@@ -7266,7 +7249,10 @@ void fftSplitFlatLoops(s32 length, void *data, s32 twiddleOffset, void *twiddleB
     }
 }
 
-#pragma scheduling off
+#pragma push
+#pragma scheduling on
+#pragma opt_dead_code on
+#pragma use_lmw_stmw off
 void fftApplyTwiddles(s32 arg0, volatile f32 *input, f32 *arg2)
 {
   f32 *arg1 = (f32 *) input;
@@ -8683,25 +8669,31 @@ void fn_80125664(void *outp, void *stridep, void *inp, void *quantp) {
             s32 e0 = v0 + v4;
             s32 e1 = v0 - v4;
             s32 e2 = v2 + v6;
-            s32 e3 = (((v2 - v6) * 0xB50) >> 11) - e2;
+            s32 e3 = ((v2 - v6) * 0xB50) >> 11;
             s32 f0 = e0 + e2;
             s32 f1 = e0 - e2;
-            s32 f2 = e1 + e3;
-            s32 f3 = e1 - e3;
-            s32 v1 = (in[8] * quant[8]) >> 11;
-            s32 v3 = (in[24] * quant[24]) >> 11;
-            s32 v5 = (in[40] * quant[40]) >> 11;
-            s32 v7 = (in[56] * quant[56]) >> 11;
-            s32 o0 = v5 - v3;
-            s32 o1 = v5 + v3;
-            s32 o2 = v1 - v7;
-            s32 o3 = v1 + v7;
-            s32 g0 = o3 + o1;
-            s32 g1 = o3 - o1;
-            s32 h0 = ((o0 + o2) * 0xEC8) >> 11;
-            s32 h1 = h0 + ((o0 * -0x14E8) >> 11);
-            s32 h2 = (g1 * 0xB50) >> 11;
-            s32 h3 = ((o2 * 0x8A9) >> 11) - h0;
+            s32 f2, f3;
+            s32 v1, v3, v5, v7;
+            s32 o0, o1, o2, o3;
+            s32 g0, g1;
+            s32 h0, h1, h2, h3;
+            e3 -= e2;
+            f2 = e1 + e3;
+            f3 = e1 - e3;
+            v1 = (in[8] * quant[8]) >> 11;
+            v3 = (in[24] * quant[24]) >> 11;
+            v5 = (in[40] * quant[40]) >> 11;
+            v7 = (in[56] * quant[56]) >> 11;
+            o0 = v5 - v3;
+            o1 = v5 + v3;
+            o2 = v1 - v7;
+            o3 = v1 + v7;
+            g0 = o3 + o1;
+            g1 = o3 - o1;
+            h0 = ((o0 + o2) * 0xEC8) >> 11;
+            h1 = h0 + ((o0 * -0x14E8) >> 11);
+            h2 = (g1 * 0xB50) >> 11;
+            h3 = ((o2 * 0x8A9) >> 11) - h0;
             h1 -= g0;
             h2 -= h1;
             h3 += h2;
