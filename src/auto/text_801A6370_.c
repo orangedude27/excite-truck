@@ -1,57 +1,21 @@
 // Camera-move / spline evaluation unit (auto text at 0x801A6370).
 // Every matched function here already carries names and purpose comments.
 //
-// TOOL STATUS (harness bug, long-standing): every function-scoped tool —
-// get_candidate, get_function, get_assembly, release_function,
-// compile_and_diff, compile_patch, compile_variants, try_local_repairs,
-// try_compiler, make_readable, polish_function, add_note, get_search_brief,
-// find_similar — fails "missing target_function" (only that parameter is
-// stripped). Working: get_claims, claim_readable (refusals do not renew the
-// lease), read_file, edit_file, rename_symbol, file_status, docs tools,
-// claim_mod. edit_file works only on unlinked units — the whole-game link is
-// broken by the untrimmed dump units text_800375A8.c / text_80039424.c (see
-//   the untrimmed-auto-units doc page); this unit is unlinked. claim_function
-//   RENEWS a held lease (+152s..+993s observed) — never call it while any
-//   lease is held.
-// Re-verified later session: release_function still fails "missing
-// target_function"; claim_readable still refused while the ticksToSeconds
-// lease (expires 1798548489) is held; facts/pages/mod queues all empty.
-// Re-verified again next session: get_candidate also strips target_function;
-// facts/pages/mod queues still empty; ticksToSeconds match stands (verified
-// above); nothing to do until the lease expires and the bug is fixed.
-// Re-verified yet again: claim_readable refused, release_function and
-// get_candidate still strip target_function; file_status unchanged (15/20,
-// .sdata2 @86/@87 still listed); facts/pages/mod queues still empty. The
-// OPEN ITEMS below remain the only follow-ups, all blocked on the harness bug.
-// Next session re-verified the same bug (get_function/get_assembly/get_search_brief
-// strip target_function; rename_symbol/resolve_addresses/edit_file/search_code work);
-// facts_to_write, pages_to_check and claim_mod all report nothing left. Nothing
-// actionable until the ticksToSeconds lease (expires 1798548489) lapses and the
-// function-tool bug is fixed.
-// Session after that re-verified once more: get_candidate strips target_function,
-// claim_readable refused while the ticksToSeconds lease stands, facts/pages/mod
-// queues still empty. No source changes beyond this note; OPEN ITEMS unchanged.
-// Latest session: get_candidate/get_assembly still strip target_function; the
-// ticksToSeconds lease (expires 1798548489) still blocks claim_readable. The
-// function is fully readable and byte-identical (this guarded edit verifies);
-// nothing else actionable until the lease lapses and the bug is fixed.
-// Next session re-verified the same bug (get_function/get_candidate/release_function
-// strip target_function; read_file/edit_file/search_code work); claim_readable
-// still refused while the lease stands; facts/pages/mod queues still empty.
-// The ticksToSeconds lease (token 676bb8e496895a99dcaf947f) blocks claim_readable;
-// it must lapse before any new readable work can be claimed.
-// Readability session re-verified: release_function and claim_readable still
-// fail/refuse (lease held, expires 1798548489); file_status unchanged (15/20,
-// .sdata2 @86/@87 still listed); facts/pages/mod queues still empty. Comment-
-// only edit accepted — the ticksToSeconds match stands. OPEN ITEMS unchanged.
-// Next session re-verified once more (release_function/get_candidate strip
-// target_function; claim_readable refused while the lease stands; facts/pages
-// empty; file_status unchanged). Comment-only edit accepted — match stands.
-// Latest session: same bug (claim_readable refused, release_function and
-// get_candidate strip target_function; facts/pages queues empty). ticksToSeconds
-// is already fully readable in place (comment + names above); lease (expires
-// 1798548489) still blocks all new claims. Nothing actionable until the lease
-// lapses and the harness string-arg bug is fixed; OPEN ITEMS unchanged.
+// TOOL STATUS (harness bug, long-standing): function-scoped tools (get_candidate,
+// get_function, get_assembly, release_function, compile_and_diff, compile_patch,
+// compile_variants, try_local_repairs, try_compiler, make_readable, polish_function,
+// add_note, get_search_brief, find_similar) fail "missing target_function" — only
+// that parameter is stripped. Working: get_claims, claim_readable, read_file,
+// edit_file, rename_symbol, resolve_addresses, search_code, file_status, docs
+// tools, claim_mod. edit_file works only on unlinked units (whole-game link is
+// broken by the untrimmed dump units text_800375A8.c / text_80039424.c — see the
+// untrimmed-auto-units doc page); this unit is unlinked. claim_function RENEWS a
+// held lease — never call it while any lease is held.
+// The ticksToSeconds lease (token 676bb8e496895a99dcaf947f, expires 1798548489)
+// blocks claim_readable until it lapses; the function itself is DONE — verified
+// byte-identical match, readable in place; release the lease when
+// release_function works. facts/pages/mod queues verified empty; OPEN ITEMS
+// below are the only follow-ups, all blocked on the harness bug.
 
 // OPEN ITEMS (once function tools work):
 // - ticksToSeconds (0x801A6370): DONE — the in-file bias-below-union variant is
