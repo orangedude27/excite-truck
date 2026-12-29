@@ -398,7 +398,7 @@ extern "C" s32 decodeEncodedRecord(void *source, s32 recordIndex, void *out, s32
 #pragma use_lmw_stmw on
 extern "C" void fixBasisHandedness(void *);
 extern "C" s32 decodeEncodedRecord(void *, s32, void *, s32);
-__declspec(section ".sdata") extern const char lbl_8055B280[];
+__declspec(section ".sdata") extern const char gBasisXKey[];
 __declspec(section ".sdata") extern const char lbl_8055B288[];
 __declspec(section ".sdata") extern const char lbl_8055B290[];
 __declspec(section ".sdata") extern const char lbl_8055B298[];
@@ -406,7 +406,7 @@ extern "C" s32 decodeEncodedRecord(void *, s32, void *, s32);
 extern "C" void fixBasisHandedness(void *);
 extern s32 decodeEncodedRecord(void *, s32, void *, s32);
 extern void fixBasisHandedness(void *);
-__declspec(section ".sdata") extern const char lbl_8055B280[], lbl_8055B288[], lbl_8055B290[], lbl_8055B298[];
+__declspec(section ".sdata") extern const char gBasisXKey[], lbl_8055B288[], lbl_8055B290[], lbl_8055B298[];
 #pragma push
 #pragma use_lmw_stmw off
 #pragma opt_lifetimes off
@@ -439,7 +439,7 @@ extern "C" s32 loadFrameFromRecord(void *arg0, void *arg1, s32 arg2)
   else
   {
     f32 *o = (f32 *) arg0;
-    const F7B10Vec &a = obj->getVec(lbl_8055B280);
+    const F7B10Vec &a = obj->getVec(gBasisXKey);
     o[0] = a.x;
     o[1] = a.y;
     o[2] = a.z;
