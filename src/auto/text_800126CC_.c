@@ -288,7 +288,7 @@ extern int findEventIdByName(void);
 extern float lbl_8056035C;
 extern char strEveFieldLeague[];
 extern char strEveFieldTrack[];
-extern char lbl_80558B14[];
+extern char strEveFieldName2[];
 extern char lbl_80558B1C[4];
 extern char lbl_80558B24[];
 extern char lbl_80558B30[];
@@ -301,7 +301,7 @@ extern char lbl_80558B60[];
 extern int sprintf(char *, char *, ...);
 extern char strEveFieldLeague[4];
 extern char strEveFieldTrack[4];
-extern char lbl_80558B14[4];
+extern char strEveFieldName2[4];
 extern char lbl_80558B24[4];
 extern char lbl_80558B30[4];
 extern char lbl_80558B38[4];
@@ -380,9 +380,9 @@ void fillEveRecord(void *arg0, int arg1, void *arg2, void *arg3)
 
   *((int *) (obj + 0x6C)) = 1;
   *((int *) (obj + 0x68)) = 1;
-  if (((int (*)(void *, char *)) (*((void **) (((char *) (*((void **) a2))) + 0xC))))(a2, lbl_80558B14) != 0)
+  if (((int (*)(void *, char *)) (*((void **) (((char *) (*((void **) a2))) + 0xC))))(a2, strEveFieldName2) != 0)
   {
-    s = ((char *(*)(void *, char *)) (*((void **) (((char *) (*((void **) a2))) + 0x14))))(a2, lbl_80558B14);
+    s = ((char *(*)(void *, char *)) (*((void **) (((char *) (*((void **) a2))) + 0x14))))(a2, strEveFieldName2);
   }
   else
   {
