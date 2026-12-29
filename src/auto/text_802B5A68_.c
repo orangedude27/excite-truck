@@ -285,7 +285,8 @@ typedef struct {
     char str1[32];
     char str2[32];
     s32 unk54[5];
-} Struct804BFF80;
+} DebugViewerInputState;
+typedef DebugViewerInputState Struct804BFF80; /* temporary alias during rename */
 extern s32 gDebugInputState[26];
 extern void fn_802B83CC(void);
 extern s32 redrawBrushPreview(s32);
