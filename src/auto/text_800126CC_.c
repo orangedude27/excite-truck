@@ -287,7 +287,7 @@ extern void assertEveFieldAbsent(char *fieldName, void *fieldChecker, char *owne
 extern int findEventIdByName(void);
 extern float lbl_8056035C;
 extern char strEveFieldLeague[];
-extern char lbl_80558B0C[];
+extern char strEveFieldTrack[];
 extern char lbl_80558B14[];
 extern char lbl_80558B1C[4];
 extern char lbl_80558B24[];
@@ -300,7 +300,7 @@ extern char lbl_80558B58[];
 extern char lbl_80558B60[];
 extern int sprintf(char *, char *, ...);
 extern char strEveFieldLeague[4];
-extern char lbl_80558B0C[4];
+extern char strEveFieldTrack[4];
 extern char lbl_80558B14[4];
 extern char lbl_80558B24[4];
 extern char lbl_80558B30[4];
@@ -352,7 +352,7 @@ void fillEveRecord(void *arg0, int arg1, void *arg2, void *arg3)
     i = 0;
   }
   *((int *) (((char *) arg0) + 4)) = i;
-  s = ((char *(*)(void *, char *)) (*((void **) (((char *) (*((void **) a2))) + 0x14))))(a2, lbl_80558B0C);
+  s = ((char *(*)(void *, char *)) (*((void **) (((char *) (*((void **) a2))) + 0x14))))(a2, strEveFieldTrack);
   d = obj + 8;
   n = 0x20;
   goto copy_body;
