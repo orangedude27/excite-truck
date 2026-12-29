@@ -1524,7 +1524,6 @@ void updateRainDepthRange(void *rain) {
     f32 halfFov;
     f32 nearPlane;
     f32 farPlane;
-    f32 diff;
     f32 sum;
     f32 tanHalfFov;
     f32 b;
