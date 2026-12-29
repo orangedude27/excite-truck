@@ -105,7 +105,6 @@ extern void freeRingAllocBlock(int);
  * constructor installs at +0 and the state its state()/start()/update() methods step
  * through (0 unset, 1 ready, 2 running, 3 finished - see enum TimedEffectState). */
 typedef struct { char *typeInfo; int state; } AseElementHeader;
-typedef AseElementHeader UnkStruct_801D701C; /* older generated name for the same header */
 /* One "SoundEffect_ASE" element (vtable soundEffectASEVtable): a timed cue whose
  * update() drives the Sound object held at +0x30 -- it waits "delay" frames from
  * startTime, plays for "length" frames, then finishes. */
