@@ -745,8 +745,6 @@ s32 buildCoursePathGraph(s32 unused) {
     return ptr;
 }
 
-/* Pool-element initializer for the A manager: clear a newly allocated element's
- * first (in-use/state) byte, matching the clear in the release callback releaseModelRecordElement. */
 /* Pool-element init callback: clear a new model record's first (in-use/state) byte, pairing with releaseModelRecordElement. */ void initModelRecordElement(u8* element) { *element = 0; }
 
 /* Reset the object's byte flag and optionally free it. */
