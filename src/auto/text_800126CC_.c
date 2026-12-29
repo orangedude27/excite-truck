@@ -542,7 +542,7 @@ void fillEveRecord(void *arg0, int arg1, void *arg2, void *arg3)
 extern char strEveFieldName[4];
 extern char strEveFieldInclude[4];
 extern char strEveFieldEve[4];
-extern char lbl_80558B78[4];
+extern char strEveFieldMyoEve[4];
 extern int stricmp();
 extern int isResourceRegistered();
 extern int fieldMatchesCurrentMode();
@@ -573,7 +573,7 @@ extern "C" void initEveValueFields(int a0, int arg1) {
                     fillEveRecord(eveRecordTable + (int)eveCount * 0x84, (int)eveCount, obj, arg1);
                     eveCount = (void *)((int)eveCount + 1);
                 }
-            } else if (stricmp(obj->name(), lbl_80558B78) == 0) {
+            } else if (stricmp(obj->name(), strEveFieldMyoEve) == 0) {
                 if (myoEveCount >= 0x23)
                     Abend_Panic(evesValStrings + 0x4E4, myoEveCount - 1);
                 if (fieldMatchesCurrentMode(obj) != 0) {
