@@ -22,7 +22,7 @@ typedef struct {
     int storage[4];
 } GlobalList4;
 
-int lbl_804BFFE8[3] = {0};
+int sRenderRegistry_804BFFE8[3] = {0};
 static GlobalList16 sObj1 = {0};
 static int sDtorLink2[3] = {0};
 static GlobalList4 sObj2 = {0};
@@ -36,7 +36,7 @@ static GlobalList4 sObj2 = {0};
     sFlagWord_8055FA68 = 0xFFFF0000;
     sObj1.capacity = 16;
     sObj1.count = 0;
-    __register_global_object(&sObj1, destroyGlobalRenderEntryList, lbl_804BFFE8);
+    __register_global_object(&sObj1, destroyGlobalRenderEntryList, sRenderRegistry_804BFFE8);
 
     sObj2.data = sObj2.storage;
     sObj2.count = 0;

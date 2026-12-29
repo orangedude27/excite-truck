@@ -107,7 +107,7 @@ int RegisterTextureByName(int, int);
 void freeRecordManagerBuffer(void *);
 int fn_80128668(void *);
 void freeArrayWithCallback(int, void (*)(void));
-extern char lbl_804BFFE8[];
+extern char sRenderRegistry_804BFFE8[];
 extern int sRenderEntryCache[];
 extern char sXlteNameBuf;
 extern int sXlteTypeTag;
@@ -893,7 +893,7 @@ extern "C" void fn_802B9B68(void)
    entry list, resets both entry-list counts, frees the global object-grid pool ("gpobject"),
    clears the XLFanEmitter entry cache and shuts down the record manager. */
 void shutdownRenderSystem(void) {
-    /* The statics model the original's .bss block at lbl_804BFFE8: the entry-list header sits
+    /* The statics model the original's .bss block at sRenderRegistry_804BFFE8: the entry-list header sits
        at +0xC, the second list at +0x64 and the 0x10-byte cache at +0xA0 (the same buffer as
        sRenderEntryCache). */
     static int sRegistryHead[3];   /* +0x00: first three words of the block */
