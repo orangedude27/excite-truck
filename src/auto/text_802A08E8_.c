@@ -24,10 +24,10 @@ extern void fn_80128668(void*);
     return object;
 }
 
-// No-op callback registered by fn_802A086C via fn_8002F53C for the global at
+// No-op callback registered by initTrackEffectGlobals via fn_8002F53C for the global at
 // gTrackEffectTable (size 0x78, alignment 0x40); the object needs no cleanup, so it
 // just returns.
-/* No-op reset callback registered for the gTrackEffectTable global (size 0x78, alignment 0x40) by fn_802A086C via fn_8002F53C; the table needs no cleanup, so it just returns. */ void noopTrackEffectTableReset(void) {
+/* No-op reset callback registered for the gTrackEffectTable global (size 0x78, alignment 0x40) by initTrackEffectGlobals via fn_8002F53C; the table needs no cleanup, so it just returns. */ void noopTrackEffectTableReset(void) {
 }
 
 #pragma push
@@ -159,21 +159,21 @@ void drawChainLinkFence(void) {
     for (outer = 0; outer < 64; outer++) {
         ChainLinkRecord *record = &((ChainLinkRecord *)chainLinkRecords)[outer];
         if (record->count > 1) {
-            f32 v0 = (f32)record->type * 0.25f;
-            f32 uScale = (f32)(record->type * 6) + 1.0f;
+            f32 v0 = 0.25f * (f32)record->type;
+            f32 uScale = 1.0f + (f32)(record->type * 6);
             for (i = 0; i < record->count; i++) {
                 FenceVertex *v = &vertices[i * 2];
-                f64 u = ((f32)i / 5.0f) * uScale;
+                f32 t = (f32)i / 5.0f;
                 v[0].pos.x = record->pts[i].x;
                 v[0].pos.y = record->pts[i].y;
                 v[0].pos.z = record->pts[i].z;
-                v[0].u = u;
+                v[0].u = t * uScale;
                 v[0].v = v0;
                 v[0].color = 0xFFFFFFFF;
 
                 v[1].pos = v[0].pos;
                 v[1].color = 0xFFFFFFFF;
-                v[1].u = u;
+                v[1].u = v[0].u;
                 v[1].pos.y += 0.15f;
                 v[1].v = v0 + 0.25f;
 

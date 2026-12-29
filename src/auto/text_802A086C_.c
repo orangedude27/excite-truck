@@ -21,7 +21,7 @@ __declspec(section ".sdata") extern int lbl_8055F810;
 #pragma scheduling 603
 #pragma opt_propagation off
 #pragma opt_common_subs off
-void fn_802A086C(void) {
+void initTrackEffectGlobals(void) {
     fn_8000D838(&lbl_8055F810);
     fn_8002F53C(gTrackEffectTable, &noopTrackEffectTableReset, 0, 0x78, 0x40);
     sTrackEffectBuffer.data = sTrackEffectBuffer.inlineBuffer;
