@@ -21,4 +21,4 @@ Excite Truck shades the track with the Wii's GX two-color-channel pipeline: `GX_
 
 [GXResetSceneLightsPipeline](../src/game/gx.c "[[GXResetSceneLightsPipeline]]") is the pipeline's reset callback: it drops back to one unlit colour channel (`GXSetNumChans(1)`, `GX_COLOR1` disabled, no light mask) and clears the TEV swap selectors, so a scene without lights renders unlit.
 
-The game-side deferred light state (position, colour, distance attenuation, channel material/ambient colours) is re-applied per frame from the scene struct in [fn\_802D0EEC](../src/game/gx.c "[[fn_802D0EEC]]") when the light's `enabled` flag is set.
+The game-side deferred light state (position, colour, distance attenuation, channel material/ambient colours) is re-applied per frame from the scene struct in [gxSyncRenderState](../src/game/gx.c "[[gxSyncRenderState]]") when the light's `enabled` flag is set.

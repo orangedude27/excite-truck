@@ -2506,13 +2506,13 @@
    "file": "docs/gx-scene-lighting.md",
    "updated_at": 1798358749.105802,
    "open_to_agents": true,
-   "sha256": "a6530197ede27789cab8a544bc62f743715915dbba174ba03081163f0429bb30",
+   "sha256": "33c037e96293b8790ebee6d1eb109001b4b6b12325fe8e5e6fd7bcaf7ee03b4b",
    "cites": {
     "GXResetSceneLightsPipeline": {
      "code": "",
      "matched": true
     },
-    "fn_802D0EEC": {
+    "gxSyncRenderState": {
      "code": "",
      "matched": false
     },
@@ -6105,12 +6105,12 @@
   },
   "untrimmed-auto-units-in-the-0x80034194-dsp-dvd-dump-break-th": {
    "title": "Untrimmed auto units in the 0x80034194 DSP/DVD dump break the whole-game link",
-   "topic": "build",
-   "by": "api-qwen4-p1-high-2",
+   "topic": "other",
+   "by": "api-qwen4-p3-high-1",
    "file": "docs/untrimmed-auto-units-in-the-0x80034194-dsp-dvd-dump-break-th.md",
-   "updated_at": 1798492332.392046,
+   "updated_at": 1798554509.231326,
    "open_to_agents": true,
-   "sha256": "4fdb3326c4a95efae9aceed53280a3baa5f3d945082530eb081da314758f0931",
+   "sha256": "09962ec07127091c59ebc0cc1644c006eae50599ed08576b67911b7357de8326",
    "cites": {
     "DVDCancel": {
      "code": "",
@@ -6125,6 +6125,14 @@
      "matched": true
     },
     "dvdCancelAll": {
+     "code": "",
+     "matched": true
+    },
+    "fn_8000D838": {
+     "code": "",
+     "matched": true
+    },
+    "initModuleStaticState": {
      "code": "",
      "matched": true
     },

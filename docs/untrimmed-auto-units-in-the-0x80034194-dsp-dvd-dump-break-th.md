@@ -1,6 +1,6 @@
 # Untrimmed auto units in the 0x80034194 DSP/DVD dump break the whole-game link
 
-# Two linked auto units carry a whole dump
+# Untrimmed auto units in the 0x80034194 DSP/DVD dump break the whole-game link
 
 `src/auto/text_800375A8.c` and `src/auto/text_80039424.c` are linked units whose ranges are
 `0x800375A8-0x8003773C` (1 function, [onDiscHeaderReadComplete](../src/auto/text_800375A8.c "[[onDiscHeaderReadComplete]]")) and
@@ -106,3 +106,18 @@ link-blocked** — it renamed `lbl_80561130`→`sConstFloat63`, `lbl_80327EE0`�
 item 3) are still available on linked files; structural edits (duplicate declarations,
 types into headers) still need the trim. The stripping bug re-confirmed live on
 `get_function`, `get_candidate` and `get_search_brief` the same session.
+
+Re-confirmation (latest session): `claim_readable` served TIDY-A-FILE
+`main/auto/text_80171648_` (`src/auto/text_80171648_.c`, 44 lines, single ctor
+[initModuleStaticState](../src/auto/text_80171648_.c "[[initModuleStaticState]]")). Its `tidy_file` mechanical dedup of the thrice-repeated extern
+block and a manual `edit_file` dedup were both REJECTED/undone with the same
+`multiply-defined ... in text_80039424.o` errors — re-confirms that no linked-file edit of
+any kind lands while the dump duplicates exist. The stripping bug is still live
+(`get_function` → missing target_function). `rename_symbol` worked again: renamed
+`lbl_8055E368`→`sModuleDtorRecord_8055E368`, `lbl_8055E370`→`sModuleState_8055E370`,
+`lbl_80430358`→`sModuleParams_80430358` (sibling-ctor-unit naming convention), every match
+preserved. The TIDY claim was left held to expire naturally; the duplicate-extern dedup
+remains for a post-trim session.
+
+Facts about it:
+- fact 10 (matched c, not reviewed): rename_symbol refuses any rename that would rebuild more than 50 units, so the runtime static-destructor registrar [fn\_8000D838](../src/auto/text_8000D838.c "[[fn_8000D838]]") (tags a record 0x31 and pushes it onto the global dtor chain, called from ~100 .ctors thunks) cannot get a descriptive global name; its collision check also counts the per-file #define aliases (registerStaticDtorRecord, pushStaticDtorRecord, chainStaticDtorRecord), so those names are taken too.

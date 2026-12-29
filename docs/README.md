@@ -94,10 +94,6 @@ Written in decompdecomp from the decompiled code. Written pages can be edited he
 - [The track.sol (SOLB) collision resource: header, byte-swap, solid records and quadtree](the-track-sol-solb-collision-resource-header-byte-swap-solid.md)
 - [Value files (.val) and value tables](value-files-val-and-value-tables.md)
 
-## How it was built
-
-- [Untrimmed auto units in the 0x80034194 DSP/DVD dump break the whole-game link](untrimmed-auto-units-in-the-0x80034194-dsp-dvd-dump-break-th.md)
-
 ## Everything else
 
 - [Action sequences: actseq.val and the \*\_ASE elements](action-sequences-actseq-val-and-the-ase-elements.md)
@@ -131,6 +127,7 @@ Written in decompdecomp from the decompiled code. Written pages can be edited he
 - [Spotter phrase table](spotter-phrase-table.md)
 - [Tagged debug heap: ring block layout, allocation sources, free thunks and the MemStream cursor](tagged-debug-heap-free-thunks-rings-and-the-memstream-cursor.md)
 - [Unit .ctors initializers and the static-destructor chain](unit-ctors-initializers-and-the-static-destructor-chain.md)
+- [Untrimmed auto units in the 0x80034194 DSP/DVD dump break the whole-game link](untrimmed-auto-units-in-the-0x80034194-dsp-dvd-dump-break-th.md)
 - [Volume sector cache (VFiPFCACHE)](volume-sector-cache-vfipfcache.md)
 
 ## From the project's records
