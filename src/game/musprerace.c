@@ -31,7 +31,7 @@ typedef double f64;
 
 extern f32 getMusicVolumeSetting(void);
 extern void stopTrackMusic(void);
-extern void fn_8020C140(void);
+extern void reapplyPreRaceTrackVolumes(void);
 
 extern s32 lbl_8055EE3C;
 extern s8 lbl_8055EE40;
