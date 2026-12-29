@@ -59,7 +59,7 @@ extern float s_floatEpsilon;
 extern void loadWaterConfig(void);
 extern void buildWaterPools(void);
 extern void loadShallowWaterAreas(void);
-extern void fn_8029CBA0(void);
+extern void createWaterSplashEmitter(void);
 extern void checkWaterPoolSeparation(void);
 extern int isSplashSystemActive(void);
 extern int numShallowWaterAreas;
@@ -76,7 +76,7 @@ extern int isPointInViewVolumeNoStatus(void *);
     /* Reset per-frame water state, run water subsystem updates, and register the
        water callback if splashes or any pool/shallow-water entries are active. */
     lbl_8055F7FC = 0;
-    loadWaterConfig(); buildWaterPools(); loadShallowWaterAreas(); fn_8029CBA0(); checkWaterPoolSeparation();
+    loadWaterConfig(); buildWaterPools(); loadShallowWaterAreas(); createWaterSplashEmitter(); checkWaterPoolSeparation();
     if (isSplashSystemActive() == 0 && numWaterPools <= 0 && numShallowWaterAreas <= 0) return;
     registerCarCallback(waterSplashCallback);
 }
@@ -509,7 +509,7 @@ extern unsigned char lbl_8034968C[], lbl_80349698[];
 #pragma processor 750
 #pragma scheduling 603
 #pragma cplusplus on
-extern "C" void fn_8029CBA0(void) {
+extern "C" void createWaterSplashEmitter(void) {
     extern void **findParamObject(void *);
     struct Dummy {
         virtual void pad0(); virtual void pad1(); virtual void pad2(); virtual void pad3();
@@ -1235,7 +1235,6 @@ extern float lbl_8056462C, waterTenth, lbl_80564640, waterOne, lbl_80564694, lbl
 #pragma use_lmw_stmw off
 void fn_8029DDB8(void *arg0)
 {
-  short *new_var2;
   unsigned char *base = (unsigned char *) arg0;
   int rowPlus;
   int rowMinus;
@@ -1255,33 +1254,30 @@ void fn_8029DDB8(void *arg0)
   float amp;
   float waveSquared;
   float wave;
-  unsigned char *new_var;
   float center;
   float result;
   scale = waterTenth * (*((float *) (base + 0x20)));
   center = lbl_8056462C + scale;
   amp = ((float (*)(float, float)) readFrameTime)(scale, waterTenth);
-  y = 1;
+  x = 1;
   coeff = lbl_80564694 * (waterOne - (*((float *) (base + 0x1C))));
   amp = coeff * amp;
   waveSquared = amp * amp;
-  new_var = base;
   wave = lbl_80564640 - (lbl_80564698 * waveSquared);
-  while (y < ((*((int *) (new_var + 0x10))) - 1))
+  while (x < ((*((int *) (base + 0x10))) - 1))
   {
-    rowPlus = y + 1;
-    rowMinus = y - 1;
-    x = 1;
-    while (x < ((width = *((int *) (new_var + 0xC))) - 1))
+    rowPlus = x + 1;
+    rowMinus = x - 1;
+    y = 1;
+    while (y < ((width = *((int *) (base + 0xC))) - 1))
     {
-      index = x + (y * width);
-      indexPlus = x + (rowPlus * width);
-      indexMinus = x + (rowMinus * width);
-      new_var2 = *((short **) (new_var + 8));
-      dst = new_var2;
-      result = wave * ((float) (*((short **) (new_var + 4)))[index]);
-      cell = (*((short **) (new_var + 4))) + index;
-      neighbors = ((cell[1] + cell[-1]) + (*((short **) (new_var + 4)))[indexPlus]) + (*((short **) (new_var + 4)))[indexMinus];
+      index = y + (x * width);
+      indexPlus = y + (rowPlus * width);
+      indexMinus = y + (rowMinus * width);
+      dst = *((short **) (base + 8));
+      result = wave * ((float) (*((short **) (base + 4)))[index]);
+      cell = (*((short **) (base + 4))) + index;
+      neighbors = ((cell[1] + cell[-1]) + (*((short **) (base + 4)))[indexPlus]) + (*((short **) (base + 4)))[indexMinus];
       result = result + (waveSquared * ((float) neighbors));
       result = result - ((float) dst[index]);
       result = center * result;
@@ -1296,15 +1292,15 @@ void fn_8029DDB8(void *arg0)
         clamped = lowClamp;
       }
       dst[index] = (short) clamped;
-      ++x;
+      ++y;
     }
 
-    ++y;
+    ++x;
   }
 
-  dst = new_var2;
-  *((short **) (new_var + 8)) = (*((short **) (new_var + 4)));
-  *((short **) (new_var + 4)) = dst;
+  dst = *((short **) (base + 8));
+  *((short **) (base + 8)) = (*((short **) (base + 4)));
+  *((short **) (base + 4)) = dst;
 }
 #pragma pop
 
@@ -1314,7 +1310,7 @@ extern float s_floatEpsilon;
 extern void loadWaterConfig(void);
 extern void buildWaterPools(void);
 extern void loadShallowWaterAreas(void);
-extern void fn_8029CBA0(void);
+extern void createWaterSplashEmitter(void);
 extern void checkWaterPoolSeparation(void);
 extern int isSplashSystemActive(void);
 extern int numShallowWaterAreas;
@@ -1995,7 +1991,7 @@ extern float s_floatEpsilon;
 extern void loadWaterConfig(void);
 extern void buildWaterPools(void);
 extern void loadShallowWaterAreas(void);
-extern void fn_8029CBA0(void);
+extern void createWaterSplashEmitter(void);
 extern void checkWaterPoolSeparation(void);
 extern int isSplashSystemActive(void);
 extern int numShallowWaterAreas;
