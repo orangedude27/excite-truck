@@ -22,6 +22,11 @@
 // follow-ups, all blocked on the harness bug.
 
 // OPEN ITEMS (once function tools work):
+// - 2026-06-27 session: full-file QA done (all 1029 lines); matched functions all carry
+//   names/purpose comments, no other stale "VERIFIED" claims found. Lease on
+//   ticksToSeconds still blocked claim_readable at session end; header status corrected
+//   to match the judge (open/482). Share-knowledge proposal #4294968098 filed
+//   (edit_file guard pass is not a match verdict).
 // - ticksToSeconds (0x801A6370): NOT matched — the judge (list_functions / file_status)
 //   shows status open, best score 482, 0 remaining local repairs. The earlier "VERIFIED
 //   byte-identical" note was wrong (an edit_file guard pass is not a match verdict).
