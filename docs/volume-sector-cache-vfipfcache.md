@@ -42,6 +42,11 @@ and an owner id for pages claimed by a file (`pageOwner` at `volume+0x1644`).
 - [flushDirtyBlock](../src/auto/text_800A52A0.cpp "[[flushDirtyBlock]]") writes a dirty page back to disk (only the changed range,
   or the whole run when nothing is marked) and clears the dirty flags; a short
   transfer is error 0x11.
+- [VFiPFCACHE\_FreeFATPage](../src/auto/text_800A52A0.cpp "[[VFiPFCACHE_FreeFATPage]]") (0x800A8D80) clears a page and unlinks or relinks it
+  in the FAT list at `+0x1630`; the SDK's `VFiPFCACHE_FreeDataPage` (0x800A8E10,
+  kept under the dtk name `VFiPFCACHE_FreeFATPage_800A8E10` because the SDK name
+  was free only for the FAT one) is the same body working on the data list at
+  `+0x1634` — the two differ only in that list offset.
 - [VFiPFCACHE\_FlushAllCaches](../src/auto/text_800A52A0.cpp "[[VFiPFCACHE_FlushAllCaches]]") / [VFiPFCACHE\_FreeAllCaches](../src/auto/text_800A52A0.cpp "[[VFiPFCACHE_FreeAllCaches]]") flush and release
   a volume's whole cache.
 
@@ -50,6 +55,14 @@ and an owner id for pages claimed by a file (`pageOwner` at `volume+0x1644`).
 `readVolumeData` and `VFiPFCACHE_WriteData` (in `src/auto/text_800A485C.cpp`)
 are the byte-range entry points used by the file system: they pick the data-page
 list, acquire/claim the covering page and copy bytes through it.
+
+## Cluster lifecycle
+
+Before a FAT cluster freed by the file system is handed to a new file,
+[zeroFatClusterData](../src/auto/text_800AC4AC.cpp "[[zeroFatClusterData]]") claims a data cache page and, for each sector of the
+cluster, reads it through the page, memsets the page to zero and writes it back
+— wiping stale file data off disk. Cluster sectors are addressed as
+`VF_VOL_DATA_START(volume) + ((cluster - 2) << VF_VOL_CLUSTER_SHIFT(volume))`.
 
 ## Task entry cache
 

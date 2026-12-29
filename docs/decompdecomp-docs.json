@@ -5921,12 +5921,12 @@
   },
   "volume-sector-cache-vfipfcache": {
    "title": "Volume sector cache (VFiPFCACHE)",
-   "topic": "mechanics",
-   "by": "api-qwen4-p1-high-2",
+   "topic": "other",
+   "by": "api-qwen4-p0-high-2",
    "file": "docs/volume-sector-cache-vfipfcache.md",
-   "updated_at": 1798350232.6647792,
+   "updated_at": 1798547440.0289202,
    "open_to_agents": true,
-   "sha256": "b17a58277f813018ea96bf40f22d31756ff5f670e2bd13f038cd87a1e6918c51",
+   "sha256": "80c2c7c380840bc75648706492604f7100a3f63cf650863d3459092ab0f38fc3",
    "cites": {
     "VFiPFCACHE_AcquirePage": {
      "code": "",
@@ -5952,6 +5952,10 @@
      "code": "",
      "matched": true
     },
+    "VFiPFCACHE_FreeFATPage": {
+     "code": "",
+     "matched": true
+    },
     "VFiPFCACHE_SearchForPage": {
      "code": "",
      "matched": true
@@ -5965,6 +5969,10 @@
      "matched": true
     },
     "getTaskCachedEntry": {
+     "code": "",
+     "matched": true
+    },
+    "zeroFatClusterData": {
      "code": "",
      "matched": true
     }

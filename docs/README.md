@@ -69,7 +69,6 @@ Written in decompdecomp from the decompiled code. Written pages can be edited he
 - [Vehicle wave/tint draw: per-pass colored and pulsing vehicle draws](vehicle-wave-tint-draw-per-pass-colored-and-pulsing-vehicle.md)
 - [VF CP932 character-encoding codec](vf-cp932-character-encoding-codec.md)
 - [VF path splitting: drive prefix, tokens and wildcards](vf-path-splitting-drive-prefix-tokens-and-wildcards.md)
-- [Volume sector cache (VFiPFCACHE)](volume-sector-cache-vfipfcache.md)
 - [Wave animation draw entries: the mlist wave collection (addWaveDrawEntry / drawFlaggedWaveModels)](wave-animation-draw-entries-the-mlist-wave-collection-addwav.md)
 - [Weather particles: the snow emitter record, frustum setup and per-frame culling](weather-particles-the-snow-emitter-record-frustum-setup-and.md)
 - [Weather: the level weather state, rain/thunder sound machine and race-state floats](weather-the-level-weather-state-rain-thunder-sound-machine-a.md)
@@ -122,6 +121,7 @@ Written in decompdecomp from the decompiled code. Written pages can be edited he
 - [Spotter phrase table](spotter-phrase-table.md)
 - [Tagged debug heap: ring block layout, allocation sources, free thunks and the MemStream cursor](tagged-debug-heap-free-thunks-rings-and-the-memstream-cursor.md)
 - [Unit .ctors initializers and the static-destructor chain](unit-ctors-initializers-and-the-static-destructor-chain.md)
+- [Volume sector cache (VFiPFCACHE)](volume-sector-cache-vfipfcache.md)
 
 ## From the project's records
 
