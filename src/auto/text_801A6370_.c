@@ -12,11 +12,13 @@
 // docs page untrimmed-auto-units-in-the-0x80034194-dsp-dvd-dump-break-th); this
 // unit is unlinked. claim_function RENEWS a
 // held lease — never call it while any lease is held.
-// The ticksToSeconds lease (token 676bb8e496895a99dcaf947f, expires 1798548489)
-// blocks claim_readable until it lapses; the function itself is DONE — verified
-// byte-identical match, readable in place; release the lease when
-// release_function works. facts/pages/mod queues verified empty; OPEN ITEMS
-// below are the only follow-ups, all blocked on the harness bug.
+// The ticksToSeconds lease lapsed on its own; the current claim_readable claim
+// is offsetResourceVertices (0x801C27D8, token e9c09aee164fcf5d36c7638e) — its
+// comment/naming work is DONE via guard-verified edit_file in
+// src/auto/text_801C109C.cpp (WAVE_PUSH_SCALE constant + block comment); the
+// readable flag only flips via make_readable/polish_function, which stay broken.
+// facts/pages/mod queues verified empty; OPEN ITEMS below are the only
+// follow-ups, all blocked on the harness bug.
 
 // OPEN ITEMS (once function tools work):
 // - ticksToSeconds (0x801A6370): DONE — the in-file bias-below-union variant is
