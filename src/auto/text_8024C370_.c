@@ -622,15 +622,15 @@ int fn_8024CC54(void *out, void *arg1, int arg2)
 extern char lbl_80343FC4[];
 extern char lbl_80343FF0[];
 #pragma push
-#pragma pool_strings off
-#pragma readonly_strings off
+#pragma opt_propagation off
 int fn_8024CEF0(void) {
+    void *body;
+    void *title;
     if (((int (*)(void))isIdentSlotEmpty)() != 0)
         return 1;
-    return ((int (*)(void *, void *, int))showConfirmBox)(
-        (void *)"Create Profile",
-        (void *)"Do you really want overwrite this profile?",
-        0);
+    body = lbl_80343FC4;
+    title = lbl_80343FF0;
+    return ((int (*)(void *, void *, int))showConfirmBox)(title, body, 0);
 }
 #pragma pop
 /* "New profile" action: run the slot-select dialog with the overwrite prompt (fn_8024CEF0) and store the chosen slot in *selectedSlot (0 = cancelled). */ int pickNewProfileSlot(int *selectedSlot) {
