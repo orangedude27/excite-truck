@@ -7,7 +7,7 @@ extern unsigned char gCategoryMgrDtorLink[];
 extern unsigned char gCategoryMgr[];
 extern unsigned char sCategoryMgrDtorRecord;
 extern int sSoundTableSentinelA;
-extern int lbl_8055E53C;
+extern int sSoundTableSentinelB;
 extern void fn_8000D838(void *);
 extern void __register_global_object(void *, void *, void *);
 extern void __dt__Q36PSGame10SoundTable11CategoryMgrFv(void);
@@ -15,7 +15,7 @@ extern unsigned char gCategoryMgrDtorLink[];
 extern unsigned char gCategoryMgr[];
 extern unsigned char sCategoryMgrDtorRecord;
 extern int sSoundTableSentinelA;
-extern int lbl_8055E53C;
+extern int sSoundTableSentinelB;
 
 #pragma scheduling invalid_target
 /* Global constructor for PSGame::SoundTable::CategoryMgr: registers a static
@@ -25,7 +25,7 @@ extern int lbl_8055E53C;
 void constructCategoryMgr(void) {
     fn_8000D838(&sCategoryMgrDtorRecord);
     sSoundTableSentinelA = 0xFFFF0000;
-    lbl_8055E53C = 0xFFFF0000;
+    sSoundTableSentinelB = 0xFFFF0000;
     *(int *)(gCategoryMgr + 4) = 0x80;
     *(void **)gCategoryMgr = gCategoryMgr + 0x10;
     *(int *)(gCategoryMgr + 8) = 0;
