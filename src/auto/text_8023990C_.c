@@ -3,7 +3,7 @@
 
 #include <types.h>
 
-extern int gStateDtorRecord3;
+extern int sUnitStaticDtorRecord_8023990C_;
 extern unsigned int gStateWords3[];
 extern unsigned int gStateFlag3;
 extern int fn_8000D838(int *);
@@ -14,7 +14,7 @@ extern int fn_8000D838(int *);
 void initStaticStateBlock3(void) {
     int paramValue;
     unsigned int *parameterBase;
-    fn_8000D838(&gStateDtorRecord3);
+    fn_8000D838(&sUnitStaticDtorRecord_8023990C_);
     parameterBase = gStateWords3 + 1;
     gStateWords3[0] = 0;
     paramValue = 0x7B;
