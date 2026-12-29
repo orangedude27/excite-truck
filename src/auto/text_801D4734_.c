@@ -3208,18 +3208,18 @@ struct PhysPathAse {
     int state;             /* 0x40, enum TimedEffectState */
 };
 
-/* RealName: PhysPathActionSequenceEvent::Read
- * The "PhysPath_ASE" element's read method (vtable+0xC): take this cue's
+/* The "PhysPath_ASE" element's read method (vtable+0xC): take this cue's
  * parameters out of the action-sequence value table -- its "path" (the cue is
  * refused, with a diagnostic, when the table has none) and its "object" (the
  * name "*" when the table names none) into the two 20-byte name fields, the
  * "kill_bound" flag as the parsed value list readNumberedIntPairs builds, and its
  * "delay" in seconds as a tick count at 59.94 ticks per second -- then mark the
- * cue ready (state 1) and report what it was bound to. */
+ * cue ready (state 1) and report what it was bound to.  Returns 0 when the table
+ * has no "path", else 1. */
 #pragma push
 #pragma scheduling invalid_target
 #pragma cplusplus on
-/* Initializes a PhysPathAse element from an action-sequence value table: copies its "path"/"object" names, resolves "kill_bound" and converts "delay" seconds to ticks; returns 0 if "path" is missing, else 1. */ extern "C" int PhysPathAse_initFromTable(void *arg0, void *arg1) {
+extern "C" int PhysPathAse_initFromTable(void *arg0, void *arg1) {
     /* The action-sequence value table (actseq.val) an element reads itself
      * from; the two leading vtable entries are the destructor pair, so the
      * first method declared here sits at +0x8. */
