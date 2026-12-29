@@ -241,7 +241,7 @@ extern int setStringOption(int, int, char *);
 }
 #pragma pop
 extern float lbl_80562458;
-static inline void copy_recs_801A7A5C(Rec_801A7A5C *src, Rec_801A7A5C *dst, char *base) {
+static inline void copy_recs_801A7A5C(ControllerInputState *src, ControllerInputState *dst, char *base) {
     int i;
     float fa, fb;
     unsigned char ba, bb;
