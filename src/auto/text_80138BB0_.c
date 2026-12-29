@@ -7,7 +7,7 @@ extern unsigned int lbl_8055E0F0;
 extern unsigned int lbl_8055E0F4;
 #pragma scheduling 603
 #define STATIC_DTOR_LIST_END  0xFFFF0000 /* "not on the dtor list" marker */
-#define END_OF_TABLE_SENTINEL 0x7F000000 /* list/table terminator (1.7e38 read as a float) */
+#define END_OF_TABLE_SENTINEL 0x7F000000 /* list/table terminator (float 1.7e38) */
 /* .ctors initializer for this translation unit: registers its static-destructor
    record (lbl_8055E0E8) on the global dtor chain, then seeds the module's two
    state sentinels - STATIC_DTOR_LIST_END at lbl_8055E0F0 and END_OF_TABLE_SENTINEL
