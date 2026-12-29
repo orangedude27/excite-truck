@@ -197,7 +197,6 @@ extern f32 sCurrentGameTime;
 #pragma push
 #pragma small_data off
 /* Deactivate the named model entry: clear its active flag and deactivate/reset each record it owns (mirror of activateModelEntry). */ void deactivateModelEntry(const char *name) {
-    /* Deactivate the named object group: clear its active flag and reset each active instance's timer. */
     s32 recordIdx;
     u8 *entry;
     u8 *record;
