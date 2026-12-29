@@ -1568,7 +1568,7 @@ void MRModel_ReleaseModel(long);
     extern char lbl_8055B090;
     extern float lbl_80562E90;
     extern float lbl_80562E88;
-    extern float lbl_80562ECC;
+    extern float sGaugeRangeFraction;
     extern float lbl_80562ED0;
     extern float lbl_80562ED4;
     struct Property {
@@ -1591,11 +1591,11 @@ void MRModel_ReleaseModel(long);
                 (int)&lbl_8055B088, lbl_80562E90, lbl_80562E88);
     setupGaugeFromConfig((void *)(vehicle + 0x18C), (void *)chassisId,
                 *(int *)((char *)vehicle + 0x178), gaugeNames + 0x1F0,
-                *(int *)((char *)vehicle + 0x3C) + 0x4C, lbl_80562ECC, lbl_80562E88);
+                *(int *)((char *)vehicle + 0x3C) + 0x4C, sGaugeRangeFraction, lbl_80562E88);
     setupSlopeFromPoints((void *)(vehicle + 0x3D8), (void *)chassisId,
                 (int)(gaugeNames + 0x1FC),
                 *(int *)((char *)vehicle + 0x3C) + 0x4C,
-                lbl_80562ECC, lbl_80562E88);
+                sGaugeRangeFraction, lbl_80562E88);
     setupGaugeFromConfig((void *)(vehicle + 0x1E0), (void *)chassisId,
                 *(int *)((char *)vehicle + 0x178), gaugeNames + 0x20C,
                 *(int *)((char *)vehicle + 0x3C) + 0x34, lbl_80562E90, lbl_80562E88);
