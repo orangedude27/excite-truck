@@ -23,7 +23,7 @@ extern void fn_8000D838(void *record);
    const/volatile globals, pointer temporaries - all stay at 200. */
 void initPiQuarterDefault55F7A0(void) {
     registerStaticDtorRecord(&sStaticDtorRecord55F798);
-    s_piQuarter = 0.785398f; /* pi/4 from .sdata2 */
+    s_piQuarter = sPiQuarterConst; /* pi/4 from .sdata2 */
 }
 #pragma pop
 
