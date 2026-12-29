@@ -116,7 +116,7 @@ extern char sXLFanEmitterTextureNotFoundMsg[];
 extern int callWithCallback(void *, char *);
 extern int Abend_Panic(const char *, ...);
 extern void *lbl_8055FA78;
-extern void *lbl_8055FA80;
+extern void *gObjectGridPool;
 void destroyTreeShadowListPool(void *);
 void destroyRoadObjectPool(void *);
 void destroyRenderEntry(void *);
@@ -557,7 +557,7 @@ void fn_802B9108(short arg0) {
         for (fx = arg0 - 0x200; fx < 0x200; fx += denom) {
             for (fy = arg0 - 0x200; fy < 0x200; fy += denom) {
                 void *record = findGridCell((s16)fx, (s16)fy, arg0);
-                void *glist = lbl_8055FA80;
+                void *glist = gObjectGridPool;
                 s32 savedCount = ((s32 *)glist)[1];
                 s32 sz = frame.sz;
                 s32 d = sz * 2;
@@ -575,7 +575,7 @@ void fn_802B9108(short arg0) {
                             s32 flag = 0;
                             s32 gc;
                             void **arr;
-                            glist = lbl_8055FA80;
+                            glist = gObjectGridPool;
                             gc = ((s32 *)glist)[1];
                             arr = ((void ***)glist)[0];
                             ((s32 *)glist)[1] = gc + 1;
@@ -596,14 +596,14 @@ void fn_802B9108(short arg0) {
                     }
                     cellNode = cellNode->next;
                 }
-                glist = lbl_8055FA80;
+                glist = gObjectGridPool;
                 {
                     s32 gc = ((s32 *)glist)[1];
                     void **arr = ((void ***)glist)[0];
                     ((s32 *)glist)[1] = gc + 1;
                     arr[gc] = 0;
                 }
-                ((void **)record)[0] = (char *)((void ***)lbl_8055FA80)[0] + savedCount * 4;
+                ((void **)record)[0] = (char *)((void ***)gObjectGridPool)[0] + savedCount * 4;
             }
         }
     }
@@ -926,7 +926,7 @@ void shutdownRenderSystem(void) {
     }
     sEntryList.count = 0;
     sEntryList2.count = 0;
-    destroyRenderEntry(&lbl_8055FA80); /* global object-grid pool */
+    destroyRenderEntry(&gObjectGridPool); /* global object-grid pool */
     memset(sEntryCache, 0, 0x10);
     destroyRecordManager(&gRecordManager);
 }
@@ -1676,13 +1676,13 @@ void initTreeShadowListEntry(void *entry) {
 extern char lbl_8034AA00[];
 extern char lbl_8034AA10[];
 extern int lbl_8055CEF0;
-extern void *lbl_8055FA80;
+extern void *gObjectGridPool;
 extern int KERNEL_GetTimeMs(void *);
 extern void fn_802B9108(short);
 extern void shrinkRingBlock(void *, int);
 extern void qsortWrapper(void *, void *, int, int (**)(int **, int **));
 extern void Abend_Log(void *, ...);
-/* Build the global object-grid pool (lbl_8055FA80, "gpobject"): size it for
+/* Build the global object-grid pool (gObjectGridPool, "gpobject"): size it for
    4..64 cell grids over 1024 units, allocate the slot buffer, run fn_802B9108
    for each grid size to populate it, trim unused slots, sort the object list
    in sRenderEntryList, and warn if "XLEndAddObjects" took over 500 ms.
@@ -1714,10 +1714,10 @@ void initObjectGridPool(void) {
         ((int *)table)[1] = 0;
         ((void **)table)[3] = items;
     }
-    lbl_8055FA80 = table;
+    gObjectGridPool = table;
     for (listSize = 4; listSize <= 0x40; listSize *= 2)
         fn_802B9108(listSize);
-    table = lbl_8055FA80;
+    table = gObjectGridPool;
     if (((int *)table)[1] < ((int *)table)[2]) {
         n = ((int *)table)[2] - ((int *)table)[1];
         shrinkRingBlock(((void **)table)[3], n * 4);
