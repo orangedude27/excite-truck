@@ -1256,41 +1256,44 @@ extern char vtable_Obstacle_ASE[];
 }
 
 extern void removeFromSecondDispatchList(void *);
-void *destroyObstacleASE(void *arg0, int arg1) {
-    char *subObject;
-    void *table2;
-    void *table;
-    if (arg0 != 0) {
-        table = vtable_Obstacle_ASE;
-        table2 = (char *)table + 0x38;
-        *(void **)arg0 = table;
-        *(void **)((char *)arg0 + 4) = table2;
-        if (*(int *)((char *)arg0 + 8) != 0) {
-            *(int *)((char *)arg0 + 8) = 0;
-            subObject = (char *)arg0;
-            if (arg0 != 0) subObject += 4;
-            removeFromSecondDispatchList(subObject);
-            *(int *)((char *)arg0 + 0xC) = -1;
+/* Scalar deleting destructor for an Obstacle_ASE element: reinstall its vtables,
+   detach it from the second dispatch list when it is on one (+8), clear both
+   inline lists (+0x10/+0x70) and free the element when shouldFree > 0. */
+void *destroyObstacleASE(void *obstacle, int shouldFree) {
+    char *listNode;
+    void *dispatchVtable;
+    void *obstacleVtable;
+    if (obstacle != 0) {
+        obstacleVtable = vtable_Obstacle_ASE;
+        dispatchVtable = (char *)obstacleVtable + 0x38;
+        *(void **)obstacle = obstacleVtable;
+        *(void **)((char *)obstacle + 4) = dispatchVtable;
+        if (*(int *)((char *)obstacle + 8) != 0) {
+            *(int *)((char *)obstacle + 8) = 0;
+            listNode = (char *)obstacle;
+            if (obstacle != 0) listNode += 4;
+            removeFromSecondDispatchList(listNode);
+            *(int *)((char *)obstacle + 0xC) = -1;
         }
-        if ((unsigned int)arg0 + 0x70 != 0) {
-            if ((unsigned int)arg0 + 0x70 != 0) {
-                *(int *)((char *)arg0 + 0x70) = 0;
-                *(int *)((char *)arg0 + 0x74) = 0;
-                *(int *)((char *)arg0 + 0x78) = 0;
+        if ((unsigned int)obstacle + 0x70 != 0) {
+            if ((unsigned int)obstacle + 0x70 != 0) {
+                *(int *)((char *)obstacle + 0x70) = 0;
+                *(int *)((char *)obstacle + 0x74) = 0;
+                *(int *)((char *)obstacle + 0x78) = 0;
             }
         }
-        if ((unsigned int)arg0 + 0x10 != 0) {
-            if ((unsigned int)arg0 + 0x10 != 0) {
-                *(int *)((char *)arg0 + 0x10) = 0;
-                *(int *)((char *)arg0 + 0x14) = 0;
-                *(int *)((char *)arg0 + 0x18) = 0;
+        if ((unsigned int)obstacle + 0x10 != 0) {
+            if ((unsigned int)obstacle + 0x10 != 0) {
+                *(int *)((char *)obstacle + 0x10) = 0;
+                *(int *)((char *)obstacle + 0x14) = 0;
+                *(int *)((char *)obstacle + 0x18) = 0;
             }
         }
-        if (arg1 > 0) {
-            ((int (*)(void *))fn_80128668)(arg0);
+        if (shouldFree > 0) {
+            ((int (*)(void *))fn_80128668)(obstacle);
         }
     }
-    return arg0;
+    return obstacle;
 }
 
 #pragma push
