@@ -12,7 +12,7 @@ extern unsigned int lbl_8055E0F4;
    record (lbl_8055E0E8) on the global dtor chain, then seeds the module's two
    state sentinels - STATIC_DTOR_LIST_END at lbl_8055E0F0 and END_OF_TABLE_SENTINEL
    at lbl_8055E0F4 - and returns 0xFFFF0000, the value the caller set. */
-unsigned int initColorDefaults55E0E8(void) {
+unsigned int registerDtor_8055E0E8(void) {
     fn_8000D838(&lbl_8055E0E8);
     lbl_8055E0F4 = END_OF_TABLE_SENTINEL;
     lbl_8055E0F0 = STATIC_DTOR_LIST_END;
@@ -20,5 +20,5 @@ unsigned int initColorDefaults55E0E8(void) {
 }
 
 #pragma force_active on
-__declspec(section ".ctors") unsigned int (* const _ctor_fn_80138BB0_0)(void) = initColorDefaults55E0E8;
+__declspec(section ".ctors") unsigned int (* const _ctor_fn_80138BB0_0)(void) = registerDtor_8055E0E8;
 #pragma force_active reset
