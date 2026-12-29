@@ -87,7 +87,7 @@ extern void boundedSprintf(void*, ...);
   extern void beginUIFrame(void*);
   extern void finalizeRenderShutdown(void*);
   extern void initDefaultViewMatrix(void*);
-  extern void fn_800209A0(int, float);
+  extern void drawTipsOverlay(int, float);
 void loadTipsOverlayResources(void);
 void drawTipsLoadingText(int);
 struct cfg_t {
@@ -454,7 +454,7 @@ void tipsHideOverlay(void) {
 #pragma push
 #pragma processor 750
 #pragma scheduling on
-/* Build the tips/results overlay's camera view: a decal-track-crossing basis pulsed by the 50 s overlay timer, optionally blended toward the timed sTipsCameras entry, written to *viewMatrix (Mat33 at +0, Vec3 translation at +0x24); *outScale gets the overlay's scale factor. */ void buildTipsViewMatrix(void* viewMatrix, float* outScale) {
+void buildTipsViewMatrix(void* arg0, float* arg1) {
     float out1[2], out2[2];
     float mat[12];
     float var_f1;
@@ -496,18 +496,11 @@ void tipsHideOverlay(void) {
     temp_r0 = (temp_r3 - gTipsOverlayStartTimeMs) / 50000;
     temp_r0 = (temp_r3 - gTipsOverlayStartTimeMs) - temp_r0 * 50000;
     temp_f2 = (float)temp_r0 / lbl_805604BC * lbl_805604C0;
-    temp_f7 = lbl_805604C4 + (lbl_805604C8 * (-(float)cos(temp_f2) + lbl_805604B8));
-    temp_f5 = mat[9];
-    temp_f3 = mat[10];
-    temp_f4 = mat[7] * temp_f7;
-    temp_f6 = mat[6] * temp_f7;
-    temp_f1 = temp_f5 + temp_f6;
-    temp_f2 = mat[11] + (mat[8] * temp_f7);
-    mat[9] = temp_f1;
-    temp = temp_f3 + temp_f4;
-    mat[10] = temp;
-    mat[11] = temp_f2;
-    mat[10] = lbl_805604CC + queryGroundHeight(temp_f1, temp_f2, temp_f3, temp_f4, temp_f5, temp_f6, temp_f7);
+    temp_f7 = lbl_805604C4 + (lbl_805604C8 * (lbl_805604B8 + (-(float)cos(temp_f2))));
+    mat[9] += mat[6] * temp_f7;
+    mat[10] += mat[7] * temp_f7;
+    mat[11] += mat[8] * temp_f7;
+    mat[10] = lbl_805604CC + ((float (*)(float, float))queryGroundHeight)(mat[9], mat[11]);
     var_f1 = lbl_805604D0;
     if (lbl_8055D630 > 0) {
         temp_r28 = &sTipsCameras[lbl_8055D634 * 0x70];
@@ -516,7 +509,10 @@ void tipsHideOverlay(void) {
             lbl_8055D634 = (lbl_8055D634 + 1) % lbl_8055D630;
             lbl_8055D638 = KERNEL_GetTimeMs();
         }
-        var_f3 = lbl_805604B8 < ((var_f31 - lbl_805604B4) / (*(float*)&((char*)temp_r28)[0x68] - lbl_805604B4)) ? lbl_805604B8 : ((var_f31 - lbl_805604B4) / (*(float*)&((char*)temp_r28)[0x68] - lbl_805604B4));
+        {
+            float t = (var_f31 - lbl_805604B4) / (*(float*)&((char*)temp_r28)[0x68] - lbl_805604B4);
+            var_f3 = lbl_805604B8 < t ? lbl_805604B8 : t;
+        }
         var_f3 = var_f3 > lbl_805604B4 ? var_f3 : lbl_805604B4;
         var_f31 = lbl_805604B4 + var_f3 * lbl_805604B8;
         if (*(unsigned char*)&((char*)temp_r28)[0x6C] != 0) {
@@ -539,10 +535,10 @@ void tipsHideOverlay(void) {
     {
         typedef struct { float m[9]; } Mat33;
         typedef struct { float v[3]; } Vec3;
-        *(Mat33*)viewMatrix = *(Mat33*)mat;
-        *(Vec3*)((char*)viewMatrix + 0x24) = *(Vec3*)&mat[9];
+        *(Mat33*)arg0 = *(Mat33*)mat;
+        *(Vec3*)((char*)arg0 + 0x24) = *(Vec3*)&mat[9];
     }
-    *outScale = var_f1;
+    *arg1 = var_f1;
 }
 #pragma pop
 extern int Camera_SetViewMatrix(void*, int, float);
@@ -655,7 +651,7 @@ extern int lbl_802ED850[3];
 extern int lbl_80558DA0;
 #pragma processor 750
 #pragma ppc_psq_save off
-void fn_800209A0(int arg0, float arg1)
+void drawTipsOverlay(int arg0, float arg1)
 {
   int color2;
   int textId;
@@ -1012,7 +1008,7 @@ int updateResultsOverlay(void) {
     if (fade > 0) drawLoadbackPicture(fade);
     if (fade > 0) boxAlpha = lbl_805604B4; /* 0.0f */
     else boxAlpha = (float)getOverlayFadeValue() / ALPHA_TO_UNIT;
-    fn_800209A0(ALPHA_OPAQUE, boxAlpha);
+    drawTipsOverlay(ALPHA_OPAQUE, boxAlpha);
     if (isVolumeMenuOpen() == 0) {
         /* the two prompts are built once, the first time they are needed */
         if ((signed char)CONTINUE_MADE == 0) {
@@ -1141,7 +1137,7 @@ void hideTipsResultsOverlay(void) {
 /* Audio-DSP pending request case 1: redraw the loading/tips overlay (opaque white art, overlay message pass, then the "Tips:LOADING" text). */ void redrawTipsLoadingOverlay(void) {
     /* Audio-DSP case 1: redraw the loading/tips overlay — opaque white art, the overlay effect/message pass, then the "Tips:LOADING" text. */
     drawLoadbackPicture(0xFF);
-    fn_800209A0(0xFF, lbl_805604B4);
+    drawTipsOverlay(0xFF, lbl_805604B4);
     drawTipsLoadingText(-1);
 }
 
@@ -1263,7 +1259,7 @@ void updateTipsOverlayFade(void) {
             alpha = (int)roundedAlpha;
             if (alpha > 0) {
                 drawLoadbackPicture(alpha);
-                fn_800209A0(alpha, lbl_805604B4);
+                drawTipsOverlay(alpha, lbl_805604B4);
             }
         } else {
             gTipsZoomActive = 0;
