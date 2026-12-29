@@ -7149,7 +7149,7 @@ void wpadNoopStub_800678D8(void) {
 __declspec(section ".sdata") extern f64 lbl_80560CE8;
 __declspec(section ".sdata") extern f32 lbl_80560CD8;
 __declspec(section ".sdata") extern unsigned char sDpdFirstHalfDone[];
-__declspec(section ".sdata") extern unsigned char lbl_8055DC24[];
+__declspec(section ".sdata") extern unsigned char sDpdSecondHalfDone[];
 
 void fn_800678DC(s32 chan, u8 *data)
 {
@@ -7182,7 +7182,7 @@ void fn_800678DC(s32 chan, u8 *data)
     pCB = gWPADCBs[(u8)chan];
     cb = (CBView *)pCB;
     pBuf = (volatile u8 *)pCB->rxBufs[cb->rxBufIndex];
-    if (sDpdFirstHalfDone[chan] == 0 && lbl_8055DC24[chan] == 0) {
+    if (sDpdFirstHalfDone[chan] == 0 && sDpdSecondHalfDone[chan] == 0) {
         for (i = 0; i < RX_BUFFER_SIZE; i++) {
             pBuf[i] = 0;
         }
@@ -7249,10 +7249,10 @@ void fn_800678DC(s32 chan, u8 *data)
 
     irqState = OSDisableInterrupts();
     sDpdFirstHalfDone[chan] = 1;
-    if (sDpdFirstHalfDone[chan] != 0 && lbl_8055DC24[chan] != 0) {
+    if (sDpdFirstHalfDone[chan] != 0 && sDpdSecondHalfDone[chan] != 0) {
         pStatus->accZ -= cb->accZ0g;
         cb->rxBufIndex = (u8)((u32)__cntlzw(cb->rxBufIndex) >> 5);
-        lbl_8055DC24[chan] = 0;
+        sDpdSecondHalfDone[chan] = 0;
         sDpdFirstHalfDone[chan] = 0;
     }
     OSRestoreInterrupts(irqState);
@@ -7290,7 +7290,7 @@ void fn_80067ECC(s32 chan, u8 *data)
     pCB = gWPADCBs[(u8)chan];
     cb = (CBView *)pCB;
     pBuf = (volatile u8 *)pCB->rxBufs[cb->rxBufIndex];
-    if (sDpdFirstHalfDone[chan] == 0 && lbl_8055DC24[chan] == 0) {
+    if (sDpdFirstHalfDone[chan] == 0 && sDpdSecondHalfDone[chan] == 0) {
         for (i = 0; i < RX_BUFFER_SIZE; i++) {
             pBuf[i] = 0;
         }
@@ -7356,11 +7356,11 @@ void fn_80067ECC(s32 chan, u8 *data)
     pStatus->obj[3].traceId = 3;
 
     irqState = OSDisableInterrupts();
-    lbl_8055DC24[chan] = 1;
-    if (sDpdFirstHalfDone[chan] != 0 && lbl_8055DC24[chan] != 0) {
+    sDpdSecondHalfDone[chan] = 1;
+    if (sDpdFirstHalfDone[chan] != 0 && sDpdSecondHalfDone[chan] != 0) {
         pStatus->accZ -= cb->accZ0g;
         cb->rxBufIndex = (u8)((u32)__cntlzw(cb->rxBufIndex) >> 5);
-        lbl_8055DC24[chan] = 0;
+        sDpdSecondHalfDone[chan] = 0;
         sDpdFirstHalfDone[chan] = 0;
     }
     OSRestoreInterrupts(irqState);
