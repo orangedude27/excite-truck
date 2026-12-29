@@ -806,7 +806,7 @@ void queueViewBasisRecord(const float *basis) {
     scaledBasis[10] = basis[4] * value;
     scaledBasis[11] = basis[5] * value;
     } while (0);
-    StackAlloc_applyCurrent(StackAlloc_queueVec3(0x4C, scaledBasis, 4));
+    StackAlloc_applyCurrent(StackAlloc_queueVec3(0x4C /* record index 76 */, scaledBasis, 4));
 }
 
 /* Set the initialized flag of the global BoneHandleAlloc stack allocator. */
