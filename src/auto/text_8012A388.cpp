@@ -82,7 +82,7 @@ extern "C" const char sTocResFileName[];
 extern "C" void queueAndWaitForResourceSet(s32);
 extern "C" void initResTocManager(void);
 extern "C" s32 gTocLibObject;
-extern "C" const char lbl_8032AE60[];
+extern "C" const char sBadTocVersionMsg[];
 extern "C" const char lbl_8032A8E8[];
 extern "C" void releaseResource(void *);
 extern "C" s32 fn_80128668(void *);
@@ -731,7 +731,7 @@ suffixDone:
         b9 = toc[0x11]; toc[0x11] = toc[0x12]; toc[0x12] = b9;
         firstWord = *(u32 *)toc;
         if (firstWord != 0 || *(u32 *)(toc + 4) != 0x14)
-            Abend_Panic(lbl_8032AE60, firstWord, 0, *(u32 *)(toc + 4), 0x14);
+            Abend_Panic(sBadTocVersionMsg, firstWord, 0, *(u32 *)(toc + 4), 0x14);
         swapEntry = toc;
         swapEntry += 0x14; entryCount = 0;
         goto swap_test;
@@ -1561,7 +1561,7 @@ suffix_done_2:
                             b0=toc[0xC]; toc[0xC]=toc[0xF]; toc[0xF]=b0; b0=toc[0xD]; toc[0xD]=toc[0xE]; toc[0xE]=b0;
                             b0=toc[0x10]; toc[0x10]=toc[0x13]; toc[0x13]=b0; b0=toc[0x11]; toc[0x11]=toc[0x12]; toc[0x12]=b0;
                             u32 magic = *(u32 *)toc; if (magic != 0 || *(u32 *)(toc+4) != 0x14)
-                                Abend_Panic(lbl_8032AE60, magic, 0, *(u32 *)(toc+4), 0x14);
+                                Abend_Panic(sBadTocVersionMsg, magic, 0, *(u32 *)(toc+4), 0x14);
                             swapEntry = toc+0x14; entryCount=0; while (entryCount < *(u32 *)(toc+0xC)) { byteSwapResEntry(swapEntry); swapEntry += 0x44; ++entryCount; }
                         }
                         if (toc != 0) {
@@ -2440,7 +2440,7 @@ path_ready:
         swap9 = toc[0x11]; toc[0x11] = toc[0x12]; toc[0x12] = swap9;
         tocVersion = *(u32 *)toc;
         if (tocVersion != 0 || *(u32 *)(toc + 4) != RES_TOC_HEADER_SIZE)
-            Abend_Panic(lbl_8032AE60, tocVersion, 0, *(u32 *)(toc + 4), RES_TOC_HEADER_SIZE);
+            Abend_Panic(sBadTocVersionMsg, tocVersion, 0, *(u32 *)(toc + 4), RES_TOC_HEADER_SIZE);
 
         entry = toc + RES_TOC_HEADER_SIZE; entryIndex = 0;
         goto entry_test;
@@ -2789,7 +2789,7 @@ path_all_done:
         swapByte = bytes[0x10]; bytes[0x10] = bytes[0x13]; bytes[0x13] = swapByte;
         swapByte = bytes[0x11]; bytes[0x11] = bytes[0x12]; bytes[0x12] = swapByte;
         if (*(u32 *)bytes != 0 || *(u32 *)(bytes + 4) != 0x14)
-            Abend_Panic(lbl_8032AE60, *(u32 *)bytes, 0, *(u32 *)(bytes + 4), 0x14);
+            Abend_Panic(sBadTocVersionMsg, *(u32 *)bytes, 0, *(u32 *)(bytes + 4), 0x14);
         tocEntry = bytes + 0x14; entryIndex = 0;
         goto entries_test;
 entries_loop:
@@ -3218,7 +3218,7 @@ path_ready:
         swap9 = toc[0x11]; toc[0x11] = toc[0x12]; toc[0x12] = swap9;
         tocVersion = *(u32 *)toc;
         if (tocVersion != 0 || *(u32 *)(toc + 4) != RES_TOC_HEADER_SIZE)
-            Abend_Panic(lbl_8032AE60, tocVersion, 0, *(u32 *)(toc + 4), RES_TOC_HEADER_SIZE);
+            Abend_Panic(sBadTocVersionMsg, tocVersion, 0, *(u32 *)(toc + 4), RES_TOC_HEADER_SIZE);
 
         entry = toc + RES_TOC_HEADER_SIZE; entryIndex = 0;
         goto entry_test;
