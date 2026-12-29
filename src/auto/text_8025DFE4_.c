@@ -3,7 +3,7 @@
   
   #include <types.h>
   
-  extern void *lbl_8055F3B8;
+  extern void *sDtorRecord_8055F3B8;
   extern s32 lbl_8055F3C0;
   extern s32 lbl_80498ED0[];
   void fn_8000D838(void *);
@@ -14,7 +14,7 @@
 /* Static constructor (.ctors): give the record-display UI's descriptor state block its boot
  * defaults and register a destructor record so the subsystem tears it down at shutdown. */
 void initRecordUiState(void) {
-#define sInitNode   lbl_8055F3B8
+#define sInitNode   sDtorRecord_8055F3B8
 #define sStateBlock lbl_80498ED0
 #define sStateWord  lbl_8055F3C0
     s32 initValue;
