@@ -1,7 +1,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern void *gStateDtorRecord4;
+extern void *sUnitStaticDtorRecord_8023B590_;
 extern int gStateFlag4;
 extern int gStateWords4[];
 void fn_8000D838(void *);
@@ -13,7 +13,7 @@ void initStaticStateBlock4(void) {
     int *parameterBase;
 
     /* Initialize/reset this module's state and its parameter block. */
-    fn_8000D838(&gStateDtorRecord4);
+    fn_8000D838(&sUnitStaticDtorRecord_8023B590_);
     parameterBase = gStateWords4 + 1;
     gStateWords4[0] = 0;
     paramValue = 0x7B;
