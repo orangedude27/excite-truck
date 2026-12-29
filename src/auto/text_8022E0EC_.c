@@ -158,14 +158,6 @@ static char sLayoutCorruptErr[] = "Corrupt layout %s";
 #pragma opt_propagation off
 #pragma readonly_strings off
 #pragma pool_strings off
-/* Build the "autolyt"/"autoitem" LAYT layout for an inline '$'-tagged
- * description, used in place of loadLayout when the layout name is dollar
- * tagged: allocate the 0x68-byte header plus the 100-entry (0x13400-byte)
- * item table, fill the two fixed entries - the full-screen background image
- * and the title - then turn each 0x14-byte source record into items stacked
- * downward from y = 0x5A. A record is a name pointer at +0x00 followed by its
- * type at +0x04; the list ends at type 0x7B. Returns the layout block, whose
- * +0x64 points at the first entry. */
 /* One 0x14-byte record of an inline layout description: the label of a UI item
  * and the kind of item to build for it. The list is terminated by type 0x7B. */
 typedef struct LayoutSourceRecord {
