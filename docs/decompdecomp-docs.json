@@ -4014,9 +4014,9 @@
    "topic": "mechanics",
    "by": "api-qwen4-p3-high-1",
    "file": "docs/per-car-callbacks-the-per-frame-near-object-list-and-the-cal.md",
-   "updated_at": 1798551219.86971,
+   "updated_at": 1798551829.7625878,
    "open_to_agents": true,
-   "sha256": "78a3c3b8771aa23354c1363608ee64e0ee40f2c298e885514213eec2f316bad9",
+   "sha256": "bba10c61015504af729717cccdad7efd336de675d630fc08d5ed94eaf3ebec30",
    "cites": {
     "CompareCarDistanceRecords": {
      "code": "",
