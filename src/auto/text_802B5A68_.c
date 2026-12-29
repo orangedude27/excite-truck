@@ -138,18 +138,15 @@ u32 getDebugViewModeName(s32 mode) {
 
 extern void *gDebugEntryIndex;
 s32 getSelectedDebugEntry(void *arg0) {
-#pragma push
-#pragma opt_propagation off
-#pragma scheduling 604
+    s32 index;
+    u32 result;
+    void *object;
     struct {
         s32 *data;
         s32 count;
         s32 capacity;
         s32 buf[48];
     } workspace;
-    s32 result;
-    s32 index;
-    void *object;
 
     workspace.data = workspace.buf;
     workspace.capacity = 0x10;
@@ -160,11 +157,10 @@ s32 getSelectedDebugEntry(void *arg0) {
 
     result = 0;
     index = (s32)gDebugEntryIndex;
-    if (index >= 0) {
-        if (index < workspace.count) {
-            result = 1;
-        }
-    }
+    if (index < 0) goto check;
+    if (index >= workspace.count) goto check;
+    result = 1;
+check:
     if (result != 0) {
         s32 *entry = workspace.data + index * 3;
         ((s32 *)arg0)[0] = entry[0];
@@ -175,7 +171,6 @@ s32 getSelectedDebugEntry(void *arg0) {
     workspace.count = 0;
     workspace.capacity = 0;
     return result;
-#pragma pop
 #pragma opt_propagation off
 }
 
@@ -1417,7 +1412,7 @@ __declspec(section ".sdata") extern float gTerrainRebuildTimer[];
 
 #pragma push
 #pragma opt_propagation off
-void fn_802B773C(void) {
+void updateTerrainBrush(void) {
     f32 sp8[3];
     s32 previous = lbl_8055FA58;
 
@@ -2192,7 +2187,7 @@ void updateDebugViewerFrame(void) {
 extern char gDrawModelFlag;
 extern float lbl_80564CA0, lbl_80564CA4;
 extern char strModeButton[];
-extern void fn_802B773C(void), DrawModelInstance(s32), initDefaultViewMatrix(void *), DrawList_loadMatrix(void *);
+extern void updateTerrainBrush(void), DrawModelInstance(s32), initDefaultViewMatrix(void *), DrawList_loadMatrix(void *);
 extern void setCameraProjection(float,float,float), resetDebugHoverState(void), updateCurrentMaterialLabel(void), fn_802B6804(void);
 extern void setupTweakerDebugPanel(void), setupAdvancedDebugView(void), setupMaterialMapDebugPanel(void), setupSaveRoadOpacityDebugPanel(void);
 extern void drawAllHudLists(s32), flushQueuedDrawing(void);
@@ -2214,7 +2209,7 @@ extern "C" void updateDebugViewer(void) {
     };
     s32 viewMatrix[12], modeName;
     if (uiFrame != 0) {
-        if ((u32)(viewMode - 2) <= 1U) fn_802B773C();
+        if ((u32)(viewMode - 2) <= 1U) updateTerrainBrush();
         if ((u8)modelFlag != 0 && modelHandle != -1) DrawModelInstance(modelHandle);
         initDefaultViewMatrix(viewMatrix); DrawList_loadMatrix(viewMatrix);
         setCameraProjection(lbl_80564CA0, gMsPerSecond, lbl_80564CA4);
