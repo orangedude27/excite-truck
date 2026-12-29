@@ -27,3 +27,5 @@ void ctorInitDbgTimesScreenState(void) {
     sDbgTimesEndMenuItem[4] = 0;
     sDbgTimesStateStatus = 0x7F000000;
 }
+
+DECL_SECTION(".ctors") funcptr_t D_802ED46C = ctorInitDbgTimesScreenState;
