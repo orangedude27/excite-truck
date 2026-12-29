@@ -122,38 +122,47 @@ typedef struct {
     s32 sp1B4; s32 sp1B8; s32 sp1BC; s32 sp1C0; s32 sp1C4;
 } Fn8026311CFrame;
 
-void fn_8026311C(void) {
-#pragma scheduling invalid_target
-    extern s32 countConnectedPads(void);
-    extern s32 setBoolOption(s32, const u8 *, u8, s32);
-    extern void *createSoundObject(void *, s32);
-    extern s32 runDescriptorUiFlow(s32 *, s32, s32, s32, s32, s32, s32, s32);
-    extern void *loadFontTexture(void *);
-    extern s32 Abend_Panic(void *, ...);
-    extern void writeMemCardSaveImage(void);
-    extern void centerControllerSteering(s32);
-    extern s32 nandDeviceIsPresent(void);
-    extern const u8 lbl_802FA6E8[];
-    extern const u8 lbl_80345FD0[];
-    extern const u8 lbl_803460B4[];
-    extern const u8 decideOptionRowVtable[];
-    extern const u8 lbl_80346248[];
-    extern const u8 lbl_80346270[];
-    extern const u8 controllerSpeakerOptionName[];
-    extern const u8 controllerSpeakerSaveOptionName[];
-    extern const u8 lbl_803462B8[];
-    extern const u8 lbl_803462C8[];
-    extern const u8 lbl_80498F40[];
-    extern const u8 sEmptyItemLabel[];
-    extern const u8 lbl_8055C444[];
-    extern f32 lbl_80563BD0;
+#pragma push
+#pragma scheduling 603
+#pragma cplusplus on
+extern "C" s32 countConnectedPads(void);
+extern "C" s32 setBoolOption(s32, const u8 *, u8, s32);
+extern "C" void *createSoundObject(void *, s32);
+extern "C" s32 runDescriptorUiFlow(void *, s32, s32, s32);
+extern "C" void *loadFontTexture(void *);
+extern "C" s32 Abend_Panic(void *, ...);
+extern "C" void writeMemCardSaveImage(void);
+extern "C" void centerControllerSteering(s32);
+extern "C" s32 nandDeviceIsPresent(void);
+extern "C" s32 lbl_802FA6E8[5];
+extern "C" const u8 lbl_80345FD0[];
+extern "C" const u8 lbl_803460B4[];
+extern "C" const u8 decideOptionRowVtable[];
+extern "C" const u8 lbl_80346248[];
+extern "C" const u8 lbl_80346270[];
+extern "C" const u8 controllerSpeakerOptionName[];
+extern "C" const u8 controllerSpeakerSaveOptionName[];
+extern "C" const u8 lbl_803462B8[];
+extern "C" const u8 lbl_803462C8[];
+extern "C" s32 sSoundOptionStateWords[5];
+extern "C" const u8 sEmptyItemLabel;
+extern "C" const u8 lbl_8055C444;
+extern "C" f32 lbl_80563BD0;
+extern "C" void fn_8026311C(void) {
+    struct FiveWords {
+        s32 w0, w1, w2, w3, w4;
+    };
+    struct SoundObjVTable {
+        virtual void dtor(s32);
+    };
     Fn8026311CFrame s;
     char *v22, *v24, *v30, *v29b;
     char *base45;
     void *p;
-    s32 i, r, k;
+    s32 i, r;
 
     base45 = (char *)lbl_80345FD0;
+
     s.spB4 = 0;
     s.spA0 = (s32 *)baseMenuWidgetVtable;
     s.spBC = 0;
@@ -162,6 +171,7 @@ void fn_8026311C(void) {
     s.spB8 = (s32)loadFontTexture((void *)lbl_803462C8);
     s.spA0 = (s32 *)lbl_803460B4;
     s.spCC = lbl_80563BD0;
+
     s.spE4 = 0;
     s.spD0 = (s32 *)baseMenuWidgetVtable;
     s.spEC = 0;
@@ -170,6 +180,7 @@ void fn_8026311C(void) {
     s.spE8 = (s32)loadFontTexture((void *)lbl_803462C8);
     s.spD0 = (s32 *)lbl_803460B4;
     s.spFC = lbl_80563BD0;
+
     s.sp4C = 0;
     s.sp38 = (s32 *)baseMenuWidgetVtable;
     s.sp54 = 0;
@@ -215,101 +226,96 @@ void fn_8026311C(void) {
     v22 = (char *)&s.spA0;
     v24 = (char *)&s.sp38;
     i = 0;
-    r = 0;
     do {
         *(s32 *)(v22 + 0x24) = i;
-        *(s32 *)(v22 + 0x20) = r;
+        *(s32 *)(v22 + 0x20) = i * 2;
         ((void (*)(s32, s32, u8 *))LoadBoolOptionValue)(i + 8, (s32)&forceFeedbackOptionKey, (u8 *)(v22 + 0x28));
         *(s32 *)(v24 + 0x24) = i;
-        *(s32 *)(v24 + 0x20) = r + 1;
+        *(s32 *)(v24 + 0x20) = i * 2 + 1;
         ((void (*)(s32, s32, u8 *))LoadBoolOptionValue)(i + 8, (s32)&controllerSpeakerOptionName, (u8 *)(v24 + 0x28));
         i += 1;
         *(s32 *)(v24 + 0x2C) |= 1 << *(s32 *)(v24 + 0x24);
         v22 += 0x30;
-        r += 2;
         v24 += 0x34;
     } while (i < 2);
 
     s.sp1C = (s32 *)&decideOptionRowVtable;
     s.sp30 = 0;
     s.sp34 = 0;
-    s.sp104 = 5;
-    s.sp100 = (s32 *)(base45 + 0x10);
+
     v30 = (char *)&s.spA0;
     v29b = (char *)&s.sp38;
-    s.sp114 = (s32 *)(base45 + 0x1C);
-    s.sp10C = 0;
+
+    s.sp100 = (s32 *)(base45 + 0x10);
+    s.sp104 = 5;
     s.sp108 = (s32 **)v30;
+    s.sp10C = 0;
     s.sp110 = 0;
+
+    s.sp114 = (s32 *)(base45 + 0x1C);
     s.sp118 = 5;
     s.sp11C = (s32 **)v29b;
     s.sp120 = 0;
     s.sp124 = 0;
-    s.sp12C = 5;
+
     s.sp128 = (s32 *)(base45 + 0x28);
+    s.sp12C = 5;
     s.sp130 = (s32 **)&s.spD0;
     s.sp134 = 0;
     s.sp138 = 0;
-    s.sp140 = 5;
+
     s.sp13C = (s32 *)(base45 + 0x34);
+    s.sp140 = 5;
     s.sp144 = (s32 **)&s.sp6C;
     s.sp148 = 0;
     s.sp14C = 0;
+
+    s.sp150 = (s32 *)&lbl_8055C444;
     s.sp154 = 5;
-    s.sp150 = (s32 *)lbl_8055C444;
     s.sp158 = (s32 **)&s.sp1C;
     s.sp15C = 0;
     s.sp160 = 0;
+
+    s.sp164 = (s32)&sEmptyItemLabel;
     s.sp168 = 6;
-    s.sp164 = (s32)sEmptyItemLabel;
     s.sp16C = (s32 *)&previousMenuPage;
     s.sp170 = 0;
     s.sp174 = 0x126;
+
+    s.sp178 = (s32 *)&sEmptyItemLabel;
     s.sp17C = 6;
-    s.sp178 = (s32 *)sEmptyItemLabel;
     s.sp180 = (s32 *)&advanceMenuPage;
     s.sp184 = 0;
     s.sp188 = 0x128;
+
+    s.sp18C = (s32 *)&sEmptyItemLabel;
     s.sp190 = 6;
-    s.sp18C = (s32 *)sEmptyItemLabel;
     s.sp194 = (s32 *)&isMenuOnLastPage;
     s.sp198 = -2;
     s.sp19C = 0xD;
+
+    s.sp1A0 = (s32 *)&sEmptyItemLabel;
     s.sp1A4 = 6;
-    s.sp1A0 = (s32 *)sEmptyItemLabel;
     s.sp1A8 = 0;
     s.sp1AC = -1;
-
-    s.spC = (s32 *)*(s32 **)((char *)lbl_802FA6E8 + 4);
+    *(FiveWords *)&s.sp8 = *(FiveWords *)lbl_802FA6E8;
     s.sp1B0 = 0x1B;
-    s.sp1B4 = *(s32 *)((char *)lbl_80498F40 + 0);
-    s.sp1B8 = *(s32 *)((char *)lbl_80498F40 + 4);
-    s.sp1BC = *(s32 *)((char *)lbl_80498F40 + 8);
-    s.sp1C0 = *(s32 *)((char *)lbl_80498F40 + 0xC);
-    s.sp1C4 = *(s32 *)((char *)lbl_80498F40 + 0x10);
-    s.sp8 = *(s32 *)((char *)lbl_802FA6E8 + 0);
-    s.sp10 = *(s32 *)((char *)lbl_802FA6E8 + 8);
-    s.sp14 = *(s32 *)((char *)lbl_802FA6E8 + 0xC);
-    s.sp18 = *(s32 *)((char *)lbl_802FA6E8 + 0x10);
+    *(FiveWords *)&s.sp1B4 = *(FiveWords *)sSoundOptionStateWords;
     s.spC = (s32 *)&s.sp100;
 
-    r = runDescriptorUiFlow(&s.sp8, -0x3E7, -0x3E7, 1,
-                    *(s32 *)((char *)lbl_802FA6E8 + 0x10),
-                    *(s32 *)((char *)lbl_802FA6E8 + 0xC),
-                    *(s32 *)((char *)lbl_802FA6E8 + 8),
-                    *(s32 *)((char *)lbl_802FA6E8 + 0));
+    r = runDescriptorUiFlow(&s.sp8, -0x3E7, -0x3E7, 1);
     switch (r) {
     case -2:
-        k = 0;
+        i = 0;
         do {
             ((void (*)(s32, const u8 *, u8))setBoolOption)(
                 *(s32 *)(v30 + 0x24) + 8, lbl_803462B8, *(u8 *)(v30 + 0x28));
             ((void (*)(s32, const u8 *, u8))setBoolOption)(
                 *(s32 *)(v29b + 0x24) + 8, controllerSpeakerSaveOptionName, *(u8 *)(v29b + 0x28));
-            k += 1;
+            i += 1;
             v30 += 0x30;
             v29b += 0x34;
-        } while (k < 2);
+        } while (i < 2);
         if (nandDeviceIsPresent() != 0) {
             writeMemCardSaveImage();
         }
@@ -318,8 +324,7 @@ void fn_8026311C(void) {
             centerControllerSteering(i);
             i += 1;
         }
-        activeMenuPage = 0;
-        break;
+        /* fallthrough */
     case -1:
         activeMenuPage = 0;
         break;
@@ -331,7 +336,7 @@ void fn_8026311C(void) {
     s.sp6C = (s32 *)lbl_80346048;
     if (s.sp9C != 0) {
         if (s.sp9C != 0) {
-            ((void (**)(s32))(*(void **)s.sp9C))[2](1);
+            ((SoundObjVTable *)s.sp9C)->dtor(1);
         }
     }
     s.sp6C = (s32 *)baseMenuWidgetVtable;
@@ -340,20 +345,21 @@ void fn_8026311C(void) {
     s.sp38 = (s32 *)lbl_80346048;
     if (s.sp68 != 0) {
         if (s.sp68 != 0) {
-            ((void (**)(s32))(*(void **)s.sp68))[2](1);
+            ((SoundObjVTable *)s.sp68)->dtor(1);
         }
     }
     s.sp38 = (s32 *)baseMenuWidgetVtable;
     releaseFontBlock(s.sp50);
-    s.spD0 = (s32 *)baseMenuWidgetVtable;
     s.sp50 = 0;
+    s.spD0 = (s32 *)baseMenuWidgetVtable;
     releaseFontBlock(s.spE8);
     s.spE8 = 0;
     s.spA0 = (s32 *)baseMenuWidgetVtable;
     releaseFontBlock(s.spB8);
     s.spB8 = 0;
 }
-
+#pragma cplusplus off
+#pragma pop
 /* CodeWarrior deleting-destructor helper: free object via Mem_freeObject (fn_80128668)
    when deleteFlag > 0, then return object. */
 /* Deleting-destructor helper: free the object with the ring allocator when deleteFlag is set, then return it. */ s32 safeDeleteObject14(s32 object, s32 deleteFlag) {
@@ -772,8 +778,8 @@ void fn_80263D18(void *arg0, int arg_sp0)
       b = obj->fieldC;
       a = obj->field10;
       d = obj->field4;
-      e = ((int (*)(const u8 *)) getLocalizedText)(lbl_80346310);
-      ((void (*)(s32, s32, s32, s32, s32, s32, s32, s32, s32, f32)) drawTextIntArgs)(0xC9, d, c, 0, b, a, e, obj->field1C, 0, 1.0f);
+      e = getLocalizedText(lbl_80346310);
+      drawTextIntArgs(0xC9, d, c, 0, b, a, e, obj->field1C, 0, 1.0f);
     }
     else
     {

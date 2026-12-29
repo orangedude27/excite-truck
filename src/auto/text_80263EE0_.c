@@ -6,7 +6,7 @@
 
 extern void *lbl_8055F428;
 extern s32 lbl_8055F430;
-extern s32 lbl_80498F40[];
+extern s32 sSoundOptionStateWords[];
 void fn_8000D838(void *);
 
 #pragma scheduling invalid_target
@@ -16,7 +16,7 @@ void fn_8000D838(void *);
  * its boot defaults and register a destructor record so the subsystem tears it down at shutdown. */
 void initSoundOptionState(void) {
 #define sInitNode   lbl_8055F428
-#define sStateBlock lbl_80498F40
+#define sStateBlock sSoundOptionStateWords
 #define sStateWord  lbl_8055F430
     s32 initValue;
     s32 *statePtr;
