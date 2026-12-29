@@ -2,6 +2,17 @@
 //   - This session: harness bug unchanged (get_candidate, get_function,
 //     get_search_brief, release_function with live token f6feac4d69e72c4e338a285f
 //     all fail 'missing target_function'). claim_readable refused (lease
+//     1798539557 still held). claim_mod/facts_to_write/pages_to_check all
+//     EMPTY. file_status confirms unit NonMatching (15/20) with the same
+//     .sdata2 surplus (@86 1.0f, @87 0x0). Rev bcf5962e27109ce6244d still
+//     UNSCORED; OPEN ITEMS unchanged. No source changes beyond this log.
+//     Ending so the lease can expire; USER ACTION unchanged: fix the
+//     param-stripping bug; apply the two-file dump trim per doc page
+//     untrimmed-auto-units outside the judged-edit guard; then score
+//     rev bcf5962e27109ce6244d (baseline 89) and release.
+//   - This session: harness bug unchanged (get_candidate, get_function,
+//     get_search_brief, release_function with live token f6feac4d69e72c4e338a285f
+//     all fail 'missing target_function'). claim_readable refused (lease
 //     1798539557 still held; refusals do not renew). claim_mod / facts_to_write /
 //     pages_to_check all EMPTY. file_status(path) works and confirms the unit is
 //     NonMatching (15/20) with the same .sdata2 surplus (@86 1.0f, @87 0x0).
