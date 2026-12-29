@@ -9,7 +9,7 @@ typedef struct {
     int storage[16];
 } GlobalList;
 
-int lbl_804386A8[3] = {0};
+int sObj1DtorLink[3] = {0};
 static GlobalList sObj1 = {0};
 static int sDtorLink2[3] = {0};
 static GlobalList sObj2 = {0};
@@ -28,7 +28,7 @@ extern void deleteEntryObject(void);
     sObj1.data = sObj1.storage;
     sObj1.capacity = 16;
     sObj1.count = 0;
-    __register_global_object(&sObj1, destroyRegisteredGlobal, lbl_804386A8);
+    __register_global_object(&sObj1, destroyRegisteredGlobal, sObj1DtorLink);
 
     sObj2.data = sObj2.storage;
     sObj2.capacity = 16;

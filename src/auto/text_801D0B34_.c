@@ -21,7 +21,7 @@ extern void fn_80128668(void *);
     return object;
 }
 
-/* Deleting destructor for the global object registered at lbl_804386A8+0x0C by initGlobalObjectLists: clears the object's three words and, when shouldDelete > 0, releases it through the C++ delete entry (MemFreeRing(ptr, 3)). */ void *destroyRegisteredGlobal(void *self, int shouldDelete) {
+/* Deleting destructor for the global object registered at sObj1DtorLink+0x0C by initGlobalObjectLists: clears the object's three words and, when shouldDelete > 0, releases it through the C++ delete entry (MemFreeRing(ptr, 3)). */ void *destroyRegisteredGlobal(void *self, int shouldDelete) {
     /* Reset the object's three 32-bit fields to 0, then free it when
      * shouldDelete > 0 (deleting-destructor style helper). */
     if (self != 0) {
@@ -68,18 +68,17 @@ extern void fn_80128668(void *);
     sEntryTable[sEntryCount].value = object;
     sEntryCount++;
 }
-/* Remove the first entry whose value matches, swapping the last entry into the vacated slot. */ void removeEntryByValue(unsigned int arg0)
+void removeEntryByValue(unsigned int arg0)
 {
-  int i;
   int count;
+  int i;
   struct Entry *entry = sEntryTable;
   struct Entry *base = entry;
-  for (i = 0; i < (count = sEntryCount);)
+  for (i = 0; (count = sEntryCount) > i;)
   {
     if (((unsigned int) entry->value) == arg0)
     {
-      int off;
-      off = (count - 1) * 12;
+      int off = (count - 1) * 12;
       count--;
       sEntryCount = count;
       entry->first = *((int *) (((char *) base) + off));
@@ -92,6 +91,5 @@ extern void fn_80128668(void *);
       i++;
     }
   }
-
 }
 
