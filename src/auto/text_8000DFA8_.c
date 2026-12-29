@@ -497,8 +497,6 @@ extern "C" void fn_8000F4F0(void)
 #pragma cplusplus reset
 #pragma use_lmw_stmw off
 void initUiModule(void) {
-int __repair_literal;
-
     extern s32 getRecordEntryCount();
     extern s32 createSaveObject(s32);
     extern s32 countArtSetEntries(s32);
@@ -513,6 +511,7 @@ int __repair_literal;
     extern f32 lbl_805602E8, lbl_805602EC, lbl_805602F0, lbl_805602F4;
     s32 count;
     u32 id;
+    u32 id2;
     s32 handle;
     f32 c;
     u8 *p;
@@ -528,9 +527,7 @@ int __repair_literal;
     dashFont = loadFontTexture((s32)s_uiStr_250);
     saveDataObject = (UnkF22C *)createSaveObject((s32)s_uiStr_260);
     count = getRecordEntryCount();
-__repair_literal = 1;
-
-    if (count > __repair_literal) {
+    if (count > 1) {
         id = lbl_80558AA0;
         handle = ArtSetGet(id);
         sArtSetHolderObject[0x14] = handle;
@@ -556,13 +553,13 @@ __repair_literal = 1;
             ((f32 *)sArtSetHolderObject)[2] = c;
         }
     } else {
-        id = lbl_80558A9C;
-        handle = ArtSetGet(id);
+        id2 = lbl_80558A9C;
+        handle = ArtSetGet(id2);
         sArtSetHolderObject[0x14] = handle;
         if (handle == 0) {
-            Abend_Log(lbl_802FC5CC, id);
+            Abend_Log(lbl_802FC5CC, id2);
         } else if (countArtSetEntries(handle) < 4) {
-            Abend_Log(lbl_802FC590, id);
+            Abend_Log(lbl_802FC590, id2);
             releaseArtSet(sArtSetHolderObject[0x14]);
         } else {
             sArtSetHolderObject[0x15] = 0x66000000;
