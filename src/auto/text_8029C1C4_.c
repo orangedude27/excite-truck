@@ -5,7 +5,7 @@ extern int beginDrawListPass(int);
 extern void updateDrawListActiveFlag(int, unsigned int, float, float, float, float, float);
 extern void DrawList_endMeshPass(void);
 extern void DrawList_RestoreNormalMode(void);
-extern void fn_8029DB78(void *, void *, int, int);
+extern void buildWaterGridVertex(void *, void *, int, int);
 typedef struct GridRecord_8029D644 {
     float f0;
     float f4;
@@ -1024,7 +1024,7 @@ __repair_literal = 2;
     buffers[1] = other + ((*((int *) (((char *) arg0) + 0xC))) * 0x18);
     for (i = 0, offset = 0; i < (*((int *) (0xC + ((char *) arg0)))); offset += 0x18, i++)
     {
-      fn_8029DB78(arg0, other + offset, i, 0);
+      buildWaterGridVertex(arg0, other + offset, i, 0);
     }
 
     bufferTable = buffers;
@@ -1034,7 +1034,7 @@ __repair_literal = 2;
       other = bufferTable[1 - (mode & 1)];
       for (i = 0, offset = 0; i < (*((int *) (((char *) arg0) + 0xC))); offset += 0x18, i++)
       {
-        fn_8029DB78(arg0, (void *) (((unsigned long) source) + offset), i, mode);
+        buildWaterGridVertex(arg0, (void *) (((unsigned long) source) + offset), i, mode);
         row = (GridRecord_8029D644 *) (other + offset);
         {
           float f1 = *((float *) (other + offset));
@@ -1190,7 +1190,7 @@ extern float PSVECDotProduct(float *, float *);
 extern float lbl_80564690;
 #pragma push
 #pragma scheduling on
-void fn_8029DB78(void *arg0, void *arg1, int x, int z) {
+void buildWaterGridVertex(void *arg0, void *arg1, int x, int z) {
     extern double mslSqrt(float);
     extern float lbl_8056468C;
     extern void PSVECNormalize(float *, float *);
