@@ -7252,7 +7252,7 @@ void fftSplitFlatLoops(s32 length, void *data, s32 twiddleOffset, void *twiddleB
 #pragma push
 #pragma scheduling on
 #pragma opt_dead_code on
-#pragma opt_propagation off
+#pragma opt_lifetimes off
 #pragma use_lmw_stmw off
 void fftApplyTwiddles(s32 arg0, volatile f32 *input, f32 *arg2)
 {
