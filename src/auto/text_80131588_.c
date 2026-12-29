@@ -709,10 +709,10 @@ extern "C" Vec2 parseVec2Value(void *node, s32 index) {
 #pragma cplusplus on
 #pragma push
 #pragma opt_lifetimes off
-/** Load a value node's 12-float basis transform into dst: its base64 text (virtual slot
- *  f3 with key) decodes 48 big-endian bytes when valid, byte-swapped in 4-byte groups;
- *  otherwise dst is filled from the node's named vectors basis_x/basis_y/basis_z/origin
- *  (slot f11) in that order. */
+/** Load a value node's 12-float basis transform into dst: its base64 text
+ *  (getBase64Text(key)) decodes 48 big-endian bytes when valid, byte-swapped in
+ *  4-byte groups; otherwise dst is filled from the node's named vectors
+ *  basis_x/basis_y/basis_z/origin (getVector) in that order. */
 extern "C" void parseBasisTransformFromNode(void *dst, void *node, const char *key)
 {
   typedef struct
