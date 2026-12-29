@@ -132,9 +132,8 @@ void getQuietValueFile(s32 data) {
     fn_80131588((void *)data, 1);
 }
 
-/* Release the parsed value-file table in `table` (loaded by fn_80131588 /
- * getValueFile) by forwarding it to the resource decref/release path. */
-/* Release the parsed value-file table (loaded by getValueFile) via the resource decref path. */ void releaseValueFile(void *table) {
+/* Release the parsed value-file table (loaded by getValueFile) via the resource decref path. */
+void releaseValueFile(void *table) {
     releaseResource(table);
 }
 
