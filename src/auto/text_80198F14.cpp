@@ -147,7 +147,7 @@ extern void resetShapeContactCache();
 extern "C" f64 mslSqrt(f32);
 extern "C" void initBaseShape(void*, s32, s32);
 extern char sSphrShapeVtable[];
-extern f32 lbl_80562314;
+extern f32 sShapeBeamWidth;
 extern f32 lbl_80562318;
 extern f32 lbl_8056235C, lbl_80562360, lbl_80562364, lbl_80562368;
 extern f32 floatThreePointThreeFive;
@@ -1210,7 +1210,7 @@ extern "C" s32 pushOutPointPair(void* arg0, void* arg1, s32 arg2, s32 arg3, s32 
         delta.y = dir.y * k;
         delta.z = dir.z * k;
         ((VtblObj *)arg0)->slot7(&delta, arg2, arg3, 0);
-        ret = computeContactImpulse((void*)(obj + 0x60), (f32*)&v20, (void*)(obj + 0x148), (f32*)arg2, (f32*)&dir, *(f32*)(obj + 0xD4), lbl_80562314);
+        ret = computeContactImpulse((void*)(obj + 0x60), (f32*)&v20, (void*)(obj + 0x148), (f32*)arg2, (f32*)&dir, *(f32*)(obj + 0xD4), sShapeBeamWidth);
         if (ret > s_floatZero) {
             v8.x = dir.x * ret; v8.y = dir.y * ret; v8.z = dir.z * ret;
             var4 = lbl_805622D4;
@@ -5972,7 +5972,7 @@ extern int resolveShapeContact(void *, int, void *, void *, int, int, float, flo
         }
     }
     }
-extern f32 lbl_80562314;
+extern f32 sShapeBeamWidth;
 extern "C" void drawSolidBeam(void*, void*, s32, f32);
 extern "C" void debugDrawPolyBeams(void *arg0, void *arg1)
 {
@@ -6036,7 +6036,7 @@ extern "C" void debugDrawPolyBeams(void *arg0, void *arg1)
     out[0] += m[9];
     out[1] += m[10];
     out[2] += m[11];
-    drawSolidBeam(&pos, out, g, lbl_80562314);
+    drawSolidBeam(&pos, out, g, sShapeBeamWidth);
   }
 
 }
