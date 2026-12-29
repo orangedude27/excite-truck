@@ -54,7 +54,7 @@ extern f32 floatOneConst;
 extern f32 sCameraScaleType6;
 extern f32 sCameraScaleTypeDefault;
 extern f32 floatHalfConst;
-extern f32 lbl_80563E54;
+extern f32 sPitchTangentScale;
 extern f32 floatTwoConst;
 extern f32 sCurrentGameTime;
 extern f32 sCameraPitch23Slope;
@@ -234,7 +234,7 @@ f32 getCameraPitchForMode(s32 cameraMode, void *context, f32 speedValue) {
 f32 adjustCameraPitchForSplitScreen(f32 angle) {
     f32 pitch;
     if (getActiveRacerCount() > 1) {
-        pitch = floatTwoConst * (f32)atan(lbl_80563E54 * (f32)__ieee754_tan(angle * floatHalfConst));
+        pitch = floatTwoConst * (f32)atan(sPitchTangentScale * (f32)__ieee754_tan(angle * floatHalfConst));
     } else {
         pitch = angle;
     }
