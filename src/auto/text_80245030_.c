@@ -39,4 +39,6 @@ void initGlobalStateStatics(void) {
 #pragma opt_propagation reset
 #pragma scheduling on
 
-DECL_SECTION(".ctors") funcptr_t _ctor_fn_80245030_0 = initGlobalStateStatics;
+#pragma force_active on
+__declspec(section ".ctors") void (* const _ctor_fn_80245030_0)(void) = initGlobalStateStatics;
+#pragma force_active reset
