@@ -1696,6 +1696,14 @@ extern f32 lbl_805602E0;
 extern f32 lbl_805602E4;
  #pragma scheduling on
  #define FPRBIND(n, r) register float n a##sm(r)
+/* Draw `count` screen-space quads in one mode-2 mesh pass (the primitive behind
+   drawScreenSpaceLines): begin DrawList_beginMode2Draw(layer, current UI context)
+   and beginMeshPass(count*4), then per quad emit four addMeshVertex calls at the
+   screen position (farg0, farg1) rotated by the angle farg4 (sin/cos scaled by
+   farg2, aspect farg3/farg2), each vertex colour lerped between the two endpoint
+   colours (farg6/farg7 and the sp8/spC stack arguments) by a clamped
+   0..1 parameter.  arg0 is the packed mesh colour/base id, arg1 the quad count,
+   arg2 the draw layer. */
 void drawScreenSpaceQuads(s32 arg0, s32 arg1, s32 arg2, register f32 farg0, register f32 farg1, register f32 farg2, register f32 farg3, register f32 farg4, register f32 farg5, register f32 farg6, register f32 farg7, register f32 arg_sp8, register f32 arg_spC)
 {
   volatile f32 sp14;
