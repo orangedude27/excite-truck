@@ -39,3 +39,7 @@ extern float f32Zero;
     __register_global_object(gObjectListArray, destroyGlobalObject, gDtorLink);
 }
 #pragma pop
+
+#pragma force_active on
+__declspec(section ".ctors") void (* const _ctor_fn_801D8FF8_0)(void) = initObjectListGlobals;
+#pragma force_active reset
