@@ -2145,7 +2145,7 @@ off_child_check:
 }
 #pragma cplusplus reset
 #pragma use_lmw_stmw off
-s32 fn_80242F68(void *arg0, s32 arg1) {
+s32 handleMrollInput(void *arg0, s32 arg1) {
     int flag;
     u8 *base = (u8 *)arg0;
     s32 channel = getInputNibble();
