@@ -529,7 +529,7 @@ extern "C" void initPlacedObjectDropHeight(void *node, void *object) {
         ((Node *)node)->getFloat(sKeyDropHeight, *(f32 *)(obj + 0x28));
 }
 #pragma scheduling on
-extern u8 lbl_8033AFE8[];
+extern u8 gLocalFrameKey[];
 extern s32 gFrame64Key;
 extern f32 lbl_80562FFC;
 s32 transformPoint(void *, void *, s32);
@@ -568,7 +568,7 @@ extern "C" s32 buildPlacementMatrix(void *placement, void *node, s32 parentTrans
         /* The only slot used here; the dummies above put it at vtable +0x5C. */
         virtual s32 get(const u8 *);
     };
-    s32 localFrame = ((VCall *)node)->get(lbl_8033AFE8); /* "local_frame" */
+    s32 localFrame = ((VCall *)node)->get(gLocalFrameKey); /* "local_frame" */
     if (localFrame != 0) {
         ((s32 (*)(void *, void *, s32))loadFrameFromRecord)(placement, (void *)localFrame, (s32)&gFrame64Key); /* "frame64" */
     } else {
