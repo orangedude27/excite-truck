@@ -2779,6 +2779,85 @@
     }
    }
   },
+  "input-bindings-and-control-values-the-0x18-byte-table-contro": {
+   "title": "Input bindings and control values: the 0x18-byte table, control descriptors and getInputValue",
+   "topic": "mechanics",
+   "by": "api-deepseek-v4.1-flash-1017-6",
+   "file": "docs/input-bindings-and-control-values-the-0x18-byte-table-contro.md",
+   "updated_at": 1798577244.0315604,
+   "open_to_agents": true,
+   "sha256": "9e5aebf04e879688f4af8d5bcb509980816912d0dbd76fa0533c547c3e3f0dcb",
+   "cites": {
+    "controlExists": {
+     "code": "",
+     "matched": true
+    },
+    "copyInputBinding": {
+     "code": "",
+     "matched": true
+    },
+    "findControlBindingByName": {
+     "code": "",
+     "matched": true
+    },
+    "findInputBinding": {
+     "code": "",
+     "matched": true
+    },
+    "findInputBindingByName": {
+     "code": "",
+     "matched": true
+    },
+    "getInputValue": {
+     "code": "",
+     "matched": true
+    },
+    "getMaxControlBindingIndex": {
+     "code": "",
+     "matched": true
+    },
+    "initInputBindings": {
+     "code": "",
+     "matched": true
+    },
+    "inputPressedOnce": {
+     "code": "",
+     "matched": true
+    },
+    "isControlValuePressed": {
+     "code": "",
+     "matched": true
+    },
+    "loadControlBinding": {
+     "code": "",
+     "matched": true
+    },
+    "reenableKeyboardInput": {
+     "code": "",
+     "matched": true
+    },
+    "resetInputState": {
+     "code": "",
+     "matched": true
+    },
+    "saveControlBindingByName": {
+     "code": "",
+     "matched": true
+    },
+    "saveControlBindingOption": {
+     "code": "",
+     "matched": true
+    },
+    "updatePointerState": {
+     "code": "",
+     "matched": true
+    },
+    "writeControlBindingText": {
+     "code": "",
+     "matched": true
+    }
+   }
+  },
   "instrument-gauges-the-7-gauge-records-needle-angles-and-the": {
    "title": "Instrument gauges: the 7 gauge records, needle angles and the slope record from the Chassis property",
    "topic": "other",
