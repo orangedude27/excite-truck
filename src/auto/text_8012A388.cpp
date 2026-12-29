@@ -158,7 +158,7 @@ extern "C" void releaseResourceSet(void *);
 extern void advanceResourceSetLoad(void);
 extern "C" u32 isResourceSetLoadReady(void);
 /* advanceResourceSetLoad: two args (object*, char* path list), returns s32. */
-extern "C" void fn_8012D33C(u32 *, u32 *);
+extern "C" void copyRst0Header(u32 *, u32 *);
 extern "C" void teardownResourceSet(s32 arg0);
 extern "C" s32 loadResourceFromNameList(void *, s32, s32);
 
@@ -1673,7 +1673,7 @@ __repair_addr = (char *)(self + 0xB8);
         temp2 = (s32 *)(self + 0xB4);
         closeStreamHandle(*temp2);
         *(s32 *)(self + 0xB4) = -1;
-        fn_8012D33C((u32 *)(self + 0x6C), (u32 *)*(void **)(self + 0xC8));
+        copyRst0Header((u32 *)(self + 0x6C), (u32 *)*(void **)(self + 0xC8));
         byteSwapRst0Header((s32)(self + 0x6C));
         sum = *(s32 *)(self + 0x90) + *(s32 *)(self + 0x84);
         *(s32 *)(self + 0xA4) = 0;
@@ -2087,7 +2087,7 @@ extern "C" void teardownResourceSet(s32 arg0) {
     }
 }
 #pragma pop
-void fn_8012D33C(u32 * __restrict arg0, u32 * __restrict arg1) {
+void copyRst0Header(u32 * __restrict arg0, u32 * __restrict arg1) {
     struct Copy48 { s32 m[12]; };
     *(struct Copy48 *)arg0 = *(const struct Copy48 *)arg1;
     arg0[12] = arg1[12];
