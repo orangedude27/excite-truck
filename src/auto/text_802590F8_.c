@@ -5,7 +5,7 @@
 
 extern void *sDtorRecord_8055F378;
 extern s32 lbl_8055F380;
-extern s32 lbl_80498E80[];
+extern s32 sModuleStateBlock_80498E80[];
 void fn_8000D838(void *);
 
 #pragma scheduling invalid_target
@@ -19,7 +19,7 @@ void initGlobalObjectState(void) {
        node's own state word. */
 #define initNode   sDtorRecord_8055F378
 #define stateWord  lbl_8055F380
-#define stateBlock lbl_80498E80
+#define stateBlock sModuleStateBlock_80498E80
     s32 value;
     s32 *cursor;
     fn_8000D838(&initNode);
