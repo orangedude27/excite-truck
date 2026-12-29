@@ -27,6 +27,7 @@ Written in decompdecomp from the decompiled code. Written pages can be edited he
 - [DVD drive monitor and power-button shutdown](dvd-drive-monitor-and-power-button-shutdown.md)
 - [Game USB device library (IUSB)](game-usb-device-library-iusb.md)
 - [Garage tuning: the tunable-parameter table, the overlay editor and applying a tune](garage-tuning-the-tunable-parameter-table-the-overlay-editor.md)
+- [GC surface drawing: the drgc\_surf layout dispatch and vertex-array drawers](gc-surface-drawing-the-drgc-surf-layout-dispatch-and-vertex.md)
 - [GX FIFOs: CPU and GP geometry pipelines and the sc barrier](gx-fifos-cpu-and-gp-geometry-pipelines-and-the-sc-barrier.md)
 - [GX scene lighting](gx-scene-lighting.md)
 - [HUD list drawing: left, right and center row lists](hud-list-drawing-left-right-and-center-row-lists.md)

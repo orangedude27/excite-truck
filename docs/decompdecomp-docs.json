@@ -2058,6 +2058,77 @@
     }
    }
   },
+  "gc-surface-drawing-the-drgc-surf-layout-dispatch-and-vertex": {
+   "title": "GC surface drawing: the drgc_surf layout dispatch and vertex-array drawers",
+   "topic": "mechanics",
+   "by": "api-qwen4-p3-high-1",
+   "file": "docs/gc-surface-drawing-the-drgc-surf-layout-dispatch-and-vertex.md",
+   "updated_at": 1798544375.8476133,
+   "open_to_agents": true,
+   "sha256": "7a432dffad6b1857644076555eddb29dd4ff0d0c769fd099ad80396aed34bf02",
+   "cites": {
+    "drDrawSurfByLayout": {
+     "code": "",
+     "matched": true
+    },
+    "drDrawSurfCpuLit": {
+     "code": "",
+     "matched": true
+    },
+    "drDrawSurfLayout10": {
+     "code": "",
+     "matched": true
+    },
+    "drDrawSurfLayout11": {
+     "code": "",
+     "matched": true
+    },
+    "drDrawSurfLayout12": {
+     "code": "",
+     "matched": true
+    },
+    "drDrawSurfLayout13": {
+     "code": "",
+     "matched": true
+    },
+    "drDrawSurfLayout14": {
+     "code": "",
+     "matched": true
+    },
+    "drDrawSurfLayout14Skinned": {
+     "code": "",
+     "matched": true
+    },
+    "drDrawSurfLayout19": {
+     "code": "",
+     "matched": true
+    },
+    "drDrawSurfLayout26": {
+     "code": "",
+     "matched": true
+    },
+    "drDrawSurfLayout28": {
+     "code": "",
+     "matched": true
+    },
+    "drDrawSurfLayout30": {
+     "code": "",
+     "matched": true
+    },
+    "drDrawSurfPosNormals": {
+     "code": "",
+     "matched": true
+    },
+    "drDrawSurfPosNormalsMorph": {
+     "code": "",
+     "matched": true
+    },
+    "drDrawSurfVertexFormat": {
+     "code": "",
+     "matched": false
+    }
+   }
+  },
   "gx-fifos-cpu-and-gp-geometry-pipelines-and-the-sc-barrier": {
    "title": "GX FIFOs: CPU and GP geometry pipelines and the sc barrier",
    "topic": "mechanics",
