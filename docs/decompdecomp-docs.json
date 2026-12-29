@@ -2744,6 +2744,37 @@
     }
    }
   },
+  "instrument-gauges-the-7-gauge-records-needle-angles-and-the": {
+   "title": "Instrument gauges: the 7 gauge records, needle angles and the slope record from the Chassis property",
+   "topic": "mechanics",
+   "by": "api-deepseek-v4.1-flash-1017-6",
+   "file": "docs/instrument-gauges-the-7-gauge-records-needle-angles-and-the.md",
+   "updated_at": 1798551382.188582,
+   "open_to_agents": true,
+   "sha256": "737c01fa5280c1ee4f8bdf389340966bad008bef69f172153c73e6e4f8e0bd9d",
+   "cites": {
+    "getRacerStateBlock": {
+     "code": "",
+     "matched": true
+    },
+    "setupAllVehicleDashboards": {
+     "code": "",
+     "matched": true
+    },
+    "setupGaugeFromConfig": {
+     "code": "",
+     "matched": true
+    },
+    "setupSlopeFromPoints": {
+     "code": "",
+     "matched": false
+    },
+    "setupVehicleDashboard": {
+     "code": "",
+     "matched": true
+    }
+   }
+  },
   "jumpcam-feedback-sfx-system": {
    "title": "JumpCam feedback SFX system",
    "topic": "other",
