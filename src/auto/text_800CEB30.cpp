@@ -23,7 +23,7 @@ extern "C" s32 VFiPFPATH_GetLengthFromShortname(s8 *);
 extern "C" s32 VFiPFPATH_GetLengthFromUnicode(const u16 *);
 extern "C" s32 OSWaitSemaphore(void *);
 extern "C" s32 OSInitSemaphore(void *, s32);
-extern "C" const char lbl_8031B1E4[];
+extern "C" const char sPrfile2CreateSemaphoreErr[];
 struct KeySlot63FC { u32 flags; s32 key; };
 static inline s32 KeySlot63FCMatch(KeySlot63FC *e, s32 k) {
     e->flags &= 1;

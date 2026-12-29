@@ -23,7 +23,7 @@ extern "C" s32 VFiPFPATH_GetLengthFromShortname(s8 *);
 extern "C" s32 VFiPFPATH_GetLengthFromUnicode(const u16 *);
 extern "C" s32 OSWaitSemaphore(void *);
 extern "C" s32 OSInitSemaphore(void *, s32);
-extern "C" const char lbl_8031B1E4[];
+extern "C" const char sPrfile2CreateSemaphoreErr[];
 struct KeySlot63FC { u32 flags; s32 key; };
 static inline s32 KeySlot63FCMatch(KeySlot63FC *e, s32 k) {
     e->flags &= 1;
@@ -12693,7 +12693,7 @@ extern "C" s32 pfkCreateSemaphore(void *arg0) {
     /* Initialize the semaphore for a counter object and wait until its pending count is drained, returning the semaphore handle. */
     s32 waitCount;
     if (arg0 == 0 || *(void **)((u8 *)arg0 + 8) == 0 || *(u32 *)arg0 > *(u32 *)((u8 *)arg0 + 4)) {
-        OSReport(lbl_8031B1E4);
+        OSReport(sPrfile2CreateSemaphoreErr);
         return 0;
     }
     OSInitSemaphore(*(void **)((u8 *)arg0 + 8), *(u32 *)((u8 *)arg0 + 4));
