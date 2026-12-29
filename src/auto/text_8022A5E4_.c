@@ -110,7 +110,7 @@ extern float lbl_80563588;
 extern char *strncpy(char *, const char *, unsigned int);
 extern void getTextWidth(void *, char *, float);
 extern int getAbs(int);
-void fn_8022A5E4(void) {
+void startUiStyleSubsystem(void) {
     extern unsigned char gUIStyleDefaultRecord[];
     extern void *memset(void *, int, unsigned int);
     extern void loadTextStyleOverrides(void);

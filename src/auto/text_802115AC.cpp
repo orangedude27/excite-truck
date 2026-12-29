@@ -11,7 +11,7 @@ extern "C" void advanceProgressMessage(void);
 extern "C" void dropProgressMessage(const char *, s32);
 extern "C" void startUIMusic(void);
 extern "C" void loadUiFont(void);
-extern "C" void fn_8022A5E4(void);
+extern "C" void startUiStyleSubsystem(void);
 extern "C" void resetUiWindowGroupState(void);
 extern "C" s32 ArtSetGet(const char *);
 extern "C" void *stringListInit(void *, s32, s32);
@@ -373,7 +373,7 @@ extern "C" void initUiSubsystem(s32 arg0)
     menuArrowArtSetB = ArtSetGet(base + 0x148);
   }
   sFrameDeltaTime = lbl_80563434;
-  fn_8022A5E4();
+  startUiStyleSubsystem();
   resetUiWindowGroupState();
   if (isZero == 0)
   {
@@ -584,7 +584,7 @@ extern "C" void shutdownUISubsystem(int mode) {
     if (lbl_8055EF2C != 0) { uiTableDestroy(lbl_8055EF2C, 1); lbl_8055EF2C = 0; }
     if (lbl_8055EF30 != 0) { destroyIfFlagged(lbl_8055EF30, 1); lbl_8055EF30 = 0; }
     if (lbl_8055EF34 != 0) { destroyNameTable(lbl_8055EF34, 1); lbl_8055EF34 = 0; }
-    /* Back down the three subsystems startUIMusic, fn_8022A5E4 and resetUiWindowGroupState started. */
+    /* Back down the three subsystems startUIMusic, startUiStyleSubsystem and resetUiWindowGroupState started. */
     shutdownUiWindowGroupSubsystem();
     shutdownUiStyleSubsystem();
     shutdownMusicSystem();
