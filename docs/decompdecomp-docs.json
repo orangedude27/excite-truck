@@ -3587,6 +3587,61 @@
     }
    }
   },
+  "particle-simulation-ppsys-the-0x70-byte-sim-block-its-step-t": {
+   "title": "Particle simulation (ppsys): the 0x70-byte sim block, its step, the wave kick and fence ropes",
+   "topic": "mechanics",
+   "by": "api-qwen4-p2-high-1",
+   "file": "docs/particle-simulation-ppsys-the-0x70-byte-sim-block-its-step-t.md",
+   "updated_at": 1798549257.39414,
+   "open_to_agents": true,
+   "sha256": "fcfb1b09ed82b8d6eba60e45bb85e03c05d64ab33690a6cda5b09308190f9eee",
+   "cites": {
+    "applyWaveAnimationOffsets": {
+     "code": "",
+     "matched": true
+    },
+    "createParticleSim": {
+     "code": "",
+     "matched": true
+    },
+    "createParticleSimFromParams": {
+     "code": "",
+     "matched": true
+    },
+    "fillParticleSimOutputs": {
+     "code": "",
+     "matched": true
+    },
+    "fn_801C1CBC": {
+     "code": "",
+     "matched": false
+    },
+    "initParticleSim": {
+     "code": "",
+     "matched": false
+    },
+    "integrateParticlePositions": {
+     "code": "",
+     "matched": false
+    },
+    "offsetResourceVertices": {
+     "code": "",
+     "matched": true
+    },
+    "solveParticleConstraints": {
+     "code": "",
+     "matched": false
+    },
+    "stepParticleSim": {
+     "code": "",
+     "matched": true
+    },
+    "updateFenceRopeSim": {
+     "code": "",
+     "matched": true
+    }
+   }
+  },
   "path-followers-and-center-lines": {
    "title": "Path followers and center lines",
    "topic": "mechanics",

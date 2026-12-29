@@ -40,6 +40,7 @@ Written in decompdecomp from the decompiled code. Written pages can be edited he
 - [Obstacle activation and event dispatch](obstacle-activation-and-event-dispatch.md)
 - [Option value string parsing](option-value-string-parsing.md)
 - [OS font text rendering](os-font-text-rendering.md)
+- [Particle simulation (ppsys): the 0x70-byte sim block, its step, the wave kick and fence ropes](particle-simulation-ppsys-the-0x70-byte-sim-block-its-step-t.md)
 - [Path followers and center lines](path-followers-and-center-lines.md)
 - [PathMan: path groups and path followers](pathman-path-groups-and-path-followers.md)
 - [Player driver interface: Di718 control values and steering assist](player-driver-interface-di718-control-values-and-steering-as.md)
