@@ -38,6 +38,7 @@ Written in decompdecomp from the decompiled code. Written pages can be edited he
 - [Option value string parsing](option-value-string-parsing.md)
 - [OS font text rendering](os-font-text-rendering.md)
 - [Path followers and center lines](path-followers-and-center-lines.md)
+- [PathMan: path groups and path followers](pathman-path-groups-and-path-followers.md)
 - [Player driver interface: Di718 control values and steering assist](player-driver-interface-di718-control-values-and-steering-as.md)
 - [PSSystem scene callback and racing-line loading](pssystem-scene-callback-and-racing-line-loading.md)
 - [Race countdown timer HUD](race-countdown-timer-hud.md)
