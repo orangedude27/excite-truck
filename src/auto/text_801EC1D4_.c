@@ -1590,6 +1590,9 @@ void MRModel_ReleaseModel(long);
     chassisProps = *(void **)((char *)*(void **)((char *)vehicle + 0x188) + 0x2134);
     chassisId = ((Property *)chassisProps)->get((int)&sChassisPropertyLabel);
 
+    /* Gauge records, 0x54 bytes apart from +0x18C: this first call fills the
+     * last one (+0x384); ids are offsets into the car value, except the first
+     * gauge whose id is the address of sTwelvePointThree. */
     setupGaugeFromConfig((void *)(vehicle + 0x384), (void *)chassisId,
                 *(int *)((char *)vehicle + 0x178), gaugeNames + 0x1E4,
                 (int)&sTwelvePointThree, sUnitFloatOne, sZeroPointZero);
