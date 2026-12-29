@@ -807,7 +807,7 @@ extern void GXSetTevColorIn(int, int, int, int, int);
 extern void GXSetTevColorOp(int, int, int, int, int, int);
 extern void GXSetZCompLoc(int);
 extern void gxSetViewportRect(int, int, int, int);
-extern void fn_802D03F4(float *, float);
+extern void applyViewMatrixRecord(float *, float);
 extern void gxApplyTransformRecord(int);
 extern void setEnvMapTexture(void);
 extern void setLightmapTexture(void);
@@ -932,7 +932,7 @@ void gxInitDefaultRenderState(void) {
     xformRecord[0] = lbl_80564F8C; xformRecord[1] = lbl_80564F88; xformRecord[2] = lbl_80564F88; xformRecord[3] = lbl_80564F88;
     xformRecord[4] = lbl_80564F8C; xformRecord[5] = lbl_80564F88; xformRecord[6] = lbl_80564F88; xformRecord[7] = lbl_80564F88;
     xformRecord[8] = lbl_80564F8C; xformRecord[9] = lbl_80564F88; xformRecord[10] = lbl_80564F88; xformRecord[11] = lbl_80564F88;
-    fn_802D03F4(xformRecord, lbl_80564F8C);
+    applyViewMatrixRecord(xformRecord, lbl_80564F8C);
     gxApplyTransformRecord(0);
     lbl_8055FD85 = 1;
     gLightingEnabled = 0;
@@ -1412,7 +1412,7 @@ extern float lbl_80564FC0;
 extern void PSVECCrossProduct(float *, float *, float *);
 extern float PSVECMag();
 #pragma use_lmw_stmw off
-void fn_802D03F4(register float *arg0, float arg1)
+void applyViewMatrixRecord(register float *arg0, float arg1)
 {
   unsigned long *src = (unsigned long *) arg0;
   

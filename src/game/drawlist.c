@@ -313,9 +313,9 @@ void buildLookAtFrame(float *frame, const float *target, const float *eye) {
     PSVECCrossProduct(frame + 6, frame, frame + 3);
 }
 #pragma pop
-extern void fn_802D03F4(unsigned int *, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int);
+extern void applyViewMatrixRecord(unsigned int *, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int);
 #pragma scheduling invalid_target
-/* Copy the 12-word matrix at src into the current draw-list matrix buffer, then hand words 10..4 to fn_802D03F4. */
+/* Copy the 12-word matrix at src into the current draw-list matrix buffer, then hand words 10..4 to applyViewMatrixRecord. */
 void DrawList_loadMatrix(unsigned int *src) {
     register unsigned int v3 = src[3];
     register unsigned int v2 = src[2];
@@ -333,7 +333,7 @@ void DrawList_loadMatrix(unsigned int *src) {
     dst[0] = v0; dst[1] = v1; dst[2] = v2; dst[3] = v3;
     dst[4] = v4; dst[5] = v5; dst[6] = v6; dst[7] = v7;
     dst[8] = v8; dst[9] = v9; dst[10] = v10; dst[11] = v11;
-    fn_802D03F4((unsigned int *)dst, v10, v9, v8, v7, v6, v5, v4);
+    applyViewMatrixRecord((unsigned int *)dst, v10, v9, v8, v7, v6, v5, v4);
 }
 #pragma scheduling on
 /* Return the buffer holding the current camera/view matrix (a 3x4 float matrix). */
