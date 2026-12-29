@@ -6,7 +6,7 @@ extern void fn_8000D838(void *record); /* push a static-destructor record onto t
 extern unsigned int lbl_8055E0F0;
 extern unsigned int lbl_8055E0F4;
 #pragma scheduling 603
-#define STATIC_DTOR_LIST_END  0xFFFF0000 /* "not on the dtor list" marker */
+#define STATIC_DTOR_LIST_END  0xFFFF0000 /* "not on the dtor list" marker / ctor return value */
 #define END_OF_TABLE_SENTINEL 0x7F000000 /* list/table terminator (float 1.7e38) */
 /* NOTE (next agent): unit is still NonMatching — .text residual is the documented
    post-RA scheduling wall (target shares one r3=0xffff between stw r3,E0F0 and the
