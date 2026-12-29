@@ -41,20 +41,28 @@ int *readGradeInfo(int *info, void *gradeRecord) {
 typedef struct { int (*f0)(); int (*f1)(); int (*f2)(); int (*f3)(); int (*f4)(); int (*f5)(); int (*f6)(); int (*f7)(); int (*f8)(); } Vtbl;
 typedef struct { Vtbl *vtable; } Obj;
 int stricmp(const char *, const char *);
+#pragma push
 #pragma opt_unroll_loops off
-void fn_8001D8B4(int *arg0, void *arg1) {
+#pragma cplusplus on
 #pragma use_lmw_stmw off
-    struct Obj { void **vtable; };
+extern "C" void fn_8001D8B4(int *arg0, void *arg1) {
+    struct GradeRecord {
+        virtual void v0();
+        virtual void v1();
+        virtual void v2();
+        virtual void v3();
+        virtual char *getString(char *, char *);
+        virtual void v5();
+        virtual int getInt(char *, int);
+    };
     extern char *gradeNames[];
     extern char lbl_802FDB44[];
     extern char lbl_802FDB54[];
-    struct Obj *obj = (struct Obj *)arg1;
     int i;
     char *name;
 
     arg0[5] = -1;
-    name = ((char *(*)(void *, char *, char *))obj->vtable[6])(
-        arg1, lbl_802FDB44, lbl_802FDB54);
+    name = ((GradeRecord *)arg1)->getString(lbl_802FDB44, lbl_802FDB54);
     for (i = 0; i < 5; i++) {
         if (stricmp(gradeNames[i], name) == 0)
             arg0[5] = i;
@@ -62,18 +70,14 @@ void fn_8001D8B4(int *arg0, void *arg1) {
     if (arg0[5] == -1)
         arg0[5] = 2;
     {
-        char **src = &gradeNames[5];
-        int *dst = &arg0[5];
-        while (i-- > 0) {
-            *dst = ((int (*)(void *, char *, int))obj->vtable[8])(
-                arg1, *src, -1);
-            src--;
-            dst--;
+        int j = 5;
+        while (j-- > 0) {
+            arg0[j] = ((GradeRecord *)arg1)->getInt(gradeNames[j], -1);
         }
     }
     arg0[4] = 0;
 }
-#pragma opt_unroll_loops reset
+#pragma pop
 /* Return index of first element in 5-value array within [0, maxValue], or -1 if none. */
 /* Return the index (0-4) of the first of five values within [0, limit], or -1 if none qualifies. */ int findIndexWithinLimit(int *entries, int limit) {
     int entryValue;
