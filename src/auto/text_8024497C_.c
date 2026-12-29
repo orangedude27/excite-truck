@@ -4,7 +4,7 @@
 extern char unlockListVTable[];
 extern char lbl_80342E38[];
 extern int lbl_802FA338[5];
-extern int lbl_80498878[5];
+extern int sModuleStateBlock_80498878[5];
 extern char lbl_8055BE20, sEmptyItemLabel, dbgEmptyLabel;
 extern void uiAnimeScriptGetSetValue(void);
 extern int loadFontTexture(void *);
@@ -47,7 +47,7 @@ void fn_802449A0(void) {
     };
     struct MenuEntry {
         void *label;
-        unsigned int type;
+        int type;
         void *value;
         int flags;
         int id;
@@ -119,11 +119,19 @@ void fn_802449A0(void) {
     e[4].flags = 2;
     e[4].id = 0;
 
-    e[5].label = (void *)lbl_80498878[0];
-    e[5].type = lbl_80498878[1];
-    e[5].value = (void *)lbl_80498878[2];
-    e[5].flags = lbl_80498878[3];
-    e[5].id = lbl_80498878[4];
+    {
+        register int *f = sModuleStateBlock_80498878;
+        register int f0 = f[0];
+        register int f1 = f[1];
+        register int f2 = f[2];
+        register int f3 = f[3];
+        register int f4 = f[4];
+        e[5].label = (void *)f0;
+        e[5].type = f1;
+        e[5].value = (void *)f2;
+        e[5].flags = f3;
+        e[5].id = f4;
+    }
 
     hdr = *(struct Header *)lbl_802FA338;
     hdr.v[1] = (int)e;
