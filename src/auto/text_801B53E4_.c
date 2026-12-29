@@ -13,7 +13,7 @@ typedef struct QuadNode {
     s32 callback;
 } QuadNode;
 
-/* One link of the object list fn_801B5D30 packs into a quad tree; the same
+/* One link of the object list serializeStaticObjects packs into a quad tree; the same
  * list countObjectLinks counts and collectObjectLinks turns into an array. */
 struct ObjectLink {
     u8 pad[0x3C];
@@ -422,7 +422,7 @@ extern "C" void quadTreeAddObjectLinks(void *root, void **links, s32 count) {
 #pragma push
 #pragma cplusplus on
 extern "C" void destroyQuadNode(void *node) {
-    /* QuadNode destroy callback (fn_801B5D30 stores this in node->callback): for
+    /* QuadNode destroy callback (serializeStaticObjects stores this in node->callback): for
      * each ObjectLink in the node's entry array at *(node + 4), release the link's
      * notify interface, destroy the BPX object the link stands for (vtable slot 0,
      * argument 1), then destroy the link itself (vtable slot 0x2C, argument 1);
@@ -488,7 +488,7 @@ extern void *operatorNewArray(s32, void *);
 extern void *taggedMemAlloc(void *, s32);
 extern void freeNewArrayBlock(void *);
 #pragma dont_inline on
-void *fn_801B5D30(s32 *arg0)
+void *serializeStaticObjects(s32 *arg0)
 {
   s32 tmp1[3];
   s32 tmp2[3];
@@ -519,9 +519,10 @@ void *fn_801B5D30(s32 *arg0)
   {
     ((void (*)(void *, void *(*)(void *, s32))) freeArrayWithCallback)((void *) tmp1[2], destroyQuadSquare);
   }
-  obj = (QuadNode *) taggedMemAlloc(lbl_8055A8C8, (((gQuadTreeLeafTotal << 1) + (sQuadNodeCount << 3)) + size) + 0x18);
+  obj = (QuadNode *) taggedMemAlloc(lbl_8055A8C8, (size + (sQuadNodeCount * 8)) + (gQuadTreeLeafTotal * 2) + 0x18);
   obj->count = count;
   p = ((u8 *) obj) + 0x18;
+  ;
   ec = gQuadTreeLeafTotal;
   obj->e6ec = ec;
   obj->p = (s32) (((u8 *) obj) + 0x18);

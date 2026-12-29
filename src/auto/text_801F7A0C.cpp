@@ -114,7 +114,7 @@ extern "C" s32 getFacingDrawMask(void *);
 extern "C" s32 getFacingDrawMaskXAxis(void *);
 extern u8 lbl_8033B5B8[];
 void buildStaticGobTable(void);
-void fn_801B5D30(void *);
+void serializeStaticObjects(void *);
 void setSecondaryCollisionGroupThunk(void);
 void *fn_8013184C(void);
 void *operatorNew(u32, void *);
@@ -2454,7 +2454,7 @@ extern u8 lbl_8055EC3C;
 extern void *staticGobList;
 extern u8 lbl_8033B5B8[];
 void buildStaticGobTable(void);
-void fn_801B5D30(void *);
+void serializeStaticObjects(void *);
 void setSecondaryCollisionGroupThunk(void);
 void *fn_8013184C(void);
 void *operatorNew(u32, void *);
@@ -2470,7 +2470,7 @@ void mrModelFlushDisplayEntries(void);
 #define staticObjectsActiveFlag lbl_8055EC3C
     /* Startup finalizer for the StaticGOB/StaticObject subsystem: build the sorted GOB table, serialize the static-object list, run the setup hook, and clear the active flag. */
     buildStaticGobTable();
-    fn_801B5D30(staticObjectList);
+    serializeStaticObjects(staticObjectList);
     finishStaticObjectSetup();
     staticObjectsActiveFlag = 0;
 #undef staticObjectsActiveFlag
