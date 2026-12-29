@@ -890,7 +890,7 @@ extern float lbl_80562930;
 extern float lbl_80562928;
 extern "C" float PSQUATMultiply(void *, void *, void *);
 /** Kick a wave animation into a resource's particle sim: store the wave's two
- *  anchor points at +0x58/+0x64, add push*0.0110011 (the wave strength scale)
+    *  anchor points at +0x58/+0x64, add push*WAVE_PUSH_SCALE (the wave strength scale)
  *  to every per-point accumulator (+0x2C array, count +0x14, stride 0xC), then
  *  run one stepParticleSim step.  applyWaveAnimationOffsets calls it for the
  *  fall/up wave vectors; updateFenceRopeSim is the same kick that also copies
