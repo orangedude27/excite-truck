@@ -5,7 +5,7 @@ extern unsigned int lbl_802ED860[];
 extern void *memAlloc(void *, unsigned int, unsigned int *);
 extern void *allocFromExistingBlocks(void *, unsigned int, unsigned int *);
 extern void initBlockPool(void *, void *, void *, int, void *, int);
-void *fn_80022188(void *arg0, unsigned int arg1, unsigned int *arg2)
+void *allocSmallBlock(void *arg0, unsigned int arg1, unsigned int *arg2)
 {
   unsigned int spC;
   unsigned int sp8;
@@ -20,6 +20,7 @@ void *fn_80022188(void *arg0, unsigned int arg1, unsigned int *arg2)
   int r8;
   unsigned char *h;
   unsigned char *r5;
+    
   while (arg1 > (*p))
   {
     p++;
@@ -30,16 +31,16 @@ void *fn_80022188(void *arg0, unsigned int arg1, unsigned int *arg2)
   h = *((unsigned char **) (pool + 8));
   if ((h == 0) || ((*((unsigned int *) (h + 0xC))) == 0))
   {
-    cnt = 0xFEC / (lbl_802ED860[i & 0xFFFFFFFFFFFFFFFFu] + 4);
+    cnt = 0xFEC / (*(volatile unsigned int *)((char *)lbl_802ED860 + (i * 4)) + 4);
     if (cnt > 0x100)
     {
       cnt = 0x100;
     }
     n23 = cnt;
     {
-      unsigned int *tbl = lbl_802ED860;
+      char *tbl = (char *)lbl_802ED860;
       unsigned int i4 = i * 4;
-      sz = (0, (*((volatile unsigned int *) ((char *)tbl + i4))) + 4);
+      sz = (0, (*((volatile unsigned int *) (tbl + i4))) + 4);
       while (cnt >= 10)
       {
         p29 = (unsigned char *) allocFromExistingBlocks(arg0, (cnt * sz) + 0x14, &spC);
@@ -59,12 +60,12 @@ void *fn_80022188(void *arg0, unsigned int arg1, unsigned int *arg2)
 
       if (p29 == 0)
       {
-        sz = *(unsigned int *) ((char *)tbl + i4) + 4;
-        sz2 = *(unsigned int *) ((char *)tbl + i4) + 0x18;
+        cnt = *(unsigned int *) (tbl + i4) + 4;
+        sz2 = *(unsigned int *) (tbl + i4) + 0x18;
         for (;;)
         {
           unsigned int temp;
-          p29 = (unsigned char *) memAlloc(arg0, (n23 * sz) + 0x14, &sp8);
+          p29 = (unsigned char *) memAlloc(arg0, (n23 * cnt) + 0x14, &sp8);
           if (p29 != 0)
           {
             break;
@@ -84,10 +85,10 @@ void *fn_80022188(void *arg0, unsigned int arg1, unsigned int *arg2)
       }
     }
     {
-      unsigned int t = *((unsigned int *) (p29 - 4));
-      if ((t & 1) == 0)
+      cnt = *((unsigned int *) (p29 - 4));
+      if ((cnt & 1) == 0)
       {
-        r8 = *((int *) (t + 8));
+        r8 = *((int *) (cnt + 8));
       }
       else
       {

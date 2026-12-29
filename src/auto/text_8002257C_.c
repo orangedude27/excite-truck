@@ -10,7 +10,7 @@ extern unsigned char sHeapPool[];
 extern void *memset(void *, int, unsigned int);
 
 /* Allocates from the size-class pools (sizes up to 0x44 bytes). */
-extern void *fn_80022188(unsigned int, int);
+extern void *allocSmallBlock(unsigned int, int);
 
 /* Allocates a large block from the system heap. */
 extern void *memAlloc(unsigned int, int);
@@ -29,7 +29,7 @@ void *malloc(unsigned int size) {
         if (size > (unsigned int)-0x31) {
             result = 0;
         } else if (size <= 0x44) {
-            result = ((void *(*)(void *, unsigned int, int))fn_80022188)(heapPool, size, 0);
+            result = ((void *(*)(void *, unsigned int, int))allocSmallBlock)(heapPool, size, 0);
         } else {
             result = ((void *(*)(void *, unsigned int, int))allocLargeBlock)(heapPool, size, 0);
         }
