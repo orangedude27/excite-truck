@@ -2019,14 +2019,14 @@ extern "C" s32 zeroFatClusterData(void *volume, s32 cluster) {
     firstSector = VF_VOL_DATA_START(volume) +
                   ((cluster - VF_FAT_FIRST_CLUSTER) << VF_VOL_CLUSTER_SHIFT(volume));
     for (sectorOffset = 0; (u32)sectorOffset < VF_VOL_SECTORS_PER_CLUSTER(volume); sectorOffset++) {
-        if (readVolumeData(volume, *(s32 *)((u8 *)page + 8), firstSector + sectorOffset,
-                        0, *(u16 *)volume, &transferred, 1) != 0 ||
-            transferred != *(u16 *)volume)
+        if (readVolumeData(volume, (s32)VF_PAGE_DATA(page), firstSector + sectorOffset,
+                        0, VF_VOL_SECTOR_SIZE(volume), &transferred, 1) != 0 ||
+            transferred != VF_VOL_SECTOR_SIZE(volume))
             break;
-        vfMemset((const char *)*(void **)((u8 *)page + 8), 0, *(u16 *)volume);
-        if (VFiPFCACHE_WriteData(volume, *(s32 *)((u8 *)page + 8), firstSector + sectorOffset,
-                        0, *(u16 *)volume, &transferred, 1) != 0 ||
-            transferred != *(u16 *)volume)
+        vfMemset((const char *)VF_PAGE_DATA(page), 0, VF_VOL_SECTOR_SIZE(volume));
+        if (VFiPFCACHE_WriteData(volume, (s32)VF_PAGE_DATA(page), firstSector + sectorOffset,
+                        0, VF_VOL_SECTOR_SIZE(volume), &transferred, 1) != 0 ||
+            transferred != VF_VOL_SECTOR_SIZE(volume))
             break;
     }
 
