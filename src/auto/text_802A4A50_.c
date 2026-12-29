@@ -1109,7 +1109,7 @@ void fn_802A62CC(void *arg0, s32 arg1) {
     f32 c;
     f32 disc;
     s32 *id = (s32 *)((u8 *)arg0 + 0x1C);
-    f32 *temp;
+    f32 temp;
 
     halfFov = getPlayerProgress(*id) * 0.5f;
     nearPlane = getPlayerNearPlane(*id);
@@ -1117,15 +1117,17 @@ void fn_802A62CC(void *arg0, s32 arg1) {
     getPlayerViewportRect(&sp14, &sp10, &spC, &sp8, *id);
 
     tanHalfFov = (f32)__ieee754_tan(halfFov);
-    temp = (f32 *)((u8 *)arg0 + 0x20);
-    *temp = tanHalfFov;
+    *((f32 *)((u8 *)arg0 + 0x20)) = tanHalfFov;
 
-    sum = farPlane + nearPlane;
-    b = (-0.1f * sum) - ((2.0f * farPlane) * nearPlane);
-    c = (nearPlane * (farPlane * 0.005f)) -
-        ((0.05f * ((f32)spC * (4.0f * nearPlane))) * (farPlane - nearPlane) / (2.0f * tanHalfFov));
+    b = (-0.1f * (sum = farPlane + nearPlane)) - ((2.0f * farPlane) * nearPlane);
+    {
+        f32 k = 0.005f;
+        c = (nearPlane * (farPlane * k)) -
+            ((0.05f * ((f32)spC * (4.0f * nearPlane))) * (farPlane - nearPlane) / (2.0f * tanHalfFov));
+    }
     *((f32 *)((u8 *)arg0 + 0x24)) = 0.3f + nearPlane;
-    disc = (b * b) - ((4.0f * sum) * c);
+    temp = b * b;
+    disc = temp - ((4.0f * sum) * c);
     *((f32 *)((u8 *)arg0 + 0x28)) =
         (f32)(((-b) + (f32)mslSqrt(disc)) / (2.0f * sum));
 }
