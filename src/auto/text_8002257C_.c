@@ -30,7 +30,7 @@ void *malloc(unsigned int size) {
         if (size > (unsigned int)-0x31) {
             result = 0;
         } else if (size <= 0x44) {
-            result = ((void *(*)(void *, unsigned int, int))allocSmallBlock)(heapPool, size, 0);
+            result = ((void *(*)(void *, unsigned int, int))fn_80022188)(heapPool, size, 0);
         } else {
             result = ((void *(*)(void *, unsigned int, int))allocLargeBlock)(heapPool, size, 0);
         }
