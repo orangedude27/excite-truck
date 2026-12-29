@@ -7,7 +7,7 @@ void fn_80128668(void *);
 void *getResourceData(int, unsigned int, unsigned int *, unsigned int *, int, unsigned char *);
 void *getLocalizedText(void *);
 void Abend_Panic(char *, ...);
-extern char lbl_803401F8[];
+extern char sLayoutVersionFmt[];
 extern char lbl_80340220[];
 
 // "LAYT" layout resource.  loadLayout loads one through the resource manager
@@ -61,7 +61,7 @@ void *loadLayout(const char *name) {
     layout = getResourceData((int)name, LAYT_TAG, &version, &size, 0, &firstLoad);
     if (layout != 0) {
         if (version != LAYT_VERSION) {
-            Abend_Panic(lbl_803401F8, name, version, LAYT_VERSION);
+            Abend_Panic(sLayoutVersionFmt, name, version, LAYT_VERSION);
         }
         if (firstLoad != 0) {
             currentEntry = layout + 0x68;
