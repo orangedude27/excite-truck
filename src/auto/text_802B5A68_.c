@@ -1105,7 +1105,7 @@ extern void noopTerrainDebugViewerClose(void);
 #define endSampleOverlay   noopTerrainDebugViewerClose /* flush it once the pass is done */
 #pragma push
 #pragma use_lmw_stmw off
-void fn_802B6F34(void *arg0, void *arg1, void (*arg2)(s16, s16, u8))
+void forEachBrushCell(void *arg0, void *arg1, void (*arg2)(s16, s16, u8))
 {
   f32 sp[4];
   f32 x;
@@ -1322,7 +1322,7 @@ void rebuildDirtyTerrainBlocks(void) {
 }
 #pragma push
 #pragma scheduling invalid_target
-/* "tedash.val" debug viewer: the brush callback handed to fn_802B6F34(), which
+/* "tedash.val" debug viewer: the brush callback handed to forEachBrushCell(), which
  * walks the terrain grid around the brush and reports each bilinearly sampled
  * byte.  What becomes of the sample depends on the view mode:
  *   2 Material-Map - paint the selected water layer at full strength, blended by
@@ -1436,12 +1436,12 @@ void updateTerrainBrush(void) {
         gTerrainDirtyBounds[2] = 0x400;
         gTerrainDirtyBounds[3] = -0x400;
         gTerrainDirtyBounds[1] = -0x400;
-        fn_802B6F34(sp8,
+        forEachBrushCell(sp8,
                     (u8 *)(lbl_804BE7D8 + gSelectedBrush * 0x128),
                     (void (*)(s16, s16, u8))applyBrushSample);
         rebuildDirtyTerrainBlocks();
     } else if ((((Struct804BFF80 *)&gDebugInputState)->unk0[3] & 2) == 0) {
-        fn_802B6F34(sp8,
+        forEachBrushCell(sp8,
                     (u8 *)(lbl_804BE7D8 + gSelectedBrush * 0x128),
                     (void (*)(s16, s16, u8))drawTerrainMarkerCallback);
     }

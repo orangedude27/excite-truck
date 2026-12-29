@@ -139,7 +139,7 @@ float getWorldScaleFactor(void) { return sWorldScale; }
 }
 
 /* "tedash.val" terrain debug viewer, view mode 5: draw one sampled grid cell in
- * world space.  fn_802B6F34() walks the brush area and calls the viewer's brush
+ * world space.  forEachBrushCell() walks the brush area and calls the viewer's brush
  * callback applyBrushSample() for every bilinearly sampled cell; in mode 5 that
  * callback reports the sample here with the cell's world position (its grid
  * coordinates scaled by 2.0), inside the overlay begun by noopTerrainDebugViewerOpen() and
@@ -151,7 +151,7 @@ float getWorldScaleFactor(void) { return sWorldScale; }
 
 /* "tedash.val" terrain debug viewer, view mode 5: open the world-space overlay
  * that the sampled cells are reported to (drawDebugWorldPoint) and closed by
- * noopTerrainDebugViewerClose().  fn_802B6F34() hands it the two opposite corners of the brush
+ * noopTerrainDebugViewerClose().  forEachBrushCell() hands it the two opposite corners of the brush
  * area in world units -- corner0 (x,y) at grid cell (0,0) and corner1 (x,y) at
  * (width-1,height-1), each a pair of floats -- plus the far corner's unscaled
  * grid x.  The overlay draws nothing in this build, so all three are ignored. */
@@ -160,7 +160,7 @@ float getWorldScaleFactor(void) { return sWorldScale; }
 }
 
 /* "tedash.val" terrain debug viewer, view mode 5: close the world-space overlay
- * noopTerrainDebugViewerOpen() opened for one brush pass.  fn_802B6F34() calls it once every
+ * noopTerrainDebugViewerOpen() opened for one brush pass.  forEachBrushCell() calls it once every
  * sampled cell of the brush area has been reported to drawDebugWorldPoint(), so this is
  * where the overlay would be flushed to the screen -- and, like the other two
  * hooks of that pass, it draws nothing in this build. */
@@ -207,103 +207,130 @@ static inline f32 fn_80204054_cvt(u32 value, f64 bias) {
 #pragma processor 750
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
-s32 fn_80204054(Vec *outPos, Vec *outNormal, s16 *context, f32 *m, s32 screenX, s32 screenY) {
-    Vec dir;
-    Vec pos;
-    Vec hit;
-    Vec orig;
-    s32 info;
-    s16 localContext;
-    f32 x, y, z, p, q, r, a, b, c;
-    f32 dy, dx, scale;
-    register f32 step, dist, minStep, maxDist, mult, tol;
-    s32 noHit, flagB, found;
-
-    scale = (f32)(sScreenWidth / 2) / lbl_8055FC88;
-    dx = (f32)(screenX - sScreenWidth / 2);
-    dy = (f32)(screenY - sScreenHeight / 2);
-
-    a = m[6] * scale;
-    b = m[7] * scale;
-    c = m[8] * scale;
-    p = m[0] * dx;
-    q = m[1] * dx;
-    r = m[2] * dx;
-    dy = -dy;
-    x = m[3] * dy;
-    y = m[4] * dy;
-    z = m[5] * dy;
-    dir.x = a + p + x;
-    dir.y = b + q + y;
-    dir.z = c + r + z;
-    PSVECNormalize(&dir, &dir);
-
-    if (context == 0) {
-        context = &localContext;
-    }
-
-    step = 10.0f;
-    tol = 0.0254f;
-    dist = step;
-    mult = 0.5f;
-    maxDist = 10000000.0f;
-    minStep = 0.01f;
-    flagB = 0;
-
-    for (;;) {
-        f32 px, py, pz;
-        found = 0;
-        px = m[9] + dir.x * dist;
-        py = m[10] + dir.y * dist;
-        pz = m[11] + dir.z * dist;
-        orig.x = px;
-        orig.y = py;
-        orig.z = pz;
-        pos.x = px;
-        pos.y = py;
-        pos.z = pz;
-
-        invalidateIndex(context);
-        noHit = (queryGroundFromPoint(context, &pos, (s32)&hit, (s32)&info) == 0);
-        if (noHit == 0) {
-            if (pos.y > orig.y) {
-                found = 1;
-                goto block11;
-            }
-            if ((f32)__fabs((f64)(pos.y - orig.y)) > tol) {
-                if (flagB != 0) {
-                    step *= mult;
-                }
-                dist += step;
-                goto block11;
-            }
-        } else {
-            found = 1;
-        block11:
-            if (found != 0) {
-                step *= mult;
-                flagB = 1;
-                dist -= step;
-            }
-            if (dist > maxDist) {
-                noHit = 1;
-                Abend_Log(lbl_8033BAD8, orig.x, orig.z);
-            } else if (step > minStep) {
-                continue;
-            }
+s32 fn_80204054(Vec *outPos, Vec *outNormal, s16 *context, const f32 *m, s32 screenX, s32 screenY)
+{
+  s32 noHit;
+  Vec dir;
+  Vec pos;
+  Vec hit;
+  Vec orig;
+  s32 info;
+  s16 localContext;
+  f32 x;
+  f32 y;
+  f32 z;
+  f32 p;
+  f32 q;
+  f32 r;
+  f32 b;
+  f32 c;
+  f32 dy;
+  f32 dy_1;
+  f32 dx;
+  f32 scale;
+  register f32 step;
+  register f32 dist;
+  register f32 minStep;
+  register f32 maxDist;
+  register f32 mult;
+  u16 flagB;
+  register f32 tol;
+  s32 found;
+  f32 temp;
+  f32 temp2;
+  f32 temp3;
+  scale = ((f32) (sScreenWidth / 2)) / lbl_8055FC88;
+  dx = (f32) (screenX - (sScreenWidth / 2));
+  dy = -(f32) (screenY - (sScreenHeight / 2));
+  temp2 = m[6] * scale;
+  b = m[7] * scale;
+  c = m[8] * scale;
+  dir.x = temp2 + m[0] * dx + m[3] * dy;
+  dir.y = b + m[1] * dx + m[4] * dy;
+  dir.z = c + m[2] * dx + m[5] * dy;
+  PSVECNormalize(&dir, &dir);
+  if (context == 0)
+  {
+    context = &localContext;
+  }
+  step = 10.0f;
+  tol = 0.0254f;
+  dist = step;
+  mult = 0.5f;
+  maxDist = 10000000.0f;
+  minStep = 0.01f;
+  flagB = 0;
+  for (;;)
+  {
+    f32 px;
+    f32 py;
+    f32 pz;
+    found = 0;
+    px = m[9] + (dir.x * dist);
+    py = m[10] + (dir.y * dist);
+    pz = m[11] + (dir.z * dist);
+    orig.x = px;
+    orig.y = py;
+    orig.z = pz;
+    pos.x = px;
+    pos.y = py;
+    pos.z = pz;
+    invalidateIndex(context);
+    noHit = queryGroundFromPoint(context, &pos, (s32) (&hit), (s32) (&info)) == 0;
+    if (noHit == 0)
+    {
+      if (pos.y > orig.y)
+      {
+        found = 1;
+        goto block11;
+      }
+      if (((f32) __fabs((f64) (pos.y - orig.y))) > tol)
+      {
+        if (flagB != 0)
+        {
+          step *= mult;
         }
-        if (noHit == 0) {
-            outPos->x = pos.x;
-            outPos->y = pos.y;
-            outPos->z = pos.z;
-            if (outNormal != 0) {
-                outNormal->x = hit.x;
-                outNormal->y = hit.y;
-                outNormal->z = hit.z;
-            }
-        }
-        return noHit == 0;
+        dist += step;
+        goto block11;
+      }
     }
+    else
+    {
+      found = 1;
+      block11:
+      if (found != 0)
+      {
+        step *= mult;
+        flagB = 1;
+        dist -= step;
+      }
+
+      if (dist > maxDist)
+      {
+        noHit = 1;
+        Abend_Log(lbl_8033BAD8, orig.x, orig.z);
+      }
+      else
+        if (step > minStep)
+      {
+        continue;
+      }
+    }
+    if (noHit == 0)
+    {
+      outPos->x = pos.x;
+      outPos->y = pos.y;
+      outPos->z = pos.z;
+      if (outNormal != 0)
+      {
+        outNormal->x = hit.x;
+        outNormal->y = hit.y;
+        outNormal->z = hit.z;
+      }
+    }
+    return noHit == 0;
+  }
+
 }
 /* Empty scratch hook of this unit -- the stage/terrain module that owns the
  * screen-ray ground probe fn_80204054.  Its neighbours here are the no-op
