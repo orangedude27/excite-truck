@@ -888,29 +888,31 @@ extern "C" void updateFenceRopeSim(void *sim, float *outPoints, int *outCount, c
 extern float lbl_80562930;
 extern float lbl_80562928;
 extern "C" float PSQUATMultiply(void *, void *, void *);
-extern "C" void offsetResourceVertices(void *arg0, const Vec3 *arg1, const Vec3 *arg2, const Vec3 *arg3) {
+/* Store the two anchors at +0x58/+0x64, add push*0.0110011 to every
+ * accumulator (+0x2C array, count +0x14), then step the resource's particle sim. */
+extern "C" void offsetResourceVertices(void *sim, const Vec3 *anchorA, const Vec3 *anchorB, const Vec3 *push) {
     float scaled[3];
     int i;
     float *p;
     int off;
     float temp;
 
-    *(Vec3 *)((char *)arg0 + 0x58) = *arg1;
-    *(Vec3 *)((char *)arg0 + 0x64) = *arg2;
-    float x = arg3->x;
+    *(Vec3 *)((char *)sim + 0x58) = *anchorA;
+    *(Vec3 *)((char *)sim + 0x64) = *anchorB;
+    float x = push->x;
     temp = 0.0110011f;
     scaled[0] = x * temp;
-    scaled[1] = arg3->y * temp;
-    scaled[2] = arg3->z * temp;
+    scaled[1] = push->y * temp;
+    scaled[2] = push->z * temp;
 
-    for (i = 0, off = 0; i < *(int *)((char *)arg0 + 0x14); i++, off += 0xC) {
-        p = (float *)(*(char **)((char *)arg0 + 0x2C) + off);
+    for (i = 0, off = 0; i < *(int *)((char *)sim + 0x14); i++, off += 0xC) {
+        p = (float *)(*(char **)((char *)sim + 0x2C) + off);
         p[0] += scaled[0];
         p[1] += scaled[1];
         p[2] += scaled[2];
     }
 
-    stepParticleSim((int)arg0);
+    stepParticleSim((int)sim);
 }
 #pragma push
 #pragma processor 750
