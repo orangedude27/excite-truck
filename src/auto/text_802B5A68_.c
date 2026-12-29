@@ -2145,7 +2145,7 @@ public:
 /* Camera validity callback installed by initDebugResources via setCameraValidityCallback:
  * reports the camera valid while the debug UI state's secondary name filter (str2 at +0x34) is empty. */
 s32 debugCameraValidityCheck(void) {
-    return (s8)((Struct804BFF80 *)&gDebugInputState)->str2[0] == 0;
+    return (s8)((DebugViewerInputState *)&gDebugInputState)->str2[0] == 0;
 }
 
 #pragma push
