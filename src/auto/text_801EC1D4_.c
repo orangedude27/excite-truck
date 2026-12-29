@@ -257,7 +257,7 @@ static inline Vec3 getPropertyVector(void *property, char *label) {
  * the part returned by Parent::get(index); zeroes it when the part is absent. */
 void setupSlopeFromPoints(void *out, void *parent, int index, int value, float scale, float bias) {
     extern char sPropertyVal1Label, lbl_8055AFE4;
-    extern float lbl_80562E8C;
+    extern float sInchToMeter;
     register void *result;
     Vec3 first, second;
     float dx, dy, slopeX, slopeY;
@@ -279,10 +279,10 @@ void setupSlopeFromPoints(void *out, void *parent, int index, int value, float s
         temp3 = second.f.x * scale - bias;
         second.f.x = temp3;
         temp4 = first.f.y;
-        first.f.y = temp4 * lbl_80562E8C;
-        second.f.y = second.f.y * lbl_80562E8C;
-        first.f.z = first.f.z * lbl_80562E8C;
-        second.f.z = second.f.z * lbl_80562E8C;
+        first.f.y = temp4 * sInchToMeter;
+        second.f.y = second.f.y * sInchToMeter;
+        first.f.z = first.f.z * sInchToMeter;
+        second.f.z = second.f.z * sInchToMeter;
         temp2 = second.f.x - first.f.x;
         dx = temp2;
         dy = second.f.z - first.f.z;
@@ -966,7 +966,7 @@ extern void DrawList_SubmitTriangles(void *, int, void *, int);
 extern void DrawList_RestoreNormalMode(void);
 extern unsigned short lbl_802F9AD0[];
 extern unsigned char lbl_8055AFC8;
-extern float lbl_8055EBBC, lbl_80562E8C, lbl_80562E9C, lbl_80562EA0;
+extern float lbl_8055EBBC, sInchToMeter, lbl_80562E9C, lbl_80562EA0;
 extern float lbl_80562EA4, lbl_80562EA8, lbl_80562EAC, lbl_80562EB0, lbl_80562EB4;
 extern float lbl_80562EB8, lbl_80562EBC, lbl_80562EC0, lbl_80562EC4;
 #pragma cplusplus on
@@ -1053,7 +1053,7 @@ void drawVehicleInteriorView(void *arg0)
       big[i].z = lbl_80562E88;
     }
     dir2.x = lbl_80562E88;
-    dir2.y = lbl_80562E8C;
+    dir2.y = sInchToMeter;
     dir2.z = lbl_80562EC4;
     {
       float s1 = *(float *)(*(char **)(o + 0x3C) + 0x38);
