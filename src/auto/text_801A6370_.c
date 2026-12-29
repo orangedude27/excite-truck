@@ -44,6 +44,9 @@
 // fail/refuse (lease held, expires 1798548489); file_status unchanged (15/20,
 // .sdata2 @86/@87 still listed); facts/pages/mod queues still empty. Comment-
 // only edit accepted — the ticksToSeconds match stands. OPEN ITEMS unchanged.
+// Next session re-verified once more (release_function/get_candidate strip
+// target_function; claim_readable refused while the lease stands; facts/pages
+// empty; file_status unchanged). Comment-only edit accepted — match stands.
 
 // OPEN ITEMS (once function tools work):
 // - ticksToSeconds (0x801A6370): DONE — the in-file bias-below-union variant is
