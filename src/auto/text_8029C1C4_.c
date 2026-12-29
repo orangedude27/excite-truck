@@ -333,7 +333,7 @@ extern "C" void loadWaterConfig(void) {
 extern "C" void *getQuietValueFile(void *);
 extern "C" void releaseValueFile(void *);
 extern "C" void *operatorNew(int, void *);
-extern "C" void *fn_8029D148(void *, void *, float *, int);
+extern "C" void *initWaterPool(void *, void *, float *, int);
 extern "C" void *fn_8029E754(void *, void *, int);
 extern "C" void Abend_Panic(const char *, ...);
 extern "C" void *memset(void *, int, unsigned int);
@@ -361,7 +361,7 @@ extern "C" void *memset(void *, int, unsigned int);
         virtual void m28(); virtual void m2C(); virtual void m30(); virtual Vec getVec3(void *key);
         virtual void m38(); virtual Vec2 getVec2(void *key);
     };
-    /* the values every new pool starts with; fn_8029D148 copies them into it */
+    /* the values every new pool starts with; initWaterPool copies them into it */
     struct PoolDefaults {
         float f00;                    /* +0x00  0.25 */
         float f04;                    /* +0x04  0 */
@@ -413,7 +413,7 @@ extern "C" void *memset(void *, int, unsigned int);
             params.up = entry->getVec2(&lbl_8055CAC4);
             pool = operatorNew(0x78, base + 0xE0);    /* "water pool" */
             if (pool != 0)
-                pool = fn_8029D148(pool, &init, (float *)&params, texture);
+                pool = initWaterPool(pool, &init, (float *)&params, texture);
             idx = numWaterPools;
             waterPools[idx] = (int)pool;
             numWaterPools = idx + 1;
@@ -790,7 +790,7 @@ void fn_8029CD48(void *object) {
 #pragma push
 #pragma processor 750
 #pragma scheduling invalid_target
-void *fn_8029D148(void *arg0, void *arg1, float *arg2, int arg3) {
+void *initWaterPool(void *arg0, void *arg1, float *arg2, int arg3) {
 #pragma opt_common_subs off
 #pragma use_lmw_stmw off
     extern double mslSqrt(float);
