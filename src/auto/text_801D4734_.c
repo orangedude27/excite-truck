@@ -1244,8 +1244,11 @@ int actionSequenceHasRumble(void *actionSeq) {
 }
 
 extern char vtable_Obstacle_ASE[];
-/* Initialize an object with primary/secondary vtables and two inline buffer descriptors at +0x10/+0x70. */
-/* Obstacle_ASE constructor: install primary/secondary vtables and reset its two inline lists (+0x10/+0x70). */ void initObstacleASE(void *object) {
+/* Obstacle_ASE constructor: install the class vtable at +0 and the dispatch
+ * sub-object's vtable (vtable+0x38) at +4, clear the dispatch-list word at +8, and
+ * set up the two inline fixed lists -- one headed at +0x10 (storage +0x1C, capacity
+ * 4) and one headed at +0x70 (storage +0x7C, capacity 0x40). */
+void initObstacleASE(void *object) {
     char *self;
     char *obstacleVtable;
     char *list1Storage;
