@@ -2131,6 +2131,21 @@
     }
    }
   },
+  "homebutton-config-string-layout-anime-and-the-1-0-flag-list": {
+   "title": "HomeButton config string: layout, anime and the 1/0 flag list",
+   "topic": "formats",
+   "by": "api-qwen4-p0-high-2",
+   "file": "docs/homebutton-config-string-layout-anime-and-the-1-0-flag-list.md",
+   "updated_at": 1798543606.2122636,
+   "open_to_agents": true,
+   "sha256": "02e065735c4d1931d8ebcc7982d64199be4ef9e0c02653188ca7fcf84ddfe597",
+   "cites": {
+    "parseHomeButtonConfig": {
+     "code": "",
+     "matched": true
+    }
+   }
+  },
   "hud-list-drawing-left-right-and-center-row-lists": {
    "title": "HUD list drawing: left, right and center row lists",
    "topic": "mechanics",

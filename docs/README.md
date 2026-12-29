@@ -73,6 +73,7 @@ Written in decompdecomp from the decompiled code. Written pages can be edited he
 - [drgc texture cache: format-id dispatch, slot pool and GX texture creation](drgc-texture-cache-format-id-dispatch-slot-pool-and-gx-textu.md)
 - [Event paths: bracket records, event\_goal children and the cleared/reached flags](event-paths-bracket-records-event-goal-children-and-the-clea.md)
 - [frame64 placement records: encoded 3x4 frames and basis vector attributes](frame64-placement-records-encoded-3x4-frames-and-basis-vecto.md)
+- [HomeButton config string: layout, anime and the 1/0 flag list](homebutton-config-string-layout-anime-and-the-1-0-flag-list.md)
 - [Inline layouts: '$'-tagged descriptions, buildInlineLayout and the LAYT entry record](inline-layouts-tagged-descriptions-buildinlinelayout-and-the.md)
 - [Resource sets and external TOCs: the resource library of text\_8012A388](resource-sets-and-external-tocs-the-resource-library-of-text.md)
 - [The track.sol (SOLB) collision resource: header, byte-swap, solid records and quadtree](the-track-sol-solb-collision-resource-header-byte-swap-solid.md)
