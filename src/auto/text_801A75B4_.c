@@ -30,8 +30,8 @@ typedef struct PointerStateCopy { float x, y; unsigned char a, b, c; } PointerSt
 typedef PointerStateCopy Tail_801A7A5C;
 static ControllerInputState sCurrControllerRows[4] = {0};
 static ControllerInputState sPrevControllerRows[4] = {0};
-static Tail_801A7A5C sCurrPointerCopy = {0};
-static Tail_801A7A5C sPrevPointerCopy = {0};
+static PointerStateCopy sCurrPointerCopy = {0};
+static PointerStateCopy sPrevPointerCopy = {0};
 extern unsigned char sPointerState[]; /* pointer state: f32 x @0, f32 y @4, button bits @8..10 */
 extern int sScreenWidth; /* screen width (640) */
 extern int sScreenHeight; /* screen height (480) */
