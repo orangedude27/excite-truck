@@ -297,23 +297,22 @@ extern "C" char lbl_803369A0[];
 #pragma cplusplus on
 #pragma scheduling invalid_target
 extern "C" void *memcpy(void *, const void *, unsigned long);
-extern "C" void fn_801B8CC0(float *arg0, int arg1, int *arg2, float *arg3, float arg4, float arg5) {
-    void *p;
-    int result;
-
-    memcpy(arg0, arg3, 12);
-    result = hasMRJTItem(arg1, (int)arg2);
-    if (result != 0) {
-        p = createModelHandle(arg1, (int)arg2, -1);
+#pragma push
+#pragma scheduling on
+extern "C" void fn_801B8CC0(Vec *arg0, int arg1, int *arg2, Vec arg3) {
+    *arg0 = arg3;
+    if (hasMRJTItem(arg1, (int)arg2) != 0) {
+        void *p = createModelHandle(arg1, (int)arg2, -1);
         if (p != 0) {
             getNodeWorldTranslation(arg0, p);
             destroyModelHandle(p);
         }
     } else {
-        result = MRModel_GetResourceName(arg1);
+        int result = MRModel_GetResourceName(arg1);
         Abend_Log(lbl_803369A0, (int)arg2, result);
     }
 }
+#pragma pop
 extern "C" void *createTrailerCar(void) {
     /* Allocate and initialize a "trlr_car" object (0x2760 bytes), set its vtable
        (lbl_803369D0), clear/init fields at 0x2700/0x2710/0x272C/0x2730/0x2738/0x275C,
