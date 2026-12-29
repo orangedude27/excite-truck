@@ -4,14 +4,14 @@
 #include <types.h>
 
 extern void fn_8000D838(void *);
-extern char lbl_8055EDB0;
+extern char sUnitStaticDtorRecord_80209D04_;
 extern int lbl_804892A8[];
 #pragma scheduling invalid_target
 #pragma opt_propagation off
 /* Initializes the module state block (lbl_804892A8) and registers its init
  * guard with fn_8000D838. */
 /* Module static initializer: register this unit's static-destructor node, then set the module state block (lbl_804892A8) to its defaults {0, 123, 0, 0, 0}. */ void initModuleStateDefaults(void) {
-#define moduleInitState lbl_8055EDB0
+#define moduleInitState sUnitStaticDtorRecord_80209D04_
 #define moduleState     lbl_804892A8
     int defaultCount;
     fn_8000D838(&moduleInitState);
