@@ -83,34 +83,30 @@ void fn_802A0D60(s32 arg0, float *arg1, float *arg2, float *arg3, s32 arg4, floa
             sp10[3] = zero;
             sp10[4] = y;
             probeGroundSurface(arg0, &sp10[2]);
-            u = a != 0 ? 1.0f : 0.0f;
-            w = b != 0 ? 1.0f : 0.0f;
+            u = a != 0 ? lbl_805646F4 : lbl_805646F0;
+            w = b != 0 ? lbl_805646F4 : lbl_805646F0;
             blendVertexOrientationThunk(sDecalDrawList, color, (u32)(((i ^ 1) >> 1) - ((i ^ 1) & i)) >> 31, sp10[2], sp10[3], sp10[4], u, w);
         }
     }
 }
-#pragma pop
 
-float signedPlaneSideDistance(void * __restrict arg0, void * __restrict arg1, void * __restrict arg2) {
-    float * __restrict p0 = arg0;
-    float * __restrict p1 = arg1;
-    float * __restrict p2 = arg2;
+float signedPlaneSideDistance(void * __restrict dir, void * __restrict projected, void * __restrict current) {
     volatile float d[2];
-    float r2;
-    float r1;
-    float dy;
-    float dx;
-    float y;
-    float x;
-    dx = p1[0] - p2[0];
-    dy = p1[1] - p2[1];
-    x = p0[0];
-    y = p0[1];
-    r1 = x * dx;
-    d[0] = dx;
-    r2 = y * dy;
-    d[1] = dy;
-    return r1 + r2;
+    float dotY;
+    float dotX;
+    float offsetY;
+    float offsetX;
+    float dirY;
+    float dirX;
+    offsetX = ((float *)projected)[0] - ((float *)current)[0];
+    offsetY = ((float *)projected)[1] - ((float *)current)[1];
+    dirX = ((float *)dir)[0];
+    dirY = ((float *)dir)[1];
+    dotX = dirX * offsetX;
+    d[0] = offsetX;
+    dotY = dirY * offsetY;
+    d[1] = offsetY;
+    return dotX + dotY;
 }
 
 #pragma cplusplus on
@@ -296,7 +292,7 @@ void fn_802A1290(void) {
     float sp10[2];
     float sp8[2];
     s32 n, i, j;
-    float k, a, sz, scale, lo, d, b, hi;
+    float sz, a, d, b;
     float t, offsetX, offsetY;
     initZoneLiteDisplay();
     if (shouldShowGroundSflineDebug() != 0) {
@@ -311,25 +307,23 @@ void fn_802A1290(void) {
         lbl_8055F860[0] = lbl_8055F858[1];
         lbl_8055F860[1] = -lbl_8055F858[0];
         invalidateIndex(sp8);
-        a = sz * lbl_805646EC;
-        b = lbl_805646EC * (lbl_80564718 * sz);
+        a = sz * 0.5f;
+        b = 0.5f * (0.75f * sz);
         d = a - b;
-        k = lbl_80564708;
-        scale = lbl_8056471C; hi = lbl_805646F4; lo = lbl_805646F0;
         for (i = 0; i < n; i++) {
             for (j = 0; j < 3; j++) {
-                sp18[0] = lbl_8055F850[0] + lbl_8055F858[0] * (k * (float)j);
-                sp18[1] = lbl_8055F850[1] + lbl_8055F858[1] * (k * (float)j);
-                offsetX = lbl_8055F860[0] * (k * (float)i - a);
-                offsetY = lbl_8055F860[1] * (k * (float)i - a);
+                sp18[0] = lbl_8055F850[0] + lbl_8055F858[0] * (1.5f * (float)j);
+                sp18[1] = lbl_8055F850[1] + lbl_8055F858[1] * (1.5f * (float)j);
+                offsetX = lbl_8055F860[0] * (1.5f * (float)i - a);
+                offsetY = lbl_8055F860[1] * (1.5f * (float)i - a);
                 sp18[0] += offsetX;
                 sp18[1] += offsetY;
                 sp10[1] = sp18[1] - lbl_8055F850[1];
                 sp10[0] = sp18[0] - lbl_8055F850[0];
                 t = ((float)mslSqrt(sp10[0] * sp10[0] + sp10[1] * sp10[1]) - b) / d;
-                t = hi < t ? hi : t;
-                t = t > lo ? t : lo;
-                fn_802A0D60((s32)sp8, sp18, lbl_8055F858, lbl_8055F860, (i + j) & 1, lbl_80564708, hi + t * scale);
+                t = 1.0f < t ? 1.0f : t;
+                t = t > 0.0f ? t : 0.0f;
+                fn_802A0D60((s32)sp8, sp18, lbl_8055F858, lbl_8055F860, (i + j) & 1, 1.5f, 1.0f + t * -1.0f);
             }
         }
     } else {
