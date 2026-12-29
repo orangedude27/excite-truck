@@ -795,7 +795,7 @@ extern "C" void drawLapTitle(s32 records, s32 player) {
                         }
                     }
                 }
-                boundedSprintf(scratch.lapText, 0x1E, strings + 0x28C, record->entries[player].lap);
+                boundedSprintf(scratch.lapText, 0x1E, strings + STR_LAP_COUNT_FMT, record->entries[player].lap);
                 message = getLocalizedText(scratch.lapText);
                 {
                     s32 spaceLeft = 0x20;
