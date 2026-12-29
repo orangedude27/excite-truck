@@ -1197,9 +1197,9 @@ int isActionSequenceInState(int sequence, int state) {
 void isActionSequencePlaying(int sequence) {
     (void)isActionSequenceInState(sequence, ACTION_SEQ_PLAYING);
 }
-/* Return nonzero when the registered action sequence's state field (+0x4) is
- * ACTION_SEQ_READY (1), or 0 when the sequence is not in the global list. */
-/* Tail-call wrapper: checks whether the registered action sequence is idle (state ACTION_SEQ_READY); result discarded by the caller. */ void isActionSequenceReady(int sequence) {
+/* Tail-call wrapper: report whether the registered action sequence is idle (state
+ * ACTION_SEQ_READY); the answer is deliberately discarded. */
+void isActionSequenceReady(int sequence) {
     (void)isActionSequenceInState(sequence, ACTION_SEQ_READY);
 }
 
