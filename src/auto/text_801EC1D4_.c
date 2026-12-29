@@ -32,7 +32,7 @@ extern long gCarEffectIdTable[]; /* up to 8 live vehicle render objects, by rend
 extern char sVehicleRenderVtable[];
 extern char lbl_8033A0B0[];
 __declspec(section ".sdata") extern char sCarExtension[];
-__declspec(section ".sdata") extern char lbl_8055AFF4[];
+__declspec(section ".sdata") extern char sCarPathFormat[];
 void initVehicleWheels(void *, void *);
 void loadResourceConfig(void *, void *, int, int);
 void *getSceneState(void);
@@ -433,7 +433,7 @@ void *constructVehicleRenderObject(char *a0, char *a1, char *a2)
   {
     var = 0;
   }
-  boundedSprintf(sp8, 0x40, lbl_8055AFF4, a2 + 0x44);
+  boundedSprintf(sp8, 0x40, sCarPathFormat, a2 + 0x44);
   initVehicleRenderConfig(a0, a2 + 0x44, *((int *) (a2 + 0x6C)), var, sp8);
   initVehicleWheels(a0, a1);
   loadResourceConfig(a0, a1, (int) (a2 + 0x44), (int) sp8);
