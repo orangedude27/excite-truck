@@ -255,7 +255,7 @@ void setupSlopeFromPoints(void *out, void *parent, int index, int value, float s
     extern float lbl_80562E8C;
     register void *result;
     Vec3 first, second;
-    float slopeX, slopeY, dx, dy;
+    float dx, dy, slopeX, slopeY;
     float temp2;
     float temp3;
     float temp4;
@@ -264,10 +264,12 @@ void setupSlopeFromPoints(void *out, void *parent, int index, int value, float s
     *(volatile int *)out = value;
     result = fn_801EC59C_parent_get(parent, index);
     if (result != 0) {
-      float temp;
+        float temp;
+        float temp6;
         first = fn_801EC59C_getv(result, &lbl_8055AFDC);
         second = fn_801EC59C_getv(result, &lbl_8055AFE4);
-        temp = first.f.x * scale - bias;
+        temp6 = first.f.x * scale - bias;
+        temp = temp6;
         first.f.x = temp;
         temp3 = second.f.x * scale - bias;
         second.f.x = temp3;
@@ -1205,12 +1207,9 @@ void fn_801EDF18(void* arg0) {
     index = *(long*)((char*)arg0 + 0x480) - 1;
     while (index >= 0 && temp_f31 < (*(float*)((char*)arg0 + index * 8 + 0x404) * *(float*)((char*)arg0 + index * 8 + 0x404))) index--;
     if (index < 0) return;
-#pragma push
-#pragma opt_propagation off
     if (*(long*)((char*)arg0 + 0x40) != GetPlayerCarIndex(-1)) goto process;
     if (GetPlayerConfigFlag2(-1) != 0) goto process;
     return;
-#pragma pop
 process:
     firstValue = *(volatile long*)((char*)arg0 + 0x28);
     secondValue = *(volatile long*)((char*)arg0 + 0x2C);
@@ -1617,28 +1616,16 @@ long fn_801EEE38(void)
 {
   long *entries;
   long context;
-  unsigned short i;
+  unsigned long i;
   long value;
   context = getRacerStateBlock();
   entries = gCarEffectIdTable;
   i = 0;
-  goto check;
-  loop:
-  setupVehicleDashboard(value, context);
-
-  { long *__fence_entries; do { __fence_entries = entries; } while (0); __fence_entries++; }
-  i++;
-  if (i < 8u)
+  while ((value = (i < 8u) ? *entries : 0) != 0)
   {
-    goto check;
-  }
-  return 0;
-  check:
-  value = *entries;
-
-  if (value != 0)
-  {
-    goto loop;
+    setupVehicleDashboard(value, context);
+    entries++;
+    i++;
   }
   return value;
 }
