@@ -5763,7 +5763,7 @@ extern s32 VFiPFCACHE_WriteData(void *, s32, s32, s32, u16, u32 *, s32);
 extern s32 vfMemset(s32, s32);
 #pragma push
 #pragma opt_strength_reduction off
-extern "C" s32 fn_800ACDF8(void *arg0, s32 arg1)
+extern "C" s32 zeroFatClusterData(void *arg0, s32 arg1)
 {
   void *sp10;
   s32 spC;
@@ -6348,11 +6348,11 @@ extern "C" s32 VFiPFUpdateFSInfo(void *);
 extern s32 VFiPFFAT_WriteSectorToCache(void *, s32, s32, s32, u16);
 #pragma push
 #pragma use_lmw_stmw off
-extern "C" s32 fn_800ACDF8(void *, s32);
+extern "C" s32 zeroFatClusterData(void *, s32);
 extern s32 vfClaimCachePage(void *, s32, void **, s32 *);
 #pragma push
 #pragma use_lmw_stmw off
-extern "C" s32 fn_800ACDF8(void *, s32);
+extern "C" s32 zeroFatClusterData(void *, s32);
 extern "C" s32 findFreeFatRun(void *, s32, s32, s32, u32 *, u32 *);
 extern "C" s32 VFiPFFAT_WriteClusterPage(void *, u32, u32, u32, s32, void *);
 extern "C" s32 VFiPFUpdateFSInfo(void *);
@@ -6438,7 +6438,7 @@ extern "C" s32 fn_800ADA24(void *arg0, s32 arg1, u32 arg2, u32 *arg3, u32 *arg4,
     if (result != 0) return result;
     if (first == -1) return 0;
     if (arg5 != 0) {
-        result = fn_800ACDF8(context, first);
+        result = zeroFatClusterData(context, first);
         if (result != 0) return result;
     }
     result = vfClaimCachePage(context, -1, &page, &pageIndex);

@@ -2659,7 +2659,7 @@ extern s32 VFiPFCACHE_WriteData(void *, s32, s32, s32, u16, u32 *, s32);
 extern s32 vfMemset(s32, s32);
 #pragma push
 #pragma opt_strength_reduction off
-extern "C" s32 fn_800ACDF8(void *arg0, s32 arg1);
+extern "C" s32 zeroFatClusterData(void *arg0, s32 arg1);
 
 #pragma pop
 extern "C" s32 VFiPFFAT_GetChainEntryNoPage(void *fileInfo, u32 clusterIndex, u32 *outCluster, u32 *foundInCache);
@@ -2753,11 +2753,11 @@ extern "C" s32 VFiPFUpdateFSInfo(void *);
 extern s32 VFiPFFAT_WriteSectorToCache(void *, s32, s32, s32, u16);
 #pragma push
 #pragma use_lmw_stmw off
-extern "C" s32 fn_800ACDF8(void *, s32);
+extern "C" s32 zeroFatClusterData(void *, s32);
 extern s32 vfClaimCachePage(void *, s32, void **, s32 *);
 #pragma push
 #pragma use_lmw_stmw off
-extern "C" s32 fn_800ACDF8(void *, s32);
+extern "C" s32 zeroFatClusterData(void *, s32);
 extern "C" s32 findFreeFatRun(void *, s32, s32, s32, u32 *, u32 *);
 extern "C" s32 VFiPFFAT_WriteClusterPage(void *, u32, u32, u32, s32, void *);
 extern "C" s32 VFiPFUpdateFSInfo(void *);
