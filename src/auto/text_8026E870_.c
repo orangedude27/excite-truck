@@ -199,7 +199,7 @@ done:
     }
 }
 
-extern f32 sCameraPitchDefault, sCameraPitchType5, lbl_80563E48, lbl_80563E4C;
+extern f32 sCameraPitchDefault, sCameraPitchType5, sCameraPitchType6, lbl_80563E4C;
 f32 getCameraPitchForMode(s32 arg0, void *arg1, f32 farg0) {
     f32 value;
     switch (arg0) {
@@ -211,9 +211,9 @@ f32 getCameraPitchForMode(s32 arg0, void *arg1, f32 farg0) {
     case 7:
         return sCameraPitchType5;
     case 6:
-        return lbl_80563E48;
+        return sCameraPitchType6;
     case 23:
-        value = lbl_80563E48 + lbl_80563E4C * farg0;
+        value = sCameraPitchType6 + lbl_80563E4C * farg0;
         if (value < sCameraPitchDefault)
             return value;
         return sCameraPitchDefault;
@@ -1039,7 +1039,7 @@ extern f32 lbl_80563ED8;
 extern f32 lbl_80563F1C;
 extern f32 sCameraPitchDefault;
 extern f32 sCameraPitchType5;
-extern f32 lbl_80563E48;
+extern f32 sCameraPitchType6;
 extern f32 lbl_80563E4C;
 extern f32 sCameraScaleType6;
 extern f32 sCameraScaleTypeDefault;
