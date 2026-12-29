@@ -22,7 +22,7 @@ extern s32 gSelectedBrush;
 extern u8 gBrushActivePrevFrame;
 extern s32 probeGroundFromScreenRay(void *, s32, s32, void *, s32, s32);
 extern void *DrawList_getCurrentMatrix(void);
-__declspec(section ".data") extern s32 lbl_804BE7D8;
+__declspec(section ".data") extern s32 gBrushList;
 extern void **gDebugHandler;
 __declspec(section ".sdata") extern const char lbl_8055CE68[], lbl_8055CEB8[], lbl_8055CEC0[];
 extern void setUiText(void *, const char *, const char *, ...);
@@ -368,11 +368,11 @@ void fn_802B5EE8(void)
   gDebugTextureRefreshTimer = kInvalidRefSeconds;
   v %= 4;
   gDebugViewMode = v & 0xFFFF;
-  *((s32 *) (((u8 *) (&lbl_804BE7D8)) + 4)) = 0;
+  *((s32 *) (((u8 *) (&gBrushList)) + 4)) = 0;
 }
 extern s32 gDebugViewMode;
 extern float gDebugTextureRefreshTimer;
-__declspec(section ".data") extern s32 lbl_804BE7D8;
+__declspec(section ".data") extern s32 gBrushList;
 extern s32 setHeapVerboseFlag(void);
 extern s32 clearHeapVerboseFlag(void);
 extern void *getSceneCallbackSingleton(void);
@@ -482,7 +482,7 @@ call_c:
 }
 
 extern char lbl_8034A980[];
-__declspec(section ".data") extern s32 lbl_804BE7D8;
+__declspec(section ".data") extern s32 gBrushList;
 extern s32 gPrevCameraValidityCallback;
 extern s32 gDebugModelHandle;
 extern s32 createSaveObject(char *);
@@ -967,7 +967,7 @@ void fn_802B6AC0(void) {
 
     val = KERNEL_GetTimeMs();
     seconds = (float)val / 1000.0f;
-    ((s32 *)&lbl_804BE7D8)[1] = 0;
+    ((s32 *)&gBrushList)[1] = 0;
     *(float *)((u8 *)&gDebugTextureRefreshTimer) = seconds;
     folder = getDebugTextureFolder(gDebugViewMode);
     ((s32 (*)(char *, s32, const char *, ...))boundedSprintf)(scratch.imageBuffer, 0x40, lbl_8055CE88, folder);
@@ -975,9 +975,9 @@ void fn_802B6AC0(void) {
     if ((u32)result + 0x10000U != 0xFFFFU) {
         const char *suffix = lbl_8055CE98;
         do {
-            index = ((s32 *)&lbl_804BE7D8)[1];
-            entry = (struct Entry *)(*(u32 *)&lbl_804BE7D8 + index * 0x128);
-            ((s32 *)&lbl_804BE7D8)[1] = index + 1;
+            index = ((s32 *)&gBrushList)[1];
+            entry = (struct Entry *)(*(u32 *)&gBrushList + index * 0x128);
+            ((s32 *)&gBrushList)[1] = index + 1;
             {
                 s32 remaining = 0x20;
                 char *dst = entry->name;
@@ -1056,7 +1056,7 @@ void fn_802B6AC0(void) {
                     done2:;
                 }
             }
-        } while ((((s32 *)&lbl_804BE7D8)[1] + 1 <= ((s32 *)&lbl_804BE7D8)[2]) &&
+        } while ((((s32 *)&gBrushList)[1] + 1 <= ((s32 *)&gBrushList)[2]) &&
                  fileFindNext(result, scratch.path, 0x20) != 0);
         FileFind_Close(result);
     }
@@ -1421,7 +1421,7 @@ void updateTerrainBrush(void) {
         return;
     if (gSelectedBrush < 0)
         return;
-    if (gSelectedBrush >= ((s32 *)&lbl_804BE7D8)[1])
+    if (gSelectedBrush >= ((s32 *)&gBrushList)[1])
         return;
     if (probeGroundFromScreenRay(sp8, 0, 0, DrawList_getCurrentMatrix(),
                     ((Struct804BFF80 *)&gDebugInputState)->unk0[1],
@@ -1437,12 +1437,12 @@ void updateTerrainBrush(void) {
         gTerrainDirtyBounds[3] = -0x400;
         gTerrainDirtyBounds[1] = -0x400;
         forEachBrushCell(sp8,
-                    (u8 *)(lbl_804BE7D8 + gSelectedBrush * 0x128),
+                    (u8 *)(gBrushList + gSelectedBrush * 0x128),
                     (void (*)(s16, s16, u8))applyBrushSample);
         rebuildDirtyTerrainBlocks();
     } else if ((((Struct804BFF80 *)&gDebugInputState)->unk0[3] & 2) == 0) {
         forEachBrushCell(sp8,
-                    (u8 *)(lbl_804BE7D8 + gSelectedBrush * 0x128),
+                    (u8 *)(gBrushList + gSelectedBrush * 0x128),
                     (void (*)(s16, s16, u8))drawTerrainMarkerCallback);
     }
 }
@@ -1481,7 +1481,7 @@ extern "C" void setupBrushColumn(void) {
      *   kBrushColumn - the column whose own 0x20-byte row is the template that
      *                  formatDebugTextEntry()/hudSetEntryText() write each line into
      *   kBrushDropdown - the drop-down whose caption is set to "Brushes"
-     * lbl_804BE7D8 is the brush list { entries; count; capacity }; every entry is
+     * gBrushList is the brush list { entries; count; capacity }; every entry is
      * 0x128 bytes and starts with the file name fn_802B6AC0() read off disk.
      * gBrushRefreshWindow is a pair of seconds: [1] a base stamp and [0] the reference
      * time restartBrushRefreshTimer() stores.  While (now - [1]) is still under [0] the panel
@@ -1516,7 +1516,7 @@ extern "C" void setupBrushColumn(void) {
 #define kBrushesCaption lbl_8055CEA8   /* "Brushes" */
 #define kFormatS        lbl_8055CE70   /* "%s" */
 #define kPanelRoot      gDebugHandler   /* the "tedash.val" debug panel */
-#define kBrushList      lbl_804BE7D8   /* { entries; count; capacity }, 0x128 each */
+#define kBrushList      gBrushList   /* { entries; count; capacity }, 0x128 each */
 #define kSelectedBrush  gSelectedBrush   /* brush picked from the drop-down */
 #define kRefSeconds     gBrushRefreshWindow   /* reference time, restartBrushRefreshTimer() */
 #define kBaseSeconds    ((f32 *)&gBrushRefreshWindow)[1] /* base stamp */
@@ -2046,10 +2046,10 @@ s32 redrawBrushPreview(s32 arg0)
     if (index < 0) {
         return;
     }
-    if (index >= *(s32 *)((u8 *)&lbl_804BE7D8 + 4)) {
+    if (index >= *(s32 *)((u8 *)&gBrushList + 4)) {
         return;
     }
-    entry = *(struct Brush **)&lbl_804BE7D8 + index;
+    entry = *(struct Brush **)&gBrushList + index;
     copy = *entry;
     oldHeight = copy.height;
     src = copy.pixels;
@@ -2142,7 +2142,7 @@ void initDebugResources(void)
 {
   gDebugHandler = (void **) (createSaveObject(lbl_8034A980) & 0xFFu);
   debugSelectedObjectIndex = 6;
- do { *((s32 *) (((u8 *) (&lbl_804BE7D8)) + 4)) = 0; gPrevCameraValidityCallback = setCameraValidityCallback((void *) debugCameraValidityCheck, &lbl_804BE7D8); } while (0);
+ do { *((s32 *) (((u8 *) (&gBrushList)) + 4)) = 0; gPrevCameraValidityCallback = setCameraValidityCallback((void *) debugCameraValidityCheck, &gBrushList); } while (0);
   gDebugModelHandle = -1;
 }
 #pragma pop
