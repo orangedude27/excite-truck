@@ -1440,7 +1440,7 @@ void updateTerrainBrush(void) {
                     ((DebugViewerInputState *)&gDebugInputState)->unk0[2]) == 0)
         return;
 
-    if ((((Struct804BFF80 *)&gDebugInputState)->unk0[3] & 1) && (gDebugInputState[0] == 0 || previous != 0)) {
+    if ((((DebugViewerInputState *)&gDebugInputState)->unk0[3] & 1) && (gDebugInputState[0] == 0 || previous != 0)) {
         gBrushActivePrevFrame = 1;
         if (((s32 (*)(void *))terrainRebuildTimerExpired)(cursorPos) == 0)
             return;
