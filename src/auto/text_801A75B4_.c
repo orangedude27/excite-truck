@@ -1011,7 +1011,7 @@ float fn_801A85E8(void *arg0)
 #pragma scheduling reset
 int fn_801A8A10(void *arg0) {
     ControllerInputState snapshot;
-    Tail_801A7A5C saved;
+    PointerStateCopy saved;
     int idx;
     int result;
 
