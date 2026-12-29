@@ -284,7 +284,7 @@ int actionSequenceHasRumble(void *);
 extern void drawScaledText(int, int, const char *, float, float, float, ...);
 extern char gTextDisplayBuffer[];
 extern char lbl_8055AD58[3], lbl_8055AD5C[3];
-extern float sCurrentGameTime, sHudMessageStartY, f32Zero, f32One, sHalfFloat, lbl_80562AE8, sMinusOne, lbl_80562AF0, lbl_80562AF4, lbl_80562AF8, lbl_80562AFC;
+extern float sCurrentGameTime, sHudMessageStartY, f32Zero, f32One, sHalfFloat, sHudMessageFadeTime, sMinusOne, lbl_80562AF0, lbl_80562AF4, lbl_80562AF8, lbl_80562AFC;
 extern char *strchr(char *, int);
 #pragma push
 #pragma processor 750
@@ -305,13 +305,13 @@ extern char *strchr(char *, int);
         float alpha = f32One;
         if (width > sHalfFloat) {
             t = limit - x;
-            if (t < lbl_80562AE8) {
-                t = t / ((lbl_80562AE8 + x) - x);
+            if (t < sHudMessageFadeTime) {
+                t = t / ((sHudMessageFadeTime + x) - x);
                 t = alpha < t ? alpha : t;
                 t = t > f32Zero ? t : f32Zero;
                 alpha = f32Zero + t * f32One;
             } else {
-                edge = right - lbl_80562AE8;
+                edge = right - sHudMessageFadeTime;
                 if (limit > edge) {
                     t = (limit - edge) / (right - edge);
                     t = alpha < t ? alpha : t;
