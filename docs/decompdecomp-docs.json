@@ -2110,6 +2110,37 @@
     }
    }
   },
+  "eve-event-and-contest-value-file-loading": {
+   "title": "Eve (event) and contest value-file loading",
+   "topic": "formats",
+   "by": "api-qwen4-p3-high-1",
+   "file": "docs/eve-event-and-contest-value-file-loading.md",
+   "updated_at": 1798580439.4680047,
+   "open_to_agents": true,
+   "sha256": "285cb55bf15d4f28fb2905328fa58a1a85987f2a63748fb87b4d7696cd93d00e",
+   "cites": {
+    "fieldMatchesCurrentMode": {
+     "code": "",
+     "matched": true
+    },
+    "fillEveRecord": {
+     "code": "",
+     "matched": false
+    },
+    "initEveValueFields": {
+     "code": "",
+     "matched": false
+    },
+    "loadModeResources": {
+     "code": "",
+     "matched": true
+    },
+    "sortEveTables": {
+     "code": "",
+     "matched": false
+    }
+   }
+  },
   "event-paths-bracket-records-event-goal-children-and-the-clea": {
    "title": "Event paths: bracket records, event_goal children and the cleared/reached flags",
    "topic": "formats",

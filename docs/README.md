@@ -89,6 +89,7 @@ Written in decompdecomp from the decompiled code. Written pages can be edited he
 ## Assets and file formats
 
 - [drgc texture cache: format-id dispatch, slot pool and GX texture creation](drgc-texture-cache-format-id-dispatch-slot-pool-and-gx-textu.md)
+- [Eve (event) and contest value-file loading](eve-event-and-contest-value-file-loading.md)
 - [Event paths: bracket records, event\_goal children and the cleared/reached flags](event-paths-bracket-records-event-goal-children-and-the-clea.md)
 - [frame64 placement records: encoded 3x4 frames and basis vector attributes](frame64-placement-records-encoded-3x4-frames-and-basis-vecto.md)
 - [HomeButton config string: layout, anime and the 1/0 flag list](homebutton-config-string-layout-anime-and-the-1-0-flag-list.md)
