@@ -5974,72 +5974,76 @@ extern int resolveShapeContact(void *, int, void *, void *, int, int, float, flo
     }
 extern f32 sShapeBeamWidth;
 extern "C" void drawSolidBeam(void*, void*, s32, f32);
-extern "C" void debugDrawPolyBeams(void *arg0, void *arg1)
-{
-  struct VecWords { u32 w[3]; };
-  VecWords pos;
-  f32 v[3];
-  f32 out[3];
-  f32 *entry = (f32 *) (((u8 *) arg0) + 0x3C);
-  const f32 *m0 = *((const f32 **) (((u8 *) arg0) + 0xC));
-  s32 g = gShapeBeamColor;
-  s32 i = 0;
-  pos = *((const VecWords *) (m0 + 9));
-  for (; i < *((s32 *) (((u8 *) arg0) + 0xBC)); entry += 4, i++)
+  /* Draw the POLY shape's debug beams: for each 16-byte vertex entry (entries at +0x3C,
+   * count at +0xBC), scale x/y/z by the entry's 4th float, transform by the matrix at +0xC,
+   * and draw a red (gShapeBeamColor) beam of width sShapeBeamWidth from the matrix
+   * translation (the shape's world origin) to the transformed point. */
+  extern "C" void debugDrawPolyBeams(void *arg0, void *arg1)
   {
-    f32 w = entry[3];
-    v[0] = entry[0] * w;
-    v[1] = entry[1] * w;
-    v[2] = entry[2] * w;
-    const f32 *m = *((const f32 **) (((u8 *) arg0) + 0xC));
-    if (out == v)
+    struct VecWords { u32 w[3]; };
+    VecWords origin;
+    f32 scaled[3];
+    f32 worldPoint[3];
+    f32 *entry = (f32 *) (((u8 *) arg0) + 0x3C);
+    const f32 *matrix = *((const f32 **) (((u8 *) arg0) + 0xC));
+    s32 color = gShapeBeamColor;
+    s32 i = 0;
+    origin = *((const VecWords *) (matrix + 9));
+    for (; i < *((s32 *) (((u8 *) arg0) + 0xBC)); entry += 4, i++)
     {
-      float m00, m01, m02, m10, m11, m20, m21, m12, m22;
-      float o0, o1, o2;
-      float x = v[0];
-      float y = v[1];
-      float z = v[2];
-      m10 = m[3];
-      m00 = m[0];
-      m11 = m[4];
-      m01 = m[1];
-      m12 = m[5];
-      m02 = m[2];
-      m20 = m[6];
-      m21 = m[7];
-      m22 = m[8];
-      o0 = (z * m20) + ((x * m00) + (y * m10));
-      o1 = (z * m21) + ((x * m01) + (y * m11));
-      o2 = (z * m22) + ((x * m02) + (y * m12));
-      out[0] = o0;
-      out[1] = o1;
-      out[2] = o2;
+      f32 w = entry[3];
+      scaled[0] = entry[0] * w;
+      scaled[1] = entry[1] * w;
+      scaled[2] = entry[2] * w;
+      const f32 *mat = *((const f32 **) (((u8 *) arg0) + 0xC));
+      if (worldPoint == scaled)
+      {
+        float m00, m01, m02, m10, m11, m20, m21, m12, m22;
+        float o0, o1, o2;
+        float x = scaled[0];
+        float y = scaled[1];
+        float z = scaled[2];
+        m10 = mat[3];
+        m00 = mat[0];
+        m11 = mat[4];
+        m01 = mat[1];
+        m12 = mat[5];
+        m02 = mat[2];
+        m20 = mat[6];
+        m21 = mat[7];
+        m22 = mat[8];
+        o0 = (z * m20) + ((x * m00) + (y * m10));
+        o1 = (z * m21) + ((x * m01) + (y * m11));
+        o2 = (z * m22) + ((x * m02) + (y * m12));
+        worldPoint[0] = o0;
+        worldPoint[1] = o1;
+        worldPoint[2] = o2;
+      }
+      else
+      {
+        float m10 = mat[3];
+        float m00 = mat[0];
+        float m20 = mat[6];
+        float x = scaled[0];
+        float y = scaled[1];
+        float z = scaled[2];
+        worldPoint[0] = (z * m20) + ((x * m00) + (y * m10));
+        float m11 = mat[4];
+        float m01 = mat[1];
+        float m21 = mat[7];
+        worldPoint[1] = (z * m21) + ((x * m01) + (y * m11));
+        float m12 = mat[5];
+        float m02 = mat[2];
+        float m22 = mat[8];
+        worldPoint[2] = (z * m22) + ((x * m02) + (y * m12));
+      }
+      worldPoint[0] += mat[9];
+      worldPoint[1] += mat[10];
+      worldPoint[2] += mat[11];
+      drawSolidBeam(&origin, worldPoint, color, sShapeBeamWidth);
     }
-    else
-    {
-      float m10 = m[3];
-      float m00 = m[0];
-      float m20 = m[6];
-      float x = v[0];
-      float y = v[1];
-      float z = v[2];
-      out[0] = (z * m20) + ((x * m00) + (y * m10));
-      float m11 = m[4];
-      float m01 = m[1];
-      float m21 = m[7];
-      out[1] = (z * m21) + ((x * m01) + (y * m11));
-      float m12 = m[5];
-      float m02 = m[2];
-      float m22 = m[8];
-      out[2] = (z * m22) + ((x * m02) + (y * m12));
-    }
-    out[0] += m[9];
-    out[1] += m[10];
-    out[2] += m[11];
-    drawSolidBeam(&pos, out, g, sShapeBeamWidth);
-  }
 
-}
+  }
 
 #pragma push
 #pragma small_data off
