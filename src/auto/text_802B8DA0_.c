@@ -891,8 +891,10 @@ extern "C" void fn_802B9B68(void)
 #pragma force_active on
 void fn_802B9D08(void) {
     static int sBssHead[3];
-    static struct { void **items; int count; char pad[0x50]; } sList1;
-    static struct { void **items; int count; char pad[0x34]; } sList2;
+    static struct { void **items; int count; int cap; } sList1;
+    static int sPad1[19];
+    static struct { void **items; int count; int cap; } sList2;
+    static int sPad2[12];
     static char sCache[0x10];
     register void *node;
     register int offset;
@@ -1359,8 +1361,8 @@ extern "C" void *fn_802BA580(void **arg0, void *arg1, float scale) {
     float j[3], h[3];
     union { unsigned long long bits; float v[2]; } value;
     float g[2], f[2], e[2], d[2], c[2], b[2], a[2];
-    int *cand;
     int *entry;
+    int *cand;
     int index;
     char *name;
     char *result;
@@ -1520,6 +1522,7 @@ f32 __repair_n_lo_1;
 extern "C" void rotateVector2D(void *, float);
 extern "C" float degAngleToRadians(float);
 extern "C" void *fn_802BAA68(void **arg0, char *arg1) {
+#pragma scheduling 603
     class Object { public:
         virtual void v0(); virtual void v1(); virtual void v2();
         virtual char *name(void *);
@@ -1546,8 +1549,8 @@ extern "C" void *fn_802BAA68(void **arg0, char *arg1) {
     int index;
     int *entry;
     int *cand;
-    char *name;
     char *result;
+    char *name;
     int state;
     long extra;
     register float angle;
@@ -1582,8 +1585,7 @@ extern "C" void *fn_802BAA68(void **arg0, char *arg1) {
         }
     }
     {
-        int count = (*(volatile int *)(sRenderEntryList + 4))++;
-        int byteOff = count << 2;
+        int byteOff = (*(volatile int *)(sRenderEntryList + 4))++ << 2;
         char *items = *(char **)sRenderEntryList;
         entry = (int *)operatorNew(0x10, &sXlteTypeTag);
         if (entry) {
