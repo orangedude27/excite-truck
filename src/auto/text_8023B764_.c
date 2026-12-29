@@ -140,7 +140,7 @@ void MSingle_RunEventFrame(void *context, void *result, s32 reset) {
 extern s32 getHeapRingAllocBytes(s32);
 extern s32 getHeapRingThirdFigureStub(void);
 extern s32 isGameActive(void);
-extern void fn_8012BF28(void);
+extern void reloadResourceTocs(void);
 extern void resetEventContext(void *);
 extern void Abend_Log(const char *, ...);
 extern void setActiveController(s32);
@@ -184,7 +184,7 @@ void MSingle_DoEvent(s32 cupIndex, s32 eventIndex, s32 resultBuffer, s32 mirrorM
         frame.resource1 = getHeapRingAllocBytes(1);
         frame.resource2 = getHeapRingThirdFigureStub();
         if (isGameActive() != 0)
-            fn_8012BF28();
+            reloadResourceTocs();
         resetEventContext(&frame.context);
         MSingle_BeginEventFrame(&frame.context, cupIndex, eventIndex, mirrorMode);
         frame.context.zero = 0;

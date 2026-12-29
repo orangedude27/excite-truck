@@ -1486,7 +1486,7 @@ extern "C" const char lbl_8032AEB4[];
 extern "C" u8 lbl_805599D8;
 #pragma push
 #pragma scheduling on
-extern "C" void fn_8012BF28(void) {
+extern "C" void reloadResourceTocs(void) {
     s32 paths[3], header[5], inner, size;
     s32 handle;
     s32 *table;
@@ -2036,7 +2036,7 @@ extern "C" void fn_8012D024_old(void *arg0, s32 arg1, s32 arg2) {
 }
 
 #pragma push
-#pragma scheduling 603
+#pragma scheduling generic
 extern "C" void teardownResourceSet(s32 arg0) {
     u8 *self = (u8 *)arg0;
     s32 off;
@@ -2085,11 +2085,7 @@ extern "C" void teardownResourceSet(s32 arg0) {
         break;
     }
 }
-#pragma push
-#pragma cplusplus off
-#pragma scheduling reset
-#pragma use_lmw_stmw reset
-#pragma optimization_level reset
+#pragma pop
 void fn_8012D33C(u32 * __restrict arg0, u32 * __restrict arg1) {
     struct Copy48 { s32 m[12]; };
     *(struct Copy48 *)arg0 = *(const struct Copy48 *)arg1;
