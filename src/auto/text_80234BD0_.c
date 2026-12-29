@@ -19,7 +19,7 @@ int sFontObj1DtorLink[3] = {0};
 static StaticList48 sObj1 = {0};
 static int sDtorLink2[3] = {0};
 static StaticList16 sObj2 = {0};
-extern __declspec(section ".sdata") char lbl_8055F038[];
+extern __declspec(section ".sdata") char sFontDtorRecord[];
 extern __declspec(section ".sdata") unsigned short lbl_8055F040;
 extern __declspec(section ".sdata") unsigned short lbl_8055F042;
 extern __declspec(section ".sdata") unsigned short lbl_8055F044;
@@ -33,9 +33,9 @@ void __register_global_object(void *, void (*)(void), void *);
 
 #pragma push
 #pragma scheduling 603
-/* Static initializer for the font/text module: registers the lbl_8055F038 destructor record, seeds two static object lists (48- and 16-entry) with their cleanup registrations, and sets the default font template color words (opaque black, gray 0x7F000000). */ void initFontGlobalStatics(void)
+/* Static initializer for the font/text module: registers the sFontDtorRecord destructor record, seeds two static object lists (48- and 16-entry) with their cleanup registrations, and sets the default font template color words (opaque black, gray 0x7F000000). */ void initFontGlobalStatics(void)
 {
-    fn_8000D838(lbl_8055F038);
+    fn_8000D838(sFontDtorRecord);
 
     sObj1.data = sObj1.storage;
     lbl_8055F040 = 0x100;
