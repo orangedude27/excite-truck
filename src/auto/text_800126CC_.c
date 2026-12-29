@@ -292,7 +292,7 @@ extern char strEveFieldName2[];
 extern char strEveFieldName[4];
 extern char strEveFieldLaps[];
 extern char strEveFieldDrivers[];
-extern char lbl_80558B38[];
+extern char strEveFieldPurse[];
 extern char lbl_80558B40[];
 extern char lbl_80558B48[];
 extern char lbl_80558B50[];
@@ -304,7 +304,7 @@ extern char strEveFieldTrack[4];
 extern char strEveFieldName2[4];
 extern char strEveFieldLaps[4];
 extern char strEveFieldDrivers[4];
-extern char lbl_80558B38[4];
+extern char strEveFieldPurse[4];
 extern char lbl_80558B40[4];
 extern char lbl_80558B48[4];
 extern char lbl_80558B50[4];
@@ -428,7 +428,7 @@ void fillEveRecord(void *arg0, int arg1, void *arg2, void *arg3)
   assertEveFieldAbsent(strEveFieldDrivers, a2, obj + 0x28);
   assertEveFieldAbsent(base + 0x250, a2, obj + 0x28);
   assertEveFieldAbsent(base + 0x25C, a2, obj + 0x28);
-  assertEveFieldAbsent(lbl_80558B38, a2, obj + 0x28);
+  assertEveFieldAbsent(strEveFieldPurse, a2, obj + 0x28);
   if (((H2(a2, base + 0x268) != 0) || (H2(a2, base + 0x278) != 0)) && ((H2(a2, base + 0x268) == 0) || (H2(a2, base + 0x278) == 0)))
   {
     Abend_Panic(base + 0x284, obj + 0x28);
@@ -491,7 +491,7 @@ void fillEveRecord(void *arg0, int arg1, void *arg2, void *arg3)
         *((int *) (entry + 0x14)) |= cnt;
         *((int *) (entry + 0x14)) &= ~((int (*)(void *, char *, int)) (*((void **) (((char *) (*((void **) ch))) + 0x20))))(ch, base + 0x3D0, 0);
         *((int *) (entry + 0x18)) = ((int (*)(void *, char *, int)) (*((void **) (((char *) (*((void **) ch))) + 0x20))))(ch, lbl_80558B50, 1);
-        *((int *) (entry + 0x1C)) = ((int (*)(void *, char *, int)) (*((void **) (((char *) (*((void **) ch))) + 0x20))))(ch, lbl_80558B38, 0x3E8);
+        *((int *) (entry + 0x1C)) = ((int (*)(void *, char *, int)) (*((void **) (((char *) (*((void **) ch))) + 0x20))))(ch, strEveFieldPurse, 0x3E8);
         *((void **) (entry + 0x20)) = ch;
         assertEveFieldAbsent(strEveFieldLeague, ch, buf10);
         assertEveFieldAbsent(lbl_80558B58, ch, buf10);
