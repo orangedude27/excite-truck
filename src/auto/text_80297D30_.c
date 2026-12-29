@@ -3,7 +3,7 @@
 
 extern char sStaticDtorRecord55F798[4];
 extern float s_piQuarter;
-extern float lbl_8056458C;
+extern float sPiQuarterConst; /* .sdata2 float pi/4 = 0.785398 */
 extern void fn_8000D838(void *record);
 #define registerStaticDtorRecord fn_8000D838 /* tag the record 0x31 and push it on gStaticDtorListHead */
 #pragma push
@@ -15,7 +15,7 @@ extern void fn_8000D838(void *record);
    sets the shared s_piQuarter global to pi/4 (0.785398), a .sdata2 float constant. */
 void initPiQuarterDefault55F7A0(void) {
     registerStaticDtorRecord(&sStaticDtorRecord55F798);
-    s_piQuarter = lbl_8056458C; /* pi/4 from .sdata2 */
+    s_piQuarter = sPiQuarterConst; /* pi/4 from .sdata2 */
 }
 #pragma pop
 
