@@ -3591,15 +3591,15 @@ struct EmbeddedTrackEffectAse {
 #pragma scheduling invalid_target
 #pragma opt_propagation off
 #pragma cplusplus on
-/* EmbeddedTrackEffectAse::Read: take "length"/"delay" seconds from the value table as tick counts (x59.94), store them, and resolve the "effect" name to an emitter id; ready only if the name is known. */ extern "C" int readEmbeddedTrackEffectAse(void *arg0, void *arg1) {
-    /* RealName: EmbeddedTrackEffectAse::Read.  The "EmbeddedTrackEffect_ASE"
-       cue's read method (vtable +0xC): take its "length" and "delay" in seconds
-       out of the action-sequence value table and keep them as tick counts at
-       59.94 ticks per second, then ask that table for the effect its "effect"
-       key names (with the length in ticks) and look the name up in the sound
-       system's emitter name table -- an unknown name (-1) refuses the cue.
-       The cue is left ready (state 1): startEmbeddedTrackEffectAse starts it and updateEmbeddedTrackEffectAse
-       fires that emitter id every frame from the delay until the length ends. */
+/* EmbeddedTrackEffectAse::Read -- the "EmbeddedTrackEffect_ASE" cue's read method
+   (vtable +0xC): take its "length" and "delay" in seconds out of the
+   action-sequence value table and keep them as tick counts at 59.94 ticks per
+   second, then ask that table for the effect its "effect" key names (with the
+   length in ticks) and look the name up in the sound system's emitter name table
+   -- an unknown name (-1) refuses the cue.  The cue is left ready (state 1):
+   startEmbeddedTrackEffectAse starts it and updateEmbeddedTrackEffectAse fires
+   that emitter id every frame from the delay until the length ends. */
+extern "C" int readEmbeddedTrackEffectAse(void *arg0, void *arg1) {
     /* The action-sequence value table (actseq.val) an element reads itself
      * from; the two leading vtable entries are the destructor pair, so the
      * first method declared here sits at +0x8. */
