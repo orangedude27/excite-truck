@@ -6,12 +6,12 @@ extern void fn_8000D838(void *queue);
 /* .ctors static initializer: register this unit's static-destructor record sDtorRecord_8055FAC0
  * (zero at boot) on the runtime's static-destructor chain headed by gStaticDtorListHead
  * via fn_8000D838. */
-void registerStaticDtorRecord55FAC0(void) {
+void registerDtorRecord_802BECDC(void) {
 #define sStaticDtorRecord sDtorRecord_8055FAC0
     fn_8000D838(sStaticDtorRecord);
 #undef sStaticDtorRecord
 }
 
 #pragma force_active on
-__declspec(section ".ctors") void (* const _ctor_fn_802BECDC_0)(void) = registerStaticDtorRecord55FAC0;
+__declspec(section ".ctors") void (* const _ctor_fn_802BECDC_0)(void) = registerDtorRecord_802BECDC;
 #pragma force_active reset
