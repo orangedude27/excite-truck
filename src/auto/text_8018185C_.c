@@ -285,14 +285,18 @@ void computeEngineSoundCurve(void *arg0, const float *arg1)
 }
 #pragma scheduling on
 
-void buildCarEngineSoundCurve(void *dst, float * __restrict arg1, void *arg2, float scale, float farg1, float farg2) {
+/* Build the 6-float input bundle for computeEngineSoundCurve from one car's tuning
+ * fields (the gCarTable entry's +0x32c block): two RPM-style values scaled by
+ * "fieldScale" and normalized by the 746.0 / 1.35725 constants, two values scaled
+ * by factorA/factorB and two raw values, then fit the engine-sound curve into dst. */
+void buildCarEngineSoundCurve(void *dst, float * __restrict fields, void *source, float fieldScale, float factorA, float factorB) {
     float values[6];
-    values[0] = (arg1[0x54 / 4] * scale) / lbl_80561CC4;
-    values[2] = (arg1[0x50 / 4] * scale) / lbl_80561CC8;
-    values[1] = arg1[0x5C / 4] * farg2;
-    values[3] = arg1[0x58 / 4] * farg1;
-    values[4] = arg1[0x68 / 4];
-    values[5] = arg1[0x60 / 4];
+    values[0] = (fields[0x54 / 4] * fieldScale) / lbl_80561CC4;
+    values[2] = (fields[0x50 / 4] * fieldScale) / lbl_80561CC8;
+    values[1] = fields[0x5C / 4] * factorB;
+    values[3] = fields[0x58 / 4] * factorA;
+    values[4] = fields[0x68 / 4];
+    values[5] = fields[0x60 / 4];
     computeEngineSoundCurve(dst, values);
 }
 /* Return the truck's value at +0x2D8 scaled by tuning coefficient [6] from the dirty
@@ -2613,8 +2617,7 @@ extern "C" void CarPhysics_registerTunables(void *car, void **collector) {
 #pragma opt_propagation reset
 #pragma scheduling on
 
-#pragma push
-#pragma opt_propagation off
+#pragma scheduling 603
 /* Loads the car mesh named in the setup block (+0xEC) into the vehicle at +0x26C0 and
  * creates the particle sims at +0x26C4/+0x26C8 from its parameters; inverse of
  * releaseCarRenderResources. */
@@ -2622,9 +2625,8 @@ void loadCarRenderResources(void *arg0, void *arg1) {
     void *result;
     int count;
 
-    char *name = (char *)arg1 + 0xec;
-    if (*name != 0) {
-        result = loadCarMesh(name);
+    if (*(signed char *)((char *)arg1 + 0xec) != 0) {
+        result = loadCarMesh((char *)arg1 + 0xec);
         *(void **)((char *)arg0 + 0x26c0) = result;
         if (*(int *)((char *)result + 0x10) > 0) {
             *(int *)((char *)arg0 + 0x26c4) = createParticleSimFromParams();
@@ -2644,7 +2646,6 @@ void loadCarRenderResources(void *arg0, void *arg1) {
         *(int *)((char *)arg0 + 0x26c8) = 0;
     }
 }
-#pragma pop
 /* Release texture-pattern/animation resources owned by this object, if present. */
 /* Destroy the car's texture-pattern animations (+0x26C8 and +0x26C4) and release its mesh resource (+0x26C0); called from destroyCarObject. */ void releaseCarRenderResources(void *car) {
     int texPatternAnim = *(int *)((unsigned char *)car + 0x26c8);
