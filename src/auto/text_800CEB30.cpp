@@ -384,7 +384,7 @@ extern "C" void OSUnlockMutex(void*);
 extern "C" void Panic__Q26nw4hbm2dbFPCciPCce(const char *, s32, const char *, ...) __attribute__((noreturn));
 extern "C" const char sConsoleSourceFile[];
 extern "C" const char lbl_8031EA90[];
-extern "C" char lbl_804077C0[];
+extern "C" char gConsoleMutex[];
 extern "C" s32 VFiPFVOL_IsMediaPresent(void *);
 extern "C" const char sArcResourceAccessorFile[];
 extern "C" const char sArcResourceAssertMsg[];
@@ -5231,13 +5231,14 @@ extern "C" s32 fn_800D3634(s32);
 extern "C" void Console_Printf__Q26nw4hbm2dbFPQ46nw4hbm2db6detail11ConsoleHeadPCce(void *, const char *, ...);
 extern "C" void Console_DrawDirect__Q26nw4hbm2dbFPQ46nw4hbm2db6detail11ConsoleHead(void *);
 extern "C" void PPCHalt(void);
+extern "C" s32 DirectPrint_SetupFB__Q36nw4hbm2db6detailFPC16_GXRenderModeObj(s32);
 extern "C" void fn_800D2098(const char *file, s32 line, const char *msg, va_list vlist) {
     const char *strings = lbl_8031E9D0;
     OSDisableInterrupts();
     viSetPreRetraceCallback(0);
     AIRegisterDMACallback_800591F0(0);
     if (debugConsoleHead != 0) {
-        fn_800D3634(0);
+        DirectPrint_SetupFB__Q36nw4hbm2db6detailFPC16_GXRenderModeObj(0);
     }
     ((void (*)(s32 *))dbPrintStackTrace)((s32 *)vlist);
     if (debugConsoleHead != 0) {
@@ -5253,7 +5254,6 @@ extern "C" void fn_800D2098(const char *file, s32 line, const char *msg, va_list
         if (lines < 0) {
             lines = 0;
         }
-        head = debugConsoleHead;
         if (head == 0) {
             Panic__Q26nw4hbm2dbFPCciPCce(strings + 0x70, 0x22D, strings + 0x7C);
         }
@@ -7467,7 +7467,7 @@ s32 nw4hbm::db::Console_GetTotalLines(nw4hbm::db::detail::ConsoleHead *console) 
     if (console == 0) {
         Panic__Q26nw4hbm2dbFPCciPCce(sConsoleSourceFile, 0x41A, lbl_8031EA90);
     }
-    OSLockMutex(&lbl_804077C0);
+    OSLockMutex(&gConsoleMutex);
     if (console == 0) {
         Panic__Q26nw4hbm2dbFPCciPCce(sConsoleSourceFile, 0x70, lbl_8031EA90);
     }
@@ -7476,7 +7476,7 @@ s32 nw4hbm::db::Console_GetTotalLines(nw4hbm::db::detail::ConsoleHead *console) 
     u16 count = (u16)lines;
     if (M2C_FIELD(console, u16 *, 0x10) != 0) count++;
     s32 result = M2C_FIELD(console, s32 *, 0x14) + count;
-    OSUnlockMutex(&lbl_804077C0);
+    OSUnlockMutex(&gConsoleMutex);
     return result;
 }
 

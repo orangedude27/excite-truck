@@ -434,7 +434,7 @@ extern "C" void OSUnlockMutex(void*);
 extern "C" void Panic__Q26nw4hbm2dbFPCciPCce(const char *, s32, const char *, ...) __attribute__((noreturn));
 extern "C" const char sConsoleSourceFile[];
 extern "C" const char lbl_8031EA90[];
-extern "C" char lbl_804077C0[];
+extern "C" char gConsoleMutex[];
 extern "C" s32 VFiPFVOL_IsMediaPresent(void *);
 extern "C" const char sArcResourceAccessorFile[];
 extern "C" const char sArcResourceAssertMsg[];
@@ -26941,13 +26941,13 @@ extern "C" void Console_DrawDirect__Q26nw4hbm2dbFPQ46nw4hbm2db6detail11ConsoleHe
     void *head = consoleHead;
     if (fn_800D2E14() != 0) {
         if (((u8 *)head)[0x22] != 0) {
-            OSLockMutex(&lbl_804077C0);
+            OSLockMutex(&gConsoleMutex);
             fillDebugRect(*(s16 *)((u8 *)head + 0x1C) - 6, *(s16 *)((u8 *)head + 0x1E) - 3,
                         (s32)(*(u16 *)((u8 *)head + 4)) * 6 + 12,
                         (s32)(*(u16 *)((u8 *)head + 0x20)) * 0xA + 4);
             Console_DrawDirectLines(head, 0);
             fn_800D2FC8();
-            OSUnlockMutex(&lbl_804077C0);
+            OSUnlockMutex(&gConsoleMutex);
         }
     }
 }
@@ -27141,7 +27141,7 @@ extern "C" void Console_VFPrintf__Q26nw4hbm2dbFQ36nw4hbm2db17ConsoleOutputTypePQ
     if (console == 0) {
         Panic__Q26nw4hbm2dbFPCciPCce(sConsoleSourceFile, 0x368, lbl_8031EA90);
     }
-    OSLockMutex(&lbl_804077C0);
+    OSLockMutex(&gConsoleMutex);
     vsnprintf(lbl_804077D8, 0x400, format, (VaList1 *)args);
     if (console == 0) {
         Panic__Q26nw4hbm2dbFPCciPCce(sConsoleSourceFile, 0x34B, lbl_8031EA90);
@@ -27152,7 +27152,7 @@ extern "C" void Console_VFPrintf__Q26nw4hbm2dbFQ36nw4hbm2db17ConsoleOutputTypePQ
     if (((u32)outputType & 1) != 0) {
         fn_800D272C(console, lbl_804077D8);
     }
-    OSUnlockMutex(&lbl_804077C0);
+    OSUnlockMutex(&gConsoleMutex);
 }
 #pragma push
 #pragma use_lmw_stmw off
@@ -27163,14 +27163,14 @@ extern "C" void Console_Printf__Q26nw4hbm2dbFPQ46nw4hbm2db6detail11ConsoleHeadPC
     if (consoleHead == 0) {
         Panic__Q26nw4hbm2dbFPCciPCce(sConsoleSourceFile, 0x368, lbl_8031EA90);
     }
-    OSLockMutex(&lbl_804077C0);
+    OSLockMutex(&gConsoleMutex);
     vsnprintf(lbl_804077D8, 0x400, format, args);
     if (consoleHead == 0) {
         Panic__Q26nw4hbm2dbFPCciPCce(sConsoleSourceFile, 0x34B, lbl_8031EA90);
     }
     OSReport(lbl_805597E4, lbl_804077D8);
     fn_800D272C(consoleHead, lbl_804077D8);
-    OSUnlockMutex(&lbl_804077C0);
+    OSUnlockMutex(&gConsoleMutex);
     va_end(args);
 }
 
@@ -27179,7 +27179,7 @@ s32 nw4hbm::db::Console_GetTotalLines(nw4hbm::db::detail::ConsoleHead *console) 
     if (console == 0) {
         Panic__Q26nw4hbm2dbFPCciPCce(sConsoleSourceFile, 0x41A, lbl_8031EA90);
     }
-    OSLockMutex(&lbl_804077C0);
+    OSLockMutex(&gConsoleMutex);
     if (console == 0) {
         Panic__Q26nw4hbm2dbFPCciPCce(sConsoleSourceFile, 0x70, lbl_8031EA90);
     }
@@ -27188,7 +27188,7 @@ s32 nw4hbm::db::Console_GetTotalLines(nw4hbm::db::detail::ConsoleHead *console) 
     u16 count = (u16)lines;
     if (M2C_FIELD(console, u16 *, 0x10) != 0) count++;
     s32 result = M2C_FIELD(console, s32 *, 0x14) + count;
-    OSUnlockMutex(&lbl_804077C0);
+    OSUnlockMutex(&gConsoleMutex);
     return result;
 }
 

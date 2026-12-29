@@ -384,7 +384,7 @@ extern "C" void OSUnlockMutex(void*);
 extern "C" void Panic__Q26nw4hbm2dbFPCciPCce(const char *, s32, const char *, ...) __attribute__((noreturn));
 extern "C" const char sConsoleSourceFile[];
 extern "C" const char lbl_8031EA90[];
-extern "C" char lbl_804077C0[];
+extern "C" char gConsoleMutex[];
 extern "C" s32 VFiPFVOL_IsMediaPresent(void *);
 extern "C" const char sArcResourceAccessorFile[];
 extern "C" const char sArcResourceAssertMsg[];
@@ -8544,7 +8544,7 @@ union PtrU32 { u32 i; s32 *p; };
 extern "C" s32 lbl_8031D718[];
 extern "C" void fn_800C2C18(s32 *a, s32 *b, s32 *c, s32 *d) {
     s32 *b_end = b + 17;
-    s32 *k = lbl_8031D718;
+    const s32 *k = lbl_8031D718;
     s32 x;
 
     x = -(*a++); *c = *b++; *d = -(x + *b_end--); c += 64; d -= 64;
@@ -13093,7 +13093,7 @@ s32 nw4hbm::db::Console_GetTotalLines(nw4hbm::db::detail::ConsoleHead *console) 
     if (console == 0) {
         Panic__Q26nw4hbm2dbFPCciPCce(sConsoleSourceFile, 0x41A, lbl_8031EA90);
     }
-    OSLockMutex(&lbl_804077C0);
+    OSLockMutex(&gConsoleMutex);
     if (console == 0) {
         Panic__Q26nw4hbm2dbFPCciPCce(sConsoleSourceFile, 0x70, lbl_8031EA90);
     }
@@ -13102,7 +13102,7 @@ s32 nw4hbm::db::Console_GetTotalLines(nw4hbm::db::detail::ConsoleHead *console) 
     u16 count = (u16)lines;
     if (M2C_FIELD(console, u16 *, 0x10) != 0) count++;
     s32 result = M2C_FIELD(console, s32 *, 0x14) + count;
-    OSUnlockMutex(&lbl_804077C0);
+    OSUnlockMutex(&gConsoleMutex);
     return result;
 }
 

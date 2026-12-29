@@ -384,7 +384,7 @@ extern "C" void OSUnlockMutex(void*);
 extern "C" void Panic__Q26nw4hbm2dbFPCciPCce(const char *, s32, const char *, ...) __attribute__((noreturn));
 extern "C" const char sConsoleSourceFile[];
 extern "C" const char lbl_8031EA90[];
-extern "C" char lbl_804077C0[];
+extern "C" char gConsoleMutex[];
 extern "C" s32 VFiPFVOL_IsMediaPresent(void *);
 extern "C" const char sArcResourceAccessorFile[];
 extern "C" const char sArcResourceAssertMsg[];
@@ -1618,7 +1618,8 @@ extern "C" s32 fn_800AC708(register void *arg0, register u8 *arg1, register u32 
     u8 spC[13];
     u8 flags;
 
-    status = 0;
+    zero = 0;
+    status = zero;
     *arg3 = status;
     arg1[0x20A] = (u8)status;
     arg1[0x20B] = (u8)status;
@@ -1697,36 +1698,24 @@ process:
     *arg3 = 1;
     return 0;
 advance:
-    {
-        struct {
-            static inline s32 advance(u8 *iter, u32 *pSp8) {
-                s32 result;
-                u32 old;
-                s32 code;
-                old = *(u32 *)iter;
-                *(u32 *)iter = old + 1;
-                result = VFiPFENT_ITER_seek((void *)iter, 0);
-                if (result != 0) {
-                    *(u32 *)iter = old;
-                    VFiPFENT_ITER_seek((void *)iter, 0);
-                } else {
-                    if (*(u32 *)(iter + 0x44) + 0x10000 == 0xFFFF) {
-                        code = 0x10;
-                    } else {
-                        result = readVolumeData(*(void **)(iter + 4), iter + 0x4C, *(u32 *)(iter + 0x44),
-                                             *(u16 *)(iter + 0x48), 0x20, pSp8, 0);
-                        if (*pSp8 != 0x20) code = 0x11;
-                        else code = result;
-                    }
-                    if (code != 0) result = code;
-                    else result = 0;
-                }
-                if (result != 0) return result;
-                return 0;
-            }
-        } op;
-        status = op.advance(iter, &sp8);
+    status = *(u32 *)iter;
+    *(u32 *)iter = status + 1;
+    result = VFiPFENT_ITER_seek((void *)iter, 0);
+    if (result != 0) {
+        *(u32 *)iter = status;
+        VFiPFENT_ITER_seek((void *)iter, 0);
+    } else {
+        if (*(u32 *)(iter + 0x44) + 0x10000 == 0xFFFF) {
+            code = 0x10;
+        } else {
+            result = readVolumeData(*(void **)(iter + 4), iter + 0x4C, *(u32 *)(iter + 0x44),
+                                 *(u16 *)(iter + 0x48), 0x20, &sp8, 0);
+            if (sp8 != 0x20) code = 0x11;
+            else code = result;
+        }
+        result = code & (s32)(-(u32)code | (u32)code) >> 31;
     }
+    status = result & (s32)(-(u32)result | (u32)result) >> 31;
 check_end:
     if (VFiPFENT_ITER_IsAtLogicalEnd((void *)iter) == 0) goto status_check;
     return 0;
@@ -9650,7 +9639,7 @@ s32 nw4hbm::db::Console_GetTotalLines(nw4hbm::db::detail::ConsoleHead *console) 
     if (console == 0) {
         Panic__Q26nw4hbm2dbFPCciPCce(sConsoleSourceFile, 0x41A, lbl_8031EA90);
     }
-    OSLockMutex(&lbl_804077C0);
+    OSLockMutex(&gConsoleMutex);
     if (console == 0) {
         Panic__Q26nw4hbm2dbFPCciPCce(sConsoleSourceFile, 0x70, lbl_8031EA90);
     }
@@ -9659,7 +9648,7 @@ s32 nw4hbm::db::Console_GetTotalLines(nw4hbm::db::detail::ConsoleHead *console) 
     u16 count = (u16)lines;
     if (M2C_FIELD(console, u16 *, 0x10) != 0) count++;
     s32 result = M2C_FIELD(console, s32 *, 0x14) + count;
-    OSUnlockMutex(&lbl_804077C0);
+    OSUnlockMutex(&gConsoleMutex);
     return result;
 }
 
