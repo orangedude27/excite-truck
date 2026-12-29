@@ -728,7 +728,10 @@ static inline f32 minFloat(f32 a, f32 b) { return a < b ? a : b; }
 static inline f32 maxFloat(f32 a, f32 b) { return a > b ? a : b; }
 #pragma push
 #pragma dont_inline off
-extern "C" void drawLapTitle(s32 arg0, s32 arg1) {
+/* Draws the laptitle.val widget's lap banner: records the player's current lap and its
+   time, then, while the elapsed delta stays under the last threshold, interpolates the
+   displayed time between threshold bands and draws the two name/time panes. */
+extern "C" void drawLapTitle(s32 records, s32 player) {
     struct LapRecord {
         s32 pad0;
         struct Entry {
@@ -741,14 +744,14 @@ extern "C" void drawLapTitle(s32 arg0, s32 arg1) {
         virtual s32 findPane(const char*);
     };
     char* base = lbl_802FDB68;
-    void* object = getCarRecord(arg1);
+    void* object = getCarRecord(player);
     f32 now = getGameTimeSeconds();
-    LapRecord* rec = (LapRecord*)arg0;
-    if (*(s32*)((u8*)object + 0x1C) > rec->entries[arg1].lap) {
-        rec->entries[arg1].time = now;
-        rec->entries[arg1].lap = *(s32*)((u8*)object + 0x1C);
+    LapRecord* rec = (LapRecord*)records;
+    if (*(s32*)((u8*)object + 0x1C) > rec->entries[player].lap) {
+        rec->entries[player].time = now;
+        rec->entries[player].lap = *(s32*)((u8*)object + 0x1C);
     }
-    f32 delta = now - rec->entries[arg1].time;
+    f32 delta = now - rec->entries[player].time;
     struct Locals {
         s32 idsA[4];
         s32 idsB[4];
@@ -770,7 +773,7 @@ extern "C" void drawLapTitle(s32 arg0, s32 arg1) {
             }
         }
         void* menu = getGameStateSub();
-        s32 current = rec->entries[arg1].lap;
+        s32 current = rec->entries[player].lap;
         if (current != 1 && current <= 3) {
             s32 count = *(s32*)((u8*)menu + 8);
             if (current < count) {
@@ -785,7 +788,7 @@ extern "C" void drawLapTitle(s32 arg0, s32 arg1) {
                         }
                     }
                 }
-                boundedSprintf(work.temp, 0x1E, base + 0x28C, rec->entries[arg1].lap);
+                boundedSprintf(work.temp, 0x1E, base + 0x28C, rec->entries[player].lap);
                 text = getLocalizedText(work.temp);
                 {
                     s32 size = 0x20;
