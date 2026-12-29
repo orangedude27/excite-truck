@@ -313,7 +313,7 @@ extern "C" s32 getRankStatValue(void);
 extern "C" s32 getRecordEntryCount(s32);
 extern "C" s32 getDifficultySceneType(void);
 extern "C" void Abend_Log(const char *, ...);
-extern "C" u32 lbl_80558D00;
+extern "C" u32 sPaneScoreName;
 #pragma scheduling invalid_target
 /*
  * ScoreOverlay's score update - virtual slot +0xC of the vtable lbl_802FDC98
@@ -371,7 +371,7 @@ extern "C" u32 lbl_80558D00;
         drawArtPanel(layout->select(strings + 0x1CC /* "score_star_art" */),
                     colorRow, texHandle);
         getGradeRank(score);
-        pane = (PaneData *)layout->getPane((const char *)&lbl_80558D00 /* "score" */);
+        pane = (PaneData *)layout->getPane((const char *)&sPaneScoreName /* "score" */);
         if (pane != 0) {
             s32 tempW8;
             s32 tempW4;
