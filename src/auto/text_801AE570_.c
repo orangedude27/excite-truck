@@ -1,5 +1,4 @@
-// Code of main that had no source file yet: decomp.wtf gave it this one.
-// split_file divides it into the game's real files (file_status shows its range).
+// .ctors thunk for the race-result module (text_801AE600_.c); its .ctors entry is at 0x802ED23C.
 #include <types.h>
 
 #include <static_dtor.h>
