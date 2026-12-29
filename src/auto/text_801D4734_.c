@@ -2195,7 +2195,7 @@ void updateSoundEffectASE(void *soundEffect) {
 /* Scalar deleting destructor for a text action-sequence element (the type built by
  * initTextASE): clear its state at +4 and, when shouldFree > 0, free the element
  * (see fn_80128668). */
-UnkStruct_801D701C *destroyTextASE(UnkStruct_801D701C *element, int shouldFree) {
+UnkStruct_801D701C *destroyTextASE(AseElementHeader *element, int shouldFree) {
     if (element != 0) {
         element->state = 0;
         if (shouldFree > 0) fn_80128668();
