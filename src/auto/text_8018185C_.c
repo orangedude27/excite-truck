@@ -91,7 +91,7 @@ extern void releaseCarMeshResource();
 extern void *getRaceStateBlock(void);
 extern void initializeVehiclePools(int, signed char);
 extern void resetEffectRegistry(void);
-extern void fn_80181AFC(void);
+extern void initTruckTuningParams(void);
 extern void initTailHookNoop(void);
 extern void addToggleRow(void *, void *);
 extern unsigned char lbl_8055A3B6;
@@ -373,7 +373,7 @@ static inline void init_tuning_blocks_80181AFC(float *p, float *q, float *r) {
 #pragma pool_strings off
 #pragma readonly_strings off
 #pragma cplusplus on
-extern "C" void fn_80181AFC(void)
+extern "C" void initTruckTuningParams(void)
 {
     int isE3;
     float turboBurn;
@@ -490,7 +490,7 @@ extern void carStateFadeColors(int, float);
     ((void (*)(int, unsigned int))initializeVehiclePools)(8, lfoMode);
     resetEffectRegistry();
     lbl_8055E4D4 = 1;
-    fn_80181AFC();
+    initTruckTuningParams();
 
     if (lbl_8055A3B6 != 0) {
         *(float *)&gInvulnSoundTimers = lbl_80561D34;
