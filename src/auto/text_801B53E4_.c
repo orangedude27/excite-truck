@@ -488,6 +488,11 @@ extern void *operatorNewArray(s32, void *);
 extern void *taggedMemAlloc(void *, s32);
 extern void freeNewArrayBlock(void *);
 #pragma dont_inline on
+/* Serializes the static-object list into a BPX quad tree: resets the tree
+   allocator, links nearby objects, collects every link, builds a throwaway
+   quad tree, then allocates one packed blob (count, index and leaf arrays)
+   with a destroy callback, rebuilds the tree into it and serializes the quad
+   squares; *arg0 is cleared and the blob returned. */
 void *serializeStaticObjects(s32 *arg0)
 {
   s32 tmp1[3];
