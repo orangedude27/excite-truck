@@ -861,7 +861,7 @@ extern "C" void updateFenceRopeSim(void *sim, float *outPoints, int *outCount, c
     *(Vec3 *)((char *)sim + 0x58) = *anchorA;
     *(Vec3 *)((char *)sim + 0x64) = *anchorB;
     float x = push->x;
-    temp = 0.0110011f;
+    temp = WAVE_PUSH_SCALE;
     scaled[0] = x * temp;
     scaled[1] = push->y * temp;
     scaled[2] = push->z * temp;
