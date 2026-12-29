@@ -1,6 +1,6 @@
 // music — music playback ("music: play!", player_music_vol).
 // Recovered TU window 0x80209FFC..0x8020A6A4+thunk (see docs/attribution_analysis.md).
-// Static-init thunk registerStaticDtorRecord55EDC8 (+ .ctors slot 0x802ED38C) remains in
+// Static-init thunk registerDtorRecord_8020A6A4 (+ .ctors slot 0x802ED38C) remains in
 // auto/text_8020A6A4_.c pending a promotion pass.
 #pragma use_lmw_stmw off
 
@@ -167,66 +167,67 @@ void updateMusicPlayback(void) {
     f32 one;
     f32 scale;
     f32 t;
-    s32 zero;
-    if (gMusicEnabled != 0) {
-        scale = lbl_80563294;
-        diff = KERNEL_GetTimeMs() - gSongChangeTimeMs;
-        if ((s32)gActiveSongId != gRequestedSongIdx) {
-            if (diff >= 0x190 || diff < 0 || (s32)gActiveSongId == -1) {
-                gActiveSongId = (void *)(s32)*(volatile s32 *)&gRequestedSongIdx;
-            } else {
-                t = lbl_80563294 < ((f32)diff / lbl_80563298 - lbl_8056329C) / sMusicDefaultVolume ? lbl_80563294 : ((f32)diff / lbl_80563298 - lbl_8056329C) / sMusicDefaultVolume;
-                t = t > lbl_8056329C ? t : lbl_8056329C;
-                scale = lbl_80563294 + t * lbl_805632A0;
+    if (gMusicEnabled == 0) {
+        return;
+    }
+    scale = lbl_80563294;
+    diff = KERNEL_GetTimeMs() - gSongChangeTimeMs;
+    if ((s32)gActiveSongId != gRequestedSongIdx) {
+        if (diff >= 0x190 || diff < 0 || (s32)gActiveSongId == -1) {
+            gActiveSongId = (void *)(s32)*(volatile s32 *)&gRequestedSongIdx;
+        } else {
+            t = lbl_80563294 < ((f32)diff / lbl_80563298 - lbl_8056329C) / sMusicDefaultVolume ? lbl_80563294 : ((f32)diff / lbl_80563298 - lbl_8056329C) / sMusicDefaultVolume;
+            t = t > lbl_8056329C ? t : lbl_8056329C;
+            scale = lbl_80563294 + t * lbl_805632A0;
+        }
+    }
+    one = lbl_8056329C;
+    slot = gMusicSlots;
+    i = 0;
+    flag = (u8 *)&gMusicSlotLoaded;
+    name = &gSongNames;
+    do {
+        if (*flag == 0) {
+            sprintf(buf, &gSongPathFormat, *name);
+            if (isResourceSetRegistered(buf) != 0) {
+                s32 flagVal;
+                WaitForNamedResource(buf);
+                flagVal = 0;
+                sprintf(buf, lbl_8033C2A8, *name, flagVal == 1 ? &lbl_8055B570 : &lbl_8055B574);
+                slot[0] = (s32)initSoundObjectChecked(buf, 0, slot[1], 0x70);
+                Abend_Log(lbl_8033C2B4, i, 0, buf, slot[0]);
+                *flag = 1;
             }
         }
-        slot = gMusicSlots;
-        one = lbl_8056329C;
-        i = 0;
-        flag = (u8 *)&gMusicSlotLoaded;
-        name = &gSongNames;
-        zero = 0;
-        do {
-            if (*flag == 0) {
-                sprintf(buf, &gSongPathFormat, *name);
-                if (isResourceSetRegistered(buf) != 0) {
-                    WaitForNamedResource(buf);
-                    sprintf(buf, lbl_8033C2A8, *name, zero == 1 ? &lbl_8055B570 : &lbl_8055B574);
-                    slot[0] = (s32)initSoundObjectChecked(buf, 0, slot[1], 0x70);
-                    Abend_Log(lbl_8033C2B4, i, 0, buf, slot[0]);
-                    *flag = 1;
-                }
+        obj = (u8 *)slot[0];
+        if (obj != 0) {
+            f32 v = gMusicVolumeSetting * scale;
+            if (v != *(f32 *)(obj + 8)) {
+                obj[0x4D] = 1;
+                *(f32 *)(obj + 8) = v;
             }
-            obj = (u8 *)slot[0];
-            if (obj != 0) {
-                f32 v = gMusicVolumeSetting * scale;
-                if (v != *(f32 *)(obj + 8)) {
-                    obj[0x4D] = 1;
-                    *(f32 *)(obj + 8) = v;
-                }
-                if (one != *(f32 *)(obj + 0x64)) {
-                    obj[0x6C] = 1;
-                    *(f32 *)(obj + 0x64) = one;
-                }
-                if (one != *(f32 *)(obj + 0x68)) {
-                    obj[0x6D] = 1;
-                    *(f32 *)(obj + 0x68) = one;
-                }
-                if (i == (s32)gActiveSongId && (u8)musicPlayFlag != 0) {
-                    obj[0x4A] = 0;
-                    obj[0x4B] = 1;
-                    obj[0x49] = 1;
-                } else {
-                    obj[0x4A] = 1;
-                    obj[0x4C] = 0;
-                }
+            if (one != *(f32 *)(obj + 0x64)) {
+                obj[0x6C] = 1;
+                *(f32 *)(obj + 0x64) = one;
             }
-            i++;
-            slot += 2;
-            flag++;
-            name++;
-        } while (i < 2);
-    }
+            if (one != *(f32 *)(obj + 0x68)) {
+                obj[0x6D] = 1;
+                *(f32 *)(obj + 0x68) = one;
+            }
+            if (i == (s32)gActiveSongId && (u8)musicPlayFlag != 0) {
+                obj[0x4A] = 0;
+                obj[0x4B] = 1;
+                obj[0x49] = 1;
+            } else {
+                obj[0x4A] = 1;
+                obj[0x4C] = 0;
+            }
+        }
+        i++;
+        slot += 2;
+        flag++;
+        name++;
+    } while (i < 2);
 }
 #pragma pop
 void initMusicSystem(void) {
