@@ -77,7 +77,7 @@
 //   unit's pooled 1.0f/0.0f) is untested for score; file_status .sdata2 still
 //   shows "> @86 = 1.0f, @87 = 0x0" (only yours) though no such literal remains
 //   here except initCameraFields' matched stores (extern replacement there was
-//   guard-rejected — its literals are required). Re-checked 2026-06-29 via a
+//   guard-rejected — its literals are required). Re-checked this session via a
 //   guarded comment-only rebuild of this unlinked unit: the two extra .sdata2
 //   entries persist, so they are live, not stale — most likely pooled by the
 //   five unmatched attempts (cameraMoveHasTimeLeft .. startNextCameraMove),
