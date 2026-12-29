@@ -29,10 +29,13 @@ typedef struct Rec2_801A7A5C {
     unsigned char pad[3];
 } Rec2_801A7A5C;
 typedef struct Tail_801A7A5C { float x, y; unsigned char a, b, c; } Tail_801A7A5C;
+#pragma push
+#pragma force_active on
 static Rec_801A7A5C sCurrControllerRows[4];
 static Rec_801A7A5C sPrevControllerRows[4];
 static Tail_801A7A5C sCurrPointerCopy;
 static Tail_801A7A5C sPrevPointerCopy;
+#pragma pop
 extern unsigned char sPointerState[]; /* pointer state: f32 x @0, f32 y @4, button bits @8..10 */
 extern int sScreenWidth; /* screen width (640) */
 extern int sScreenHeight; /* screen height (480) */
@@ -354,27 +357,25 @@ static inline void copy_recs_801A7A5C(Rec_801A7A5C *src, Rec_801A7A5C *dst, char
 }
 void fn_801A7A5C(void)
 {
-  Tail_801A7A5C *tail = (Tail_801A7A5C *) ((char *) gControllerConfig + 0x320);
-  char *base = (char *) gControllerConfig;
   float zero = 0.0f;
   Rec_801A7A5C *src;
   Rec_801A7A5C *dst;
-  int i;
   float fb;
+  int i;
   unsigned char ba;
   float fa;
   unsigned char bb;
   int wa;
   int wb;
-  tail->x = zero;
-  tail->y = zero;
-  tail->c = 0;
-  tail->b = 0;
-  tail->a = 0;
+  sCurrPointerCopy.x = zero;
+  sCurrPointerCopy.y = zero;
+  sCurrPointerCopy.c = 0;
+  sCurrPointerCopy.b = 0;
+  sCurrPointerCopy.a = 0;
   updatePointerState(1);
   updatePointerState(1);
-  src = (Rec_801A7A5C *) base;
-  dst = src + 4;
+  src = sCurrControllerRows;
+  dst = sPrevControllerRows;
   for (i = 0; i < 4; i++)
   {
     float temp;
@@ -482,23 +483,21 @@ void fn_801A7A5C(void)
   }
 
   {
-    Tail_801A7A5C *u = (Tail_801A7A5C *) (base + 0x320);
-    Tail_801A7A5C *vv = (Tail_801A7A5C *) (base + 0x32C);
     unsigned char c;
     unsigned char b;
     unsigned char a;
     float y;
     float x;
-    x = u->x;
-    y = u->y;
-    a = u->a;
-    b = u->b;
-    c = u->c;
-    vv->x = x;
-    vv->y = y;
-    vv->a = a;
-    vv->b = b;
-    vv->c = c;
+    x = sCurrPointerCopy.x;
+    y = sCurrPointerCopy.y;
+    a = sCurrPointerCopy.a;
+    b = sCurrPointerCopy.b;
+    c = sCurrPointerCopy.c;
+    sPrevPointerCopy.x = x;
+    sPrevPointerCopy.y = y;
+    sPrevPointerCopy.a = a;
+    sPrevPointerCopy.b = b;
+    sPrevPointerCopy.c = c;
   }
 }
 
@@ -1007,6 +1006,8 @@ float fn_801A85E8(void *arg0)
   ((struct Config *) (base + 0x320))->flags[2] = saved.bytes[10];
   return result;
 }
+#pragma push
+#pragma scheduling reset
 int fn_801A8A10(void *arg0) {
     Rec_801A7A5C snapshot;
     Tail_801A7A5C saved;
@@ -1019,8 +1020,8 @@ int fn_801A8A10(void *arg0) {
 
     idx = ((int *)arg0)[1];
     snapshot = sCurrControllerRows[idx];
-    saved = sCurrPointerCopy;
     sCurrControllerRows[idx].f[0] = sPrevControllerRows[idx].f[0];
+    saved = sCurrPointerCopy;
     sCurrControllerRows[idx].f[1] = sPrevControllerRows[idx].f[1];
     sCurrControllerRows[idx].f[2] = sPrevControllerRows[idx].f[2];
     sCurrControllerRows[idx].f[3] = sPrevControllerRows[idx].f[3];
@@ -1137,9 +1138,6 @@ int fn_801A8A10(void *arg0) {
     return result;
 }
 #pragma pop
-
-#pragma scheduling on
-#pragma dont_inline isControlValuePressed
 /* Reports whether the control this call is watching is held past the 0.2 travel
  * threshold: getInputValue (handed the input spec in r3) gives the control's
  * 0..1 value, so anything above the threshold counts as a press. */
