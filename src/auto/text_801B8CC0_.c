@@ -305,15 +305,15 @@ extern "C" void *memcpy(void *, const void *, unsigned long);
 extern "C" void getModelNodeWorldPos(Vec *outPos, int model, int *nodeName, Vec fallback) {
     *outPos = fallback;
     if (hasMRJTItem(model, (int)nodeName) != 0) {
-        void *p = createModelHandle(model, (int)nodeName, -1);
-        if (p != 0) {
-            getNodeWorldTranslation(outPos, p);
-            destroyModelHandle(p);
+        void *handle = createModelHandle(model, (int)nodeName, -1);
+        if (handle != 0) {
+            getNodeWorldTranslation(outPos, handle);
+            destroyModelHandle(handle);
         }
     } else {
-        int result = MRModel_GetResourceName(model);
+        int modelName = MRModel_GetResourceName(model);
         /* "trailer: can't find \"%s\" in %s" */
-        Abend_Log(trailerNotFoundMsg, (int)nodeName, result);
+        Abend_Log(trailerNotFoundMsg, (int)nodeName, modelName);
     }
 }
 #pragma pop
