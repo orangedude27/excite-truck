@@ -7208,6 +7208,28 @@
     }
    }
   },
+  "2ef4cf8b28784a5685629d2e893cb6bd": {
+   "basis": "matched",
+   "page": "action-sequences-actseq-val-and-the-ase-elements",
+   "status": "proposed",
+   "created_at": 1798580336.8197434,
+   "updated_at": 1798580336.8197434,
+   "written": false,
+   "aside": "",
+   "by": "api-deepseek-v4.1-flash-1017-6",
+   "text": "Obstacle_ASE owns two inline fixed lists: a header at +0x10 (storage at +0x1C, capacity 4) and one at +0x70 (storage at +0x7C, capacity 0x40). [[initObstacleASE]] installs them; [[destroyObstacleASE]] clears both, unlinks the dispatch sub-object at +4 from the second dispatch list when the +8 word is set (handler id +0xC reset to -1), then frees the element via MemFreeRing(object, 3) when the deleting flag is positive.",
+   "evidence": "src/auto/text_801D4734_.c: initObstacleASE writes *(self+0x10)=self+0x1C, +0x14=0, +0x18=4 and *(self+0x70)=self+0x7C, +0x74=0, +0x78=0x40; destroyObstacleASE clears the same six words, unlinks the sub-object at +4 from the second dispatch list when +8 is nonzero, sets +0xC=-1 and calls fn_80128668 (MemFreeRing(obj,3)) when shouldFree > 0.",
+   "cites": {
+    "destroyObstacleASE": {
+     "code": "",
+     "matched": true
+    },
+    "initObstacleASE": {
+     "code": "",
+     "matched": true
+    }
+   }
+  },
   "36ecea577b194d69ad6fca6cfa2d076c": {
    "basis": "matched",
    "page": "",
