@@ -5,7 +5,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern f32 sCurrentGameTime;
-extern f32 sOneFloat_80560470;
+extern f32 overlayOne;
 extern f32 overlayZero;
 extern f32 gOverheatNotStartedTime;
 
@@ -96,7 +96,7 @@ extern f64 lbl_80560468;
  * 3 (resetOverheatOverlaySlots clears them): [1] the time the truck started overheating, [2]
  * the 0..1 level of its OVERHEAT text and [3] the truck's own warning level.
  */
-#define OVERLAY_ONE       sOneFloat_80560470  /* 1.0f: a full overheat, and the top of every clamp */
+#define OVERLAY_ONE       overlayOne  /* 1.0f: a full overheat, and the top of every clamp */
 #define OVERLAY_ZERO      overlayZero  /* 0.0f: no overheat, and the bottom of every clamp */
 #define OVERLAY_COOL_RATE lbl_8056047C  /* 0.0333667: what a level loses per frame */
 #define OVERLAY_SHOW_MIN  lbl_80560480  /* 0.01: below this the OVERHEAT text is dropped */
@@ -140,7 +140,7 @@ extern "C" f32 getGameElapsedSeconds(void) {
 #pragma dont_inline on
 /* Normalized progress: (elapsed seconds - timer.start) / timer.duration, clamped to [0, 1]. */ extern "C" f32 getTimerFraction(void *timer) {
     f32 rawProgress = (getGameElapsedSeconds() - *(f32 *)((u8 *)timer + 4)) / *(f32 *)timer;
-    f32 result = sOneFloat_80560470;
+    f32 result = overlayOne;
     result = result < rawProgress ? result : rawProgress;
     result = result > overlayZero ? result : overlayZero;
     return result;
@@ -662,13 +662,13 @@ extern "C" void updatePlayerHudSlot(void *slots, s32 playerIndex, s32 slotId) {
                 if (fadingIn != 0) {
                     stringTable = (char *)((s32 (*)(s32))__AXGetStackHead)(value);
                     if (getTimerFraction(&slot->startTime) > sFloatHalf) {
-                        t = (getTimerFraction(&slot->startTime) - sOneFloat_80560470) / sFadeHalfSpan;
-                        t = (sOneFloat_80560470 < t) ? sOneFloat_80560470 : t;
+                        t = (getTimerFraction(&slot->startTime) - overlayOne) / sFadeHalfSpan;
+                        t = (overlayOne < t) ? overlayOne : t;
                         t = (t > overlayZero) ? t : overlayZero;
-                        textPane.f10 *= sOneFloat_80560470 + t * sFadeGainUpper;
+                        textPane.f10 *= overlayOne + t * sFadeGainUpper;
                     } else {
                         t = (getTimerFraction(&slot->startTime) - sFloatHalf) / sFadeHalfSpan;
-                        t = (sOneFloat_80560470 < t) ? sOneFloat_80560470 : t;
+                        t = (overlayOne < t) ? overlayOne : t;
                         t = (t > overlayZero) ? t : overlayZero;
                         textPane.f10 *= sFadeGainBase + t * sFadeGainLower;
                     }
@@ -846,10 +846,10 @@ extern "C" void drawLapTitle(s32 lapRecords, s32 player) {
             s32 nextFadeBand = fadeBand + 1;
             f32 fadeEnd = buf.thresholds.time[nextFadeBand];
             f32 fadeFrac = (elapsed - buf.thresholds.time[fadeBand]) / (fadeEnd - buf.thresholds.time[fadeBand]);
-            f32 one = sOneFloat_80560470;
+            f32 one = overlayOne;
             f32 fadeT = (one < fadeFrac) ? one : fadeFrac;
             fadeT = (fadeT > overlayZero) ? fadeT : overlayZero;
-            f32 fade = overlayZero + fadeT * sOneFloat_80560470;
+            f32 fade = overlayZero + fadeT * overlayOne;
             setFontTemplateWord(-1);
             hudDrawFormatted(buf.leftPaneIds[fadeBand], buf.leftPaneIds[nextFadeBand], sHudPercentSFormat, fade, buf.leftLabel);
             hudDrawFormatted(buf.rightPaneIds[fadeBand], buf.rightPaneIds[nextFadeBand], sHudPercentSFormat, fade, buf.rightLabel);
