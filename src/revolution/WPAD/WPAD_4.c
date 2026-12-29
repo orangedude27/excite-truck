@@ -7329,8 +7329,8 @@ void fn_800678DC(s32 chan, u8 *data)
     OSRestoreInterrupts(irqState);
 }
 
-// fn_80067ECC: WPAD data processing
-void fn_80067ECC(s32 chan, u8 *data)
+// decodeExtendedDpdSecondHalf: WPAD data processing
+void decodeExtendedDpdSecondHalf(s32 chan, u8 *data)
 {
     typedef struct {
         u8 _head[0xA0];
