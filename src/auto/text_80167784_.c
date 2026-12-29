@@ -3,14 +3,14 @@
 
 extern void fn_8000D838(void *);
 extern void __register_global_object(void *, void *, void *);
-extern int lbl_8055E310;
+extern int sRoleEntryTableDtorRecord;
 extern int roleEntryTable[3];
 extern int roleEntryTableDtorChain[];
 extern void *destroyRoleEntryTable(void *, int);
 #pragma scheduling invalid_target
 /* Static initializer: points the global roleEntryTable at its 8 inline entry slots (+0xC), zeroes its count, and registers it with destroyRoleEntryTable as its static destructor. */ void initRoleEntryTable(void) {
     /* Initialize global state and register a global object destructor. */
-    fn_8000D838(&lbl_8055E310);
+    fn_8000D838(&sRoleEntryTableDtorRecord);
     roleEntryTable[0] = (int)((char *)roleEntryTable + 12);
     roleEntryTable[2] = 8;
     roleEntryTable[1] = 0;
