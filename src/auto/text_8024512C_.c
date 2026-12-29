@@ -2,7 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 __declspec(section ".sdata") extern char sUnitStaticDtorRecord_8024512C_[];
-int lbl_80498890[5] = {0};
+int sModuleStateBlock_8024512C_[5] = {0};
 static int sDtorLink_804988A4[3] = {0};
 static struct SaveInterface {
     char *f0;
@@ -30,11 +30,11 @@ extern void __register_global_object(void *, void *, void *);
 #pragma opt_propagation off
 /* Static initializer (__sinit) of the global save interface: reset the save-config flags, store the interface's callbacks, defaults and menu text scale 0, then register its destructor. */ void initSaveInterface(void) {
     fn_8000D838(sUnitStaticDtorRecord_8024512C_);
-    lbl_80498890[0] = 0;
-    lbl_80498890[2] = 0;
-    lbl_80498890[1] = 0x7B;
-    lbl_80498890[3] = 0;
-    lbl_80498890[4] = 0;
+    sModuleStateBlock_8024512C_[0] = 0;
+    sModuleStateBlock_8024512C_[2] = 0;
+    sModuleStateBlock_8024512C_[1] = 0x7B;
+    sModuleStateBlock_8024512C_[3] = 0;
+    sModuleStateBlock_8024512C_[4] = 0;
     lbl_8055F240 = 0x7F000000;
     sSaveInterface_804988B0.f0 = lbl_80342FD0;
     sSaveInterface_804988B0.f4 = lbl_80342FEC;

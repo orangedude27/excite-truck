@@ -26,7 +26,7 @@ extern int lbl_802FA364[5];
 extern void syncActiveWindowGroups(void);
 __declspec(section ".sdata") extern void *lbl_8055BE70;
 __declspec(section ".sdata") extern void *lbl_8055BE78;
-extern int lbl_80498890[5];
+extern int sModuleStateBlock_8024512C_[5];
 /* Deleting destructor for the mc_status menu-text object (vtable lbl_80342FEC slot +0x18): free the non-null object through the pool allocator when deleteFlag is positive, then return it. */ int MenuText_deletingDestructor(void *object, int deleteFlag) {
     /* CodeWarrior deleting-destructor helper: free the object with MemFree when deleting, then return it. */
     if (object != 0 && deleteFlag > 0) fn_80128668(object);
@@ -173,12 +173,12 @@ extern "C" int fn_80245360(int *a, struct Menu *b)
 
   for (;;)
   {
-    float w;
     float h;
+    float w;
     float x0;
     float x1;
-    float fx;
     float fy;
+    float fx;
     char *desc;
     DrawList_beginFrame();
     DrawList_setViewport(0, 0, sScreenWidth, sScreenHeight);
@@ -356,16 +356,12 @@ void fn_8024590C(int *a, int *b)
 {
   char obj[0x30];
   char tail[0x40];
-  struct 
-  {
-    int a;
-    int b;
-  } buf[64];
-  char text[0x1FC];
+  char text[0x200];
   int i;
   int j;
   char save;
   char *s;
+  char *msg;
   char *split;
   char *p;
   char *line;
@@ -400,7 +396,7 @@ void fn_8024590C(int *a, int *b)
     DrawList_endOrtho();
   }
   s = (char *) b[0];
-  split = (char *) b[1];
+  msg = (char *) b[1];
   y = lbl_80563848;
   if (strlen(s) != 0)
   {
@@ -408,43 +404,33 @@ void fn_8024590C(int *a, int *b)
     drawTextLine(s, a[3], -1, 12, ((float *) a)[5], y, lbl_80563834, menuTextZero, lbl_80563834);
   }
   y -= lbl_80563850;
-  strcpy(text, split);
+  strcpy(text, msg);
   limit = lbl_80563854;
   shadow = lbl_8056384C;
   step = lbl_8056385C;
   line = text;
   while (strlen(line) != 0)
   {
-    {
-      volatile int *vp = (volatile int *) buf;
-      for (i = 0; (i + 1) <= 0x80; i++)
-      {
-        vp[i] = 0;
-      }
-
-    }
-    j = 0;
     split = 0;
-    do
     {
-      p = line + j;
-      if ((*p) == 32)
+      char zbuf[0x200] = { 0 };
+      j = 0;
+      while ((((unsigned) j) < strlen(line)) && (getTextWidth(a[3], zbuf, lbl_80563834) < limit))
       {
-        split = p;
-      }
-      else
-        if (((*p) & 0xFFFF) == 94)
-      {
-        if (1)
+        p = line + j;
+        if ((*p) == 32)
+        {
+          split = p;
+        }
+        else if ((*p) == 94)
         {
           *p = 32;
         }
+        zbuf[j] = *p;
+        j++;
+        zbuf[j] = 0;
       }
-      ((char *) buf)[j] = *p;
-      j++;
-      ((char *) buf)[j] = 0;
     }
-    while ((((unsigned) j) < strlen(line)) && (getTextWidth(a[3], (char *) buf, lbl_80563834) < limit));
     save = 0;
     if (((unsigned) j) != strlen(line))
     {
@@ -457,7 +443,7 @@ void fn_8024590C(int *a, int *b)
     }
     else
     {
-      split = (line + j) - 1;
+      split = line + (j - 1);
     }
     drawTextLine(line, a[3], 0xFF000000, 12, shadow + ((float *) a)[5], y - shadow, lbl_80563858, menuTextZero, lbl_80563834);
     drawTextLine(line, a[3], -1, 12, ((float *) a)[5], y, lbl_80563858, menuTextZero, lbl_80563834);
@@ -620,57 +606,54 @@ extern "C" void fn_80245D74(void *arg0, const void *arg1) {
     cfg[12] = (unsigned int)p1->name1;
     cfg[14] = 0;
 
-    cfg[18] = (unsigned int)strlen(p1->name2);
-    cfg[20] = (unsigned int)(base + 0xDC);
-    cfg[25] = (unsigned int)(base + 0xDC);
-    cfg[16] = 3;
+    unsigned int len2 = (unsigned int)strlen(p1->name2);
     cfg[15] = (unsigned int)&lbl_8055BE78;
+    cfg[16] = 3;
     cfg[17] = (unsigned int)p1->name2;
+    cfg[18] = len2;
     cfg[19] = 0;
 
+    cfg[20] = (unsigned int)(base + 0xDC);
     cfg[21] = 0;
     cfg[22] = 0;
     cfg[23] = (unsigned int)buf[0].v[1];
     cfg[24] = 0;
+    cfg[25] = (unsigned int)(base + 0xDC);
     cfg[26] = 3;
     cfg[27] = (unsigned int)buf[0].v[0];
     cfg[28] = 0;
     cfg[29] = 0;
-    cfg[31] = 0;
     cfg[30] = (unsigned int)(base + 0xE8);
+    cfg[31] = 0;
     cfg[32] = 0;
     cfg[33] = (unsigned int)buf[1].v[1];
     cfg[34] = 0;
-    cfg[36] = 3;
     cfg[35] = (unsigned int)(base + 0xE8);
+    cfg[36] = 3;
     cfg[37] = (unsigned int)buf[1].v[0];
     cfg[38] = 0;
     cfg[39] = 0;
-    cfg[41] = 0;
     cfg[40] = (unsigned int)(base + 0xF4);
+    cfg[41] = 0;
     cfg[42] = 0;
     cfg[43] = (unsigned int)buf[2].v[1];
     cfg[44] = 0;
-    cfg[46] = 3;
     cfg[45] = (unsigned int)(base + 0xF4);
+    cfg[46] = 3;
     cfg[47] = (unsigned int)buf[2].v[0];
     cfg[48] = 0;
     cfg[49] = 0;
-    cfg[51] = 0;
     cfg[50] = (unsigned int)(base + 0x100);
+    cfg[51] = 0;
     cfg[52] = 0;
     cfg[53] = (unsigned int)buf[3].v[1];
     cfg[54] = 0;
-    cfg[56] = 3;
     cfg[55] = (unsigned int)(base + 0x100);
+    cfg[56] = 3;
     cfg[57] = (unsigned int)buf[3].v[0];
     cfg[58] = 0;
     cfg[59] = 0;
-    cfg[60] = (unsigned int)lbl_80498890[0];
-    cfg[61] = (unsigned int)lbl_80498890[1];
-    cfg[62] = (unsigned int)lbl_80498890[2];
-    cfg[63] = (unsigned int)lbl_80498890[3];
-    cfg[64] = (unsigned int)lbl_80498890[4];
+    *(struct Desc5 *)&cfg[60] = *(const struct Desc5 *)sModuleStateBlock_8024512C_;
 
     args = *(struct Desc5 *)lbl_802FA364;
     args.w[0] = p1->id ? (unsigned int)p1->id : (unsigned int)(base + 0xCC);
@@ -725,7 +708,7 @@ extern char lbl_803430CC[];
 extern char lbl_803430D8[];
 __declspec(section ".sdata") extern void *lbl_8055BE70;
 __declspec(section ".sdata") extern void *lbl_8055BE78;
-extern int lbl_80498890[5];
+extern int sModuleStateBlock_8024512C_[5];
 extern int lbl_802FA350[5];
 #pragma cplusplus on
 #pragma small_data off
@@ -788,14 +771,15 @@ extern "C" void fn_802462A0(void *arg0, void *arg1) {
 
     frame.config[11] = 5;
     frame.config[10] = (unsigned int)&lbl_803430D8;
-    frame.config[12] = (unsigned int)&frame.state;
+    void *statePtr = &frame.state;
+    frame.config[12] = (unsigned int)statePtr;
     frame.config[13] = 0;
     frame.config[14] = 0;
-    frame.config[15] = lbl_80498890[0];
-    frame.config[16] = lbl_80498890[1];
-    frame.config[17] = lbl_80498890[2];
-    frame.config[18] = lbl_80498890[3];
-    frame.config[19] = lbl_80498890[4];
+    frame.config[15] = sModuleStateBlock_8024512C_[0];
+    frame.config[16] = sModuleStateBlock_8024512C_[1];
+    frame.config[17] = sModuleStateBlock_8024512C_[2];
+    frame.config[18] = sModuleStateBlock_8024512C_[3];
+    frame.config[19] = sModuleStateBlock_8024512C_[4];
 
     *(int *)((char *)arg0 + 0x24) = 0;
     frame.args = *(Header *)lbl_802FA350;
