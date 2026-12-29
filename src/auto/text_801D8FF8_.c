@@ -22,7 +22,6 @@ extern float f32Minus999;
 extern float f32Zero;
 #pragma push
 #pragma scheduling 603
-/* Seeds the object-list module: static destructor node, header words, the {-999, 0} value pair and an empty 64-slot pointer array, then registers the array's global destructor. */
 /* Seeds the object-list module: static destructor node, header words, the {-999, 0} value pair and an empty 64-slot pointer array, then registers the array's global destructor. */ void initObjectListGlobals(void)
 {
     fn_8000D838(&gStaticDtorNode);
