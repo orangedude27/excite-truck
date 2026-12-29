@@ -66,7 +66,7 @@ extern s32 Abend_Panic(const char *, ...);
 extern char lbl_8033D7EC[];
 extern void updateUiGroup();
 extern u32 gUiModeFlag;
-extern char lbl_8055EF99;
+extern char sSkipSpeakerRefreshFlag;
 __declspec(section ".data") extern f32 s_floatEpsilon;
 extern u32 sPointerScreenX;
 extern u32 sPointerScreenY;
@@ -631,8 +631,8 @@ f32 __repair_phase_f28;
     __repair_phase_f28 = 1.0f / duration;
     fadeOut = (f32)__fabs(fadeDurations[1]) <= s_floatEpsilon ? 0.0f : 1.0f;
     sScreenFadeFactor = fadeOut;
-    if (*(u8 *)&lbl_8055EF99 == 0) playUiSound(4);
-    else *(u8 *)&lbl_8055EF99 = 0;
+    if (*(u8 *)&sSkipSpeakerRefreshFlag == 0) playUiSound(4);
+    else *(u8 *)&sSkipSpeakerRefreshFlag = 0;
     for (;;) {
         belowZero = 0.0f > fadeOut;
         fadeOut = belowZero ? 0.0f : fadeOut;
@@ -665,11 +665,11 @@ f32 __repair_phase_f28;
 }
 #pragma pop
 
-extern char lbl_8055EF99;
+extern char sSkipSpeakerRefreshFlag;
 /* Raise the one-shot flag that suppresses the next playUiSound(4) speaker-volume
    refresh during the screen update; the update clears the flag once consumed. */
 void requestSpeakerRefreshSkip(void) {
-#define sSkipSpeakerRefresh lbl_8055EF99
+#define sSkipSpeakerRefresh sSkipSpeakerRefreshFlag
     sSkipSpeakerRefresh = 1;
 #undef sSkipSpeakerRefresh
 }
