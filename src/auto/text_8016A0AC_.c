@@ -93,7 +93,7 @@ extern void* destroyModelInstanceElement(void*, s32);
 extern char sRadiusScoreModeKey[];
 extern char sMechaSimpleArrayTypeName[];
 extern char sRingCreatedLogMsg[];
-extern char lbl_803306A0[];
+extern char sStuntRingModelFmt[];
 extern char lbl_803306B4[];
 typedef struct { f32 f[9]; s32 w[3]; } Blk8016A438;
 typedef struct { f32 f[9]; } Mat9_8016A438;
@@ -507,7 +507,7 @@ extern "C" void buildModelEntryPool(void* alarm) {
         if (gRadiusScoreMode != 0) {
             boundedSprintf(entry->name, 0x1e, &lbl_803306B4, var24);
         } else {
-            boundedSprintf(entry->name, 0x1e, &lbl_803306A0, var24);
+            boundedSprintf(entry->name, 0x1e, &sStuntRingModelFmt, var24);
         }
         if (isResourceRegistered(entry->name) != 0) {
             entry->handle = mrModelCreateFromPath(entry->name, 0, 0);
