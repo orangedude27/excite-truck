@@ -11,7 +11,7 @@ extern void fn_802E317C(const char *, ...);
 extern void MRModel_SubmitInstanceAt(int, void *, int, int);
 extern int queueVec3Thunk(int, void *, int, float);
 extern float *DrawList_getCurrentMatrix();
-extern float lbl_80562E98;
+extern float sMirrorScale;
 extern float sUnitFloatOne;
 void updateVehicleModel(void *);
 void drawVehicleParts(void *);
@@ -705,13 +705,13 @@ void drawVehicleParts(void *vehicleRender) {
     extern void BoneHandleAlloc_markInitialized(void);
     extern int newPartKeyThunk(int, void *, int, int, void *, int);
     extern void MRModel_SubmitInstanceAt(int, void *, int, int);
-    extern float lbl_80562E94, lbl_80562E98;
+    extern float lbl_80562E94, sMirrorScale;
     extern unsigned char lbl_8055E614;
     extern long lbl_8055EBC0;
 
     #define Model           (*(char **)(self + 0x3C)) /* the model being drawn */
     #define ModelDrawMin    lbl_80562E94    /* 0.01f: a model below this is skipped */
-    #define MirrorScale     lbl_80562E98    /* -1.0f: what flips a mirrored pose */
+    #define MirrorScale     sMirrorScale    /* -1.0f: what flips a mirrored pose */
     #define ZeroEps         *(float *)&s_floatEpsilon /* 1.19e-7: near enough to zero */
     #define SkipRestOfParts lbl_8055E614    /* set: leave the bits no group drew */
     #define PartKeyParam    lbl_8055EBC0    /* the second word of every part key */
