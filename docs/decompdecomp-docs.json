@@ -4979,6 +4979,113 @@
     }
    }
   },
+  "ui-text-styles-the-0x100-style-table-descriptors-and-styled": {
+   "title": "UI text styles: the 0x100 style table, descriptors and styled text drawing",
+   "topic": "mechanics",
+   "by": "api-qwen4-p3-high-1",
+   "file": "docs/ui-text-styles-the-0x100-style-table-descriptors-and-styled.md",
+   "updated_at": 1798542960.8512359,
+   "open_to_agents": true,
+   "sha256": "18e9c06d73dea90bd057914dc5e6395b208bf0d8a22a2169baa188a0ee4fe364",
+   "cites": {
+    "UIStyle_allocate": {
+     "code": "",
+     "matched": true
+    },
+    "UIStyle_drawText": {
+     "code": "",
+     "matched": true
+    },
+    "UIStyle_get": {
+     "code": "",
+     "matched": true
+    },
+    "UIStyle_getFontScale": {
+     "code": "",
+     "matched": true
+    },
+    "UIStyle_getTextBounds": {
+     "code": "",
+     "matched": true
+    },
+    "UIStyle_getTextWidth": {
+     "code": "",
+     "matched": true
+    },
+    "UIStyle_initRecord": {
+     "code": "",
+     "matched": true
+    },
+    "UIStyle_release": {
+     "code": "",
+     "matched": true
+    },
+    "UIStyle_releaseAll": {
+     "code": "",
+     "matched": true
+    },
+    "drawStyledText": {
+     "code": "",
+     "matched": false
+    },
+    "drawTextIntArgs": {
+     "code": "",
+     "matched": true
+    },
+    "findClosestCharIndex": {
+     "code": "",
+     "matched": true
+    },
+    "findStyleId": {
+     "code": "",
+     "matched": true
+    },
+    "initTextRecordFromDescriptor": {
+     "code": "",
+     "matched": true
+    },
+    "lerpColorARGB": {
+     "code": "",
+     "matched": true
+    },
+    "loadTextStyleOverrides": {
+     "code": "",
+     "matched": true
+    },
+    "measureTextEndPosition": {
+     "code": "",
+     "matched": true
+    },
+    "measureTextWidthN": {
+     "code": "",
+     "matched": true
+    },
+    "normalizeTextColorAlpha": {
+     "code": "",
+     "matched": true
+    },
+    "parseStyleColor": {
+     "code": "",
+     "matched": false
+    },
+    "readTextEffectProps": {
+     "code": "",
+     "matched": true
+    },
+    "screenToCenteredFloat": {
+     "code": "",
+     "matched": true
+    },
+    "screenToViewportRect": {
+     "code": "",
+     "matched": true
+    },
+    "shutdownUiStyleSubsystem": {
+     "code": "",
+     "matched": true
+    }
+   }
+  },
   "unit-ctors-initializers-and-the-static-destructor-chain": {
    "title": "Unit .ctors initializers and the static-destructor chain",
    "topic": "other",
