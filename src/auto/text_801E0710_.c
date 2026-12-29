@@ -884,47 +884,52 @@ extern s32 GetRacerCount(void);
 extern f32 lbl_80562C78, lbl_80562C7C, lbl_80562C8C, lbl_80562CA0, lbl_80562CA4;
 #pragma processor 750
 #pragma use_lmw_stmw off
-void updateBoostSlotGlow(void *arg0) {
-    u8 *base = (u8 *)arg0;
-    u8 *row = (u8 *)arg0;
+/* For each racer, refresh that player's BoostMan glow slot: reset the slot's state when the
+ * truck's boost-area id (slotArea[i]) changed, hold the glow timer at 1.0 while the truck is
+ * dirty (+0x259D) and its speed (+0x258C) is rising, otherwise decay it ~1/90 per frame, then
+ * pick the arrow/outline colors redrawBoostAreas tints with (timer up: yellow arrow + white
+ * outline; else on-area: red arrow + white outline; else: gray arrow, no outline). */
+void updateBoostSlotGlow(void *boost) {
+    u8 *areaIds = (u8 *)boost;  /* walks BoostMan.slotArea[4] at +0x6C, 4 bytes apart */
+    u8 *slot = (u8 *)boost;     /* walks the slot at +0x0C, 0x18 bytes apart */
     s32 i;
 
-    for (i = 0; i < GetRacerCount(); base += 4, row += 0x18, i++) {
-        s32 value = *(s32 *)(base + 0x6C);
-        if (value != *(s32 *)(row + 0x0C)) {
-            *(s32 *)(row + 0x0C) = -1;
-            *(u8 *)(row + 0x10) = 0;
-            *(s32 *)(row + 0x1C) = 0;
-            *(s32 *)(row + 0x20) = 0;
-            *(f32 *)(row + 0x14) = -1.0f;
-            *(f32 *)(row + 0x18) = 0.0f;
-            *(s32 *)(row + 0x0C) = value;
+    for (i = 0; i < GetRacerCount(); areaIds += 4, slot += 0x18, i++) {
+        s32 areaId = *(s32 *)(areaIds + 0x6C);
+        if (areaId != *(s32 *)(slot + 0x0C)) {
+            *(s32 *)(slot + 0x0C) = -1;
+            *(u8 *)(slot + 0x10) = 0;
+            *(s32 *)(slot + 0x1C) = 0;
+            *(s32 *)(slot + 0x20) = 0;
+            *(f32 *)(slot + 0x14) = -1.0f;
+            *(f32 *)(slot + 0x18) = 0.0f;
+            *(s32 *)(slot + 0x0C) = areaId;
         }
-        if (*(s32 *)(row + 0x0C) != -1) {
-            void *obj = getRegisteredObject(*(s32 *)(row + 0x0C));
-            f32 current = *(f32 *)((u8 *)obj + 0x258C);
-            int cond = 0;
-            int gt = current > 0.001f;
-            f32 current2;
-            if (gt && *(u8 *)((u8 *)obj + 0x259D) != 0) {
-                cond = 1;
+        if (*(s32 *)(slot + 0x0C) != -1) {
+            void *truck = getRegisteredObject(*(s32 *)(slot + 0x0C));
+            f32 speed = *(f32 *)((u8 *)truck + 0x258C);
+            int dirty = 0;
+            int speedRaised = speed > 0.001f;
+            f32 currentSpeed;
+            if (speedRaised && *(u8 *)((u8 *)truck + 0x259D) != 0) {
+                dirty = 1;
             }
-            current2 = *(f32 *)((u8 *)obj + 0x258C);
-            if (cond && current2 > *(f32 *)(row + 0x14)) {
-                *(f32 *)(row + 0x18) = 1.0f;
+            currentSpeed = *(f32 *)((u8 *)truck + 0x258C);
+            if (dirty && currentSpeed > *(f32 *)(slot + 0x14)) {
+                *(f32 *)(slot + 0x18) = 1.0f;
             } else {
-                *(f32 *)(row + 0x18) -= 0.011122227f;
+                *(f32 *)(slot + 0x18) -= 0.011122227f;
             }
-            *(f32 *)(row + 0x14) = current2;
-            if (*(f32 *)(row + 0x18) > 0.0f) {
-                *(s32 *)(row + 0x20) = -1;
-                *(s32 *)(row + 0x1C) = -0x100;
-            } else if (*(u8 *)(row + 0x10) != 0) {
-                *(s32 *)(row + 0x20) = -1;
-                *(s32 *)(row + 0x1C) = 0xFFFF0000;
+            *(f32 *)(slot + 0x14) = currentSpeed;
+            if (*(f32 *)(slot + 0x18) > 0.0f) {
+                *(s32 *)(slot + 0x20) = -1;
+                *(s32 *)(slot + 0x1C) = -0x100;
+            } else if (*(u8 *)(slot + 0x10) != 0) {
+                *(s32 *)(slot + 0x20) = -1;
+                *(s32 *)(slot + 0x1C) = 0xFFFF0000;
             } else {
-                *(s32 *)(row + 0x20) = 0xFF7F7F7F;
-                *(s32 *)(row + 0x1C) = 0;
+                *(s32 *)(slot + 0x20) = 0xFF7F7F7F;
+                *(s32 *)(slot + 0x1C) = 0;
             }
         }
     }
