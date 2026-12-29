@@ -6,7 +6,32 @@
 extern void Text_drawWordWrapped();
 extern f32 gHudBarWidth, gHudBarHeight, gHudBarAlphaScale, gFloatHalf, gFloatHundred, gFloatOne;
 extern s32 sPercentSFormatString;
-extern s32 gGlyphIndexTable[];
+s32 gGlyphIndexTable[34] = {
+    0, 0, 4,
+    1, 1, 5,
+    2, 1, 5,
+    3, 1, 5,
+    4, 1, 5,
+    5, 1, 5,
+    6, 2, 6,
+    7, 2, 6,
+    8, 2, 6,
+    9, 2, 6,
+    10, 1, 5,
+    0,
+};
+static u8 s_uiDataPad_88[0x148] = { 1 };
+static char s_hlparrow_mod[0x10] = "hlparrow.mod";
+static char s_uiStr_1E0[0x10] = "1E0";
+static char s_uiStr_1F0[0x10] = "1F0";
+static char s_uiStr_200[0x0C] = "200";
+static char s_interlude_art[0x10] = "interlude.art";
+static char s_uifnt_gtx[0x0C] = "uifnt.gtx";
+static char s_uiStr_228[0x10] = "228";
+static char s_uiStr_238[0x0C] = "238";
+static char s_uiStr_244[0x0C] = "244";
+static char s_uiStr_250[0x10] = "250";
+static char s_uiStr_260[0x10] = "260";
 static inline void setRange(s32 *p, s32 a, s32 b) {
     p[1] = a;
     p[2] = b;
