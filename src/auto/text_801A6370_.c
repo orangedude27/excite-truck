@@ -32,7 +32,7 @@
 //   touches 354; registerStaticDtorRecord taken). polish_function/make_readable
 //   re-confirmed broken ("missing target_function"), so the readable flag on
 //   initGameMenuDefaults never flips — names/comments are in the source though.
-//   sGameMenuDefaultFlagA/lbl_8055D32C left unnamed (no other C references; same unknown
+//   sGameMenuDefaultFlagA/sGameMenuDefaultFlagB left unnamed (no other C references; same unknown
 //   default-word pair as lbl_8055D338/C in initRaceStateDefaults).
 // - 2026-06-27 session: full-file QA done (all 1029 lines); matched functions all carry
 //   names/purpose comments, no other stale "VERIFIED" claims found. Lease on

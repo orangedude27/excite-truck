@@ -165,7 +165,7 @@ extern const char kEventMenuNameFormat[];
 extern u32 sMenuSelectionBlock[];
 extern u32 sGameMenuDtorRecord;
 extern u8 sGameMenuDefaultFlagA[4];
-extern u8 lbl_8055D32C[4];
+extern u8 sGameMenuDefaultFlagB[4];
 extern void fn_8000D838(u32*);
 
 extern u8* getEveRecord(int);
@@ -496,7 +496,7 @@ extern "C" u32 getVirtualValue(GameVirtualObject* object, u32 argument, u32 fall
    fn_8000D838, stores localeEntryId at sLocaleEntryTable[1], clears the
    sMenuSelectionBlock header (word 1 = 0x7B; the 32-byte selection string
    setSelectionString writes lives at +0x18) and writes the 0xFFFF0000 /
-   0x7F000000 defaults into sGameMenuDefaultFlagA / lbl_8055D32C (no other C code
+   0x7F000000 defaults into sGameMenuDefaultFlagA / sGameMenuDefaultFlagB (no other C code
    references those two words). Readability claim 47b477f0c965f7285ab0ebf4:
    names/comments done via rename_symbol; the readable flag needs
    make_readable/polish_function, still broken ("missing target_function"). */
@@ -505,7 +505,7 @@ void initGameMenuDefaults(void) {
     *(u32 *)&sGameMenuDefaultFlagA = 0xFFFF0000; sMenuSelectionBlock[1] = 0x7B; sMenuSelectionBlock[0] = 0; sLocaleEntryTable[1] = localeEntryId;
     sMenuSelectionBlock[3] = sMenuSelectionBlock[2] = 0;
     sMenuSelectionBlock[4] = 0;
-    *(u32 *)&lbl_8055D32C = 0x7F000000;
+    *(u32 *)&sGameMenuDefaultFlagB = 0x7F000000;
 }
 /* .ctors gap (pre-existing): the original has 1 item in this unit's .ctors
    range 0x802ED064-0x802ED068 but its value is not a pointer to
