@@ -62,7 +62,7 @@ extern char lbl_8055ADA8;
 extern float lbl_80562B50;
 #pragma push
 #pragma scheduling invalid_target
-void fn_801DA758(int arg0, unsigned char *arg1, int arg2) {
+void pathmanCreateGroup(int arg0, unsigned char *arg1, int arg2) {
     register unsigned char *name = arg1;
     register int value = arg0;
     register int category = arg2;

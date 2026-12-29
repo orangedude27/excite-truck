@@ -854,7 +854,7 @@ void fn_801A9AB0(void *self, void *cfg) {
         extern int lbl_8055E5E8;
         extern char lbl_8055A890[], lbl_8055A898[], lbl_8055A8A8[];
         extern unsigned char sDynoAttrKey;
-        extern void fn_801DA758(int, unsigned char *, int);
+        extern void pathmanCreateGroup(int, unsigned char *, int);
         struct ObjectVTable { unsigned int pad[16]; void (*method)(void *, int); };
         unsigned int flags = *(unsigned int *)(c + 0x54);
         void *node;
@@ -914,7 +914,7 @@ void fn_801A9AB0(void *self, void *cfg) {
                 void *a = vt->get(iface, lbl_8055A890);
                 void *b = vt->get2(iface, (const char *)&sDynoAttrKey, lbl_8055A8A8);
                 void *d = vt->get2(iface, lbl_8055A898, (const char *)b);
-                fn_801DA758((int)self, (unsigned char *)d, (int)a);
+                pathmanCreateGroup((int)self, (unsigned char *)d, (int)a);
                 *(unsigned char *)(p + 0x222) = 1;
                 for (i = 0; i < *(unsigned int *)(p + 0x24); i++) {
                     void *entry = i < *(int *)(p + 0x24) ?
