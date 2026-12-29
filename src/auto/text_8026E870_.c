@@ -200,9 +200,12 @@ done:
 }
 
 extern f32 sCameraPitchDefault, sCameraPitchType5, sCameraPitchType6, sCameraPitch23Slope;
-f32 getCameraPitchForMode(s32 arg0, void *arg1, f32 farg0) {
+/* Camera pitch angle per camera mode: -10 for modes 5/7, -18 for mode 6,
+ * -5.5 for modes 4/8 and any other mode; mode 23 blends from -18 upward
+ * (speedValue * 5) but never below the -5.5 default. context is unused here. */
+f32 getCameraPitchForMode(s32 cameraMode, void *context, f32 speedValue) {
     f32 value;
-    switch (arg0) {
+    switch (cameraMode) {
     case 4:
     case 8:
     default:
@@ -213,7 +216,7 @@ f32 getCameraPitchForMode(s32 arg0, void *arg1, f32 farg0) {
     case 6:
         return sCameraPitchType6;
     case 23:
-        value = sCameraPitchType6 + sCameraPitch23Slope * farg0;
+        value = sCameraPitchType6 + sCameraPitch23Slope * speedValue;
         if (value < sCameraPitchDefault)
             return value;
         return sCameraPitchDefault;
