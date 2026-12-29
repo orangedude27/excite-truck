@@ -37,3 +37,6 @@ void initTrackEffectGlobals(void) {
     __register_global_object(&sTrackEffectBuffer, &resetAndFreeGlobalObject, sTrackEffectDtorLink);
 }
 #pragma pop
+
+/* .ctors entry: run initTrackEffectGlobals at startup. */
+__declspec(section ".ctors") void (* const _ctor_fn_802A086C_0)(void) = initTrackEffectGlobals;
