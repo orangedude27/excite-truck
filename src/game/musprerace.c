@@ -485,7 +485,7 @@ void musicPreRaceSoundCommandStub(void) {
 /* Store the music master volume and reapply it to the active sound objects. */ void setMusicMixerVolume(f32 musicVolume) {
     /* Set the music mixer's master volume (lbl_8055EE48) and reapply it to the sound objects. */
     lbl_8055EE48 = musicVolume;
-    fn_8020C140();
+    reapplyPreRaceTrackVolumes();
 }
 
 /* Set the master music fade target the mixer lerps toward each frame. */ void setMusicFadeTarget(f32 fadeTarget) {
