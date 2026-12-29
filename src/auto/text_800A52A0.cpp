@@ -1760,13 +1760,15 @@ extern "C" s32 fn_800A6B74(void *arg0) {
     return 0;
 }
 
+#pragma push
+#pragma opt_propagation off
 extern "C" s32 fn_800A6FC4(void *arg0, s32 arg1, u32 arg2) {
     u16 value;
     getDeviceGeometry(*(void **)((u8 *)arg0 + 4), &value);
     if (arg2 == value)
         return arg1 + M2C_FIELD(arg0, u32 *, 0xC);
-    u32 shift1 = (value >> 9) & 0x7F;
     u32 result = M2C_FIELD(arg0, u32 *, 0xC);
+    u32 shift1 = (value >> 9) & 0x7F;
     if (shift1 == 2)
         result <<= 1;
     else if (shift1 == 4)
@@ -1782,9 +1784,6 @@ extern "C" s32 fn_800A6FC4(void *arg0, s32 arg1, u32 arg2) {
         result >>= 3;
     return arg1 + result;
 }
-
-#pragma push
-#pragma opt_propagation off
 /* Allocates a device request slot from the global pool at resourceManagerState and binds it to the device. */
 /* Find a free 0x28-byte device request slot (pool at resourceManagerState+0x61C, max 26), bind it to the device via bindRequestToDevice, mark it in use, and return its handle through outHandle. */ extern "C" s32 acquireDeviceRequestSlot(void *device, s32 param, s32 *outHandle) {
     u8 *base;
