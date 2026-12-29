@@ -2111,6 +2111,33 @@
     }
    }
   },
+  "inline-layouts-tagged-descriptions-buildinlinelayout-and-the": {
+   "title": "Inline layouts: '$'-tagged descriptions, buildInlineLayout and the LAYT entry record",
+   "topic": "formats",
+   "by": "api-deepseek-v4.1-flash-1017-6",
+   "file": "docs/inline-layouts-tagged-descriptions-buildinlinelayout-and-the.md",
+   "updated_at": 1798540451.9901457,
+   "open_to_agents": true,
+   "sha256": "dd68a09db2309e1fd092b4c1cd3c57a9099e84b332bd32b5362a45121d9687aa",
+   "cites": {
+    "buildInlineLayout": {
+     "code": "",
+     "matched": true
+    },
+    "isDollarTagged": {
+     "code": "",
+     "matched": true
+    },
+    "loadLayout": {
+     "code": "",
+     "matched": true
+    },
+    "unloadLayout": {
+     "code": "",
+     "matched": true
+    }
+   }
+  },
   "jumpcam-feedback-sfx-system": {
    "title": "JumpCam feedback SFX system",
    "topic": "other",
