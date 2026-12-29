@@ -19,7 +19,7 @@ static struct SaveInterface {
 extern char lbl_80342FD0[];
 extern char lbl_80342FEC[];
 extern float menuTextZero;
-extern unsigned int lbl_8055F240;
+extern unsigned int sModuleStateFlag_8024512C_;
 extern void *gSaveInterface;
 extern void fn_8000D838(void *);
 extern void destroySaveInterface(void);
@@ -35,7 +35,7 @@ extern void __register_global_object(void *, void *, void *);
     sModuleStateBlock_8024512C_[1] = 0x7B;
     sModuleStateBlock_8024512C_[3] = 0;
     sModuleStateBlock_8024512C_[4] = 0;
-    lbl_8055F240 = 0x7F000000;
+    sModuleStateFlag_8024512C_ = 0x7F000000;
     sSaveInterface_804988B0.f0 = lbl_80342FD0;
     sSaveInterface_804988B0.f4 = lbl_80342FEC;
     sSaveInterface_804988B0.f8 = 0;
