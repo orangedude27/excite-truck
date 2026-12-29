@@ -40,24 +40,17 @@ static inline void mulMat33_802A2434(f32 *dst, const f32 *left, const f32 *right
 }
 extern "C" void createMudTrailEffect(void *arg0, s32 arg1);
 static inline void MtxMultVecLocal(const unsigned char *m, const f32 *src, f32 *dst) {
-    f32 x = src[0], y = src[1], z = src[2];
     if (src == dst) {
-        f32 m10 = *(f32 *)(m + 0xC);
-        f32 m00 = *(f32 *)m;
-        f32 m11 = *(f32 *)(m + 0x10);
-        f32 m01 = *(f32 *)(m + 4);
-        f32 m12 = *(f32 *)(m + 0x14);
-        f32 m02 = *(f32 *)(m + 8);
-        f32 m20 = *(f32 *)(m + 0x18);
-        f32 m21 = *(f32 *)(m + 0x1C);
-        f32 m22 = *(f32 *)(m + 0x20);
-        dst[0] = z * m20 + (x * m00 + y * m10);
-        dst[1] = z * m21 + (x * m01 + y * m11);
-        dst[2] = z * m22 + (x * m02 + y * m12);
+        f32 t0 = src[2] * *(f32 *)(m + 0x18) + (src[0] * *(f32 *)m + src[1] * *(f32 *)(m + 0xC));
+        f32 t1 = src[2] * *(f32 *)(m + 0x1C) + (src[0] * *(f32 *)(m + 4) + src[1] * *(f32 *)(m + 0x10));
+        f32 t2 = src[2] * *(f32 *)(m + 0x20) + (src[0] * *(f32 *)(m + 8) + src[1] * *(f32 *)(m + 0x14));
+        dst[0] = t0;
+        dst[1] = t1;
+        dst[2] = t2;
     } else {
-        dst[0] = z * *(f32 *)(m + 0x18) + (y * *(f32 *)(m + 0xC) + x * *(f32 *)m);
-        dst[1] = z * *(f32 *)(m + 0x1C) + (y * *(f32 *)(m + 0x10) + dst[0] * *(f32 *)(m + 4));
-        dst[2] = z * *(f32 *)(m + 0x20) + (dst[1] * *(f32 *)(m + 0x14) + dst[0] * *(f32 *)(m + 8));
+        dst[0] = src[2] * *(f32 *)(m + 0x18) + (src[0] * *(f32 *)m + src[1] * *(f32 *)(m + 0xC));
+        dst[1] = src[2] * *(f32 *)(m + 0x1C) + (src[0] * *(f32 *)(m + 4) + src[1] * *(f32 *)(m + 0x10));
+        dst[2] = src[2] * *(f32 *)(m + 0x20) + (src[0] * *(f32 *)(m + 8) + src[1] * *(f32 *)(m + 0x14));
     }
 }
 static inline void MtxMultVecLocal2(const f32 *pose, const f32 *src, f32 *dst) {
@@ -1546,13 +1539,12 @@ extern "C" void fn_802A36D0(void *effectGroup, const void *terrain, s32 entryInd
     if (*(const f32 *)((const char *)terrain + 8) > 2500.0f) {
         return;
     }
-    if (*(f32 *)(wheel + 0x98) < 5.0f) {
-        if (!(*(f32 *)(wheel + 0x94) < 10.0f)) {
-            goto emit;
+    if (*(f32 *)(wheel + 0x98) < 5.0f && *(f32 *)(wheel + 0x94) < 10.0f) {
+        if (0) {
+            emitEffectEntryJittered(0, 0, 0, 0.0f);
         }
         return;
     }
-emit:
     f32 sign = (*(f32 *)(wheel + 0x70) > 0.0f) ? 1.0f : -1.0f;
     f32 vel[3];
     f32 vx = *(f32 *)(car + 0x34);
@@ -1560,11 +1552,11 @@ emit:
     vel[0] = vx * k;
     vel[1] = *(f32 *)(car + 0x38) * k;
     vel[2] = *(f32 *)(car + 0x3C) * k;
-    car = *(unsigned char **)terrain;
-    f32 scale = 0.05f * (sign * *(f32 *)(car + 0x50));
-    vel[0] += *(f32 *)(car + 0x00) * scale;
-    vel[1] += *(f32 *)(car + 0x04) * scale;
-    vel[2] += *(f32 *)(car + 0x08) * scale;
+    unsigned char *car2 = *(unsigned char **)terrain;
+    f32 scale = 0.05f * (sign * *(f32 *)(car2 + 0x50));
+    vel[0] += *(f32 *)(car2 + 0x00) * scale;
+    vel[1] += *(f32 *)(car2 + 0x04) * scale;
+    vel[2] += *(f32 *)(car2 + 0x08) * scale;
     emitEffectEntryJittered(*(s32 *)((char *)effectGroup + 4), (f32 *)(wheel + 0x7C), vel, 5.0f);
 }
 /* Fills the sand-trail particle-effect descriptor (looping emitter group, 0xC0 emitters) and stores the created effect at self+4. */ extern "C" void createSandTrailEffect(void* self, s32 effectSeed) {
