@@ -28,6 +28,9 @@
 // facts_to_write, pages_to_check and claim_mod all report nothing left. Nothing
 // actionable until the ticksToSeconds lease (expires 1798548489) lapses and the
 // function-tool bug is fixed.
+// Session after that re-verified once more: get_candidate strips target_function,
+// claim_readable refused while the ticksToSeconds lease stands, facts/pages/mod
+// queues still empty. No source changes beyond this note; OPEN ITEMS unchanged.
 
 // OPEN ITEMS (once function tools work):
 // - ticksToSeconds (0x801A6370): DONE — the in-file bias-below-union variant is
