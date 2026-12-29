@@ -57,7 +57,7 @@ extern f32 lbl_80563E50;
 extern f32 lbl_80563E54;
 extern f32 lbl_80563E58;
 extern f32 sCurrentGameTime;
-extern f32 lbl_80563E4C;
+extern f32 sCameraPitch23Slope;
 extern f32 lbl_80563E6C;
 extern f32 lbl_80563E70;
 extern f32 lbl_80563E74;
@@ -199,7 +199,7 @@ done:
     }
 }
 
-extern f32 sCameraPitchDefault, sCameraPitchType5, sCameraPitchType6, lbl_80563E4C;
+extern f32 sCameraPitchDefault, sCameraPitchType5, sCameraPitchType6, sCameraPitch23Slope;
 f32 getCameraPitchForMode(s32 arg0, void *arg1, f32 farg0) {
     f32 value;
     switch (arg0) {
@@ -213,7 +213,7 @@ f32 getCameraPitchForMode(s32 arg0, void *arg1, f32 farg0) {
     case 6:
         return sCameraPitchType6;
     case 23:
-        value = sCameraPitchType6 + lbl_80563E4C * farg0;
+        value = sCameraPitchType6 + sCameraPitch23Slope * farg0;
         if (value < sCameraPitchDefault)
             return value;
         return sCameraPitchDefault;
@@ -512,7 +512,7 @@ void fn_8026EF48(void *arg0, void *arg1, void *arg2, f32 farg0) {
     f4_4 = f4_3 > floatZeroConst ? f4_3 : floatZeroConst;
     f1_6 = floatOneConst;
     f4_5 = floatZeroConst + f4_4 * f1_6;
-    f0 = lbl_80563E4C * f4_5;
+    f0 = sCameraPitch23Slope * f4_5;
     ((Vec *)arg1)->y = ((Vec *)arg1)->y + ((f32 *)gCameraShakeProfile)[0] * f4_5;
     ((Vec *)arg2)->y = ((Vec *)arg2)->y + ((f32 *)gCameraShakeProfile)[1] * f4_5;
     f1_5 = f1_6 < f0 ? f1_6 : f0;
@@ -725,7 +725,7 @@ f32 temp;
     *(s32 *)((char *)arg2 + 0x11C) = *(s32 *)((char *)arg2 + 0x84);
     *(f32 *)((char *)arg2 + 0x80) = f1 - lbl_80563EA8;
     if (is_seven != 0 || *(u8 *)(*(char **)((char *)arg2 + 0x140) + 0x260C) != 0) {
-        f5 = lbl_80563E4C;
+        f5 = sCameraPitch23Slope;
         *(f32 *)((char *)arg2 + 0x7C) = *(f32 *)((char *)arg2 + 0xE4) * lbl_80563E58 - *(f32 *)((char *)arg2 + 0x114);
         *(f32 *)((char *)arg2 + 0x80) = *(f32 *)((char *)arg2 + 0xE8) * lbl_80563E58 - *(f32 *)((char *)arg2 + 0x118);
         *(f32 *)((char *)arg2 + 0x84) = *(f32 *)((char *)arg2 + 0xEC) * lbl_80563E58 - *(f32 *)((char *)arg2 + 0x11C);
@@ -1040,7 +1040,7 @@ extern f32 lbl_80563F1C;
 extern f32 sCameraPitchDefault;
 extern f32 sCameraPitchType5;
 extern f32 sCameraPitchType6;
-extern f32 lbl_80563E4C;
+extern f32 sCameraPitch23Slope;
 extern f32 sCameraScaleType6;
 extern f32 sCameraScaleTypeDefault;
 extern f32 sCameraScaleType6;
