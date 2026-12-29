@@ -246,7 +246,7 @@ extern f32 cameraPitchAngleB;
 extern f32 cameraPitchAngleA;
 extern f32 cameraPitchBlendBase;
 extern f32 sElevatedPitchBlend;
-extern f32 lbl_80563E64;
+extern f32 sInterpolatedPitchBlend;
 extern f32 adjustCameraPitchForSplitScreen(f32);
 extern int isPhysicsReady(void);
 extern int isTipsOverlayShown(void);
@@ -318,7 +318,7 @@ extern "C" f32 selectCameraPitch(void *__restrict camera) {
             }
         }
         blendBase = *(f32 *)((char *)camera + 0x194);
-        pitch = blendBase + lbl_80563E64 * (interpolatedPitch - blendBase);
+        pitch = blendBase + sInterpolatedPitchBlend * (interpolatedPitch - blendBase);
     }
 
 end:
