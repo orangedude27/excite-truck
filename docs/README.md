@@ -94,6 +94,7 @@ Written in decompdecomp from the decompiled code. Written pages can be edited he
 - [Resource sets and external TOCs: the resource library of text\_8012A388](resource-sets-and-external-tocs-the-resource-library-of-text.md)
 - [The track.sol (SOLB) collision resource: header, byte-swap, solid records and quadtree](the-track-sol-solb-collision-resource-header-byte-swap-solid.md)
 - [Value files (.val) and value tables](value-files-val-and-value-tables.md)
+- [WPAD HID input reports: the dispatcher, the report IDs and the register-read reply](wpad-hid-input-reports-the-dispatcher-the-report-ids-and-the.md)
 
 ## How it was built
 

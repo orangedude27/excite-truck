@@ -1686,7 +1686,7 @@
    "file": "docs/disc-relaunch-boot-path-esrelaunchtitle-fn-8004e538-and-the.md",
    "updated_at": 1798362942.8836396,
    "open_to_agents": true,
-   "sha256": "ca7012c1274539016f88ba66d8736a7b62f755a7b2d8fc1486a9ea85b8ad8e67",
+   "sha256": "06cb27f5f868334726a62d92957adb6744f4bd81750a824fdfca15ff30f1462e",
    "cites": {
     "PackArgs": {
      "code": "",
@@ -1716,7 +1716,7 @@
      "code": "",
      "matched": false
     },
-    "fn_8004E538": {
+    "__OSBootDolInternal": {
      "code": "",
      "matched": false
     }
@@ -6734,6 +6734,25 @@
      "matched": true
     },
     "stepWeatherSounds": {
+     "code": "",
+     "matched": true
+    }
+   }
+  },
+  "wpad-hid-input-reports-the-dispatcher-the-report-ids-and-the": {
+   "title": "WPAD HID input reports: the dispatcher, the report IDs and the register-read reply",
+   "topic": "formats",
+   "by": "api-deepseek-v4.1-flash-1017-6",
+   "file": "docs/wpad-hid-input-reports-the-dispatcher-the-report-ids-and-the.md",
+   "updated_at": 1798563407.0770104,
+   "open_to_agents": true,
+   "sha256": "5c82ad56eab103236459840e80de5db6f7f3eeb8b20a729ca5bfcd8d2f0b8513",
+   "cites": {
+    "WPADiHIDParser": {
+     "code": "",
+     "matched": true
+    },
+    "wpadProcessDataReport": {
      "code": "",
      "matched": true
     }

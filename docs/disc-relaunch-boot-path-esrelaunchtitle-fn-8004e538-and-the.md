@@ -18,7 +18,7 @@ title id with `IOS_Ioctlv(fd, 0x20, 0, 1, ...)` into a `u64`, read the single ti
 
 ## 2. `fn_8004E538` — the disc-relaunch state machine
 
-[fn\_8004E538](../src/auto/text_8004DC08.c "[[fn_8004E538]]") takes seven words of boot arguments and does the following, in order:
+[\_\_OSBootDolInternal](../src/auto/text_8004DC08.c "[[__OSBootDolInternal]]") takes seven words of boot arguments and does the following, in order:
 
 1. Disable interrupts and allocate the 0x1C-byte parameter block from the MEM1 arena
    (`OSAllocFromMEM1ArenaLo(0x1C, 1)`): word 0 is 1, word 1 is `arg1`, words 3–5 are `arg2`–`arg4`.
