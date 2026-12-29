@@ -1227,7 +1227,7 @@ struct TreeGroup {
 #define BeginDrawList      DrawList_ResetAndBeginMode2
 #define EndDrawList        DrawList_RestoreNormalMode
 #define BeginLightBatch    fn_802DC71C
-/* light-batch helpers: flushLightBatch / queueLightSprite (renamed in symbols) */
+/* CP light-sprite batch helpers (see cpulight.c for the two functions) */
 #define BuildCameraBasis   buildCameraBasis
 #define GetPlayerEntry     GetRacerEntry
 #define kZero              lbl_80564D14 /* 0.0f */
