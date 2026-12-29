@@ -6,7 +6,7 @@ extern float getMusicVolumeSetting(void);
 extern void runDescriptorUiFlow(int *, int, int, int, int, int, int, int);
 
 extern char lbl_80342DC8[];
-extern int lbl_80498860[];
+extern int sDescriptorStateWords[];
 #pragma scheduling 603
 #pragma opt_propagation off
 #pragma opt_dead_assignments on
@@ -16,7 +16,7 @@ extern "C" char lbl_80342DB8[];
 extern "C" void showContestEntryScreen(int arg0, int arg1, int arg2) {
 #define kskLayoutName lbl_80342DB8   /* "loadksk_gc.lyt" */
 #define textElementVtable lbl_80342DC8
-#define gStateWords lbl_80498860
+#define gStateWords sDescriptorStateWords
     /* Show the contest-entry screen: build a type-5 text element (vtable at 0,
      * contest entry at +0x18, arg2 at +0x1C, 1000 ms duration at +0x24, current
      * music volume at +0x28), append the five gStateWords, and run the

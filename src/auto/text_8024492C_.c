@@ -4,7 +4,7 @@
 #include <types.h>
 
 extern void fn_8000D838(void *);
-extern s32 lbl_80498860[];
+extern s32 sDescriptorStateWords[];
 extern s32 lbl_8055F218;
 extern s32 lbl_8055F220;
 #pragma scheduling invalid_target
@@ -15,7 +15,7 @@ extern s32 lbl_8055F220;
 void initDescriptorState(void) {
 #define InitStateSubsys fn_8000D838
 #define gStateSubsysHandle lbl_8055F218
-#define gStateWords lbl_80498860
+#define gStateWords sDescriptorStateWords
 #define gStateStatus lbl_8055F220
     s32 defaultCount;
     s32 *stateAfterFirst;
