@@ -1537,7 +1537,8 @@ void updateRainDepthRange(void *rain) {
     f32 b;
     f32 c;
     f32 disc;
-    s32 *playerId = (s32 *)((u8 *)rain + 0x10);
+    RainDepthObj *r = (RainDepthObj *)rain;
+    s32 *playerId = &r->playerId;
     f32 bSquared;
 
     halfFov = getPlayerProgress(*playerId) * 0.5f;
@@ -1546,15 +1547,15 @@ void updateRainDepthRange(void *rain) {
     getPlayerViewportRect(&viewLeft, &viewTop, &viewRight, &viewBottom, *playerId);
 
     tanHalfFov = (f32)__ieee754_tan(halfFov);
-    *((f32 *)((u8 *)rain + 0x14)) = tanHalfFov;
+    r->tanHalfFov = tanHalfFov;
 
     b = (-0.5f * (sum = farPlane + nearPlane)) - ((2.0f * farPlane) * nearPlane);
     c = (nearPlane * (farPlane / 8.0f)) -
         ((0.015f * ((f32)viewRight * (4.0f * nearPlane))) * (farPlane - nearPlane) / (2.0f * tanHalfFov));
-    *((f32 *)((u8 *)rain + 0x18)) = 1.0f + nearPlane;
+    r->dropNear = 1.0f + nearPlane;
     bSquared = b * b;
     disc = bSquared - ((4.0f * sum) * c);
-    *((f32 *)((u8 *)rain + 0x1C)) =
+    r->dropFar =
         (f32)(((-b) + (f32)mslSqrt(disc)) / (2.0f * sum));
 }
 #pragma pop
