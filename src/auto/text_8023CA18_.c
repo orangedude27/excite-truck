@@ -87,7 +87,7 @@ void initSoundOptions(void) {
     return 1;
 }
 
-extern s32 lbl_804987A0[5];
+extern s32 sModuleState3[5];
 extern s32 lbl_802FA090[5];
 extern f32 lbl_8056373C;
 extern f32 lbl_80563740;
@@ -137,11 +137,11 @@ void fn_8023CBA4(void)
   data[10] = csda;
   data[13] = cm2;
   data[14] = cd;
-  data[15] = lbl_804987A0[0];
-  data[16] = lbl_804987A0[1];
-  data[17] = lbl_804987A0[2];
-  data[18] = lbl_804987A0[3];
-  data[19] = lbl_804987A0[4];
+  data[15] = sModuleState3[0];
+  data[16] = sModuleState3[1];
+  data[17] = sModuleState3[2];
+  data[18] = sModuleState3[3];
+  data[19] = sModuleState3[4];
   data[0] = v[0];
   data[2] = v[2];
   data[3] = v[3];
@@ -295,16 +295,16 @@ void fn_8023CC84(char *arg0) {
     fr.big[82] = (s32)uiAnimeScriptGetSetValue;
     fr.big[83] = 2;
     fr.big[84] = 0;
-    fr.big[85] = lbl_804987A0[0];
-    fr.big[86] = lbl_804987A0[1];
-    fr.big[87] = lbl_804987A0[2];
-    fr.big[88] = lbl_804987A0[3];
-    fr.big[89] = lbl_804987A0[4];
+    fr.big[85] = sModuleState3[0];
+    fr.big[86] = sModuleState3[1];
+    fr.big[87] = sModuleState3[2];
+    fr.big[88] = sModuleState3[3];
+    fr.big[89] = sModuleState3[4];
     fr.argStruct[1] = (s32)fr.big;
     fr.argStruct[2] = 0;
     fr.argStruct[3] = 0;
     fr.argStruct[4] = 0;
-    if (runDescriptorUiFlow(fr.argStruct, -999, -999, 1, 0, lbl_804987A0[4], 8, 0x100) == -2) {
+    if (runDescriptorUiFlow(fr.argStruct, -999, -999, 1, 0, sModuleState3[4], 8, 0x100) == -2) {
         fn_8023CBA4();
     }
     optMusicEnabled = (optMusicVolume > lbl_80563740) ? 1 : 0;
