@@ -1782,9 +1782,7 @@ void fn_802D09E8(void) {
             int r = FileOpenSecondary(tileCaptureFilename);
             lbl_8055D10C = r;
             if (r == -1) {
-                char *temp;
-                temp = base + 0x428;
-                Abend_Log(temp, tileCaptureFilename);
+                Abend_Log(base + 0x428, tileCaptureFilename);
                 tileCaptureActive = 0;
                 tileCaptureIndex = -1;
                 return;
@@ -1796,9 +1794,9 @@ void fn_802D09E8(void) {
                     gXfbBlock[2] * gTileGridWidth, gXfbBlock[3] * gTileGridHeight);
             }
         }
-        if ((long)tileCaptureIndex < (long)(gTileGridWidth * gTileGridHeight)) {
-            rem = (long)tileCaptureIndex % gTileGridWidth;
-            div = (long)tileCaptureIndex / gTileGridWidth;
+        if ((int)tileCaptureIndex < gTileGridWidth * gTileGridHeight) {
+            rem = (int)tileCaptureIndex % gTileGridWidth;
+            div = (int)tileCaptureIndex / gTileGridWidth;
             Abend_Log(base + 0x458, (char *)(tileCaptureIndex + 1));
             ((void (*)(int,int,int,int,int,int))tileCaptureNoopDraw)(lbl_8055D10C, gXfbBlock[2] * rem, gXfbBlock[3] * div,
                         gXfbBlock[2] * gTileGridWidth, gXfbBlock[3] * gTileGridHeight,
@@ -2247,26 +2245,28 @@ extern float lbl_80564F80, lbl_80564F88, lbl_80564F8C, lbl_80564F90, lbl_80564F9
 extern double lbl_80564FA0;
 #pragma push
 #pragma processor 750
-void gxInitPointLight(void *light, const float *a, const float *b, const unsigned char *color, float scale) {
+/** Build one GX point light: copy the RGBA colour, aim it along the negated
+ * normalised sum of the view direction and the light position (GX flips Z), and set
+ * the attenuation constant/cone falloff from `scale` times 0.5. */
+void gxInitPointLight(void *light, const float *viewDir, const float *pos, const unsigned char *color, float scale) {
 #pragma opt_lifetimes on
     unsigned char rgba[4];
     float vec[3];
-    float bx, by, bz, x, y, z, mag, nz;
-    float vz, vx, vy, k;
+    float x, y, z, mag, k;
     rgba[0]=color[0]; rgba[1]=color[1]; rgba[2]=color[2]; rgba[3]=color[3];
     GXInitLightColor(light, rgba);
-    x=a[0]+b[0];
-    y=a[1]+b[1];
-    z=a[2]+b[2];
+    x=viewDir[0]+pos[0];
+    y=viewDir[1]+pos[1];
+    z=viewDir[2]+pos[2];
     vec[0]=x; vec[1]=y; vec[2]=z;
     mag=PSVECMag(vec);
-    mag = mag > lbl_80564F80 ? mag : lbl_80564F80;
-    k=lbl_80564F90/mag;
+    mag = mag > lbl_80564F80 ? mag : lbl_80564F80; /* clamp length to 0.001f */
+    k=lbl_80564F90/mag; /* -1.0f / length */
     vec[0]*=k; vec[1]*=k; vec[2]*=k;
-    GXGetLightDir_Internal(light,b[0],b[1],-b[2],vec[0],vec[1],-vec[2]);
+    GXGetLightDir_Internal(light,pos[0],pos[1],-pos[2],vec[0],vec[1],-vec[2]);
     {
-        float v=scale*lbl_80564F94;
-        GXInitLightAttn(light,lbl_80564F88,lbl_80564F88,lbl_80564F8C,v,lbl_80564F88,lbl_80564F8C-v);
+        float v=scale*lbl_80564F94; /* scale * 0.5f */
+        GXInitLightAttn(light,lbl_80564F88,lbl_80564F88,lbl_80564F8C,v,lbl_80564F88,lbl_80564F8C-v); /* 0, 0, 1, v, 0, 1-v */
     }
 }
 
