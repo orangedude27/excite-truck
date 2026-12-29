@@ -27,8 +27,8 @@ extern signed char gResultsReady;
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-float staticRaceBlock[16];
-int lbl_80435780[0x3E8 / 4];
+float staticRaceBlock[16] = { 0 };
+int lbl_80435780[0x3E8 / 4] = { 0 };
 extern const char lbl_80335980[];
 extern const char lbl_80335990[];
 extern const char lbl_803359AC[];
