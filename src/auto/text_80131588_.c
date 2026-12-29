@@ -727,11 +727,11 @@ extern "C" void parseBasisTransformFromNode(void *dst, void *node, const char *k
     virtual void f4(); virtual void f5(); virtual void f6(); virtual void f7();
     virtual void f8(); virtual void f9(); virtual void f10(); virtual Vec3 getVector(const char *);
   };
-  const char *text;
+  const char *base64Text;
   float *out;
 
-  text = ((ValueNode *)node)->getBase64Text(key);
-  if (decodeBase64(dst, 0x30, text) != 0)
+  base64Text = ((ValueNode *)node)->getBase64Text(key);
+  if (decodeBase64(dst, 0x30, base64Text) != 0)
   {
     u8 tmp;
     u8 *bytes = (u8 *) dst;
