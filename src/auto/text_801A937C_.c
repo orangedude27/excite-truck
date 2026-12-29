@@ -3,7 +3,7 @@
 
 extern unsigned char gControllerConfig[];
 extern unsigned char lbl_80333D18[];
-extern unsigned char lbl_8055E5C0;
+extern unsigned char sMessageCacheDtorRecord;
 extern void fn_8000D838(void *);
 extern void initLocalizedMessage(void *, void *);
 #pragma scheduling invalid_target
@@ -12,7 +12,7 @@ extern void initLocalizedMessage(void *, void *);
 /* Register the message cache's static destructor and bind each cache slot to its label-string key. */ void bindMessageCacheKeys(void) {
     unsigned char * const entries = gControllerConfig;
     unsigned char * const keys = lbl_80333D18;
-    fn_8000D838(&lbl_8055E5C0);
+    fn_8000D838(&sMessageCacheDtorRecord);
     initLocalizedMessage(entries + 0x338, keys + 0x126C);
     initLocalizedMessage(entries + 0x344, keys + 0x1288);
     initLocalizedMessage(entries + 0x350, keys + 0x12A4);
