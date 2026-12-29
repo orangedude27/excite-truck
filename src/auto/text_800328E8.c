@@ -21,7 +21,7 @@ typedef struct { unsigned char b[0x120]; } Block120;
 typedef struct { unsigned char b[0x30]; } Block30;
 typedef struct { int w[0x48]; } Words120;
 typedef struct { int w[0xC]; } Words30;
-extern void fn_800328F0(void *);
+extern void __AXUpdatePB(void *);
 extern void TRKAppendBuffer(void *);
 
 /* This stretch of main is the game's AX voice-parameter-block sync, the SDK's
@@ -46,7 +46,7 @@ extern void TRKAppendBuffer(void *);
 }
 
 #pragma cplusplus off
-void fn_800328F0(void *arg0) {
+void __AXUpdatePB(void *arg0) {
     unsigned char *p = (unsigned char *)arg0;
     unsigned char *src;
     unsigned char *dst;
@@ -277,7 +277,7 @@ void fn_800328F0(void *arg0) {
                              AX_SYNC_MIXER_CYCLES;
                 }
                 if (__AXMaxDspCycles > cycles) {
-                    fn_800328F0(vpb);
+                    __AXUpdatePB(vpb);
                 } else {
                     AXPB *pb = &__AXPBs[vpb->index];
                     if (pb->state == AX_VOICE_RUN) {
@@ -291,7 +291,7 @@ void fn_800328F0(void *arg0) {
                     __AXPushCallbackStack(vpb);
                 }
             } else {
-                fn_800328F0(vpb);
+                __AXUpdatePB(vpb);
             }
             vpb->sync = 0;
             vpb->depop = 0;
