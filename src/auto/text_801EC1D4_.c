@@ -1516,7 +1516,7 @@ extern void releaseValueFile(void *);
 extern int mrModelCreateFromPath(void *, int, int);
 extern int parseHexString(void);
 extern char gVehicleUiStringPool[];
-extern char lbl_8055B080;
+extern char sBonesetSectionName;
 #pragma cplusplus on
 /* Loads UI/string configuration for the given index from a named resource and fills output fields in output (model handle at +0x488, flags at +0x48C/+0x490/+0x494, hex string at +0x498, 1<<shift at +0x49C) and a name at nameOut+0xEC. */ extern "C" void loadResourceConfig(void *arg0, void *arg1, int arg2, int arg3) {
  /* Loads UI/string configuration for the given index from a named resource and fills output fields. */
@@ -1524,8 +1524,8 @@ extern char lbl_8055B080;
    char pathBuffer[0x100]; char nameBuf[0x100]; ConfigSection *resource; ConfigSection *obj; int objId; int value, shift;
   boundedSprintf(pathBuffer,0x100,base+0x174,arg2);
   resource=(ConfigSection *)getQuietValueFile(pathBuffer);
-  if(resource != 0 && resource->hasSection(&lbl_8055B080) != 0) {
-   obj=resource->getSection(&lbl_8055B080);
+  if(resource != 0 && resource->hasSection(&sBonesetSectionName) != 0) {
+   obj=resource->getSection(&sBonesetSectionName);
    objId=obj->getValue(base+0x194);
    boundedSprintf(nameBuf,0x100,base+0x188,arg2,objId);
    *(int *)((char *)arg0+0x488)=mrModelCreateFromPath(nameBuf,0,arg3);
