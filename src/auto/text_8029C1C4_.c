@@ -334,7 +334,7 @@ extern "C" void *getQuietValueFile(void *);
 extern "C" void releaseValueFile(void *);
 extern "C" void *operatorNew(int, void *);
 extern "C" void *initWaterPool(void *, void *, float *, int);
-extern "C" void *fn_8029E754(void *, void *, int);
+extern "C" void *initShallowWaterArea(void *, void *, int);
 extern "C" void Abend_Panic(const char *, ...);
 extern "C" void *memset(void *, int, unsigned int);
 #pragma cplusplus off
@@ -460,7 +460,7 @@ extern "C" void *memset(void *, int, unsigned int);
     extern int numShallowWaterAreas;          /* how many shallow water areas there are */
     extern int lbl_8055CAB4, lbl_8055CABC, lbl_8055CAC4;   /* "origin", "right", "up" */
     extern void *getQuietValueFile(void *); extern void releaseValueFile(void *);
-    extern void *fn_8029E754(void *, void *, int);
+    extern void *initShallowWaterArea(void *, void *, int);
     extern void Abend_Panic(const char *, ...);
     Params params; int *dest; char *base; ValtFile *valt; int i; int idx;
 
@@ -476,7 +476,7 @@ extern "C" void *memset(void *, int, unsigned int);
             params.v1 = entry->getVec2(&lbl_8055CABC);
             params.v2 = entry->getVec2(&lbl_8055CAC4);
             area = (void *)operatorNew(0x44, base + 0x11C);
-            if (area != 0) area = fn_8029E754(area, &params, texture);
+            if (area != 0) area = initShallowWaterArea(area, &params, texture);
             idx = numShallowWaterAreas; dest[idx] = (int)area; numShallowWaterAreas = idx + 1;
         }
         releaseValueFile(valt);
@@ -1545,7 +1545,7 @@ void emitWheelSplash(int pool, void *vehicle, int wheelIndex)
 
 #pragma push
 #pragma scheduling on
-void *fn_8029E754(void *arg0, void *arg1, int arg2) {
+void *initShallowWaterArea(void *arg0, void *arg1, int arg2) {
     float *in;
     float *out;
     float u[3];
