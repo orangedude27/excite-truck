@@ -293,7 +293,7 @@ extern "C" void getNodeWorldTranslation(void *, void *);
 extern "C" void destroyModelHandle(void *);
 extern "C" int MRModel_GetResourceName(int);
 extern "C" void Abend_Log(const char *, ...);
-extern "C" char lbl_803369A0[]; /* "trailer: can't find \"%s\" in %s" */
+extern "C" char trailerNotFoundMsg[]; /* "trailer: can't find \"%s\" in %s" */
 #pragma cplusplus on
 #pragma scheduling invalid_target
 extern "C" void *memcpy(void *, const void *, unsigned long);
@@ -313,7 +313,7 @@ extern "C" void getModelNodeWorldPos(Vec *outPos, int model, int *nodeName, Vec 
     } else {
         int result = MRModel_GetResourceName(model);
         /* "trailer: can't find \"%s\" in %s" */
-        Abend_Log(lbl_803369A0, (int)nodeName, result);
+        Abend_Log(trailerNotFoundMsg, (int)nodeName, result);
     }
 }
 #pragma pop
