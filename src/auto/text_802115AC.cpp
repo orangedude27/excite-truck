@@ -3157,7 +3157,7 @@ done:
     /* Empty no-op: a default widget-wrapper vtable method with no behaviour. */
 }
 
-/* Unoverridden default at vtable slot 0x24 of the timed UI-group controller family (base vtable sEmptyWidgetVtable, instances sTimedUiGroupVtable and lbl_803489C0); does nothing. */ extern "C" void timedUiGroupSlot24Stub(void) {
+/* Unoverridden default at vtable slot 0x24 of the timed UI-group controller family (base vtable sEmptyWidgetVtable, instances sTimedUiGroupVtable and sDerivedWidgetVtable_803489C0); does nothing. */ extern "C" void timedUiGroupSlot24Stub(void) {
     /* Empty no-op: a default widget-wrapper vtable method with no behaviour. */
 }
 
@@ -3183,7 +3183,7 @@ done:
  * once the 1.5 s timer expires (slot 0x1C tickTimedUiGroup / tickTimedUiGroupCopy; slot 0x58
  * reports whether it is still running).  The two global instances registered
  * by initTimedUiGroup and initGlobalUiObjects use the derived vtables sTimedUiGroupVtable and
- * lbl_803489C0, and neither overrides this slot, so it does nothing. */
+ * sDerivedWidgetVtable_803489C0, and neither overrides this slot, so it does nothing. */
 /* Empty default hook at vtable slot 0x3C of the UI-group timeout controller (no derived vtable overrides it). */ extern "C" void uiGroupTimeoutNoopHook(void *controller) {
 
 }
@@ -3198,7 +3198,7 @@ done:
 
 /* Base default for vtable slot 0x48 of the timed UI-group controller class
  * (base vtable sEmptyWidgetVtable; the instances registered by initTimedUiGroup and
- * initGlobalUiObjects use the derived vtables sTimedUiGroupVtable and lbl_803489C0).  That
+ * initGlobalUiObjects use the derived vtables sTimedUiGroupVtable and sDerivedWidgetVtable_803489C0).  That
  * class hides UI group 0x1D when started (slot 0xC resetTimedUiGroup / resetTimedUiGroupCopy)
  * and shows it again once its 1.5 s timer expires (slot 0x1C tickTimedUiGroup /
  * tickTimedUiGroupCopy), while slot 0x58 reports whether it is still running.  None of
@@ -3209,7 +3209,7 @@ done:
 
 /* Empty default for vtable slot 0x4C of the timed UI-group controller family
  * (base vtable sEmptyWidgetVtable; the instances registered by initTimedUiGroup and
- * initGlobalUiObjects use the derived vtables sTimedUiGroupVtable and lbl_803489C0).
+ * initGlobalUiObjects use the derived vtables sTimedUiGroupVtable and sDerivedWidgetVtable_803489C0).
  * The class implements only the timer start (slot 0xC), the 1.5 s expiry tick
  * (slot 0x1C) and the still-running test (slot 0x58), so every vtable of the
  * family keeps this default and it does nothing. */
@@ -3219,7 +3219,7 @@ extern "C" void timedUiGroupSlot4CStub(void *self) {
 
 /* Base default for vtable slot 0x50 of the timed UI-group controller class
  * (base vtable sEmptyWidgetVtable; the instances registered by initTimedUiGroup and
- * initGlobalUiObjects use the derived vtables sTimedUiGroupVtable and lbl_803489C0), the
+ * initGlobalUiObjects use the derived vtables sTimedUiGroupVtable and sDerivedWidgetVtable_803489C0), the
  * first of the two message slots 0x50/0x54 that sit just before the
  * still-running test at slot 0x58.  The class implements only the timer start
  * (slot 0xC), the expiry tick (slot 0x1C) and that test, so no vtable of the

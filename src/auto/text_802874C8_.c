@@ -47,7 +47,7 @@ extern void __register_global_object(void *, void (*)(void), void *);
 extern int sModuleStateFlag_8055F678;
 extern float lbl_80564200;
 extern unsigned char sEmptyWidgetVtable[];
-extern unsigned char lbl_803489C0[];
+extern unsigned char sDerivedWidgetVtable_803489C0[];
 extern int sDtorRecord_8055F670;
 
 #pragma push
@@ -64,7 +64,7 @@ extern int sDtorRecord_8055F670;
     gUiMenuState.unk10 = 0;
     sModuleStateFlag_8055F678 = 0x7f000000;
     sObj1.unk14 = 0;
-    sObj1.vtable = lbl_803489C0;
+    sObj1.vtable = sDerivedWidgetVtable_803489C0;
     __register_global_object(&sObj1, safeDeleteObject20, sDtorLink1);
 
     sObj2.data = sObj2.storage;
