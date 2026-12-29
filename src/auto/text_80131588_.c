@@ -733,24 +733,26 @@ extern "C" void parseBasisTransformFromNode(void *dst, void *node, const char *k
   base64Text = ((ValueNode *)node)->getBase64Text(key);
   if (decodeBase64(dst, 0x30, base64Text) != 0)
   {
-    u8 tmp;
-    u8 *bytes = (u8 *) dst;
-    int i;
-    for (i = 0; i < 2; i++, bytes += 0x18)
-    {
-      tmp = bytes[0]; bytes[0] = bytes[3]; bytes[3] = tmp;
-      tmp = bytes[1]; bytes[1] = bytes[2]; bytes[2] = tmp;
-      tmp = bytes[4]; bytes[4] = bytes[7]; bytes[7] = tmp;
-      tmp = bytes[5]; bytes[5] = bytes[6]; bytes[6] = tmp;
-      tmp = bytes[8]; bytes[8] = bytes[0xB]; bytes[0xB] = tmp;
-      tmp = bytes[9]; bytes[9] = bytes[0xA]; bytes[0xA] = tmp;
-      tmp = bytes[0xC]; bytes[0xC] = bytes[0xF]; bytes[0xF] = tmp;
-      tmp = bytes[0xD]; bytes[0xD] = bytes[0xE]; bytes[0xE] = tmp;
-      tmp = bytes[0x10]; bytes[0x10] = bytes[0x13]; bytes[0x13] = tmp;
-      tmp = bytes[0x11]; bytes[0x11] = bytes[0x12]; bytes[0x12] = tmp;
-      tmp = bytes[0x14]; bytes[0x14] = bytes[0x17]; bytes[0x17] = tmp;
-      tmp = bytes[0x15]; bytes[0x15] = bytes[0x16]; bytes[0x16] = tmp;
-    }
+          /* Two 24-byte groups (two 3x3 matrices of floats): byte-swap every
+         4-byte group from big-endian file order to host order. */
+      u8 swap;
+      u8 *bytes = (u8 *) dst;
+      int block;
+      for (block = 0; block < 2; block++, bytes += 0x18)
+      {
+        swap = bytes[0]; bytes[0] = bytes[3]; bytes[3] = swap;
+        swap = bytes[1]; bytes[1] = bytes[2]; bytes[2] = swap;
+        swap = bytes[4]; bytes[4] = bytes[7]; bytes[7] = swap;
+        swap = bytes[5]; bytes[5] = bytes[6]; bytes[6] = swap;
+        swap = bytes[8]; bytes[8] = bytes[0xB]; bytes[0xB] = swap;
+        swap = bytes[9]; bytes[9] = bytes[0xA]; bytes[0xA] = swap;
+        swap = bytes[0xC]; bytes[0xC] = bytes[0xF]; bytes[0xF] = swap;
+        swap = bytes[0xD]; bytes[0xD] = bytes[0xE]; bytes[0xE] = swap;
+        swap = bytes[0x10]; bytes[0x10] = bytes[0x13]; bytes[0x13] = swap;
+        swap = bytes[0x11]; bytes[0x11] = bytes[0x12]; bytes[0x12] = swap;
+        swap = bytes[0x14]; bytes[0x14] = bytes[0x17]; bytes[0x17] = swap;
+        swap = bytes[0x15]; bytes[0x15] = bytes[0x16]; bytes[0x16] = swap;
+      }
     return;
   }
   out = (float *) dst;
