@@ -1570,7 +1570,7 @@ void MRModel_ReleaseModel(long);
     extern float lbl_80562E88;
     extern float sGaugeRangeFraction;
     extern float sTempGaugeRangeHigh;
-    extern float lbl_80562ED4;
+    extern float sTempGaugeRangeLow;
     struct Property {
         virtual int get(int);
     };
@@ -1604,10 +1604,10 @@ void MRModel_ReleaseModel(long);
                 *(int *)((char *)vehicle + 0x3C) + 0x2B0, lbl_80562E90, lbl_80562E88);
     setupGaugeFromConfig((void *)(vehicle + 0x288), (void *)chassisId,
                 *(int *)((char *)vehicle + 0x178), gaugeNames + 0x22C,
-                *(int *)((char *)vehicle + 0x3C) + 0x2AC, sTempGaugeRangeHigh, lbl_80562ED4);
+                *(int *)((char *)vehicle + 0x3C) + 0x2AC, sTempGaugeRangeHigh, sTempGaugeRangeLow);
     setupGaugeFromConfig((void *)(vehicle + 0x2DC), (void *)chassisId,
                 *(int *)((char *)vehicle + 0x178), gaugeNames + 0x23C,
-                *(int *)((char *)vehicle + 0x3C) + 0x2A0, sTempGaugeRangeHigh, lbl_80562ED4);
+                *(int *)((char *)vehicle + 0x3C) + 0x2A0, sTempGaugeRangeHigh, sTempGaugeRangeLow);
     setupGaugeFromConfig((void *)(vehicle + 0x330), (void *)chassisId,
                 *(int *)((char *)vehicle + 0x178), gaugeNames + 0x250,
                 *(int *)((char *)vehicle + 0x3C) + 0x2B8, lbl_80562E90, lbl_80562E88);
