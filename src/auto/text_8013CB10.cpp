@@ -1240,6 +1240,17 @@ static inline TVec2 TVec2MulAdd8013E054(const TVec2 &base, const TVec2 &dir, f32
     r.y = base.y + dir.y * s;
     return r;
 }
+struct TVec2Arr {
+    f32 v[2];
+};
+class TObjFn8013E054Arr {
+public:
+    virtual void d0(); virtual u8 vC(const char *); virtual void d2(); virtual void d3();
+    virtual void d4(); virtual void d5(); virtual void d6();
+    virtual f32 v24(const char *);
+    virtual void d8(); virtual void d9(); virtual void d10(); virtual void d11(); virtual void d12();
+    virtual TVec2Arr v3C(const char *);
+};
 class TObjFn8013E054 {
 public:
     virtual void d0(); virtual u8 vC(const char *); virtual void d2(); virtual void d3();
@@ -1729,6 +1740,7 @@ extern "C" void fn_8013ED74(void *arg0) {
     f32 *pos;
     s32 a, b;
     u8 *item;
+    s32 off;
     u32 w;
     s32 k;
     u8 *it;
@@ -1789,7 +1801,9 @@ extern "C" void fn_8013ED74(void *arg0) {
         f32 v = readFrameTime();
         if (!((f32)__fabs((f64)v) <= *(f32 *)&s_floatEpsilon)) {
             s32 off;
-            for (k = 0, off = 0; k < list.count; off += 8, k++) {
+            k = 0;
+            off = 0;
+            for (; k < list.count; off += 8, k++) {
                 it = *(u8 **)((u8 *)list.data + off);
                 if (it[0x1E] == 0) {
                     w = 0;
@@ -2080,7 +2094,6 @@ extern "C" void fn_8013F580(void *arg0, void *arg1, void *arg2) {
         active = 0;
         if (diff >= kZeroScalar && diff < *(f32 *)(self + 0x74)) active = 1;
         if (active) {
-            s32 i;
             ratio = (getTimerFraction((f32 *)(self + 0x74)) - lbl_80561538) / lbl_8056154C;
             ratio = lbl_805614AC < ratio ? lbl_805614AC : ratio;
             ratio = ratio > kZeroScalar ? ratio : kZeroScalar;
@@ -2118,7 +2131,7 @@ extern "C" void fn_8013F580(void *arg0, void *arg1, void *arg2) {
                 if (item) {
                     s32 nextIndex = *(s32 *)(self + 0x68) + 1;
                     text2 = *(TextStyle *)item;
-                    text2.size *= lbl_80561550;
+                    text2.size *= 0.3f;
                     text2.color = 0xFFFFFF;
                     hudPrintFormatted(item, &text2, labels + 0x430, opacity, nextIndex);
                 }
@@ -2646,8 +2659,8 @@ struct StageVec {
 #pragma scheduling on
 extern "C" void fn_80140D1C(void *arg0, void *arg1, void *arg2)
 {
-  s32 count;
   s32 i;
+  s32 count;
   u8 *item;
   f32 *dst;
 
@@ -2688,9 +2701,9 @@ extern "C" void fn_80140D1C(void *arg0, void *arg1, void *arg2)
     st.idx = 0;
   }
   RingBuf8013D2C4 *rb = (RingBuf8013D2C4 *)(((u8 *)arg0) + 0xC0);
-  for (count = 0; rb->peek(count) != 0; count++)
+  for (i = 0; rb->peek(i) != 0; i++)
   {
-    fn_80140B98(arg0, *(void **)(rb->peek(count) + 8), 4);
+    fn_80140B98(arg0, *(void **)(rb->peek(i) + 8), 4);
   }
 }
 #pragma pop
@@ -3936,8 +3949,8 @@ extern "C" s32 entryGateAlwaysOpen(void) {
 extern "C" void fn_80142D4C(void *arg0)
 {
   u8 *self = (u8 *) arg0;
-  u8 *temp;
   u8 *point;
+  u8 *temp;
   s32 groupOffset;
   u8 *root;
   s32 itemIndex;
