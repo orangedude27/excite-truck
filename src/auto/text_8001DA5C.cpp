@@ -566,7 +566,7 @@ extern f32 sBarScaleBase;
 extern f32 sFadeHalfSpan;
 extern f32 sFadeGainUpper;
 extern f32 sFadeGainBase;
-extern f32 lbl_805604A4;
+extern f32 sFadeGainLower;
 extern u32 sPaneGradeName;
 #pragma use_lmw_stmw off
 #pragma processor 603
@@ -664,7 +664,7 @@ extern "C" void updatePlayerHudSlot(void *slots, s32 playerIndex, s32 slotId) {
                         t = (getTimerFraction(&slot->startTime) - sFloatHalf) / sFadeHalfSpan;
                         t = (sOneFloat_80560470 < t) ? sOneFloat_80560470 : t;
                         t = (t > sZeroFloat_80560474) ? t : sZeroFloat_80560474;
-                        textPane.f10 *= sFadeGainBase + t * lbl_805604A4;
+                        textPane.f10 *= sFadeGainBase + t * sFadeGainLower;
                     }
                 } else {
                     textPane.f10 *= scaled;
