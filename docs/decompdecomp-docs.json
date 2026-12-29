@@ -541,6 +541,69 @@
     }
    }
   },
+  "boostman-boost-area-grids-draw-lists-and-per-player-glow-slo": {
+   "title": "BoostMan: boost-area grids, draw lists and per-player glow slots",
+   "topic": "mechanics",
+   "by": "api-qwen4-p0-high-2",
+   "file": "docs/boostman-boost-area-grids-draw-lists-and-per-player-glow-slo.md",
+   "updated_at": 1798545034.8251255,
+   "open_to_agents": true,
+   "sha256": "57d2402b773d2511dbdd03dfdca80a49921e885d7998d015e5b05c52dcbaa794",
+   "cites": {
+    "buildBoostAreas": {
+     "code": "",
+     "matched": false
+    },
+    "constructBoostAreaList": {
+     "code": "",
+     "matched": true
+    },
+    "constructBoostMan": {
+     "code": "",
+     "matched": true
+    },
+    "createBoostAreaQuad": {
+     "code": "",
+     "matched": true
+    },
+    "destroyBoostMan": {
+     "code": "",
+     "matched": true
+    },
+    "drawBoostArea": {
+     "code": "",
+     "matched": false
+    },
+    "initBoostSlot": {
+     "code": "",
+     "matched": true
+    },
+    "redrawBoostAreas": {
+     "code": "",
+     "matched": true
+    },
+    "releaseBoostAreaRecord": {
+     "code": "",
+     "matched": true
+    },
+    "sampleBaseGroundHeight": {
+     "code": "",
+     "matched": true
+    },
+    "setBoostSlotOnAreaFlag": {
+     "code": "",
+     "matched": true
+    },
+    "shutdownBoostMan": {
+     "code": "",
+     "matched": true
+    },
+    "updateBoostSlotGlow": {
+     "code": "",
+     "matched": true
+    }
+   }
+  },
   "camera-shake-and-easing-the-noisewalk-ring-and-the-splinecur": {
    "title": "Camera shake and easing: the NoiseWalk ring and the SplineCursor",
    "topic": "mechanics",
