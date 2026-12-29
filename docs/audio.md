@@ -523,7 +523,7 @@ The game's own code for sound and music, and why each function is listed. A reas
 | `0x800FF89C` | [detail\_StopAllPlayers\_\_Q36nw4hbm3snd10WavePlayerFv](../src/auto/text_800FF708.cpp "[[detail_StopAllPlayers__Q36nw4hbm3snd10WavePlayerFv]]") |  | Its name | Matched C |
 | `0x800FF980` | [constructMemorySoundArchive2](../src/auto/text_800FF980_.c "[[constructMemorySoundArchive2]]") |  | Its name | Matched C |
 
-516 more are in decompdecomp.
+518 more are in decompdecomp.
 
 ## Library functions
 

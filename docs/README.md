@@ -61,6 +61,7 @@ Written in decompdecomp from the decompiled code. Written pages can be edited he
 - [Volume sector cache (VFiPFCACHE)](volume-sector-cache-vfipfcache.md)
 - [Wave animation draw entries: the mlist wave collection (addWaveDrawEntry / drawFlaggedWaveModels)](wave-animation-draw-entries-the-mlist-wave-collection-addwav.md)
 - [Weather: the level weather state, rain/thunder sound machine and race-state floats](weather-the-level-weather-state-rain-thunder-sound-machine-a.md)
+- [WPAD input-report decoding: the extended DPD format's two reports (0x3E and 0x3F)](wpad-input-report-decoding-the-extended-dpd-format-s-two-rep.md)
 
 ## Assets and file formats
 
