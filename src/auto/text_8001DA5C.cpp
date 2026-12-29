@@ -562,7 +562,7 @@ extern char overheatOverlayVTable[];
 }
 
 extern "C" s32 __AXGetStackHead(s32, s32);
-extern f32 lbl_80560494;
+extern f32 sBarScaleBase;
 extern f32 lbl_80560498;
 extern f32 lbl_8056049C;
 extern f32 lbl_805604A0;
@@ -614,7 +614,7 @@ extern "C" void updatePlayerHudSlot(void *slots, s32 playerIndex, s32 slotId) {
                 slot->lastLevel = ((f32 (*)(void *))getGameElapsedSeconds)(&slot->startTime);
             }
         }
-        scaled = lbl_80560494 - getTimerFraction(&slot->progress);
+        scaled = sBarScaleBase - getTimerFraction(&slot->progress);
         src = (PaneData *)layout->getPane(stringTable + 0x26C);
         if (src != 0) {
             barPane.w0 = src->w0;
