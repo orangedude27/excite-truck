@@ -519,7 +519,7 @@ void initUiModule(void) {
     extern void Abend_Log(const char *, ...);
     extern char lbl_802FC5CC[]; /* "init_box_info: art resource %s was not found!" */
     extern char lbl_802FC590[]; /* "init_box_info: art resource %s doesn't have enough parts!" */
-    extern s32 lbl_80558AA0;    /* "centerrows2.art": rows for 2+ drivers */
+    extern s32 gMultiRowArtName;    /* "centerrows2.art": rows for 2+ drivers */
     extern s32 lbl_80558A9C;    /* "center_rows.art": row for a single driver */
     extern f32 lbl_8055D4D8;    /* maximum width of a centred HUD text */
     extern f32 lbl_805602E8, lbl_805602EC, lbl_805602F0, lbl_805602F4; /* 13.0f, 23.0f, 128.0f, 240.0f */
@@ -542,7 +542,7 @@ void initUiModule(void) {
     saveDataObject = (UnkF22C *)createSaveObject((s32)s_uiStr_260);
     driverCount = getRecordEntryCount();
     if (driverCount > 1) {
-        artName = lbl_80558AA0;
+        artName = gMultiRowArtName;
         artSet = ArtSetGet(artName);
         sArtSetHolderObject[0x14] = artSet; /* the box's art-set handle */
         if (artSet == 0) {
