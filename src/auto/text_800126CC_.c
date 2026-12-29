@@ -294,7 +294,7 @@ extern char strEveFieldLaps[];
 extern char strEveFieldDrivers[];
 extern char strEveFieldPurse[];
 extern char strEveFieldContest[];
-extern char lbl_80558B48[];
+extern char strColonSpaceFormat[];
 extern char lbl_80558B50[];
 extern char lbl_80558B58[];
 extern char lbl_80558B60[];
@@ -306,7 +306,7 @@ extern char strEveFieldLaps[4];
 extern char strEveFieldDrivers[4];
 extern char strEveFieldPurse[4];
 extern char strEveFieldContest[4];
-extern char lbl_80558B48[4];
+extern char strColonSpaceFormat[4];
 extern char lbl_80558B50[4];
 extern char lbl_80558B58[4];
 extern char lbl_80558B60[4];
@@ -467,7 +467,7 @@ void fillEveRecord(void *arg0, int arg1, void *arg2, void *arg3)
         {
           Abend_Panic(base + 0x388, obj + 0x28, contestEntryCount + 1);
         }
-        sprintf(buf10, lbl_80558B48, obj + 0x28, getRaceEventDisplayName(*((int *) (entry + 8))));
+        sprintf(buf10, strColonSpaceFormat, obj + 0x28, getRaceEventDisplayName(*((int *) (entry + 8))));
         *((int *) (entry + 0xC)) = ((int (*)(void *, char *, int)) (*((void **) (((char *) (*((void **) ch))) + 0x20))))(ch, strEveFieldLaps, 0);
         *((int *) (entry + 0x10)) = ((int (*)(void *, char *, int)) (*((void **) (((char *) (*((void **) ch))) + 0x20))))(ch, base + 0x25C, 8);
         if ((*((int *) (entry + 0x10))) > 8)
