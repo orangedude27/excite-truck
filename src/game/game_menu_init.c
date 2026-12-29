@@ -507,11 +507,10 @@ void initGameMenuDefaults(void) {
     sMenuSelectionBlock[4] = 0;
     *(u32 *)&lbl_8055D32C = 0x7F000000;
 }
-
-/* .ctors entry: run initGameMenuDefaults at boot (original slot 0x802ED064). */
-#pragma force_active on
-__declspec(section ".ctors") void (* const _ctor_initGameMenuDefaults)(void) = initGameMenuDefaults;
-#pragma force_active reset
+/* .ctors gap (pre-existing): the original has 1 item in this unit's .ctors
+   range 0x802ED064-0x802ED068 but its value is not a pointer to
+   initGameMenuDefaults (file_status marks a direct entry "only yours"), so the
+   slot stays unfilled until the original's value is recovered. */
 
 #pragma push
 #pragma use_lmw_stmw off
