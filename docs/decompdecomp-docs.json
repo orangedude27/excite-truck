@@ -318,6 +318,109 @@
     }
    }
   },
+  "ai-skill-speed-table-contest-factors-difficulty-interpolatio": {
+   "title": "AI skill/speed table: contest factors, difficulty interpolation, jittered times",
+   "topic": "mechanics",
+   "by": "api-qwen4-p3-high-1",
+   "file": "docs/ai-skill-speed-table-contest-factors-difficulty-interpolatio.md",
+   "updated_at": 1798550671.3967826,
+   "open_to_agents": true,
+   "sha256": "7ddf5c2e00db77dbace52d547bc3465bdfa71c948f527b69798c7f57084822a4",
+   "cites": {
+    "buildAiSkillSpeedTable": {
+     "code": "",
+     "matched": true
+    },
+    "buildDifficultyElementName": {
+     "code": "",
+     "matched": true
+    },
+    "clearAiSkillSpeedTableBuilt": {
+     "code": "",
+     "matched": true
+    },
+    "compareAiCarJitterScore": {
+     "code": "",
+     "matched": true
+    },
+    "getAiConfigFloat": {
+     "code": "",
+     "matched": true
+    },
+    "getAiQualifyTime": {
+     "code": "",
+     "matched": true
+    },
+    "getAiSkillSpeedEntry": {
+     "code": "",
+     "matched": true
+    },
+    "getAiSpeedFactor": {
+     "code": "",
+     "matched": true
+    },
+    "getContestSkillSpeed": {
+     "code": "",
+     "matched": true
+    },
+    "getDifficultyPrefix": {
+     "code": "",
+     "matched": true
+    },
+    "getIdealExtTiming": {
+     "code": "",
+     "matched": true
+    },
+    "getInterpolatedElement": {
+     "code": "",
+     "matched": true
+    },
+    "getJitteredElementTime": {
+     "code": "",
+     "matched": true
+    },
+    "getStageElementDelta": {
+     "code": "",
+     "matched": true
+    },
+    "getStageTableRow": {
+     "code": "",
+     "matched": true
+    },
+    "hasDifficultyElement": {
+     "code": "",
+     "matched": true
+    },
+    "isAlternateModeEnabled": {
+     "code": "",
+     "matched": true
+    },
+    "readInterpolatedSkillSpeed": {
+     "code": "",
+     "matched": true
+    },
+    "readPlainSkillSpeed": {
+     "code": "",
+     "matched": true
+    },
+    "reportMissingDifficultyElements": {
+     "code": "",
+     "matched": true
+    },
+    "reportMissingElement": {
+     "code": "",
+     "matched": true
+    },
+    "setAiSkillSpeedEntry": {
+     "code": "",
+     "matched": true
+    },
+    "setDriverSpeedFactor": {
+     "code": "",
+     "matched": true
+    }
+   }
+  },
   "awards-result-panel-the-stat-handler-s-results-screen-record": {
    "title": "Awards result panel: the stat handler's results screen, record rows and reveal animation",
    "topic": "other",
