@@ -33,7 +33,7 @@ int getGradeIndex(char *gradeName) {
 
 /* Fill the grade-info block (current grade index and per-grade rank thresholds) from a grade record and return the block. */
 int *readGradeInfo(int *info, void *gradeRecord) {
-    extern void fn_8001D8B4();
+    extern void fn_8001D8B4(int *, void *);
     fn_8001D8B4(info, gradeRecord);
     return info;
 }
@@ -42,9 +42,8 @@ typedef struct { int (*f0)(); int (*f1)(); int (*f2)(); int (*f3)(); int (*f4)()
 typedef struct { Vtbl *vtable; } Obj;
 int stricmp(const char *, const char *);
 #pragma opt_unroll_loops off
-void fn_8001D8B4(int *arg0, void *arg1, int arg2) {
+void fn_8001D8B4(int *arg0, void *arg1) {
 #pragma use_lmw_stmw off
-#pragma scheduling invalid_target
     struct Obj { void **vtable; };
     extern char *gradeNames[];
     extern char lbl_802FDB44[];
@@ -63,13 +62,13 @@ void fn_8001D8B4(int *arg0, void *arg1, int arg2) {
     if (arg0[5] == -1)
         arg0[5] = 2;
     {
-        int *dst = &arg0[5];
         char **src = &gradeNames[5];
+        int *dst = &arg0[5];
         while (i-- > 0) {
             *dst = ((int (*)(void *, char *, int))obj->vtable[8])(
                 arg1, *src, -1);
-            dst--;
             src--;
+            dst--;
         }
     }
     arg0[4] = 0;
