@@ -60,8 +60,7 @@ struct StackAllocRecord {
 extern void fn_80128668(void *);
 extern void freeNewArrayBlock(int);
 extern char StackAlloc_vtable[];
-#pragma scheduling 603
-#pragma opt_propagation on
+#pragma scheduling generic
 void StackAlloc_copyVec3(int arg0, void *arg1, int arg2) {
     typedef struct { float x, y, z; } Vec3;
     extern Vec3 cpuLightParams[];
@@ -781,25 +780,27 @@ void StackAlloc_applyCurrent(void *record) {
 }
 void fn_802DABA4(const float *arg0) {
     float sp[12];
-    float temp;
+    float s1;
     float pos;
-    float neg;
+    float temp;
     do {
     temp = arg0[0];
     pos = 10.0f;
     sp[0] = temp * pos;
-    sp[1] = arg0[1] * pos;
-    sp[2] = arg0[2] * pos;
-    neg = -10.0f;
-    sp[3] = arg0[0] * neg;
-    sp[4] = arg0[1] * neg;
-    sp[5] = arg0[2] * neg;
+    s1 = arg0[1] * pos;
+    sp[1] = s1;
+    s1 = arg0[2] * pos;
+    sp[2] = s1;
+    temp = -10.0f;
+    sp[3] = arg0[0] * temp;
+    sp[4] = arg0[1] * temp;
+    sp[5] = arg0[2] * temp;
     sp[6] = arg0[3] * pos;
     sp[7] = arg0[4] * pos;
     sp[8] = arg0[5] * pos;
-    sp[9] = arg0[3] * neg;
-    sp[10] = arg0[4] * neg;
-    sp[11] = arg0[5] * neg;
+    sp[9] = arg0[3] * temp;
+    sp[10] = arg0[4] * temp;
+    sp[11] = arg0[5] * temp;
     } while (0);
     StackAlloc_applyCurrent(StackAlloc_queueVec3(0x4C, sp, 4));
 }
