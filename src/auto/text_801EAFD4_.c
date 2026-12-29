@@ -29,7 +29,7 @@ extern void *getResourceData(s32, u32 *, void *, void *, u8 *);
 extern s32 isResourceRegistered(void *);
 extern s32 findMRJTItemValue(void *, f32 **);
 extern void initDisplayList(s32);
-extern void fn_802CDDC8(void *, s32);
+extern void mlistFixupByteOrder(void *, s32);
 extern void Abend_Panic(const char *, ...);
 extern void initWorldGridWaterFallback(void);
 extern void loadEBResourceFallback(void);
@@ -602,8 +602,8 @@ extern "C" s32 loadEBResource(void *resourceMgr) {
         fixupDisplayList(*gEBSceneContext, (s32)gEBSceneContext);
         resolveStoredPointer((char *)gEBSceneContext + 4, (s32)gEBSceneContext);
         resolveStoredPointer((char *)gEBSceneContext + 8, (s32)gEBSceneContext);
-        fn_802CDDC8((void *)gEBSceneContext[1], gEBSceneContext[1]);
-        fn_802CDDC8((void *)gEBSceneContext[2], gEBSceneContext[2]);
+        mlistFixupByteOrder((void *)gEBSceneContext[1], gEBSceneContext[1]);
+        mlistFixupByteOrder((void *)gEBSceneContext[2], gEBSceneContext[2]);
     }
     initDisplayList(*gEBSceneContext);
     ((void (*)(void))initCachedSubsystems)();

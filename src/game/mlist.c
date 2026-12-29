@@ -740,7 +740,7 @@ void mlistRelocatePointerAlt2(int *, int);
 void mlistRelocatePointerAlt3(int *, int);
 void mlistRelocatePointerAlt4(int *, int);
 #pragma scheduling on
-void fn_802CDDC8(void *arg0, int arg1)
+void mlistFixupByteOrder(void *arg0, int arg1)
 {
   volatile unsigned char *base = (unsigned char *) arg0;
   volatile unsigned char *rec;
