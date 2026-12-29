@@ -523,7 +523,7 @@ void gxSetPerformanceMetrics(int enableMetrics) {
     gxSetPerformanceMetrics(1);
 }
 
-void fn_802CF10C(void)
+void viPreRetraceCallback(void)
 {
   typedef struct {
     unsigned char flag0;
@@ -695,7 +695,7 @@ void initGraphicsSubsystem(void) {
     extern unsigned short lbl_8055FD0A;
     extern void *gGxWorkMemory, *gGxDirtyStateMask;
     extern unsigned long gGxRecordIndex;
-    extern void gxBufferManagerNoopCallback(void), fn_802CF10C(void), monitorDvdDriveAndPower(void), gxDrawDoneCallback(void);
+    extern void gxBufferManagerNoopCallback(void), viPreRetraceCallback(void), monitorDvdDriveAndPower(void), gxDrawDoneCallback(void);
     extern void serviceBackgroundTasks(void), initializeVI(void), setHeapPendingSize(int), selectHeapRing(void);
     extern void drTexRecordPoolInit(void), drVertexFormatCacheInit(void), gxInitDefaultRenderState(void), gxSetViewportFromRenderTarget(void);
     extern void HomeMenu_endFrame(void), initDebugFont(void), registerAIDmaAndPowerCallbacks(void), BoneHandleAlloc_init(void);
@@ -756,7 +756,7 @@ void initGraphicsSubsystem(void) {
     ((void (*)(void))gxRegisterResetCallback)();
     initDebugFont();
     registerAIDmaAndPowerCallbacks();
-    viSetPreRetraceCallback((int)fn_802CF10C);
+    viSetPreRetraceCallback((int)viPreRetraceCallback);
     serviceBackgroundTasks();
     BoneHandleAlloc_init();
     setGxRenderStateFlags((void *)0x17);
