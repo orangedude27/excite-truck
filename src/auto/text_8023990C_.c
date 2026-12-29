@@ -4,7 +4,7 @@
 #include <types.h>
 
 extern int sUnitStaticDtorRecord_8023990C_;
-extern unsigned int gStateWords3[];
+extern unsigned int sModuleStateBlock_8023990C_[];
 extern unsigned int gStateFlag3;
 extern int fn_8000D838(int *);
 #pragma scheduling invalid_target
@@ -15,13 +15,13 @@ void initStaticStateBlock3(void) {
     int paramValue;
     unsigned int *parameterBase;
     fn_8000D838(&sUnitStaticDtorRecord_8023990C_);
-    parameterBase = gStateWords3 + 1;
-    gStateWords3[0] = 0;
+    parameterBase = sModuleStateBlock_8023990C_ + 1;
+    sModuleStateBlock_8023990C_[0] = 0;
     paramValue = 0x7B;
-    gStateWords3[1] = paramValue;
-    gStateWords3[2] = 0;
-    gStateWords3[3] = 0;
-    gStateWords3[4] = 0;
+    sModuleStateBlock_8023990C_[1] = paramValue;
+    sModuleStateBlock_8023990C_[2] = 0;
+    sModuleStateBlock_8023990C_[3] = 0;
+    sModuleStateBlock_8023990C_[4] = 0;
     gStateFlag3 = 0x7F000000;
 }
 #pragma opt_dead_assignments reset
