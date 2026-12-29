@@ -19,7 +19,7 @@ static DtorNode_802114F4 sDtorLink1_802114F4 = {0};
 static InitArray_802114F4 sObj1_802114F4 = {0};
 static DtorNode_802114F4 sDtorLink2_802114F4 = {0};
 static InitArray_802114F4 sObj2_802114F4 = {0};
-__declspec(section ".sdata") extern unsigned char lbl_8055EEB0[];
+__declspec(section ".sdata") extern unsigned char sDtorRecord_8055EEB0[];
 extern unsigned int lbl_8055EEB8;
 extern void fn_8000D838(void *);
 extern void __register_global_object(void *, void *, void *);
@@ -33,7 +33,7 @@ extern void destroyUiGlobalObject(void);
  * puts the two 0x80-entry arrays on their inline storage and registers both of
  * them plus this unit's record on the static-destructor chain. */
 void initTrackMusicStatics(void) {
-    fn_8000D838(lbl_8055EEB0);          /* this unit's static-destructor record */
+    fn_8000D838(sDtorRecord_8055EEB0);          /* this unit's static-destructor record */
     lbl_80489C88.a = 0;
     lbl_80489C88.b = 123;
     lbl_80489C88.c = 0;
