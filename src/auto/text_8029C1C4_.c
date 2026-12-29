@@ -970,7 +970,7 @@ extern unsigned char lbl_80349780[];
 
 extern int randomIntBetween(int, int);
 extern void addWaterRippleAt(void *, int, int, float);
-extern void fn_8029DDB8(void *);
+extern void WaterPool_StepSurface(void *);
 #pragma push
 #pragma processor 750
 /* Step one water pool: advance its disturbance timer, spawn a random ripple when it crosses 1.0, then run the wave simulation. */ void WaterPool_Step(int waterPool) {
@@ -990,7 +990,7 @@ extern void fn_8029DDB8(void *);
     } else {
         *(float *)(pool + 0x34) += *(float *)(pool + 0x24);
     }
-    fn_8029DDB8(pool);
+    WaterPool_StepSurface(pool);
 }
 #pragma pop
 void WaterPool_DrawSurface(void *arg0);
@@ -1238,7 +1238,7 @@ extern float lbl_8056462C, waterTenth, lbl_80564640, waterOne, lbl_80564694, lbl
 #pragma processor 750
 #pragma scheduling invalid_target
 #pragma use_lmw_stmw off
-void fn_8029DDB8(void *arg0)
+void WaterPool_StepSurface(void *arg0)
 {
   unsigned char *base = (unsigned char *) arg0;
   int rowPlus;
