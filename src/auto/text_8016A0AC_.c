@@ -473,17 +473,23 @@ s32 countGroupEntriesPassed(const char *groupName, s32 objectIndex) {
 }
 
 #pragma cplusplus on
-extern "C" void buildModelEntryPool(void* alarm) {
-    s32 i;
-    void* obj;
+/* Rebuilds the ring model pool gModelEntryPool: frees any previous pool, allocates a
+ * 5-slot MechaSimpleArray, then fills it with up to 5 live entries named
+ * freestyle_ring_<n>.mod (radius score mode) or stunt_ring_<n>.mod, creating each model
+ * with mrModelCreateFromPath and logging it.  Entries whose model could not be created
+ * are swap-removed from the pool.  Also caches the track manager's "radius_score_mode"
+ * answer in gRadiusScoreMode (read by activateNearbyRecords).  The argument is unused. */
+extern "C" void buildModelEntryPool(void* unused) {
+    s32 removedSlot;
+    void* scoreModeObj;
     Entry28* entry;
-    volatile Ctr804302F0* vc;
+    volatile Ctr804302F0* pool;
     u8* d;
     u8* s;
-    s32 n;
-    s32 var24;
-    obj = *(void**)((char*)getTrackRootObject() + 0x20);
-    gRadiusScoreMode = ((ObjVt*)obj)->f(&sRadiusScoreModeKey, 0);
+    s32 poolCount;
+    s32 ringIndex;
+    scoreModeObj = *(void**)((char*)getTrackRootObject() + 0x20);
+    gRadiusScoreMode = ((ObjVt*)scoreModeObj)->f(&sRadiusScoreModeKey, 0);
     if (gModelEntryPool.ptr10 != 0) {
         freeArrayWithCallback(gModelEntryPool.ptr10, destroyModelInstanceElement);
         gModelEntryPool.ptr10 = 0;
@@ -497,33 +503,33 @@ extern "C" void buildModelEntryPool(void* alarm) {
     gModelEntryPool.data = gModelEntryPool.ptr10;
     gModelEntryPool.limit = gModelEntryPool.cap;
     gModelEntryPool.count = 0;
-    var24 = 1;
-    while (gModelEntryPool.count + 1 <= gModelEntryPool.limit && var24 < 0x64) {
+    ringIndex = 1;
+    while (gModelEntryPool.count + 1 <= gModelEntryPool.limit && ringIndex < 0x64) {
         entry = &gModelEntryPool.data[((volatile Ctr804302F0 *)&gModelEntryPool)->count++];
         if (entry->flag != 0) {
             MRModel_ReleaseModel((void*)entry->handle);
             entry->flag = 0;
         }
         if (gRadiusScoreMode != 0) {
-            boundedSprintf(entry->name, 0x1e, &sFreestyleRingModelFmt, var24);
+            boundedSprintf(entry->name, 0x1e, &sFreestyleRingModelFmt, ringIndex);
         } else {
-            boundedSprintf(entry->name, 0x1e, &sStuntRingModelFmt, var24);
+            boundedSprintf(entry->name, 0x1e, &sStuntRingModelFmt, ringIndex);
         }
         if (isResourceRegistered(entry->name) != 0) {
             entry->handle = mrModelCreateFromPath(entry->name, 0, 0);
-            entry->id = var24;
+            entry->id = ringIndex;
             entry->flag = 1;
-            Abend_Log(&sRingCreatedLogMsg, var24, entry->name);
+            Abend_Log(&sRingCreatedLogMsg, ringIndex, entry->name);
         }
         if (entry->flag == 0) {
-            vc = &gModelEntryPool;
-            i = vc->count - 1;
-            if (i >= 0) {
-                n = vc->count;
-                if (i < n) {
-                    if (i != n - 1) {
-                        u8* dst = (u8*)gModelEntryPool.data + i * 0x28;
-                        u8* src = (u8*)gModelEntryPool.data + (n - 1) * 0x28;
+            pool = &gModelEntryPool;
+            removedSlot = pool->count - 1;
+            if (removedSlot >= 0) {
+                poolCount = pool->count;
+                if (removedSlot < poolCount) {
+                    if (removedSlot != poolCount - 1) {
+                        u8* dst = (u8*)gModelEntryPool.data + removedSlot * 0x28;
+                        u8* src = (u8*)gModelEntryPool.data + (poolCount - 1) * 0x28;
                         dst[0] = src[0];
                         {
                             struct Name30 { char v[30]; };
@@ -532,11 +538,11 @@ extern "C" void buildModelEntryPool(void* alarm) {
                         *(s32*)(dst + 0x20) = *(s32*)(src + 0x20);
                         *(s32*)(dst + 0x24) = *(s32*)(src + 0x24);
                     }
-                    vc->count = vc->count - 1;
+                    pool->count = pool->count - 1;
                 }
             }
         }
-        var24++;
+        ringIndex++;
     }
 }
 #pragma cplusplus off
