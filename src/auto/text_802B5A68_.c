@@ -1857,61 +1857,45 @@ void setupBrushColumn(void);
 }
 #pragma cplusplus reset
 #pragma opt_common_subs off
-s32 fn_802B8110(u32 arg0, s32 arg1)
-{
-  s32 *new_var;
-  struct Work
-  {
-    s32 *items;
-    s32 count;
-    s32 capacity;
-    s32 entries[51];
-  } work;
-  void *temp_r3;
-  s32 var_r30;
-  s32 *temp_r6;
-  short temp_r29;
-  s32 temp_r3_2;
-  s32 temp_r3_3;
-  s32 temp_r4;
-  s32 temp_r5;
-  s32 var_r0;
-  s32 var_r0_2;
-  var_r30 = 0;
-  temp_r29 = parseObjectPropertyInt(arg1);
-  temp_r3 = ((void *(*)(void)) getCurrentMaterialSet)();
-  work.items = work.entries;
-  work.capacity = 0x10;
-  work.count = 0;
-  new_var = (s32 *) (((u8 *) temp_r3) + 8);
-  ((void (*)(void *, s32, s32, s32)) getTweakers)(&work.items, 0, *new_var, debugSelectedObjectIndex);
-  temp_r6 = *((s32 **) ((((u8 *) (&work)->items) + (temp_r29 * 0xC)) + 4));
-  temp_r4 = *temp_r6;
-  var_r0 = 0x80;
-  temp_r3_2 = arg0 >> 31;
-  temp_r5 = temp_r4 + (((s32) (temp_r3_2 + arg0)) >> 1);
-  temp_r3_2 = temp_r5 & ((s32) (((-temp_r5) & (~temp_r5)) >> 31));
-  if (temp_r3_2 < 0x80)
-  {
-    var_r0 = temp_r3_2;
-  }
-  if (temp_r4 != var_r0)
-  {
-    ;
-    var_r0_2 = 0x80;
-    if ((temp_r5 & ((s32) (((-temp_r5) & (~temp_r5)) >> 31))) < 0x80)
-    {
-      var_r0_2 = temp_r3_3;
+s32 fn_802B8110(s32 delta, s32 propText) {
+    struct Work {
+        u8 *items;
+        s32 count;
+        s32 capacity;
+        s32 entries[51];
+    } work;
+    s32 *materialSet;
+    s32 changed = 0;
+    
+    s32 oldVal;
+    s32 newVal;
+    s32 *entry;
+    s32 clamped;
+    s32 clamped2;
+
+    clamped = parseObjectPropertyInt(propText);
+    materialSet = ((s32 *(*)(void))getCurrentMaterialSet)();
+    work.items = (u8 *)work.entries;
+    work.capacity = 0x10;
+    work.count = 0;
+    ((void (*)(void *, s32, s32, s32))getTweakers)(&work.items, 0, materialSet[2], debugSelectedObjectIndex);
+
+    entry = *(s32 **)(work.items + clamped * 0xC + 4);
+    oldVal = *entry;
+    newVal = oldVal + delta / 2;
+    clamped = newVal > 0 ? newVal : 0;
+    if (oldVal != (clamped < 0x80 ? clamped : 0x80)) {
+        clamped2 = newVal > 0 ? newVal : 0;
+        *entry = clamped2 < 0x80 ? clamped2 : 0x80;
+        rebuildLayerSpawnLists(materialSet[2]);
+        refreshSkagbagFieldCache(materialSet[2]);
+        changed = 1;
     }
-    *temp_r6 = var_r0_2;
-    rebuildLayerSpawnLists(*new_var);
-    refreshSkagbagFieldCache(*((s32 *) (((u8 *) temp_r3) + 8)));
-    var_r30 = 1;
-  }
-  work.items = 0;
-  work.count = 0;
-  work.capacity = 0;
-  return var_r30;
+
+    work.items = 0;
+    work.count = 0;
+    work.capacity = 0;
+    return changed;
 }
 #pragma opt_common_subs reset
 #pragma scheduling on
