@@ -2465,7 +2465,6 @@ void beginModelBatch(void);
 void submitModelBatch(void);
 void mrModelFlushDisplayEntries(void);
 /* Startup finalizer: build the sorted GOB table, serialize the static-object list, run the setup hook, clear the active flag. */ extern "C" void finalizeStaticObjectSystem(void) {
-#define serializeStaticObjects fn_801B5D30
 #define finishStaticObjectSetup setSecondaryCollisionGroupThunk
 #define staticObjectList staticObjectListHead
 #define staticObjectsActiveFlag lbl_8055EC3C
