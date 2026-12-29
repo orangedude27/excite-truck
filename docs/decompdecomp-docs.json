@@ -2116,9 +2116,9 @@
    "topic": "formats",
    "by": "api-deepseek-v4.1-flash-1017-6",
    "file": "docs/inline-layouts-tagged-descriptions-buildinlinelayout-and-the.md",
-   "updated_at": 1798541222.3296852,
+   "updated_at": 1798541330.38567,
    "open_to_agents": true,
-   "sha256": "b39b1d6883c440384517b5ab3014ecf2169524dd6edfc0be4cdc075d0618cde9",
+   "sha256": "2940bc5b74e3d8c1041ea9019a8594febb3f7a5c1033c4bca3138aef24de89a1",
    "cites": {
     "buildInlineLayout": {
      "code": "",

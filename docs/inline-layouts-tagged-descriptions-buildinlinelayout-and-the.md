@@ -39,22 +39,24 @@ a flat byte array behind it:
 | entry +0x40 | text string, 0x40 bytes |
 | entry +0x80 .. +0xb3 | per-type parameter words; +0x9c is a colour for text entries and a tracking id/value for label entries |
 
+`main/auto/text_8022E0EC_` names these shapes in its own source: the block header stays a
+raw byte block there, and the entries are `LaytEntry` (`type`, `mode`, `x`, `y`, `width`,
+`height`, `scale`, `name[0x20]`, `text[0x40]`, `arg80`..`argB0`). `text_802115AC.cpp`
+repeats the same two shapes as `struct LayoutDesc` / `struct Entry` inside [fn\_802141A0](../src/auto/text_802115AC.cpp "[[fn_802141A0]]");
+neither pair is in a shared header.
+
 An inline layout never fills the header: [buildInlineLayout](../src/auto/text_8022E0EC_.c "[[buildInlineLayout]]") zeroes all 0x68 bytes, so
-`msg`, `hasCam` and `camEntry` stay empty and the title is drawn as entry 1 instead. Offsets
-are still poked raw in the sources - there is no entry struct in the headers, but there are
-local ones: `main/auto/text_8022E0EC_` names the block `LayoutDesc` / `LayoutSourceRecord`
-and `text_802115AC.cpp` repeats the same two shapes as `struct LayoutDesc` / `struct Entry`
-inside [fn\_802141A0](../src/auto/text_802115AC.cpp "[[fn_802141A0]]").
+`msg`, `hasCam` and `camEntry` stay empty and the title is drawn as entry 1 instead.
 
 ## The inline description
 
 The argument of [buildInlineLayout](../src/auto/text_8022E0EC_.c "[[buildInlineLayout]]") is a 0x14-byte description: `title` at +0x00 (the
-string drawn at the top; +0x0c and +0x10 hold the node it is attached to), and `head` at
-+0x04 pointing at the first source record. A record is 0x14 bytes: a `char *name` at +0x00
-and an `s32 type` at +0x04 (the remaining three words are unused by the builder, the same
-record carries resolved values for `loadLayout` layouts). The list ends at type 0x7B. The
-builder assumes room for 100 entries (`0x134 * 100 = 0x13400` bytes) and does not bounds
-check, so a description must stay well under that.
+string drawn at the top) and `head` at +0x04 pointing at the first source record; +0x0c and
++0x10 hold the `node`/`top` nodes the builder does not touch. A record is 0x14 bytes: a
+`char *name` at +0x00 and an `s32 type` at +0x04 (three more words follow that
+`buildInlineLayout` ignores and `loadLayout` layouts use for resolved values). The list ends
+at type 0x7B. The builder assumes room for 100 entries (`0x134 * 100 = 0x13400` bytes) and
+does not bounds check, so a description must stay well under that.
 
 The builder allocates the header with the tag `"autolyt"` and the entry table with
 `"autoitem"`, zeroes both, and starts with two fixed entries:
@@ -80,7 +82,7 @@ name as its text - a label under a value):
 
 The default line step is 0x1e. The text-entry template also writes +0x84 = 2, +0x90 = -1,
 +0x9c = 0xff000000 and +0xb0 = 0x1a; those words are handed to the widget constructors
-unchanged.
+unchanged, which is why their meaning depends on the entry type.
 
 ## Who consumes it
 
@@ -97,7 +99,6 @@ description's record types are only a shorthand for them.
 
 * To add a row to a `'$'` dialog, append a 0x14-byte record with a name pointer and a type
   from the table above, keeping the terminator at type 0x7B.
-* Entry offsets are raw; there is no struct in the headers yet. Keep the `0x134` entry
-  stride (`LAYT_ENTRY_SIZE`) and the field offsets in the table above in sync with any code
-  that pokes a layout - in particular the type-0x1c text template is written out three times
-  inside [buildInlineLayout](../src/auto/text_8022E0EC_.c "[[buildInlineLayout]]").
+* Keep the `0x134` entry stride (`LAYT_ENTRY_SIZE`) and the `LaytEntry` field offsets in
+  sync with any code that pokes a layout - in particular the type-0x1c text template is
+  written out three times inside [buildInlineLayout](../src/auto/text_8022E0EC_.c "[[buildInlineLayout]]") (background, title, per-record label).
