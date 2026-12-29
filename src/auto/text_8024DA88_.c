@@ -5,7 +5,7 @@
 
 extern void *sDtorRecord_8055F2B8;
 extern s32 sModuleStateFlag_8055F2C0;
-extern s32 lbl_804989E8[];
+extern s32 sModuleStateBlock_804989E8[];
 void fn_8000D838(void *);
 
 #pragma scheduling invalid_target
@@ -15,7 +15,7 @@ void fn_8000D838(void *);
  * defaults and register a destructor record so the subsystem tears it down at shutdown. */
 void initEventPathMenuState(void) {
 #define sInitArg sDtorRecord_8055F2B8
-#define sStateBlock lbl_804989E8
+#define sStateBlock sModuleStateBlock_804989E8
 #define sStateWord sModuleStateFlag_8055F2C0
     s32 value;
     s32 *cursor;

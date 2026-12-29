@@ -21,7 +21,7 @@ int getIdentSlotName(int);
 int isIdentSlotActive(int);
 int isIdentSlotEmpty(int);
 void boundedSprintf(void *, int, const char *, ...);
-char lbl_804989E8[0x18] = {0};
+char sModuleStateBlock_804989E8[0x18] = {0};
 char gIdentSlotNames[0x48] = {0};
 int gIdentSlotStates[4] = {0};
 extern char fmt_percent_s[];
@@ -236,7 +236,7 @@ extern int reloadSaveDataAndRefreshMenu(void);
 extern int selectIdentSlotForUse(int);
 extern int lbl_802FA538[];
 extern int lbl_802FA54C[];
-extern char lbl_804989E8[];
+extern char sModuleStateBlock_804989E8[];
 extern char sEmptyItemLabel[];
 extern char sEmptyLabel[], lbl_8055C01C[], lbl_8055C024[], lbl_8055C02C[];
 extern char lbl_8055C034[], lbl_8055C03C[], lbl_8055C044[], lbl_8055C04C[];
@@ -255,7 +255,7 @@ unsigned int runProfileSelectMenu(void)
   int var_r16_entry;
   int var_r15;
   register char *base;
-  base = lbl_804989E8;
+  base = sModuleStateBlock_804989E8;
   args[12] = (int) (base + 0x18);
   args[8] = 0;
   args[9] = 0;
@@ -507,7 +507,7 @@ int fn_8024CC54(void *out, void *arg1, int arg2)
     Ent e[17];
   } Frame;
   Frame fr;
-  char *base = lbl_804989E8;
+  char *base = sModuleStateBlock_804989E8;
   char *temp_r11;
   char *temp_r10 = base - (-0xB8);
   int temp_r3;
@@ -857,40 +857,30 @@ extern char lbl_80343F00[];
 extern void *memset(void *, int, unsigned int);
 extern void *memmove(void *, const void *, unsigned int);
 extern int __cntlzw(unsigned int);
-#pragma scheduling 603
-int fn_8024D394(void *arg0, int arg1) {
+#pragma push
+#pragma cplusplus on
+extern "C" int fn_8024D394(void *arg0, int arg1) {
     char *base = lbl_80343F00;
 
     switch (arg1) {
     case 0x113: {
-        unsigned char *toggle = (unsigned char *)arg0 + 0x6C;
-        char *dst;
         char *text;
         int count;
-        int on = (unsigned int)__cntlzw((unsigned int)*toggle) >> 5;
-        *(signed char *)toggle = on;
+        char *dst;
+        bool on = !*(bool *)((char *)arg0 + 0x6C);
+        *(bool *)((char *)arg0 + 0x6C) = on;
         text = base + 0x38;
-        if (on != 0)
+        if (on)
             text = base + 0x20;
         text = (char *)getLocalizedText(text);
         dst = (char *)arg0 + 0x6D;
         count = 0xA;
-        goto copy_char;
-    check_count:
-        --count;
-        if (count > 0)
-            goto copy_char;
-        dst[-1] = 0;
-        goto copied_text;
-    copy_char:
-        {
-            char c = *text++;
-            *dst++ = c;
-            if ((signed char)c == 0)
-                goto copied_text;
-            goto check_count;
+        while ((*dst++ = *text++) != 0) {
+            if (--count <= 0) {
+                dst[-1] = 0;
+                break;
+            }
         }
-    copied_text:
         goto handled;
     }
     case 0x126:
@@ -918,10 +908,8 @@ int fn_8024D394(void *arg0, int arg1) {
             if (i != 0) {
                 length = strlen(*(char **)((char *)arg0 + 0x44));
                 if (length != 0) {
-                    while (i <= length) {
+                    for (; i <= length; ++i)
                         ((char **)((char *)arg0 + 0x44))[0][i - 1] = ((char **)((char *)arg0 + 0x44))[0][i];
-                        ++i;
-                    }
                     *(int *)((char *)arg0 + 0x48) = *(int *)((char *)arg0 + 0x48) - 1;
                     ((char **)((char *)arg0 + 0x44))[0][length - 1] = 0;
                     *(unsigned char *)((char *)arg0 + 0x60) = 1;
@@ -957,6 +945,7 @@ int fn_8024D394(void *arg0, int arg1) {
 handled:
     return 1;
 }
+#pragma pop
 extern void drawTextStyled(void *, const char *, float, float, ...);
 extern float lbl_80563940, lbl_80563944, lbl_80563948, lbl_80563950, lbl_80563954;
 extern double lbl_80563938;
