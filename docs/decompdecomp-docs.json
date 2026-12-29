@@ -5208,9 +5208,9 @@
    "topic": "formats",
    "by": "api-qwen4-p1-high-2",
    "file": "docs/value-files-val-and-value-tables.md",
-   "updated_at": 1798542802.1190865,
+   "updated_at": 1798543087.6561422,
    "open_to_agents": true,
-   "sha256": "a5cdf80d7b2d7b0fec47d3ee619c1734a7a37009b1c32c2d382e1ec0a8d27da6",
+   "sha256": "85192e6b7c544c861947fe6d2273a2d804a71e00a7b85caae323701b38e95280",
    "cites": {
     "computeValueTableChecksum": {
      "code": "",
@@ -5227,14 +5227,6 @@
     "findValueTableEntry": {
      "code": "",
      "matched": true
-    },
-    "fn_80131588": {
-     "code": "",
-     "matched": false
-    },
-    "fn_80131960": {
-     "code": "",
-     "matched": false
     },
     "getFloatProperty": {
      "code": "",
@@ -5288,6 +5280,10 @@
      "code": "",
      "matched": true
     },
+    "loadValueTable": {
+     "code": "",
+     "matched": false
+    },
     "parseBasisTransformFromNode": {
      "code": "",
      "matched": true
@@ -5303,6 +5299,10 @@
     "releaseValueFile": {
      "code": "",
      "matched": true
+    },
+    "relocateValueTableElem": {
+     "code": "",
+     "matched": false
     },
     "requireValueTableEntry": {
      "code": "",
