@@ -587,11 +587,10 @@ extern "C" s32 valueNodeStringToInt(void **valueNode) {
     return atoi(((ValueNode *)valueNode)->getString());
 }
 #pragma cplusplus reset
-extern double atof(const char*);
 extern double atof(const char *);
 #pragma cplusplus on
-/* Read this value node's string via its virtual getString and convert it to a float with atof. */ extern "C" f32 valueNodeStringToFloat(void **valueNode) {
-    /* Read this value node's string and convert it to a float. */
+/* Read this value node's string via its virtual getString and convert it to a float with atof. */
+extern "C" f32 valueNodeStringToFloat(void **valueNode) {
     class ValueNode {
     public:
         virtual void v0();
