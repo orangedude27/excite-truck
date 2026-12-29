@@ -80,7 +80,7 @@ extern "C" void* createSaveObject(void*);
 extern "C" void* operatorNew(u32, void*);
 extern "C" void* RegisterTextureByName(void*, s32);
 extern "C" void* createSoundObject(void*, s32);
-extern char lbl_80558D08[4];
+extern char sHudPercentSFormat[4];
 __declspec(section ".data") extern f32 s_floatEpsilon;
 extern f32 lbl_8056047C;
 extern f32 lbl_80560480;
@@ -105,7 +105,7 @@ extern f64 lbl_80560468;
 #define OVERLAY_WARN_MIN  lbl_8056048C  /* 0.66: above this the warn pane shows */
 #define FLOAT_EPS         s_floatEpsilon  /* 2^-23: "has this float moved at all" */
 #define sOverlayTime      sCurrentGameTime  /* the overlay module's clock, getGameElapsedSeconds() */
-#define STR_PERCENT_S     lbl_80558D08  /* "%s" */
+#define STR_PERCENT_S     sHudPercentSFormat  /* "%s" */
 #define overlayPulse      overlaySinePulse   /* the 0..1 sine pulse getSinePulse(0x40) */
 #pragma push
 #pragma scheduling invalid_target
@@ -395,10 +395,10 @@ extern "C" u32 lbl_80558D00;
                 ((void (*)(void))drawEntryText)();
                 formatGroupedInt(denomText, 0x14, getRankStatValue());
                 setUiText(layout, strings + 0x1E8 /* "score_denominator" */,
-                             lbl_80558D08 /* "%s" */, denomText);
+                             sHudPercentSFormat /* "%s" */, denomText);
             }
             formatScoreText(scoreText, 0x14, score);
-            hudSetEntryText(&paneData, lbl_80558D08 /* "%s" */, scoreText);
+            hudSetEntryText(&paneData, sHudPercentSFormat /* "%s" */, scoreText);
         }
     }
 }
@@ -844,8 +844,8 @@ extern "C" void drawLapTitle(s32 records, s32 player) {
             clamped = (clamped > lbl_80560474) ? clamped : lbl_80560474;
             f32 value = lbl_80560474 + clamped * lbl_80560470;
             setFontTemplateWord(-1);
-            hudDrawFormatted(work.idsB[index], work.idsB[nextIndex], lbl_80558D08, value, work.nameA);
-            hudDrawFormatted(work.idsA[index], work.idsA[nextIndex], lbl_80558D08, value, work.nameB);
+            hudDrawFormatted(work.idsB[index], work.idsB[nextIndex], sHudPercentSFormat, value, work.nameA);
+            hudDrawFormatted(work.idsA[index], work.idsA[nextIndex], sHudPercentSFormat, value, work.nameB);
             resetFontTemplateWord();
         }
     }
