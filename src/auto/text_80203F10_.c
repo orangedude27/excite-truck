@@ -12,7 +12,7 @@ extern void destroyTextureResourceList(void);
   extern int gTextureModuleStaticDtor;
 extern short sRequestedBlendMode;
 extern short sBlendModeNormal;
-extern short lbl_8055ECF4;
+extern short sBlendModeAdditive;
 extern int lbl_8055ECF8;
   extern void __register_global_object(void *, void *, void *, int, int);
 
@@ -25,7 +25,7 @@ void initTextureResourceDefaults(void) {
     fn_8000D838(&gTextureModuleStaticDtor);  /* register static destructor record */
     sRequestedBlendMode = 0x100;
     sBlendModeNormal = 0x405;
-    lbl_8055ECF4 = 0x401;
+    sBlendModeAdditive = 0x401;
     lbl_8055ECF8 = (int)0xFFFF0000;
     *(void **)&gNumberedTextureList = (char *)&gNumberedTextureList + 12;  /* header points just past itself */
     gNumberedTextureList[2] = 0x40;  /* capacity */
