@@ -2,14 +2,14 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern char sUnitStaticDtorRecord_8022E0A4_[4];
-extern int lbl_80497DF8[5];
+extern int sModuleStateBlock_8022E0A4_[5];
 extern int fn_8000D838(void*);
 #pragma scheduling invalid_target
 #pragma opt_propagation off
-/* Initialize the global state block at lbl_80497DF8 (all zero except field 1 = 123). */
+/* Initialize the global state block at sModuleStateBlock_8022E0A4_ (all zero except field 1 = 123). */
 void initModuleState(void) {
 #define moduleInitRecord sUnitStaticDtorRecord_8022E0A4_
-#define moduleState      lbl_80497DF8
+#define moduleState      sModuleStateBlock_8022E0A4_
     /* Register this module's static-destructor record and initialize its state
      * block: all zero except field 1 = 123. */
     int initialValue;
