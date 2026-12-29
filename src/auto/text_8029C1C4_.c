@@ -27,7 +27,7 @@ extern void *RegisterTextureByName(int, int);
 extern float waterHalf;
 extern float waterZero;
 extern int shallowWaterAreas[];
-extern void fn_8029E8E0(float *, int);
+extern void renderShallowWaterArea(float *, int);
 extern void DrawModelInstance(int);
 extern void WaterPool_DrawSurface(void *);
 extern float DrawList_distanceToCamera(void *);
@@ -154,7 +154,7 @@ extern int isPointInViewVolumeNoStatus(void *);
         j = 0;
         while (j < *(volatile int *)&numShallowWaterAreas) {
             if (isShallowWaterAreaNearCamera((void *)*slot))
-                ((void (*)(void *))fn_8029E8E0)((void *)*slot);
+                ((void (*)(void *))renderShallowWaterArea)((void *)*slot);
             slot++;
             j++;
         }
@@ -1619,7 +1619,7 @@ extern void updateDrawListActiveFlag(int, unsigned int, float, float, float, flo
 extern float waterOne, waterHalf;
 #pragma push
 #pragma scheduling 603
-void fn_8029E8E0(float *arg0, int arg1) {
+void renderShallowWaterArea(float *arg0, int arg1) {
 int __repair_literal;
 
     extern void PSVECNormalize(float *, float *);
