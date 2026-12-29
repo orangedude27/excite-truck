@@ -2420,6 +2420,7 @@ copy_done:
     self->sound = createSoundObject(lbl_803388C8, 1);
     return 1;
 }
+#pragma pop
 
 #pragma push
 #pragma scheduling invalid_target
