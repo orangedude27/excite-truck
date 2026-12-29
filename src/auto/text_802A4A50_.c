@@ -1112,13 +1112,13 @@ void setupWeatherParticleFrustum(void *emitter, s32 cameraZ) {
     f32 quadB;
     f32 quadC;
     f32 quadDisc;
-    s32 *model = (s32 *)((u8 *)emitter + 0x1C);
+    s32 *camConfig = (s32 *)((u8 *)emitter + 0x1C);
     f32 quadBSquared;
 
-    halfFov = getPlayerProgress(*model) * 0.5f;
-    nearPlane = getPlayerNearPlane(*model);
-    farPlane = getPlayerFarPlane(*model);
-    getPlayerViewportRect(&viewportLeft, &viewportTop, &viewportRight, &viewportBottom, *model);
+    halfFov = getPlayerProgress(*camConfig) * 0.5f;
+    nearPlane = getPlayerNearPlane(*camConfig);
+    farPlane = getPlayerFarPlane(*camConfig);
+    getPlayerViewportRect(&viewportLeft, &viewportTop, &viewportRight, &viewportBottom, *camConfig);
 
     tanHalfFov = (f32)__ieee754_tan(halfFov);
     *((f32 *)((u8 *)emitter + 0x20)) = tanHalfFov;
