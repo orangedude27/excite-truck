@@ -22,6 +22,12 @@
 // follow-ups, all blocked on the harness bug.
 
 // OPEN ITEMS (once function tools work):
+// - Latest session: claim_readable still blocked by the held ticksToSeconds lease
+//   (token e11fd7da0762bd74d5f12887, expires 1798551647); release_function and
+//   compile_and_diff re-confirmed broken (missing target_function). No new claims
+//   possible; docs/facts/mod queues verified empty; camera-follow, catch-up and
+//   spring-wall pages verified accurate against current source. Next session:
+//   start with claim_readable once the lease has expired.
 // - 2026-06-27 session: full-file QA done (all 1029 lines); matched functions all carry
 //   names/purpose comments, no other stale "VERIFIED" claims found. Lease on
 //   ticksToSeconds still blocked claim_readable at session end; header status corrected
