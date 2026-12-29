@@ -8,7 +8,7 @@ void *getResourceData(int, unsigned int, unsigned int *, unsigned int *, int, un
 void *getLocalizedText(void *);
 void Abend_Panic(char *, ...);
 extern char sLayoutVersionFmt[];
-extern char lbl_80340220[];
+extern char sLayoutGetFmt[];
 
 // "LAYT" layout resource.  loadLayout loads one through the resource manager
 // (getResourceData) and byte-swaps it; buildInlineLayout builds the same records
@@ -120,7 +120,7 @@ void *loadLayout(const char *name) {
             }
         }
     } else {
-        Abend_Panic(lbl_80340220, name);
+        Abend_Panic(sLayoutGetFmt, name);
     }
     return layout;
 }
