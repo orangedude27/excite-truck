@@ -284,7 +284,6 @@ void drDrawSurfLayout14(struct SurfDraw *surface) {
 #pragma scheduling on
 #pragma pop
 
-#pragma opt_propagation off
 /* Layout-19 drawer: rebuild positions by displacing each vertex along the two
  * cpuLightParams directions indexed at +0xC/+0xD with the u8 weights at +0xE/+0xF. */
 void drDrawSurfLayout19(void *surf) {
@@ -325,7 +324,6 @@ void drDrawSurfLayout19(void *surf) {
     GXSetArray(0xD, *(void **)((u8 *)object + 0x28), 4);
     GXCallDisplayList(*(void **)((u8 *)object + 0x30), *(u32 *)((u8 *)object + 0x2C));
 }
-#pragma opt_propagation reset
 #pragma opt_unroll_loops off
 /* Layout-26 (0x1A) surface drawer (drDrawSurfByLayout case 16): build a fresh position array by
  * displacing each weighted source vertex along the shared offset direction, queue
@@ -1283,8 +1281,8 @@ void drPrepareSurfRecord(void *surf, s32 modelBase)
     drRelocateSurfacePtr((s32 *)(p + 0x24), modelBase);
     drRelocateSurfacePtr((s32 *)(p + 0x28), modelBase);
     drGetVertexFormatDisplayList(surf, (s32 *)(p + 0x10), (s32 *)(&sp8));
-    sp8 = sp8 >> 5;
-    p[0x0B] = (u8)(volatile u32)sp8;
+    *(u32 *)((u8 *)&sp8) >>= 5;
+    p[0x0B] = (u8)sp8;
 }
 #pragma pop
 /* Relocate a stored surface-table pointer by adding delta, leaving a zero (null) field untouched. */ void drRelocateSurfacePtr(s32 *value, s32 delta) {
