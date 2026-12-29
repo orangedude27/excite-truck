@@ -3576,6 +3576,69 @@
     }
    }
   },
+  "resource-sets-and-external-tocs-the-resource-library-of-text": {
+   "title": "Resource sets and external TOCs: the resource library of text_8012A388",
+   "topic": "formats",
+   "by": "api-qwen4-p0-high-2",
+   "file": "docs/resource-sets-and-external-tocs-the-resource-library-of-text.md",
+   "updated_at": 1798537722.0530818,
+   "open_to_agents": true,
+   "sha256": "ad9586355658a9dc78d87dd42d320d2b1168b99fce1d11f7fed85c1bd59ff7e2",
+   "cites": {
+    "advanceResourceSetLoad": {
+     "code": "",
+     "matched": false
+    },
+    "byteSwapResEntry": {
+     "code": "",
+     "matched": true
+    },
+    "checkResTocEntries": {
+     "code": "",
+     "matched": true
+    },
+    "findResourceEntry": {
+     "code": "",
+     "matched": true
+    },
+    "forEachResourceEntry": {
+     "code": "",
+     "matched": true
+    },
+    "getResourceData": {
+     "code": "",
+     "matched": true
+    },
+    "initResTocManager": {
+     "code": "",
+     "matched": true
+    },
+    "initTocLibSubsystem": {
+     "code": "",
+     "matched": true
+    },
+    "openCheckedRst0File": {
+     "code": "",
+     "matched": true
+    },
+    "reloadResourceTocs": {
+     "code": "",
+     "matched": true
+    },
+    "shutdownResourceSystem": {
+     "code": "",
+     "matched": true
+    },
+    "validateResToc": {
+     "code": "",
+     "matched": true
+    },
+    "verifyResEntryCrc": {
+     "code": "",
+     "matched": true
+    }
+   }
+  },
   "rng-seven-subtract-with-borrow-state-blocks": {
    "title": "RNG: seven subtract-with-borrow state blocks",
    "topic": "mechanics",

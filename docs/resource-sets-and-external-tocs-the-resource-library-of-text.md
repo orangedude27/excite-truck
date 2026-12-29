@@ -1,0 +1,23 @@
+# Resource sets and external TOCs: the resource library of text_8012A388
+
+The engine's resource library (main/auto/text_8012A388.cpp) loads packed archive files into "resource sets" (managers) chained on the global `gResourceSetList`, and keeps each set's directory ("table of contents", ETOC) refreshable from an external `.toc` file on disk.
+
+## Resource sets and entries
+
+Each set is a 0xB0-byte `struct ResManager`: a directory name at +0x00 (paths are matched against it), the archive file name at +0x20, the entry table pointer at +0x60, entry count at +0x88, a TOC CRC at +0x94, a use count at +0x9C and the list link at +0xA8. [findResourceEntry](../src/auto/text_8012A388.cpp "[[findResourceEntry]]") resolves a path's directory to a set and entry index; [forEachResourceEntry](../src/auto/text_8012A388.cpp "[[forEachResourceEntry]]") walks loaded entries of matching sets.
+
+The entry table is an array of 0x44-byte `struct ResEntry` records (name, dataTag fourcc, 16-bit id, size, offset, crc, flags, useCount). The five u32 fields are stored byte-reversed on disk and fixed up by [byteSwapResEntry](../src/auto/text_8012A388.cpp "[[byteSwapResEntry]]"), which also masks the id to 16 bits. [validateResToc](../src/auto/text_8012A388.cpp "[[validateResToc]]") CRC-checks the whole entry array against the stored checksum, byte-swaps every entry and CRC-verifies each one's extracted data via [verifyResEntryCrc](../src/auto/text_8012A388.cpp "[[verifyResEntryCrc]]") (which panics if an already-loaded entry is re-extracted).
+
+## Loading and the retry wrapper
+
+[advanceResourceSetLoad](../src/auto/text_8012A388.cpp "[[advanceResourceSetLoad]]") drives one set's asynchronous load request (RST0 header check via [openCheckedRst0File](../src/auto/text_8012A388.cpp "[[openCheckedRst0File]]") / `readAndValidateRst0Header`, then [checkResTocEntries](../src/auto/text_8012A388.cpp "[[checkResTocEntries]]") or [validateResToc](../src/auto/text_8012A388.cpp "[[validateResToc]]")); on success the set is pushed onto `gResourceSetList`, on failure it is torn down and retried from the name list. Public lookups go through [getResourceData](../src/auto/text_8012A388.cpp "[[getResourceData]]") (ResourceGet): up to 10 attempts around `ResourceGetEntry`, clearing `gLoadRetryFlag` each time and pumping system tasks (`PumpSystemTasks`) after a failed read so a pending async load can finish.
+
+## Startup and shutdown
+
+[initTocLibSubsystem](../src/auto/text_8012A388.cpp "[[initTocLibSubsystem]]") initializes the library: it primes the shared 0x18-byte "AsyncResource" request pool, allocates the 1-byte "toclib" object (stored in `gTocLibObject`), asynchronously loads `tocres.res` for it and calls [initResTocManager](../src/auto/text_8012A388.cpp "[[initResTocManager]]"), which builds the nw4r::ef::Effect-based manager (`gResTocManager`) that owns the 0x20-slot async set-load node pool. [shutdownResourceSystem](../src/auto/text_8012A388.cpp "[[shutdownResourceSystem]]") destroys both managers, releases the TOC resource and panics if any set is still loaded.
+
+## The external TOC format and dev-time reload
+
+An external TOC file is a 0x14-byte header of five byte-swapped u32 words — word 0 = 0, word 1 = 0x14 (header size), word 2 = version/size, word 3 = entry count, word 4 = crc — followed by `entryCount` × 0x44 entry records, all little-endian-byte-reversed like the in-memory table.
+
+[reloadResourceTocs](../src/auto/text_8012A388.cpp "[[reloadResourceTocs]]") (dev/debug path, gated on `gTocLibObject`) scans the disk for every wildcard in `gResSetFilePatterns` (`*.res`, `*.trk`, `*.car`), rebuilds each file's `<name>.toc` path (stripping the extension and appending the `.toc` suffix string, then re-mapping through `mapStringCharTable`), and for each found file: checks the header word 0 is 0 ("reload: not a set, afaict %s"), fetches the set's loaded 'ETOC' resource with `getResourceData(name, 'ETOC', …)`, byte-swaps the 0x14 header and panics with `sBadTocVersionMsg` on a bad magic/size, then CRC-fixes the entries with [byteSwapResEntry](../src/auto/text_8012A388.cpp "[[byteSwapResEntry]]"). If the file's version word differs from the loaded TOC's, and the entry counts match, it re-reads the entry array from the file into the loaded resource ("res(%s): reloading TOC!"); a count mismatch is logged with `sTocCountMismatchMsg` and the TOC released. Open failures log `sReloadOpenFailMsg`, a missing ETOC entry `sReloadNoEthMsg`. It is the sibling of [checkResTocEntries](../src/auto/text_8012A388.cpp "[[checkResTocEntries]]"), which does the same ETOC lookup at set-load time.
