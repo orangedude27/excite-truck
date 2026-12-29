@@ -21,17 +21,17 @@ s32 gGlyphIndexTable[34] = {
     0,
 };
 static u8 s_uiDataPad_88[0x148] = { 1 };
-static char s_hlparrow_mod[0x10] = "hlparrow.mod";
-static char s_uiStr_1E0[0x10] = "1E0";
-static char s_uiStr_1F0[0x10] = "1F0";
-static char s_uiStr_200[0x0C] = "200";
-static char s_interlude_art[0x10] = "interlude.art";
-static char s_uifnt_gtx[0x0C] = "uifnt.gtx";
-static char s_uiStr_228[0x10] = "228";
-static char s_uiStr_238[0x0C] = "238";
-static char s_uiStr_244[0x0C] = "244";
-static char s_uiStr_250[0x10] = "250";
-static char s_uiStr_260[0x10] = "260";
+static char s_hlparrow_mod[13] = "hlparrow.mod";
+static char s_uiStr_1E0[13] = "1E0";
+static char s_uiStr_1F0[13] = "1F0";
+static char s_uiStr_200[9] = "200";
+static char s_interlude_art[14] = "interlude.art";
+static char s_uifnt_gtx[10] = "uifnt.gtx";
+static char s_uiStr_228[13] = "228";
+static char s_uiStr_238[9] = "238";
+static char s_uiStr_244[9] = "244";
+static char s_uiStr_250[13] = "250";
+static char s_uiStr_260[13] = "260";
 static inline void setRange(s32 *p, s32 a, s32 b) {
     p[1] = a;
     p[2] = b;
@@ -497,6 +497,8 @@ extern "C" void fn_8000F4F0(void)
 #pragma cplusplus reset
 #pragma use_lmw_stmw off
 void initUiModule(void) {
+int __repair_literal;
+
     extern s32 getRecordEntryCount();
     extern s32 createSaveObject(s32);
     extern s32 countArtSetEntries(s32);
@@ -509,28 +511,26 @@ void initUiModule(void) {
     extern s32 lbl_80558A9C;
     extern f32 lbl_8055D4D8;
     extern f32 lbl_805602E8, lbl_805602EC, lbl_805602F0, lbl_805602F4;
-    s32 *tab = gGlyphIndexTable;
-    char *base = (char *)tab;
     s32 count;
     u32 id;
-u32 __repair_phase_id;
     s32 handle;
-    
     f32 c;
     u8 *p;
     s32 n;
 
-    ((void (*)(s32))loadDashArrowModel)((s32)(base + 0x1D0));
-    ((void (*)(s32, s32))loadHudArtSets)((s32)(base + 0x1E0), (s32)(base + 0x1F0));
-    ((void (*)(s32))initCountdown)((s32)(base + 0x200));
-    ((void (*)(s32, s32, s32))loadInterludeBannerResources)((s32)(base + 0x20C), (s32)(base + 0x21C), (s32)(base + 0x21C));
-    ((void (*)(s32))loadHudIconArtSet)((s32)(base + 0x228));
-    ((void (*)(s32))loadContinuePromptArtSet)((s32)(base + 0x238));
-    ((void (*)(s32))openFrameArt)((s32)(base + 0x244));
-    dashFont = loadFontTexture((s32)(base + 0x250));
-    saveDataObject = (UnkF22C *)createSaveObject((s32)(base + 0x260));
+    ((void (*)(s32))loadDashArrowModel)((s32)s_hlparrow_mod);
+    ((void (*)(s32, s32))loadHudArtSets)((s32)s_uiStr_1E0, (s32)s_uiStr_1F0);
+    ((void (*)(s32))initCountdown)((s32)s_uiStr_200);
+    ((void (*)(s32, s32, s32))loadInterludeBannerResources)((s32)s_interlude_art, (s32)s_uifnt_gtx, (s32)s_uifnt_gtx);
+    ((void (*)(s32))loadHudIconArtSet)((s32)s_uiStr_228);
+    ((void (*)(s32))loadContinuePromptArtSet)((s32)s_uiStr_238);
+    ((void (*)(s32))openFrameArt)((s32)s_uiStr_244);
+    dashFont = loadFontTexture((s32)s_uiStr_250);
+    saveDataObject = (UnkF22C *)createSaveObject((s32)s_uiStr_260);
     count = getRecordEntryCount();
-    if (count > 1) {
+__repair_literal = 1;
+
+    if (count > __repair_literal) {
         id = lbl_80558AA0;
         handle = ArtSetGet(id);
         sArtSetHolderObject[0x14] = handle;
@@ -556,13 +556,13 @@ u32 __repair_phase_id;
             ((f32 *)sArtSetHolderObject)[2] = c;
         }
     } else {
-        __repair_phase_id = lbl_80558A9C;
-        handle = ArtSetGet(__repair_phase_id);
+        id = lbl_80558A9C;
+        handle = ArtSetGet(id);
         sArtSetHolderObject[0x14] = handle;
         if (handle == 0) {
-            Abend_Log(lbl_802FC5CC, __repair_phase_id);
+            Abend_Log(lbl_802FC5CC, id);
         } else if (countArtSetEntries(handle) < 4) {
-            Abend_Log(lbl_802FC590, __repair_phase_id);
+            Abend_Log(lbl_802FC590, id);
             releaseArtSet(sArtSetHolderObject[0x14]);
         } else {
             sArtSetHolderObject[0x15] = 0x66000000;
@@ -587,11 +587,11 @@ u32 __repair_phase_id;
         lbl_8055D4D8 = lbl_805602F4;
     }
     if (count == 1) {
-        tab[1] = 0;
-        tab[2] = 4;
+        gGlyphIndexTable[1] = 0;
+        gGlyphIndexTable[2] = 4;
     } else {
-        tab[1] = 3;
-        tab[2] = 7;
+        gGlyphIndexTable[1] = 3;
+        gGlyphIndexTable[2] = 7;
     }
     lbl_80558A98 = -1;
 }
