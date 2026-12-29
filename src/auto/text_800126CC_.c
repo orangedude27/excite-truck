@@ -548,7 +548,7 @@ extern int isResourceRegistered();
 extern int fieldMatchesCurrentMode();
 extern void fillEveRecord();
 #pragma cplusplus on
-extern "C" void fn_8001335C(int a0, int arg1) {
+extern "C" void initEveValueFields(int a0, int arg1) {
     struct Dummy {
         virtual char *name();
         virtual void *child(int);
@@ -603,7 +603,7 @@ extern "C" void fn_8001335C(int a0, int arg1) {
 extern char lbl_802FCB74[];
 extern int isResourceRegistered(void);
 extern int getValueFile(int);
-extern void fn_8001335C(int, int);
+extern void initEveValueFields(int, int);
 #pragma scheduling invalid_target
 /* Registers an object: if enabled, stores its resolved handle in the global table and initializes it. */
 /* Register a resource object: if the resource is enabled for the current mode, load its value file, append the handle to resourceHandleTable and initialize the entry. */ void registerResourceObject(int object) {
@@ -619,7 +619,7 @@ extern void fn_8001335C(int, int);
     count = table[0x20];
     table[count] = handle;
     table[0x20] = count + 1;
-    fn_8001335C(handle, object);
+    initEveValueFields(handle, object);
 }
 
 #pragma scheduling on
@@ -779,4 +779,4 @@ typedef struct ContestEntry {
 extern char lbl_802FCB74[];
 extern int isResourceRegistered(void);
 extern int getValueFile(int);
-extern void fn_8001335C(int, int);
+extern void initEveValueFields(int, int);
