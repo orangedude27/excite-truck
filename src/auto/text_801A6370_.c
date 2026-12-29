@@ -1,5 +1,13 @@
 //   Session log (condensed; latest first):
 //   - This session: harness bug unchanged (get_candidate, get_function,
+//     get_search_brief, release_function with live token f6feac4d69e72c4e338a285f
+//     all fail 'missing target_function'). claim_readable refused (lease
+//     1798539557 still held; refusals do not renew). claim_mod / facts_to_write /
+//     pages_to_check all EMPTY. file_status(path) works and confirms the unit is
+//     NonMatching (15/20) with the same .sdata2 surplus (@86 1.0f, @87 0x0).
+//     Rev bcf5962e27109ce6244d still UNSCORED; OPEN ITEMS unchanged. No source
+//     changes beyond this log. Ending so the lease can expire.
+//   - This session: harness bug unchanged (get_candidate, get_function,
 //     get_assembly, release_function with live token f6feac4d69e72c4e338a285f
 //     all fail 'missing target_function'). claim_readable refused twice
 //     (lease expires_at 1798539557 still held; refusals do not renew).
