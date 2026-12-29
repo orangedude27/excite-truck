@@ -521,7 +521,7 @@ void initUiModule(void) {
     extern char lbl_802FC590[]; /* "init_box_info: art resource %s doesn't have enough parts!" */
     extern s32 gMultiRowArtName;    /* "centerrows2.art": rows for 2+ drivers */
     extern s32 gSingleRowArtName;    /* "center_rows.art": row for a single driver */
-    extern f32 lbl_8055D4D8;    /* maximum width of a centred HUD text */
+    extern f32 gCenterItemMaxWidth;    /* maximum width of a centred HUD text */
     extern f32 lbl_805602E8, lbl_805602EC, lbl_805602F0, lbl_805602F4; /* 13.0f, 23.0f, 128.0f, 240.0f */
     s32 driverCount;
     u32 artName;
@@ -595,9 +595,9 @@ void initUiModule(void) {
         }
     }
     if (driverCount > 2) {
-        lbl_8055D4D8 = lbl_805602F0; /* 128.0f: centred text must fit beside 3+ rows */
+        gCenterItemMaxWidth = lbl_805602F0; /* 128.0f: centred text must fit beside 3+ rows */
     } else {
-        lbl_8055D4D8 = lbl_805602F4; /* 240.0f */
+        gCenterItemMaxWidth = lbl_805602F4; /* 240.0f */
     }
     if (driverCount == 1) {
         gGlyphIndexTable[1] = 0; /* glyph row for the single padded row */
@@ -1504,7 +1504,7 @@ void addHudListMarker(char *name, s32 x, s32 y, s32 iconId, f32 scale) {
 }
 #pragma pop
 void addTextToHudList2(char *name, s32 id) {
-    extern f32 lbl_8055D4D8;
+    extern f32 gCenterItemMaxWidth;
     extern f32 getCenterItemScale(s32);
     extern f32 scaledTextWidth(f32, s32);
     extern void *memset(void *, s32, u32);
@@ -1523,7 +1523,7 @@ void addTextToHudList2(char *name, s32 id) {
     f32 temp_f30;
     f32 temp_f29;
 
-    temp_f30 = lbl_8055D4D8;
+    temp_f30 = gCenterItemMaxWidth;
     temp_f29 = getCenterItemScale(id);
     if (scaledTextWidth(temp_f29, (s32)name) > temp_f30) {
         root = (Unk80350F88 *)&gHudList2;
