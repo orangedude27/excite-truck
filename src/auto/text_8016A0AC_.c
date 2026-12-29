@@ -232,12 +232,11 @@ extern f32 lbl_80561960;
 #pragma push
 #pragma use_lmw_stmw off
 #pragma processor 750
-/* Activate nearby unvisited records for the player object and return how many were activated. */ s32 activateNearbyRecords(void)
+/* Activate nearby entries in sModelRecordTable for the current player object:
+   mark each unvisited active entry within radius as visited, record the time,
+   and return how many were activated this call. */ s32 activateNearbyRecords(void)
 {
-  /* Activate nearby entries in sModelRecordTable for the current player object:
-     mark each unvisited active entry within radius as visited, record the time,
-     and return how many were activated this call. */
-  f32 radiusBonus;
+    f32 radiusBonus;
   f32 radius;
   s32 player;
   s32 activated;
