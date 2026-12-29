@@ -301,7 +301,7 @@ void mlistSetEntryFlag(void *mlist, int entryIndex, int clearFlag) {
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
-void fn_802CD37C(void *arg0, void *arg1, float *arg2, int arg3, float farg0, float farg1) {
+void setupMlistDraw(void *arg0, void *arg1, float *arg2, int arg3, float farg0, float farg1) {
     typedef struct { float x, y, z; } Vec3;
     typedef struct { float x, y, z, w; } Vec4;
     typedef struct { float m[9]; } Mtx33;

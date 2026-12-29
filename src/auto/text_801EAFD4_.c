@@ -777,7 +777,7 @@ extern void mrModelSubmitDisplayGroup(s32);
 extern void mrModelFlushDisplayEntries(void);
 extern void scaleClipPlanes(f32);
 extern void DrawList_reapplyProjection(void);
-extern void fn_802CD37C(s32, s32, s32, s32, f32, f32);
+extern void setupMlistDraw(s32, s32, s32, s32, f32, f32);
 extern void MlistClearCurrentContext(void);
 extern void fn_802CDB5C(s32);
 extern f32 gClipPlaneScale;
@@ -800,7 +800,7 @@ void stepEBScene(void) {
         } else {
             materialList = gEBSceneContext[1];
         }
-        fn_802CD37C(materialList, 0, 0, 0, gRenderScaleFactors[0], gRenderScaleFactors[1]);
+        setupMlistDraw(materialList, 0, 0, 0, gRenderScaleFactors[0], gRenderScaleFactors[1]);
         fn_802CDB5C(0);
         mrModelSubmitDisplayGroup(1);
         if (!isFixedView) {
