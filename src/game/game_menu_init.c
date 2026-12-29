@@ -155,7 +155,7 @@ extern void initOverlayConfig(void);
 extern void shutdownTipsOverlay(void);
 
 extern u32 localeEntryId;
-extern u32 lbl_802FAFA0[];
+extern u32 sLocaleEntryTable[];
 extern char lbl_8034EC58[];
 extern const char interludeOptionName[];
 DECL_SECTION(".sdata") extern const char resPathPrefix[];
@@ -224,11 +224,11 @@ struct GameVirtualObject {
 }
 
 /* Queue a TOC load for every resource set named in the null-terminated startup
- * table at lbl_802FAFA0 (genesis.res, common.res, race.res, uibig.res,
+ * table at sLocaleEntryTable (genesis.res, common.res, race.res, uibig.res,
  * ghostcar.res, hobbyset.res, part.res, mcbanner.res), giving each entry to the
  * per-entry hook first. */
 void LoadInitTableResources(void) DECOMP_DONT_INLINE {
-#define sInitTable lbl_802FAFA0
+#define sInitTable sLocaleEntryTable
 #define handleStartupEntry handleInitTableLocaleEntry
     u32 *resourceName;
 
@@ -244,7 +244,7 @@ void LoadInitTableResources(void) DECOMP_DONT_INLINE {
 /* Iterate a null-terminated table of IDs, handling each and stepping related state. */
 void ReleaseInitTableResources(void) DECOMP_DONT_INLINE {
     /* During bootstrap teardown, walk the null-terminated init table, handling each entry and releasing its resource. */
-#define sInitTable lbl_802FAFA0
+#define sInitTable sLocaleEntryTable
 #define HandleEntry handleInitTableLocaleEntry
 #define ReleaseResource releaseResourceSet
     u32 *entry;
@@ -493,12 +493,12 @@ extern "C" u32 getVirtualValue(GameVirtualObject* object, u32 argument, u32 fall
 #pragma cplusplus reset
 /* Unit .ctors initializer, same shape as initRaceStateDefaults: chains this
    unit's destructor record (sGameMenuDtorRecord) onto the global dtor list, stores
-   localeEntryId at lbl_802FAFA0[1], clears the sMenuSelectionBlock table header
+   localeEntryId at sLocaleEntryTable[1], clears the sMenuSelectionBlock table header
    (word 1 = 0x7B) and writes the 0xFFFF0000 / 0x7F000000 defaults into
    lbl_8055D328 / lbl_8055D32C. */
 void initGameMenuDefaults(void) {
     fn_8000D838(&sGameMenuDtorRecord);
-    *(u32 *)&lbl_8055D328 = 0xFFFF0000; sMenuSelectionBlock[1] = 0x7B; sMenuSelectionBlock[0] = 0; lbl_802FAFA0[1] = localeEntryId;
+    *(u32 *)&lbl_8055D328 = 0xFFFF0000; sMenuSelectionBlock[1] = 0x7B; sMenuSelectionBlock[0] = 0; sLocaleEntryTable[1] = localeEntryId;
     sMenuSelectionBlock[3] = sMenuSelectionBlock[2] = 0;
     sMenuSelectionBlock[4] = 0;
     *(u32 *)&lbl_8055D32C = 0x7F000000;
