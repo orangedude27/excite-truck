@@ -43,7 +43,7 @@ extern s32 sDisplayModeLogFormat;
 extern s32 gOptionsMenuWidget;
 extern void *sEraseDataWidget;
 extern s32 lbl_802FA040[];
-extern s32 gStateWords4[];
+extern s32 sModuleStateBlock_8023B590_[];
 extern s32 runDescriptorUiFlow(void *, s32, s32, s32);
 __declspec(section ".sdata") extern char sEmptyLabel[];
 __declspec(section ".sdata") extern char lbl_8055BABC[];
@@ -153,11 +153,11 @@ void fn_80239AC0(void)
         vals[60] = (s32)&lbl_8055BAF0; vals[61] = 0; vals[62] = 0; vals[63] = 0xc; vals[64] = 0;
         vals[65] = (s32)&lbl_8055BAF8; vals[66] = 0; vals[67] = 0; vals[68] = 0xd; vals[69] = 0;
         vals[70] = (s32)&dbgEmptyLabel; vals[71] = 8; vals[72] = (s32)uiAnimeScriptGetSetValue; vals[73] = 2; vals[74] = 0;
-        vals[75] = gStateWords4[0];
-        vals[76] = gStateWords4[1];
-        vals[77] = gStateWords4[2];
-        vals[78] = gStateWords4[3];
-        vals[79] = gStateWords4[4];
+        vals[75] = sModuleStateBlock_8023B590_[0];
+        vals[76] = sModuleStateBlock_8023B590_[1];
+        vals[77] = sModuleStateBlock_8023B590_[2];
+        vals[78] = sModuleStateBlock_8023B590_[3];
+        vals[79] = sModuleStateBlock_8023B590_[4];
         args = *(UiItem *)&lbl_802FA040;
         args.b = (s32)vals;
 
@@ -310,7 +310,7 @@ extern s32 runDescriptorUiFlow(void *, s32, s32, s32);
 extern void *constructVideoListCustom(register void *arg0, register s32 arg1, register s32 arg2, ...);
 extern void *constructStringMultiCustomSequence(register void *arg0, register s32 arg1, register s32 arg2, ...);
 extern void *constructStringMultiCustom(register void *arg0, register s32 arg1, register s32 arg2, ...);
-extern s32 gStateWords4[];
+extern s32 sModuleStateBlock_8023B590_[];
 extern void LoadFloatOption(s32, void *, void *);
 extern void LoadIntOptionValue(s32, void *, void *);
 extern void *constructVideoListCustom(register void *, register s32, register s32, ...);
@@ -381,7 +381,7 @@ void fn_80239F74(void) {
     Frame s;
     s32 *p;
     char * const base = sUIOptionsMessages;
-    s32 * const g = gStateWords4;
+    s32 * const g = sModuleStateBlock_8023B590_;
     s32 a, b, c, t, rv, r, flag;
 
     t = getDisplayType();

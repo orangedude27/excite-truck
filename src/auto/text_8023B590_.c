@@ -3,7 +3,7 @@
 
 extern void *sUnitStaticDtorRecord_8023B590_;
 extern int gStateFlag4;
-extern int gStateWords4[];
+extern int sModuleStateBlock_8023B590_[];
 void fn_8000D838(void *);
 #pragma scheduling invalid_target
 #pragma opt_propagation off
@@ -14,13 +14,13 @@ void initStaticStateBlock4(void) {
 
     /* Initialize/reset this module's state and its parameter block. */
     fn_8000D838(&sUnitStaticDtorRecord_8023B590_);
-    parameterBase = gStateWords4 + 1;
-    gStateWords4[0] = 0;
+    parameterBase = sModuleStateBlock_8023B590_ + 1;
+    sModuleStateBlock_8023B590_[0] = 0;
     paramValue = 0x7B;
-    gStateWords4[1] = paramValue;
-    gStateWords4[2] = 0;
-    gStateWords4[3] = 0;
-    gStateWords4[4] = 0;
+    sModuleStateBlock_8023B590_[1] = paramValue;
+    sModuleStateBlock_8023B590_[2] = 0;
+    sModuleStateBlock_8023B590_[3] = 0;
+    sModuleStateBlock_8023B590_[4] = 0;
     gStateFlag4 = 0x7F000000;
 }
 #pragma opt_dead_assignments reset
