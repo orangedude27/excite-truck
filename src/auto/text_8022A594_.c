@@ -3,7 +3,7 @@
 
 #include <types.h>
 
-extern void *lbl_8055EFB0;
+extern void *sUnitStaticDtorRecord_8022A594_;
 extern s32 lbl_8055EFB8;
 extern s32 lbl_80490920[];
 void fn_8000D838(void *);
@@ -13,7 +13,7 @@ void fn_8000D838(void *);
 /* Static initializer: registers the state block's static-dtor node, resets the five value slots (slot 1 defaults to 0x7B) and sets the trailing flag to 0x7F000000. */ void initStateBlock(void) {
     s32 defaultValue;
     s32 *state;
-    fn_8000D838(&lbl_8055EFB0);
+    fn_8000D838(&sUnitStaticDtorRecord_8022A594_);
     state = lbl_80490920 + 1;
     lbl_80490920[0] = 0;
     defaultValue = 0x7B;
