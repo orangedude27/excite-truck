@@ -6,7 +6,7 @@
 
 extern f32 sCurrentGameTime;
 extern f32 sOneFloat_80560470;
-extern f32 sZeroFloat_80560474;
+extern f32 overlayZero;
 extern f32 gOverheatNotStartedTime;
 
 /* fn_80128668 is the project-wide C++ deallocator "freeCppObject" (frees a C++
@@ -97,7 +97,7 @@ extern f64 lbl_80560468;
  * the 0..1 level of its OVERHEAT text and [3] the truck's own warning level.
  */
 #define OVERLAY_ONE       sOneFloat_80560470  /* 1.0f: a full overheat, and the top of every clamp */
-#define OVERLAY_ZERO      sZeroFloat_80560474  /* 0.0f: no overheat, and the bottom of every clamp */
+#define OVERLAY_ZERO      overlayZero  /* 0.0f: no overheat, and the bottom of every clamp */
 #define OVERLAY_COOL_RATE lbl_8056047C  /* 0.0333667: what a level loses per frame */
 #define OVERLAY_SHOW_MIN  lbl_80560480  /* 0.01: below this the OVERHEAT text is dropped */
 #define OVERLAY_ALPHA_MAX lbl_80560484  /* 255.0f: the text's alpha at a full level */
@@ -142,7 +142,7 @@ extern "C" f32 getGameElapsedSeconds(void) {
     f32 rawProgress = (getGameElapsedSeconds() - *(f32 *)((u8 *)timer + 4)) / *(f32 *)timer;
     f32 result = sOneFloat_80560470;
     result = result < rawProgress ? result : rawProgress;
-    result = result > sZeroFloat_80560474 ? result : sZeroFloat_80560474;
+    result = result > overlayZero ? result : overlayZero;
     return result;
 }
 
@@ -515,7 +515,7 @@ extern f32 gOverheatNotStartedTime;
     f32 zeroValue;
     f32 sentinelValue;
     sentinelValue = gOverheatNotStartedTime;
-    zeroValue = sZeroFloat_80560474;
+    zeroValue = overlayZero;
     ((f32*)overlays)[1] = sentinelValue;
     ((f32*)overlays)[2] = zeroValue;
     ((f32*)overlays)[3] = zeroValue;
@@ -656,7 +656,7 @@ extern "C" void updatePlayerHudSlot(void *slots, s32 playerIndex, s32 slotId) {
                 stringTable = (char *)__AXGetStackHead(value, a4);
                 t = ((f32 (*)(void *))getGameElapsedSeconds)(&slot->startTime) - slot->lastLevel;
                 fadingIn = 0;
-                if ((t >= sZeroFloat_80560474) && (t < slot->startTime)) {
+                if ((t >= overlayZero) && (t < slot->startTime)) {
                     fadingIn = 1;
                 }
                 if (fadingIn != 0) {
@@ -664,12 +664,12 @@ extern "C" void updatePlayerHudSlot(void *slots, s32 playerIndex, s32 slotId) {
                     if (getTimerFraction(&slot->startTime) > sFloatHalf) {
                         t = (getTimerFraction(&slot->startTime) - sOneFloat_80560470) / sFadeHalfSpan;
                         t = (sOneFloat_80560470 < t) ? sOneFloat_80560470 : t;
-                        t = (t > sZeroFloat_80560474) ? t : sZeroFloat_80560474;
+                        t = (t > overlayZero) ? t : overlayZero;
                         textPane.f10 *= sOneFloat_80560470 + t * sFadeGainUpper;
                     } else {
                         t = (getTimerFraction(&slot->startTime) - sFloatHalf) / sFadeHalfSpan;
                         t = (sOneFloat_80560470 < t) ? sOneFloat_80560470 : t;
-                        t = (t > sZeroFloat_80560474) ? t : sZeroFloat_80560474;
+                        t = (t > overlayZero) ? t : overlayZero;
                         textPane.f10 *= sFadeGainBase + t * sFadeGainLower;
                     }
                 } else {
@@ -848,8 +848,8 @@ extern "C" void drawLapTitle(s32 lapRecords, s32 player) {
             f32 fadeFrac = (elapsed - buf.thresholds.time[fadeBand]) / (fadeEnd - buf.thresholds.time[fadeBand]);
             f32 one = sOneFloat_80560470;
             f32 fadeT = (one < fadeFrac) ? one : fadeFrac;
-            fadeT = (fadeT > sZeroFloat_80560474) ? fadeT : sZeroFloat_80560474;
-            f32 fade = sZeroFloat_80560474 + fadeT * sOneFloat_80560470;
+            fadeT = (fadeT > overlayZero) ? fadeT : overlayZero;
+            f32 fade = overlayZero + fadeT * sOneFloat_80560470;
             setFontTemplateWord(-1);
             hudDrawFormatted(buf.leftPaneIds[fadeBand], buf.leftPaneIds[nextFadeBand], sHudPercentSFormat, fade, buf.leftLabel);
             hudDrawFormatted(buf.rightPaneIds[fadeBand], buf.rightPaneIds[nextFadeBand], sHudPercentSFormat, fade, buf.rightLabel);
