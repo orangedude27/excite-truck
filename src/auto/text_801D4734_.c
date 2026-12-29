@@ -2355,14 +2355,19 @@ fail:
 }
 
 #pragma cplusplus on
-extern "C" int readRingMasterASEParams(void *arg0, void *arg1) {
+extern "C" int readRingMasterASEParams(void *element, void *config) {
 #pragma push
 #pragma scheduling generic
-    struct Dummy {
+    /* vtable +0xC method of a RingMaster_ASE element (built by initRingMasterASE): copy the
+     * "name" string from the ASE config into the element's name field (at most 0x1E bytes,
+     * NUL-terminated), read the "delay" and "length" floats (defaults 0.0 and -1.0), mark the
+     * element ready (state 1) and create its "ringon.sfx" Sound. Returns 1, or 0 after an
+     * error log when the config has no "name" key. */
+    struct AseConfig {
         virtual void v0();
-        virtual char *check(char *);
+        virtual int has(char *);
         virtual void v1();
-        virtual char *get(char *);
+        virtual char *name(char *);
         virtual void v2();
         virtual void v3();
         virtual void v4();
@@ -2371,35 +2376,11 @@ extern "C" int readRingMasterASEParams(void *arg0, void *arg1) {
     };
     extern char sRingMasterNameMissingMsg[];
     extern char sRingOnSfxName[];
-    extern char sAseNameKey;
-    extern char sLengthKey;
-    extern char sDelayKey;
+    extern char sAseNameKey;    /* "name" */
+    extern char sLengthKey;     /* "length" */
+    extern char sDelayKey;      /* "delay" */
     extern int createSoundObject(char *, int);
     extern void Abend_Log(const char *, ...);
-    Dummy *obj;
-    char *src;
-    int remaining;
-    char *dst;
-    float second;
-
-    obj = (Dummy *)arg1;
-    if (obj->check(&sAseNameKey) == 0) {
-        Abend_Log(sRingMasterNameMissingMsg);
-        return 0;
-    }
-    src = obj->get(&sAseNameKey);
-    dst = (char *)arg0 + 8;
-    remaining = 0x1E;
-    goto copy_body;
-copy_limit:
-    if (--remaining > 0)
-        goto copy_body;
-    dst[-1] = 0;
-    goto copy_done;
-copy_body:
-    if ((signed char)(*dst++ = *src++) != 0)
-        goto copy_limit;
-copy_done:
     struct RingMasterAse {
         void *vtbl;
         int state;
@@ -2411,9 +2392,33 @@ copy_done:
         char pad[3];
         int sound;
     };
-    RingMasterAse *self = (RingMasterAse *)arg0;
-    self->delay = obj->value(&sDelayKey, 0.0f);
-    self->length = obj->value(&sLengthKey, -1.0f);
+    AseConfig *cfg;
+    RingMasterAse *self;
+    char *src;
+    int remaining;
+    char *dst;
+
+    cfg = (AseConfig *)config;
+    if (cfg->has(&sAseNameKey) == 0) {
+        Abend_Log(sRingMasterNameMissingMsg);
+        return 0;
+    }
+    src = cfg->name(&sAseNameKey);
+    dst = (char *)element + 8;
+    remaining = 0x1E;
+    goto copy_body;
+copy_limit:
+    if (--remaining > 0)
+        goto copy_body;
+    dst[-1] = 0;
+    goto copy_done;
+copy_body:
+    if ((signed char)(*dst++ = *src++) != 0)
+        goto copy_limit;
+copy_done:
+    self = (RingMasterAse *)element;
+    self->delay = cfg->value(&sDelayKey, 0.0f);
+    self->length = cfg->value(&sLengthKey, -1.0f);
     self->state = 1;
     self->field2C = 0.0f;
     self->triggered = 0;
