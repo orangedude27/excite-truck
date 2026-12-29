@@ -57,51 +57,60 @@ extern s32 gGoallineSound;
 #pragma scheduling invalid_target
 #pragma push
 #pragma processor 750
-void fn_8020C140(void) {
+/* Reapply the music volume state to the track-music master and the three pre-race track
+ * sound objects (the +0x20 handles of the sPreRaceTrackTable entries).  The level is the
+ * music-volume setting (lbl_8055EE48) times the master fade (lbl_8055EE4C); with the EE58
+ * audio-mode flag set the objects are written to lbl_805632DC, otherwise the per-frame
+ * ramp (lbl_8055EE54, further faded by the overlay while the track selection is locked)
+ * scales it and the result is written to each object's +8 with the +0x4D changed flag,
+ * additionally scaled by lbl_805632D8 while the audio-active flag (lbl_8055EE40) is set. */
+void reapplyPreRaceTrackVolumes(void) {
     f32 factor;
-    f32 v1;
-    f32 v2;
-    f32 v31;
-    f32 dc;
+    f32 masterVol;
+    f32 objVol;
+    f32 rampVol;
+    f32 muteVol;
     s32 *base;
     s32 ctr;
     void *obj;
     int k;
-    v1 = lbl_8055EE48 * lbl_8055EE4C;
+    masterVol = lbl_8055EE48 * lbl_8055EE4C;
     if ((u8)lbl_8055EE58 != 0) {
         if ((u8)lbl_8055EE40 != 0)
-            v1 = lbl_805632D8 * v1;
-        trackMusicSetMasterVolumeThunk(v1);
-        dc = lbl_805632DC;
+            masterVol = lbl_805632D8 * masterVol;
+        trackMusicSetMasterVolumeThunk(masterVol);
+        muteVol = lbl_805632DC;
         for (k = 0; k < 3; k++) {
             obj = *(void **)((char *)&sPreRaceTrackTable + 0x20 + k * 0x24);
-            if (obj != 0 && dc != *(f32 *)((char *)obj + 8)) {
+            if (obj != 0 && muteVol != *(f32 *)((char *)obj + 8)) {
                 *(char *)((char *)obj + 0x4D) = 1;
-                *(f32 *)((char *)obj + 8) = dc;
+                *(f32 *)((char *)obj + 8) = muteVol;
             }
         }
     } else {
-        v31 = v1 * lbl_8055EE54;
+        rampVol = masterVol * lbl_8055EE54;
         if ((u8)gTrackSelectionLock != 0)
-            v31 *= (f32)(0xFF - getOverlayFadeValue()) / lbl_805632E0;
-        ctr = 3;
+            rampVol *= (f32)(0xFF - getOverlayFadeValue()) / lbl_805632E0;
         trackMusicSetMasterVolumeThunk(lbl_805632DC);
         factor = lbl_805632D8;
         base = &sPreRaceTrackTable;
-        do {
-            void * __restrict o = *(void **)((char *)base + 0x20);
-            if (o != 0) {
-                if ((u8)lbl_8055EE40 != 0)
-                    v2 = factor * v31;
-                else
-                    v2 = v31;
-                if (v2 != *(f32 *)((char *)o + 8)) {
-                    *(char *)((char *)o + 0x4D) = 1;
-                    *(f32 *)((char *)o + 8) = v2;
+        {
+            s32 *end = base + 27;
+            do {
+                void * __restrict sound = *(void **)((char *)base + 0x20);
+                if (sound != 0) {
+                    if ((u8)lbl_8055EE40 != 0)
+                        objVol = factor * rampVol;
+                    else
+                        objVol = rampVol;
+                    if (objVol != *(f32 *)((char *)sound + 8)) {
+                        *(char *)((char *)sound + 0x4D) = 1;
+                        *(f32 *)((char *)sound + 8) = objVol;
+                    }
                 }
-            }
-            base += 9;
-        } while (--ctr != 0);
+                base += 9;
+            } while (base < end);
+        }
     }
 }
 #pragma pop
