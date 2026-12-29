@@ -688,7 +688,7 @@ extern void hudSetEntryText(void *, const char *, ...);
 /* Format a debug-menu text line, color it by the shared selection state, run the matched control's action, and forward the text for rendering. */ void formatDebugTextEntry(void *arg0, const char *fmt, ...) {
     char formattedText[256];
     va_list args;
-    Struct804BFF80 *uiState;
+    DebugViewerInputState *uiState;
 
     va_start(args, fmt);
     vsprintf(formattedText, fmt, args);
