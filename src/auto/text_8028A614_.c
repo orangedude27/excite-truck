@@ -1,14 +1,14 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 extern void fn_8000D838(void *);
-extern unsigned char lbl_8055F6D0;
+extern unsigned char sDtorRecord_8055F6D0;
 extern float lbl_804B3220[3];
 extern float lbl_804B322C[3];
 extern float f_0_0;
 
-/* Static constructor (.ctors): register the destructor record for lbl_8055F6D0 and reset two static 3-float vectors to zero. */
+/* Static constructor (.ctors): register the destructor record for sDtorRecord_8055F6D0 and reset two static 3-float vectors to zero. */
 void initStaticVecGlobals(void) {
-    fn_8000D838(&lbl_8055F6D0);
+    fn_8000D838(&sDtorRecord_8055F6D0);
     lbl_804B3220[0] = f_0_0;
     lbl_804B3220[1] = f_0_0;
     lbl_804B3220[2] = f_0_0;
