@@ -507,9 +507,8 @@ extern float lbl_8056464C, lbl_80564654, waterOne, waterHalf, waterMinusOne;
 extern unsigned char lbl_8034968C[], lbl_80349698[];
 #pragma push
 #pragma processor 750
-#pragma scheduling invalid_target
+#pragma scheduling 603
 #pragma cplusplus on
-#pragma small_data off
 extern "C" void fn_8029CBA0(void) {
     extern void **findParamObject(void *);
     struct Dummy {
@@ -518,65 +517,63 @@ extern "C" void fn_8029CBA0(void) {
         virtual void pad5(); virtual void pad6(); virtual void pad7();
         virtual float get2(void *, float);
     };
-    union ScratchValue { float f; int i; };
-    ScratchValue scratch[40];
-    register float var_f31 = 0.75f;
+    struct EffectDesc {
+        float f00, f04, f08;
+        float f0c, f10, f14;
+        int mode;
+        int emitterCount;
+        float emitRate;
+        float phaseStep;
+        float f28, f2c, f30, f34, f38, f3c;
+        float f40, f44, f48, f4c, f50, f54, f58;
+        int f5c;
+        float f60, f64, f68, f6c, f70, f74, f78, f7c;
+        float f80, f84, f88, f8c, f90, f94, f98, f9c;
+    };
+    EffectDesc desc;
+    float var_f31 = 0.75f;
     int *var_r31 = (int *)&lbl_8034968C;
-    Dummy *obj;
-    obj = (Dummy *)findParamObject(&lbl_8055CAC8);
+    Dummy *obj = (Dummy *)findParamObject(&lbl_8055CAC8);
     if (obj != 0) {
         var_r31 = obj->get((void *)&lbl_80349698, var_r31);
         var_f31 = obj->get2(&lbl_8055CAD0, var_f31);
     }
     if (isSplashSystemActive() != 0 || numWaterPools > 0 || numShallowWaterAreas > 0) {
-        register float zero, high, scale, low, far;
-        register int two, five;
-        register int size;
-        clearEffectArgs((int *)&scratch[6]);
-        zero = 1.0f;
-        two = 2;
-        high = 0.75f;
-        size = 0x200;
-        scale = 0.5f;
-        low = 0.25f;
-        five = 5;
-        far = -1.0f;
-        scratch[6].i = two;
-        scratch[7].i = size;
-        scratch[8].f = high;
-        scratch[9].f = high;
-        scratch[3].f = zero;
-        scratch[4].f = zero;
-        scratch[5].f = zero;
-        scratch[10].f = zero;
-        scratch[11].f = zero;
-        scratch[12].f = zero;
-        scratch[0].f = zero;
-        scratch[1].f = zero;
-        scratch[2].f = zero;
-        scratch[13].f = zero;
-        scratch[14].f = zero;
-        scratch[15].f = zero;
-        scratch[16].f = scale;
-        scratch[18].f = high;
-        scratch[19].f = scale;
-        scratch[23].i = five;
-        scratch[24].f = var_f31;
-        scratch[27].f = high;
-        scratch[26].f = low;
-        scratch[29].f = zero;
-        scratch[28].f = far;
-        scratch[35].f = zero;
-        scratch[33].f = zero;
-        scratch[31].f = zero;
-        scratch[37].f = zero;
-        waterSplashEmitter = createParticleEffect((void *)&scratch[6], &lbl_8055CAD8, var_r31,
-            low, scale, zero, high);
+        clearEffectArgs(&desc.mode);
+        desc.mode = 2;
+        desc.emitterCount = 0x200;
+        desc.emitRate = 0.75f;
+        desc.phaseStep = 0.75f;
+        desc.f0c = 1.0f;
+        desc.f10 = 1.0f;
+        desc.f14 = 1.0f;
+        desc.f28 = 1.0f;
+        desc.f2c = 1.0f;
+        desc.f30 = 1.0f;
+        desc.f00 = 1.0f;
+        desc.f04 = 1.0f;
+        desc.f08 = 1.0f;
+        desc.f34 = 1.0f;
+        desc.f38 = 1.0f;
+        desc.f3c = 1.0f;
+        desc.f40 = 0.5f;
+        desc.f48 = 0.75f;
+        desc.f4c = 0.5f;
+        desc.f5c = 5;
+        desc.f60 = var_f31;
+        desc.f6c = 0.75f;
+        desc.f68 = 0.25f;
+        desc.f74 = 1.0f;
+        desc.f70 = -1.0f;
+        desc.f8c = 1.0f;
+        desc.f84 = 1.0f;
+        desc.f7c = 1.0f;
+        desc.f94 = 1.0f;
+        waterSplashEmitter = ((int (*)(void *, void *, int *))createParticleEffect)(&desc.mode, &lbl_8055CAD8, var_r31);
         return;
     }
     waterSplashEmitter = 0;
 }
-#pragma small_data on
 #pragma cplusplus reset
 #pragma pop
 /* Destroy the cached water-splash emitter via destroyEffect and clear the handle, if one is allocated. */ void destroyWaterSplashEmitter(void) {
