@@ -205,8 +205,8 @@ extern "C" void createHudOverlayWidgets(void) {
 #pragma pop
 #pragma scheduling invalid_target
 
-/* Frees the object via the C++ deallocator (fn_80128668, MemFreeRing mode 3) when non-null and deleteFlag is positive, then returns it */ extern "C" s32 deleteCppObjectIfFlaggedReturnObject(s32 object, s32 deleteFlag) {
-    /* CodeWarrior deleting-destructor helper: free the object when deleting, then return it. */
+/* CodeWarrior deleting-destructor helper: free the object when deleting, then return it. */
+extern "C" s32 deleteCppObjectIfFlaggedReturnObject(s32 object, s32 deleteFlag) {
     if (object != 0 && deleteFlag > 0) {
         fn_80128668();
     }
