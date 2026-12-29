@@ -9,7 +9,8 @@
 // edit_file, rename_symbol, resolve_addresses, search_code, file_status, docs
 // tools, claim_mod. edit_file works only on unlinked units (whole-game link is
 // broken by the untrimmed dump units text_800375A8.c / text_80039424.c — see the
-// untrimmed-auto-units doc page); this unit is unlinked. claim_function RENEWS a
+// docs page untrimmed-auto-units-in-the-0x80034194-dsp-dvd-dump-break-th); this
+// unit is unlinked. claim_function RENEWS a
 // held lease — never call it while any lease is held.
 // The ticksToSeconds lease (token 676bb8e496895a99dcaf947f, expires 1798548489)
 // blocks claim_readable until it lapses; the function itself is DONE — verified
