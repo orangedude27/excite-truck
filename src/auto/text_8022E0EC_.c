@@ -13,7 +13,6 @@ extern char lbl_80340220[];
 // "LAYT" layout resource.  loadLayout loads one through the resource manager
 // (getResourceData) and byte-swaps it; buildInlineLayout builds the same records
 // in memory for the fallback dialog, and fn_802123B8 turns each entry into a
-// memory for the fallback dialog, and fn_802123B8 turns each entry into a
 // message-window node.  The block is big-endian: a 0x68-byte header followed
 // by 0x134-byte auto-item entries, the list ended by an entry whose first
 // word is 0.  Header +0x64 points at the first entry (which sits right after
