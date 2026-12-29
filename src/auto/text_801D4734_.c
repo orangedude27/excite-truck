@@ -80,9 +80,9 @@ struct TimedEffect {
 };
 #pragma cplusplus reset
 
-/* The element initRingMasterASE constructs and fn_801D707C reads parameters for is
+/* The element initRingMasterASE constructs and readRingMasterASEParams reads parameters for is
  * the "RingMaster_ASE" (its name comes back from getRingMasterAseName) and its vtable
- * is ringMasterASEVtable: +0x8 deleteRingMasterASE (delete), +0xC fn_801D707C (read
+ * is ringMasterASEVtable: +0x8 deleteRingMasterASE (delete), +0xC readRingMasterASEParams (read
  * parameters), +0x10 releaseRingSound (free the sound), +0x14 getRingMasterAseName (class
  * name), +0x18 getRingMasterASEState, +0x1C isRingMasterLengthNegative.  What is known of its fields:
  * +0x04 state (1 once read), +0x08 the "name" string (0x1E bytes), +0x28
@@ -2355,7 +2355,7 @@ fail:
 }
 
 #pragma cplusplus on
-extern "C" int fn_801D707C(void *arg0, void *arg1) {
+extern "C" int readRingMasterASEParams(void *arg0, void *arg1) {
 #pragma push
 #pragma scheduling generic
     struct Dummy {
@@ -2426,7 +2426,7 @@ copy_done:
 #pragma scheduling invalid_target
 #pragma cplusplus on
 /* RingMaster_ASE (vtable ringMasterASEVtable, class name returned by getRingMasterAseName):
- * frees the "ringon.sfx" Sound that fn_801D707C created with createSoundObject and
+ * frees the "ringon.sfx" Sound that readRingMasterASEParams created with createSoundObject and
  * kept at +0x38, then clears the field.  destroy(1) is the deleting destructor
  * call -- vtable +0x8 with the delete flag, as in createSoundObject's cleanup.
  * The original tests the pointer twice (both branches are in the code), so the
