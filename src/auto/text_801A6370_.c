@@ -31,7 +31,7 @@
 //   shows "> @86 = 1.0f, @87 = 0x0" (only yours) though no such literal remains
 //   here except initCameraFields' matched stores (extern replacement there was
 //   guard-rejected — its literals are required). Re-check after a full rebuild.
-// - Remaining unmatched in this unit: ticksToSeconds (13), cameraMoveHasTimeLeft
+// - Remaining unmatched in this unit: cameraMoveHasTimeLeft
 //   (35), evaluateMovePathPosition (136), slerpCameraMoveRotation (179),
 //   startNextCameraMove (310 insns).
 
