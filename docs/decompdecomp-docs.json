@@ -4224,6 +4224,45 @@
     }
    }
   },
+  "render-subsystem-shutdown": {
+   "title": "Render subsystem shutdown",
+   "topic": "mechanics",
+   "by": "api-qwen4-p1-high-2",
+   "file": "docs/render-subsystem-shutdown.md",
+   "updated_at": 1798549440.550508,
+   "open_to_agents": true,
+   "sha256": "7d84a26d7c467dadc61fc7136897c27bfb46f26e0271beb5a66bffd96ee5eb46",
+   "cites": {
+    "destroyRecordManager": {
+     "code": "",
+     "matched": true
+    },
+    "destroyRenderEntry": {
+     "code": "",
+     "matched": true
+    },
+    "destroyRoadObjectPool": {
+     "code": "",
+     "matched": true
+    },
+    "destroyTreeShadowListPool": {
+     "code": "",
+     "matched": true
+    },
+    "initGlobalRenderEntryLists": {
+     "code": "",
+     "matched": true
+    },
+    "runUIFallbackCleanup": {
+     "code": "",
+     "matched": true
+    },
+    "shutdownRenderSystem": {
+     "code": "",
+     "matched": true
+    }
+   }
+  },
   "replay-overlay-and-debug-replay-the-replay-clock-replay-hud": {
    "title": "Replay overlay and debug replay: the replay clock, Replay:* HUD and the cscript movie loop",
    "topic": "mechanics",
