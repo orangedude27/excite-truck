@@ -12,8 +12,8 @@
 // docs page untrimmed-auto-units-in-the-0x80034194-dsp-dvd-dump-break-th); this
 // unit is unlinked. claim_function RENEWS a
 // held lease — never call it while any lease is held.
-// The ticksToSeconds claim (0x801A6370, open) is STILL HELD and blocks
-// claim_readable; its source is a VERIFIED byte-identical match and release_function
+// The ticksToSeconds claim (0x801A6370, open, best 482) is STILL HELD and blocks
+// claim_readable; release_function
 // is broken, so just let the lease expire (get_claims shows the live token).
 // offsetResourceVertices (0x801C27D8) comment/naming work is DONE via guard-verified
 // edit_file in src/auto/text_801C109C.cpp (WAVE_PUSH_SCALE + block comment); the
