@@ -358,141 +358,145 @@ extern s32 sCountdownLastNumber;
 extern s32 sScreenWidth, sScreenHeight;
 extern f32 gFloatThree, gFloatZeroPointZeroOne, gFloatZeroPointSeven;
 #pragma cplusplus on
+/** Draw the pre-race "3, 2, 1, GO!" countdown HUD. During the final three
+ *  seconds of the race-start timer it shows the scaled elapsed-digit
+ *  (retriggering the low step sound when the digit changes); in the last
+ *  1.5 seconds it shows the "GO!" message, fading its alpha out. The text
+ *  is drawn through two style templates fetched from the save-data object,
+ *  at the saved full-screen viewport. */
 #pragma processor 750
 extern "C" void drawRaceCountdown(void)
 {
-  struct ObjF4F0 {
+  struct SaveDataObj {
       virtual void dummy();
       virtual UnkF4F0Style *lookup(const char *);
   };
-  char *strBase;
-  char text[32];
-  char buffer[20];
-  UnkF4F0Style a;
-  UnkF4F0Style b;
-  s32 scope[4];
-  f32 time;
-  f32 scale;
-  s32 number;
+  char *strPool;
+  char msg[32];
+  char numBuf[20];
+  UnkF4F0Style styleA;
+  UnkF4F0Style styleB;
+  s32 viewport[4];
+  f32 raceTime;
+  f32 glyphScale;
+  s32 countNum;
   u32 alpha;
-  s32 count;
-  char *src;
-  char *dst;
-  UnkF4F0Style *p;
-  UnkF4F0Style *q;
-  s32 b4;
-  s32 b8;
-  strBase = (char *) gGlyphIndexTable;
-  DrawList_saveViewport(scope, 0, 0, sScreenWidth, sScreenHeight);
-  time = *((f32 *) (((u8 *) getGameStateSub()) + 0x10));
-  number = -1;
-  *((s32 *) (text + 0)) = 0;
-  *((s32 *) (text + 4)) = 0;
-  *((s32 *) (text + 8)) = 0;
-  *((s32 *) (text + 12)) = 0;
-  *((s32 *) (text + 16)) = 0;
-  *((s32 *) (text - (-20))) = 0;
-  *((s32 *) (text + 24)) = 0;
-  *((s32 *) (text + 28)) = 0;
-  scale = gFloatZero;
+  s32 copyCount;
+  char *srcText;
+  char *dstPtr;
+  UnkF4F0Style *styleARec;
+  UnkF4F0Style *styleBRec;
+  strPool = (char *) gGlyphIndexTable;
+  DrawList_saveViewport(viewport, 0, 0, sScreenWidth, sScreenHeight);
+  raceTime = *((f32 *) (((u8 *) getGameStateSub()) + 0x10));
+  countNum = -1;
+  *((s32 *) (msg + 0)) = 0;
+  *((s32 *) (msg + 4)) = 0;
+  *((s32 *) (msg + 8)) = 0;
+  *((s32 *) (msg + 12)) = 0;
+  *((s32 *) (msg + 16)) = 0;
+  *((s32 *) (msg - (-20))) = 0;
+  *((s32 *) (msg + 24)) = 0;
+  *((s32 *) (msg + 28)) = 0;
+  glyphScale = gFloatZero;
   alpha = 255;
-  if (!(time > gFloatThree))
+  if (!(raceTime > gFloatThree))
   {
-    if ((time > gFloatZeroPointZeroOne) && (time <= gFloatThree))
+    if ((raceTime > gFloatZeroPointZeroOne) && (raceTime <= gFloatThree))
     {
-      number = (count = (s32) ((f32) ceil(time)));
-      if (number != sCountdownLastNumber)
+      countNum = (copyCount = (s32) ((f32) ceil(raceTime)));
+      if (countNum != sCountdownLastNumber)
       {
-        u8 *obj = (u8 *) gCountdownLowSound;
-        obj[0x49] = 1;
-        obj[0x4B] = 0;
-        obj[0x4A] = 0;
+        u8 *snd = (u8 *) gCountdownLowSound;
+        snd[0x49] = 1;
+        snd[0x4B] = 0;
+        snd[0x4A] = 0;
       }
-      scale = ((f32) number) - time;
-      boundedSprintf(buffer, 20, strBase + 0x190, number);
-      src = getLocalizedTextThunk(buffer);
-      dst = text;
-      count = 32;
-      while ((*(dst++) = *(src++)) != 0)
+      glyphScale = ((f32) countNum) - raceTime;
+      boundedSprintf(numBuf, 20, strPool + 0x190, countNum);
+      srcText = getLocalizedTextThunk(numBuf);
+      dstPtr = msg;
+      copyCount = 32;
+      while ((*(dstPtr++) = *(srcText++)) != 0)
       {
-        if ((--count) <= 0)
+        if ((--copyCount) <= 0)
         {
-          dst[-1] = 0;
+          dstPtr[-1] = 0;
           break;
         }
       }
 
     }
     else
-      if ((-time) < gFloatOnePointFive)
+      if ((-raceTime) < gFloatOnePointFive)
     {
-      f32 x;
-      f32 y;
-      f32 temp;
-      number = 0;
+      f32 t;
+      f32 fadeDist;
+      f32 scaleTemp;
+      countNum = 0;
       if (sCountdownLastNumber != 0)
       {
-        u8 *obj = (u8 *) gCountdownHighSound;
-        obj[0x49] = 1;
-        obj[0x4B] = 0;
-        obj[0x4A] = 0;
+        u8 *snd = (u8 *) gCountdownHighSound;
+        snd[0x49] = 1;
+        snd[0x4B] = 0;
+        snd[0x4A] = 0;
       }
-      x = ((-time) - gFloatHalf) / gFloatOne;
-      x = (gFloatOne < x) ? (gFloatOne) : (x);
-      x = (x > gFloatZero) ? (x) : (gFloatZero);
-      temp = gFloatZero + (x * gFloatOne);
-      scale = temp;
-      y = gFloatOnePointFive - (-time);
-      if (y < gFloatZeroPointSeven)
+      t = ((-raceTime) - gFloatHalf) / gFloatOne;
+      t = (gFloatOne < t) ? (gFloatOne) : (t);
+      t = (t > gFloatZero) ? (t) : (gFloatZero);
+      scaleTemp = gFloatZero + (t * gFloatOne);
+      glyphScale = scaleTemp;
+      fadeDist = gFloatOnePointFive - (-raceTime);
+      if (fadeDist < gFloatZeroPointSeven)
       {
-        f32 temp2;
-        temp2 = y / gFloatZeroPointSeven;
-        alpha = (s32)(((f32)alpha) * temp2);
+        f32 fade;
+        fade = fadeDist / gFloatZeroPointSeven;
+        alpha = (s32)(((f32)alpha) * fade);
       }
-      src = getLocalizedTextThunk(strBase + 0x1A4);
-      dst = text;
-      count = 32;
-      while ((*(dst++) = *(src++)) != 0)
+      srcText = getLocalizedTextThunk(strPool + 0x1A4);
+      dstPtr = msg;
+      copyCount = 32;
+      while ((*(dstPtr++) = *(srcText++)) != 0)
       {
-        if ((--count) <= 0)
+        if ((--copyCount) <= 0)
         {
-          dst[-1] = 0;
+          dstPtr[-1] = 0;
           break;
         }
       }
 
     }
   }
-  sCountdownLastNumber = number;
+  sCountdownLastNumber = countNum;
   if (saveDataObject)
   {
-    p = ((ObjF4F0 *)saveDataObject)->lookup(strBase + 0x1B8);
-    q = ((ObjF4F0 *)saveDataObject)->lookup(strBase + 0x1C4);
-    if (p && q)
+    styleARec = ((SaveDataObj *)saveDataObject)->lookup(strPool + 0x1B8);
+    styleBRec = ((SaveDataObj *)saveDataObject)->lookup(strPool + 0x1C4);
+    if (styleARec && styleBRec)
     {
       struct Arr2 { s32 v[2]; };
-      a.unk_0x00 = p->unk_0x00;
-      *(Arr2 *)&a.unk_0x04 = *(Arr2 *)&p->unk_0x04;
-      a.unk_0x0C = p->unk_0x0C;
-      a.unk_0x10 = p->unk_0x10;
-      a.unk_0x14 = p->unk_0x14;
-      a.unk_0x18 = p->unk_0x18;
-      a.unk_0x1C = p->unk_0x1C;
-      b.unk_0x00 = q->unk_0x00;
-      *(Arr2 *)&b.unk_0x04 = *(Arr2 *)&q->unk_0x04;
-      b.unk_0x0C = q->unk_0x0C;
-      b.unk_0x10 = q->unk_0x10;
-      b.unk_0x14 = q->unk_0x14;
-      b.unk_0x18 = q->unk_0x18;
-      b.unk_0x1C = q->unk_0x1C;
-      (&a)->unk_0x18 = (alpha << 24) | (a.unk_0x18 & 0xFFFFFF);
-      b.unk_0x18 = a.unk_0x18;
+      styleA.unk_0x00 = styleARec->unk_0x00;
+      *(Arr2 *)&styleA.unk_0x04 = *(Arr2 *)&styleARec->unk_0x04;
+      styleA.unk_0x0C = styleARec->unk_0x0C;
+      styleA.unk_0x10 = styleARec->unk_0x10;
+      styleA.unk_0x14 = styleARec->unk_0x14;
+      styleA.unk_0x18 = styleARec->unk_0x18;
+      styleA.unk_0x1C = styleARec->unk_0x1C;
+      styleB.unk_0x00 = styleBRec->unk_0x00;
+      *(Arr2 *)&styleB.unk_0x04 = *(Arr2 *)&styleBRec->unk_0x04;
+      styleB.unk_0x0C = styleBRec->unk_0x0C;
+      styleB.unk_0x10 = styleBRec->unk_0x10;
+      styleB.unk_0x14 = styleBRec->unk_0x14;
+      styleB.unk_0x18 = styleBRec->unk_0x18;
+      styleB.unk_0x1C = styleBRec->unk_0x1C;
+      (&styleA)->unk_0x18 = (alpha << 24) | (styleA.unk_0x18 & 0xFFFFFF);
+      styleB.unk_0x18 = styleA.unk_0x18;
       setFontTemplateWord(-1);
-      hudDrawFormatted(&a, &b, (const char *) (&sPercentSFormatString), text, scale);
+      hudDrawFormatted(&styleA, &styleB, (const char *) (&sPercentSFormatString), msg, glyphScale);
       resetFontTemplateWord();
     }
   }
-  DrawList_restoreViewport(scope, -1);
+  DrawList_restoreViewport(viewport, -1);
 }
 #pragma cplusplus reset
 #pragma use_lmw_stmw off
