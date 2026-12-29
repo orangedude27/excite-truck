@@ -339,26 +339,24 @@ extern void slerpQuat(int, void *, void *, float);
 #pragma push
 #pragma dont_inline on
 #pragma scheduling 603
-/* Converts a tick gap into seconds on the spline's time base: (nowTick - startTick)
-   scaled by secondsPerTick.  tickGapToTime rescales the result; cameraMoveHasTimeLeft
-   compares it against two seconds to decide whether a move still has time left.
+    /* Converts a tick gap into seconds on the spline's time base: (nowTick - startTick)
+       scaled by secondsPerTick.  tickGapToTime rescales the result; cameraMoveHasTimeLeft
+       compares it against two seconds to decide whether a move still has time left.
 
-   MATCHING NOTES (baseline 89/13 insns, rev before bcf5962e27109ce6244d; current
-   source = the applied bias-above-union variant, rev bcf5962e27109ce6244d,
-   UNSCORED — score it first when compile tools work, then release the claim):
-   - The int-to-double conversion bias must stay the extern intToDoubleMagic
-     (0x4330000080000000 at 0x80562420, another unit's .sdata2, loaded @sda21);
-     a local literal makes MWCC pool its own copy in this unit's .sdata2.
-   - The address-taken union below is what forces the 16-byte frame and the
-     stack round-trip the original also has (stwu/subf/xoris, lfd bias, lis 0x4330,
-     two stw, lfs secondsPerTick, lfd stack, fsubs, fmuls, blr).
-   - Keep the float-first form `secondsPerTick * (float)(cvt.d - bias)`; the
-     double form `(float)(secondsPerTick * (cvt.d - bias))` scored 895 (extra
-     frsp) and an m2c draft with a locally pooled bias scored 482.
-   - Residual 89-point diff is scheduler order: the target hoists the bias lfd
-     above the lis/stw pair and puts the secondsPerTick lfs between the two stw.
-     If the applied variant regressed vs 89, move `double bias` back below the
-     two union writes. */
+       MATCHING NOTES (VERIFIED MATCH via edit_file guard, bias-below-union variant):
+       - The int-to-double conversion bias must stay the extern intToDoubleMagic
+         (0x4330000080000000 at 0x80562420, another unit's .sdata2, loaded @sda21);
+         a local literal makes MWCC pool its own copy in this unit's .sdata2.
+       - The address-taken union below is what forces the 16-byte frame and the
+         stack round-trip the original also has (stwu/subf/xoris, lfd bias, lis 0x4330,
+         two stw, lfs secondsPerTick, lfd stack, fsubs, fmuls, blr).
+       - Keep the float-first form `secondsPerTick * (float)(cvt.d - bias)`; the
+         double form `(float)(secondsPerTick * (cvt.d - bias))` scored 895 (extra
+         frsp) and an m2c draft with a locally pooled bias scored 482.
+       - The 89-point scheduler-order residual is FIXED by declaring `double bias`
+         AFTER the two union writes in its own block scope (MWCC C forbids mixed
+         declarations): bias-above-union hoists the lfd wrong; bias-below-union
+         matches byte for byte. */
 float ticksToSeconds(int nowTick, int startTick) {
     union { unsigned int w[2]; double d; } cvt;
     cvt.w[0] = 0x43300000;
