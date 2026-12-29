@@ -709,7 +709,11 @@ extern "C" Vec2 parseVec2Value(void *node, s32 index) {
 #pragma cplusplus on
 #pragma push
 #pragma opt_lifetimes off
-extern "C" void parseBasisTransformFromNode(void *arg0, void *arg1, const char *arg2)
+/** Load a value node's 12-float basis transform into dst: its base64 text (virtual slot
+ *  f3 with key) decodes 48 big-endian bytes when valid, byte-swapped in 4-byte groups;
+ *  otherwise dst is filled from the node's named vectors basis_x/basis_y/basis_z/origin
+ *  (slot f11) in that order. */
+extern "C" void parseBasisTransformFromNode(void *dst, void *node, const char *key)
 {
   typedef struct
   {
@@ -723,56 +727,56 @@ extern "C" void parseBasisTransformFromNode(void *arg0, void *arg1, const char *
     virtual void f4(); virtual void f5(); virtual void f6(); virtual void f7();
     virtual void f8(); virtual void f9(); virtual void f10(); virtual Vec3 f11(const char *);
   };
-  const char *value;
+  const char *text;
   float *out;
 
-  value = ((A *)arg1)->f3(arg2);
-  if (decodeBase64(arg0, 0x30, value) != 0)
+  text = ((A *)node)->f3(key);
+  if (decodeBase64(dst, 0x30, text) != 0)
   {
-    u8 t;
-    u8 *p = (u8 *) arg0;
+    u8 tmp;
+    u8 *bytes = (u8 *) dst;
     int i;
-    for (i = 0; i < 2; i++, p += 0x18)
+    for (i = 0; i < 2; i++, bytes += 0x18)
     {
-      t = p[0]; p[0] = p[3]; p[3] = t;
-      t = p[1]; p[1] = p[2]; p[2] = t;
-      t = p[4]; p[4] = p[7]; p[7] = t;
-      t = p[5]; p[5] = p[6]; p[6] = t;
-      t = p[8]; p[8] = p[0xB]; p[0xB] = t;
-      t = p[9]; p[9] = p[0xA]; p[0xA] = t;
-      t = p[0xC]; p[0xC] = p[0xF]; p[0xF] = t;
-      t = p[0xD]; p[0xD] = p[0xE]; p[0xE] = t;
-      t = p[0x10]; p[0x10] = p[0x13]; p[0x13] = t;
-      t = p[0x11]; p[0x11] = p[0x12]; p[0x12] = t;
-      t = p[0x14]; p[0x14] = p[0x17]; p[0x17] = t;
-      t = p[0x15]; p[0x15] = p[0x16]; p[0x16] = t;
+      tmp = bytes[0]; bytes[0] = bytes[3]; bytes[3] = tmp;
+      tmp = bytes[1]; bytes[1] = bytes[2]; bytes[2] = tmp;
+      tmp = bytes[4]; bytes[4] = bytes[7]; bytes[7] = tmp;
+      tmp = bytes[5]; bytes[5] = bytes[6]; bytes[6] = tmp;
+      tmp = bytes[8]; bytes[8] = bytes[0xB]; bytes[0xB] = tmp;
+      tmp = bytes[9]; bytes[9] = bytes[0xA]; bytes[0xA] = tmp;
+      tmp = bytes[0xC]; bytes[0xC] = bytes[0xF]; bytes[0xF] = tmp;
+      tmp = bytes[0xD]; bytes[0xD] = bytes[0xE]; bytes[0xE] = tmp;
+      tmp = bytes[0x10]; bytes[0x10] = bytes[0x13]; bytes[0x13] = tmp;
+      tmp = bytes[0x11]; bytes[0x11] = bytes[0x12]; bytes[0x12] = tmp;
+      tmp = bytes[0x14]; bytes[0x14] = bytes[0x17]; bytes[0x17] = tmp;
+      tmp = bytes[0x15]; bytes[0x15] = bytes[0x16]; bytes[0x16] = tmp;
     }
     return;
   }
-  out = (float *) arg0;
+  out = (float *) dst;
   {
-  const Vec3 &v1 = ((A *)arg1)->f11(strBasisX);
-  out[0] = v1.x;
-  out[1] = v1.y;
-  out[2] = v1.z;
+  const Vec3 &basisX = ((A *)node)->f11(strBasisX);
+  out[0] = basisX.x;
+  out[1] = basisX.y;
+  out[2] = basisX.z;
   }
   {
-  const Vec3 &v2 = ((A *)arg1)->f11(strBasisY);
-  out[3] = v2.x;
-  out[4] = v2.y;
-  out[5] = v2.z;
+  const Vec3 &basisY = ((A *)node)->f11(strBasisY);
+  out[3] = basisY.x;
+  out[4] = basisY.y;
+  out[5] = basisY.z;
   }
   {
-  const Vec3 &v3 = ((A *)arg1)->f11(strBasisZ);
-  out[6] = v3.x;
-  out[7] = v3.y;
-  out[8] = v3.z;
+  const Vec3 &basisZ = ((A *)node)->f11(strBasisZ);
+  out[6] = basisZ.x;
+  out[7] = basisZ.y;
+  out[8] = basisZ.z;
   }
   {
-  const Vec3 &v4 = ((A *)arg1)->f11(strOrigin);
-  out[9] = v4.x;
-  out[10] = v4.y;
-  out[11] = v4.z;
+  const Vec3 &origin = ((A *)node)->f11(strOrigin);
+  out[9] = origin.x;
+  out[10] = origin.y;
+  out[11] = origin.z;
   }
 }
 #pragma pop
