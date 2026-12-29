@@ -1558,7 +1558,7 @@ void addTextToHudList2(char *name, s32 id) {
 #pragma optimization_level 1
 #pragma use_lmw_stmw off
 #pragma scheduling 603
-void fn_800111A4(char *name, s32 a1, s32 a2, s32 a3, s32 a4, f32 f) {
+void addHudListMarker3D(char *name, s32 a1, s32 a2, s32 a3, s32 a4, f32 f) {
     s32 idx;
     Unk80350F88 *base;
     volatile Unk80350F88Entry *entry;

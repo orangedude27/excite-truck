@@ -803,7 +803,7 @@ typedef struct RaceOverlay {
 extern s32 Sound_isActive(void);
 extern void drawCountdownTimer(void);
 extern void addHudListMarker(void *, s32, s32, s32, f32);
-extern void fn_800111A4(void *, s32, s32, s32, s32, f32);
+extern void addHudListMarker3D(void *, s32, s32, s32, s32, f32);
 extern void updateSpeedAndBoostGauges(void *);
 extern void drawCarProgressBars(void *);
 extern void fn_8001A1F4(s32, f32, f32, f32, f32);
@@ -928,7 +928,7 @@ extern s32 isAlternateModeEnabled(void *, f32, f32);
                 posY = (s32)((lbl_80560368 - *(f32 *)((u8 *)obj + 0x290)) * lbl_805603B8);
                 posZ = (s32)((lbl_80560368 - *(f32 *)((u8 *)obj + 0x294)) * lbl_805603B8);
                 if (((s32 (*)(void))isAlternateModeEnabled)() != 0) {
-                    fn_800111A4(marker, posX, posY, posZ, 7, lbl_80560368);
+                    addHudListMarker3D(marker, posX, posY, posZ, 7, lbl_80560368);
                 } else {
                     addHudListMarker(marker, posX, posY, 6, lbl_80560368);
                 }
