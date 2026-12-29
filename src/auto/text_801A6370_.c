@@ -11,8 +11,11 @@
 // claim_mod. edit_file works only on unlinked units — the whole-game link is
 // broken by the untrimmed dump units text_800375A8.c / text_80039424.c (see
 //   the untrimmed-auto-units doc page); this unit is unlinked. claim_function
-// RENEWS a held lease (+152s..+993s observed) — never call it while any
-// lease is held.
+//   RENEWS a held lease (+152s..+993s observed) — never call it while any
+//   lease is held.
+// Re-verified later session: release_function still fails "missing
+// target_function"; claim_readable still refused while the ticksToSeconds
+// lease (expires 1798548489) is held; facts/pages/mod queues all empty.
 
 // OPEN ITEMS (once function tools work):
 // - ticksToSeconds (0x801A6370): DONE — the in-file bias-below-union variant is
