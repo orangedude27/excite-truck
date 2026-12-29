@@ -2911,31 +2911,12 @@ extern void pushOutPointPair(void*, s32, s32, s32, f32);
 
 #pragma scheduling on
 extern "C" void fn_8019EBE0(void *self, s32 a, s32 b, s32 c, s32 d, s32 e, s32 f) {
-    s32 obj;
-    
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 temp;
-    obj = *(s32 *)((u8 *)self + 4);
-    temp = a;
-    v3 = b;
-    v4 = c;
-    v5 = d;
-    v6 = e;
-    v7 = f;
+    s32 obj = *(s32 *)((u8 *)self + 4);
     if (obj != 0) {
-        s32 v1;
-        do { v1 = (s32)self; } while (0);
-        applyExternalImpulse(obj, v1, temp, v3, v4, v5, v6);
-        obj = 0;
-    } else {
-        temp = *(s32 *)((u8 *)self + 8);
-        obj = temp;
+        ((void (*)(s32, s32, s32, s32, s32, s32, s32, s32))applyExternalImpulse)(obj, (s32)self, a, b, c, d, e, f);
+    } else if ((obj = *(s32 *)((u8 *)self + 8)) != 0) {
+        hitSoeventTrigger(obj, c, f, b);
     }
-    if (obj != 0) hitSoeventTrigger(obj, v4, v7, v3);
 }
 #pragma scheduling reset
 /* Invoke the slot-0x4C hook on the sub-object held at +4 of owner, if present (pairs with invokeSubObjectSlot48). */ extern "C" void invokeSubObjectSlot4C(void* owner) {
@@ -3310,7 +3291,7 @@ extern "C" void fn_8019F414(void *arg0) {
     sp.y -= parent->pos.y;
     sp.z -= parent->pos.z;
     sp.x += obj->xOffset;
-    sp.y += (0.06f + obj->radius) + sub->offset;
+    sp.y += (obj->radius + 0.06f) + sub->offset;
     obj->pos.x = sp.x;
     obj->pos.y = sp.y;
     obj->pos.z = sp.z;
