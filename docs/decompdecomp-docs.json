@@ -5836,6 +5836,97 @@
     }
    }
   },
+  "weather-particles-the-snow-emitter-record-frustum-setup-and": {
+   "title": "Weather particles: the snow emitter record, frustum setup and per-frame culling",
+   "topic": "mechanics",
+   "by": "api-qwen4-p1-high-2",
+   "file": "docs/weather-particles-the-snow-emitter-record-frustum-setup-and.md",
+   "updated_at": 1798545305.6940053,
+   "open_to_agents": true,
+   "sha256": "7b5d75c16aab302af322d0c0318b390df8f42c0c34fb0539f4f79b5f838b2012",
+   "cites": {
+    "appendParticlePoint": {
+     "code": "",
+     "matched": false
+    },
+    "drawWeatherEffects": {
+     "code": "",
+     "matched": true
+    },
+    "drawWeatherOverlay": {
+     "code": "",
+     "matched": true
+    },
+    "fn_802A5CA4": {
+     "code": "",
+     "matched": false
+    },
+    "fn_802A6470": {
+     "code": "",
+     "matched": false
+    },
+    "fn_802A6838": {
+     "code": "",
+     "matched": false
+    },
+    "generateParticlePoints": {
+     "code": "",
+     "matched": true
+    },
+    "getPlayerFarPlane": {
+     "code": "",
+     "matched": true
+    },
+    "getPlayerNearPlane": {
+     "code": "",
+     "matched": true
+    },
+    "getPlayerProgress": {
+     "code": "",
+     "matched": true
+    },
+    "getPlayerViewportRect": {
+     "code": "",
+     "matched": true
+    },
+    "getWeatherDeltaTime": {
+     "code": "",
+     "matched": true
+    },
+    "getWeatherState": {
+     "code": "",
+     "matched": true
+    },
+    "initWeatherResources": {
+     "code": "",
+     "matched": true
+    },
+    "randomizeSpawnPoints": {
+     "code": "",
+     "matched": true
+    },
+    "randomizeWeatherParticleOffsets": {
+     "code": "",
+     "matched": true
+    },
+    "resetWeatherSystems": {
+     "code": "",
+     "matched": true
+    },
+    "setupWeatherParticleFrustum": {
+     "code": "",
+     "matched": true
+    },
+    "shutdownWeatherResources": {
+     "code": "",
+     "matched": true
+    },
+    "updateWeatherEffects": {
+     "code": "",
+     "matched": true
+    }
+   }
+  },
   "weather-the-level-weather-state-rain-thunder-sound-machine-a": {
    "title": "Weather: the level weather state, rain/thunder sound machine and race-state floats",
    "topic": "mechanics",
