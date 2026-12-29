@@ -15,7 +15,7 @@ typedef struct B59D4Group {
     DtorNodeB59D4 node2;
     InitArrayB59D4 array2;
 } B59D4Group;
-int lbl_804BE448[3] = {0};
+int sDebugArrayLink1[3] = {0};
 static InitArrayB59D4 sObj1 = {0};
 static int sDtorLink2[3] = {0};
 static InitArrayB59D4 sObj2 = {0};
@@ -34,7 +34,7 @@ extern void __register_global_object(void *, void (*)(void *, int), void *);
     sObj1.data = sObj1.storage;
     sObj1.capacity = 16;
     sObj1.count = 0;
-    __register_global_object(&sObj1, destroyFirstDebugArray, lbl_804BE448);
+    __register_global_object(&sObj1, destroyFirstDebugArray, sDebugArrayLink1);
 
     sObj2.data = sObj2.storage;
     sObj2.capacity = 16;
