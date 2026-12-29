@@ -22,7 +22,7 @@ extern int lbl_804BE1F0[];
 extern PtrTable gMaterialSetRegistry;
 /* This module's static-record (tag byte at +0, next pointer at +4) that
  * fn_8000D838 pushes onto the list headed by gDtorChainHead. */
-extern unsigned char lbl_8055F9A8;
+extern unsigned char sDtorRecord_8055F9A8;
 
 # pragma scheduling invalid_target
 # pragma opt_propagation off
@@ -31,7 +31,7 @@ extern unsigned char lbl_8055F9A8;
  * array at the inline entries, set capacity 16 and count 0, register this module's
  * static record and chain the list's destructor onto the runtime's global-object list. */
 /* Registers the static record, then initializes the global material-set list and chains its destructor onto the runtime's global-object list. */ void initMaterialSetRegistry(void) {
-    fn_8000D838(&lbl_8055F9A8);
+    fn_8000D838(&sDtorRecord_8055F9A8);
     gMaterialSetRegistry.items = &gMaterialSetRegistry.entries[0];
     gMaterialSetRegistry.capacity = 16;
     gMaterialSetRegistry.count = 0;
