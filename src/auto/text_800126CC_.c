@@ -295,7 +295,7 @@ extern char strEveFieldDrivers[];
 extern char strEveFieldPurse[];
 extern char strEveFieldContest[];
 extern char strColonSpaceFormat[];
-extern char lbl_80558B50[];
+extern char strEveFieldRounds[];
 extern char lbl_80558B58[];
 extern char lbl_80558B60[];
 extern int sprintf(char *, char *, ...);
@@ -307,7 +307,7 @@ extern char strEveFieldDrivers[4];
 extern char strEveFieldPurse[4];
 extern char strEveFieldContest[4];
 extern char strColonSpaceFormat[4];
-extern char lbl_80558B50[4];
+extern char strEveFieldRounds[4];
 extern char lbl_80558B58[4];
 extern char lbl_80558B60[4];
 #define H2(o, k) ((int (*)(void *, char *))*(void **)((char *)*(void **)(o) + 0xC))((o), (k))
@@ -490,7 +490,7 @@ void fillEveRecord(void *arg0, int arg1, void *arg2, void *arg3)
         }
         *((int *) (entry + 0x14)) |= cnt;
         *((int *) (entry + 0x14)) &= ~((int (*)(void *, char *, int)) (*((void **) (((char *) (*((void **) ch))) + 0x20))))(ch, base + 0x3D0, 0);
-        *((int *) (entry + 0x18)) = ((int (*)(void *, char *, int)) (*((void **) (((char *) (*((void **) ch))) + 0x20))))(ch, lbl_80558B50, 1);
+        *((int *) (entry + 0x18)) = ((int (*)(void *, char *, int)) (*((void **) (((char *) (*((void **) ch))) + 0x20))))(ch, strEveFieldRounds, 1);
         *((int *) (entry + 0x1C)) = ((int (*)(void *, char *, int)) (*((void **) (((char *) (*((void **) ch))) + 0x20))))(ch, strEveFieldPurse, 0x3E8);
         *((void **) (entry + 0x20)) = ch;
         assertEveFieldAbsent(strEveFieldLeague, ch, buf10);
