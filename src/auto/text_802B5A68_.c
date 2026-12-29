@@ -1412,8 +1412,14 @@ __declspec(section ".sdata") extern float gTerrainRebuildTimer[];
 
 #pragma push
 #pragma opt_propagation off
+/* Per-frame terrain brush step of the "tedash.val" debug viewer (view modes 2/3, called from updateDebugViewer):
+ * probes the ground under the cursor with a screen ray (probeGroundFromScreenRay), then -- when the apply button
+ * (unk0[3] bit 1) is pressed on a fresh edge or held (gBrushActivePrevFrame tracks the previous frame) and the
+ * rebuild timer has expired -- marks the whole world dirty, applies the selected brush through applyBrushSample
+ * and rebuilds the dirty terrain blocks.  Otherwise, when button bit 2 is not set, it only previews the brush
+ * with drawTerrainMarkerCallback. */
 void updateTerrainBrush(void) {
-    f32 sp8[3];
+    f32 cursorPos[3];
     s32 previous = gBrushActivePrevFrame;
 
     gBrushActivePrevFrame = 0;
@@ -1423,25 +1429,25 @@ void updateTerrainBrush(void) {
         return;
     if (gSelectedBrush >= ((s32 *)&gBrushList)[1])
         return;
-    if (probeGroundFromScreenRay(sp8, 0, 0, DrawList_getCurrentMatrix(),
+    if (probeGroundFromScreenRay(cursorPos, 0, 0, DrawList_getCurrentMatrix(),
                     ((Struct804BFF80 *)&gDebugInputState)->unk0[1],
                     ((Struct804BFF80 *)&gDebugInputState)->unk0[2]) == 0)
         return;
 
     if ((((Struct804BFF80 *)&gDebugInputState)->unk0[3] & 1) && (gDebugInputState[0] == 0 || previous != 0)) {
         gBrushActivePrevFrame = 1;
-        if (((s32 (*)(void *))terrainRebuildTimerExpired)(sp8) == 0)
+        if (((s32 (*)(void *))terrainRebuildTimerExpired)(cursorPos) == 0)
             return;
         gTerrainDirtyBounds[0] = 0x400;
         gTerrainDirtyBounds[2] = 0x400;
         gTerrainDirtyBounds[3] = -0x400;
         gTerrainDirtyBounds[1] = -0x400;
-        forEachBrushCell(sp8,
+        forEachBrushCell(cursorPos,
                     (u8 *)(gBrushList + gSelectedBrush * 0x128),
                     (void (*)(s16, s16, u8))applyBrushSample);
         rebuildDirtyTerrainBlocks();
     } else if ((((Struct804BFF80 *)&gDebugInputState)->unk0[3] & 2) == 0) {
-        forEachBrushCell(sp8,
+        forEachBrushCell(cursorPos,
                     (u8 *)(gBrushList + gSelectedBrush * 0x128),
                     (void (*)(s16, s16, u8))drawTerrainMarkerCallback);
     }
