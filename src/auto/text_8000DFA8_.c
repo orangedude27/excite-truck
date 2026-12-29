@@ -1463,7 +1463,12 @@ extern void drawRightHudList(s32);
 extern void drawCenterHudList(s32);
 #pragma push
 #pragma scheduling 750
-void addHudListMarker(char *name, s32 a2, s32 a3, s32 a4, f32 f1) {
+/* Append one 2D marker entry to HUD list 0 (gHudList0, the left list): copy up to
+   0x28 bytes of the marker name (MSG_DAMAGE / MSG_KILLED), then store x/y at
+   +0x2C/+0x30, z at +0x34 as 0, the icon id at +0x38 and the scale float at
+   +0x3C; the entry count at +0x288 is bumped first.  Used by the damage/incident
+   HUD code (see addHudListMarker3D for the z-coordinate variant). */
+void addHudListMarker(char *name, s32 x, s32 y, s32 iconId, f32 scale) {
     s32 idx;
     Unk80350F88 *base;
     volatile Unk80350F88Entry *entry;
@@ -1475,11 +1480,11 @@ void addHudListMarker(char *name, s32 a2, s32 a3, s32 a4, f32 f1) {
     entry = &base->entries[idx];
     strncpy((char *)entry->name, n, 0x28);
     entry->unk_0x28 = 0;
-    entry->unk_0x2C = a2;
-    entry->unk_0x30 = a3;
+    entry->unk_0x2C = x;
+    entry->unk_0x30 = y;
     entry->unk_0x34 = 0;
-    entry->unk_0x38 = a4;
-    entry->unk_0x3C = f1;
+    entry->unk_0x38 = iconId;
+    entry->unk_0x3C = scale;
 }
 #pragma pop
 void addTextToHudList2(char *name, s32 id) {
