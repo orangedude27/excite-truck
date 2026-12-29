@@ -2,7 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern void fn_8000D838(void *);
-extern int lbl_8055F1A0;
+extern int sDtorRecord_8055F1A0;
 extern int lbl_8055F1A8;
 extern int lbl_804987E0[5];
 #pragma scheduling invalid_target
@@ -13,7 +13,7 @@ extern int lbl_804987E0[5];
  * empty-entry type) -- same shape as initStateBlock. */
 void initStateRecordStatics(void) {
     int emptyType;
-    fn_8000D838(&lbl_8055F1A0);
+    fn_8000D838(&sDtorRecord_8055F1A0);
     *(volatile int *)&lbl_8055F1A8 = 0x7F000000;
     ((volatile int *)lbl_804987E0)[0] = 0;
     emptyType = 0x7B;
