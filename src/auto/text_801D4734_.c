@@ -1257,14 +1257,10 @@ extern char vtable_Obstacle_ASE[];
 
 extern void removeFromSecondDispatchList(void *);
 /** Scalar deleting destructor of an Obstacle_ASE element (the CodeWarrior
- *  deleting-destructor shape): put the primary vtable back at +0 and the dispatch
- *  sub-object's vtable at +4, take the element out of the second dispatch list
- *  when it is registered (+8, resetting the handler id at +0xC to -1), clear the
- *  two inline list headers at +0x10 and +0x70, and hand the element to the C++
- *  delete entry point (fn_80128668 = MemFreeRing(object, 3)) when shouldFree > 0.
- *  Returns the element.  The doubled "(unsigned int)obstacle + 0xNN != 0" tests
- *  are the inlined list-clear helpers' null checks on the embedded list address:
- *  they are always true and stay because they are what the compiler emitted. */
+ *  deleting-destructor shape): reinstall the element's own vtable and its dispatch
+ *  sub-object's vtable, unlink the element from the second dispatch list, clear the
+ *  two inline list headers, and free the element when shouldFree > 0.
+ *  Returns the element. */
 void *destroyObstacleASE(void *obstacle, int shouldFree) {
     char *listNode;
     void *dispatchVtable;
