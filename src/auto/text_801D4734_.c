@@ -1256,7 +1256,7 @@ extern char vtable_Obstacle_ASE[];
 }
 
 extern void removeFromSecondDispatchList(void *);
-void *fn_801D5AF0(void *arg0, int arg1) {
+void *destroyObstacleASE(void *arg0, int arg1) {
     char *subObject;
     void *table2;
     void *table;
@@ -2783,7 +2783,7 @@ fail:
 }
 
 /* Getter for the word at +0x8 of an Obstacle_ASE effect object: the flag/count
- * that fn_801D5AF0 tests (and clears) before freeing the child at +0x4 and that
+ * that destroyObstacleASE tests (and clears) before freeing the child at +0x4 and that
  * clampObstacleAseFlagToReady clamps to 0/1. */
 /* Return the +0x8 flag word of an Obstacle_ASE effect object (clamped to 0/1 by clampObstacleAseFlagToReady). */ int getObstacleAseFlag(int obstacle) {
     return ((int *)obstacle)[2];
