@@ -47,6 +47,11 @@
 // Next session re-verified once more (release_function/get_candidate strip
 // target_function; claim_readable refused while the lease stands; facts/pages
 // empty; file_status unchanged). Comment-only edit accepted — match stands.
+// Latest session: same bug (claim_readable refused, release_function and
+// get_candidate strip target_function; facts/pages queues empty). ticksToSeconds
+// is already fully readable in place (comment + names above); lease (expires
+// 1798548489) still blocks all new claims. Nothing actionable until the lease
+// lapses and the harness string-arg bug is fixed; OPEN ITEMS unchanged.
 
 // OPEN ITEMS (once function tools work):
 // - ticksToSeconds (0x801A6370): DONE — the in-file bias-below-union variant is
