@@ -112,9 +112,9 @@ extern "C" Unk131588 *fn_80131588(void *arg0, s32 arg1) {
     return r;
 }
 #pragma pop
-/* Return a value node's string (node +0x04), skipping the 6-byte '$' reference prefix when present. */ unsigned char* valueNodeGetString(void* node) {
-    /* Value-file lookup: return the string held at +0x04 of a value node; when it
-     * begins with a '$' reference marker, skip that 6-byte prefix. */
+/* Value-file lookup: return the string held at +0x04 of a value node; when it
+ * begins with a '$' reference marker, skip that 6-byte prefix. */
+unsigned char* valueNodeGetString(void* node) {
     unsigned char* nodeText = *(unsigned char**)((char*)node + 4);
     if ((int)*nodeText == 0x24) return nodeText + 6;
     return nodeText;
