@@ -174,6 +174,36 @@ typedef struct LayoutDesc {
     LayoutSourceRecord *head;  /* +0x04 first source record */
 } LayoutDesc;
 
+/* One 0x134-byte LAYT entry, the unit of a layout's item table (buildInlineLayout
+ * writes these, loadLayout byte-swaps them on disc, fn_802123B8 turns each into a
+ * widget). The list ends at an entry whose type is 0. */
+typedef struct LaytEntry {
+    int type;            /* +0x00 entry type: which widget to build */
+    int mode;            /* +0x04 mode / id, handed to the widget constructor */
+    int x;               /* +0x08 position, screen units */
+    int y;               /* +0x0c */
+    int unused10;        /* +0x10 */
+    int width;           /* +0x14 */
+    int height;          /* +0x18 */
+    float scale;         /* +0x1c */
+    char name[0x20];     /* +0x20 resource: "uifnt.gtx" for text, an image for art */
+    char text[0x40];     /* +0x40 string to draw ('|name' is a string-table reference) */
+    int arg80;           /* +0x80..+0xb0 per-type parameter words (see fn_802123B8) */
+    int arg84;
+    int arg88;
+    int arg8C;
+    int arg90;
+    int arg94;
+    int arg98;
+    int arg9C;           /* +0x9c colour for text entries, a tracking id for labels */
+    int argA0;
+    int argA4;
+    int argA8;
+    int argAC;
+    int argB0;
+    unsigned char tail[0x134 - 0xb4]; /* +0xb4..+0x133 */
+} LaytEntry;
+
 /**
  * Build the "autolyt"/"autoitem" LAYT layout for an inline '$'-tagged description,
  * used in place of loadLayout when the layout name is dollar tagged (isDollarTagged).
