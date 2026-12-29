@@ -1,7 +1,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern char sStaticDtorRecord55F798[4];
+extern char sStaticDtorRecord55F798[4]; /* static-dtor registration record (4 bytes) */
 extern float s_piQuarter;
 extern float sPiQuarterConst; /* .sdata2 float pi/4 = 0.785398 */
 extern void fn_8000D838(void *record);
