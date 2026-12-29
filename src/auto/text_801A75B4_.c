@@ -18,7 +18,13 @@ extern float inputPressThreshold;
 extern char lbl_8055A850;
 extern void *findInputBinding(const char *);
 extern int gControllerConfig[]; /* 4 controller configs of 0x64 bytes, reset by the caller's flag */
-typedef struct Rec_801A7A5C { float f[8]; unsigned char b[0x20]; int w[8]; unsigned char c; } Rec_801A7A5C;
+/* One controller's stored input state, 0x64 bytes with the tail padding: 8 floats,
+ * 0x20 bytes, 8 words and 1 flag byte.  This unit only copies these records around
+ * (the device snapshot fills them), so the field views stay raw.  Four of them per
+ * array means sCurrControllerRows + sPrevControllerRows form a 0x320-byte block,
+ * with the pointer copies directly behind it. */
+typedef struct ControllerInputState { float f[8]; unsigned char b[0x20]; int w[8]; unsigned char c; } ControllerInputState;
+typedef ControllerInputState Rec_801A7A5C;
 #define CB4_801A7A5C(n) dst->b[n] = src->b[n]; dst->b[n+1] = src->b[n+1]; dst->b[n+2] = src->b[n+2]; dst->b[n+3] = src->b[n+3];
 typedef struct Rec2_801A7A5C {
     float f0, f1, f2, f3, f4, f5, f6, f7;
