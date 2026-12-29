@@ -558,7 +558,13 @@ s32 fn_802168F0(void *arg0) {
     f32 sp[2];
     s32 sp8;
     void *prev;
-    f32 f29, f28, f31, f30, f2;
+    f32 f29;
+f32 __repair_phase_f29;
+    f32 f28;
+f32 __repair_phase_f28;
+    f32 f31;
+    f32 f30;
+    f32 f2;
     s32 flag;
     s32 gt;
     s32 old = sUiFrameState;
@@ -583,7 +589,7 @@ s32 fn_802168F0(void *arg0) {
     updateFrameDeltaTime();
     updateFrameDeltaTime();
     f2 = sp[0] > 0.01f ? sp[0] : 0.01f;
-    f29 = 1.0f / f2;
+    __repair_phase_f29 = 1.0f / f2;
     f28 = (f32)__fabs(sp[0]) <= s_floatEpsilon ? 1.0f : 0.0f;
     flag = 0;
     lbl_8055EF94 = f28;
@@ -606,7 +612,7 @@ s32 fn_802168F0(void *arg0) {
             while (isInputPending() != 0) readLatestKey();
         }
         runUiFrame();
-        f28 += f29 * getFrameDeltaTime();
+        f28 += __repair_phase_f29 * getFrameDeltaTime();
         lbl_8055EF94 = f28 < 1.0f ? f28 : 1.0f;
         if (getModeExitRequest() != 0) {
             sUiFadeResult = -1;
@@ -618,7 +624,7 @@ s32 fn_802168F0(void *arg0) {
     else setUiAnimeDirectionFlag();
     UiGroup_Notify(arg0, 0, sp, 0.0f);
     f2 = sp[1] > 0.01f ? sp[1] : 0.01f;
-    f28 = 1.0f / f2;
+    __repair_phase_f28 = 1.0f / f2;
     f29 = (f32)__fabs(sp[1]) <= s_floatEpsilon ? 0.0f : 1.0f;
     lbl_8055EF94 = f29;
     if (*(u8 *)&lbl_8055EF99 == 0) playUiSound(4);
@@ -638,7 +644,7 @@ s32 fn_802168F0(void *arg0) {
         updateAllUiGroups(1);
         renderUiFrame();
         if (0.0f == f29) break;
-        f29 -= f28 * getFrameDeltaTime();
+        f29 -= __repair_phase_f28 * getFrameDeltaTime();
         updateFrameDeltaTime();
     }
     renderThreeUiFrames();
