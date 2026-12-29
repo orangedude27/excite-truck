@@ -5991,10 +5991,10 @@ extern "C" void drawSolidBeam(void*, void*, s32, f32);
     origin = *((const VecWords *) (matrix + 9));
     for (; vertexIndex < *((s32 *) (((u8 *) shape) + 0xBC)); vertex += 4, vertexIndex++)
     {
-      f32 w = vertex[3];
-      scaled[0] = vertex[0] * w;
-      scaled[1] = vertex[1] * w;
-      scaled[2] = vertex[2] * w;
+      f32 vertexScale = vertex[3];
+      scaled[0] = vertex[0] * vertexScale;
+      scaled[1] = vertex[1] * vertexScale;
+      scaled[2] = vertex[2] * vertexScale;
       const f32 *mat = *((const f32 **) (((u8 *) shape) + 0xC));
       /* worldPoint == scaled is never true (distinct arrays); the two branches
          mirror the target's duplicated transform code and must both stay. */
