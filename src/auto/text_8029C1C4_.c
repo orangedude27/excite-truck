@@ -29,7 +29,7 @@ extern float waterZero;
 extern int shallowWaterAreas[];
 extern void fn_8029E8E0(float *, int);
 extern void DrawModelInstance(int);
-extern void fn_8029D644(void *);
+extern void WaterPool_DrawSurface(void *);
 extern float DrawList_distanceToCamera(void *);
 extern void getObjectBoundingSphere(void *, float *, float *);
 extern int isWaterPoolNearCamera(void *);
@@ -146,7 +146,7 @@ extern int isPointInViewVolumeNoStatus(void *);
     }
 
     if (bestObject != 0)
-        fn_8029D644(bestObject);
+        WaterPool_DrawSurface(bestObject);
 
     {
         int j;
@@ -993,8 +993,8 @@ extern void fn_8029DDB8(void *);
     fn_8029DDB8(pool);
 }
 #pragma pop
-void fn_8029D644(void *arg0);
-void fn_8029D644(void *arg0)
+void WaterPool_DrawSurface(void *arg0);
+void WaterPool_DrawSurface(void *arg0)
 {
 int __repair_literal;
 
