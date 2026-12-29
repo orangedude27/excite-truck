@@ -275,6 +275,10 @@ typedef struct {
     s32 w[5];
 } Struct804BFF80_Entry;
 
+/* The debug viewer's UI/input state, i.e. gDebugInputState: unk0[0] = button-held flag,
+ * unk0[1]/unk0[2] = cursor screen X/Y, unk0[3] = viewer button bits (bit 1: brush apply,
+ * bit 2: suppress the marker preview), str1/str2: 32-byte text buffers (str2[0] doubles as
+ * a busy/guard flag), unk54: space where action callbacks stash a copy of the state head. */
 typedef struct {
     s32 unk0[5];
     char str1[32];
