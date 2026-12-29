@@ -5,7 +5,7 @@
 
 extern s32 gSettingsDtorNode;
 extern s32 gSettingsSavedValues[];
-extern s32 lbl_8055F140;
+extern s32 gSettingsStateFlags;
 extern void fn_8000D838(void *);
 #pragma scheduling invalid_target
 #pragma opt_propagation off
@@ -22,7 +22,7 @@ void initSettingsState(void) {
     gSettingsSavedValues[2] = 0;
     gSettingsSavedValues[3] = 0;
     gSettingsSavedValues[4] = 0;
-    lbl_8055F140 = 0x7F000000;
+    gSettingsStateFlags = 0x7F000000;
 }
 #pragma opt_dead_assignments reset
 #pragma opt_propagation reset
