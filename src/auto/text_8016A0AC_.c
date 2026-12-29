@@ -65,7 +65,7 @@ extern char lbl_803304F8[];
 extern char lbl_80330654[];
 extern char lbl_8033062C[];
 extern char lbl_80330604[];
-extern char lbl_80330688[];
+extern char sRingCreatedLogMsg[];
 extern char lbl_80330540[];
 extern char lbl_80330578[];
 extern char lbl_803305A0[];
@@ -92,7 +92,7 @@ extern float PSVECDotProduct(float*, float*, float);
 extern void* destroyModelInstanceElement(void*, s32);
 extern char sRadiusScoreModeKey[];
 extern char sMechaSimpleArrayTypeName[];
-extern char lbl_80330688[];
+extern char sRingCreatedLogMsg[];
 extern char lbl_803306A0[];
 extern char lbl_803306B4[];
 typedef struct { f32 f[9]; s32 w[3]; } Blk8016A438;
@@ -513,7 +513,7 @@ extern "C" void buildModelEntryPool(void* alarm) {
             entry->handle = mrModelCreateFromPath(entry->name, 0, 0);
             entry->id = var24;
             entry->flag = 1;
-            Abend_Log(&lbl_80330688, var24, entry->name);
+            Abend_Log(&sRingCreatedLogMsg, var24, entry->name);
         }
         if (entry->flag == 0) {
             vc = &gModelEntryPool;
