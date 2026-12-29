@@ -1194,6 +1194,7 @@ extern "C" void *loadPathGroups(void *out, TPathDocument *document) {
     }
     return count;
 }
+#pragma dont_inline off
 
 #pragma push
 #pragma processor 750
