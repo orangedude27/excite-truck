@@ -286,43 +286,43 @@ void drDrawSurfLayout14(struct SurfDraw *surface) {
 
 /* Layout-19 drawer: rebuild positions by displacing each vertex along the two
  * cpuLightParams directions indexed at +0xC/+0xD with the u8 weights at +0xE/+0xF. */
-void drDrawSurfLayout19(void *surf) {
-    extern f32 cpuLightParams[];
-    extern s32 gxAllocDisplayListBuffer(s32);
-    register void *object = surf;
-    register volatile u8 *src = *(u8 **)((u8 *)object + 0x20);
-    register long count = *(s32 *)((u8 *)object + 0x1C);
-    register f32 *base = (f32 *)gxAllocDisplayListBuffer(count * 12);
-    s32 i;
-    if (!base) return;
+void drDrawSurfLayout19(struct SurfDraw *surface) {
+    register void *surfaceRaw = surface;
+    register u8 *src = (u8 *)surface->positions;
+    register s32 count = surface->vertexCount;
+    f32 *base = (f32 *)gxAllocDisplayListBuffer(count * 12);
+    s32 vertex;
+    if (base == 0) {
+        return;
+    }
     {
         register f32 *out = base;
-        for (i = 0; i < count; i++) {
-            u8 a, b, c, d;
+        for (vertex = 0; vertex < count; vertex++) {
+            u8 weightA, dirAIndex, dirBIndex, weightB;
             f32 weight2, weight1;
-            f32 *dir1, *dir2;
-            a = src[0xE];
-            b = src[0xC];
-            dir1 = (f32 *)((u8 *)cpuLightParams + b * 12);
-            c = src[0xD];
-            d = src[0xF];
-            weight1 = (1.0f / 255.0f) * (f32)a;
-            weight2 = (1.0f / 255.0f) * (f32)d;
-            out[0] = *(f32 *)((u8 *)src + 0x0) + dir1[0] * weight1;
-            out[1] = *(f32 *)((u8 *)src + 0x4) + dir1[1] * weight1;
-            out[2] = *(f32 *)((u8 *)src + 0x8) + dir1[2] * weight1;
+            f32 *dirA, *dirB;
+            weightA = src[0xE];
+            dirAIndex = src[0xC];
+            dirA = (f32 *)((u8 *)cpuLightParams + dirAIndex * 12);
+            dirBIndex = src[0xD];
+            weightB = src[0xF];
+            dirB = (f32 *)((u8 *)cpuLightParams + dirBIndex * 12);
+            weight1 = (1.0f / 255.0f) * (f32)weightA;
+            weight2 = (1.0f / 255.0f) * (f32)weightB;
+            out[0] = *(f32 *)((u8 *)src + 0x0) + dirA[0] * weight1;
+            out[1] = *(f32 *)((u8 *)src + 0x4) + dirA[1] * weight1;
+            out[2] = *(f32 *)((u8 *)src + 0x8) + dirA[2] * weight1;
             src += 0x10;
-            out[0] += dir2[0] * weight2;
-            dir2 = (f32 *)((u8 *)cpuLightParams + c * 12);
-            out[1] += dir2[1] * weight2;
-            out[2] += dir2[2] * weight2;
+            out[0] += dirB[0] * weight2;
+            out[1] += dirB[1] * weight2;
+            out[2] += dirB[2] * weight2;
             out += 3;
         }
     }
-    GXSetArray(9, base, 12);
-    GXSetArray(0xB, *(void **)((u8 *)object + 0x24), 2);
-    GXSetArray(0xD, *(void **)((u8 *)object + 0x28), 4);
-    GXCallDisplayList(*(void **)((u8 *)object + 0x30), *(u32 *)((u8 *)object + 0x2C));
+    GXSetArray(GX_VA_POS, base, 12);
+    GXSetArray(GX_VA_CLR0, surface->normals, 2);
+    GXSetArray(GX_VA_TEX0, surface->colors, 4);
+    GXCallDisplayList(surface->displayList, surface->listSize);
 }
 #pragma opt_unroll_loops off
 /* Layout-26 (0x1A) surface drawer (drDrawSurfByLayout case 16): build a fresh position array by
