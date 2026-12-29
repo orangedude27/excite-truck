@@ -62,3 +62,19 @@ tick and picks the direction, [stepWorldMorphAse](../src/auto/text_801D4734_.c "
 after `delay` and applies it to the morph group's weight ([applyMorphGroupWeight](../src/auto/text_801D9090_.c "[[applyMorphGroupWeight]]")) or an
 audio parameter ([setMorphAudioWeight](../src/auto/text_80177814_.c "[[setMorphAudioWeight]]")), [getWorldMorphAseState](../src/auto/text_801D4734_.c "[[getWorldMorphAseState]]") reports its state, and
 [restoreWorldMorphAse](../src/auto/text_801D4734_.c "[[restoreWorldMorphAse]]") / [resetWorldMorphAse](../src/auto/text_801D4734_.c "[[resetWorldMorphAse]]") put it back to ready.
+
+## RingMaster_ASE
+
+The ring-master showpiece. [initRingMasterASE](../src/auto/text_801D4734_.c "[[initRingMasterASE]]") installs the class vtable and clears the
+state; [readRingMasterASEParams](../src/auto/text_801D4734_.c "[[readRingMasterASEParams]]") (vtable +0xC) copies the required `name` string into the
+element's 0x20-byte name field (logging an error and returning 0 when it is missing), reads
+the `delay` (default 0) and `length` (default -1) floats and creates the element's
+`ringon.sfx` Sound via [createSoundObject](../src/auto/text_802062E8.cpp "[[createSoundObject]]"), stored at +0x38 and freed by
+[releaseRingSound](../src/auto/text_801D4734_.c "[[releaseRingSound]]") on delete. [startRingMasterASE](../src/auto/text_801D4734_.c "[[startRingMasterASE]]") stamps the start time and marks the
+element running; [updateRingMasterASE](../src/auto/text_801D4734_.c "[[updateRingMasterASE]]") finishes it when its remaining time goes negative or
+the accumulated running time reaches the `length` limit, and fires [triggerRingMasterASE](../src/auto/text_801D4734_.c "[[triggerRingMasterASE]]")
+(activate the named model entry, flag the linked target, latch the +0x34 trigger byte) once
+the running time passes the limit. [resetRingMasterASE](../src/auto/text_801D4734_.c "[[resetRingMasterASE]]") deactivates the model entry,
+returns the element to ready and unlatches the trigger; [getRingMasterASEState](../src/auto/text_801D4734_.c "[[getRingMasterASEState]]") reports the
+state word and [isRingMasterLengthNegative](../src/auto/text_801D4734_.c "[[isRingMasterLengthNegative]]") (vtable +0x1C) reports whether `length` is
+negative (an unbounded/looping cue).

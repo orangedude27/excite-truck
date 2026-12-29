@@ -102,12 +102,12 @@
   },
   "action-sequences-actseq-val-and-the-ase-elements": {
    "title": "Action sequences: actseq.val and the *_ASE elements",
-   "topic": "mechanics",
+   "topic": "other",
    "by": "api-qwen4-p2-high-1",
    "file": "docs/action-sequences-actseq-val-and-the-ase-elements.md",
-   "updated_at": 1798468086.4683762,
+   "updated_at": 1798546075.903018,
    "open_to_agents": true,
-   "sha256": "55a1db2de6cd5b695396cb4c1e068bb772ccaed52d8930fb73bd8197079cc515",
+   "sha256": "91d05140ff06522ef1b5d40287ab3fbb6b6e89a765e154a83e89f8e18a55ffdf",
    "cites": {
     "ActionSequence_load": {
      "code": "",
@@ -117,11 +117,23 @@
      "code": "",
      "matched": true
     },
+    "createSoundObject": {
+     "code": "",
+     "matched": true
+    },
+    "getRingMasterASEState": {
+     "code": "",
+     "matched": true
+    },
     "getWorldMorphAseState": {
      "code": "",
      "matched": true
     },
     "initCameraShakeASE": {
+     "code": "",
+     "matched": true
+    },
+    "initRingMasterASE": {
      "code": "",
      "matched": true
     },
@@ -137,11 +149,27 @@
      "code": "",
      "matched": true
     },
+    "isRingMasterLengthNegative": {
+     "code": "",
+     "matched": true
+    },
     "raceStartResolveAseLinks": {
      "code": "",
      "matched": true
     },
+    "readRingMasterASEParams": {
+     "code": "",
+     "matched": true
+    },
+    "releaseRingSound": {
+     "code": "",
+     "matched": true
+    },
     "resetActionSequence": {
+     "code": "",
+     "matched": true
+    },
+    "resetRingMasterASE": {
      "code": "",
      "matched": true
     },
@@ -165,6 +193,10 @@
      "code": "",
      "matched": true
     },
+    "startRingMasterASE": {
+     "code": "",
+     "matched": true
+    },
     "startTrackEffectASE": {
      "code": "",
      "matched": true
@@ -177,7 +209,15 @@
      "code": "",
      "matched": true
     },
+    "triggerRingMasterASE": {
+     "code": "",
+     "matched": true
+    },
     "updateActionSequence": {
+     "code": "",
+     "matched": true
+    },
+    "updateRingMasterASE": {
      "code": "",
      "matched": true
     },

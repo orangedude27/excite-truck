@@ -6,7 +6,6 @@ Written in decompdecomp from the decompiled code. Written pages can be edited he
 
 - [2D icon panels (art panels): the 0x28-byte style record, screen mapping, mode-2 draw list](2d-icon-panels-art-panels-the-0x28-byte-style-record-screen.md)
 - [Achievement banner display](achievement-banner-display.md)
-- [Action sequences: actseq.val and the \*\_ASE elements](action-sequences-actseq-val-and-the-ase-elements.md)
 - [AXFX exponential reverb (REVERBHI\_EXP)](axfx-exponential-reverb-reverbhi-exp.md)
 - [Ball bodies: allocation, spawn, follow modes, stepping and destruction](ball-bodies-allocation-spawn-follow-modes-stepping-and-destr.md)
 - [Boat Models on the Stage](boat-models-on-the-stage.md)
@@ -92,6 +91,7 @@ Written in decompdecomp from the decompiled code. Written pages can be edited he
 
 ## Everything else
 
+- [Action sequences: actseq.val and the \*\_ASE elements](action-sequences-actseq-val-and-the-ase-elements.md)
 - [AI driver control](ai-driver-control.md)
 - [Awards result panel: the stat handler's results screen, record rows and reveal animation](awards-result-panel-the-stat-handler-s-results-screen-record.md)
 - [CPU error handlers: \_\_OSErrorTable, FPU-exception enable and the unhandled-exception dump](cpu-error-handlers-oserrortable-fpu-exception-enable-and-the.md)
