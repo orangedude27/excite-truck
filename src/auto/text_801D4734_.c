@@ -96,9 +96,12 @@ extern void *getDeitySlot(int);
 extern int getDeitySlotCount(void);
   extern char gCameraShakeASEVtable[];
 extern char soundEffectASEVtable[];
-/* The delete entry point: MemFreeRing(object, 3), i.e. MemFree on the object's
- * heap.  The destructor helpers below call it with no argument because the
- * object is already in the argument register where they branch out to it. */
+/* The game's C++ operator delete: hands the object to MemFreeRing(object, 3), which
+ * picks the ring heap that owns the address and frees the block.  Its name cannot be
+ * renamed project-wide (250+ units reference it), so units alias it locally under
+ * whatever name reads best.  Declared as int(void) because most call sites either
+ * tail-call it with the pointer already in r3 or reach it through an explicit cast,
+ * e.g. ((int (*)(void *))fn_80128668)(object). */
 extern int fn_80128668(void);
 extern void freeRingAllocBlock(int);
 /* The header every *_ASE action-sequence element shares: the type/vtable table its
