@@ -278,7 +278,7 @@ void fn_800328F0(void *arg0) {
                              AX_SYNC_MIXER_CYCLES;
                 }
                 if (__AXMaxDspCycles > cycles) {
-                    __AXUpdatePB(vpb);
+                    fn_800328F0(vpb);
                 } else {
                     AXPB *pb = &__AXPBs[vpb->index];
                     if (pb->state == AX_VOICE_RUN) {
@@ -366,6 +366,7 @@ extern unsigned int __mulhwu(unsigned int, unsigned int);
 void fn_800331A0(void)
 {
   unsigned int i;
+  int j;
   s32 *p;
   s32 ctr;
   unsigned int hw = *((unsigned int *) 0x800000F8);
@@ -395,10 +396,10 @@ void fn_800331A0(void)
   }
   for (i = 0; i < 0x40; i++)
   {
-    unsigned char *vpb = (0, lbl_8036D460 + (i * 0x258));
-    unsigned char *buf = (i * 0x120) + lbl_80363C60;
+    unsigned char *buf = lbl_80363C60 + (i * 0x120);
     unsigned char *b2 = lbl_8036C460 + (i * 0x40);
     unsigned char *b3 = lbl_80368460 + (i * 0x100);
+    unsigned char *vpb = lbl_8036D460 + (i * 0x258);
     *((unsigned int *) (vpb + 0x18)) = i;
     *((void **) (vpb + 0x134)) = b2;
     *((short *) (vpb + 0x148)) = 0;
@@ -446,7 +447,7 @@ void fn_800331A0(void)
     *((unsigned short *) (buf + 0x58)) = ((unsigned int) b3) >> 16;
     *((unsigned short *) (buf + 0x5A)) = (unsigned int) b3;
     *((int *) (vpb + 0xC)) = 1;
-    TRKReadBuffer();
+    ((void (*)(void *))TRKReadBuffer)(vpb);
   }
 
   DCFlushRange(lbl_80363C60, 0x4800);
