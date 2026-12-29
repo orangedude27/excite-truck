@@ -528,7 +528,7 @@ void initUiModule(void) {
     extern s32 gMultiRowArtName;    /* "centerrows2.art": rows for 2+ drivers */
     extern s32 gSingleRowArtName;    /* "center_rows.art": row for a single driver */
     extern f32 gCenterItemMaxWidth;    /* maximum width of a centred HUD text */
-    extern f32 sRowHeightThirteen, sRowHeightTwentyThree, sCenterItemMaxWidthNarrow, lbl_805602F4; /* 13.0f, 23.0f, 128.0f, 240.0f */
+    extern f32 sRowHeightThirteen, sRowHeightTwentyThree, sCenterItemMaxWidthNarrow, sCenterItemMaxWidthWide; /* 13.0f, 23.0f, 128.0f, 240.0f */
     s32 driverCount;
     u32 artName;
     u32 soloArtName;
@@ -603,7 +603,7 @@ void initUiModule(void) {
     if (driverCount > 2) {
         gCenterItemMaxWidth = sCenterItemMaxWidthNarrow; /* 128.0f: centred text must fit beside 3+ rows */
     } else {
-        gCenterItemMaxWidth = lbl_805602F4; /* 240.0f */
+        gCenterItemMaxWidth = sCenterItemMaxWidthWide; /* 240.0f */
     }
     if (driverCount == 1) {
         gGlyphIndexTable[1] = 0; /* glyph row for the single padded row */
@@ -1028,7 +1028,7 @@ void drawEventMessage(s32 x, s32 y, s32 textId) {
 #define msgBoxPadX        lbl_80560310  /* 14.0f: extra width added around the text */
 #define msgBoxPadY        lbl_8056031C  /* 6.0f: extra height added around the text */
 #define screenRightEdge   lbl_80560320  /* 320.0f */
-#define screenBottomEdge  lbl_805602F4  /* 240.0f */
+#define screenBottomEdge  sCenterItemMaxWidthWide  /* 240.0f */
 #define centerScale       gFloatHalf  /* 0.5f */
 #define uiTextScaleMetric gUiTextScaleDivisor
 #define percentSFormat    sPercentSFormatString  /* "%s" */
@@ -1889,7 +1889,7 @@ void resetMessageState(void) {
 extern void computeLayoutRegionInsets(s32 *, s32 *, s32 *, s32 *);
 extern s32 sLayoutPlayerCount;
 extern s8 sSplitLayoutReady;
-extern f32 gFloatZero, lbl_80560290, lbl_805602F4, lbl_805602FC;
+extern f32 gFloatZero, lbl_80560290, sCenterItemMaxWidthWide, lbl_805602FC;
 extern f32 lbl_80560320, lbl_80560324, lbl_80560328, lbl_8056032C;
 extern f32 lbl_80560330, lbl_80560334, lbl_80560338, lbl_8056033C;
 extern f32 lbl_80560340, lbl_80560344;
