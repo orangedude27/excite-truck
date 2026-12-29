@@ -2920,8 +2920,12 @@ void wudRegisterDevice(void) {
     u8 devState;
     struct WudDscp hidDesc;
     f64 argData;
+    /* devInfo+0x40 holds the 6-byte BD_ADDR (see WUDiGetDevInfo's WUDDevInfoView);
+       devInfo[0x57]/[0x58] are the HID class/subclass, +0x5E the vendor/product id. */
     addStatus = BTA_DmAddDevice(devInfo + 0x40, devInfo + 0x46, 0, 0);
     debugPrint(s_wudRegFmt1, addStatus);
+    /* s_wudRegCntName is the "CNT" accessory name prefix; such devices get the
+       HID descriptor list s_wudRegHidDesc (0xD9 bytes) attached as BTA_HhAddDev data. */
     if (memcmp(devInfo, s_wudRegCntName, 0x10) == 0) {
         hidDesc.dl_len = 0xD9;
         hidDesc.dsc_list = s_wudRegHidDesc;
@@ -2930,11 +2934,11 @@ void wudRegisterDevice(void) {
         BTA_HhAddDev(devInfo + 0x40, *(u16 *)(devInfo + 0x5E), devInfo[0x57], devInfo[0x58], &argData);
     }
     interruptsWereOn = OSDisableInterrupts();
-    devState = devInfo[0x5B];
+    devState = devInfo[0x5B];   /* 0 = standard pairing (wudRemoveDevice mirrors this) */
     if (devState == 0 || devState == 4 || devState == 2 || devState == 5) {
-        control[0x12]++;
+        control[0x12]++;        /* standard-pairing device count */
     } else {
-        control[0x13]++;
+        control[0x13]++;        /* simple-pairing device count */
     }
     OSRestoreInterrupts(interruptsWereOn);
 }
