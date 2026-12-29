@@ -53,7 +53,7 @@ extern f32 pitchCosScaleQuarter;
 extern f32 floatOneConst;
 extern f32 sCameraScaleType6;
 extern f32 sCameraScaleTypeDefault;
-extern f32 lbl_80563E50;
+extern f32 floatHalfConst;
 extern f32 lbl_80563E54;
 extern f32 lbl_80563E58;
 extern f32 sCurrentGameTime;
@@ -234,7 +234,7 @@ f32 getCameraPitchForMode(s32 cameraMode, void *context, f32 speedValue) {
 f32 adjustCameraPitchForSplitScreen(f32 angle) {
     f32 pitch;
     if (getActiveRacerCount() > 1) {
-        pitch = lbl_80563E58 * (f32)atan(lbl_80563E54 * (f32)__ieee754_tan(angle * lbl_80563E50));
+        pitch = lbl_80563E58 * (f32)atan(lbl_80563E54 * (f32)__ieee754_tan(angle * floatHalfConst));
     } else {
         pitch = angle;
     }
@@ -297,7 +297,7 @@ extern "C" f32 selectCameraPitch(void *__restrict camera) {
         elevationAllowed = 0;
     }
     if (elevationAllowed != 0) {
-        int aboveHalf = *(f32 *)(attachedObj + 0x25E0) > lbl_80563E50;
+        int aboveHalf = *(f32 *)(attachedObj + 0x25E0) > floatHalfConst;
         if (aboveHalf != 0) {
             elevated = 1;
         }
@@ -383,7 +383,7 @@ void fn_8026ED64(s32 *arg0, Vec *arg1, Vec *arg2, f32 farg0) {
         a = lbl_80563E70 * curve2; b = lbl_80563E74 * curve2;
         a *= curve2; b *= curve2; a *= curve2; curve2 = a - b;
     }
-    blend = lbl_80563E6C - lbl_80563E50 * curve2;
+    blend = lbl_80563E6C - floatHalfConst * curve2;
     arg1->x = arg2->x + delta.x * blend;
     arg1->y = arg2->y + delta.y * blend;
     arg1->z = arg2->z + delta.z * blend;
@@ -751,7 +751,7 @@ f32 temp;
         sp18.z = floatZeroConst;
         fn_8026E870((Vec *)((char *)arg2 + 0x7C), &sp48, arg2, &sp18);
     }
-    f27 = is_seven ? lbl_80563EDC : lbl_80563E50;
+    f27 = is_seven ? lbl_80563EDC : floatHalfConst;
     *(f32 *)((char *)arg2 + 0x190) = sCurrentGameTime;
     f28 = *(f32 *)((char *)arg2 + 0x80);
     if (fn_801EA03C(*(char **)((char *)arg2 + 0x140) + 0x6C, (Vec *)((char *)arg2 + 0x7C)) == 0) {
