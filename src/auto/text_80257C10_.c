@@ -4,7 +4,7 @@
 extern void runDescriptorUiFlow();
 extern int getCarSetupTweakMatrix(void);
 extern int lbl_802FA5F8[5];
-extern int lbl_80498E50[5];
+extern int sModuleStateBlock_80498E50[5];
 extern char lbl_80344D5C[];
 extern char lbl_80344D68[];
 extern char sEmptyItemLabel[];
@@ -153,11 +153,11 @@ void fn_80257C10(int arg0) {
     work[121] = zero;
     work[122] = -2;
     work[123] = 0xD;
-    work[124] = lbl_80498E50[0];
-    work[125] = lbl_80498E50[1];
-    work[126] = lbl_80498E50[2];
-    work[127] = lbl_80498E50[3];
-    work[128] = lbl_80498E50[4];
+    work[124] = sModuleStateBlock_80498E50[0];
+    work[125] = sModuleStateBlock_80498E50[1];
+    work[126] = sModuleStateBlock_80498E50[2];
+    work[127] = sModuleStateBlock_80498E50[3];
+    work[128] = sModuleStateBlock_80498E50[4];
     table = (int *)((char *)&lbl_802FA5F8 - 4);
     work[19] = *++table;
     work[20] = (int)&work[24];
