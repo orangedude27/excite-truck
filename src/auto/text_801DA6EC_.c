@@ -58,7 +58,7 @@ extern char *catalogEntryName(int, int);
 extern float sampleBaseGroundHeight(int, int, int);
 extern int attachObjectToNamedEmitters(unsigned char *, int);
 extern char sPathNodeHeapTag;
-extern char lbl_8055ADA8;
+extern char sLoopMarker;
 extern float lbl_80562B50;
 #pragma push
 #pragma scheduling invalid_target
@@ -115,7 +115,7 @@ copied:
         text = catalogEntryName(*(int *)(record + 0x28), i++);
         if (text == 0)
             break;
-        if (strstr(text, &lbl_8055ADA8) != 0) {
+        if (strstr(text, &sLoopMarker) != 0) {
             record[0x19] = 1;
             break;
         }
