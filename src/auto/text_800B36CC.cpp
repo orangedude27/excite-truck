@@ -1871,27 +1871,32 @@ __repair_addr = (char *)((u8 *)arg0 + 0xC);
     return 0;
 }
 
-extern "C" s32 fipdmOffsetToDiskSector(void *arg0, s32 arg1, u32 arg2) {
-    u16 value;
-    getDeviceGeometry(*(void **)((u8 *)arg0 + 4), &value);
-    if (arg2 == value)
-        return arg1 + M2C_FIELD(arg0, u32 *, 0xC);
-    u32 shiftUp = (value >> 9) & 0x7F;
-    u32 result = M2C_FIELD(arg0, u32 *, 0xC);
-    if (shiftUp == 2)
-        result <<= 1;
-    else if (shiftUp == 4)
-        result <<= 2;
-    else if (shiftUp == 8)
-        result <<= 3;
-    u32 shiftDown = (arg2 >> 9) & 0x7F;
-    if (shiftDown == 2)
-        result >>= 1;
-    else if (shiftDown == 4)
-        result >>= 2;
-    else if (shiftDown == 8)
-        result >>= 3;
-    return arg1 + result;
+/* Convert a file offset to a disk sector index on an FIPDM device object: returns the
+ * offset plus the object's start sector (field 0xC).  When the file's sector size
+ * differs from the device-geometry sector size word (device record +0x20), the start
+ * sector is first rescaled by the ratio of the two size encodings (bits 9-15: 2/4/8
+ * encode x2/x4/x8); matching sizes skip the rescale. */
+extern "C" s32 fipdmOffsetToDiskSector(void *device, s32 offset, u32 sectorSize) {
+    u16 geometry;
+    getDeviceGeometry(*(void **)((u8 *)device + 4), &geometry);
+    if (sectorSize == geometry)
+        return offset + M2C_FIELD(device, u32 *, 0xC);
+    u32 diskSector = M2C_FIELD(device, u32 *, 0xC);
+    u32 geometryShift = (geometry >> 9) & 0x7F;
+    if (geometryShift == 2)
+        diskSector <<= 1;
+    else if (geometryShift == 4)
+        diskSector <<= 2;
+    else if (geometryShift == 8)
+        diskSector <<= 3;
+    u32 fileShift = (sectorSize >> 9) & 0x7F;
+    if (fileShift == 2)
+        diskSector >>= 1;
+    else if (fileShift == 4)
+        diskSector >>= 2;
+    else if (fileShift == 8)
+        diskSector >>= 3;
+    return offset + diskSector;
 }
 
 #pragma push
