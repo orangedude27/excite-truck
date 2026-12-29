@@ -496,7 +496,7 @@ copied:
         void **items;
         int count;
     };
-    extern char lbl_8055AC80;
+    extern char sAseNameKey;
     extern char lbl_8055AC88;
     extern void *createASEElement(void *);
     extern void Abend_Log(const char *, const char *);
@@ -509,11 +509,11 @@ copied:
     char *src;
     int remaining;
     char *dst;
-    if (obj->has(&lbl_8055AC80) == 0x0) {
+    if (obj->has(&sAseNameKey) == 0x0) {
         ((void (*)(const char *, ...))Abend_Log)(base + 0x44);
         return 0;
     }
-    src = obj->get(&lbl_8055AC80);
+    src = obj->get(&sAseNameKey);
     dst = out->name;
     remaining = 0x14;
     goto copy_body;
@@ -2371,7 +2371,7 @@ extern "C" int readRingMasterASEParams(void *arg0, void *arg1) {
     };
     extern char sRingMasterNameMissingMsg[];
     extern char sRingOnSfxName[];
-    extern char lbl_8055AC80;
+    extern char sAseNameKey;
     extern char sLengthKey;
     extern char sDelayKey;
     extern int createSoundObject(char *, int);
@@ -2383,11 +2383,11 @@ extern "C" int readRingMasterASEParams(void *arg0, void *arg1) {
     float second;
 
     obj = (Dummy *)arg1;
-    if (obj->check(&lbl_8055AC80) == 0) {
+    if (obj->check(&sAseNameKey) == 0) {
         Abend_Log(sRingMasterNameMissingMsg);
         return 0;
     }
-    src = obj->get(&lbl_8055AC80);
+    src = obj->get(&sAseNameKey);
     dst = (char *)arg0 + 8;
     remaining = 0x1E;
     goto copy_body;
