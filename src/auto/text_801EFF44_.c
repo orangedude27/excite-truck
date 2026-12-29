@@ -3,11 +3,11 @@
 
 extern char sDtorRecord_8055EBD8[4];
 extern void fn_8000D838(void *queue);
-void registerStaticDtorRecord55EBD8(void) {
+void registerDtorRecord_801EFF44(void) {
     /* Static initializer: register this unit's tagged global object sDtorRecord_8055EBD8 on the runtime's static-destructor list. */
     fn_8000D838(sDtorRecord_8055EBD8);
 }
 
 #pragma force_active on
-__declspec(section ".ctors") void (* const _ctor_fn_801EFF44_0)(void) = registerStaticDtorRecord55EBD8;
+__declspec(section ".ctors") void (* const _ctor_fn_801EFF44_0)(void) = registerDtorRecord_801EFF44;
 #pragma force_active reset
