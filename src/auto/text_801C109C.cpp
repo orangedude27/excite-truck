@@ -843,6 +843,7 @@ check:
 }
 #pragma scheduling on
 extern float lbl_80562930;
+#define WAVE_PUSH_SCALE 0.0110011f   /* wave strength -> per-point accumulator kick */
 extern "C" void updateFenceRopeSim(void *sim, float *outPoints, int *outCount, const Vec3 *anchorA, const Vec3 *anchorB, const Vec3 *push) {
     // sim: +0x14 point count, +0x24 positions, +0x2C per-point accumulators.
     // Stores the two anchors at +0x58/+0x64, adds push*0.0110011 to every
