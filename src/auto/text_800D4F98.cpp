@@ -4943,33 +4943,33 @@ extern "C" const char lbl_8031F1A8[];
 extern "C" s32 findArcFileByName(ARCHandle *handle, const char *name) {
     ARCDir dir;
     ARCDirEntry entry;
-    s32 result = -1;
-    register const char *n = name;
-    register ARCHandle *h = handle;
-    ARCHandle *h2;
+    s32 foundEntry = -1;
+    register const char *searchName = name;
+    register ARCHandle *arc = handle;
+    ARCHandle *subArc;
 
-    if (!ARCOpenDir(h, sArcCurrentDir, &dir))
+    if (!ARCOpenDir(arc, sArcCurrentDir, &dir))
         Panic__Q26nw4hbm2dbFPCciPCce(sArcResourceAccessorFile, 0x30, sArcResourceAssertMsg);
 
-    h2 = h;
+    subArc = arc;
 
     while (ARCReadDir(&dir, &entry)) {
         if (entry.isDir) {
-            if (!ARCChangeDir(h2, entry.name))
+            if (!ARCChangeDir(subArc, entry.name))
                 Panic__Q26nw4hbm2dbFPCciPCce(sArcResourceAccessorFile, 0x39, sArcResourceAssertMsg);
-            result = findArcFileByName(h2, n);
-            if (!ARCChangeDir(h2, sArcParentDir))
+            foundEntry = findArcFileByName(subArc, searchName);
+            if (!ARCChangeDir(subArc, sArcParentDir))
                 Panic__Q26nw4hbm2dbFPCciPCce(sArcResourceAccessorFile, 0x3C, sArcResourceAssertMsg);
-            if (result == -1) continue;
+            if (foundEntry == -1) continue;
             break;
-        } else if (stricmp(n, entry.name) == 0) {
-            result = entry.entryNum;
+        } else if (stricmp(searchName, entry.name) == 0) {
+            foundEntry = entry.entryNum;
             break;
         }
     }
     if (!arcCloseDir(&dir))
         Panic__Q26nw4hbm2dbFPCciPCce(sArcResourceAccessorFile, 0x4D, sArcResourceAssertMsg);
-    return result;
+    return foundEntry;
 }
 #pragma pop
 /* Resolves a file in an ARC directory/subdirectory and returns its in-memory address, optionally writing its length to outSize; returns 0 if the file is not found. */ extern "C" s32 getArcFileAddress(long arcHandle, long dirPath, long subDirFourCC, long fileName, long outSize, long unused) {
