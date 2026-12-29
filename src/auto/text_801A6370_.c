@@ -22,16 +22,14 @@
 // follow-ups, all blocked on the harness bug.
 
 // OPEN ITEMS (once function tools work):
-// - ticksToSeconds (0x801A6370): DONE — the in-file bias-below-union variant is
-//   a VERIFIED byte-identical match (edit_file guard re-verified). Claim
-//   the ticksToSeconds claim (e11fd7da0762bd74d5f12887, expires 1798550867; bug re-confirmed
-//   this session: get_function/release_function strip target_function) is still open; release_function is broken, so
-//   let the lease expire (it blocks claim_readable until then). LEASE RENEWED AGAIN by a stray claim_function(count=1)
-//   call (2026-06-27): expires_at is now 1798551647, token unchanged; do NOT call claim_function while held.
-//   NOTE: list_functions shows ticksToSeconds status open / best 482, conflicting with the "VERIFIED byte-identical"
-//   claim above — re-check with get_candidate before trusting either. The old
-//   89-point scheduler-order residual is gone; do NOT touch the bias
-//   placement or the extern intToDoubleMagic form again (matching notes in
+// - ticksToSeconds (0x801A6370): NOT matched — the judge (list_functions / file_status)
+//   shows status open, best score 482, 0 remaining local repairs. The earlier "VERIFIED
+//   byte-identical" note was wrong (an edit_file guard pass is not a match verdict).
+//   Its claim lease (token e11fd7da0762bd74d5f12887, expires 1798551647) blocks
+//   claim_readable; release_function is broken (strips target_function), so let it expire.
+//   Next: get_candidate + get_assembly(focus=mismatch) to see the 482-point residual;
+//   the old 89-point scheduler-order residual is gone — do NOT touch the bias
+//   placement or the extern intToDoubleMagic form blindly (matching notes in
 //   the function's comment explain why each is load-bearing).
 // - getDriverSteeringValue (0x80181498), updateCatchupStatus (0x8013B950) and
 //   checkTruckWallContact (0x801A5C4C): source-readable via guarded edits,
