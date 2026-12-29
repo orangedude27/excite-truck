@@ -3,7 +3,7 @@
 
 __declspec(section ".sdata") extern char sStaticDtorRecord55F798[4];
 __declspec(section ".sdata") extern float s_piQuarter;
-__declspec(section ".sdata2") extern float sPiQuarterConst; /* .sdata2 float pi/4 = 0.785398 */
+__declspec(section ".sdata2") extern const float sPiQuarterConst; /* .sdata2 float pi/4 = 0.785398 */
 extern void fn_8000D838(void *record);
 #define registerStaticDtorRecord fn_8000D838 /* tag the record 0x31 and push it on gStaticDtorListHead */
 #pragma push
