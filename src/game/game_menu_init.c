@@ -492,10 +492,14 @@ extern "C" u32 getVirtualValue(GameVirtualObject* object, u32 argument, u32 fall
 }
 #pragma cplusplus reset
 /* Unit .ctors initializer, same shape as initRaceStateDefaults: chains this
-   unit's destructor record (sGameMenuDtorRecord) onto the global dtor list, stores
-   localeEntryId at sLocaleEntryTable[1], clears the sMenuSelectionBlock table header
-   (word 1 = 0x7B) and writes the 0xFFFF0000 / 0x7F000000 defaults into
-   lbl_8055D328 / lbl_8055D32C. */
+   unit's destructor record (sGameMenuDtorRecord) onto the global dtor list via
+   fn_8000D838, stores localeEntryId at sLocaleEntryTable[1], clears the
+   sMenuSelectionBlock header (word 1 = 0x7B; the 32-byte selection string
+   setSelectionString writes lives at +0x18) and writes the 0xFFFF0000 /
+   0x7F000000 defaults into lbl_8055D328 / lbl_8055D32C (no other C code
+   references those two words). Readability claim 47b477f0c965f7285ab0ebf4:
+   names/comments done via rename_symbol; the readable flag needs
+   make_readable/polish_function, still broken ("missing target_function"). */
 void initGameMenuDefaults(void) {
     fn_8000D838(&sGameMenuDtorRecord);
     *(u32 *)&lbl_8055D328 = 0xFFFF0000; sMenuSelectionBlock[1] = 0x7B; sMenuSelectionBlock[0] = 0; sLocaleEntryTable[1] = localeEntryId;
