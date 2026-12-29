@@ -774,6 +774,7 @@ extern const char lbl_803220F4[];
 extern const char lbl_803220D0[];
 #pragma push
 #pragma use_lmw_stmw off
+#pragma optimize_for_size on
 extern "C" void Shutdown__Q46nw4hbm3snd6detail9AxManagerFv(void *self)
 {
   char *base = (char *) self;
