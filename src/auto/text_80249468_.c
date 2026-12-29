@@ -21,7 +21,7 @@ extern void __register_global_object(void *, void *, void *);
 extern void safeDeleteObject7(void);
 extern unsigned char lbl_803438C0[];
 extern int sMenuFooterStateHandle;
-extern int lbl_8055F258;
+extern int sMenuFooterStateStatus;
 
 #pragma push
 #pragma scheduling 603
@@ -33,7 +33,7 @@ extern int lbl_8055F258;
     gMenuFooter[2] = 0;
     gMenuFooter[3] = 0;
     gMenuFooter[4] = 0;
-    lbl_8055F258 = 0x7F000000;
+    sMenuFooterStateStatus = 0x7F000000;
     sMenuFooterObj.f14 = 0;
     sMenuFooterObj.f18 = -1;
     sMenuFooterObj.f1c = 0;
