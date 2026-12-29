@@ -124,24 +124,25 @@ extern "C" int populateFlareTable(void *arg0, void *arg1, void *arg2) {
     register float result3;
     best = 0.0f;
     *(int *)((char *)base + 0x120) = 0;
-    while (*(int *)((char *)base + 0x120) < 8) {
-        query_object = manager->getQuery();
-        if (query_object == 0) break;
-        result1 = randFloatInRange(0, lbl_80564488, lbl_8056448C);
-        result2 = randFloatInRange(0, lbl_80564490, lbl_80564494);
-        result3 = randFloatInRange(0, lbl_80564498, lbl_80564494);
-        result2 = query_object->getFloat((char *)&lbl_8055C924, result2);
-        entry = (Entry *)((char *)base + *(int *)((char *)base + 0x120) * 0x24);
-        entry->x = 0.0f; entry->y = 0.0f; entry->z = 0.0f;
-        entry->id = RegisterTextureByName(query_object->getSetting((char *)&lbl_8055C930), 0);
-        entry->unk10 = 0; entry->flags = 0;
-        entry->color = ((int)(255.0f * result2) << 24) | 0x00FFFFFF;
-        entry->value1 = query_object->getFloat((char *)&lbl_8055C938, result1);
-        entry->value2 = query_object->getFloat((char *)&lbl_8055C940, result3);
-        best = (best > entry->value1) ? best : entry->value1;
-        int *count = (int *)((char *)base + 0x120);
-        *count = *count + 1;
-    }
+    goto check_count;
+loop:
+    query_object = manager->getQuery();
+    if (query_object == 0) goto finish;
+    result1 = randFloatInRange(0, lbl_80564488, lbl_8056448C);
+    result2 = randFloatInRange(0, lbl_80564490, lbl_80564494);
+    result3 = randFloatInRange(0, lbl_80564498, lbl_80564494);
+    result2 = query_object->getFloat((char *)&lbl_8055C924, result2);
+    entry = (Entry *)((char *)base + *(int *)((char *)base + 0x120) * 0x24);
+    entry->x = 0.0f; entry->y = 0.0f; entry->z = 0.0f;
+    entry->id = RegisterTextureByName(query_object->getSetting((char *)&lbl_8055C930), 0);
+    entry->unk10 = 0; entry->flags = 0;
+    entry->color = ((int)(255.0f * result2) << 24) | 0x00FFFFFF;
+    entry->value1 = query_object->getFloat((char *)&lbl_8055C938, result1);
+    entry->value2 = query_object->getFloat((char *)&lbl_8055C940, result3);
+    best = (best > entry->value1) ? best : entry->value1;
+    *(int *)((char *)base + 0x120) = *(int *)((char *)base + 0x120) + 1;
+check_count:
+    if (!(*(int *)((char *)base + 0x120) >= 8)) goto loop;
 finish:
     *(float *)((char *)base + 0x124) = manager->getFinal(lbl_80349140);
     *(float *)((char *)base + 0x128) = manager->getFinal(lbl_8034914C);
@@ -235,7 +236,9 @@ finish:
   }
       *((unsigned char *) (gSunFlareEffect + 0x14)) = isOnScreen;
   }
-#pragma scheduling on
+#pragma push
+#pragma processor 603
+#pragma scheduling 603
 #pragma opt_common_subs off
 void fn_80291B9C(void *arg0, float * __restrict arg1, float arg2) {
     float c = arg1[2];
@@ -268,11 +271,12 @@ void fn_80291B9C(void *arg0, float * __restrict arg1, float arg2) {
         }
     }
 }
+#pragma pop
 extern double fabs(double);
 extern double sin(double);
 extern double cos(double);
 extern double fmodThunk(double, double);
-extern void fn_802D3BB4(int, float *, float *, float *, unsigned int, float);
+extern void drawBillboardQuad(int, float *, float *, float *, unsigned int, float);
 extern int sScreenWidth;
 extern float lbl_80564494, lbl_805644A4, lbl_805644A8, lbl_805644AC;
 extern double lbl_805644B0;
@@ -333,7 +337,7 @@ void drawFlareQuad(void *arg0, int arg1) {
         b[2] = 0.0f;
     }
 
-    fn_802D3BB4(*(int *)(gSunFlareEffect + 0x10), (float *)&pos, a, b, color, ((float *)arg0)[7]);
+    drawBillboardQuad(*(int *)(gSunFlareEffect + 0x10), (float *)&pos, a, b, color, ((float *)arg0)[7]);
 }
 #pragma pop
 

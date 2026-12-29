@@ -3525,7 +3525,7 @@ typedef struct { FifoVec3 pos; unsigned int color; float u, v; } FifoVtx;
 extern void drawFifoTriangles(FifoVtx *, int, unsigned short *, int);
 #pragma push
 #pragma processor 750
-void fn_802D3BB4(float *arg0, float *arg1, float *arg2, float *arg3, unsigned int arg4, float scale, unsigned int arg_sp0)
+void drawBillboardQuad(float *arg0, float *arg1, float *arg2, float *arg3, unsigned int arg4, float scale, unsigned int arg_sp0)
 {
   float p0 = arg1[0];
   FifoVtx verts[4];
