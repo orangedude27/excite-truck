@@ -5,7 +5,7 @@
 #include <macros.h>
 
 extern void *sSoundOptionStateHandle;
-extern s32 lbl_8055F430;
+extern s32 sSoundOptionStateStatus;
 extern s32 sSoundOptionStateWords[];
 void fn_8000D838(void *);
 
@@ -17,7 +17,7 @@ void fn_8000D838(void *);
 void initSoundOptionState(void) {
 #define sInitNode   sSoundOptionStateHandle
 #define sStateBlock sSoundOptionStateWords
-#define sStateWord  lbl_8055F430
+#define sStateWord  sSoundOptionStateStatus
     s32 initValue;
     s32 *statePtr;
     fn_8000D838(&sInitNode);
