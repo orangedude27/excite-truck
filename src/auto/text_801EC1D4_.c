@@ -31,7 +31,7 @@ struct ConfigSection {
 extern long gCarEffectIdTable[]; /* up to 8 live vehicle render objects, by render slot */
 extern char sVehicleRenderVtable[];
 extern char lbl_8033A0B0[];
-__declspec(section ".sdata") extern char lbl_8055AFEC[];
+__declspec(section ".sdata") extern char sCarExtension[];
 __declspec(section ".sdata") extern char lbl_8055AFF4[];
 void initVehicleWheels(void *, void *);
 void loadResourceConfig(void *, void *, int, int);
@@ -389,7 +389,7 @@ void *constructVehicleRenderObject(char *a0, char *a1, char *a2)
   dst2 = sp48;
 
   n2 = 0x40;
-  src2 = lbl_8055AFEC;
+  src2 = sCarExtension;
   while ((*dst2) != 0)
   {
     n2--;
