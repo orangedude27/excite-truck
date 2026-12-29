@@ -5,7 +5,7 @@ extern void __register_global_object(void *, void *, void *);
 extern void __dt__Q36PSGame10SoundTable11CategoryMgrFv(void);
 extern unsigned char gCategoryMgrDtorLink[];
 extern unsigned char gCategoryMgr[];
-extern unsigned char lbl_8055E530;
+extern unsigned char sCategoryMgrDtorRecord;
 extern int lbl_8055E538;
 extern int lbl_8055E53C;
 extern void fn_8000D838(void *);
@@ -13,7 +13,7 @@ extern void __register_global_object(void *, void *, void *);
 extern void __dt__Q36PSGame10SoundTable11CategoryMgrFv(void);
 extern unsigned char gCategoryMgrDtorLink[];
 extern unsigned char gCategoryMgr[];
-extern unsigned char lbl_8055E530;
+extern unsigned char sCategoryMgrDtorRecord;
 extern int lbl_8055E538;
 extern int lbl_8055E53C;
 
@@ -23,7 +23,7 @@ extern int lbl_8055E53C;
  * singleton's storage pointer (self+0x10), capacity (0x80) and zeroed counts,
  * then chains its destructor on the global destructor chain. */
 void constructCategoryMgr(void) {
-    fn_8000D838(&lbl_8055E530);
+    fn_8000D838(&sCategoryMgrDtorRecord);
     lbl_8055E538 = 0xFFFF0000;
     lbl_8055E53C = 0xFFFF0000;
     *(int *)(gCategoryMgr + 4) = 0x80;
