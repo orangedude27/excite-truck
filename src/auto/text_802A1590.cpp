@@ -41,16 +41,34 @@ static inline void mulMat33_802A2434(f32 *dst, const f32 *left, const f32 *right
 extern "C" void createMudTrailEffect(void *arg0, s32 arg1);
 static inline void MtxMultVecLocal(const unsigned char *m, const f32 *src, f32 *dst) {
     if (src == dst) {
-        f32 t0 = src[2] * *(f32 *)(m + 0x18) + (src[0] * *(f32 *)m + src[1] * *(f32 *)(m + 0xC));
-        f32 t1 = src[2] * *(f32 *)(m + 0x1C) + (src[0] * *(f32 *)(m + 4) + src[1] * *(f32 *)(m + 0x10));
-        f32 t2 = src[2] * *(f32 *)(m + 0x20) + (src[0] * *(f32 *)(m + 8) + src[1] * *(f32 *)(m + 0x14));
+        f32 m10 = *(f32 *)(m + 0xC);
+        f32 m00 = *(f32 *)m;
+        f32 m11 = *(f32 *)(m + 0x10);
+        f32 m01 = *(f32 *)(m + 4);
+        f32 m12 = *(f32 *)(m + 0x14);
+        f32 m02 = *(f32 *)(m + 8);
+        f32 m20 = *(f32 *)(m + 0x18);
+        f32 m21 = *(f32 *)(m + 0x1C);
+        f32 m22 = *(f32 *)(m + 0x20);
+        f32 t0 = src[2] * m20 + (src[0] * m00 + src[1] * m10);
+        f32 t1 = src[2] * m21 + (src[0] * m01 + src[1] * m11);
+        f32 t2 = src[2] * m22 + (src[0] * m02 + src[1] * m12);
         dst[0] = t0;
         dst[1] = t1;
         dst[2] = t2;
     } else {
-        dst[0] = src[2] * *(f32 *)(m + 0x18) + (src[0] * *(f32 *)m + src[1] * *(f32 *)(m + 0xC));
-        dst[1] = src[2] * *(f32 *)(m + 0x1C) + (src[0] * *(f32 *)(m + 4) + src[1] * *(f32 *)(m + 0x10));
-        dst[2] = src[2] * *(f32 *)(m + 0x20) + (src[0] * *(f32 *)(m + 8) + src[1] * *(f32 *)(m + 0x14));
+        f32 m10 = *(f32 *)(m + 0xC);
+        f32 m00 = *(f32 *)m;
+        f32 m20 = *(f32 *)(m + 0x18);
+        dst[0] = src[2] * m20 + (src[0] * m00 + src[1] * m10);
+        f32 m11 = *(f32 *)(m + 0x10);
+        f32 m01 = *(f32 *)(m + 4);
+        f32 m21 = *(f32 *)(m + 0x1C);
+        dst[1] = src[2] * m21 + (src[0] * m01 + src[1] * m11);
+        f32 m12 = *(f32 *)(m + 0x14);
+        f32 m02 = *(f32 *)(m + 8);
+        f32 m22 = *(f32 *)(m + 0x20);
+        dst[2] = src[2] * m22 + (src[0] * m02 + src[1] * m12);
     }
 }
 static inline void MtxMultVecLocal2(const f32 *pose, const f32 *src, f32 *dst) {
