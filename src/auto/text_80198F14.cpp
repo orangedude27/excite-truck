@@ -2226,30 +2226,30 @@ extern "C" void PSVECCrossProduct(const Vec *, const Vec *, Vec *);
 extern "C" s32 intersectMovingLines(const Vec *p0, const Vec *v0, const Vec *p1, const Vec *v1, f32 *out0, f32 *out1) {
     Vec delta;
     Vec normal;
-    f32 den;
+    f32 denom;
     delta.x = p1->x - p0->x;
     delta.y = p1->y - p0->y;
     delta.z = p1->z - p0->z;
     PSVECCrossProduct(v0, v1, &normal);
-    den = PSVECDotProduct(&normal, &normal);
-    if (den > 1e-6f) {
-        f32 m[3][3];
-        f32 det0;
-        f32 det1;
-        m[0][0] = delta.x; m[0][1] = v1->x; m[0][2] = normal.x;
-        m[1][0] = delta.y; m[1][1] = v1->y; m[1][2] = normal.y;
-        m[2][0] = delta.z; m[2][1] = v1->z; m[2][2] = normal.z;
-        det0 = m[0][0] * (m[1][1] * m[2][2] - m[1][2] * m[2][1]) +
-               m[0][1] * (m[1][2] * m[2][0] - m[1][0] * m[2][2]) +
-               m[0][2] * (m[1][0] * m[2][1] - m[1][1] * m[2][0]);
-        *out0 = det0 / den;
-        m[0][1] = v0->x;
-        m[1][1] = v0->y;
-        m[2][1] = v0->z;
-        det1 = m[0][0] * (m[1][1] * m[2][2] - m[1][2] * m[2][1]) +
-               m[0][1] * (m[1][2] * m[2][0] - m[1][0] * m[2][2]) +
-               m[0][2] * (m[1][0] * m[2][1] - m[1][1] * m[2][0]);
-        *out1 = det1 / den;
+    denom = PSVECDotProduct(&normal, &normal);
+    if (denom > 1e-6f) {
+        f32 detMat[3][3];
+        f32 tRay;
+        f32 tAxis;
+        detMat[0][0] = delta.x; detMat[0][1] = v1->x; detMat[0][2] = normal.x;
+        detMat[1][0] = delta.y; detMat[1][1] = v1->y; detMat[1][2] = normal.y;
+        detMat[2][0] = delta.z; detMat[2][1] = v1->z; detMat[2][2] = normal.z;
+        tRay = detMat[0][0] * (detMat[1][1] * detMat[2][2] - detMat[1][2] * detMat[2][1]) +
+               detMat[0][1] * (detMat[1][2] * detMat[2][0] - detMat[1][0] * detMat[2][2]) +
+               detMat[0][2] * (detMat[1][0] * detMat[2][1] - detMat[1][1] * detMat[2][0]);
+        *out0 = tRay / denom;
+        detMat[0][1] = v0->x;
+        detMat[1][1] = v0->y;
+        detMat[2][1] = v0->z;
+        tAxis = detMat[0][0] * (detMat[1][1] * detMat[2][2] - detMat[1][2] * detMat[2][1]) +
+                detMat[0][1] * (detMat[1][2] * detMat[2][0] - detMat[1][0] * detMat[2][2]) +
+                detMat[0][2] * (detMat[1][0] * detMat[2][1] - detMat[1][1] * detMat[2][0]);
+        *out1 = tAxis / denom;
         return 1;
     }
     return 0;
