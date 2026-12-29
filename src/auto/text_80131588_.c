@@ -153,9 +153,8 @@ extern char badVecValueFormat[]; /* "Bad vector value \"%s\" for \"%s\" i" */
 extern char strBadReal64Value[]; /* "Bad real64 value \"%s\" for \"%s\" i" */
 #pragma push
 #pragma scheduling invalid_target
-/* Non-PC stub: logs "Attempt to call ValueFileLoadHumanReadable() from
-   non-PC platform" (lbl_8032B510) via Abend_Log, then returns 0. */
-/* Non-PC stub: logs that ValueFileLoadHumanReadable() is unavailable and returns 0. */ s32 valueFileLoadHumanReadable(void) {
+/* Non-PC stub: logs that ValueFileLoadHumanReadable() is unavailable and returns 0. */
+s32 valueFileLoadHumanReadable(void) {
     Abend_Log(lbl_8032B510);
     return 0;
 }
