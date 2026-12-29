@@ -136,7 +136,7 @@ extern s32 loadFontTexture(s32);
  * cached out of the row art set; word 0x14: the art-set handle; word 0x15: the
  * tint colour (0x66000000). initUiModule fills it in, shutdownUiModule releases
  * the art set and deletes the object. */
-extern s32 sArtSetHolderObject[0x54];
+extern s32 gRowPictureBox[0x54];
 extern s32 dashFont;
 extern char lbl_802FC518[];
 extern s32 sPercentSFormatString;
@@ -550,54 +550,54 @@ saveDataObject = (UnkF22C *)createSaveObject((s32)sSaveDataFileName);
     if (driverCount > 1) {
         artName = gMultiRowArtName;
         artSet = ArtSetGet(artName);
-        sArtSetHolderObject[0x14] = artSet; /* the box's art-set handle */
+        gRowPictureBox[0x14] = artSet; /* the box's art-set handle */
         if (artSet == 0) {
             Abend_Log(sArtNotFoundLogMsg, artName);
         } else if (countArtSetEntries(artSet) < 4) {
             Abend_Log(sArtNotEnoughPartsLogMsg, artName);
-            releaseArtSet(sArtSetHolderObject[0x14]);
+            releaseArtSet(gRowPictureBox[0x14]);
         } else {
-            sArtSetHolderObject[0x15] = 0x66000000; /* translucent black tint */
-            artSet = countArtSetEntries(sArtSetHolderObject[0x14]);
+            gRowPictureBox[0x15] = 0x66000000; /* translucent black tint */
+            artSet = countArtSetEntries(gRowPictureBox[0x14]);
             pictureIndex = 8;
             if (artSet < 8) pictureIndex = artSet;
-            picture = (u8 *)sArtSetHolderObject + pictureIndex * 8;
+            picture = (u8 *)gRowPictureBox + pictureIndex * 8;
             /* Cache width/height of up to eight pictures, back to front. */
             while (picture -= 8, pictureIndex-- > 0) {
-                *(f32 *)(picture + 0x10) = getPictureWidth(sArtSetHolderObject[0x14], pictureIndex);
-                *(f32 *)(picture + 0x14) = getPictureHeight(sArtSetHolderObject[0x14], pictureIndex);
+                *(f32 *)(picture + 0x10) = getPictureWidth(gRowPictureBox[0x14], pictureIndex);
+                *(f32 *)(picture + 0x14) = getPictureHeight(gRowPictureBox[0x14], pictureIndex);
             }
             rowHeight = sRowHeightThirteen; /* 13.0f: height of one of several rows */
-            ((f32 *)sArtSetHolderObject)[0] = rowHeight;
-            ((f32 *)sArtSetHolderObject)[1] = rowHeight;
-            ((f32 *)sArtSetHolderObject)[3] = rowHeight;
-            ((f32 *)sArtSetHolderObject)[2] = rowHeight;
+            ((f32 *)gRowPictureBox)[0] = rowHeight;
+            ((f32 *)gRowPictureBox)[1] = rowHeight;
+            ((f32 *)gRowPictureBox)[3] = rowHeight;
+            ((f32 *)gRowPictureBox)[2] = rowHeight;
         }
     } else {
         soloArtName = gSingleRowArtName;
         artSet = ArtSetGet(soloArtName);
-        sArtSetHolderObject[0x14] = artSet; /* the box's art-set handle */
+        gRowPictureBox[0x14] = artSet; /* the box's art-set handle */
         if (artSet == 0) {
             Abend_Log(sArtNotFoundLogMsg, soloArtName);
         } else if (countArtSetEntries(artSet) < 4) {
             Abend_Log(sArtNotEnoughPartsLogMsg, soloArtName);
-            releaseArtSet(sArtSetHolderObject[0x14]);
+            releaseArtSet(gRowPictureBox[0x14]);
         } else {
-            sArtSetHolderObject[0x15] = 0x66000000; /* translucent black tint */
-            artSet = countArtSetEntries(sArtSetHolderObject[0x14]);
+            gRowPictureBox[0x15] = 0x66000000; /* translucent black tint */
+            artSet = countArtSetEntries(gRowPictureBox[0x14]);
             pictureIndex = 8;
             if (artSet < 8) pictureIndex = artSet;
-            picture = (u8 *)sArtSetHolderObject + pictureIndex * 8;
+            picture = (u8 *)gRowPictureBox + pictureIndex * 8;
             /* Cache width/height of up to eight pictures, back to front. */
             while (picture -= 8, pictureIndex-- > 0) {
-                *(f32 *)(picture + 0x10) = getPictureWidth(sArtSetHolderObject[0x14], pictureIndex);
-                *(f32 *)(picture + 0x14) = getPictureHeight(sArtSetHolderObject[0x14], pictureIndex);
+                *(f32 *)(picture + 0x10) = getPictureWidth(gRowPictureBox[0x14], pictureIndex);
+                *(f32 *)(picture + 0x14) = getPictureHeight(gRowPictureBox[0x14], pictureIndex);
             }
             rowHeight = sRowHeightTwentyThree; /* 23.0f: height of the single row */
-            ((f32 *)sArtSetHolderObject)[0] = rowHeight;
-            ((f32 *)sArtSetHolderObject)[1] = rowHeight;
-            ((f32 *)sArtSetHolderObject)[3] = rowHeight;
-            ((f32 *)sArtSetHolderObject)[2] = rowHeight;
+            ((f32 *)gRowPictureBox)[0] = rowHeight;
+            ((f32 *)gRowPictureBox)[1] = rowHeight;
+            ((f32 *)gRowPictureBox)[3] = rowHeight;
+            ((f32 *)gRowPictureBox)[2] = rowHeight;
         }
     }
     if (driverCount > 2) {
@@ -629,12 +629,12 @@ extern "C" void shutdownUiModule(void) {
      * font texture, destroy the save-data object, then shut down the UI submodules
      * (cached art sets, interlude banner, arrow model, sound handles, 3-2-1
      * countdown and the UI frame art). */
-    artSetHandle = sArtSetHolderObject[0x14];
+    artSetHandle = gRowPictureBox[0x14];
     if (artSetHandle != 0) {
         ((void (*)(s32))releaseArtSet)(artSetHandle);
     }
-    sArtSetHolderObject[0x14] = 0;
-    releaseFontBlock(dashFont, sArtSetHolderObject);
+    gRowPictureBox[0x14] = 0;
+    releaseFontBlock(dashFont, gRowPictureBox);
     dashFont = 0;
     if (saveDataObject != 0) {
         if (saveDataObject != 0) {

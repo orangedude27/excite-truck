@@ -8,7 +8,7 @@ extern s32 sHudColorGray;
 extern s32 sHudColorWhite64;
 extern s32 sHudColorBlack50;
 extern s32 sHudColorBlack64;
-extern s32 sArtSetHolderObject[0x54];
+extern s32 gRowPictureBox[0x54];
 extern void deleteArtSetHolder(void);
 extern s32 sArtSetHolderDtorVtable[];
 // Code of main that had no source file yet: decomp.wtf gave it this one.
@@ -25,7 +25,7 @@ void initHudStaticState(void) {
 #define s_hudCurrentRowColor sHudColorWhite64 /* 0x64FFFFFF: current marker row */
 #define s_hudNextRowColor  sHudColorBlack64 /* 0x64000000: following marker row */
 #define s_hudBarMarkerColor sHudColorGray /* 0xFFA6B3B3: tick drawn on HUD bars */
-#define s_hudPicture       sArtSetHolderObject /* global picture object, art-set handle at 0x50 */
+#define s_hudPicture       gRowPictureBox /* global picture object, art-set handle at 0x50 */
     fn_8000D838(&s_staticDtorRecord);
     s_hudCurrentRowColor = 0x64FFFFFF;
     s_hudBarMarkerColor = 0xFFA70000 - 0x4C4D;
