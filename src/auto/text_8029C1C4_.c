@@ -51,7 +51,7 @@ extern void MRModel_ReleaseModel(void);
 extern void releaseTextureRef(int);
 extern void freeNewArrayBlock(int);
 extern void fn_80128668(void *);
-extern unsigned char lbl_80349780[];
+extern unsigned char effectVtable[];
 extern float kWaterPoolMinSeparation;
 extern float readFrameTime(void);
 extern void WaterPool_Step(int);
@@ -167,10 +167,10 @@ extern int isPointInViewVolumeNoStatus(void *);
 }
 
 extern void noopEffectCleanupHook();
-/* nw4r::ef::Effect destructor: restore this class's vtable (lbl_80349780), run base cleanup, and optionally free the object. */
+/* nw4r::ef::Effect destructor: restore this class's vtable (effectVtable), run base cleanup, and optionally free the object. */
 void *__dt__Q34nw4r2ef6EffectFv_8029C3F0(void *effect, int deleteFlags) {
     if (effect) {
-        *(void **)effect = (void *)lbl_80349780;
+        *(void **)effect = (void *)effectVtable;
         noopEffectCleanupHook(effect);
         if (deleteFlags > 0) fn_80128668(effect);
     }
@@ -930,7 +930,7 @@ extern float GetPlayerSpeed(int);
 extern float DrawList_squaredDistanceToCamera(void *);
 extern int isPointInViewVolumeNoStatus(void *);
 extern float kWaterPoolMinSeparation;
-extern unsigned char lbl_80349780[];
+extern unsigned char effectVtable[];
 #pragma push
 #pragma processor 750
 #pragma scheduling invalid_target
@@ -1952,9 +1952,9 @@ void spawnWaterContactSplash(void *area, void *object, int pointIndex)
 /* Empty nw4r::ef::Effect virtual hook at vtable slot 0x80349780+0x1C; no-op in this build. */ /* Empty nw4r::ef::Effect virtual hook at vtable slot 0x80349780+0x1C; no-op in this build. */ void noopEffectVirtualHook1C(void) {
 }
 
-/* nw4r::ef::Effect virtual getter (vtable slot lbl_80349780+0xC): returns this
+/* nw4r::ef::Effect virtual getter (vtable slot effectVtable+0xC): returns this
    effect's 32-bit field at offset 0x10. */
-/* nw4r::ef::Effect virtual getter (vtable lbl_80349780 slot +0xC): return the int field at offset 0x10. */ int getEffectField0x10(void *effect) {
+/* nw4r::ef::Effect virtual getter (vtable effectVtable slot +0xC): return the int field at offset 0x10. */ int getEffectField0x10(void *effect) {
     return ((int *)effect)[4];
 }
 
@@ -1964,14 +1964,14 @@ void spawnWaterContactSplash(void *area, void *object, int pointIndex)
 }
 
 #pragma dont_inline on
-/* Thunk in the nw4r::ef::Effect vtable (slot lbl_80349780+0x18): forwards to the
+/* Thunk in the nw4r::ef::Effect vtable (slot effectVtable+0x18): forwards to the
  * empty virtual hook noopEffectVirtualHook, a no-op in this build. */
 /* Thunk in the nw4r::ef::Effect vtable that forwards to the empty virtual hook noopEffectVirtualHook; a no-op in this build. */ void noopEffectVirtualHookThunk(void) {
     noopEffectVirtualHook();
 }
-/* Thunk in the nw4r::ef::Effect vtable (slot lbl_80349780+0x1C): forwards to the
+/* Thunk in the nw4r::ef::Effect vtable (slot effectVtable+0x1C): forwards to the
  * empty virtual hook noopEffectVirtualHook1C, a no-op in this build. */
-/* Vtable thunk for nw4r::ef::Effect slot lbl_80349780+0x1C; forwards to the no-op hook noopEffectVirtualHook1C. */ void noopEffectVirtualThunk1C(void) {
+/* Vtable thunk for nw4r::ef::Effect slot effectVtable+0x1C; forwards to the no-op hook noopEffectVirtualHook1C. */ void noopEffectVirtualThunk1C(void) {
     noopEffectVirtualHook1C();
 }
 #pragma dont_inline reset
