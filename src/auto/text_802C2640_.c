@@ -8,7 +8,7 @@ extern void fn_8000D838(void *);
 extern void __register_global_object(void *, void *, void *);
 extern int gBoatModelDtorNode;
 extern int boatModelList[];
-extern int gBoatModelModuleName[];
+extern int gBoatModelDtorLink[];
 extern void destroyBoatModelList(void);
 void registerBoatModelList(void);
 
@@ -24,7 +24,7 @@ DECL_SECTION(".ctors") funcptr_t D_802ED58C = registerBoatModelList;
     boatModelList[0] = (int)((char *)boatModelList + 12);
     boatModelList[2] = 0x20;
     boatModelList[1] = 0;
-    __register_global_object((void *)boatModelList, (void *)destroyBoatModelList, (void *)&gBoatModelModuleName[0]);
+    __register_global_object((void *)boatModelList, (void *)destroyBoatModelList, (void *)&gBoatModelDtorLink[0]);
 }
 #pragma opt_dead_assignments reset
 #pragma opt_propagation reset
