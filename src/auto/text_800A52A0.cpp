@@ -1762,27 +1762,32 @@ extern "C" s32 fn_800A6B74(void *arg0) {
 
 #pragma push
 #pragma opt_propagation off
-extern "C" s32 fipdmOffsetToDiskSector(void *arg0, s32 arg1, u32 arg2) {
-    u16 value;
-    getDeviceGeometry(*(void **)((u8 *)arg0 + 4), &value);
-    if (arg2 == value)
-        return arg1 + M2C_FIELD(arg0, u32 *, 0xC);
-    u32 result = M2C_FIELD(arg0, u32 *, 0xC);
-    u32 shift1 = (value >> 9) & 0x7F;
-    if (shift1 == 2)
-        result <<= 1;
-    else if (shift1 == 4)
-        result <<= 2;
-    else if (shift1 == 8)
-        result <<= 3;
-    u32 shift2 = (arg2 >> 9) & 0x7F;
-    if (shift2 == 2)
-        result >>= 1;
-    else if (shift2 == 4)
-        result >>= 2;
-    else if (shift2 == 8)
-        result >>= 3;
-    return arg1 + result;
+/* Convert a file offset to a disk sector index on an FIPDM device object: returns the
+ * offset plus the object's start sector (field 0xC).  When the file's sector size
+ * differs from the device-geometry sector size word (device record +0x20), the start
+ * sector is first rescaled by the ratio of the two size encodings (bits 9-15: 2/4/8
+ * encode x2/x4/x8); matching sizes skip the rescale. */
+extern "C" s32 fipdmOffsetToDiskSector(void *device, s32 offset, u32 sectorSize) {
+    u16 geometry;
+    getDeviceGeometry(*(void **)((u8 *)device + 4), &geometry);
+    if (sectorSize == geometry)
+        return offset + M2C_FIELD(device, u32 *, 0xC);
+    u32 diskSector = M2C_FIELD(device, u32 *, 0xC);
+    u32 geometryShift = (geometry >> 9) & 0x7F;
+    if (geometryShift == 2)
+        diskSector <<= 1;
+    else if (geometryShift == 4)
+        diskSector <<= 2;
+    else if (geometryShift == 8)
+        diskSector <<= 3;
+    u32 fileShift = (sectorSize >> 9) & 0x7F;
+    if (fileShift == 2)
+        diskSector >>= 1;
+    else if (fileShift == 4)
+        diskSector >>= 2;
+    else if (fileShift == 8)
+        diskSector >>= 3;
+    return offset + diskSector;
 }
 /* Allocates a device request slot from the global pool at resourceManagerState and binds it to the device. */
 /* Find a free 0x28-byte device request slot (pool at resourceManagerState+0x61C, max 26), bind it to the device via bindRequestToDevice, mark it in use, and return its handle through outHandle. */ extern "C" s32 acquireDeviceRequestSlot(void *device, s32 param, s32 *outHandle) {
