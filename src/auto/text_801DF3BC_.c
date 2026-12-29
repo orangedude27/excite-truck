@@ -47,7 +47,25 @@ extern unsigned char gEmptyPopupValue;
 extern unsigned char lbl_8055E9D0;
 extern int lbl_8055E9D8;
 
-#pragma opt_propagation off
+static inline void initContainer(struct Container *c) {
+    struct Elem *p;
+    c->elems = c->buf;
+    c->count = 0;
+    c->capacity = 8;
+
+    p = c->buf;
+    do {
+        p->f4 = &gEmptyPopupValue;
+        p->f8 = &gEmptyPopupValue;
+        p->f18 = 0;
+        p->f0 = 0;
+        p->fC = 0;
+        p->f10 = 0;
+        p->f14 = -1;
+        p++;
+    } while (p < c->buf + 8);
+}
+
 void fn_801DF3BC(void) {
     char *base = (char *)&gPopupTable;
     struct Container *c = (struct Container *)(base + 0x108);
