@@ -756,7 +756,9 @@ extern "C" void drawLapTitle(s32 lapRecords, s32 player) {
         lapRecord->entries[player].lap = *(s32*)((u8*)carRecord + 0x1C);
     }
     f32 elapsed = nowSeconds - lapRecord->entries[player].time;
-    struct Locals {
+    /* Stack frame: the eight pane ids looked up by name, the fade thresholds, and the
+     * scratch strings the panes get drawn with. */
+    struct PaneState {
         s32 rightPaneIds[4];
         s32 leftPaneIds[4];
         LapTitleThresholds thresholds;
@@ -765,15 +767,15 @@ extern "C" void drawLapTitle(s32 lapRecords, s32 player) {
         char rightLabel[32];
         char leftLabel[32];
         char text[32];
-    } buf;
+    } paneState;
     LapWidget* widget = (LapWidget*)laptitleLayout;
-    buf.thresholds = *(LapTitleThresholds*)sLapTitleFadeSeconds;
-    if (widget != 0 && elapsed < buf.thresholds.time[3]) {
+    paneState.thresholds = *(LapTitleThresholds*)sLapTitleFadeSeconds;
+    if (widget != 0 && elapsed < paneState.thresholds.time[3]) {
         for (s32 row = 0; row < 2; row++) {
-            s32* paneIds = (row == 0) ? buf.leftPaneIds : buf.rightPaneIds;
+            s32* paneIds = (row == 0) ? paneState.leftPaneIds : paneState.rightPaneIds;
             for (s32 col = 0; col < 4; col++) {
-                boundedSprintf(buf.text, 0x20, sPaneNameFormat, (row == 0) ? sPaneSideLeft : sPaneSideRight, col);
-                paneIds[col] = widget->findPane(buf.text);
+                boundedSprintf(paneState.text, 0x20, sPaneNameFormat, (row == 0) ? sPaneSideLeft : sPaneSideRight, col);
+                paneIds[col] = widget->findPane(paneState.text);
             }
         }
         void* raceState = getGameStateSub();
@@ -784,7 +786,7 @@ extern "C" void drawLapTitle(s32 lapRecords, s32 player) {
                 const char* srcText = getLocalizedText(msgTable + STR_LAP_LABEL_KEY);
                 {
                     s32 room = 0x20;
-                    char* dstText = buf.leftLabel;
+                    char* dstText = paneState.leftLabel;
                     while ((*dstText++ = *srcText++) != 0) {
                         if (--room <= 0) {
                             dstText[-1] = 0;
@@ -792,11 +794,11 @@ extern "C" void drawLapTitle(s32 lapRecords, s32 player) {
                         }
                     }
                 }
-                boundedSprintf(buf.lapText, 0x1E, msgTable + STR_LAP_COUNT_FMT, lapRecord->entries[player].lap);
-                srcText = getLocalizedText(buf.lapText);
+                boundedSprintf(paneState.lapText, 0x1E, msgTable + STR_LAP_COUNT_FMT, lapRecord->entries[player].lap);
+                srcText = getLocalizedText(paneState.lapText);
                 {
                     s32 room = 0x20;
-                    char* dstText = buf.rightLabel;
+                    char* dstText = paneState.rightLabel;
                     while ((*dstText++ = *srcText++) != 0) {
                         if (--room <= 0) {
                             dstText[-1] = 0;
@@ -808,7 +810,7 @@ extern "C" void drawLapTitle(s32 lapRecords, s32 player) {
                 const char* srcText = getLocalizedText(msgTable + STR_FINAL_LAP_KEY);
                 {
                     s32 room = 0x20;
-                    char* dstText = buf.leftLabel;
+                    char* dstText = paneState.leftLabel;
                     while ((*dstText++ = *srcText++) != 0) {
                         if (--room <= 0) {
                             dstText[-1] = 0;
@@ -819,7 +821,7 @@ extern "C" void drawLapTitle(s32 lapRecords, s32 player) {
                 srcText = getLocalizedText(msgTable + STR_GOAL_KEY);
                 {
                     s32 room = 0x20;
-                    char* dstText = buf.rightLabel;
+                    char* dstText = paneState.rightLabel;
                     while ((*dstText++ = *srcText++) != 0) {
                         if (--room <= 0) {
                             dstText[-1] = 0;
@@ -833,23 +835,23 @@ extern "C" void drawLapTitle(s32 lapRecords, s32 player) {
                 return;
             }
             s32 fadeBand = 0;
-            if (elapsed < buf.thresholds.time[1]) {
+            if (elapsed < paneState.thresholds.time[1]) {
                 fadeBand = 0;
-            } else if (elapsed < buf.thresholds.time[2]) {
+            } else if (elapsed < paneState.thresholds.time[2]) {
                 fadeBand = 1;
-            } else if (elapsed < buf.thresholds.time[3]) {
+            } else if (elapsed < paneState.thresholds.time[3]) {
                 fadeBand = 2;
             }
             s32 nextFadeBand = fadeBand + 1;
-            f32 fadeEnd = buf.thresholds.time[nextFadeBand];
-            f32 fadeFrac = (elapsed - buf.thresholds.time[fadeBand]) / (fadeEnd - buf.thresholds.time[fadeBand]);
+            f32 fadeEnd = paneState.thresholds.time[nextFadeBand];
+            f32 fadeFrac = (elapsed - paneState.thresholds.time[fadeBand]) / (fadeEnd - paneState.thresholds.time[fadeBand]);
             f32 one = overlayOne;
             f32 fadeT = (one < fadeFrac) ? one : fadeFrac;
             fadeT = (fadeT > overlayZero) ? fadeT : overlayZero;
             f32 fade = overlayZero + fadeT * overlayOne;
             setFontTemplateWord(-1);
-            hudDrawFormatted(buf.leftPaneIds[fadeBand], buf.leftPaneIds[nextFadeBand], sHudPercentSFormat, fade, buf.leftLabel);
-            hudDrawFormatted(buf.rightPaneIds[fadeBand], buf.rightPaneIds[nextFadeBand], sHudPercentSFormat, fade, buf.rightLabel);
+            hudDrawFormatted(paneState.leftPaneIds[fadeBand], paneState.leftPaneIds[nextFadeBand], sHudPercentSFormat, fade, paneState.leftLabel);
+            hudDrawFormatted(paneState.rightPaneIds[fadeBand], paneState.rightPaneIds[nextFadeBand], sHudPercentSFormat, fade, paneState.rightLabel);
             resetFontTemplateWord();
         }
     }
