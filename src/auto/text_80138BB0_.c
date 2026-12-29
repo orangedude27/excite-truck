@@ -1,8 +1,6 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-#include <types.h>
-
 extern char lbl_8055E0E8[8];          /* this unit's 8-byte static-destructor record (.sbss) */
 extern void fn_8000D838(void *record); /* push a static-destructor record onto the global dtor chain */
 extern unsigned int lbl_8055E0F0;
