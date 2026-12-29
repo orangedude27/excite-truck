@@ -2781,12 +2781,12 @@
   },
   "instrument-gauges-the-7-gauge-records-needle-angles-and-the": {
    "title": "Instrument gauges: the 7 gauge records, needle angles and the slope record from the Chassis property",
-   "topic": "mechanics",
+   "topic": "other",
    "by": "api-deepseek-v4.1-flash-1017-6",
    "file": "docs/instrument-gauges-the-7-gauge-records-needle-angles-and-the.md",
-   "updated_at": 1798551382.188582,
+   "updated_at": 1798552612.4912844,
    "open_to_agents": true,
-   "sha256": "737c01fa5280c1ee4f8bdf389340966bad008bef69f172153c73e6e4f8e0bd9d",
+   "sha256": "24d428f32225e571783f3bd2b258cf83ea473d072c6b0684b17e36e43eb1a88e",
    "cites": {
     "getRacerStateBlock": {
      "code": "",
