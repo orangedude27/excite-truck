@@ -249,6 +249,12 @@ void initZoneLiteDisplay(void) {
 }
 #pragma scheduling on
 extern char lbl_804BD6F8[];
+#pragma force_active on
+static u8 s_zoneLitePad00[0x48] = {0};
+#pragma force_active reset
+static s32 s_zoneLiteSlots[4][2] = {0};
+static u8 s_zoneLiteTransform[0x30] = {0};
+static Unk804BD790 s_zoneLiteState[2] = {0};
 extern f32 lbl_80564984;
 extern f32 lbl_80564988;
 extern s32 getCurrentPlayerIndex(void);
@@ -275,7 +281,6 @@ void fn_802A9428(void)
   s32 *current;
   f32 elapsed;
   Unk804BD6F8 *base = (Unk804BD6F8 *) lbl_804BD6F8;
-  s32 *slots = (s32 *) ((u8 *) base + 0x48);
   if (gZoneLiteActive == 0)
   {
     return;
