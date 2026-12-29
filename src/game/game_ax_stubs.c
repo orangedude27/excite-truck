@@ -5,7 +5,7 @@
  * function-pointer tables):
  *
  *   AXGetStudio      -> &sAXStudioState
- *   __AXGetStudio_8000D82C      -> &lbl_802FC200
+ *   __AXGetStudio_8000D82C      -> &sBuildStamp
  *   __AXGetStudio_800324C4      -> &sAXStudioStorage  (AXSTUDIOStorage)
  *   __AXFXGetLfoSinTable_8003313C -> &lbl_80363C60
  *   __AXDSPInitCallback_800216B8 -> s_flag_2 = 2
@@ -18,7 +18,7 @@
 
 extern u8 sAXStudioStorage[0x80];
 extern u8 sAXStudioState[0x80];
-extern u8 lbl_802FC200[];
+extern u8 sBuildStamp[];
 extern u16 lbl_80363C60[];
 
 extern u32 s_pendingDspRequest;
@@ -30,7 +30,7 @@ void* AXGetStudio(void) {
 }
 
 void* __AXGetStudio_8000D82C(void) {
-    return &lbl_802FC200;
+    return &sBuildStamp;
 }
 
 AXSTUDIO* __AXGetStudio_800324C4(void) {

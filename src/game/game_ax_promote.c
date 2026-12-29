@@ -14,9 +14,9 @@
  */
 #include <types.h>
 
-extern u8 lbl_802FC200[];  /* .data */
+extern u8 sBuildStamp[];  /* .data */
 
 void* __AXGetStudio_8000D82C(void) {
-    /* Accessor: return the address of the global AX studio buffer at lbl_802FC200. */
-    return &lbl_802FC200;
+    /* Accessor: return the address of the global AX studio buffer at sBuildStamp. */
+    return &sBuildStamp;
 }
