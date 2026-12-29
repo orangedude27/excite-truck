@@ -1984,7 +1984,7 @@ typedef struct {
     LightRec802D0EEC light;
 } GXState802D0EEC;
 
-void fn_802D0EEC(void) {
+void gxSyncRenderState(void) {
     extern unsigned int lbl_8055FD74;
     extern unsigned int gTevColor2;
     extern unsigned char gGxIntParamsPending;
@@ -2765,7 +2765,7 @@ void gxApplyPendingClear(void)
     gxRebuildProjection();
     gxApplyPendingViewport();
     gxApplyPendingClear();
-    fn_802D0EEC();
+    gxSyncRenderState();
 }
 
 /* Disable indirect texturing and set TEV stages 0-3 to sample their textures directly. */
