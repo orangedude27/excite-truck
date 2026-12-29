@@ -2241,8 +2241,8 @@ extern void GXInitLightColor(void *, unsigned char *);
 extern void GXGetLightDir_Internal(void *, float, float, float, float, float, float);
 extern void GXInitLightAttn(void *, float, float, float, float, float, float);
 extern float PSVECMag(float *);
-extern float lbl_80564F80, lbl_80564F88, lbl_80564F8C, lbl_80564F90, lbl_80564F94;
-extern double lbl_80564FA0;
+    extern float lbl_80564F80, lbl_80564F88, lbl_80564F8C, lbl_80564F90, lbl_80564F94; /* 0.001f, 0.0f, 1.0f, -1.0f, 0.5f */
+    extern double lbl_80564FA0;
 #pragma push
 #pragma processor 750
 /** Build one GX point light: copy the RGBA colour, aim it along the negated
