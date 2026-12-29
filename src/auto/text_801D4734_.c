@@ -1231,7 +1231,7 @@ int testRegisteredActionSequence(void *sequence, int testArg1, int testArg2) {
 
 /* Return the "has_rumble" flag (+0x22) of an action sequence if it is registered
  * in the global ActionSequence list (actionSequenceList), else 0. */
-/* Returns the has_rumble flag (+0x22) if the sequence is registered in the global action sequence list, else 0. */ int actionSequenceHasRumble(void *actionSeq) {
+int actionSequenceHasRumble(void *actionSeq) {
     void **entries = (void **)actionSequenceList[0];
     int count = actionSequenceList[1];
     int i;
