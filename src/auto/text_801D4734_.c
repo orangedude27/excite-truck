@@ -1190,7 +1190,9 @@ void isActionSequencePlaying(int sequence) {
 
 /* Return nonzero when the registered action sequence's state field (+0x4) equals 4
  * (ACTION_SEQ_LAP_GAP), or 0 when the sequence is not in the global list. */
-/* Return nonzero when the registered action sequence's state field (+0x4) equals 4 (ACTION_SEQ_LAP_GAP); 0 when it is not registered. */ int isActionSequenceLapGap(int sequence) {
+/* Return nonzero when the registered action sequence's state field (+0x4) equals 4 (ACTION_SEQ_LAP_GAP), or 0
+ * when the sequence is not registered in the global action sequence list. */
+int isActionSequenceLapGap(int sequence) {
     return isActionSequenceInState(sequence, 4);
 }
 
