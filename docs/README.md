@@ -28,6 +28,7 @@ Written in decompdecomp from the decompiled code. Written pages can be edited he
 - [Draw-list renderer: view matrix, viewport, projection, render modes, mrDrawList pool](draw-list-renderer-view-matrix-viewport-projection-render-mo.md)
 - [DVD drive error handling: the \_\_ErrorInfo ring, DI status dispatch and the retry/motor/cover paths](dvd-drive-error-handling-the-errorinfo-ring-di-status-dispat.md)
 - [DVD drive monitor and power-button shutdown](dvd-drive-monitor-and-power-button-shutdown.md)
+- [FIPDM device I/O: flags, sector conversion and disk callbacks](fipdm-device-i-o-flags-sector-conversion-and-disk-callbacks.md)
 - [Game USB device library (IUSB)](game-usb-device-library-iusb.md)
 - [Garage tuning: the tunable-parameter table, the overlay editor and applying a tune](garage-tuning-the-tunable-parameter-table-the-overlay-editor.md)
 - [GC surface drawing: the drgc\_surf layout dispatch and vertex-array drawers](gc-surface-drawing-the-drgc-surf-layout-dispatch-and-vertex.md)

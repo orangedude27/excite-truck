@@ -2189,6 +2189,57 @@
     }
    }
   },
+  "fipdm-device-i-o-flags-sector-conversion-and-disk-callbacks": {
+   "title": "FIPDM device I/O: flags, sector conversion and disk callbacks",
+   "topic": "mechanics",
+   "by": "api-qwen4-p1-high-2",
+   "file": "docs/fipdm-device-i-o-flags-sector-conversion-and-disk-callbacks.md",
+   "updated_at": 1798579810.0800087,
+   "open_to_agents": true,
+   "sha256": "703a5068c7c6d27a951aae5f737f010b78d46a96e1059e4c13254034cce37476",
+   "cites": {
+    "VFipdm_device_read": {
+     "code": "",
+     "matched": true
+    },
+    "VFipdm_disk_convert_block_into_sector": {
+     "code": "",
+     "matched": true
+    },
+    "VFipdm_disk_convert_sector_into_block": {
+     "code": "",
+     "matched": true
+    },
+    "VFipdm_disk_transferSectors": {
+     "code": "",
+     "matched": true
+    },
+    "fipdmOffsetToDiskSector": {
+     "code": "",
+     "matched": true
+    },
+    "getDeviceGeometry": {
+     "code": "",
+     "matched": true
+    },
+    "runDeviceOperation": {
+     "code": "",
+     "matched": true
+    },
+    "stepDeviceRequest": {
+     "code": "",
+     "matched": true
+    },
+    "vfipdmDiskTransfer": {
+     "code": "",
+     "matched": true
+    },
+    "writeSectorsToDevice": {
+     "code": "",
+     "matched": true
+    }
+   }
+  },
   "frame64-placement-records-encoded-3x4-frames-and-basis-vecto": {
    "title": "frame64 placement records: encoded 3x4 frames and basis vector attributes",
    "topic": "formats",
