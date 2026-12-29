@@ -4046,10 +4046,10 @@ extern "C" void fn_8021E51C(void *widget, s32 arg1) {
     register s32 yBase;
     register s32 entryBaseIndex;
     register s32 visibleRow;
-    register s32 drawFlags;
     register s32 isSelectedRow;
-    register s32 itemIndex;
+    register s32 drawFlags;
     register s32 xBase;
+    register s32 itemIndex;
     register s32 itemTextPtr;
 
     void *entries = *(void **)((u8 *)widget + 0x248);
@@ -4632,7 +4632,7 @@ extern "C" void fn_8021F4F0(void *arg0, void *)
   args[5] = (s32) (&lbl_8055B890);
   args[6] = 3;
   args[9] = 0;
-  char a10;
+  s32 a10;
   s32 a12;
   a10 = (s32) (&lbl_8055B898);
   a12 = *((s32 *) (((char *) arg0) + 0x26c));
@@ -4643,8 +4643,8 @@ extern "C" void fn_8021F4F0(void *arg0, void *)
   v3 = values[3];
   v4 = values[4];
   map = (struct MapS *) lbl_802F9EE0;
+  ((s32 *) args)[1] = map->pad;
   m0 = map->a;
-  args[1] = map->pad;
   m2 = map->b;
   m3 = map->c;
   m4 = map->d;
@@ -5801,11 +5801,10 @@ extern "C" void fn_80221970(void *arg0) {
     s32 y0;
     s32 diff;
     s32 y1;
-    s32 scroll;
     s32 bottom;
+    s32 scroll;
     
     f32 scale;
-f32 __repair_scale_1;
     f32 spC;
     f32 sp8;
     s32 temp;
@@ -5847,11 +5846,11 @@ f32 __repair_scale_1;
         } else {
             scroll = ((Vf78 *)arg0)->get();
             child = self->child;
-            __repair_scale_1 = (f32)scroll / (f32)base;
+            scale = (f32)scroll / (f32)base;
             scroll = self->y + 1;
             bottom = self->end - 1;
-            left = self->x + (s32)(__repair_scale_1 * (f32)child->offset) + 5;
-            right = self->x + (s32)(__repair_scale_1 * (f32)(child->offset + child->length)) - 5;
+            left = self->x + (s32)(scale * (f32)child->offset) + 5;
+            right = self->x + (s32)(scale * (f32)(child->offset + child->length)) - 5;
             if (right - 1 > left + 1 && bottom - 1 > scroll + 1) {
                 if (self->overlay != 0) {
                     diff = gxGetImageHeight(self->texture) - gxGetImageHeight(self->overlay);
@@ -5921,6 +5920,8 @@ extern "C" void drawCanvasText(s32, s32, const char *, s32);
 #pragma push
 #pragma scheduling invalid_target
 extern "C" void fn_80221F9C(s32 temp_r23, s32 arg1) {
+char *__repair_addr;
+
     s32 var_r31;
     s32 temp_r30;
     s32 temp_r29;
@@ -5939,7 +5940,9 @@ extern "C" void fn_80221F9C(s32 temp_r23, s32 arg1) {
     register s32 *items;
     arg0 = (void *)(s32)temp_r23;
     gxCanvasSwitch(arg1);
-    temp_r18 = *(s32 *)((u8 *)arg0 + 4);
+__repair_addr = (char *)((u8 *)arg0 + 4);
+
+    temp_r18 = *(s32 *)(__repair_addr);
     temp_r20 = *(s32 *)((u8 *)arg0 + 8);
     var_r18 = ((VfObj *)arg0)->vf28();
     gxCanvasFillRect(temp_r18, temp_r20, temp_r18 + var_r18, temp_r20 + 0xA, lbl_8055FBE4);
@@ -5950,37 +5953,33 @@ extern "C" void fn_80221F9C(s32 temp_r23, s32 arg1) {
     temp_r30 = gTextColorShadow;
     temp_r29 = lbl_8055FBFC;
     temp_r28 = lbl_8055FBF8;
-    goto outer_check;
-outer_body:
-    temp_r21 = *(void **)((u8 *)items + var_r31);
-    drawCanvasText(var_r24 + 2, temp_r23 + 2, (const char *)((u8 *)items + var_r31 + 4), temp_r30);
-    if (var_r22 == *(s32 *)((u8 *)arg0 + 0x24C)) {
-        temp_r20 = *(s32 *)((u8 *)temp_r21 + 8);
-        gxCanvasFillRect(var_r24, temp_r23 + 0xA, var_r24 + 0x32, (temp_r20 + 1) * 0xA + temp_r23, temp_r29);
-        var_r26 = temp_r23 + 0xB;
-        var_r25 = temp_r23 + 0xC;
-        var_r20 = 0;
-        var_r27 = 0;
-        while (var_r20 < *(s32 *)((u8 *)temp_r21 + 8)) {
-            if (var_r20 == *(s32 *)((u8 *)arg0 + 0x250))
-                gxCanvasFillRect(var_r24 + 1, var_r26, var_r24 + 0x31, var_r27 + temp_r23 + 0x13, temp_r30);
-            temp_r18 = temp_r30;
-            if (var_r20 == *(s32 *)((u8 *)arg0 + 0x250))
-                temp_r18 = temp_r28;
-            drawCanvasText(var_r24 + 2, var_r25, (const char *)((s32 (*)(s32 *, s32))gridMenuEntryAt)((s32 *)temp_r21, var_r20), temp_r18);
-            var_r27 += 0xA;
-            var_r26 += 0xA;
-            var_r25 += 0xA;
-            var_r20 += 1;
+    while (items = *(s32 **)((u8 *)arg0 + 0x244), var_r22 < items[0x120 / 4]) {
+        temp_r21 = *(void **)((u8 *)items + var_r31);
+        drawCanvasText(var_r24 + 2, temp_r23 + 2, (const char *)((u8 *)items + var_r31 + 4), temp_r30);
+        if (var_r22 == *(s32 *)((u8 *)arg0 + 0x24C)) {
+            temp_r20 = *(s32 *)((u8 *)temp_r21 + 8);
+            gxCanvasFillRect(var_r24, temp_r23 + 0xA, var_r24 + 0x32, (temp_r20 + 1) * 0xA + temp_r23, temp_r29);
+            var_r26 = temp_r23 + 0xB;
+            var_r25 = temp_r23 + 0xC;
+            var_r20 = 0;
+            var_r27 = 0;
+            while (var_r20 < *(s32 *)((u8 *)temp_r21 + 8)) {
+                if (var_r20 == *(s32 *)((u8 *)arg0 + 0x250))
+                    gxCanvasFillRect(var_r24 + 1, var_r26, var_r24 + 0x31, var_r27 + temp_r23 + 0x13, temp_r30);
+                temp_r18 = temp_r30;
+                if (var_r20 == *(s32 *)((u8 *)arg0 + 0x250))
+                    temp_r18 = temp_r28;
+                drawCanvasText(var_r24 + 2, var_r25, (const char *)((s32 (*)(s32 *, s32))gridMenuEntryAt)((s32 *)temp_r21, var_r20), temp_r18);
+                var_r27 += 0xA;
+                var_r26 += 0xA;
+                var_r25 += 0xA;
+                var_r20 += 1;
+            }
         }
+        var_r24 += 0x32;
+        var_r31 += 0x24;
+        var_r22++;
     }
-    var_r24 += 0x32;
-    var_r31 += 0x24;
-    var_r22++;
-outer_check:
-    items = *(s32 **)((u8 *)arg0 + 0x244);
-    if (var_r22 < items[0x120 / 4])
-        goto outer_body;
 }
 #pragma scheduling on
 #pragma pop
@@ -7596,7 +7595,7 @@ after_state_update:
 //   +0x25C s32 (*)(s32) confirm callback, called with +0x250; returning 0
 //                       swallows the confirm
 //
-// requestFade hands the value to the dialog loop waiting in fn_802168F0, and
+// requestFade hands the value to the dialog loop waiting in runUiGroupScreen, and
 // selectPreviousMenuEntry / selectNextMenuEntry step the list at +0x2C back / forward one entry.
 // The same three actions, on another widget, are handleGridMessage.
 #define ACTION_CONFIRM 0xD    // the confirm action
@@ -9557,72 +9556,58 @@ extern "C" void renderTextBox(void *textBox) {
 
 #pragma processor 750
 extern "C" void updateTextBoxDisplay(s32 arg0, f32 farg0) {
-    f32 saved_arg = farg0;
-    f32 temp_f0;
-    f32 temp_f0_2;
-    f32 temp_f1;
-    f32 temp_f1_2;
-    f32 var_f0;
-    f32 var_f0_2;
-    f32 var_f4;
-    f32 var_f4_2;
-    s32 temp_r0;
-    s32 temp_r0_2;
-    s32 temp_r30;
-    s32 temp_r3;
-    s32 temp_r4;
-    s32 var_r0;
-    s32 var_r0_2;
-    s32 var_r4;
-    s32 var_r7;
-    s32 got;
-
-    var_f4 = oneScalar;
-    temp_f0 = ((f32)*(s32 *)(arg0 + 4) - zeroScalar) / lbl_8056357C;
-    var_f4 = var_f4 < temp_f0 ? temp_f0 : var_f4;
-    var_f4 = var_f4 > zeroScalar ? zeroScalar : var_f4;
-    var_r4 = sScreenWidth - 2;
-    temp_r0 = (s32)(zeroScalar + (var_f4 * ((f32)sScreenWidth - zeroScalar)));
-    var_r4 = temp_r0 < var_r4 ? temp_r0 : var_r4;
-    *(s32 *)(arg0 + 0x270) = var_r4;
-
-    var_f4_2 = oneScalar;
-    temp_f0_2 = ((f32)*(s32 *)(arg0 + 8) - zeroScalar) / lbl_80563580;
-    var_f4_2 = var_f4_2 < temp_f0_2 ? temp_f0_2 : var_f4_2;
-    var_f4_2 = var_f4_2 > zeroScalar ? zeroScalar : var_f4_2;
-    var_r0 = sScreenHeight - 2;
-    temp_r4 = (s32)(zeroScalar + (var_f4_2 * ((f32)sScreenHeight - zeroScalar)));
-    var_r0 = temp_r4 < var_r0 ? temp_r4 : var_r0;
-    *(s32 *)(arg0 + 0x274) = var_r0;
-
-    temp_r30 = sScreenWidth;
-    got = ((Vf78 *)arg0)->get();
-    temp_f1 = ((f32)temp_r30 * (f32)got) / lbl_8056357C;
-    if (temp_f1 < zeroScalar) {
-        var_f0 = temp_f1 - floatHalf;
-    } else {
-        var_f0 = floatHalf + temp_f1;
+    f32 xF = (f32)*(s32 *)(arg0 + 4);
+    s32 screenW = sScreenWidth;
+    f32 screenWf = (f32)screenW;
+    f32 tX = (xF - zeroScalar) / 640.0f;
+    f32 clampX = 1.0f;
+    clampX = (clampX < tX) ? clampX : tX;
+    clampX = (clampX > zeroScalar) ? clampX : zeroScalar;
+    s32 x = (s32)(zeroScalar + clampX * (screenWf - zeroScalar));
+    s32 maxX = screenW - 2;
+    if (x < maxX) {
+        maxX = x;
     }
-    var_r0_2 = temp_r30 - *(s32 *)(arg0 + 0x270);
-    temp_r3 = (s32)var_f0;
-    if (temp_r3 < var_r0_2)
-        var_r0_2 = temp_r3;
-    *(s32 *)(arg0 + 0x278) = var_r0_2;
+    *(s32 *)(arg0 + 0x270) = maxX;
 
-    temp_f1_2 = ((f32)sScreenHeight * (f32)(*(s32 *)(arg0 + 0x10) - *(s32 *)(arg0 + 8))) / lbl_80563580;
-    if (temp_f1_2 < zeroScalar) {
-        var_f0_2 = temp_f1_2 - floatHalf;
-    } else {
-        var_f0_2 = floatHalf + temp_f1_2;
+    f32 yF = (f32)*(s32 *)(arg0 + 8);
+    s32 screenH = sScreenHeight;
+    f32 screenHf = (f32)screenH;
+    f32 tY = (yF - zeroScalar) / 480.0f;
+    f32 clampY = 1.0f;
+    clampY = (clampY < tY) ? clampY : tY;
+    clampY = (clampY > zeroScalar) ? clampY : zeroScalar;
+    s32 maxY = screenH - 2;
+    s32 y = (s32)(zeroScalar + clampY * (screenHf - zeroScalar));
+    if (y < maxY) {
+        maxY = y;
     }
-    var_r7 = sScreenHeight - *(s32 *)(arg0 + 0x274);
-    temp_r0_2 = (s32)var_f0_2;
-    if (temp_r0_2 < var_r7)
-        var_r7 = temp_r0_2;
-    *(s32 *)(arg0 + 0x27C) = var_r7;
+    *(s32 *)(arg0 + 0x274) = maxY;
+
+    s32 screenW2 = sScreenWidth;
+    f32 gotF = (f32)((Vf78 *)arg0)->get();
+    f32 scaledW = ((f32)screenW2 * gotF) / 640.0f;
+    f32 roundWf = (scaledW < zeroScalar) ? (scaledW - 0.5f) : (0.5f + scaledW);
+    s32 maxW = screenW2 - *(s32 *)(arg0 + 0x270);
+    s32 w = (s32)roundWf;
+    if (w < maxW) {
+        maxW = w;
+    }
+    *(s32 *)(arg0 + 0x278) = maxW;
+
+    s32 screenH2 = sScreenHeight;
+    f32 scaledH = ((f32)screenH2 * (f32)(*(s32 *)(arg0 + 0x10) - *(s32 *)(arg0 + 8))) / 480.0f;
+    f32 roundHf = (scaledH < zeroScalar) ? (scaledH - 0.5f) : (0.5f + scaledH);
+    s32 h = (s32)roundHf;
+    s32 maxH = screenH2 - *(s32 *)(arg0 + 0x274);
+    if (h < maxH) {
+        maxH = h;
+    }
+    *(s32 *)(arg0 + 0x27C) = maxH;
+
     ((Vf14Apply *)*(void **)(arg0 + 0x268))->apply(
         *(s32 *)(arg0 + 0x270), *(s32 *)(arg0 + 0x274),
-        *(s32 *)(arg0 + 0x278), saved_arg);
+        *(s32 *)(arg0 + 0x278), farg0);
 }
 // Forward vf6() to the TruckIface stored at offset 0x268 of the given widget.
 /* Forward vf6 (TruckIface vtable slot 0x20) to the TruckIface stored at +0x268 of the widget. */ extern "C" void forwardTruckIfaceHook0x20(void *widget) {

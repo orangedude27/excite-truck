@@ -554,7 +554,7 @@ extern double __fabs(double);
 #pragma processor 750
 #pragma use_lmw_stmw off
 #pragma dont_inline on
-s32 fn_802168F0(void *arg0) {
+s32 runUiGroupScreen(void *arg0) {
     f32 sp[2];
     s32 sp8;
     void *prev;

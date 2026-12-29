@@ -108,7 +108,7 @@ extern "C" void *lbl_8055EF44;
 extern "C" void fn_802141A0(void **, void *, s32, s32, s32, s32);
 extern "C" void UiGroup_SelectWidgetById(void *, s32);
 extern "C" void destroyLayoutBuilder(void *);
-extern "C" s32 fn_802168F0(void *);
+extern "C" s32 runUiGroupScreen(void *);
 extern "C" void destroyWidgetWindow(void *);
 extern "C" void alarmReloadLastLayout(void *, void *, void (*)(void));
 extern "C" void uiAnimeNoopHook(void);
@@ -1906,7 +1906,7 @@ extern "C" s32 runDescriptorUiFlow(void *descriptor, s32 arg1, s32 arg2, s32 arg
         *(void **)((char *)obj + 0x434) = (void *)requestFadeFromResultCallback;
         alarmReloadLastLayout(flowData, obj, requestFadeFromResultCallback);
     }
-    flowResult = fn_802168F0(window);
+    flowResult = runUiGroupScreen(window);
     if (sUiMode != 0) fileNoopSceneTransitionHook();
     uiAnimeNoopHook();
     destroyWidgetWindow(window);
