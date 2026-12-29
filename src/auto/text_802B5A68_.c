@@ -1857,44 +1857,49 @@ void setupBrushColumn(void);
 }
 #pragma cplusplus reset
 #pragma opt_common_subs off
-s32 adjustObjectTweakerValue(s32 delta, s32 propText) {
-    struct Work {
+/* Drag action for the debug viewer's "object:" tag: moves the tagged object's tweaker
+ * value (record field +0) by dragDelta/2, clamped to 0..128 (0x80); when it changes,
+ * rebuilds the material set's layer spawn lists and refreshes the skagbag field cache.
+ * Returns 1 when the value changed. */
+s32 adjustObjectTweakerValue(s32 dragDelta, s32 dragText) {
+    /* getTweakers output workspace: list pointer, count, capacity, inline record buffer. */
+    struct TweakerList {
         u8 *items;
         s32 count;
         s32 capacity;
         s32 entries[51];
-    } work;
+    } list;
     s32 *materialSet;
     s32 changed = 0;
     
-    s32 oldVal;
-    s32 newVal;
-    s32 *entry;
-    s32 clamped;
-    s32 clamped2;
+    s32 oldValue;
+    s32 newValue;
+    s32 *tweaker;
+    s32 clamped;   /* first the tagged record index, then the value clamped to >= 0 */
+    s32 storedValue;
 
-    clamped = parseObjectPropertyInt(propText);
+    clamped = parseObjectPropertyInt(dragText);
     materialSet = ((s32 *(*)(void))getCurrentMaterialSet)();
-    work.items = (u8 *)work.entries;
-    work.capacity = 0x10;
-    work.count = 0;
-    ((void (*)(void *, s32, s32, s32))getTweakers)(&work.items, 0, materialSet[2], debugSelectedObjectIndex);
+    list.items = (u8 *)list.entries;
+    list.capacity = 0x10;
+    list.count = 0;
+    ((void (*)(void *, s32, s32, s32))getTweakers)(&list.items, 0, materialSet[2], debugSelectedObjectIndex);
 
-    entry = *(s32 **)(work.items + clamped * 0xC + 4);
-    oldVal = *entry;
-    newVal = oldVal + delta / 2;
-    clamped = newVal > 0 ? newVal : 0;
-    if (oldVal != (clamped < 0x80 ? clamped : 0x80)) {
-        clamped2 = newVal > 0 ? newVal : 0;
-        *entry = clamped2 < 0x80 ? clamped2 : 0x80;
+    tweaker = *(s32 **)(list.items + clamped * 0xC + 4);
+    oldValue = *tweaker;
+    newValue = oldValue + dragDelta / 2;
+    clamped = newValue > 0 ? newValue : 0;
+    if (oldValue != (clamped < 0x80 ? clamped : 0x80)) {
+        storedValue = newValue > 0 ? newValue : 0;
+        *tweaker = storedValue < 0x80 ? storedValue : 0x80;
         rebuildLayerSpawnLists(materialSet[2]);
         refreshSkagbagFieldCache(materialSet[2]);
         changed = 1;
     }
 
-    work.items = 0;
-    work.count = 0;
-    work.capacity = 0;
+    list.items = 0;
+    list.count = 0;
+    list.capacity = 0;
     return changed;
 }
 #pragma opt_common_subs reset
