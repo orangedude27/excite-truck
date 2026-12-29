@@ -62,80 +62,84 @@ extern char sLoopMarker;
 extern float lbl_80562B50;
 #pragma push
 #pragma scheduling invalid_target
-void pathmanCreateGroup(int arg0, unsigned char *arg1, int arg2) {
-    register unsigned char *name = arg1;
-    register int value = arg0;
-    register int category = arg2;
-    register char *record;
-    register unsigned char *src;
-    unsigned char c;
-    int count;
-    register unsigned char *dst;
-    char *space;
+/* Create a path-group entry in the global PathMan instance: take the next 0x2C slot (count at +0x5808),
+ * copy the group name into it, store the object at +0x20, allocate and init a "node"-tagged path cursor at +0x28,
+ * load the group's path-table resource into +0x24 and catalog it, set the loop flag (+0x18/+0x19) when any catalog
+ * entry name contains "loop" (loop groups also get +0x1C = 1.0), and attach the object to every emitter sharing the name. */
+void pathmanCreateGroup(int self, unsigned char *pathName, int tableResource) {
+    register unsigned char *name = pathName;
+    register int object = self;
+    register int category = tableResource;
+    register char *group;
+    register unsigned char *srcName;
+    unsigned char ch;
+    int copyCount;
+    register unsigned char *dstName;
+    char *pathMan;
     unsigned int zero[3];
     int i;
-    int entryAddress;
-    char *text;
-    unsigned char flag;
-    float result;
+    int slot;
+    char *entryName;
+    unsigned char isLoop;
+    float groundHeight;
     void *cursor;
 
-    space = (char *)gPathManInstance;
-    i = *(int *)(space + 0x5808);
-    entryAddress = (int)space + i * 0x2C;
-    *(int *)(space + 0x5808) = i + 1;
-    record = (char *)(entryAddress + 8);
+    pathMan = (char *)gPathManInstance;
+    i = *(int *)(pathMan + 0x5808);
+    slot = (int)pathMan + i * 0x2C;
+    *(int *)(pathMan + 0x5808) = i + 1;
+    group = (char *)(slot + 8);
 
-    count = 0x10;
-    src = name;
-    dst = (unsigned char *)record;
+    copyCount = 0x10;
+    srcName = name;
+    dstName = (unsigned char *)group;
     goto copy_body;
 copy_check:
-    count--;
-    if (count > 0) goto copy_body;
-    dst[-1] = 0;
+    copyCount--;
+    if (copyCount > 0) goto copy_body;
+    dstName[-1] = 0;
     goto copied;
 copy_body:
-    c = *src++;
-    *dst++ = c;
-    if ((signed char)c != 0) goto copy_check;
+    ch = *srcName++;
+    *dstName++ = ch;
+    if ((signed char)ch != 0) goto copy_check;
 copied:
 
-    *(int *)(record + 0x20) = value;
+    *(int *)(group + 0x20) = object;
     cursor = operatorNew(0x10, &sPathNodeHeapTag);
     if (cursor != 0)
         cursor = initPathCursor();
-    *(int *)(record + 0x28) = (int)cursor;
-    *(int *)(record + 0x24) = loadPathTableResource(category);
-    initTableCatalog(*(int *)(record + 0x28), *(int *)(record + 0x24));
+    *(int *)(group + 0x28) = (int)cursor;
+    *(int *)(group + 0x24) = loadPathTableResource(category);
+    initTableCatalog(*(int *)(group + 0x28), *(int *)(group + 0x24));
 
-    record[0x19] = 0;
+    group[0x19] = 0;
     i = 0;
     for (;;) {
-        text = catalogEntryName(*(int *)(record + 0x28), i++);
-        if (text == 0)
+        entryName = catalogEntryName(*(int *)(group + 0x28), i++);
+        if (entryName == 0)
             break;
-        if (strstr(text, &sLoopMarker) != 0) {
-            record[0x19] = 1;
+        if (strstr(entryName, &sLoopMarker) != 0) {
+            group[0x19] = 1;
             break;
         }
     }
-    record[0x18] = record[0x19];
-    flag = record[0x19];
-    if (flag != 0) {
-        *(float *)(record + 0x1C) = 1.0f;
+    group[0x18] = group[0x19];
+    isLoop = group[0x19];
+    if (isLoop != 0) {
+        *(float *)(group + 0x1C) = 1.0f;
     }
-    record[0x10] = 0;
-    if ((unsigned char)record[0x10] != 0) {
+    group[0x10] = 0;
+    if ((unsigned char)group[0x10] != 0) {
         zero[0] = 0;
         zero[2] = 0;
         zero[1] = 0;
-        result = ((float (*)(void))sampleBaseGroundHeight)();
-        *(float *)(record + 0x14) = (*(float *)&zero[1]) - result;
+        groundHeight = ((float (*)(void))sampleBaseGroundHeight)();
+        *(float *)(group + 0x14) = (*(float *)&zero[1]) - groundHeight;
     } else {
-        *(float *)(record + 0x14) = 0.0f;
+        *(float *)(group + 0x14) = 0.0f;
     }
-    attachObjectToNamedEmitters(name, value);
+    attachObjectToNamedEmitters(name, object);
 }
 #pragma pop
 extern int catalogContainsName(char **, const char *);
