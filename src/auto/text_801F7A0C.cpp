@@ -2476,7 +2476,6 @@ void mrModelFlushDisplayEntries(void);
 #undef staticObjectsActiveFlag
 #undef staticObjectList
 #undef finishStaticObjectSetup
-#undef serializeStaticObjects
 }
 
 extern "C" void *loadSolbResource(void *);
