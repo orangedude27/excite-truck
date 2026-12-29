@@ -1564,7 +1564,7 @@ void MRModel_ReleaseModel(long);
 #pragma cplusplus on
 /* Sets up the vehicle dashboard: stores a car-manager value, reads the "Chassis" property, then builds seven gauges and the slope record from the gauge-name string pool. */ extern "C" void setupVehicleDashboard(long vehicle, long baseValue) {
     extern void setCarMgrEntryValue(int, int);
-    extern char lbl_8055B088;
+    extern char sTwelvePointThree;
     extern char sChassisPropertyLabel;
     extern float sUnitFloatOne;
     extern float sZeroPointZero;
@@ -1588,7 +1588,7 @@ void MRModel_ReleaseModel(long);
 
     setupGaugeFromConfig((void *)(vehicle + 0x384), (void *)chassisId,
                 *(int *)((char *)vehicle + 0x178), gaugeNames + 0x1E4,
-                (int)&lbl_8055B088, sUnitFloatOne, sZeroPointZero);
+                (int)&sTwelvePointThree, sUnitFloatOne, sZeroPointZero);
     setupGaugeFromConfig((void *)(vehicle + 0x18C), (void *)chassisId,
                 *(int *)((char *)vehicle + 0x178), gaugeNames + 0x1F0,
                 *(int *)((char *)vehicle + 0x3C) + 0x4C, sGaugeRangeFraction, sZeroPointZero);
