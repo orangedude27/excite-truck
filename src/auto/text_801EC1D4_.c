@@ -1,5 +1,36 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
+//
+// READABILITY PASS (2026-06-27c), done with the only tools that work under the
+// long-standing harness bug (polish_function / make_readable / compile_and_diff /
+// release_function strip their target_function argument): edit_file (guard-verified
+// "every matched function still matches" after each edit) + rename_symbol.
+//  - data labels named: lbl_8033A060 -> gVehicleUiStringPool (this unit's .data
+//    format/entry-name pool), lbl_8033A0B0 -> gVehicleStringPool (vehicle loader
+//    pool: "draw_player_wheel", "%s.car/lod.val", "%s.car/%s%d.mod", ...),
+//    lbl_8055AFCC -> sScanfFloatPairFormat ("%f, %f"), lbl_8055AFD4 ->
+//    sNumberedNameFormat ("%s%d"), lbl_8055AFDC/FE4 -> sPropertyVal1Label/
+//    sPropertyVal2Label ("val1"/"val2"), lbl_8055AFEC -> sCarExtension (".car"),
+//    lbl_8055AFF4 -> sCarPathFormat ("%s.car"), lbl_8055B080 -> sBonesetSectionName
+//    ("boneset"), lbl_8055B088 -> sTwelvePointThree (12.3f, address used as the
+//    first gauge id), lbl_8055B090 -> sChassisPropertyLabel ("Chassis").
+//  - .sdata2 constants named: lbl_80562E88 -> sZeroPointZero (0.0f), lbl_80562E90 ->
+//    sUnitFloatOne (1.0f), lbl_80562E8C -> sInchToMeter (0.0254f), lbl_80562E98 ->
+//    sMirrorScale (-1.0f), lbl_80562ECC -> sGaugeRangeFraction (0.444444f),
+//    lbl_80562ED0/ED4 -> sTempGaugeRangeHigh/Low (254.778/254.222).
+//  - fn_801EC59C_parent_get/_property_get/_getv -> getPartChild /
+//    setVectorFromProperty / getPropertyVector (+ call sites), duplicate comment
+//    lines above getSavedRenderState / getSavedAmbientLightSlot removed, and
+//    purpose comments refreshed on setupVehicleDashboard and setupSlopeFromPoints.
+//  - readable FLAGS could not be recorded for any function (tools broken); source is
+//    named and commented, which is what a porter reads.
+// NEXT (needs a working judge): file_status still shows this object emitting its own
+// "%f, %f" / "%s%d" / 0.0f / -1.0f / 1.0f (.sdata/.sdata2 "> only yours") instead of
+// referencing the shared pool entries; pointing setupGaugeFromConfig's sscanf/sprintf
+// format arguments and the 0.0f/-1.0f/1.0f uses at the extern labels
+// (sScanfFloatPairFormat, sNumberedNameFormat, sZeroPointZero, sMirrorScale,
+// sUnitFloatOne) should drop those duplicates — verify the codegen, since the extern
+// form adds a lis/addi.
 
 /* A model part's pose as the part draw calls take it: a 3x3 rotation and scale
  * followed by the translation, twelve floats in all.  Mirroring a part (the
