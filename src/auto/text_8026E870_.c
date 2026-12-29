@@ -92,7 +92,7 @@ extern f32 getCameraPitchForMode(s32, void *, f32);
 
 #pragma push
 #pragma dont_inline on
-extern f32 lbl_80563E34;
+extern f32 sBasisEpsilon;
 extern void PSVECCrossProduct(const Vec *, const Vec *, Vec *);
 extern void PSVECNormalize(const Vec *, Vec *);
 #pragma push
@@ -128,7 +128,7 @@ void fn_8026E870(Vec *__restrict arg0, Vec *__restrict arg1, void *arg2, Vec *ar
     delta.z = arg1->z - out->position.z;
     dot = PSVECDotProduct(&delta, &delta);
     if (dot < 1.0f) return;
-    eps = lbl_80563E34;
+    eps = sBasisEpsilon;
     if (eps > (f32)__fabs((double)delta.x)) {
         if (eps > (f32)__fabs((double)delta.z)) {
             return;
