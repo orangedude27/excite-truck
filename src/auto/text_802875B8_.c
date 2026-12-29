@@ -902,8 +902,11 @@ void destroyCarSnapshotPool(void) {
  * (startupGameSubsystems); this build leaves it empty. */
 /* Empty no-op step; last call in startupGameSubsystems' init sequence (this build leaves it empty). */ void emptySubsystemInitStub(void) {}
 
-s32 CompareCarDistanceRecords(const void *arg0, const void *arg1) {
-    return (s32)((*(const f32 *)((const u8 *)arg0 + 8) - *(const f32 *)((const u8 *)arg1 + 8)) * sDistanceSortScale);
+/* qsort comparator for the 16-byte car-distance records of sCarDistanceRecords:
+ * orders records by the speed-scaled squared distance stored at +8 (the record's
+ * "best" field), scaled by sDistanceSortScale and truncated to s32. */
+s32 CompareCarDistanceRecords(const void *recordA, const void *recordB) {
+    return (s32)((*(const f32 *)((const u8 *)recordA + 8) - *(const f32 *)((const u8 *)recordB + 8)) * sDistanceSortScale);
 }
 
 extern s32 GetRacerCount(void);
