@@ -1,12 +1,13 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
-extern void fn_8000D838(const char *);
-extern void fn_8002F53C(void *, void (*)(void), int, int, int);
-extern void noopBlendRec0Ctor(void);
-extern void noopBlendRecordCtor(void);
-extern void initCameraObject(void);
-extern void noopMatrixElementInit(void);
-extern char cameraBlendRecords[];
+extern void fn_8000D838(const char *);                     /* tag the record and push it on the global static-destructor chain */
+extern void fn_8002F53C(void *, void (*)(void), int, int, int); /* call ctor once per element over an array block */
+#define registerStaticDtorRecord fn_8000D838
+#define constructArrayElements   fn_8002F53C
+extern void noopBlendRec0Ctor(void);      /* no-op ctor for the four 0x50-byte camera-blend records */
+extern void noopBlendRecordCtor(void);    /* no-op ctor for the 0x48-byte records */
+extern void initCameraObject(void);       /* initializes one 0x228-byte camera object */
+extern void noopMatrixElementInit(void);  /* no-op ctor for the 0x30-byte matrix elements */
 __declspec(section ".sdata") extern char sUnitStaticDtorRecord_80278168_[];
 static char sBlendArr0[0x188];
 static char sBlendArr1[0xD80];
