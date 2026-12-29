@@ -892,16 +892,21 @@ extern float lbl_80562928;
 extern "C" float PSQUATMultiply(void *, void *, void *);
 extern "C" void offsetResourceVertices(void *arg0, const Vec3 *arg1, const Vec3 *arg2, const Vec3 *arg3) {
     float scaled[3];
-    int i, off;
+    int i;
+    float *p;
+    int off;
+    float temp;
 
     *(Vec3 *)((char *)arg0 + 0x58) = *arg1;
     *(Vec3 *)((char *)arg0 + 0x64) = *arg2;
-    float s = 0.0110011f;
-    scaled[0] = arg3->x * s;
-    scaled[1] = arg3->y * s;
-    scaled[2] = arg3->z * s;
+    float x = arg3->x;
+    temp = 0.0110011f;
+    scaled[0] = x * temp;
+    scaled[1] = arg3->y * temp;
+    scaled[2] = arg3->z * temp;
+
     for (i = 0, off = 0; i < *(int *)((char *)arg0 + 0x14); i++, off += 0xC) {
-        float *p = (float *)(*(char **)((char *)arg0 + 0x2C) + off);
+        p = (float *)(*(char **)((char *)arg0 + 0x2C) + off);
         p[0] += scaled[0];
         p[1] += scaled[1];
         p[2] += scaled[2];
