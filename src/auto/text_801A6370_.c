@@ -1,4 +1,12 @@
 //   Session log (condensed; latest first):
+//   - This session: param-stripping bug unchanged (get_candidate, get_function,
+//     release_function with token f6feac4d69e72c4e338a285f all fail 'missing
+//     target_function'). claim_readable refused (lease still held). facts_to_write
+//     / pages_to_check / claim_mod all EMPTY. file_status confirms unit
+//     NonMatching (15/20, same .sdata2 surplus @86/@87). Rev bcf5962e27109ce6244d
+//     still UNSCORED. No source changes beyond this log. USER ACTION unchanged:
+//     fix the bug; trim the two dumps per untrimmed-auto-units; then score and
+//     release ticksToSeconds.
 //   - This session: harness bug unchanged (get_candidate, release_function with
 //     live token f6feac4d69e72c4e338a285f fail 'missing target_function').
 //     claim_readable refused (lease 1798539557 still held). facts_to_write /
