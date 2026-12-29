@@ -1563,7 +1563,10 @@ void addTextToHudList2(char *name, s32 id) {
 #pragma optimization_level 1
 #pragma use_lmw_stmw off
 #pragma scheduling 603
-void addHudListMarker3D(char *name, s32 a1, s32 a2, s32 a3, s32 a4, f32 f) {
+/* Like addHudListMarker, but the entry also carries a z coordinate at +0x34
+   (store order differs: +0x38/+0x3C before +0x34); the alternate-mode damage
+   marker in the HUD code uses it. */
+void addHudListMarker3D(char *name, s32 x, s32 y, s32 z, s32 iconId, f32 scale) {
     s32 idx;
     Unk80350F88 *base;
     volatile Unk80350F88Entry *entry;
@@ -1576,11 +1579,11 @@ void addHudListMarker3D(char *name, s32 a1, s32 a2, s32 a3, s32 a4, f32 f) {
     entry = &base->entries[idx];
     strncpy((char *)entry->name, n, 0x28);
     entry->unk_0x28 = 0;
-    entry->unk_0x2C = a1;
-    entry->unk_0x30 = a2;
-    entry->unk_0x38 = a4;
-    entry->unk_0x3C = f;
-    entry->unk_0x34 = a3;
+    entry->unk_0x2C = x;
+    entry->unk_0x30 = y;
+    entry->unk_0x38 = iconId;
+    entry->unk_0x3C = scale;
+    entry->unk_0x34 = z;
 }
 #pragma pop
 /* Draw all three HUD lists for one player: list 0 (drawLeftHudList), list 1 (drawRightHudList)
