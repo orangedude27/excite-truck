@@ -721,16 +721,16 @@ extern "C" void parseBasisTransformFromNode(void *dst, void *node, const char *k
     float y;
     float z;
   } Vec3;
-  class A {
+  class ValueNode {
   public:
-    virtual char *f0(); virtual void f1(); virtual void f2(); virtual const char *f3(const char *);
+    virtual char *f0(); virtual void f1(); virtual void f2(); virtual const char *getBase64Text(const char *);
     virtual void f4(); virtual void f5(); virtual void f6(); virtual void f7();
-    virtual void f8(); virtual void f9(); virtual void f10(); virtual Vec3 f11(const char *);
+    virtual void f8(); virtual void f9(); virtual void f10(); virtual Vec3 getVector(const char *);
   };
   const char *text;
   float *out;
 
-  text = ((A *)node)->f3(key);
+  text = ((ValueNode *)node)->getBase64Text(key);
   if (decodeBase64(dst, 0x30, text) != 0)
   {
     u8 tmp;
@@ -755,25 +755,25 @@ extern "C" void parseBasisTransformFromNode(void *dst, void *node, const char *k
   }
   out = (float *) dst;
   {
-  const Vec3 &basisX = ((A *)node)->f11(strBasisX);
+  const Vec3 &basisX = ((ValueNode *)node)->getVector(strBasisX);
   out[0] = basisX.x;
   out[1] = basisX.y;
   out[2] = basisX.z;
   }
   {
-  const Vec3 &basisY = ((A *)node)->f11(strBasisY);
+  const Vec3 &basisY = ((ValueNode *)node)->getVector(strBasisY);
   out[3] = basisY.x;
   out[4] = basisY.y;
   out[5] = basisY.z;
   }
   {
-  const Vec3 &basisZ = ((A *)node)->f11(strBasisZ);
+  const Vec3 &basisZ = ((ValueNode *)node)->getVector(strBasisZ);
   out[6] = basisZ.x;
   out[7] = basisZ.y;
   out[8] = basisZ.z;
   }
   {
-  const Vec3 &origin = ((A *)node)->f11(strOrigin);
+  const Vec3 &origin = ((ValueNode *)node)->getVector(strOrigin);
   out[9] = origin.x;
   out[10] = origin.y;
   out[11] = origin.z;
