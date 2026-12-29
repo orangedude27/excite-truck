@@ -91,7 +91,7 @@ extern void Abend_Panic(const char *,...);
 extern float sZeroPointZero;
 extern char gVehicleUiStringPool[];
 __declspec(section ".sdata") extern char sScanfFloatPairFormat[];
-__declspec(section ".sdata") extern char lbl_8055AFD4[];
+__declspec(section ".sdata") extern char sNumberedNameFormat[];
 extern int sscanf(const char *,...);
 /* One parsed gauge point: a needle position and its needle angle. */
 typedef struct {
