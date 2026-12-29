@@ -1,6 +1,6 @@
 // drgc_surf — GC surface drawing ("drgc/surf:", drDrawSurface).
 // Recovered TU window 0x802D3F30..0x802D755C+thunk (see docs/attribution_analysis.md).
-// Static-init thunk registerStaticDtorRecord55FDD8 (+ .ctors slot 0x802ED5C4) remains in
+// Static-init thunk registerDtorRecord_802D755C (+ .ctors slot 0x802ED5C4) remains in
 // auto/text_802D755C_.c pending a promotion pass.
 #include "revolution/BTE/stack/include/btm_api.h"
 #include "revolution/BTE/stack/btm/btm_int.h"
@@ -390,54 +390,54 @@ void drDrawSurfLayout19(struct SurfDraw *surface) {
 #pragma scheduling invalid_target
 /* Layout-21 drawer: displace each 0x1C-byte vertex along two gSurfAngleTable
  * directions (indices +0x18/+0x19) with the s16 weights at +0xC..+0x17. */
-void drDrawSurfLayout21(void *surf)
+void drDrawSurfLayout21(void *arg0)
 {
     f32 __repair_pin_0 = .0039215686f;
-  s32 count = *((s32 *) (((u8 *) surf) + 0x1C));
-  u8 *src = *((u8 **) (((u8 *) surf) + 0x20));
-    f32 b[3];
-    f32 *base = (f32 *) gxAllocDisplayListBuffer(count * 12);
-    u32 i;
-    u8 *vertex;
-    f32 *out;
-    float temp;
-    f32 temp3;
-    if (base != 0)
+  s32 count = *((s32 *) (((u8 *) arg0) + 0x1C));
+  u8 *src = *((u8 **) (((u8 *) arg0) + 0x20));
+  f32 b[3];
+  f32 *base = (f32 *) gxAllocDisplayListBuffer(count * 12);
+  u32 i;
+  u8 *vertex;
+  f32 *out;
+  float temp;
+  f32 temp3;
+  if (base != 0)
+  {
+    f32 *table = gSurfAngleTable;
+    vertex = src;
+    out = base;
+    for (i = 0; i < count; i++)
     {
-      f32 *table = gSurfAngleTable;
-      vertex = src;
-      out = base;
-      for (i = 0; i < count; i++)
-      {
-        f32 a[3];
-        f32 t0 = table[vertex[0x18]];
-        f32 t1 = table[vertex[0x19]];
-        float temp2;
-        temp3 = (f32) (*((s16 *) (vertex + 0xE)));
-        temp = 0.0039215686f * temp3;
-        a[1] = temp;
-        temp2 = (__repair_pin_0 = .0039215686f) * ((f32) (*((s16 *) (vertex + 0x10))));
-        a[2] = temp2;
-        a[0] = 0.0039215686f * ((f32) (*((s16 *) (vertex + 0xC))));
-        b[0] = 0.0039215686f * ((f32) (*((s16 *) (vertex + 0x12))));
-        b[1] = 0.0039215686f * ((0, (f32) (*((s16 *) (vertex + 0x14)))));
-        b[2] = 0.0039215686f * ((f32) (*((s16 *) (vertex + 0x16))));
-        out[0] = (*((f32 *) (src + 0))) + (a[0] * t0);
-        out[1] = (*((f32 *) (src + 4))) + (a[1] * t0);
-        out[2] = (*((f32 *) (src + 8))) + (a[2] * t0);
-        out[0] += b[0] * t1;
-        out[1] += ((double) b[1]) * t1;
-        out[2] += b[2] * t1;
-        vertex += 0x1C;
-        src += 0x1C;
-        out += 3;
-      }
-
-      GXSetArray(9, base, 0xC);
-      GXSetArray(0xB, *((void **) (((u8 *) surf) + 0x24)), 2);
-      GXSetArray(0xD, *((void **) (((u8 *) surf) + 0x28)), 4);
-      GXCallDisplayList(*((void **) (((u8 *) surf) + 0x30)), *((u32 *) (((u8 *) surf) + 0x2C)));
+      f32 a[3];
+      f32 t0 = table[vertex[0x18]];
+      f32 t1 = table[vertex[0x19]];
+      float temp2;
+      temp3 = (f32) (*((s16 *) (vertex + 0xE)));
+      temp = 0.0039215686f * temp3;
+      a[1] = temp;
+      temp2 = (__repair_pin_0 = .0039215686f) * ((f32) (*((s16 *) (vertex + 0x10))));
+      a[2] = temp2;
+      a[0] = 0.0039215686f * ((f32) (*((s16 *) (vertex + 0xC))));
+      b[0] = 0.0039215686f * ((f32) (*((s16 *) (vertex + 0x12))));
+      b[1] = 0.0039215686f * ((0, (f32) (*((s16 *) (vertex + 0x14)))));
+      b[2] = 0.0039215686f * ((f32) (*((s16 *) (vertex + 0x16))));
+      out[0] = (*((f32 *) (src + 0))) + (a[0] * t0);
+      out[1] = (*((f32 *) (src + 4))) + (a[1] * t0);
+      out[2] = (*((f32 *) (src + 8))) + (a[2] * t0);
+      out[0] += b[0] * t1;
+      out[1] += ((double) b[1]) * t1;
+      out[2] += b[2] * t1;
+      vertex += 0x1C;
+      src += 0x1C;
+      out += 3;
     }
+
+    GXSetArray(9, base, 0xC);
+    GXSetArray(0xB, *((void **) (((u8 *) arg0) + 0x24)), 2);
+    GXSetArray(0xD, *((void **) (((u8 *) arg0) + 0x28)), 4);
+    GXCallDisplayList(*((void **) (((u8 *) arg0) + 0x30)), *((u32 *) (((u8 *) arg0) + 0x2C)));
+  }
 }
 
 #pragma push
@@ -528,16 +528,14 @@ void drDrawSurfLayout22(void *surf) {
     f32 *base = (f32 *)gxAllocDisplayListBuffer(count * 12);
     register f32 *out;
     s32 i;
-    f32 factor;
     f32 t0, t1;
     f32 d0[3], d1[3], r[3];
 
     if (base != 0) {
-        factor = lbl_80564FF0;
         out = base;
         for (i = 0; i < count; i++) {
-            f32 wA = factor * (f32)src[0xE];
-            f32 wB = factor * (f32)src[0xF];
+            f32 wA = (1.0f / 255.0f) * (f32)src[0xE];
+            f32 wB = (1.0f / 255.0f) * (f32)src[0xF];
             f32 *first = (f32 *)((u8 *)cpuLightParams + src[0xC] * 12);
             f32 *second = (f32 *)((u8 *)cpuLightParams + src[0xD] * 12);
             r[0] = *(f32 *)(src + 0) + first[0] * wA;
@@ -546,17 +544,17 @@ void drDrawSurfLayout22(void *surf) {
             r[0] += second[0] * wB;
             r[1] += second[1] * wB;
             r[2] += second[2] * wB;
-            d0[2] = factor * (f32)*(s16 *)(src + 0x14);
-            d0[1] = factor * (f32)*(s16 *)(src + 0x12);
-            d0[0] = factor * (f32)*(s16 *)(src + 0x10);
+            d0[2] = (1.0f / 255.0f) * (f32)*(s16 *)(src + 0x14);
+            d0[1] = (1.0f / 255.0f) * (f32)*(s16 *)(src + 0x12);
+            d0[0] = (1.0f / 255.0f) * (f32)*(s16 *)(src + 0x10);
             t0 = gSurfAngleTable[src[0x1C]];
             t1 = gSurfAngleTable[src[0x1D]];
             r[0] += d0[0] * t0;
             r[1] += d0[1] * t0;
             r[2] += d0[2] * t0;
-            d1[0] = factor * (f32)*(s16 *)(src + 0x16);
-            d1[1] = factor * (f32)*(s16 *)(src + 0x18);
-            d1[2] = factor * (f32)*(s16 *)(src + 0x1A);
+            d1[2] = (1.0f / 255.0f) * (f32)*(s16 *)(src + 0x1A);
+            d1[0] = (1.0f / 255.0f) * (f32)*(s16 *)(src + 0x16);
+            d1[1] = (1.0f / 255.0f) * (f32)*(s16 *)(src + 0x18);
             out[0] = r[0] + d1[0] * t1;
             out[1] = r[1] + d1[1] * t1;
             out[2] = r[2] + d1[2] * t1;
