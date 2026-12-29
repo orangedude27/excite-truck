@@ -152,7 +152,7 @@ extern "C" void *operatorNewArray(u32, void *);
 extern "C" void *memset(void *, s32, u32);
 extern "C" u8 lbl_805599C8;
 extern "C" u8 lbl_805599D0;
-extern "C" u8 lbl_805599E0;
+extern "C" u8 sTocExtSuffixB;
 
 extern "C" void releaseResourceSet(void *);
 extern void advanceResourceSetLoad(void);
@@ -704,7 +704,7 @@ findSuffix_step:
 findSuffix_test:
     if ((s8)*suffixDst != 0) goto findSuffix_step;
     if (suffixCount <= 0) goto suffixDone;
-    suffixSrc = (char *)&lbl_805599E0;
+    suffixSrc = (char *)&sTocExtSuffixB;
     goto copySuffix_copy;
 copySuffix_limit:
     suffixCount -= 1;
@@ -1544,7 +1544,7 @@ scan_step_2:
 scan_test_2:
                         if ((s8)*dst_s2 != 0) goto scan_step_2;
                         if (rem_s2 <= 0) goto suffix_done_2;
-                        src_a2 = (char *)&lbl_805599E0; goto append_2;
+                        src_a2 = (char *)&sTocExtSuffixB; goto append_2;
 limit_2:
                         --rem_s2; if (rem_s2 > 0) goto append_2; dst_s2[-1] = 0; goto suffix_done_2;
 append_2:
@@ -2327,7 +2327,7 @@ extern "C" void pumpResourceSetLoad(s32 arg0) {
 #define RES_TOC_FOURCC 0x45544F43            // 'ETOC'
 #define RES_TOC_HEADER_SIZE 0x14             // ResTocHeader must be this size
 #define RES_TOC_ENTRY_SIZE 0x44              // one ETOC entry
-#define RES_TOC_EXT_PATH ((char *)&lbl_805599E0)  // ".toc"
+#define RES_TOC_EXT_PATH ((char *)&sTocExtSuffixB)  // ".toc"
 
 struct ResTocMount {  // one resource set whose load is in flight, 0x50 bytes
     void *poolNext;   // 0x00: next node of the pool list it is on, free or in use (allocResTocMountNode)
@@ -2762,7 +2762,7 @@ scan_step:
 scan_test:
     if ((s8)*scan != 0) goto scan_step;
     if (suffixRemaining <= 0) goto path_all_done;
-    suffixSource = (char *)&lbl_805599E0;
+    suffixSource = (char *)&sTocExtSuffixB;
     goto suffix_copy;
 suffix_limit:
     suffixRemaining -= 1;
