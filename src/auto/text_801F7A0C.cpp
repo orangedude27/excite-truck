@@ -3212,9 +3212,9 @@ extern "C" void fn_801FC048(void *__restrict arg0) {
 }
 #pragma optimization_level reset
 extern f32 lbl_80563014, lbl_80563018;
-extern u8 sBoxShapeVtable[], lbl_8033B55C[];
+extern u8 sBoxShapeVtable[], sWallvolShapeName[];
 extern "C" f64 mslSqrt(void);
-extern u8 sBoxShapeVtable[], lbl_3B55C[], lbl_8033B55C[];
+extern u8 sBoxShapeVtable[], lbl_3B55C[], sWallvolShapeName[];
 #pragma scheduling invalid_target
 extern "C" void *createBoxShape(void *__restrict arg0) {
     struct SpawnBox {
@@ -3241,7 +3241,7 @@ extern "C" void *createBoxShape(void *__restrict arg0) {
     };
     SpawnBox *__restrict node = (SpawnBox *)arg0;
     f32 radius = 50000.0f;
-    BoxShape *__restrict shape = (BoxShape *)operatorNew(0x38, lbl_8033B55C);
+    BoxShape *__restrict shape = (BoxShape *)operatorNew(0x38, sWallvolShapeName);
     if (shape != 0) {
         shape->vtable = (void **)sBaseShapeVtable;
         shape->matrix = 0;
