@@ -843,7 +843,7 @@ extern void DrawList_ResetAndBeginMode2(void);
 extern void DrawList_RestoreNormalMode(void);
 extern void fn_802DC71C(int, int);
 extern void flushLightBatch(void);
-extern void fn_802DCAE4(int, float *, void *, void *, float);
+extern void queueLightSprite(int, float *, void *, void *, float);
 extern float lbl_80564C00, lbl_80564C04, sTwoPiFloat;
 extern float sPiFloat, sFiveFloat, sTwoFloat;
 extern double sTwoPiDouble, lbl_80564C28;
@@ -1023,7 +1023,7 @@ outer_body:
         ((ParticleVec3 *) (stack + 12))[0] = ((ParticleVec3 *) (transform + 0x18))[0];
         ((ParticleVec3 *) (stack + 12))[1] = ((ParticleVec3 *) (transform + 0x18))[1];
         ((ParticleVec3 *) (stack + 12))[2] = ((ParticleVec3 *) (transform + 0x18))[2];
-        fn_802DCAE4(*((int *) ((*((char **) (obj + 0xC))) + 4)), stack + 12, transform, record, *((float *) (record + 0x10)));
+        queueLightSprite(*((int *) ((*((char **) (obj + 0xC))) + 4)), stack + 12, transform, record, *((float *) (record + 0x10)));
         byteOffset += 0x14;
         row++;
       }

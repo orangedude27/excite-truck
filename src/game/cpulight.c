@@ -912,7 +912,7 @@ extern float lbl_80565040, lbl_80565044, lbl_80565048, lbl_8056504C;
 #pragma push
 #pragma small_data off
 extern unsigned char gCpuLightBillboardBatch[];
-void fn_802DCAE4(void *arg0, void *arg1, float farg0) {
+void queueLightSprite(void *arg0, void *arg1, float farg0) {
     unsigned char *g;
     void *data;
     float *coordOut;

@@ -1148,7 +1148,7 @@ void fn_802DC71C(int, int);
 void buildCameraBasis(float *);
 char *GetRacerEntry(int);
 float PSVECSquareDistance(void *, void *);
-void fn_802DCAE4(int, float *, float);
+void queueLightSprite(int, float *, float);
 void flushLightBatch(void);
 void DrawList_RestoreNormalMode(void);
 void disableCpuLighting(void);
@@ -1630,7 +1630,7 @@ extern "C" void drawTreeVolumes(void)
           {
             instance->position[1] = instance->anchor->height + instance->heightOffset;
           }
-          fn_802DCAE4(handle, instance->transform, alpha);
+          queueLightSprite(handle, instance->transform, alpha);
           ++lbl_8055FAA8;
           lbl_8055FAAC += cost;
         }
@@ -1688,7 +1688,7 @@ extern "C" void drawTreeVolumes(void)
               transform[6] = matrix[6] * scale;
               transform[7] = matrix[7] * scale;
               transform[8] = matrix[8] * scale;
-              fn_802DCAE4(handle, transform, alpha);
+              queueLightSprite(handle, transform, alpha);
               ++lbl_8055FAA8;
               lbl_8055FAAC += cost;
             }
