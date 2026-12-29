@@ -728,7 +728,7 @@ static inline f32 minFloat(f32 a, f32 b) { return a < b ? a : b; }
 static inline f32 maxFloat(f32 a, f32 b) { return a > b ? a : b; }
 #pragma push
 #pragma dont_inline off
-extern "C" void fn_8001E9B4(s32 arg0, s32 arg1) {
+extern "C" void drawLapTitle(s32 arg0, s32 arg1) {
     struct LapRecord {
         s32 pad0;
         struct Entry {
