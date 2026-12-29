@@ -1562,7 +1562,11 @@ void MRModel_ReleaseModel(long);
 #pragma push
 #pragma opt_propagation off
 #pragma cplusplus on
-/* Sets up the vehicle dashboard: stores a car-manager value, reads the "Chassis" property, then builds seven gauges and the slope record from the gauge-name string pool. */ extern "C" void setupVehicleDashboard(long vehicle, long baseValue) {
+/* Sets up one vehicle's instrument block: derives the car's value from the
+ * racer state block, registers it with the car manager, then fetches the
+ * "Chassis" config section through the vehicle's property object and builds
+ * the seven gauge records (0x54 bytes each, from +0x18C) and the slope record
+ * at +0x3D8 from the pooled entry-name strings. */ extern "C" void setupVehicleDashboard(long vehicle, long baseValue) {
     extern void setCarMgrEntryValue(int, int);
     extern char sTwelvePointThree;
     extern char sChassisPropertyLabel;
