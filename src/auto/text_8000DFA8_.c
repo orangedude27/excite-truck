@@ -356,7 +356,7 @@ extern void DrawList_saveViewport(void *, s32, s32, s32, s32);
 extern void DrawList_restoreViewport(void *, s32);
 extern s32 lbl_80558A98;
 extern s32 sScreenWidth, sScreenHeight;
-extern f32 lbl_805602CC, lbl_805602D0, lbl_805602D4;
+extern f32 gFloatThree, lbl_805602D0, lbl_805602D4;
 #pragma cplusplus on
 #pragma processor 750
 extern "C" void drawRaceCountdown(void)
@@ -396,9 +396,9 @@ extern "C" void drawRaceCountdown(void)
   *((s32 *) (text + 28)) = 0;
   scale = gFloatZero;
   alpha = 255;
-  if (!(time > lbl_805602CC))
+  if (!(time > gFloatThree))
   {
-    if ((time > lbl_805602D0) && (time <= lbl_805602CC))
+    if ((time > lbl_805602D0) && (time <= gFloatThree))
     {
       number = (count = (s32) ((f32) ceil(time)));
       if (number != lbl_80558A98)
