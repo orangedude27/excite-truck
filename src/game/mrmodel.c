@@ -192,10 +192,9 @@ void mrModelSortDisplayEntries(void) {
     int sourceIndex;
     int itemIndex;
     int count;
-    int itemOffset;
+    register int itemOffset;
     void *table;
     void **list;
-    void *entry;
 
     if (*(volatile unsigned char *)&gModelDisplayDirty == 0)
         return;
@@ -1474,9 +1473,7 @@ void MRModel_SubmitInstanceAt(int arg0, void *arg1, int arg2, int arg3) {
     } local;
     const float *rot;
     const float *input;
-    register float *out;
     void *manager;
-    void *groupHeader;
     unsigned long previousMask;
     unsigned long ok;
 
@@ -1485,11 +1482,9 @@ void MRModel_SubmitInstanceAt(int arg0, void *arg1, int arg2, int arg3) {
     previousMask = groupDrawMask;
     groupDrawMask = (int)arg3;
     manager = MRModel_GetInstance(arg0);
-    groupHeader = *(void **)((char *)manager + 4);
-    rot = (const float *)((char *)groupHeader + 0x20);
+    rot = (const float *)((char *)*(void **)((char *)manager + 4) + 0x20);
     input = (const float *)arg1;
-    out = local.vector;
-    if (out == rot) {
+    if (local.vector == rot) {
         float x, y, z;
         float m0, m3, m6, m1, m4, m7, m2, m5, m8;
         m3 = input[3];
@@ -1504,9 +1499,9 @@ void MRModel_SubmitInstanceAt(int arg0, void *arg1, int arg2, int arg3) {
         x = rot[0];
         y = rot[1];
         z = rot[2];
-        out[0] = z * m6 + (x * m0 + y * m3);
-        out[1] = z * m7 + (x * m1 + y * m4);
-        out[2] = z * m8 + (x * m2 + y * m5);
+        local.vector[0] = z * m6 + (x * m0 + y * m3);
+        local.vector[1] = z * m7 + (x * m1 + y * m4);
+        local.vector[2] = z * m8 + (x * m2 + y * m5);
     } else {
         float m00, m10, m20, m01, m11, m21, m02, m12, m22;
         float y;
@@ -1519,21 +1514,21 @@ void MRModel_SubmitInstanceAt(int arg0, void *arg1, int arg2, int arg3) {
         m12 = input[5];
         m02 = input[2];
         m22 = input[8];
-        out[0] = rot[2] * m20 + (rot[0] * m00 + rot[1] * m10);
+        local.vector[0] = rot[2] * m20 + (rot[0] * m00 + rot[1] * m10);
         y = rot[1];
-        out[1] = rot[2] * m21 + (rot[0] * m01 + y * m11);
+        local.vector[1] = rot[2] * m21 + (rot[0] * m01 + y * m11);
         y = rot[1];
-        out[2] = rot[2] * m22 + (rot[0] * m02 + y * m12);
+        local.vector[2] = rot[2] * m22 + (rot[0] * m02 + y * m12);
     }
     {
-        float tx = out[0] + input[9];
-        float ty = out[1] + input[10];
-        register float tz = input[11] + out[2];
-        out[0] = tx;
-        out[1] = ty;
-        out[2] = tz;
+        float tx = local.vector[0] + input[9];
+        float ty = local.vector[1] + input[10];
+        float tz = input[11] + local.vector[2];
+        local.vector[0] = tx;
+        local.vector[1] = ty;
+        local.vector[2] = tz;
     }
-    ok = isPointInViewVolume(out, &local.status, &local.scalar, *(float *)((char *)groupHeader + 0x1C));
+    ok = ((int (*)(float, void *, unsigned char *, float *))isPointInViewVolume)(*(float *)((char *)*(void **)((char *)manager + 4) + 0x1C), local.vector, &local.status, &local.scalar);
     if (ok)
         MRModel_SubmitInstance(arg0, gxAllocTransformRecord(arg1), arg2, local.status, local.scalar);
     groupDrawMask = previousMask;
@@ -1750,11 +1745,11 @@ void MRModel_SubmitInstanceWithTexture(int instanceId, const float *transform, i
     }
 }
 #pragma pop
- extern void fn_802DABA4(const float *);
-/* Forward the caller's six-float model transform to fn_802DABA4, which
+ extern void queueViewBasisVec3s(const float *);
+/* Forward the caller's six-float model transform to queueViewBasisVec3s, which
  * scales it into a 12-float array and queues it as a draw record.  It is a
  * tail call, so the transform pointer simply stays in r3. */
-/* Tail-call thunk: forwards the caller's six-float transform to fn_802DABA4, which scales it into a 12-float array and queues it as a draw record. */ void applyViewBasisToRenderState(const float *transform) { fn_802DABA4(transform); }
+/* Tail-call thunk: forwards the caller's six-float transform to queueViewBasisVec3s, which scales it into a 12-float array and queues it as a draw record. */ void applyViewBasisToRenderState(const float *transform) { queueViewBasisVec3s(transform); }
 
 /* Queue the caller's 12-float model transform as a draw record, then select it
  * as the current GX state: gxAllocTransformRecord returns the new record's handle and
