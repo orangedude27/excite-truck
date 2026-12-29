@@ -496,7 +496,7 @@ extern "C" u32 getVirtualValue(GameVirtualObject* object, u32 argument, u32 fall
    localeEntryId at lbl_802FAFA0[1], clears the lbl_8034EC40 table header
    (word 1 = 0x7B) and writes the 0xFFFF0000 / 0x7F000000 defaults into
    lbl_8055D328 / lbl_8055D32C. */
-void fn_80005364(void) {
+void initGameMenuDefaults(void) {
     fn_8000D838(&lbl_8055D320);
     *(u32 *)&lbl_8055D328 = 0xFFFF0000; lbl_8034EC40[1] = 0x7B; lbl_8034EC40[0] = 0; lbl_802FAFA0[1] = localeEntryId;
     lbl_8034EC40[3] = lbl_8034EC40[2] = 0;
