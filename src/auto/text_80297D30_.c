@@ -22,10 +22,8 @@ extern void fn_8000D838(void *record);
    "lfs; stfs" adjacent. Tried: pragma scheduling/opt_propagation on-off,
    const/volatile globals, pointer temporaries - all stay at 200. */
 void initPiQuarterDefault55F7A0(void) {
-    do {
-        registerStaticDtorRecord(&sStaticDtorRecord55F798);
-        s_piQuarter = sPiQuarterConst;
-    } while (0);
+    registerStaticDtorRecord(&sStaticDtorRecord55F798);
+    s_piQuarter = sPiQuarterConst; /* pi/4 from .sdata2 */
 }
 #pragma pop
 
