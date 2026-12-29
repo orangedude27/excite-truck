@@ -56,3 +56,7 @@ void initTimedUiGroup(void) {
     __register_global_object(&sTimedUiGroupObj, safeDeleteObject15, sDtorLink_80498F14);
 }
 #pragma pop
+
+#pragma force_active on
+__declspec(section ".ctors") void (* const _ctor_fn_80262EF8_0)(void) = initTimedUiGroup;
+#pragma force_active reset
