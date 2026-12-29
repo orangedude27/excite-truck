@@ -343,7 +343,7 @@ namespace nw4hbm { namespace lyt { class Pane; class Material; namespace res { c
 
 extern "C" const char lbl_8031EE58[];
 extern "C" { DECL_SECTION(".sdata") extern const char lbl_805597F0[]; }
-extern "C" const char lbl_8031F208[];
+extern "C" const char sAnimTargetPaneMaxAssertMsg[];
 extern "C" f32 lbl_80560E64;
 class Freeable800C6A1C { public: virtual void free(s32); };
 class Pad1F0_800C6A1C { public: u8 pad[0x1F0]; };
@@ -7381,7 +7381,7 @@ void nw4hbm::lyt::AnimTransformBasic::Animate(unsigned long arg1, nw4hbm::lyt::P
                 if (item[2] != 2) Panic__Q26nw4hbm2dbFPCciPCce(file + 0, 0xC6, file + 0xB0);
                 f32 value = evaluateHermiteCurve(item + *(s32 *)(item + 8), *(u16 *)(item + 4), frame);
                 u32 index = item[1];
-                if (index >= 0xA) Panic__Q26nw4hbm2dbFPCciPCce(lbl_805597F0, 0xFA, lbl_8031F208);
+                if (index >= 0xA) Panic__Q26nw4hbm2dbFPCciPCce(lbl_805597F0, 0xFA, sAnimTargetPaneMaxAssertMsg);
                 *(f32 *)((u8 *)arg2 + index * 4 + 0x2C) = value;
                 itemOffsets += 4;
                 itemIndex++;
