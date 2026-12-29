@@ -35,3 +35,6 @@ void initModelDisplayStatics(void) {
     gModelNameOverrideTable_local[0] = 0;
 }
 #pragma pop
+
+#include <types.h>
+DECL_SECTION(".ctors") funcptr_t D_802ED5A4 = initModelDisplayStatics;
