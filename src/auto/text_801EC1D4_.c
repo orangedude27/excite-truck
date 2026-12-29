@@ -1599,6 +1599,8 @@ void MRModel_ReleaseModel(long);
     setupGaugeFromConfig((void *)(vehicle + 0x18C), (void *)chassisId,
                 *(int *)((char *)vehicle + 0x178), gaugeNames + 0x1F0,
                 *(int *)((char *)vehicle + 0x3C) + 0x4C, sGaugeRangeFraction, sZeroPointZero);
+    /* Slope record (+0x3D8, 0x14 bytes) fitted from the chassis part's val1/val2
+     * vectors, scaled by sGaugeRangeFraction. */
     setupSlopeFromPoints((void *)(vehicle + 0x3D8), (void *)chassisId,
                 (int)(gaugeNames + 0x1FC),
                 *(int *)((char *)vehicle + 0x3C) + 0x4C,
