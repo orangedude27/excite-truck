@@ -1,7 +1,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-__declspec(section ".sdata") extern char lbl_8055F238[];
+__declspec(section ".sdata") extern char sUnitStaticDtorRecord_8024512C_[];
 int lbl_80498890[5] = {0};
 static int sDtorLink_804988A4[3] = {0};
 static struct SaveInterface {
@@ -29,7 +29,7 @@ extern void __register_global_object(void *, void *, void *);
 #pragma scheduling 603
 #pragma opt_propagation off
 /* Static initializer (__sinit) of the global save interface: reset the save-config flags, store the interface's callbacks, defaults and menu text scale 0, then register its destructor. */ void initSaveInterface(void) {
-    fn_8000D838(lbl_8055F238);
+    fn_8000D838(sUnitStaticDtorRecord_8024512C_);
     lbl_80498890[0] = 0;
     lbl_80498890[2] = 0;
     lbl_80498890[1] = 0x7B;
