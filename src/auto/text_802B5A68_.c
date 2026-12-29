@@ -1984,7 +1984,7 @@ s32 adjustSelectedDebugLowerValue(s32 deltaIndex) {
 #pragma scheduling reset
 void fn_802B83CC(void)
 {
-  Struct804BFF80 *callbackState;
+      DebugViewerInputState *callbackState;
   Fn802B83CCEntry *entry;
   Struct804BFF80 *state = (Struct804BFF80 *) (&gDebugInputState);
   Fn802B83CCEntry *actionEntry;
