@@ -566,8 +566,8 @@ s32 runUiGroupScreen(void *menuGroup) {
 f32 __repair_phase_f29;
     f32 fadeIn;
 f32 __repair_phase_f28;
-    f32 f31;
-    f32 f30;
+    f32 reservedF31;
+    f32 reservedF30;
     f32 duration;
     s32 animeNotified;
     s32 belowZero;
