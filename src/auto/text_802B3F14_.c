@@ -16,7 +16,7 @@ extern void destroyMaterialSetRegistry(void);
 #pragma push
 #pragma small_data off
 /* 12-byte link node __register_global_object chains this object's destructor with. */
-extern int lbl_804BE1F0[];
+extern int sMaterialSetRegistryLinkNode[];
 #pragma pop
 /* Global list of the "umat-DLO-SetPlacer" objects buildMatListFromModel creates. */
 extern PtrTable gMaterialSetRegistry;
@@ -35,7 +35,7 @@ extern unsigned char sDtorRecord_8055F9A8;
     gMaterialSetRegistry.items = &gMaterialSetRegistry.entries[0];
     gMaterialSetRegistry.capacity = 16;
     gMaterialSetRegistry.count = 0;
-    __register_global_object((void *)&gMaterialSetRegistry, (void *)destroyMaterialSetRegistry, (void *)&lbl_804BE1F0[0]);
+    __register_global_object((void *)&gMaterialSetRegistry, (void *)destroyMaterialSetRegistry, (void *)&sMaterialSetRegistryLinkNode[0]);
 }
 # pragma opt_dead_assignments reset
 # pragma opt_propagation reset
