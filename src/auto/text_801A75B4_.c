@@ -233,7 +233,12 @@ extern int setStringOption(int, int, char *);
 }
 #pragma pop
 extern float lbl_80562458;
-static inline void copy_recs_801A7A5C(ControllerInputState *src, ControllerInputState *dst, char *base) {
+/* The input module's record copy: the four controller rows from src to dst and,
+ * through base, the pointer copy at base+0x320 to the one at base+0x32C.  It is
+ * kept in its source form, but the compiler inlined it at every call site, so the
+ * matched functions in this unit carry expanded copies of this body and nothing
+ * calls this helper. */
+static inline void copyInputState(ControllerInputState *src, ControllerInputState *dst, char *base) {
     int i;
     float fa, fb;
     unsigned char ba, bb;
