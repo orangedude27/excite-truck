@@ -6,7 +6,7 @@
 extern void fn_8000D838(void *);
 extern s32 sDescriptorStateWords[];
 extern s32 sDescriptorStateHandle;
-extern s32 lbl_8055F220;
+extern s32 sDescriptorStateStatus;
 #pragma scheduling invalid_target
 #pragma opt_propagation off
 #pragma opt_dead_assignments off
@@ -16,7 +16,7 @@ void initDescriptorState(void) {
 #define InitStateSubsys fn_8000D838
 #define gStateSubsysHandle sDescriptorStateHandle
 #define gStateWords sDescriptorStateWords
-#define gStateStatus lbl_8055F220
+#define gStateStatus sDescriptorStateStatus
     s32 defaultCount;
     s32 *stateAfterFirst;
     InitStateSubsys(&gStateSubsysHandle);
