@@ -8,7 +8,7 @@ typedef struct LineInfoCacheEntry { void *obj; unsigned char name[0x40]; int ref
 extern int strcmp(const char *, const char *);
 extern void *getQuietValueFile(const char *);
 extern void releaseValueFile(void *);
-extern void *fn_8013184C(void);
+extern void *registerValueFileStaticObject(void);
 extern void Abend_Log(const char *, ...);
 extern const char sLineInfoValFile[];
 extern const char sLineInfoUsingTableMsg[];
@@ -338,7 +338,7 @@ copied:
       }
       else
       {
-        handle = fn_8013184C();
+        handle = registerValueFileStaticObject();
       }
       resource = buildLineInfo(handle, (char *) (&keyName));
       releaseValueFile(valueFile);

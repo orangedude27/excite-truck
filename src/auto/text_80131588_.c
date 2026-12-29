@@ -159,7 +159,7 @@ s32 valueFileLoadHumanReadable(void) {
     return 0;
 }
 #pragma scheduling invalid_target
-void *fn_8013184C(void)
+void *registerValueFileStaticObject(void)
 {
   if (lbl_8055E060 == 0)
   {

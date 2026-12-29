@@ -116,7 +116,7 @@ extern u8 lbl_8033B5B8[];
 void buildStaticGobTable(void);
 void serializeStaticObjects(void *);
 void setSecondaryCollisionGroupThunk(void);
-void *fn_8013184C(void);
+void *registerValueFileStaticObject(void);
 void *operatorNew(u32, void *);
 void *initSoeventNode(void *, s32, s32, s32, s32, void *);
 void *getSceneState(void);
@@ -2444,7 +2444,7 @@ extern "C" void *createStaticObjectInstance(void *owner, void *worldMatrix, s32 
     void *context;
     StaticObjectNode *node;
 
-    context = fn_8013184C();
+    context = registerValueFileStaticObject();
     list = staticObjectListHead;
     node = (StaticObjectNode *)operatorNew(0x4C, lbl_8033B5B8);
     if (node != 0) node = (StaticObjectNode *)initSoeventNode(node, id, classId, (s32)owner, (s32)worldMatrix, context);
@@ -2461,7 +2461,7 @@ extern u8 lbl_8033B5B8[];
 void buildStaticGobTable(void);
 void serializeStaticObjects(void *);
 void setSecondaryCollisionGroupThunk(void);
-void *fn_8013184C(void);
+void *registerValueFileStaticObject(void);
 void *operatorNew(u32, void *);
 void *initSoeventNode(void *, s32, s32, s32, s32, void *);
 void *getSceneState(void);

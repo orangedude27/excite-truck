@@ -10,7 +10,7 @@
 extern void *s_globalParametersItem;
 extern int ensureResourceLoaded(const char *);
 extern int loadUMatArchives(const char *);
-extern int fn_8013184C(void);
+extern int registerValueFileStaticObject(void);
 extern const char s_umatValPath[];
 extern int stricmp(const char *, const char *);
 #pragma cplusplus on
@@ -243,7 +243,7 @@ extern "C" void initUMat(void) {
     ensureResourceLoaded((const char *)resourcePath);
     loadUMatArchives((const char *)resourcePath);
     if (s_globalParametersItem == 0) {
-        s_globalParametersItem = (void *)fn_8013184C();
+        s_globalParametersItem = (void *)registerValueFileStaticObject();
     }
 }
 
