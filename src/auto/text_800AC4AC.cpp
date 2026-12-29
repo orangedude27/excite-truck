@@ -2001,9 +2001,9 @@ extern s32 VFiPFCACHE_WriteData(void *, s32, s32, s32, u16, u32 *, s32);
 extern s32 vfMemset(s32, s32);
 #pragma push
 #pragma opt_strength_reduction off
-/* Zero the data sectors of one FAT cluster: claim a cache page, then for each of
- * the volume's sectors-per-cluster read the sector into the page, wipe it and
- * write it back. Called before a freed cluster is handed to a new file. */
+/* Zero the data sectors of one FAT cluster: claim a data cache page, then for each of
+   * the volume's sectors-per-cluster read the sector into the page, wipe it and
+   * write it back. Called before a freed cluster is handed to a new file. */
 extern "C" s32 zeroFatClusterData(void *volume, s32 cluster) {
     void *page;      /* cache page holding the sector being cleared */
     s32 pageIndex;   /* page's slot in the cache */
