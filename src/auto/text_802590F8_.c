@@ -3,7 +3,7 @@
 
 #include <types.h>
 
-extern void *lbl_8055F378;
+extern void *sDtorRecord_8055F378;
 extern s32 lbl_8055F380;
 extern s32 lbl_80498E80[];
 void fn_8000D838(void *);
@@ -17,7 +17,7 @@ void initGlobalObjectState(void) {
        (fn_8000D838 pushes it, marking it 0x31 and linking it at gDtorChainHead), then
        clear the object's state block, leaving its fragment number 0x7B, and arm the
        node's own state word. */
-#define initNode   lbl_8055F378
+#define initNode   sDtorRecord_8055F378
 #define stateWord  lbl_8055F380
 #define stateBlock lbl_80498E80
     s32 value;
