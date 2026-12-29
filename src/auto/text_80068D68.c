@@ -1,3 +1,7 @@
+static unsigned char s_wudRegHidDesc[0x1A0] = { 1 };
+static unsigned char s_wudRegCntName[0x438] = { 1 };
+static char s_wudRegFmt1[0x18] = " ";
+static char s_wudRegFmt2[0x10] = " ";
 static struct {
     unsigned char cb[0x6F8];
     unsigned char scArray[0x570];
