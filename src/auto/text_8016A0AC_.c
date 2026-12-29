@@ -82,7 +82,7 @@ extern void initModelBEntryElement(u8*);
 extern u8 *releaseModelEntryElement(u8*, s32);
 extern void initModelRecordElement(u8*);
 extern void *releaseModelRecordElement(void*, s32);
-extern char lbl_804302E0[];
+extern char sModelGlobalState[];
 extern float lbl_8056195C;
 extern void *getTrackRootObject(void);
 extern void *getDifficultySettingString(void*);
@@ -576,8 +576,8 @@ s32 buildCoursePathGraph(s32 unused) {
     float v1[3];
     register float base;
     float limit;
-    aMgr = (Ctr804302F0 *)(lbl_804302E0 + 0x38);
-    bMgr = (Ctr804302F0 *)(lbl_804302E0 + 0x60);
+    aMgr = (Ctr804302F0 *)(sModelGlobalState + 0x38);
+    bMgr = (Ctr804302F0 *)(sModelGlobalState + 0x60);
     if (aMgr->ptr10 != 0) {
         freeArrayWithCallback(aMgr->ptr10, releaseModelRecordElement);
         aMgr->ptr10 = 0;
@@ -663,12 +663,12 @@ s32 buildCoursePathGraph(s32 unused) {
                                         aEnt->data[10] = floats[10];
                                         {
                                             register s32 found = -1;
-                                            s32 ctr = ((Ctr804302F0 *)(lbl_804302E0 + 0x10))->count;
-                                            for (p2 = (AEntry *)((Ctr804302F0 *)(lbl_804302E0 + 0x10))->data; ctr > 0; p2++, ctr--) {
-                                                if (p2->ptr4 == aEnt->ptr4) { found = (s32)(p2 - (AEntry *)((Ctr804302F0 *)(lbl_804302E0 + 0x10))->data); break; }
+                                            s32 ctr = ((Ctr804302F0 *)(sModelGlobalState + 0x10))->count;
+                                            for (p2 = (AEntry *)((Ctr804302F0 *)(sModelGlobalState + 0x10))->data; ctr > 0; p2++, ctr--) {
+                                                if (p2->ptr4 == aEnt->ptr4) { found = (s32)(p2 - (AEntry *)((Ctr804302F0 *)(sModelGlobalState + 0x10))->data); break; }
                                             }
                                             if (0 <= found) {
-                                                aEnt->ptr8 = &((AEntry *)((Ctr804302F0 *)(lbl_804302E0 + 0x10))->data)[found];
+                                                aEnt->ptr8 = &((AEntry *)((Ctr804302F0 *)(sModelGlobalState + 0x10))->data)[found];
                                                 aEnt->b3c = 0;
                                                 aEnt->f44 = base;
                                                 aEnt->flag = 1;

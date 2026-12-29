@@ -155,7 +155,7 @@ public:
    by hundreds of units, too many to rename, so it is aliased here. */
 #define freeNewObject fn_80128668
 /* Registered deleting destructor of the global model-entry container at
-   lbl_804302E0+0x60 (its sibling destroyModelRecordContainer does the same for the model-record
+   sModelGlobalState+0x60 (its sibling destroyModelRecordContainer does the same for the model-record
    container at +0x38): release the owned array of 0x2C-byte entries through its
    element destructor releaseModelEntryElement, clear the container fields, and
    free the container itself when deleteFlag > 0. */
@@ -181,7 +181,7 @@ void *destroyModelEntryContainer(void *container, s32 deleteFlag) {
 }
 
 extern void releaseModelRecordElement(void *);
-// Global container object (lbl_804302E0+0x28): owns a dynamic array of elements.
+// Global container object (sModelGlobalState+0x28): owns a dynamic array of elements.
 typedef struct {
     void *data;   // 0x0
     s32 count;    // 0x4
@@ -191,7 +191,7 @@ typedef struct {
     s32 cap;      // 0x14
 } ObjArray;
 /* Registered deleting destructor for the global model-record container at
-   lbl_804302E0+0x28: release its owned array through releaseModelRecordElement via
+   sModelGlobalState+0x28: release its owned array through releaseModelRecordElement via
    the runtime array-delete freeArrayWithCallback, clear the container fields, and
    free the container itself when deleteFlag > 0. */
 void *destroyModelRecordContainer(void *container, s32 deleteFlag) {
@@ -217,7 +217,7 @@ void *destroyModelRecordContainer(void *container, s32 deleteFlag) {
 }
 
 extern void destroyModelInstanceElement(void *);
-/* Registered global-object destructor for the model-instance pool at lbl_804302E0+0x10
+/* Registered global-object destructor for the model-instance pool at sModelGlobalState+0x10
    (gModelEntryPool): release its owned array of 0x28-byte entries through the element
    destructor destroyModelInstanceElement, clear the pool fields, and free the pool
    itself when deleteFlag > 0. */
@@ -865,7 +865,6 @@ void constructObjectEntryDefaults(void *);
 extern "C" void constructMarkerEntryDefaults(void *);
 extern "C" void constructObjectEntryDefaults(void *);
 extern "C" s8 fn_8016C768(void *arg0, void *arg1, void *arg2) {
-    #pragma scheduling on
     struct Blk { struct { s32 m[9]; } a; struct { s32 v[3]; } b; };
     struct Item {
         virtual const char *name();
@@ -903,7 +902,8 @@ extern "C" s8 fn_8016C768(void *arg0, void *arg1, void *arg2) {
             i++;
         }
         {
-            s32 mem = ((s32 (*)(s32, char *))operatorNewArray)(count * 0x44 + 0x10, str + 0x12C);
+            s32 sz = count * 0x44;
+            s32 mem = ((s32 (*)(s32, char *))operatorNewArray)(sz + 0x10, str + 0x12C);
             s32 r = ((s32 (*)(s32, void *, void *, s32, s32))constructNewArray)(mem, (void *)constructObjectEntryDefaults, (void *)destroyObjectWithHandle, 0x44, count);
             list->data = r;
             list->count = count;
@@ -925,7 +925,8 @@ extern "C" s8 fn_8016C768(void *arg0, void *arg1, void *arg2) {
             i++;
         }
         {
-            s32 mem = ((s32 (*)(s32, char *))operatorNewArray)(count * 0x38 + 0x10, str + 0x14C);
+            s32 sz = count * 0x38;
+            s32 mem = ((s32 (*)(s32, char *))operatorNewArray)(sz + 0x10, str + 0x14C);
             s32 r = ((s32 (*)(s32, void *, void *, s32, s32))constructNewArray)(mem, (void *)constructMarkerEntryDefaults, (void *)destroyObjectSimple, 0x38, count);
             list->data = r;
             list->count = count;
@@ -3687,6 +3688,7 @@ extern "C" s32 fn_8017133C(void *arg0, s32 arg1, s8 *arg2) {
         virtual void p0(); virtual void p1(); virtual void p2();
         virtual s32 m3();
     };
+    register s8 *outFlag = arg2;
     register void *obj;
     register void *holder;
     u32 result;
@@ -3697,7 +3699,7 @@ extern "C" s32 fn_8017133C(void *arg0, s32 arg1, s8 *arg2) {
     u32 r25;
     s32 r4v;
     s32 cond;
-    register void *info;
+    void *info;
     void *ent;
     volatile f32 sp1C, sp18, sp14, sp10, spC, sp8;
     f32 x, y, dx, dy;
@@ -3731,7 +3733,6 @@ extern "C" s32 fn_8017133C(void *arg0, s32 arg1, s8 *arg2) {
                     r25 = ((f32)mslSqrt(dx * dx + dy * dy, y, x, dx, dy) > *(f32 *)((u8 *)item + 0x34)) ? 1 : 0;
                     d = (PSVECDotProduct((u8 *)item + 0x18, (u8 *)data + 0x54, *(f32 *)((u8 *)item + 0x34)) < 0.0f);
                     if (*(s32 *)((u8 *)holder + 0x10) == *(s32 *)((u8 *)*(void **)((u8 *)holder + 4) + 4) - 1 && r25) {
-                        result = 0;
                         *(u8 *)((u8 *)(*(s32 **)*(void **)((u8 *)holder + 4)) + *(s32 *)((u8 *)holder + 0x10) * 0x38 + 0x30) = 0;
                     } else {
                         if (r25 || d) {
@@ -3740,40 +3741,37 @@ extern "C" s32 fn_8017133C(void *arg0, s32 arg1, s8 *arg2) {
                                 *(f32 *)((u8 *)obj + 0xC) = 0.0f;
                             }
                             if (*(f32 *)((u8 *)obj + 0xC) > lbl_80561A28) {
-                                *arg2 = 1;
+                                *outFlag = 1;
                             } else {
-                                *arg2 = 0;
+                                *outFlag = 0;
                             }
                         } else {
                             *(u8 *)((u8 *)obj + 8) = 0;
                             *(f32 *)((u8 *)obj + 0xC) = 0.0f;
-                            *arg2 = 0;
+                            *outFlag = 0;
                         }
                         result = 1;
+                        goto done;
                     }
-                } else {
-                    result = 0;
                 }
+                result = 0;
             } else {
                 result = 0;
             }
-        }
-        if (result == 0 &&
-            *(s32 *)((u8 *)(void *)getRegisteredObject(*(s32 *)((u8 *)(*(void **)((u8 *)*(void **)((u8 *)arg0 + 4) + index)) + 4)) + 0x10) == 0x50434152) {
-            data = (void *)getRegisteredObject(*(s32 *)((u8 *)(*(void **)((u8 *)*(void **)((u8 *)arg0 + 4) + index)) + 4));
-            if (((Pcr *)*(void **)((u8 *)data + 0x270C))->m3() & 0x10) {
-                ent = *(void **)((u8 *)*(void **)((u8 *)arg0 + 4) + index);
-                if (*(u8 *)((u8 *)ent + 8) == 0) {
+        done:
+            if (result == 0 &&
+                *(s32 *)((u8 *)(void *)getRegisteredObject(*(s32 *)((u8 *)(*(void **)((u8 *)*(void **)((u8 *)arg0 + 4) + index)) + 4)) + 0x10) == 0x50434152) {
+                info = (void *)getRegisteredObject(*(s32 *)((u8 *)(*(void **)((u8 *)*(void **)((u8 *)arg0 + 4) + index)) + 4));
+                if ((((Pcr *)*(void **)((u8 *)info + 0x270C))->m3() & 0x10) &&
+                    *(u8 *)((u8 *)*(void **)((u8 *)*(void **)((u8 *)arg0 + 4) + index) + 8) == 0) {
+                    ent = *(void **)((u8 *)*(void **)((u8 *)arg0 + 4) + index);
                     *(u8 *)((u8 *)ent + 8) = 1;
                     *(f32 *)((u8 *)ent + 0xC) = 0.0f;
-                }
-            } else {
-                if (!(((Pcr *)*(void **)((u8 *)data + 0x270C))->m3() & 0x10)) {
+                } else if (!(((Pcr *)*(void **)((u8 *)info + 0x270C))->m3() & 0x10) &&
+                           *(u8 *)((u8 *)*(void **)((u8 *)*(void **)((u8 *)arg0 + 4) + index) + 8) != 0) {
                     ent = *(void **)((u8 *)*(void **)((u8 *)arg0 + 4) + index);
-                    if (*(u8 *)((u8 *)ent + 8) != 0) {
-                        *(u8 *)((u8 *)ent + 8) = 0;
-                        *(f32 *)((u8 *)ent + 0xC) = 0.0f;
-                    }
+                    *(u8 *)((u8 *)ent + 8) = 0;
+                    *(f32 *)((u8 *)ent + 0xC) = 0.0f;
                 }
             }
         }

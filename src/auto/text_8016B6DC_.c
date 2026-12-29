@@ -8,7 +8,7 @@ typedef struct {
     int unk10;
     int unk14;
 } InitObj;
-int lbl_804302E0[4] = {0};
+int sModelGlobalState[4] = {0};
 static InitObj sObj1 = {0};
 static int sDtorLink2[4] = {0};
 static InitObj sObj2 = {0};
@@ -36,7 +36,7 @@ void initModelGlobalStatics(void) {
     sObj1.unk4 = 0;
     sObj1.unk14 = 0;
     sObj1.unk10 = 0;
-    __register_global_object(&sObj1, destroyModelInstancePool, (InitObj *)lbl_804302E0);
+    __register_global_object(&sObj1, destroyModelInstancePool, (InitObj *)sModelGlobalState);
 
     sObj2.unk0 = 0;
     sObj2.unk8 = 0;
