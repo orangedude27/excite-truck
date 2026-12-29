@@ -4904,6 +4904,73 @@
     }
    }
   },
+  "tedash-val-debug-viewer-terrain-brush-editing": {
+   "title": "tedash.val debug viewer: terrain brush editing",
+   "topic": "mechanics",
+   "by": "api-qwen4-p3-high-1",
+   "file": "docs/tedash-val-debug-viewer-terrain-brush-editing.md",
+   "updated_at": 1798545476.8172743,
+   "open_to_agents": true,
+   "sha256": "55e0904eacaaef5a0e97bac2c823d2e0b182623abd2082574d58c3f4a942c37e",
+   "cites": {
+    "PSVECNormalize": {
+     "code": "",
+     "matched": true
+    },
+    "applyBrushSample": {
+     "code": "",
+     "matched": true
+    },
+    "drawDebugWorldPoint": {
+     "code": "",
+     "matched": true
+    },
+    "drawTerrainMarkerCallback": {
+     "code": "",
+     "matched": true
+    },
+    "forEachBrushCell": {
+     "code": "",
+     "matched": false
+    },
+    "getDebugViewScale": {
+     "code": "",
+     "matched": true
+    },
+    "isDebugCoordOutOfRange": {
+     "code": "",
+     "matched": true
+    },
+    "noopTerrainDebugViewerClose": {
+     "code": "",
+     "matched": true
+    },
+    "noopTerrainDebugViewerOpen": {
+     "code": "",
+     "matched": true
+    },
+    "probeGroundFromScreenRay": {
+     "code": "",
+     "matched": false
+    },
+    "rebuildDirtyTerrainBlocks": {
+     "code": "",
+     "matched": true
+    },
+    "terrainRebuildTimerExpired": {
+     "code": "",
+     "matched": true
+    },
+    "updateDebugViewer": {
+     "code": "",
+     "matched": true
+    },
+    "updateTerrainBrush": {
+     "code": "",
+     "matched": true
+    }
+   }
+  },
   "the-track-sol-solb-collision-resource-header-byte-swap-solid": {
    "title": "The track.sol (SOLB) collision resource: header, byte-swap, solid records and quadtree",
    "topic": "formats",
