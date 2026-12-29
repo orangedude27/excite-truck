@@ -245,7 +245,7 @@ extern "C" char *lbl_8055B6B0;
 extern "C" s32 fn_80128668(void);
 extern "C" s32 (*sUiFlowResultCallback)(s32 *);
 extern "C" s32 requestFade(s32);
-/* Deleting-destructor thunk for the UI global object at lbl_80489C88+0x6630: clears its three header words, frees it through the ring allocator when deleteFlag > 0, and returns the object. */ extern "C" void *destroyUiGlobalObject(void *obj, s32 deleteFlag) {
+/* Deleting-destructor thunk for the UI global object at gTrackMusicState_80489C88+0x6630: clears its three header words, frees it through the ring allocator when deleteFlag > 0, and returns the object. */ extern "C" void *destroyUiGlobalObject(void *obj, s32 deleteFlag) {
     /* Reset the object's three 32-bit fields to 0, then free it when arg1 > 0 (deleting-destructor helper). */
     if (obj != 0) {
         if (obj != 0) {

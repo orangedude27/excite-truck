@@ -13,7 +13,7 @@ typedef struct DtorNode_802114F4 {
 typedef struct ModState_802114F4 {
     int a, b, c, d, e;
 } ModState_802114F4;
-ModState_802114F4 lbl_80489C88 = {0};
+ModState_802114F4 gTrackMusicState_80489C88 = {0};
 static char sPad_802114F4[0x6418 - sizeof(ModState_802114F4)] = {0};
 static DtorNode_802114F4 sDtorLink1_802114F4 = {0};
 static InitArray_802114F4 sObj1_802114F4 = {0};
@@ -34,11 +34,11 @@ extern void destroyUiGlobalObject(void);
  * them plus this unit's record on the static-destructor chain. */
 void initTrackMusicStatics(void) {
     fn_8000D838(sDtorRecord_8055EEB0);          /* this unit's static-destructor record */
-    lbl_80489C88.a = 0;
-    lbl_80489C88.b = 123;
-    lbl_80489C88.c = 0;
-    lbl_80489C88.d = 0;
-    lbl_80489C88.e = 0;
+    gTrackMusicState_80489C88.a = 0;
+    gTrackMusicState_80489C88.b = 123;
+    gTrackMusicState_80489C88.c = 0;
+    gTrackMusicState_80489C88.d = 0;
+    gTrackMusicState_80489C88.e = 0;
     lbl_8055EEB8 = 0x7f000000;
     /* The path list: entries point into its own 0x80-entry storage. */
     sObj1_802114F4.data = sObj1_802114F4.storage;
