@@ -802,7 +802,7 @@ typedef struct RaceOverlay {
 
 extern s32 Sound_isActive(void);
 extern void drawCountdownTimer(void);
-extern void fn_80010F38(void *, s32, s32, s32, f32);
+extern void addHudListMarker(void *, s32, s32, s32, f32);
 extern void fn_800111A4(void *, s32, s32, s32, s32, f32);
 extern void updateSpeedAndBoostGauges(void *);
 extern void drawCarProgressBars(void *);
@@ -930,7 +930,7 @@ extern s32 isAlternateModeEnabled(void *, f32, f32);
                 if (((s32 (*)(void))isAlternateModeEnabled)() != 0) {
                     fn_800111A4(marker, posX, posY, posZ, 7, lbl_80560368);
                 } else {
-                    fn_80010F38(marker, posX, posY, 6, lbl_80560368);
+                    addHudListMarker(marker, posX, posY, 6, lbl_80560368);
                 }
             }
             if (gSession->hudMask & HUD_INCIDENTS) {
@@ -948,10 +948,10 @@ extern s32 isAlternateModeEnabled(void *, f32, f32);
                     if (*(s32 *)incident >= 0) {
                         s32 kind = *(s32 *)(incident + 0x14);
                         if (kind > 9 && kind < 0xD) {
-                            fn_80010F38(MSG_KILLED, (s32)(scale * (one - *(f32 *)(incident + 8))),
+                            addHudListMarker(MSG_KILLED, (s32)(scale * (one - *(f32 *)(incident + 8))),
                                         (s32)(scale * (one - *(f32 *)(incident + 0xC))), 8, one);
                         } else {
-                            fn_80010F38(MSG_DAMAGE, (s32)(scale * (one - *(f32 *)(incident + 8))),
+                            addHudListMarker(MSG_DAMAGE, (s32)(scale * (one - *(f32 *)(incident + 8))),
                                         (s32)(scale * (one - *(f32 *)(incident + 0xC))), 8, one);
                         }
                     }
@@ -1473,7 +1473,7 @@ extern "C" void fn_80015F30(void* arg0) {
    f32 a=lbl_8056040C*value;
    f32 b;
    s32 rounded;
-   if(a<lbl_80560360) b=a-0.5f; else b=0.5f+a;
+   if(lbl_80560360 > a) b=a-0.5f; else b=0.5f+a;
    rounded=(s32)b;
    f32 scale=(high-low)/lbl_8056040C;
    ((void(*)(f32,f32,f32,f32,s32,s32,s32,f32,f32,f32,f32,f32,f32))drawScreenSpaceLines)(desc->x,desc->y,desc->w,desc->h,desc->g,rounded,*(s32*)((u8*)arg0+0x44),low,scale,0.0f,0.0f,0.5859375f,0.5859375f);
@@ -1491,8 +1491,8 @@ extern "C" void fn_80015F30(void* arg0) {
  }
  obj=*(void**)((u8*)arg0+0x50);
  Copy* src=(Copy*)((Obj*)obj)->get(base+0x258);
- if(src) { s32 __rise;
- copy.a=src->a; __rise = src->d; copy.x=src->x; copy.y=src->y; copy.d=__rise;
+ if(src) { s32 __x, __y;
+ copy.a=src->a; __x=src->x; __y=src->y; copy.x=__x; copy.y=__y; copy.d=src->d;
  copy.w=src->w; copy.h=src->h; copy.g=src->g; copy.k=src->k;
  if(flag) copy.g=0x80FFFF00;
  ((void(*)(void*))drawEntryText)(&copy);

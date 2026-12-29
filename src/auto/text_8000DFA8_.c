@@ -1463,16 +1463,16 @@ extern void drawRightHudList(s32);
 extern void drawCenterHudList(s32);
 #pragma push
 #pragma scheduling 750
-void fn_80010F38(char *name, s32 a2, s32 a3, s32 a4, f32 f1) {
+void addHudListMarker(char *name, s32 a2, s32 a3, s32 a4, f32 f1) {
     s32 idx;
     Unk80350F88 *base;
     volatile Unk80350F88Entry *entry;
     char *n;
     base = (Unk80350F88 *)&gHudList0;
     idx = base->unk_0x288;
+    n = name;
     base->unk_0x288 = idx + 1;
     entry = &base->entries[idx];
-    n = name;
     strncpy((char *)entry->name, n, 0x28);
     entry->unk_0x28 = 0;
     entry->unk_0x2C = a2;
@@ -1728,12 +1728,10 @@ void fn_80011630(s32 arg0, s32 arg1, s32 arg2, register f32 farg0, register f32 
   f32 w;
   f64 temp_f1;
   s32 var_r31;
-  s32 temp;
   if (arg1 > 0)
   {
     DrawList_beginMode2Draw(arg2, getCurrentUIContext());
-    temp = arg1 * 4;
-    beginMeshPass(temp);
+    beginMeshPass(arg1 * 4);
     w = farg4;
     temp_f25 = (f32) sin(w);
     temp_f1 = cos(w);
@@ -1744,7 +1742,7 @@ void fn_80011630(s32 arg0, s32 arg1, s32 arg2, register f32 farg0, register f32 
     sp10 = temp_f4_1;
     spC = temp_f25 * farg2;
     sp8 = temp_f4_1 * farg2;
-    temp_f0 = (temp_f4_1 - lbl_805602E0) * gFloatHalf;
+    temp_f0 = (temp_f4_1 - lbl_805602E0) / 2.0f;
     var_f5 = (var_f5 < temp_f0) ? (var_f5) : (temp_f0);
     var_f5 = (var_f5 > gFloatZero) ? (var_f5) : (gFloatZero);
     temp_f29 = farg6 + (var_f5 * (arg_sp8 - farg6));
@@ -1756,7 +1754,7 @@ void fn_80011630(s32 arg0, s32 arg1, s32 arg2, register f32 farg0, register f32 
     temp_f0_2 = var_f3 * (arg_spC - farg7);
     addMeshVertex(arg0, 0, farg0 + sp8, farg1 + spC, gFloatZero, temp_f29, farg7 + temp_f0_2);
     var_f4 = gFloatOne;
-    temp_f0_3 = ((w * sp10) - lbl_805602E0) * gFloatHalf;
+    temp_f0_3 = ((w * sp10) - lbl_805602E0) / 2.0f;
     var_f4 = (var_f4 < temp_f0_3) ? (var_f4) : (temp_f0_3);
     var_f4 = (var_f4 > gFloatZero) ? (var_f4) : (gFloatZero);
     temp_f29 = farg6 + (var_f4 * (arg_sp8 - farg6));
@@ -1821,7 +1819,7 @@ void fn_80011630(s32 arg0, s32 arg1, s32 arg2, register f32 farg0, register f32 
       }
       var_f0_2 = (var_f0_2 > temp_f28) ? (var_f0_2) : (temp_f28);
       ;
-      addMeshVertex(arg0, 1, farg0 + (w * sp8), farg1 + (w * spC), gFloatZero, temp_f4_2, farg7 + (((double) var_f0_2) * temp_f31));
+      addMeshVertex(arg0, 1, farg0 + (w * sp8), farg1 + (w * spC), gFloatZero, temp_f4_2, (0, farg7 + (var_f0_2 * temp_f31)));
       var_r31++;
     }
     while (var_r31 < arg1);
