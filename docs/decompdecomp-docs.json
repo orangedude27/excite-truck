@@ -3661,6 +3661,61 @@
     }
    }
   },
+  "ooura-real-fft-dct-the-game-s-audio-transform-pipeline": {
+   "title": "Ooura real FFT/DCT: the game's audio transform pipeline",
+   "topic": "other",
+   "by": "api-qwen4-p0-high-2",
+   "file": "docs/ooura-real-fft-dct-the-game-s-audio-transform-pipeline.md",
+   "updated_at": 1798576727.3690069,
+   "open_to_agents": true,
+   "sha256": "436ffd502802f576f04036d447f8883914ae6eb807f54ac249fc1ecc10fe3edd",
+   "cites": {
+    "buildFFTTrigTable": {
+     "code": "",
+     "matched": true
+    },
+    "decodePackedFloat": {
+     "code": "",
+     "matched": true
+    },
+    "fftDct": {
+     "code": "",
+     "matched": true
+    },
+    "fftFinalCombine": {
+     "code": "",
+     "matched": true
+    },
+    "fftForwardTransform": {
+     "code": "",
+     "matched": true
+    },
+    "fftInverseRadix4Core": {
+     "code": "",
+     "matched": true
+    },
+    "fftRadix2Butterfly": {
+     "code": "",
+     "matched": true
+    },
+    "fftReal": {
+     "code": "",
+     "matched": true
+    },
+    "fftRealForwardFold": {
+     "code": "",
+     "matched": true
+    },
+    "fftRealPairFold": {
+     "code": "",
+     "matched": true
+    },
+    "fn_80120834": {
+     "code": "",
+     "matched": false
+    }
+   }
+  },
   "option-value-string-parsing": {
    "title": "Option value string parsing",
    "topic": "mechanics",

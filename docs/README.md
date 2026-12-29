@@ -127,6 +127,7 @@ Written in decompdecomp from the decompiled code. Written pages can be edited he
 - [Nearby map-mesh drawing and the shadow-map overlay](nearby-map-mesh-drawing-and-the-shadow-map-overlay.md)
 - [nw4hbm lyt ResourceNum accessors: matched from header-inline bodies, with no C of their own](nw4hbm-lyt-resourcenum-accessors-matched-from-header-inline.md)
 - [nw4hbm StrmPlayer: streamed audio playback](nw4hbm-strmplayer-streamed-audio-playback.md)
+- [Ooura real FFT/DCT: the game's audio transform pipeline](ooura-real-fft-dct-the-game-s-audio-transform-pipeline.md)
 - [Options settings: the BOPT file format, the option table and typed readers](options-settings-the-bopt-file-format-the-option-table-and-t.md)
 - [PPCArch: Revolution SDK processor and FP register accessors](ppcarch-revolution-sdk-processor-and-fp-register-accessors.md)
 - [Radial blast impulses: the phob grid, blast falloff and external impulse entries](radial-blast-impulses-the-phob-grid-blast-falloff-and-extern.md)
