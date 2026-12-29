@@ -738,7 +738,7 @@ static inline f32 maxFloat(f32 a, f32 b) { return a > b ? a : b; }
    reached, then, while that lap's elapsed time is still under the last fade threshold,
    interpolates the fade value between the two thresholds around it and draws the widget's
    left and right name/time panes. */
-extern "C" void drawLapTitle(s32 records, s32 player) {
+extern "C" void drawLapTitle(s32 lapRecords, s32 player) {
     struct LapRecord {
         s32 pad0;
         struct Entry {
@@ -750,15 +750,15 @@ extern "C" void drawLapTitle(s32 records, s32 player) {
         virtual void v0();
         virtual s32 findPane(const char*);
     };
-    char* strings = hudOverlayStrings;
-    void* car = getCarRecord(player);
-    f32 timeNow = getGameTimeSeconds();
-    LapRecord* record = (LapRecord*)records;
-    if (*(s32*)((u8*)car + 0x1C) > record->entries[player].lap) {
-        record->entries[player].time = timeNow;
-        record->entries[player].lap = *(s32*)((u8*)car + 0x1C);
+    char* msgTable = hudOverlayStrings;
+    void* carRecord = getCarRecord(player);
+    f32 nowSeconds = getGameTimeSeconds();
+    LapRecord* lapRecord = (LapRecord*)lapRecords;
+    if (*(s32*)((u8*)carRecord + 0x1C) > lapRecord->entries[player].lap) {
+        lapRecord->entries[player].time = nowSeconds;
+        lapRecord->entries[player].lap = *(s32*)((u8*)carRecord + 0x1C);
     }
-    f32 lapDelta = timeNow - record->entries[player].time;
+    f32 elapsed = nowSeconds - lapRecord->entries[player].time;
     struct Locals {
         s32 rightPaneIds[4];
         s32 leftPaneIds[4];
@@ -768,91 +768,91 @@ extern "C" void drawLapTitle(s32 records, s32 player) {
         char rightLabel[32];
         char leftLabel[32];
         char text[32];
-    } scratch;
-    LapWidget* titleWidget = (LapWidget*)laptitleLayout;
-    scratch.thresholds = *(LapTitleThresholds*)sLapTitleFadeSeconds;
-    if (titleWidget != 0 && lapDelta < scratch.thresholds.time[3]) {
+    } buf;
+    LapWidget* widget = (LapWidget*)laptitleLayout;
+    buf.thresholds = *(LapTitleThresholds*)sLapTitleFadeSeconds;
+    if (widget != 0 && elapsed < buf.thresholds.time[3]) {
         for (s32 row = 0; row < 2; row++) {
-            s32* paneIds = (row == 0) ? scratch.leftPaneIds : scratch.rightPaneIds;
+            s32* paneIds = (row == 0) ? buf.leftPaneIds : buf.rightPaneIds;
             for (s32 col = 0; col < 4; col++) {
-                boundedSprintf(scratch.text, 0x20, sPaneNameFormat, (row == 0) ? sPaneSideLeft : sPaneSideRight, col);
-                paneIds[col] = titleWidget->findPane(scratch.text);
+                boundedSprintf(buf.text, 0x20, sPaneNameFormat, (row == 0) ? sPaneSideLeft : sPaneSideRight, col);
+                paneIds[col] = widget->findPane(buf.text);
             }
         }
-        void* gameState = getGameStateSub();
-        s32 lapNumber = record->entries[player].lap;
-        if (lapNumber != 1 && lapNumber <= 3) {
-            s32 lapCount = *(s32*)((u8*)gameState + 8);
-            if (lapNumber < lapCount) {
-                const char* message = getLocalizedText(strings + STR_LAP_LABEL_KEY);
+        void* raceState = getGameStateSub();
+        s32 lap = lapRecord->entries[player].lap;
+        if (lap != 1 && lap <= 3) {
+            s32 lapTotal = *(s32*)((u8*)raceState + 8);
+            if (lap < lapTotal) {
+                const char* srcText = getLocalizedText(msgTable + STR_LAP_LABEL_KEY);
                 {
-                    s32 spaceLeft = 0x20;
-                    char* outText = scratch.leftLabel;
-                    while ((*outText++ = *message++) != 0) {
-                        if (--spaceLeft <= 0) {
-                            outText[-1] = 0;
+                    s32 room = 0x20;
+                    char* dstText = buf.leftLabel;
+                    while ((*dstText++ = *srcText++) != 0) {
+                        if (--room <= 0) {
+                            dstText[-1] = 0;
                             break;
                         }
                     }
                 }
-                boundedSprintf(scratch.lapText, 0x1E, strings + STR_LAP_COUNT_FMT, record->entries[player].lap);
-                message = getLocalizedText(scratch.lapText);
+                boundedSprintf(buf.lapText, 0x1E, msgTable + STR_LAP_COUNT_FMT, lapRecord->entries[player].lap);
+                srcText = getLocalizedText(buf.lapText);
                 {
-                    s32 spaceLeft = 0x20;
-                    char* outText = scratch.rightLabel;
-                    while ((*outText++ = *message++) != 0) {
-                        if (--spaceLeft <= 0) {
-                            outText[-1] = 0;
+                    s32 room = 0x20;
+                    char* dstText = buf.rightLabel;
+                    while ((*dstText++ = *srcText++) != 0) {
+                        if (--room <= 0) {
+                            dstText[-1] = 0;
                             break;
                         }
                     }
                 }
-            } else if (lapCount == lapNumber) {
-                const char* message = getLocalizedText(strings + STR_FINAL_LAP_KEY);
+            } else if (lapTotal == lap) {
+                const char* srcText = getLocalizedText(msgTable + STR_FINAL_LAP_KEY);
                 {
-                    s32 spaceLeft = 0x20;
-                    char* outText = scratch.leftLabel;
-                    while ((*outText++ = *message++) != 0) {
-                        if (--spaceLeft <= 0) {
-                            outText[-1] = 0;
+                    s32 room = 0x20;
+                    char* dstText = buf.leftLabel;
+                    while ((*dstText++ = *srcText++) != 0) {
+                        if (--room <= 0) {
+                            dstText[-1] = 0;
                             break;
                         }
                     }
                 }
-                message = getLocalizedText(strings + STR_GOAL_KEY);
+                srcText = getLocalizedText(msgTable + STR_GOAL_KEY);
                 {
-                    s32 spaceLeft = 0x20;
-                    char* outText = scratch.rightLabel;
-                    while ((*outText++ = *message++) != 0) {
-                        if (--spaceLeft <= 0) {
-                            outText[-1] = 0;
+                    s32 room = 0x20;
+                    char* dstText = buf.rightLabel;
+                    while ((*dstText++ = *srcText++) != 0) {
+                        if (--room <= 0) {
+                            dstText[-1] = 0;
                             break;
                         }
                     }
                 }
-            } else if (lapCount + 1 == lapNumber) {
+            } else if (lapTotal + 1 == lap) {
                 return;
             } else {
                 return;
             }
-            s32 band = 0;
-            if (lapDelta < scratch.thresholds.time[1]) {
-                band = 0;
-            } else if (lapDelta < scratch.thresholds.time[2]) {
-                band = 1;
-            } else if (lapDelta < scratch.thresholds.time[3]) {
-                band = 2;
+            s32 fadeBand = 0;
+            if (elapsed < buf.thresholds.time[1]) {
+                fadeBand = 0;
+            } else if (elapsed < buf.thresholds.time[2]) {
+                fadeBand = 1;
+            } else if (elapsed < buf.thresholds.time[3]) {
+                fadeBand = 2;
             }
-            s32 nextBand = band + 1;
-            f32 bandEnd = scratch.thresholds.time[nextBand];
-            f32 frac = (lapDelta - scratch.thresholds.time[band]) / (bandEnd - scratch.thresholds.time[band]);
-            f32 unity = sOneFloat_80560470;
-            f32 clampT = (unity < frac) ? unity : frac;
-            clampT = (clampT > sZeroFloat_80560474) ? clampT : sZeroFloat_80560474;
-            f32 fadeValue = sZeroFloat_80560474 + clampT * sOneFloat_80560470;
+            s32 nextFadeBand = fadeBand + 1;
+            f32 fadeEnd = buf.thresholds.time[nextFadeBand];
+            f32 fadeFrac = (elapsed - buf.thresholds.time[fadeBand]) / (fadeEnd - buf.thresholds.time[fadeBand]);
+            f32 one = sOneFloat_80560470;
+            f32 fadeT = (one < fadeFrac) ? one : fadeFrac;
+            fadeT = (fadeT > sZeroFloat_80560474) ? fadeT : sZeroFloat_80560474;
+            f32 fade = sZeroFloat_80560474 + fadeT * sOneFloat_80560470;
             setFontTemplateWord(-1);
-            hudDrawFormatted(scratch.leftPaneIds[band], scratch.leftPaneIds[nextBand], sHudPercentSFormat, fadeValue, scratch.leftLabel);
-            hudDrawFormatted(scratch.rightPaneIds[band], scratch.rightPaneIds[nextBand], sHudPercentSFormat, fadeValue, scratch.rightLabel);
+            hudDrawFormatted(buf.leftPaneIds[fadeBand], buf.leftPaneIds[nextFadeBand], sHudPercentSFormat, fade, buf.leftLabel);
+            hudDrawFormatted(buf.rightPaneIds[fadeBand], buf.rightPaneIds[nextFadeBand], sHudPercentSFormat, fade, buf.rightLabel);
             resetFontTemplateWord();
         }
     }
