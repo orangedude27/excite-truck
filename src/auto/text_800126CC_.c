@@ -290,7 +290,7 @@ extern char strEveFieldLeague[];
 extern char strEveFieldTrack[];
 extern char strEveFieldName2[];
 extern char strEveFieldName[4];
-extern char lbl_80558B24[];
+extern char strEveFieldLaps[];
 extern char lbl_80558B30[];
 extern char lbl_80558B38[];
 extern char lbl_80558B40[];
@@ -302,7 +302,7 @@ extern int sprintf(char *, char *, ...);
 extern char strEveFieldLeague[4];
 extern char strEveFieldTrack[4];
 extern char strEveFieldName2[4];
-extern char lbl_80558B24[4];
+extern char strEveFieldLaps[4];
 extern char lbl_80558B30[4];
 extern char lbl_80558B38[4];
 extern char lbl_80558B40[4];
@@ -424,7 +424,7 @@ void fillEveRecord(void *arg0, int arg1, void *arg2, void *arg3)
   }
   *((void **) (obj + 0x80)) = a2;
   assertEveFieldAbsent(base + 0x244, a2, obj + 0x28);
-  assertEveFieldAbsent(lbl_80558B24, a2, obj + 0x28);
+  assertEveFieldAbsent(strEveFieldLaps, a2, obj + 0x28);
   assertEveFieldAbsent(lbl_80558B30, a2, obj + 0x28);
   assertEveFieldAbsent(base + 0x250, a2, obj + 0x28);
   assertEveFieldAbsent(base + 0x25C, a2, obj + 0x28);
@@ -468,7 +468,7 @@ void fillEveRecord(void *arg0, int arg1, void *arg2, void *arg3)
           Abend_Panic(base + 0x388, obj + 0x28, contestEntryCount + 1);
         }
         sprintf(buf10, lbl_80558B48, obj + 0x28, getRaceEventDisplayName(*((int *) (entry + 8))));
-        *((int *) (entry + 0xC)) = ((int (*)(void *, char *, int)) (*((void **) (((char *) (*((void **) ch))) + 0x20))))(ch, lbl_80558B24, 0);
+        *((int *) (entry + 0xC)) = ((int (*)(void *, char *, int)) (*((void **) (((char *) (*((void **) ch))) + 0x20))))(ch, strEveFieldLaps, 0);
         *((int *) (entry + 0x10)) = ((int (*)(void *, char *, int)) (*((void **) (((char *) (*((void **) ch))) + 0x20))))(ch, base + 0x25C, 8);
         if ((*((int *) (entry + 0x10))) > 8)
         {
