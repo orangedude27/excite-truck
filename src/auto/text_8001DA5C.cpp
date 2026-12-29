@@ -567,7 +567,7 @@ extern f32 lbl_80560498;
 extern f32 lbl_8056049C;
 extern f32 lbl_805604A0;
 extern f32 lbl_805604A4;
-extern u32 lbl_80558D0C;
+extern u32 sPaneGradeName;
 #pragma use_lmw_stmw off
 #pragma processor 603
 extern "C" void updatePlayerHudSlot(void *slots, s32 playerIndex, s32 slotId) {
@@ -635,7 +635,7 @@ extern "C" void updatePlayerHudSlot(void *slots, s32 playerIndex, s32 slotId) {
             ((void (*)(void *))drawEntryText)(&barPane);
         }
         if (value >= 0) {
-            src = (PaneData *)layout->getPane((const char *)&lbl_80558D0C);
+            src = (PaneData *)layout->getPane((const char *)&sPaneGradeName);
             if (src != 0) {
                 textPane.w0 = src->w0;
                 a4 = ((volatile PaneData *)src)->w4;
