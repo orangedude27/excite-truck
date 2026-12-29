@@ -2010,7 +2010,7 @@ void fn_802B83CC(void)
       }
     }
     actionEntry = (Fn802B83CCEntry *) ((volatile void *) (&lbl_8034A95C[i]));
-    callbackState = (Struct804BFF80 *) (&gDebugInputState);
+          callbackState = (DebugViewerInputState *) (&gDebugInputState);
     if (actionEntry->action(difference, ((Struct804BFF80 *) (&gDebugInputState))->str1) != 0)
     {
       *((Struct804BFF80_Entry *) (&callbackState->unk54)) = *((Struct804BFF80_Entry *) (&gDebugInputState));
