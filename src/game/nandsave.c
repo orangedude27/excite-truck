@@ -937,7 +937,12 @@ struct NandSaveState {
 };
 #pragma push
 #pragma scheduling 603
-void fn_802E97B4(void) {
+/* Poll the async NAND save's recorded result once per UI frame: guarded by the busy flag
+ * lbl_80560035 and skipped while the home menu is active, it checks the idle save state
+ * machine (lbl_80507288) for a finished async write whose result at +0x25C failed with
+ * -9 (dispatch recovery request 6) or -11 (title not found; dispatch create request 5),
+ * logging anything else, then clears the recorded result and the busy flag. */
+void pollNandSaveResult(void) {
     if (lbl_80560035 == 0) {
         switch (HomeMenu_isActive()) {
         case 0:
