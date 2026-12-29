@@ -4,7 +4,7 @@
 #include <types.h>
 
 extern void *sDtorRecord_8055F2B8;
-extern s32 lbl_8055F2C0;
+extern s32 sModuleStateFlag_8055F2C0;
 extern s32 lbl_804989E8[];
 void fn_8000D838(void *);
 
@@ -16,7 +16,7 @@ void fn_8000D838(void *);
 void initEventPathMenuState(void) {
 #define sInitArg sDtorRecord_8055F2B8
 #define sStateBlock lbl_804989E8
-#define sStateWord lbl_8055F2C0
+#define sStateWord sModuleStateFlag_8055F2C0
     s32 value;
     s32 *cursor;
 
