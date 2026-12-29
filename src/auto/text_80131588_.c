@@ -42,7 +42,7 @@ typedef struct Unk131588 {
     Unk131588Elem *elems;
 } Unk131588;
 
-extern Unk131588 *fn_80131588(void *, s32);
+extern Unk131588 *loadValueTable(void *, s32);
 extern Unk131588 *getResourceData();
 typedef void *fn_80131960_ret;
 #define fn_80131960_RETURN(x) return (fn_80131960_ret)(x)
@@ -54,7 +54,7 @@ extern void Abend_Panic(const char*, ...);
 #pragma use_lmw_stmw off
 #pragma scheduling 603
 #pragma cplusplus on
-extern "C" Unk131588 *fn_80131588(void *arg0, s32 arg1) {
+extern "C" Unk131588 *loadValueTable(void *arg0, s32 arg1) {
     struct ElemObj {
         virtual const char *getName();
     };
@@ -124,12 +124,12 @@ unsigned char* valueNodeGetString(void* node) {
  * (Unk131588), or 0 when the file cannot be fetched; the missing-file
  * variant reports "Can't get value file %s" (getQuietValueFile is the
  * silent one).  The caller releases the table with releaseValueFile. */
-Unk131588 *getValueFile(const char *fileName) { return fn_80131588((void *)fileName, 0); }
+Unk131588 *getValueFile(const char *fileName) { return loadValueTable((void *)fileName, 0); }
 
 /* Load the named value data with failure reports suppressed (silent flag 1): parses the
  * block via the shared value-file loader and returns nothing if the data is absent. */
 void getQuietValueFile(s32 data) {
-    fn_80131588((void *)data, 1);
+    loadValueTable((void *)data, 1);
 }
 
 /* Release the parsed value-file table (loaded by getValueFile) via the resource decref path. */
