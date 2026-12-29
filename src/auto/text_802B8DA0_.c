@@ -950,7 +950,7 @@ void shutdownRenderSystem(void) {
     }
 }
 
-/* Destroy the roadobject[] record pool (*poolSlot, e.g. gRoadObjectPool),
+/* Destroy the roadobject[] record pool (*poolSlot, e.g. lbl_8055FA78),
  * freeing its 0x10-byte-cookie-prefixed record array and the pool header itself. */
 /* Destroy the roadobject record pool at *poolSlot: free its record array and header, then null the slot. */ void destroyRoadObjectPool(void* poolSlot) {
     RoadObjectPool* pool = *(RoadObjectPool**)poolSlot;
