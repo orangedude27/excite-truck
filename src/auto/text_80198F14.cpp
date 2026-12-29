@@ -2220,6 +2220,9 @@ extern "C" void PSVECCrossProduct(const Vec *, const Vec *, Vec *);
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
+/* Solve p0 + t*v0 = p1 + s*v1 for two moving points: normal = v0 x v1; if |normal|^2
+   is non-negligible, Cramer's rule gives t (*out0) and s (*out1); returns 0 if the
+   directions are (near-)parallel. Used by intersectRayCapsule. */
 extern "C" s32 intersectMovingLines(const Vec *p0, const Vec *v0, const Vec *p1, const Vec *v1, f32 *out0, f32 *out1) {
     Vec delta;
     Vec normal;
