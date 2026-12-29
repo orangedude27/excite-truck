@@ -110,6 +110,13 @@ extern float lbl_80563588;
 extern char *strncpy(char *, const char *, unsigned int);
 extern void getTextWidth(void *, char *, float);
 extern int getAbs(int);
+/**
+ * Start the UI style subsystem: build the default 0x74-byte style record in
+ * gUIStyleDefaultRecord (zeroed, then field 0x38 set to 9), copy it into all
+ * 0x100 records of the gUIStyleRecords table, then apply any text style
+ * overrides with loadTextStyleOverrides. Counterpart of
+ * shutdownUiStyleSubsystem; called during text subsystem startup.
+ */
 void startUiStyleSubsystem(void) {
     extern unsigned char gUIStyleDefaultRecord[];
     extern void *memset(void *, int, unsigned int);
