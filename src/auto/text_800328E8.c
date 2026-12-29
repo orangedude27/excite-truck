@@ -362,7 +362,7 @@ extern void DCFlushRange(void *, unsigned int);
 #pragma optimize_for_size on
 #pragma use_lmw_stmw off
 extern unsigned int __mulhwu(unsigned int, unsigned int);
-void fn_800331A0(void)
+void __AXVPBInit(void)
 {
   unsigned int i;
   int j;
