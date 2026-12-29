@@ -11902,9 +11902,17 @@ extern "C" void setPaneManagerDrawInfo(void *paneManager, void *drawInfo) {
 #pragma pool_data on
 #pragma pool_strings off
 #pragma readonly_strings off
-extern "C" void parseHomeButtonConfig(u8 *self)
+/**
+ * Parse the HomeButton's comma-separated config string ("layout,anime,flag,flag,...")
+ * taken from the parameter block at homeButton+4 (string pointer at +0xC):
+ * duplicate the layout name into 0xA4 and the anime name into 0xA8 (allocated from
+ * gHomeButtonAllocator, panicking on failure with the HBMBase assertions), then turn
+ * each ','-separated '1'/'0' flag into an s32 at 0x94 + count*4. The flag count goes
+ * to +8 and three times it to +0xC.
+ */
+extern "C" void parseHomeButtonConfig(u8 *homeButton)
 {
-    char *start = *(char **)(*(u8 **)(self + 4) + 0xC);
+    char *start = *(char **)(*(u8 **)(homeButton + 4) + 0xC);
     s32 len1 = 0;
     s32 len2;
     s32 i;
@@ -11916,10 +11924,10 @@ extern "C" void parseHomeButtonConfig(u8 *self)
         len1++;
     }
     buf = MEMAllocFromAllocator(gHomeButtonAllocatorPtr, len1 + 1);
-    *(void **)(self + 0xA4) = buf;
+    *(void **)(homeButton + 0xA4) = buf;
     if (buf == 0) Panic__Q26nw4hbm2dbFPCciPCce(s_hbmbase_file, 0x318, s_hbmbase_layout_msg);
-    strncpy(*(char **)(self + 0xA4), start, len1);
-    (*(char **)(self + 0xA4))[len1] = 0;
+    strncpy(*(char **)(homeButton + 0xA4), start, len1);
+    (*(char **)(homeButton + 0xA4))[len1] = 0;
     start = start + (len1 + 1);
 
     len2 = 0;
@@ -11928,10 +11936,10 @@ extern "C" void parseHomeButtonConfig(u8 *self)
         len2++;
     }
     buf = MEMAllocFromAllocator(gHomeButtonAllocatorPtr, len2 + 1);
-    *(void **)(self + 0xA8) = buf;
+    *(void **)(homeButton + 0xA8) = buf;
     if (buf == 0) Panic__Q26nw4hbm2dbFPCciPCce(s_hbmbase_file, 0x322, s_hbmbase_anime_msg);
-    strncpy(*(char **)(self + 0xA8), start, len2);
-    (*(char **)(self + 0xA8))[len2] = 0;
+    strncpy(*(char **)(homeButton + 0xA8), start, len2);
+    (*(char **)(homeButton + 0xA8))[len2] = 0;
     start += len2;
 
     i = 0;
@@ -11939,15 +11947,15 @@ extern "C" void parseHomeButtonConfig(u8 *self)
     for (; start[i] != 0; i++) {
         if (start[i] == ',') {
             if (start[i + 1] == '1') {
-                *(s32 *)(self + count * 4 + 0x94) = 1;
+                *(s32 *)(homeButton + count * 4 + 0x94) = 1;
             } else {
-                *(s32 *)(self + count * 4 + 0x94) = 0;
+                *(s32 *)(homeButton + count * 4 + 0x94) = 0;
             }
             count++;
         }
     }
-    *(s32 *)(self + 8) = count;
-    *(s32 *)(self + 0xC) = count * 3;
+    *(s32 *)(homeButton + 8) = count;
+    *(s32 *)(homeButton + 0xC) = count * 3;
 }
 #pragma pop
 extern "C" void parseQuotedFieldTable(void *obj) {
