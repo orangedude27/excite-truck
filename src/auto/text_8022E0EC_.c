@@ -158,177 +158,183 @@ static char sLayoutCorruptErr[] = "Corrupt layout %s";
 #pragma opt_propagation off
 #pragma readonly_strings off
 #pragma pool_strings off
-void *buildInlineLayout(const void *arg0) {
-    unsigned char *base;
-    int y;
-    unsigned char *entry;
-    unsigned char *cur;
-    int dy;
-    int add_default;
-    int index;
-    int zero;
-    unsigned char *next;
-    int type;
+/* Build a LAYT-format layout block in memory from an inline '$'-tagged
+ * description: allocate the 0x68-byte header plus a 100-entry table, fill the
+ * fixed background and title entries, then turn each 0x14-byte source record
+ * (name + type) into UI items stacked downward from y=0x5A. The caller
+ * (fn_802141A0) uses this in place of loadLayout when the layout name is
+ * dollar-tagged. */
+void *buildInlineLayout(const void *desc) {
+    unsigned char *layout;
+    int yPos;
+    unsigned char *firstEntry;
+    unsigned char *srcEntry;
+    int lineStep;
+    int addDefault;
+    int entryIndex;
+    int slot;
+    unsigned char *newEntry;
+    int srcType;
 
-    base = operatorNew(0x68, "autolyt");
-    memset(base, 0, 0x68);
-    *(unsigned char **)(base + 0x64) =
+    layout = operatorNew(0x68, "autolyt");
+    memset(layout, 0, 0x68);
+    *(unsigned char **)(layout + 0x64) =
         operatorNewArray(0x13400, "autoitem");
-    memset(*(void **)(base + 0x64), 0, 0x13400);
-    zero = 0;
-    entry = *(unsigned char **)(base + 0x64) + zero * 0x134;
-    *(int *)(entry + 0x00) = 0x21;
-    *(int *)(entry + 0x04) = 6;
-    *(int *)(entry + 0x08) = zero;
-    *(int *)(entry + 0x0c) = zero;
-    *(int *)(entry + 0x14) = 0x280;
-    *(int *)(entry + 0x18) = 0x1e0;
-    ++zero;
-    strcpy((char *)(entry + 0x40), "savebkg1.img");
+    memset(*(void **)(layout + 0x64), 0, 0x13400);
+    slot = 0;
+    firstEntry = *(unsigned char **)(layout + 0x64) + slot * 0x134;
+    *(int *)(firstEntry + 0x00) = 0x21;
+    *(int *)(firstEntry + 0x04) = 6;
+    *(int *)(firstEntry + 0x08) = slot;
+    *(int *)(firstEntry + 0x0c) = slot;
+    *(int *)(firstEntry + 0x14) = 0x280;
+    *(int *)(firstEntry + 0x18) = 0x1e0;
+    ++slot;
+    strcpy((char *)(firstEntry + 0x40), "savebkg1.img");
     {
-        int offset = zero * 0x134;
-        unsigned char *entries = *(unsigned char **)(base + 0x64);
-        char *title = *(char **)arg0;
+        int offset = slot * 0x134;
+        unsigned char *entries = *(unsigned char **)(layout + 0x64);
+        char *title = *(char **)desc;
         *(int *)(entries + offset) = 0x1c;
-        entry = entries + offset;
-        index = 2;
-        strcpy((char *)(entry + 0x40), title);
+        firstEntry = entries + offset;
+        entryIndex = 2;
+        strcpy((char *)(firstEntry + 0x40), title);
     }
-    *(int *)(entry + 0x08) = 0x140;
-    *(int *)(entry + 0x0c) = 0x1e;
-    *(int *)(entry + 0x14) = 0x20;
-    *(int *)(entry + 0x18) = 0x20;
-    *(int *)(entry + 0x04) = 0xc;
-    *(float *)(entry + 0x1c) = 40.0f;
-    strcpy((char *)(entry + 0x20), "uifnt.gtx");
-    *(int *)(entry + 0x90) = -1;
-    *(int *)(entry + 0x9c) = 0xff000000;
-    *(int *)(entry + 0xb0) = 0x1a;
-    *(int *)(entry + 0x84) = 2;
-    cur = *(unsigned char **)((unsigned char *)arg0 + 4);
-    y = 0x5a;
-    for (; (type = *(int *)(cur + 4)) != 0x7b; cur += 0x14) {
-        dy = 0x1e;
-        add_default = 1;
-        if (type == 6) {
+    *(int *)(firstEntry + 0x08) = 0x140;
+    *(int *)(firstEntry + 0x0c) = 0x1e;
+    *(int *)(firstEntry + 0x14) = 0x20;
+    *(int *)(firstEntry + 0x18) = 0x20;
+    *(int *)(firstEntry + 0x04) = 0xc;
+    *(float *)(firstEntry + 0x1c) = 40.0f;
+    strcpy((char *)(firstEntry + 0x20), "uifnt.gtx");
+    *(int *)(firstEntry + 0x90) = -1;
+    *(int *)(firstEntry + 0x9c) = 0xff000000;
+    *(int *)(firstEntry + 0xb0) = 0x1a;
+    *(int *)(firstEntry + 0x84) = 2;
+    srcEntry = *(unsigned char **)((unsigned char *)desc + 4);
+    yPos = 0x5a;
+    for (; (srcType = *(int *)(srcEntry + 4)) != 0x7b; srcEntry += 0x14) {
+        lineStep = 0x1e;
+        addDefault = 1;
+        if (srcType == 6) {
             continue;
         }
-        if (type == 9) {
-            next = *(unsigned char **)(base + 0x64) + index * 0x134;
-            index++;
-            *(int *)(next + 0x00) = 0x32;
-            *(int *)(next + 0x08) = 0x10e;
-            *(int *)(next + 0x0c) = y;
-            *(int *)(next + 0x14) = 0x8a;
-            *(int *)(next + 0x18) = 0xe;
-            strcpy((char *)(next + 0x20), *(char **)cur);
-        } else if (type == 3) {
-            next = *(unsigned char **)(base + 0x64) + index * 0x134;
-            index++;
-            *(int *)(next + 0x00) = 0x1c;
-            sprintf((char *)(next + 0x40), "#%s", *(char **)cur);
-            *(int *)(next + 0x08) = 0x12c;
-            *(int *)(next + 0x0c) = y;
-            *(int *)(next + 0x14) = 0x20;
-            *(int *)(next + 0x18) = 0x20;
-            *(int *)(next + 0x04) = 0xc;
-            *(float *)(next + 0x1c) = 20.0f;
-            strcpy((char *)(next + 0x20), "uifnt.gtx");
-            *(int *)(next + 0x90) = -1;
-            *(int *)(next + 0x9c) = 0xff000000;
-            *(int *)(next + 0xb0) = 0x1a;
-            *(int *)(next + 0x84) = 2;
-        } else if (type == 0x10 || type == 7) {
-            next = *(unsigned char **)(base + 0x64) + index * 0x134;
-            index++;
-            *(int *)(next + 0x00) = (type == 0x10) ? 0x31 : 0xa;
-            *(int *)(next + 0x08) = 0x12c;
-            *(int *)(next + 0x0c) = y;
-            *(int *)(next + 0x14) = 0x72;
-            *(int *)(next + 0x18) = 0x23;
-            strcpy((char *)(next + 0x20), *(char **)cur);
-            strcpy((char *)(next + 0x40), "Multi");
-        } else if (type == 0) {
-            add_default = 0;
-            next = *(unsigned char **)(base + 0x64) + index * 0x134;
-            index++;
-            *(int *)(next + 0x00) = 2;
-            *(int *)(next + 0x04) = 0x19;
-            *(int *)(next + 0x08) = 0xc8;
-            *(int *)(next + 0x0c) = y;
-            *(int *)(next + 0x14) = 0x72;
-            *(int *)(next + 0x18) = 0x23;
-            strcpy((char *)(next + 0x20), *(char **)cur);
-            strcpy((char *)(next + 0x40), *(char **)cur);
-        } else if (type == 2) {
-            if (cur == *(unsigned char **)((unsigned char *)arg0 + 4)
-                || *(int *)(cur - 0x10) != 9
-                || strcmp(*(char **)cur, *(char **)(cur - 0x14)) != 0) {
-                next = *(unsigned char **)(base + 0x64) + index * 0x134;
-                index++;
-                *(int *)(next + 0x00) = 7;
-                *(int *)(next + 0x08) = 0xc8;
-                *(int *)(next + 0x0c) = y;
-                *(int *)(next + 0x14) = 0x72;
-                *(int *)(next + 0x18) = 0x23;
-                strcpy((char *)(next + 0x20), *(char **)cur);
-                strcpy((char *)(next + 0x40), "%d");
+        if (srcType == 9) {
+            newEntry = *(unsigned char **)(layout + 0x64) + entryIndex * 0x134;
+            entryIndex++;
+            *(int *)(newEntry + 0x00) = 0x32;
+            *(int *)(newEntry + 0x08) = 0x10e;
+            *(int *)(newEntry + 0x0c) = yPos;
+            *(int *)(newEntry + 0x14) = 0x8a;
+            *(int *)(newEntry + 0x18) = 0xe;
+            strcpy((char *)(newEntry + 0x20), *(char **)srcEntry);
+        } else if (srcType == 3) {
+            newEntry = *(unsigned char **)(layout + 0x64) + entryIndex * 0x134;
+            entryIndex++;
+            *(int *)(newEntry + 0x00) = 0x1c;
+            sprintf((char *)(newEntry + 0x40), "#%s", *(char **)srcEntry);
+            *(int *)(newEntry + 0x08) = 0x12c;
+            *(int *)(newEntry + 0x0c) = yPos;
+            *(int *)(newEntry + 0x14) = 0x20;
+            *(int *)(newEntry + 0x18) = 0x20;
+            *(int *)(newEntry + 0x04) = 0xc;
+            *(float *)(newEntry + 0x1c) = 20.0f;
+            strcpy((char *)(newEntry + 0x20), "uifnt.gtx");
+            *(int *)(newEntry + 0x90) = -1;
+            *(int *)(newEntry + 0x9c) = 0xff000000;
+            *(int *)(newEntry + 0xb0) = 0x1a;
+            *(int *)(newEntry + 0x84) = 2;
+        } else if (srcType == 0x10 || srcType == 7) {
+            newEntry = *(unsigned char **)(layout + 0x64) + entryIndex * 0x134;
+            entryIndex++;
+            *(int *)(newEntry + 0x00) = (srcType == 0x10) ? 0x31 : 0xa;
+            *(int *)(newEntry + 0x08) = 0x12c;
+            *(int *)(newEntry + 0x0c) = yPos;
+            *(int *)(newEntry + 0x14) = 0x72;
+            *(int *)(newEntry + 0x18) = 0x23;
+            strcpy((char *)(newEntry + 0x20), *(char **)srcEntry);
+            strcpy((char *)(newEntry + 0x40), "Multi");
+        } else if (srcType == 0) {
+            addDefault = 0;
+            newEntry = *(unsigned char **)(layout + 0x64) + entryIndex * 0x134;
+            entryIndex++;
+            *(int *)(newEntry + 0x00) = 2;
+            *(int *)(newEntry + 0x04) = 0x19;
+            *(int *)(newEntry + 0x08) = 0xc8;
+            *(int *)(newEntry + 0x0c) = yPos;
+            *(int *)(newEntry + 0x14) = 0x72;
+            *(int *)(newEntry + 0x18) = 0x23;
+            strcpy((char *)(newEntry + 0x20), *(char **)srcEntry);
+            strcpy((char *)(newEntry + 0x40), *(char **)srcEntry);
+        } else if (srcType == 2) {
+            if (srcEntry == *(unsigned char **)((unsigned char *)desc + 4)
+                || *(int *)(srcEntry - 0x10) != 9
+                || strcmp(*(char **)srcEntry, *(char **)(srcEntry - 0x14)) != 0) {
+                newEntry = *(unsigned char **)(layout + 0x64) + entryIndex * 0x134;
+                entryIndex++;
+                *(int *)(newEntry + 0x00) = 7;
+                *(int *)(newEntry + 0x08) = 0xc8;
+                *(int *)(newEntry + 0x0c) = yPos;
+                *(int *)(newEntry + 0x14) = 0x72;
+                *(int *)(newEntry + 0x18) = 0x23;
+                strcpy((char *)(newEntry + 0x20), *(char **)srcEntry);
+                strcpy((char *)(newEntry + 0x40), "%d");
             } else {
                 continue;
             }
-        } else if (type == 0xc) {
-            next = *(unsigned char **)(base + 0x64) + index * 0x134;
-            index++;
-            *(int *)(next + 0x00) = 9;
-            *(int *)(next + 0x08) = 0xc8;
-            *(int *)(next + 0x0c) = y;
-            *(int *)(next + 0x14) = 0x72;
-            *(int *)(next + 0x18) = 0x23;
-            strcpy((char *)(next + 0x20), *(char **)cur);
-            strcpy((char *)(next + 0x40), "text");
-        } else if (type == 0xa) {
-            next = *(unsigned char **)(base + 0x64) + index * 0x134;
-            index++;
-            *(int *)(next + 0x00) = 0x17;
-            *(int *)(next + 0x08) = 0xc8;
-            *(int *)(next + 0x0c) = y;
-            *(int *)(next + 0x14) = 0xc8;
-            *(int *)(next + 0x18) = 0x50;
-            strcpy((char *)(next + 0x20), *(char **)cur);
-            dy = *(int *)(next + 0x18) + 5;
-        } else if (type == 5) {
-            if (*(char **)cur != 0) {
-                next = *(unsigned char **)(base + 0x64) + index * 0x134;
-                index++;
-                *(int *)(next + 0x00) = 0x1a;
-                *(int *)(next + 0x08) = 0xc8;
-                *(int *)(next + 0x0c) = y;
-                *(int *)(next + 0x14) = 0xc8;
-                *(int *)(next + 0x18) = 0x32;
-                strcpy((char *)(next + 0x20), *(char **)cur);
-                dy = 0x32;
+        } else if (srcType == 0xc) {
+            newEntry = *(unsigned char **)(layout + 0x64) + entryIndex * 0x134;
+            entryIndex++;
+            *(int *)(newEntry + 0x00) = 9;
+            *(int *)(newEntry + 0x08) = 0xc8;
+            *(int *)(newEntry + 0x0c) = yPos;
+            *(int *)(newEntry + 0x14) = 0x72;
+            *(int *)(newEntry + 0x18) = 0x23;
+            strcpy((char *)(newEntry + 0x20), *(char **)srcEntry);
+            strcpy((char *)(newEntry + 0x40), "text");
+        } else if (srcType == 0xa) {
+            newEntry = *(unsigned char **)(layout + 0x64) + entryIndex * 0x134;
+            entryIndex++;
+            *(int *)(newEntry + 0x00) = 0x17;
+            *(int *)(newEntry + 0x08) = 0xc8;
+            *(int *)(newEntry + 0x0c) = yPos;
+            *(int *)(newEntry + 0x14) = 0xc8;
+            *(int *)(newEntry + 0x18) = 0x50;
+            strcpy((char *)(newEntry + 0x20), *(char **)srcEntry);
+            lineStep = *(int *)(newEntry + 0x18) + 5;
+        } else if (srcType == 5) {
+            if (*(char **)srcEntry != 0) {
+                newEntry = *(unsigned char **)(layout + 0x64) + entryIndex * 0x134;
+                entryIndex++;
+                *(int *)(newEntry + 0x00) = 0x1a;
+                *(int *)(newEntry + 0x08) = 0xc8;
+                *(int *)(newEntry + 0x0c) = yPos;
+                *(int *)(newEntry + 0x14) = 0xc8;
+                *(int *)(newEntry + 0x18) = 0x32;
+                strcpy((char *)(newEntry + 0x20), *(char **)srcEntry);
+                lineStep = 0x32;
             }
         }
-        if (add_default && *(char **)cur != 0) {
-            next = *(unsigned char **)(base + 0x64) + index * 0x134;
-            index++;
-            *(int *)(next + 0x00) = 0x1c;
-            strcpy((char *)(next + 0x40), *(char **)cur);
-            *(int *)(next + 0x08) = 0x64;
-            *(int *)(next + 0x0c) = y;
-            *(int *)(next + 0x14) = 0x20;
-            *(int *)(next + 0x18) = 0x20;
-            *(int *)(next + 0x04) = 0xc;
-            *(float *)(next + 0x1c) = 20.0f;
-            strcpy((char *)(next + 0x20), "uifnt.gtx");
-            *(int *)(next + 0x90) = -1;
-            *(int *)(next + 0x9c) = 0xff000000;
-            *(int *)(next + 0xb0) = 0x1a;
-            *(int *)(next + 0x84) = 2;
+        if (addDefault && *(char **)srcEntry != 0) {
+            newEntry = *(unsigned char **)(layout + 0x64) + entryIndex * 0x134;
+            entryIndex++;
+            *(int *)(newEntry + 0x00) = 0x1c;
+            strcpy((char *)(newEntry + 0x40), *(char **)srcEntry);
+            *(int *)(newEntry + 0x08) = 0x64;
+            *(int *)(newEntry + 0x0c) = yPos;
+            *(int *)(newEntry + 0x14) = 0x20;
+            *(int *)(newEntry + 0x18) = 0x20;
+            *(int *)(newEntry + 0x04) = 0xc;
+            *(float *)(newEntry + 0x1c) = 20.0f;
+            strcpy((char *)(newEntry + 0x20), "uifnt.gtx");
+            *(int *)(newEntry + 0x90) = -1;
+            *(int *)(newEntry + 0x9c) = 0xff000000;
+            *(int *)(newEntry + 0xb0) = 0x1a;
+            *(int *)(newEntry + 0x84) = 2;
         }
-        y += dy;
+        yPos += lineStep;
     }
-    return base;
+    return layout;
 }
 
 /* Destroy a loaded layout: free its entry array (+0x64) and then the layout object itself. */
