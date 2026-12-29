@@ -5,7 +5,7 @@
 
 extern void fn_8000D838(void *);
 extern s32 sDescriptorStateWords[];
-extern s32 lbl_8055F218;
+extern s32 sDescriptorStateHandle;
 extern s32 lbl_8055F220;
 #pragma scheduling invalid_target
 #pragma opt_propagation off
@@ -14,7 +14,7 @@ extern s32 lbl_8055F220;
  * and register a destructor record so the subsystem tears it down at shutdown. */
 void initDescriptorState(void) {
 #define InitStateSubsys fn_8000D838
-#define gStateSubsysHandle lbl_8055F218
+#define gStateSubsysHandle sDescriptorStateHandle
 #define gStateWords sDescriptorStateWords
 #define gStateStatus lbl_8055F220
     s32 defaultCount;
