@@ -1,10 +1,10 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern char lbl_8055ED50[4];
+extern char sDtorRecord_8055ED50[4];
 extern void fn_8000D838(void *queue);
-/* .ctors static initializer: registers the destructor record lbl_8055ED50 with the runtime's static-destructor chain (head gDtorChainHead) via fn_8000D838. */ void registerStaticDtorRecord55ED50(void) {
-#define gStaticObject lbl_8055ED50
+/* .ctors static initializer: registers the destructor record sDtorRecord_8055ED50 with the runtime's static-destructor chain (head gDtorChainHead) via fn_8000D838. */ void registerStaticDtorRecord55ED50(void) {
+#define gStaticObject sDtorRecord_8055ED50
     /* Static initializer: register this unit's tagged global object with the runtime's static-destructor list. */
     fn_8000D838(gStaticObject);
 #undef gStaticObject
