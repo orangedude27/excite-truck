@@ -297,7 +297,7 @@ extern char strEveFieldContest[];
 extern char strColonSpaceFormat[];
 extern char strEveFieldRounds[];
 extern char strEveFieldDate[];
-extern char lbl_80558B60[];
+extern char strEveFieldTime[];
 extern int sprintf(char *, char *, ...);
 extern char strEveFieldLeague[4];
 extern char strEveFieldTrack[4];
@@ -309,7 +309,7 @@ extern char strEveFieldContest[4];
 extern char strColonSpaceFormat[4];
 extern char strEveFieldRounds[4];
 extern char strEveFieldDate[4];
-extern char lbl_80558B60[4];
+extern char strEveFieldTime[4];
 #define H2(o, k) ((int (*)(void *, char *))*(void **)((char *)*(void **)(o) + 0xC))((o), (k))
 #define H3(o, k, v) ((int (*)(void *, char *, int))*(void **)((char *)*(void **)(o) + 0xC))((o), (k), (v))
 void fillEveRecord(void *arg0, int arg1, void *arg2, void *arg3)
@@ -495,7 +495,7 @@ void fillEveRecord(void *arg0, int arg1, void *arg2, void *arg3)
         *((void **) (entry + 0x20)) = ch;
         assertEveFieldAbsent(strEveFieldLeague, ch, buf10);
         assertEveFieldAbsent(strEveFieldDate, ch, buf10);
-        assertEveFieldAbsent(lbl_80558B60, ch, buf10);
+        assertEveFieldAbsent(strEveFieldTime, ch, buf10);
         if (((H2(ch, base + 0x268) != 0) || (H2(ch, base + 0x278) != 0)) && ((H2(ch, base + 0x268) == 0) || (H2(ch, base + 0x278) == 0)))
         {
           Abend_Panic(base + 0x3E8, buf10);
