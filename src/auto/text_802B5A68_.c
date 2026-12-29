@@ -693,7 +693,7 @@ extern void hudSetEntryText(void *, const char *, ...);
     va_start(args, fmt);
     vsprintf(formattedText, fmt, args);
 
-    uiState = (Struct804BFF80 *)&gDebugInputState;
+    uiState = (DebugViewerInputState *)&gDebugInputState;
     *(s32 *)((char *)arg0 + 0x18) = 0xFFD8D8D8;
 
     if (uiState->str1[0] != 0) {
