@@ -399,7 +399,7 @@ s32 carsCollisionTouch(s32 indexA, s32 indexB) {
 }
 
 extern void *getLeagueData(int);
-extern float sProxHalfScale, sProxOne, lbl_80561380, lbl_80561384, lbl_80561388, lbl_8056138C, lbl_80561390;
+extern float sProxHalfScale, sProxOne, sProxTouchScale, lbl_80561384, lbl_80561388, lbl_8056138C, lbl_80561390;
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
@@ -422,7 +422,7 @@ void fn_801371E0(void *arg0) {
     radius = F(getLeagueData(-1), 4);
     getLeagueData(-1);
     count = I(arg0, 0) * (I(arg0, 0) - 1) / 2;
-    threshold = radius * lbl_80561380;
+    threshold = radius * sProxTouchScale;
     c90 = lbl_80561390; c8c = lbl_8056138C; c68 = f_zero;
     c88 = lbl_80561388; c78 = sProxHalfScale; c84 = lbl_80561384;
     i = 0;
