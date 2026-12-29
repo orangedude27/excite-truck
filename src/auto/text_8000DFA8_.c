@@ -359,7 +359,7 @@ extern s32 sScreenWidth, sScreenHeight;
 extern f32 lbl_805602CC, lbl_805602D0, lbl_805602D4;
 #pragma cplusplus on
 #pragma processor 750
-extern "C" void fn_8000F4F0(void)
+extern "C" void drawRaceCountdown(void)
 {
   struct ObjF4F0 {
       virtual void dummy();
@@ -630,12 +630,12 @@ extern "C" void shutdownUiModule(void) {
 }
 #pragma cplusplus reset
 #pragma scheduling on
-extern void fn_8000F4F0(void);
-/* Tail-call thunk forwarding to the countdown/start-timer renderer (fn_8000F4F0), invoked by race setup once the remaining time drops below its display threshold. */ void drawCountdownTimer(void) {
+extern void drawRaceCountdown(void);
+/* Tail-call thunk forwarding to the countdown/start-timer renderer (drawRaceCountdown), invoked by race setup once the remaining time drops below its display threshold. */ void drawCountdownTimer(void) {
     /* Tail-call thunk forwarding to the countdown/start-timer renderer
-     * (fn_8000F4F0), invoked by race setup once the remaining time drops
+     * (drawRaceCountdown), invoked by race setup once the remaining time drops
      * below its display threshold. */
-    fn_8000F4F0();
+    drawRaceCountdown();
 }
 
 #pragma scheduling invalid_target
