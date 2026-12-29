@@ -1107,13 +1107,13 @@ void setupWeatherParticleFrustum(void *emitter, s32 cameraZ) {
     f32 halfFov;
     f32 nearPlane;
     f32 farPlane;
-    f32 sum;
+    f32 nearFarSum;
     f32 tanHalfFov;
-    f32 b;
-    f32 c;
-    f32 disc;
+    f32 quadB;
+    f32 quadC;
+    f32 quadDisc;
     s32 *model = (s32 *)((u8 *)emitter + 0x1C);
-    f32 bSquared;
+    f32 quadBSquared;
 
     halfFov = getPlayerProgress(*model) * 0.5f;
     nearPlane = getPlayerNearPlane(*model);
@@ -1123,17 +1123,17 @@ void setupWeatherParticleFrustum(void *emitter, s32 cameraZ) {
     tanHalfFov = (f32)__ieee754_tan(halfFov);
     *((f32 *)((u8 *)emitter + 0x20)) = tanHalfFov;
 
-    b = (-0.1f * (sum = farPlane + nearPlane)) - ((2.0f * farPlane) * nearPlane);
+    quadB = (-0.1f * (nearFarSum = farPlane + nearPlane)) - ((2.0f * farPlane) * nearPlane);
     {
         f32 k = 0.005f;
-        c = (nearPlane * (farPlane * k)) -
+        quadC = (nearPlane * (farPlane * k)) -
             ((0.05f * ((f32)viewportRight * (4.0f * nearPlane))) * (farPlane - nearPlane) / (2.0f * tanHalfFov));
     }
     *((f32 *)((u8 *)emitter + 0x24)) = 0.3f + nearPlane;
-    bSquared = b * b;
-    disc = bSquared - ((4.0f * sum) * c);
+    quadBSquared = quadB * quadB;
+    quadDisc = quadBSquared - ((4.0f * nearFarSum) * quadC);
     *((f32 *)((u8 *)emitter + 0x28)) =
-        (f32)(((-b) + (f32)mslSqrt(disc)) / (2.0f * sum));
+        (f32)(((-quadB) + (f32)mslSqrt(quadDisc)) / (2.0f * nearFarSum));
 }
 f32 randFloatInRange(s32, f32, f32);
 extern f32 lbl_80564894, lbl_80564898;
