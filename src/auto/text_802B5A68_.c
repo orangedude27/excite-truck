@@ -1429,7 +1429,7 @@ void updateTerrainBrush(void) {
     s32 previous = gBrushActivePrevFrame;
 
     gBrushActivePrevFrame = 0;
-    if (((Struct804BFF80 *)&gDebugInputState)->str2[0] != 0)
+    if (((DebugViewerInputState *)&gDebugInputState)->str2[0] != 0)
         return;
     if (gSelectedBrush < 0)
         return;
