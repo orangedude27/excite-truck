@@ -9,6 +9,11 @@ extern void noopBlendRecordCtor(void);    /* no-op ctor for the 0x48-byte record
 extern void initCameraObject(void);       /* initializes one 0x228-byte camera object */
 extern void noopMatrixElementInit(void);  /* no-op ctor for the 0x30-byte matrix elements */
 __declspec(section ".sdata") extern char sUnitStaticDtorRecord_80278168_[];
+/* The four arrays below are the original's .bss camera-blend region, kept file-local so the
+ * linker keeps packing them at 0x8049FD58 (they are the original's cameraBlendRecords 0x140 +
+ * lbl_8049FE98 0x48 + cameraEntryTable 0xD80 + lbl_804A0C60 0x960; renaming them to those
+ * globals shifts the placement and breaks the match until a .bss data unit defines the whole
+ * region, which text_80276068_.c's externs refer to). */
 static char sBlendArr0[0x188];
 static char sBlendArr1[0xD80];
 static char sBlendArr2[0x8A0];
