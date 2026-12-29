@@ -994,9 +994,8 @@ extern "C" f32 getValueTableReal32(void *table, s32 key, f32 defaultValue) {
  * and key a real getter would use. */
 s32 valueTableGetDefaultInt(void) { return 0; }
 
-// Returns a pointer (as s32) to the 0x1C-byte record at `index` in the table,
-// or 0 if it is past the end (count at +8, record array at +0xC).
-/* ValueTable accessor: returns a pointer to the 0x1C-byte record at `index`, or 0 past the end (count at +8, record array at +0xC). */ s32 getValueTableRecord(void* table, s32 index) {
+/* ValueTable accessor: returns a pointer to the 0x1C-byte record at `index`, or 0 past the end (count at +8, record array at +0xC). */
+s32 getValueTableRecord(void* table, s32 index) {
     if (index < *(s32*)((char*)table + 8))
         return (s32)(*(char**)((char*)table + 0xC) + index * 0x1C);
     return 0;
