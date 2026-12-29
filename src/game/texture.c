@@ -532,7 +532,7 @@ void RegisterTextureWithResource(int textureName, int resourceHandle) {
 }
 
 extern void releaseResource(void *);
-extern void fn_802CB82C(int);
+extern void releaseTextureSlotResource(int);
 extern void releaseCachedTextureRef(int);
 extern char lbl_8034B8E0[];
 #pragma opt_strength_reduction off
@@ -565,7 +565,7 @@ void releaseTextureRef(int arg0)
   entry[0]--;
   if ((entry[0] == 0) && (entry[0x2C / 4] != 0))
   {
-    fn_802CB82C(arg0);
+    releaseTextureSlotResource(arg0);
     releaseResource((void *) entry[0x2C / 4]);
     entry[0x2C / 4] = 0;
     ((void (*)(int)) drFreeTexture)(entry[0x28 / 4]);
@@ -1175,7 +1175,7 @@ DECL_SECTION(".sdata") extern char gTextureManager[];
 #pragma push
 #pragma scheduling invalid_target
 DECL_SECTION(".data") extern char lbl_8034B9F4;
-void fn_802CB82C(int arg0)
+void releaseTextureSlotResource(int arg0)
 {
   char *temp_r31;
   char *temp_r29;
