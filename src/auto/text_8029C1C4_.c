@@ -504,7 +504,7 @@ extern int waterParamName, lbl_8055CAD0, lbl_8055CAD8;
 extern float lbl_8056464C, lbl_80564654, waterOne, waterHalf, waterMinusOne;
 #pragma push
 #pragma small_data off
-extern unsigned char splashTexDefaultPath[], lbl_80349698[];
+extern unsigned char splashTexDefaultPath[], splashTextureParamName[];
 #pragma push
 #pragma processor 750
 #pragma scheduling 603
@@ -535,7 +535,7 @@ extern "C" void createWaterSplashEmitter(void) {
     int *var_r31 = (int *)&splashTexDefaultPath;
     Dummy *obj = (Dummy *)findParamObject(&waterParamName);
     if (obj != 0) {
-        var_r31 = obj->get((void *)&lbl_80349698, var_r31);
+        var_r31 = obj->get((void *)&splashTextureParamName, var_r31);
         var_f31 = obj->get2(&lbl_8055CAD0, var_f31);
     }
     if (isSplashSystemActive() != 0 || numWaterPools > 0 || numShallowWaterAreas > 0) {
