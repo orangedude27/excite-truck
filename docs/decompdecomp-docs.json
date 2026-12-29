@@ -5490,6 +5490,61 @@
     }
    }
   },
+  "ui-menu-group-screens-the-fade-in-loop-fade-out-driver": {
+   "title": "UI menu group screens: the fade-in / loop / fade-out driver",
+   "topic": "mechanics",
+   "by": "api-qwen4-p3-high-1",
+   "file": "docs/ui-menu-group-screens-the-fade-in-loop-fade-out-driver.md",
+   "updated_at": 1798548236.1464572,
+   "open_to_agents": true,
+   "sha256": "127c43c0b8c970d6c27febd26fc0ebe1ef0263589a11d350e2edf65b336fb60d",
+   "cites": {
+    "UiGroup_Notify": {
+     "code": "",
+     "matched": true
+    },
+    "appendUiAnimeNode": {
+     "code": "",
+     "matched": true
+    },
+    "drawUiPointerPicture": {
+     "code": "",
+     "matched": true
+    },
+    "emptyUiGroupPostCloseHook": {
+     "code": "",
+     "matched": true
+    },
+    "exitUiGroup": {
+     "code": "",
+     "matched": true
+    },
+    "removeUiAnimeTailNode": {
+     "code": "",
+     "matched": true
+    },
+    "renderThreeUiFrames": {
+     "code": "",
+     "matched": true
+    },
+    "renderUiFrame": {
+     "code": "",
+     "matched": true
+    },
+    "runUiFrame": {
+     "code": "",
+     "matched": true
+    },
+    "runUiGroupScreen": {
+     "code": "",
+     "matched": true
+    },
+    "updateAllUiGroups": {
+     "code": "",
+     "matched": true
+    }
+   }
+  },
   "ui-text-styles-the-0x100-style-table-descriptors-and-styled": {
    "title": "UI text styles: the 0x100 style table, descriptors and styled text drawing",
    "topic": "mechanics",
