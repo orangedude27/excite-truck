@@ -3,7 +3,7 @@
 
 extern int fn_8000D838(int *);
 extern int sUnitStaticDtorRecord_802314B4_;
-extern int gStateFlag2;
+extern int sModuleStateFlag_802314B4_;
 extern int sModuleStateBlock_802314B4_[];
 #pragma scheduling invalid_target
 #pragma opt_propagation off
@@ -11,7 +11,7 @@ extern int sModuleStateBlock_802314B4_[];
 void initStaticStateBlock2(void) {
     int paramValue;
     fn_8000D838(&sUnitStaticDtorRecord_802314B4_);
-    *(volatile int *)&gStateFlag2 = 0x7F000000;
+    *(volatile int *)&sModuleStateFlag_802314B4_ = 0x7F000000;
     ((volatile int *)sModuleStateBlock_802314B4_)[0] = 0;
     paramValue = 0x7B;
     ((volatile int *)sModuleStateBlock_802314B4_)[1] = paramValue;
