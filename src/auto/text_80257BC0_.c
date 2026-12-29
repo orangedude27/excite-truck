@@ -4,7 +4,7 @@
 #include <types.h>
 
 extern void *sRecordTableDtorRecord;
-extern s32 lbl_8055F350;
+extern s32 sRecordTableStateFlag_8055F350;
 extern s32 sRecordTableEndEntry[];
 void fn_8000D838(void *);
 
@@ -13,7 +13,7 @@ void fn_8000D838(void *);
 #pragma opt_dead_assignments off
 /* Static constructor for the record-table UI state: registers the destructor record
  * sRecordTableDtorRecord, resets the sRecordTableEndEntry menu-entry sentinel to
- * {label=0, type=0x7B, value=0, flags=0, id=0} and sets lbl_8055F350 to 0x7F000000. */
+ * {label=0, type=0x7B, value=0, flags=0, id=0} and sets sRecordTableStateFlag_8055F350 to 0x7F000000. */
 void ctorInitRecordTableState(void) {
     s32 entryType;
     s32 *unusedBase;
@@ -25,7 +25,7 @@ void ctorInitRecordTableState(void) {
     sRecordTableEndEntry[2] = 0;
     sRecordTableEndEntry[3] = 0;
     sRecordTableEndEntry[4] = 0;
-    lbl_8055F350 = 0x7F000000;
+    sRecordTableStateFlag_8055F350 = 0x7F000000;
 }
 #pragma opt_dead_assignments reset
 #pragma opt_propagation reset
