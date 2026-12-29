@@ -912,11 +912,11 @@ void shutdownRenderSystem(void) {
     while (index < sEntryList.count) {
         entry = *(void **)((char *)sEntryList.items + byteOffset);
         if (entry) {
-            int textureState; /* struct Entry { char *name; int state; void *data; u64 reserved; } */
+            int textureIndex; /* struct Entry { char *name; int state; void *data; u64 reserved; } */
             *(int *)((char *)entry + 0x0C) = 0; /* reserved = 0 */
-            textureState = *(int *)((char *)entry + 4); /* state */
-            if (textureState != -2) {
-                ((int (*)(int))releaseTextureRef)(textureState);
+            textureIndex = *(int *)((char *)entry + 4); /* state */
+            if (textureIndex != -2) {
+                ((int (*)(int))releaseTextureRef)(textureIndex);
             }
             Mem_freeObject(entry);
         }
