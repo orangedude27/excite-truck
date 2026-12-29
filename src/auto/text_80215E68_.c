@@ -17,7 +17,7 @@ static inline void drawUiWindowGroups_rotate(const f32 *m, f32 *out, const f32 *
 extern void *sPrimaryUiGroup;
 extern s32 sUiFrameState;
 extern u32 sPointerPictureArt;
-extern u32 lbl_8055EF8C;
+extern u32 sUiDrawCallback;
 extern void (*sUiFrameCallback)(void);
 extern u8 sUiFadeActive;
 extern u8 sUiFrameHookFlag;
@@ -305,7 +305,7 @@ s32 drawUiWindowGroups(void)
     }
   }
 
-  callback = (void (*)(void)) lbl_8055EF8C;
+  callback = (void (*)(void)) sUiDrawCallback;
   if (callback != 0)
   {
     callback();
@@ -427,7 +427,7 @@ extern u32 gUiModeFlag;
         sWindowGroupTable[index] = 0;
     }
     sPointerPictureArt = 0;
-    lbl_8055EF8C = 0;
+    sUiDrawCallback = 0;
     sUiFrameCallback = 0;
 }
 /* Empty teardown hook for the UI window-group subsystem; shutdownUISubsystem calls it to back down what resetUiWindowGroupState set up. */ void shutdownUiWindowGroupSubsystem(void) {
