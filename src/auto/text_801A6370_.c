@@ -1,4 +1,4 @@
-// Camera-move / spline evaluation unit (auto text at 0x801A6370).
+// Camera-move / spline evaluation unit (auto text at 0x801A6370). (build re-check probe)
 // Every matched function here already carries names and purpose comments.
 //
 // TOOL STATUS (harness bug, long-standing): function-scoped tools (get_candidate,
