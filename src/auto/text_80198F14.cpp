@@ -5996,6 +5996,8 @@ extern "C" void drawSolidBeam(void*, void*, s32, f32);
       scaled[1] = vertex[1] * w;
       scaled[2] = vertex[2] * w;
       const f32 *mat = *((const f32 **) (((u8 *) shape) + 0xC));
+      /* worldPoint == scaled is never true (distinct arrays); the two branches
+         mirror the target's duplicated transform code and must both stay. */
       if (worldPoint == scaled)
       {
         float m00, m01, m02, m10, m11, m20, m21, m12, m22;
