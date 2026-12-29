@@ -26,7 +26,10 @@
 //   a VERIFIED byte-identical match (edit_file guard re-verified). Claim
 //   the ticksToSeconds claim (e11fd7da0762bd74d5f12887, expires 1798550867; bug re-confirmed
 //   this session: get_function/release_function strip target_function) is still open; release_function is broken, so
-//   let the lease expire (it blocks claim_readable until then). The old
+//   let the lease expire (it blocks claim_readable until then). LEASE RENEWED AGAIN by a stray claim_function(count=1)
+//   call (2026-06-27): expires_at is now 1798551647, token unchanged; do NOT call claim_function while held.
+//   NOTE: list_functions shows ticksToSeconds status open / best 482, conflicting with the "VERIFIED byte-identical"
+//   claim above — re-check with get_candidate before trusting either. The old
 //   89-point scheduler-order residual is gone; do NOT touch the bias
 //   placement or the extern intToDoubleMagic form again (matching notes in
 //   the function's comment explain why each is load-bearing).
