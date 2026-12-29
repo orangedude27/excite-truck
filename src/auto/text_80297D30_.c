@@ -3,6 +3,7 @@
 
 extern char sStaticDtorRecord55F798[4];
 extern float s_piQuarter;
+extern float lbl_8056458C;
 extern void fn_8000D838(void *record);
 #define registerStaticDtorRecord fn_8000D838 /* tag the record 0x31 and push it on gStaticDtorListHead */
 #pragma push
