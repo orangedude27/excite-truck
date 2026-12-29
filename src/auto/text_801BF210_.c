@@ -1091,8 +1091,6 @@ extern float lbl_805628BC;
 }
 
 #pragma push
-#pragma scheduling invalid_target
-#pragma opt_propagation off
 void fn_801C0E94(void *arg0, int arg1)
 {
   extern float lbl_805628BC;
