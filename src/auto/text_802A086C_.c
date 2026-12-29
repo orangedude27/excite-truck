@@ -1,8 +1,11 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern void fn_8000D838(void *);
-extern void fn_8002F53C(void *, void *, void *, unsigned int, unsigned int);
+#define registerStaticDtor fn_8000D838 /* tag the record 0x31 and chain it onto the global static-dtor list head */
+#define constructObjectArray fn_8002F53C /* runtime/array: construct `count` elements of `elemSize` bytes at `base`, calling initFn for each element */
+
+extern void registerStaticDtor(void *);
+extern void constructObjectArray(void *, void *, void *, unsigned int, unsigned int);
 extern void __register_global_object(void *, void *, void *);
 struct TrackEffectBuffer {
     unsigned char *data;
