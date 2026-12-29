@@ -576,6 +576,7 @@ extern "C" void initLinkList(void *);
 #pragma push
 #pragma processor 750
 #pragma opt_propagation off
+/* AxManager constructor: zeroes the manager, initializes its voice/fill arrays and embedded link lists, and returns it. */
 void *__ct__Q46nw4hbm3snd6detail9AxManagerFv(void *arg0)
 {
   u8 *p = (u8 *) arg0;
