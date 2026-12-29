@@ -267,8 +267,8 @@ void *fn_80131960(void *arg0, void *arg1)
   return arg0;
 }
 #pragma pop
-/* CodeWarrior deleting-destructor helper copy: free the ring-3 C++ object (fn_80128668) when deleteFlag > 0, then return it. */ s32 freeRing3CppObjectWhenDeleting(s32 object, s32 deleteFlag) {
-    /* CodeWarrior deleting-destructor helper: free the object with MemFree when deleting, then return it. */
+/* CodeWarrior deleting-destructor helper: free the object with MemFree (fn_80128668) when deleteFlag > 0, then return it. */
+s32 freeRing3CppObjectWhenDeleting(s32 object, s32 deleteFlag) {
     if (object != 0 && deleteFlag > 0) {
         fn_80128668();
     }
