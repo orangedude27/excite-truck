@@ -31,7 +31,7 @@ extern void fn_8000D838(void *record);
    belong to other units and must stay extern. */
 void initPiQuarterDefault55F7A0(void) {
     registerStaticDtorRecord(&sStaticDtorRecord55F798);
-    *(volatile float *)&s_piQuarter = sPiQuarterConst; /* trial: volatile store */
+    s_piQuarter = sPiQuarterConst; /* pi/4 from .sdata2 */
 }
 #pragma pop
 
