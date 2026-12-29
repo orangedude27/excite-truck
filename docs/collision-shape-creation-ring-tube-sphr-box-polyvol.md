@@ -12,7 +12,7 @@ vtable slot 4 (`vt[0x10]`) is invoked with the spawn's `+0x154` pointer.
 
 | type | creator | shape | heap label |
 |---|---|---|---|
-| `vv == 0` or `9` | [fn\_801FC12C](../src/auto/text_801F7A0C.cpp "[[fn_801FC12C]]") | box, 0x38 bytes | `lbl_8033B55C` ("ewcv:boxvol") |
+| `vv == 0` or `9` | [createBoxShape](../src/auto/text_801F7A0C.cpp "[[createBoxShape]]") | box, 0x38 bytes | `sWallvolShapeName` ("ewcv:wallvol") |
 | `vv == 3` | [createRingShape](../src/auto/text_801F7A0C.cpp "[[createRingShape]]") | ring, 0x2C bytes | "ewcv:ringvol" |
 | `vv == 4` | [spawnPolyvolEffect](../src/auto/text_801F7A0C.cpp "[[spawnPolyvolEffect]]") | effect, 0xE0 bytes | "ewcv:polyvol" |
 | `vv == 8` | [fn\_801FC048](../src/auto/text_801F7A0C.cpp "[[fn_801FC048]]") | sphere, 0x54 bytes | `lbl_8033B54C` |
@@ -22,15 +22,16 @@ vtable slot 4 (`vt[0x10]`) is invoked with the spawn's `+0x154` pointer.
 
 All shapes are allocated with [operatorNew](../src/auto/text_801281A0_.c "[[operatorNew]]")(size, heapLabel) and share a header; the
 0x2C-byte ring/tube header is spelled out as `struct VolumeShape` in the source next to
-[createTubeShape](../src/auto/text_801F7A0C.cpp "[[createTubeShape]]"):
+[createTubeShape](../src/auto/text_801F7A0C.cpp "[[createTubeShape]]"), and [createBoxShape](../src/auto/text_801F7A0C.cpp "[[createBoxShape]]") spells out the 0x38-byte box header as
+`struct BoxVolumeShape`:
 
 - `+0x00` vtable — first set to `sBaseShapeVtable`, then overwritten with the
   subclass vtable (`sRingShapeVtable`, `sTubeShapeVtable`, `sSphrShapeVtable`,
   `sBoxShapeVtable`).
 - `+0x04`, `+0x08`, `+0x0C` — zeroed (id/list fields; `+0x0C` later holds the
   instance's matrix handle).
-- `+0x10` radius: `50000.0f` for ring/tube, `lbl_80563010` (= 50000.0f) for the
-  sphere, and for the box the sphere radius scaled by `lbl_80563018` (half).
+- `+0x10` radius: `50000.0f` for ring, tube and box, `lbl_80563010` (= 50000.0f) for
+  the sphere.
 - `+0x14` factor: `1.0f` for ring/tube, `lbl_80563014` (= 0.2f) for sphere/box,
   and 0.2f for the tree-volume tube built by [createTreeVolumeTube](../src/auto/text_802BC334_.c "[[createTreeVolumeTube]]").
 - `+0x18` fourcc tag: `"TUBE"` (`0x54554245`), `"RING"` (`0x52494E47`),
@@ -46,8 +47,11 @@ scales from its curve record.
 
 Shape-specific extras:
 
-- Box ([fn\_801FC12C](../src/auto/text_801F7A0C.cpp "[[fn_801FC12C]]")): extents are scaled by the half factor, and `+0x30` stores a
-  derived radius `0.2f + mslSqrt(x² + y² + z²)` computed in double.
+- Box ([createBoxShape](../src/auto/text_801F7A0C.cpp "[[createBoxShape]]")): the box header adds `+0x2C` half-extent Z, `+0x30` bound
+  radius and `+0x34`. The spawn's three size floats are each halved (`0.5f`) into
+  `+0x24/+0x28/+0x2C`, and `+0x30` stores `0.2f + mslSqrt(x² + y² + z²)` computed in
+  double. The same header shape is built inline by `setupBoxCollisionVolume`, which
+  takes half-extents straight from its descriptor instead of halving spawn sizes.
 - Sphere ([fn\_801FC048](../src/auto/text_801F7A0C.cpp "[[fn_801FC048]]")): zero-initializes `+0x28`..`+0x50` (matrix/offset fields);
   on allocation failure it calls [addOffsetVector](../src/auto/text_80198F14.cpp "[[addOffsetVector]]") instead of returning 0.
 - Polyvol ([spawnPolyvolEffect](../src/auto/text_801F7A0C.cpp "[[spawnPolyvolEffect]]")): not a primitive shape; allocates a 0xE0-byte
@@ -61,3 +65,6 @@ Shape-specific extras:
 - [createTubeShape](../src/auto/text_801F7A0C.cpp "[[createTubeShape]]") and [createRingShape](../src/auto/text_801F7A0C.cpp "[[createRingShape]]") differ only in vtable, heap label and
   fourcc; the ring writes its curve parameters after the subclass vtable store, the tube
   before (statement order forced by the matching).
+- Each creator's `operatorNew` label is a debug source name, not a resource path: the box
+  passes "ewcv:wallvol", so the box collision volume is referred to as a wall volume in
+  the allocation log.

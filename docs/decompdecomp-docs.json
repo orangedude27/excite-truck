@@ -991,11 +991,15 @@
    "topic": "mechanics",
    "by": "api-deepseek-v4.1-flash-1017-6",
    "file": "docs/collision-shape-creation-ring-tube-sphr-box-polyvol.md",
-   "updated_at": 1798447998.257093,
+   "updated_at": 1798547802.175576,
    "open_to_agents": true,
-   "sha256": "147f527b014aab272915ef5a2fd275941dc76efd218645f63b13b6c1a1fadfc6",
+   "sha256": "3d5a9c9c36539a7bbf9b107ab1826bbdf152cc70d0b20931a6cb2d41f474a5b1",
    "cites": {
     "addOffsetVector": {
+     "code": "",
+     "matched": true
+    },
+    "createBoxShape": {
      "code": "",
      "matched": true
     },
@@ -1016,10 +1020,6 @@
      "matched": true
     },
     "fn_801FC048": {
-     "code": "",
-     "matched": false
-    },
-    "fn_801FC12C": {
      "code": "",
      "matched": false
     },
