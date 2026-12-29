@@ -158,22 +158,24 @@ static char sLayoutCorruptErr[] = "Corrupt layout %s";
 #pragma opt_propagation off
 #pragma readonly_strings off
 #pragma pool_strings off
-/* Build a LAYT-format layout block in memory from an inline '$'-tagged
- * description: allocate the 0x68-byte header plus a 100-entry table, fill the
- * fixed background and title entries, then turn each 0x14-byte source record
- * (name + type) into UI items stacked downward from y=0x5A. The caller
- * (fn_802141A0) uses this in place of loadLayout when the layout name is
- * dollar-tagged. */
+/* Build the "autolyt"/"autoitem" LAYT layout for an inline '$'-tagged
+ * description, used in place of loadLayout when the layout name is dollar
+ * tagged: allocate the 0x68-byte header plus the 100-entry (0x13400-byte)
+ * item table, fill the two fixed entries - the full-screen background image
+ * and the title - then turn each 0x14-byte source record into items stacked
+ * downward from y = 0x5A. A record is a name pointer at +0x00 followed by its
+ * type at +0x04; the list ends at type 0x7B. Returns the layout block, whose
+ * +0x64 points at the first entry. */
 void *buildInlineLayout(const void *desc) {
     unsigned char *layout;
-    int yPos;
-    unsigned char *firstEntry;
-    unsigned char *srcEntry;
+    int y;
+    unsigned char *entry;
+    unsigned char *src;
     int lineStep;
-    int addDefault;
-    int entryIndex;
+    int useDefaultFont;
+    int entryCount;
     int slot;
-    unsigned char *newEntry;
+    unsigned char *item;
     int srcType;
 
     layout = operatorNew(0x68, "autolyt");
@@ -181,158 +183,169 @@ void *buildInlineLayout(const void *desc) {
     *(unsigned char **)(layout + 0x64) =
         operatorNewArray(0x13400, "autoitem");
     memset(*(void **)(layout + 0x64), 0, 0x13400);
+    /* Entry 0: the background image, one screen-sized quad at the origin. */
     slot = 0;
-    firstEntry = *(unsigned char **)(layout + 0x64) + slot * 0x134;
-    *(int *)(firstEntry + 0x00) = 0x21;
-    *(int *)(firstEntry + 0x04) = 6;
-    *(int *)(firstEntry + 0x08) = slot;
-    *(int *)(firstEntry + 0x0c) = slot;
-    *(int *)(firstEntry + 0x14) = 0x280;
-    *(int *)(firstEntry + 0x18) = 0x1e0;
+    entry = *(unsigned char **)(layout + 0x64) + slot * LAYT_ENTRY_SIZE;
+    *(int *)(entry + 0x00) = 0x21;   /* type: image */
+    *(int *)(entry + 0x04) = 6;
+    *(int *)(entry + 0x08) = slot;   /* x */
+    *(int *)(entry + 0x0c) = slot;   /* y */
+    *(int *)(entry + 0x14) = 0x280;  /* width */
+    *(int *)(entry + 0x18) = 0x1e0;  /* height */
     ++slot;
-    strcpy((char *)(firstEntry + 0x40), "savebkg1.img");
+    strcpy((char *)(entry + 0x40), "savebkg1.img"); /* text: the image name */
+    /* Entry 1: the '$'-tagged description's title string, drawn with the UI
+     * font at the top of the screen. */
     {
-        int offset = slot * 0x134;
+        int offset = slot * LAYT_ENTRY_SIZE;
         unsigned char *entries = *(unsigned char **)(layout + 0x64);
         char *title = *(char **)desc;
-        *(int *)(entries + offset) = 0x1c;
-        firstEntry = entries + offset;
-        entryIndex = 2;
-        strcpy((char *)(firstEntry + 0x40), title);
+        *(int *)(entries + offset) = 0x1c; /* type: text */
+        entry = entries + offset;
+        entryCount = 2;
+        strcpy((char *)(entry + 0x40), title);
     }
-    *(int *)(firstEntry + 0x08) = 0x140;
-    *(int *)(firstEntry + 0x0c) = 0x1e;
-    *(int *)(firstEntry + 0x14) = 0x20;
-    *(int *)(firstEntry + 0x18) = 0x20;
-    *(int *)(firstEntry + 0x04) = 0xc;
-    *(float *)(firstEntry + 0x1c) = 40.0f;
-    strcpy((char *)(firstEntry + 0x20), "uifnt.gtx");
-    *(int *)(firstEntry + 0x90) = -1;
-    *(int *)(firstEntry + 0x9c) = 0xff000000;
-    *(int *)(firstEntry + 0xb0) = 0x1a;
-    *(int *)(firstEntry + 0x84) = 2;
-    srcEntry = *(unsigned char **)((unsigned char *)desc + 4);
-    yPos = 0x5a;
-    for (; (srcType = *(int *)(srcEntry + 4)) != 0x7b; srcEntry += 0x14) {
+    *(int *)(entry + 0x08) = 0x140;
+    *(int *)(entry + 0x0c) = 0x1e;
+    *(int *)(entry + 0x14) = 0x20;
+    *(int *)(entry + 0x18) = 0x20;
+    *(int *)(entry + 0x04) = 0xc;
+    *(float *)(entry + 0x1c) = 40.0f;
+    strcpy((char *)(entry + 0x20), "uifnt.gtx"); /* name: font texture */
+    *(int *)(entry + 0x90) = -1;
+    *(int *)(entry + 0x9c) = 0xff000000;
+    *(int *)(entry + 0xb0) = 0x1a;
+    *(int *)(entry + 0x84) = 2;
+    /* One item per description record, walked top to bottom. */
+    src = *(unsigned char **)((unsigned char *)desc + 4);
+    y = 0x5a;
+    for (; (srcType = *(int *)(src + 4)) != 0x7b; src += 0x14) {
         lineStep = 0x1e;
-        addDefault = 1;
+        useDefaultFont = 1;
         if (srcType == 6) {
             continue;
         }
         if (srcType == 9) {
-            newEntry = *(unsigned char **)(layout + 0x64) + entryIndex * 0x134;
-            entryIndex++;
-            *(int *)(newEntry + 0x00) = 0x32;
-            *(int *)(newEntry + 0x08) = 0x10e;
-            *(int *)(newEntry + 0x0c) = yPos;
-            *(int *)(newEntry + 0x14) = 0x8a;
-            *(int *)(newEntry + 0x18) = 0xe;
-            strcpy((char *)(newEntry + 0x20), *(char **)srcEntry);
+            item = *(unsigned char **)(layout + 0x64) + entryCount * LAYT_ENTRY_SIZE;
+            entryCount++;
+            *(int *)(item + 0x00) = 0x32;
+            *(int *)(item + 0x08) = 0x10e;
+            *(int *)(item + 0x0c) = y;
+            *(int *)(item + 0x14) = 0x8a;
+            *(int *)(item + 0x18) = 0xe;
+            strcpy((char *)(item + 0x20), *(char **)src);
         } else if (srcType == 3) {
-            newEntry = *(unsigned char **)(layout + 0x64) + entryIndex * 0x134;
-            entryIndex++;
-            *(int *)(newEntry + 0x00) = 0x1c;
-            sprintf((char *)(newEntry + 0x40), "#%s", *(char **)srcEntry);
-            *(int *)(newEntry + 0x08) = 0x12c;
-            *(int *)(newEntry + 0x0c) = yPos;
-            *(int *)(newEntry + 0x14) = 0x20;
-            *(int *)(newEntry + 0x18) = 0x20;
-            *(int *)(newEntry + 0x04) = 0xc;
-            *(float *)(newEntry + 0x1c) = 20.0f;
-            strcpy((char *)(newEntry + 0x20), "uifnt.gtx");
-            *(int *)(newEntry + 0x90) = -1;
-            *(int *)(newEntry + 0x9c) = 0xff000000;
-            *(int *)(newEntry + 0xb0) = 0x1a;
-            *(int *)(newEntry + 0x84) = 2;
+            item = *(unsigned char **)(layout + 0x64) + entryCount * LAYT_ENTRY_SIZE;
+            entryCount++;
+            *(int *)(item + 0x00) = 0x1c;
+            sprintf((char *)(item + 0x40), "#%s", *(char **)src);
+            *(int *)(item + 0x08) = 0x12c;
+            *(int *)(item + 0x0c) = y;
+            *(int *)(item + 0x14) = 0x20;
+            *(int *)(item + 0x18) = 0x20;
+            *(int *)(item + 0x04) = 0xc;
+            *(float *)(item + 0x1c) = 20.0f;
+            strcpy((char *)(item + 0x20), "uifnt.gtx");
+            *(int *)(item + 0x90) = -1;
+            *(int *)(item + 0x9c) = 0xff000000;
+            *(int *)(item + 0xb0) = 0x1a;
+            *(int *)(item + 0x84) = 2;
         } else if (srcType == 0x10 || srcType == 7) {
-            newEntry = *(unsigned char **)(layout + 0x64) + entryIndex * 0x134;
-            entryIndex++;
-            *(int *)(newEntry + 0x00) = (srcType == 0x10) ? 0x31 : 0xa;
-            *(int *)(newEntry + 0x08) = 0x12c;
-            *(int *)(newEntry + 0x0c) = yPos;
-            *(int *)(newEntry + 0x14) = 0x72;
-            *(int *)(newEntry + 0x18) = 0x23;
-            strcpy((char *)(newEntry + 0x20), *(char **)srcEntry);
-            strcpy((char *)(newEntry + 0x40), "Multi");
+            item = *(unsigned char **)(layout + 0x64) + entryCount * LAYT_ENTRY_SIZE;
+            entryCount++;
+            *(int *)(item + 0x00) = (srcType == 0x10) ? 0x31 : 0xa;
+            *(int *)(item + 0x08) = 0x12c;
+            *(int *)(item + 0x0c) = y;
+            *(int *)(item + 0x14) = 0x72;
+            *(int *)(item + 0x18) = 0x23;
+            strcpy((char *)(item + 0x20), *(char **)src);
+            strcpy((char *)(item + 0x40), "Multi");
         } else if (srcType == 0) {
-            addDefault = 0;
-            newEntry = *(unsigned char **)(layout + 0x64) + entryIndex * 0x134;
-            entryIndex++;
-            *(int *)(newEntry + 0x00) = 2;
-            *(int *)(newEntry + 0x04) = 0x19;
-            *(int *)(newEntry + 0x08) = 0xc8;
-            *(int *)(newEntry + 0x0c) = yPos;
-            *(int *)(newEntry + 0x14) = 0x72;
-            *(int *)(newEntry + 0x18) = 0x23;
-            strcpy((char *)(newEntry + 0x20), *(char **)srcEntry);
-            strcpy((char *)(newEntry + 0x40), *(char **)srcEntry);
+            /* Already a label: it draws its own text, so no font helper follows. */
+            useDefaultFont = 0;
+            item = *(unsigned char **)(layout + 0x64) + entryCount * LAYT_ENTRY_SIZE;
+            entryCount++;
+            *(int *)(item + 0x00) = 2;
+            *(int *)(item + 0x04) = 0x19;
+            *(int *)(item + 0x08) = 0xc8;
+            *(int *)(item + 0x0c) = y;
+            *(int *)(item + 0x14) = 0x72;
+            *(int *)(item + 0x18) = 0x23;
+            strcpy((char *)(item + 0x20), *(char **)src);
+            strcpy((char *)(item + 0x40), *(char **)src);
         } else if (srcType == 2) {
-            if (srcEntry == *(unsigned char **)((unsigned char *)desc + 4)
-                || *(int *)(srcEntry - 0x10) != 9
-                || strcmp(*(char **)srcEntry, *(char **)(srcEntry - 0x14)) != 0) {
-                newEntry = *(unsigned char **)(layout + 0x64) + entryIndex * 0x134;
-                entryIndex++;
-                *(int *)(newEntry + 0x00) = 7;
-                *(int *)(newEntry + 0x08) = 0xc8;
-                *(int *)(newEntry + 0x0c) = yPos;
-                *(int *)(newEntry + 0x14) = 0x72;
-                *(int *)(newEntry + 0x18) = 0x23;
-                strcpy((char *)(newEntry + 0x20), *(char **)srcEntry);
-                strcpy((char *)(newEntry + 0x40), "%d");
+            /* A number field following a text field of the same name is that
+             * text's value, so only a number on its own gets an item. */
+            if (src == *(unsigned char **)((unsigned char *)desc + 4)
+                || *(int *)(src - 0x10) != 9
+                || strcmp(*(char **)src, *(char **)(src - 0x14)) != 0) {
+                item = *(unsigned char **)(layout + 0x64) + entryCount * LAYT_ENTRY_SIZE;
+                entryCount++;
+                *(int *)(item + 0x00) = 7;
+                *(int *)(item + 0x08) = 0xc8;
+                *(int *)(item + 0x0c) = y;
+                *(int *)(item + 0x14) = 0x72;
+                *(int *)(item + 0x18) = 0x23;
+                strcpy((char *)(item + 0x20), *(char **)src);
+                strcpy((char *)(item + 0x40), "%d"); /* text: number placeholder */
             } else {
                 continue;
             }
         } else if (srcType == 0xc) {
-            newEntry = *(unsigned char **)(layout + 0x64) + entryIndex * 0x134;
-            entryIndex++;
-            *(int *)(newEntry + 0x00) = 9;
-            *(int *)(newEntry + 0x08) = 0xc8;
-            *(int *)(newEntry + 0x0c) = yPos;
-            *(int *)(newEntry + 0x14) = 0x72;
-            *(int *)(newEntry + 0x18) = 0x23;
-            strcpy((char *)(newEntry + 0x20), *(char **)srcEntry);
-            strcpy((char *)(newEntry + 0x40), "text");
+            item = *(unsigned char **)(layout + 0x64) + entryCount * LAYT_ENTRY_SIZE;
+            entryCount++;
+            *(int *)(item + 0x00) = 9;
+            *(int *)(item + 0x08) = 0xc8;
+            *(int *)(item + 0x0c) = y;
+            *(int *)(item + 0x14) = 0x72;
+            *(int *)(item + 0x18) = 0x23;
+            strcpy((char *)(item + 0x20), *(char **)src);
+            strcpy((char *)(item + 0x40), "text");
         } else if (srcType == 0xa) {
-            newEntry = *(unsigned char **)(layout + 0x64) + entryIndex * 0x134;
-            entryIndex++;
-            *(int *)(newEntry + 0x00) = 0x17;
-            *(int *)(newEntry + 0x08) = 0xc8;
-            *(int *)(newEntry + 0x0c) = yPos;
-            *(int *)(newEntry + 0x14) = 0xc8;
-            *(int *)(newEntry + 0x18) = 0x50;
-            strcpy((char *)(newEntry + 0x20), *(char **)srcEntry);
-            lineStep = *(int *)(newEntry + 0x18) + 5;
+            /* A multi-line block: its height, plus a little air, is the step. */
+            item = *(unsigned char **)(layout + 0x64) + entryCount * LAYT_ENTRY_SIZE;
+            entryCount++;
+            *(int *)(item + 0x00) = 0x17;
+            *(int *)(item + 0x08) = 0xc8;
+            *(int *)(item + 0x0c) = y;
+            *(int *)(item + 0x14) = 0xc8;
+            *(int *)(item + 0x18) = 0x50;
+            strcpy((char *)(item + 0x20), *(char **)src);
+            lineStep = *(int *)(item + 0x18) + 5;
         } else if (srcType == 5) {
-            if (*(char **)srcEntry != 0) {
-                newEntry = *(unsigned char **)(layout + 0x64) + entryIndex * 0x134;
-                entryIndex++;
-                *(int *)(newEntry + 0x00) = 0x1a;
-                *(int *)(newEntry + 0x08) = 0xc8;
-                *(int *)(newEntry + 0x0c) = yPos;
-                *(int *)(newEntry + 0x14) = 0xc8;
-                *(int *)(newEntry + 0x18) = 0x32;
-                strcpy((char *)(newEntry + 0x20), *(char **)srcEntry);
+            /* Empty entries are skipped - and since nothing was added, the
+             * default font helper is not added either. */
+            if (*(char **)src != 0) {
+                item = *(unsigned char **)(layout + 0x64) + entryCount * LAYT_ENTRY_SIZE;
+                entryCount++;
+                *(int *)(item + 0x00) = 0x1a;
+                *(int *)(item + 0x08) = 0xc8;
+                *(int *)(item + 0x0c) = y;
+                *(int *)(item + 0x14) = 0xc8;
+                *(int *)(item + 0x18) = 0x32;
+                strcpy((char *)(item + 0x20), *(char **)src);
                 lineStep = 0x32;
             }
         }
-        if (addDefault && *(char **)srcEntry != 0) {
-            newEntry = *(unsigned char **)(layout + 0x64) + entryIndex * 0x134;
-            entryIndex++;
-            *(int *)(newEntry + 0x00) = 0x1c;
-            strcpy((char *)(newEntry + 0x40), *(char **)srcEntry);
-            *(int *)(newEntry + 0x08) = 0x64;
-            *(int *)(newEntry + 0x0c) = yPos;
-            *(int *)(newEntry + 0x14) = 0x20;
-            *(int *)(newEntry + 0x18) = 0x20;
-            *(int *)(newEntry + 0x04) = 0xc;
-            *(float *)(newEntry + 0x1c) = 20.0f;
-            strcpy((char *)(newEntry + 0x20), "uifnt.gtx");
-            *(int *)(newEntry + 0x90) = -1;
-            *(int *)(newEntry + 0x9c) = 0xff000000;
-            *(int *)(newEntry + 0xb0) = 0x1a;
-            *(int *)(newEntry + 0x84) = 2;
+        /* The text helper that follows most items. */
+        if (useDefaultFont && *(char **)src != 0) {
+            item = *(unsigned char **)(layout + 0x64) + entryCount * LAYT_ENTRY_SIZE;
+            entryCount++;
+            *(int *)(item + 0x00) = 0x1c;
+            strcpy((char *)(item + 0x40), *(char **)src);
+            *(int *)(item + 0x08) = 0x64;
+            *(int *)(item + 0x0c) = y;
+            *(int *)(item + 0x14) = 0x20;
+            *(int *)(item + 0x18) = 0x20;
+            *(int *)(item + 0x04) = 0xc;
+            *(float *)(item + 0x1c) = 20.0f;
+            strcpy((char *)(item + 0x20), "uifnt.gtx");
+            *(int *)(item + 0x90) = -1;
+            *(int *)(item + 0x9c) = 0xff000000;
+            *(int *)(item + 0xb0) = 0x1a;
+            *(int *)(item + 0x84) = 2;
         }
-        yPos += lineStep;
+        y += lineStep;
     }
     return layout;
 }
