@@ -726,7 +726,6 @@ extern void qsort(void *, unsigned int, unsigned int, int (*)(const void *, cons
 extern void logDeityStuffQualifyInfo(int, int, float);
 #pragma small_data off
 #pragma dont_inline on
-#pragma pool_data on
 void runEndOfRaceProcessing(void)
 {
   CompetitorTable *tbl = (CompetitorTable *) lbl_80435780;
