@@ -912,7 +912,6 @@ extern float effectJitterSpread;
 extern float randFloatBetween(float, float);
 #pragma push
 #pragma processor 750
-#pragma scheduling gekko
 #pragma cplusplus off
 /* Emit one track effect's particles: compute the emission parameters, then for each
    particle pick jittered start and end positions around them (jittered or full spread
