@@ -19,7 +19,7 @@ int sDebugArrayLink1[3] = {0};
 static InitArrayB59D4 sObj1 = {0};
 static int sDtorLink2[3] = {0};
 static InitArrayB59D4 sObj2 = {0};
-__declspec(section ".sdata") extern unsigned char lbl_8055F9E0[];
+__declspec(section ".sdata") extern unsigned char sDtorRecord_8055F9E0[];
 extern void fn_8000D838(void *);
 extern void destroyFirstDebugArray(void *, int);
 extern void destroySecondDebugArray(void *, int);
@@ -29,7 +29,7 @@ extern void __register_global_object(void *, void (*)(void *, int), void *);
 #pragma pool_data on
 /* Static initializer: run the .sdata init hook (fn_8000D838), then construct the two capacity-16 debug arrays (sObj1/sObj2) and register each with the runtime for cleanup. */ void initGlobalDebugArrays(void)
 {
-    fn_8000D838(lbl_8055F9E0);
+    fn_8000D838(sDtorRecord_8055F9E0);
 
     sObj1.data = sObj1.storage;
     sObj1.capacity = 16;
