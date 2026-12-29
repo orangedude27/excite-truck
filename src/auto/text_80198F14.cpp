@@ -2910,12 +2910,17 @@ extern void pushOutPointPair(void*, s32, s32, s32, f32);
 }
 
 #pragma scheduling on
-extern "C" void dispatchShapeHit(void *self, s32 a, s32 b, s32 c, s32 d, s32 e, s32 f) {
-    s32 obj = *(s32 *)((u8 *)self + 4);
+/* Shape hit dispatcher: when the shape has a rigid body at +4, forward the hit to
+ * applyExternalImpulse (body, shape as sourceId, mergeKey, direction, contact, tag,
+ * contactOverride, owner; the float magnitude passes through in f1); otherwise, when
+ * the shape's soevent id at +8 is set, fire hitSoeventTrigger(id, contact, owner,
+ * direction) for the sound event instead. */
+extern "C" void dispatchShapeHit(void *shape, s32 mergeKey, s32 direction, s32 contact, s32 tag, s32 contactOverride, s32 owner) {
+    s32 obj = *(s32 *)((u8 *)shape + 4);
     if (obj != 0) {
-        ((void (*)(s32, s32, s32, s32, s32, s32, s32, s32))applyExternalImpulse)(obj, (s32)self, a, b, c, d, e, f);
-    } else if ((obj = *(s32 *)((u8 *)self + 8)) != 0) {
-        hitSoeventTrigger(obj, c, f, b);
+        ((void (*)(s32, s32, s32, s32, s32, s32, s32, s32))applyExternalImpulse)(obj, (s32)shape, mergeKey, direction, contact, tag, contactOverride, owner);
+    } else if ((obj = *(s32 *)((u8 *)shape + 8)) != 0) {
+        hitSoeventTrigger(obj, contact, owner, direction);
     }
 }
 #pragma scheduling reset
