@@ -305,7 +305,7 @@ void TRKMessageSend(void) {
 #define __AXVersion_4200 lbl_80558DD8
     OSRegisterVersion(__AXVersion_4200);
     TRKAppendBuffer_ui32();
-    fn_800331A0();
+    __AXVPBInit();
     __AXSPBInit();
     TRKGetInput();
     CircleBufferWriteBytes();
