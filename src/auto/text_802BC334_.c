@@ -359,8 +359,8 @@ void fn_802BCA8C(void *arg0, void *arg1, struct Arg2 *arg2)
   char sp28[0x38];
   int value;
   void *result;
-  float scale;
   int flag;
+  float scale;
   buildGroundAlignedTreeFrame(((char *) arg0) + 0xC, sp28, arg0, arg1, arg2);
   value = addTreeToClass(((char *) arg0) + 0xC, arg2->val28);
   if ((*((unsigned char *) (&lbl_8055FAB0))) != 0)
@@ -842,7 +842,6 @@ void fn_802BD5B0(void *arg0, int arg1) {
     extern int addInts(int, int);
     extern float lbl_80564D30;
     unsigned char *p = (unsigned char *)arg0;
-    unsigned char tmp;
     unsigned char *entry;
     int offset;
     unsigned int i;
@@ -855,15 +854,14 @@ void fn_802BD5B0(void *arg0, int arg1) {
     p[0] = b3; p[3] = b0; p[1] = b2; p[2] = b1;
     *(int *)(p + 4) = addInts(*(int *)(p + 4), arg1);
     i = 0; zero = -1.0f; offset = 0;
-    while (i < *(unsigned int *)p) {
+    for (i = 0; i < *(unsigned int *)p; i++) {
+        unsigned char *e = *(unsigned char **)(p + 4) + i * 16;
         unsigned char tmp;
-        entry = *(unsigned char **)(p + 4) + offset;
-        tmp = entry[4]; entry[4] = entry[5]; entry[5] = tmp;
-        tmp = entry[6]; entry[6] = entry[7]; entry[7] = tmp;
-        tmp = entry[8]; entry[8] = entry[9]; entry[9] = tmp;
-        tmp = entry[10]; entry[10] = entry[11]; entry[11] = tmp;
-        *(float *)(entry + 12) = zero;
-        offset += 0x10; i++;
+        tmp = e[4]; e[4] = e[5]; e[5] = tmp;
+        tmp = e[6]; e[6] = e[7]; e[7] = tmp;
+        tmp = e[8]; e[8] = e[9]; e[9] = tmp;
+        tmp = e[10]; e[10] = e[11]; e[11] = tmp;
+        *(float *)(e + 12) = zero;
     }
 }
 
@@ -1229,8 +1227,7 @@ struct TreeGroup {
 #define BeginDrawList      DrawList_ResetAndBeginMode2
 #define EndDrawList        DrawList_RestoreNormalMode
 #define BeginLightBatch    fn_802DC71C
-#define FlushLightBatch    fn_802DC8B4
-#define QueueLightSprite   fn_802DCAE4
+/* light-batch helpers: flushLightBatch / queueLightSprite (renamed in symbols) */
 #define BuildCameraBasis   buildCameraBasis
 #define GetPlayerEntry     GetRacerEntry
 #define kZero              lbl_80564D14 /* 0.0f */
