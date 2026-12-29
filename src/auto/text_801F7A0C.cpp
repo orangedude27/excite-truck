@@ -410,12 +410,17 @@ __declspec(section ".sdata") extern const char gBasisXKey[], gBasisYKey[], gBasi
 #pragma push
 #pragma use_lmw_stmw off
 #pragma opt_lifetimes off
-extern "C" s32 loadFrameFromRecord(void *arg0, void *arg1, s32 arg2)
+/** Fill `frame` (a 3x4 matrix: basis_x/basis_y/basis_z rows then origin) from
+ * `source`'s encoded record `recordKey` ("frame64"/"unfloat_frame64"): base64
+ * bytes are byte-swapped into place; with no encoded record the frame is built
+ * from the source's basis_x/basis_y/basis_z/origin vector attributes. The basis
+ * is then made right-handed. Used by buildPlacementMatrix and buildFloatFrame. */
+extern "C" s32 loadFrameFromRecord(void *frame, void *source, s32 recordKey)
 {
-  u8 *dst = (u8 *) arg0;
+  u8 *dst = (u8 *) frame;
   s32 i;
-  F7B10Obj *obj = (F7B10Obj *) arg1;
-  if (decodeEncodedRecord(obj, arg2, dst, 0x30) != 0)
+  F7B10Obj *obj = (F7B10Obj *) source;
+  if (decodeEncodedRecord(obj, recordKey, dst, 0x30) != 0)
   {
     u8 t;
     u8 *p = dst;
@@ -438,25 +443,25 @@ extern "C" s32 loadFrameFromRecord(void *arg0, void *arg1, s32 arg2)
   }
   else
   {
-    f32 *o = (f32 *) arg0;
-    const F7B10Vec &a = obj->getVec(gBasisXKey);
-    o[0] = a.x;
-    o[1] = a.y;
-    o[2] = a.z;
-    const F7B10Vec &b = obj->getVec(gBasisYKey);
-    o[3] = b.x;
-    o[4] = b.y;
-    o[5] = b.z;
-    const F7B10Vec &c = obj->getVec(gBasisZKey);
-    o[6] = c.x;
-    o[7] = c.y;
-    o[8] = c.z;
-    const F7B10Vec &d = obj->getVec(gOriginKey);
-    o[9] = d.x;
-    o[10] = d.y;
-    o[11] = d.z;
+    f32 *o = (f32 *) frame;
+    const F7B10Vec &bx = obj->getVec(gBasisXKey);
+    o[0] = bx.x;
+    o[1] = bx.y;
+    o[2] = bx.z;
+    const F7B10Vec &by = obj->getVec(gBasisYKey);
+    o[3] = by.x;
+    o[4] = by.y;
+    o[5] = by.z;
+    const F7B10Vec &bz = obj->getVec(gBasisZKey);
+    o[6] = bz.x;
+    o[7] = bz.y;
+    o[8] = bz.z;
+    const F7B10Vec &org = obj->getVec(gOriginKey);
+    o[9] = org.x;
+    o[10] = org.y;
+    o[11] = org.z;
   }
-  fixBasisHandedness(arg0);
+  fixBasisHandedness(frame);
 }
 #pragma pop
 extern "C" s32 findDifficultyByName(void);
