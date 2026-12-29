@@ -23285,6 +23285,14 @@ extern "C" void setPaneManagerDrawInfo(void *obj, s32 value) {
 }
 
 #pragma opt_lifetimes reset
+/**
+ * Parse the HomeButton's comma-separated config string ("layout,anime,flag,flag,...")
+ * taken from the parameter block at self+4 (string pointer at +0xC): duplicate the
+ * layout name into 0xA4 and the anime name into 0xA8 (allocated from
+ * gHomeButtonAllocator, panicking on failure with the HBMBase assertions), then turn
+ * each ','-separated '1'/'0' flag into an s32 at 0x94 + count*4. The flag count goes
+ * to +8 and three times it to +0xC.
+ */
 extern "C" void parseHomeButtonConfig(u8 *self)
 {
     const char *file = (const char *)lbl_8031D840;
