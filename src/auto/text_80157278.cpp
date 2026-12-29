@@ -2111,100 +2111,100 @@ extern "C" f32 lbl_805617A0, lbl_805617A4, lbl_805617A8;
    maintained from the player's speed and car state counter, and the frame ends by decaying
    the hold timer and finalizing or parking the accumulator like the other trackers.
    Returns the value scored this frame. */
-extern "C" f32 updateTreeRunBonusTracker(void* a, void* arg1, void* arg2) {
-    u8* player = (u8*)arg1;
-    u8* p = (u8*)a;
-    s32 end, last;
-    f32 full, value, delay, now;
+extern "C" f32 updateTreeRunBonusTracker(void* tracker, void* car, void* unused) {
+    u8* player = (u8*)car;
+    u8* base = (u8*)tracker;
+    s32 runEnded, recordBound;
+    f32 one, displayValue, minAge, now;
     now = sCurrentGameTime;
-    if (p[0x2d1]) {
-        f32 limit = lbl_805617A0;
-        f32 elapsed = now - *(f32*)(p+0x2d4);
+    if (base[0x2d1]) {
+        f32 limit = TREE_RUN_STOP_LIMIT;
+        f32 elapsed = now - *(f32*)(base+0x2d4);
         if (!(elapsed > limit)) {
             bool fast = *(f32*)(player+0x25bc) > s_floatEpsilon[0];
             if (fast) goto skip_reset;
         }
-        p[0x2d1] = 0;
+        base[0x2d1] = 0;
     }
 skip_reset:
-    if (*(s32*)(p+0x264) == 0) {
+    if (*(s32*)(base+0x264) == 0) {
         f32 speed = *(f32*)(player+0x258c);
-        *(s32*)(p+0x2cc) = 0;
-        p[0x2d0] = 1;
-        s32 flag = 1;
+        *(s32*)(base+0x2cc) = 0;
+        base[0x2d0] = 1;
+        s32 allowed = 1;
         bool running = speed > 0.001f;
-        if (!running) { if (!player[0x259c]) flag = 0; }
-        if (flag || *(s32*)(player+0x2620) == 0) *(s32*)(p+0x2cc) |= 2;
-        else *(s32*)(p+0x2cc) &= ~2;
+        if (!running) { if (!player[0x259c]) allowed = 0; }
+        if (allowed || *(s32*)(player+0x2620) == 0) *(s32*)(base+0x2cc) |= 2;
+        else *(s32*)(base+0x2cc) &= ~2;
     } else if (*(s32*)(player+0x2620) > 0) {
-        u8* q = ((u8*)arg1);
-        for (s32 j = 0; j < 4; j++, q += 0x74) {
-            if (*(s32*)(q+0x2410) == 0) {
-                p[0x2d0] = 0;
+        u8* sub = ((u8*)car);
+        for (s32 j = 0; j < 4; j++, sub += 0x74) {
+            if (*(s32*)(sub+0x2410) == 0) {
+                base[0x2d0] = 0;
                 break;
             }
         }
     }
-    value = lbl_805617A8;
-    full = F32_ONE;
-    delay = lbl_805617A4;
-    u8* slot = p+0x26c;
-    s32 count = 0;
-    s32 handled = 0;
-    for (s32 i = 0; i < 8; i++, slot += 0xc) {
-        if (!slot[8] && now - *(f32*)(slot+4) > delay) {
-            slot[8] = 1;
-            if (!handled) {
-                u8* obj = *(u8**)(p+0x2d8);
-                if (obj) {
-                    if (value != *(f32*)(obj+8)) {
-                        obj[0x4d] = 1;
-                        *(f32*)(obj+8) = value;
+    displayValue = BONUS_AWARD_TIME;
+    one = F32_ONE;
+    minAge = TREE_RUN_MIN_AGE;
+    u8* event = base+0x26c;
+    s32 markedCount = 0;
+    s32 scored = 0;
+    for (s32 i = 0; i < 8; i++, event += 0xc) {
+        if (!event[8] && now - *(f32*)(event+4) > minAge) {
+            event[8] = 1;
+            if (!scored) {
+                u8* displayObj = *(u8**)(base+0x2d8);
+                if (displayObj) {
+                    if (displayValue != *(f32*)(displayObj+8)) {
+                        displayObj[0x4d] = 1;
+                        *(f32*)(displayObj+8) = displayValue;
                     }
-                    obj = *(u8**)(p+0x2d8);
-                    obj[0x49] = 1;
-                    obj[0x4b] = 0;
-                    obj[0x4a] = 0;
+                    displayObj = *(u8**)(base+0x2d8);
+                    displayObj[0x49] = 1;
+                    displayObj[0x4b] = 0;
+                    displayObj[0x4a] = 0;
                 }
-                ++*(s32*)(p+0x264);
-                ++*(s32*)(p+0x260);
-                *(f32*)(p+0x254) = *(f32*)(p+0x250);
-                *(f32*)(p+0x25c) = full;
-                ((BonusTrackerObj*)a)->v32();
-                if (*(s32*)(p+0x248) && *(void**)(p+0x268))
-                    *(s32*)((u8*)*(void**)(p+0x268)+8) = 0;
+                ++*(s32*)(base+0x264);
+                ++*(s32*)(base+0x260);
+                *(f32*)(base+0x254) = *(f32*)(base+0x250);
+                *(f32*)(base+0x25c) = one;
+                ((BonusTrackerObj*)tracker)->v32();
+                if (*(s32*)(base+0x248) && *(void**)(base+0x268))
+                    *(s32*)((u8*)*(void**)(base+0x268)+8) = 0;
             }
-            handled = 1;
-            count++;
+            scored = 1;
+            markedCount++;
         }
     }
-    if (count > 0) {
-        s32 flag = 1;
+    if (markedCount > 0) {
+        s32 allowed = 1;
         bool running = *(f32*)(player+0x258c) > 0.001f;
-        if (!running) { if (!player[0x259c]) flag = 0; }
-        if (!flag && *(s32*)(player+0x2620) > 0) *(s32*)(p+0x2cc) &= ~2;
+        if (!running) { if (!player[0x259c]) allowed = 0; }
+        if (!allowed && *(s32*)(player+0x2620) > 0) *(s32*)(base+0x2cc) &= ~2;
     }
-    if (*(s32*)(p+0x264) > 0 && ((BonusTrackerObj*)a)->v23() > 0)
-        *(s32*)(p+0x2cc) |= 1;
-    *(f32*)(p+0x254) = floatMax(F32_ZERO, *(f32*)(p+0x254)-lbl_8056177C);
-    if (!getCarStateCounter(arg1) && !((BonusTrackerObj*)a)->v37())
-        *(f32*)(p+0x254) = floatMax(*(f32*)(p+0x254), lbl_8056179C);
+    if (*(s32*)(base+0x264) > 0 && ((BonusTrackerObj*)tracker)->v23() > 0)
+        *(s32*)(base+0x2cc) |= 1;
+    *(f32*)(base+0x254) = floatMax(F32_ZERO, *(f32*)(base+0x254)-FRAME_TIME);
+    if (!getCarStateCounter(car) && !((BonusTrackerObj*)tracker)->v37())
+        *(f32*)(base+0x254) = floatMax(*(f32*)(base+0x254), BONUS_MIN_TIME);
     f32 result = F32_ZERO;
-    end = 0;
-    if (((BonusTrackerObj*)a)->v39()) {
-        last = getBonusTrackerRecordCount(a)-1;
-        s32 current = ((BonusTrackerObj*)a)->v23();
-        if (current == last) end = 1;
+    runEnded = 0;
+    if (((BonusTrackerObj*)tracker)->v39()) {
+        recordBound = getBonusTrackerRecordCount(tracker)-1;
+        s32 currentRecord = ((BonusTrackerObj*)tracker)->v23();
+        if (currentRecord == recordBound) runEnded = 1;
     }
-    if (isNearlyZero(*(f32*)(p+0x254)) || end) {
-        if (*(s32*)(p+0x264) > 0) result = ((f32 (*)(void*, void*))finalizeBonusAccumulator)(a,arg1);
-        if (!end) flushPendingBonusEvent((Unk8015A368C*)a);
-    } else if (*(s32*)(p+0x264) > 0) {
-        ((BonusTrackerObj*)a)->v34();
+    if (isNearlyZero(*(f32*)(base+0x254)) || runEnded) {
+        if (*(s32*)(base+0x264) > 0) result = ((f32 (*)(void*, void*))finalizeBonusAccumulator)(tracker,car);
+        if (!runEnded) flushPendingBonusEvent((Unk8015A368C*)tracker);
+    } else if (*(s32*)(base+0x264) > 0) {
+        ((BonusTrackerObj*)tracker)->v34();
     }
-    last = *(s32*)(p+0xc);
-    s32 current = ((BonusTrackerObj*)a)->v23();
-    if (current == last-1) *(s32*)(p+0x2cc) = 0;
+    recordBound = *(s32*)(base+0xc);
+    s32 currentRecord = ((BonusTrackerObj*)tracker)->v23();
+    if (currentRecord == recordBound-1) *(s32*)(base+0x2cc) = 0;
     return result;
 }
 #pragma scheduling on
