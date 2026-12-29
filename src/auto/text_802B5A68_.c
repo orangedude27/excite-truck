@@ -2140,7 +2140,7 @@ public:
         return;
     if (((DebugViewerInputState *)&gDebugInputState)->unk0[3] & 1)
         return;
-    ((Struct804BFF80 *)&gDebugInputState)->str1[0] = emptyStringByte;
+    ((DebugViewerInputState *)&gDebugInputState)->str1[0] = emptyStringByte;
 }
 /* Camera validity callback installed by initDebugResources via setCameraValidityCallback:
  * reports the camera valid while the debug UI state's secondary name filter (str2 at +0x34) is empty. */
