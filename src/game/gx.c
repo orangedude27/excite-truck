@@ -692,7 +692,7 @@ void initGraphicsSubsystem(void) {
     extern char gxMessageStrings[], lbl_8055D104;
     extern int lbl_8055FD7C, gBlackFrameCountdown, gViFrameCount, gGxPrevDrawSyncCount, gGxInitResult, gGxTimeoutTimeMs;
     extern unsigned char gFadeMode;
-    extern unsigned short lbl_8055FD0A;
+    extern unsigned short gDefaultRequestedBlendMode;
     extern void *gGxWorkMemory, *gGxDirtyStateMask;
     extern unsigned long gGxRecordIndex;
     extern void gxBufferManagerNoopCallback(void), viPreRetraceCallback(void), monitorDvdDriveAndPower(void), gxDrawDoneCallback(void);
@@ -760,7 +760,7 @@ void initGraphicsSubsystem(void) {
     serviceBackgroundTasks();
     BoneHandleAlloc_init();
     setGxRenderStateFlags((void *)0x17);
-    setRequestedBlendMode(lbl_8055FD0A);
+    setRequestedBlendMode(gDefaultRequestedBlendMode);
     minusOne = -1;
     gGxDirtyStateMask = (void *)minusOne;
     texSize = GXGetTexBufferSize(0x280, 0x1C0, 1, 0, 0);
@@ -813,7 +813,7 @@ extern void setEnvMapTexture(void);
 extern void setLightmapTexture(void);
 extern unsigned int sScreenWidth;
 extern unsigned int sScreenHeight;
-extern unsigned short lbl_8055FD0A;
+extern unsigned short gDefaultRequestedBlendMode;
 extern char gLightingEnabled;
 extern unsigned char lbl_8055FD85;
 extern char sSkipRenderStateSync;
@@ -939,7 +939,7 @@ void gxInitDefaultRenderState(void) {
     lbl_8055FD84 = 1;
     setGxRenderStateFlags((void *)0x17);
     gxMarkAllStateDirty();
-    setRequestedBlendMode(lbl_8055FD0A);
+    setRequestedBlendMode(gDefaultRequestedBlendMode);
     if (gEnvMapTexRecord != 0) ((void (*)(void *))setEnvMapTexture)(gEnvMapTexRecord);
     if (gLightmapTexRecord != 0) ((void (*)(int))setLightmapTexture)(gLightmapTexRecord);
     sSkipRenderStateSync = 0;

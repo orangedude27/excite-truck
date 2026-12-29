@@ -5,7 +5,7 @@ typedef signed short s16;
 typedef unsigned int u32;
 extern void fn_8000D838(void *);
 extern void fn_8002F53C(void *, void *, u32, u32, u32);
-extern s16 gNoBlendMode, lbl_8055FD0A, lbl_8055FD0C;
+extern s16 gNoBlendMode, gDefaultRequestedBlendMode, lbl_8055FD0C;
 extern unsigned char lbl_8055FD00;
 extern unsigned char lbl_804CA088[];
 extern void noOpSceneLightCtor(void);
@@ -19,7 +19,7 @@ extern void noOpSceneLightCtor(void);
     fn_8000D838(&lbl_8055FD00);
     blendStateWord = 0x405;
     gNoBlendMode = 0x100;
-    lbl_8055FD0A = blendStateWord;
+    gDefaultRequestedBlendMode = blendStateWord;
     lbl_8055FD0C = 0x401;
     fn_8002F53C(lbl_804CA088, &noOpSceneLightCtor, 0, 0x14, 7);
 }
