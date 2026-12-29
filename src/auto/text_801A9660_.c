@@ -1134,46 +1134,54 @@ void activateObstacleWithEvent(void *self, int **eventSink) {
 #pragma processor 750
 #pragma scheduling on
 #pragma use_lmw_stmw off
-extern "C" void dispatchObstacleEventForVehicle(void *arg0, const float *arg1, const float *arg2, int arg3, int arg4)
+/* Obstacle event dispatcher (obstacle vtable slot 0x48). When eventCode is a hit
+   code (>= 100) and the obstacle is currently inactive (+0x220 == 0), compares the
+   squared magnitude of hitVelocity against a squared activation threshold derived
+   from the obstacle's +0xD4 force factor (scaled by the constant 1.77778): if the
+   hit is hard enough, activates the obstacle and dispatches a stack-built
+   ImpactEvent (vtable sImpactEventVtable, carrying velocity, contact point, code
+   and vehicle) through activateObstacleWithEvent's peer ring. Always applies the
+   force at the contact point via applyForceAtPointWrapper afterwards. */
+extern "C" void dispatchObstacleEventForVehicle(void *obstacle, const float *hitVelocity, const float *contactPoint, int eventCode, int vehicle)
 {
-  extern float lbl_805624E8;
-  extern int lbl_803357F0[];
+  extern float sImpactSpeedThresholdScale; /* .sdata2 constant 1.77778 */
+  extern int sImpactEventVtable[];
   extern void applyForceAtPointWrapper(void *, void *, void *, int, int);
   struct ImpactEvent
   {
-    void *v;
-    float a[3];
-    float b[3];
-    int c;
-    int d;
-    ImpactEvent(const float *p1, const float *p2, int p3, int p4)
+    void *vtable;
+    float velocity[3];
+    float contact[3];
+    int code;
+    int vehicleId;
+    ImpactEvent(const float *vel, const float *point, int event, int veh)
     {
-      v = lbl_803357F0;
-      a[0] = p1[0];
-      a[1] = p1[1];
-      a[2] = p1[2];
-      b[0] = p2[0];
-      b[1] = p2[1];
-      b[2] = p2[2];
-      c = p3;
-      d = p4;
+      vtable = sImpactEventVtable;
+      velocity[0] = vel[0];
+      velocity[1] = vel[1];
+      velocity[2] = vel[2];
+      contact[0] = point[0];
+      contact[1] = point[1];
+      contact[2] = point[2];
+      code = event;
+      vehicleId = veh;
     }
   };
-  float value;
-  float scale;
-  float squared;
-  if ((arg3 >= 100) && ((*(((unsigned char *) arg0) + 0x220)) == 0))
+  float forceFactor;
+  float thresholdSpeed;
+  float thresholdSquared;
+  if ((eventCode >= 100) && ((*(((unsigned char *) obstacle) + 0x220)) == 0))
   {
-    value = *((float *) (((char *) arg0) + 0xD4));
-    scale = lbl_805624E8 * value;
-    squared = scale * scale;
-    if (PSVECDotProduct((Vec *) arg1, (Vec *) arg1) > squared)
+    forceFactor = *((float *) (((char *) obstacle) + 0xD4));
+    thresholdSpeed = sImpactSpeedThresholdScale * forceFactor;
+    thresholdSquared = thresholdSpeed * thresholdSpeed;
+    if (PSVECDotProduct((Vec *) hitVelocity, (Vec *) hitVelocity) > thresholdSquared)
     {
-      ImpactEvent event(arg1, arg2, arg3, arg4);
-      ((void (*)(void *, void *)) activateObstacleWithEvent)(arg0, &event);
+      ImpactEvent event(hitVelocity, contactPoint, eventCode, vehicle);
+      ((void (*)(void *, void *)) activateObstacleWithEvent)(obstacle, &event);
     }
   }
-  applyForceAtPointWrapper(arg0, (void *) arg1, (void *) arg2, arg3, 0);
+  applyForceAtPointWrapper(obstacle, (void *) hitVelocity, (void *) contactPoint, eventCode, 0);
 }
 #pragma pop
 
