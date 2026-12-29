@@ -73,7 +73,7 @@ extern "C" void setFontTemplateWord(s32);
 extern "C" void resetFontTemplateWord(void);
 
 extern char hudOverlayStrings[], overheatOverlayVTable[];
-extern f32 lbl_80560478;
+extern f32 sGradePanelInitialScale;
 extern char lbl_802FDC84[], lbl_802FDC5C[], lbl_802FDC48[], lbl_802FDC34[];
 extern "C" int lbl_802FDC98[];
 extern "C" void* createSaveObject(void*);
@@ -168,7 +168,7 @@ extern "C" void createHudOverlayWidgets(void) {
 
     object = operatorNew(0x38, (char*)"GradeOverlay");
     if (object != 0) {
-        f32 initial_value = lbl_80560478;
+        f32 initial_value = sGradePanelInitialScale;
         *(void**)object = overheatOverlayVTable;
         setFloatField((f32*)((u8*)object + 0x28), initial_value);
         setFloatField((f32*)((u8*)object + 0x30), sFloatHalf);
