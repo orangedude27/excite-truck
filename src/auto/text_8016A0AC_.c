@@ -57,9 +57,9 @@ extern s32 isResourceRegistered(void*);
 extern void boundedSprintf(void*, s32, void*, ...);
 extern s32 mrModelCreateFromPath(void*, s32, s32);
 extern void Abend_Log(void*, ...);
-extern s32 buildModelEntryPool(void*);
+extern void buildModelEntryPool(void*);
 extern void initModelEntryElement(u8*);
-s32 buildCoursePathGraph(s32);
+s32 buildCoursePathGraph();
 extern char lbl_80330510[];
 extern char lbl_803304F8[];
 extern char lbl_80330654[];
@@ -116,7 +116,8 @@ extern f32 lbl_8056197C;
    rebuild the course/path graph (buildCoursePathGraph). The forwarded argument is an
    unused callback context; both callees ignore it. */
 /* Once the scene's objects exist, register their models (buildModelEntryPool) and rebuild the course/path graph (buildCoursePathGraph); the forwarded argument is unused. */ void registerSceneObjects(void* unused) {
-    buildCoursePathGraph(buildModelEntryPool(unused));
+    buildModelEntryPool(unused);
+    buildCoursePathGraph();
 }
 
 extern void freeArrayWithCallback(void*, void *(*)(void*, s32));
@@ -303,15 +304,13 @@ void fn_8016A438(void)
   register char *rec;
   register s32 offset;
   register s32 index;
-  f32 c78;
   f32 c70 = lbl_80561970;
   f32 c60 = lbl_80561960;
   f32 c74 = lbl_80561974;
-  register f32 now;
   f32 t;
   f32 scale;
   f32 c7c = lbl_8056197C;
-  c78 = lbl_80561978;
+  f32 now;
   index = 0;
   offset = 0;
   while (index < sModelEntryTable.unk_0x4)
@@ -334,7 +333,7 @@ void fn_8016A438(void)
       t = (t > c70) ? (t) : (c70);
       scale = c70 + (t * c60);
       scale = ((*((u8 *) (rec + 0x3C))) != 0) ? (scale) : (c60 - scale);
-      if (scale > c78)
+      if (scale > 0.01f)
       {
         DrawList_setAlpha((float) scale);
         *((Mat9_8016A438 *) blk.f) = *((Mat9_8016A438 *) (rec + 0xC));
@@ -474,12 +473,13 @@ s32 countGroupEntriesPassed(const char *groupName, s32 objectIndex) {
 }
 
 #pragma cplusplus on
-extern "C" s32 buildModelEntryPool(void* alarm) {
+extern "C" void buildModelEntryPool(void* alarm) {
+    s32 i;
     void* obj;
     Entry28* entry;
+    volatile Ctr804302F0* vc;
     u8* d;
     u8* s;
-    s32 i;
     s32 n;
     s32 var24;
     obj = *(void**)((char*)getTrackRootObject() + 0x20);
@@ -516,20 +516,24 @@ extern "C" s32 buildModelEntryPool(void* alarm) {
             Abend_Log(&lbl_80330688, var24, entry->name);
         }
         if (entry->flag == 0) {
-            i = ((volatile Ctr804302F0 *)&gModelEntryPool)->count - 1;
-            if (i >= 0 && i < (n = ((volatile Ctr804302F0 *)&gModelEntryPool)->count)) {
-                if (i != n - 1) {
-                    s = (u8*)gModelEntryPool.data + (n - 1) * 0x28;
-                    d = (u8*)gModelEntryPool.data + i * 0x28;
-                    d[0] = s[0];
-                    {
-                        struct Name30 { char v[30]; };
-                        *(struct Name30 *)(d + 1) = *(struct Name30 *)(s + 1);
+            vc = &gModelEntryPool;
+            i = vc->count - 1;
+            if (i >= 0) {
+                n = vc->count;
+                if (i < n) {
+                    if (i != n - 1) {
+                        u8* dst = (u8*)gModelEntryPool.data + i * 0x28;
+                        u8* src = (u8*)gModelEntryPool.data + (n - 1) * 0x28;
+                        dst[0] = src[0];
+                        {
+                            struct Name30 { char v[30]; };
+                            *(struct Name30 *)(dst + 1) = *(struct Name30 *)(src + 1);
+                        }
+                        *(s32*)(dst + 0x20) = *(s32*)(src + 0x20);
+                        *(s32*)(dst + 0x24) = *(s32*)(src + 0x24);
                     }
-                    *(s32*)(d + 0x20) = *(s32*)(s + 0x20);
-                    *(s32*)(d + 0x24) = *(s32*)(s + 0x24);
+                    vc->count = vc->count - 1;
                 }
-                gModelEntryPool.count--;
             }
         }
         var24++;
