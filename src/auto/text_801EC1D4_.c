@@ -30,7 +30,7 @@ struct ConfigSection {
 #pragma cplusplus reset
 extern long gCarEffectIdTable[]; /* up to 8 live vehicle render objects, by render slot */
 extern char sVehicleRenderVtable[];
-extern char lbl_8033A0B0[];
+extern char gVehicleStringPool[];
 __declspec(section ".sdata") extern char sCarExtension[];
 __declspec(section ".sdata") extern char sCarPathFormat[];
 void initVehicleWheels(void *, void *);
@@ -446,7 +446,7 @@ void *constructVehicleRenderObject(char *a0, char *a1, char *a2)
   *((char *) (a0 + 0x3F4)) = 1;
   if (((unsigned) ((*((int *) a1)) - 0x50430000)) == 0x4152)
   {
-    LoadBoolOptionValue(1, lbl_8033A0B0, a0 + 0x3F4);
+    LoadBoolOptionValue(1, gVehicleStringPool, a0 + 0x3F4);
   }
   if ((((unsigned) ((*((int *) a1)) - 0x50430000)) == 0x4152) && (((unsigned) ((*((int *) (((char *) getSceneState()) + 4))) - 0x180000)) == 0x304))
   {
