@@ -27,7 +27,8 @@ extern signed char gResultsReady;
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern float staticRaceBlock[];
+float staticRaceBlock[16];
+int lbl_80435780[0x3E8 / 4];
 extern const char lbl_80335980[];
 extern const char lbl_80335990[];
 extern const char lbl_803359AC[];
@@ -356,6 +357,8 @@ extern double __fabs(double);
 #pragma dont_inline reset
 #pragma pop
 
+#pragma push
+#pragma opt_common_subs off
 void fn_801AEBD0(void)
 {
   int value = gRaceLapCountTarget;
@@ -363,9 +366,12 @@ void fn_801AEBD0(void)
   int share;
   int count = lbl_80435780[0x3C0 / 4];
   int remainder;
+  short temp;
   for (i = 0; i < ((CompetitorTable *)lbl_80435780)->count; i++)
   {
-    value -= ((RaceResult *)(*gRaceResultTable))[i].score;
+    short *item = (short *) ((*gRaceResultTable) + (i * 0x1C));
+    temp = item[0x14 / 2];
+    value -= temp;
   }
 
   share = value / 3;
@@ -388,6 +394,7 @@ void fn_801AEBD0(void)
 
   }
 }
+#pragma pop
 /* No-op callback (empty stub). */
 /* Empty no-op step in the InitGameMenuSubsystems boot sequence. */ void noopBootStepStub(void) {
 
