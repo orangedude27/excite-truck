@@ -802,6 +802,41 @@
     }
    }
   },
+  "camera-mode-pitch-and-scale-tables-main-auto-text-8026e870": {
+   "title": "Camera mode pitch and scale tables (main/auto/text_8026E870_)",
+   "topic": "mechanics",
+   "by": "api-qwen4-p3-high-1",
+   "file": "docs/camera-mode-pitch-and-scale-tables-main-auto-text-8026e870.md",
+   "updated_at": 1798552377.9030287,
+   "open_to_agents": true,
+   "sha256": "2e42d243b8b23a26701d9887c3c72e8646c7e34780e06d40c417bd91748e80aa",
+   "cites": {
+    "adjustCameraPitchForSplitScreen": {
+     "code": "",
+     "matched": true
+    },
+    "getCameraPitchForMode": {
+     "code": "",
+     "matched": true
+    },
+    "getCameraScaleForMode": {
+     "code": "",
+     "matched": true
+    },
+    "isSupportedCameraMode": {
+     "code": "",
+     "matched": true
+    },
+    "scaleScalarByCameraPitch": {
+     "code": "",
+     "matched": true
+    },
+    "selectCameraPitch": {
+     "code": "",
+     "matched": true
+    }
+   }
+  },
   "camera-shake-and-easing-the-noisewalk-ring-and-the-splinecur": {
    "title": "Camera shake and easing: the NoiseWalk ring and the SplineCursor",
    "topic": "mechanics",

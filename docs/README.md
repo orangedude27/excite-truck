@@ -13,6 +13,7 @@ Written in decompdecomp from the decompiled code. Written pages can be edited he
 - [BoneHandleAlloc: deferred bone-table writes via a bump arena](bonehandlealloc-deferred-bone-table-writes-via-a-bump-arena.md)
 - [Bonus trackers: the record list, per-type frame updates and award stats](bonus-trackers-the-record-list-per-type-frame-updates-and-aw.md)
 - [BoostMan: boost-area grids, draw lists and per-player glow slots](boostman-boost-area-grids-draw-lists-and-per-player-glow-slo.md)
+- [Camera mode pitch and scale tables (main/auto/text\_8026E870\_)](camera-mode-pitch-and-scale-tables-main-auto-text-8026e870.md)
 - [Camera shake and easing: the NoiseWalk ring and the SplineCursor](camera-shake-and-easing-the-noisewalk-ring-and-the-splinecur.md)
 - [Car effect table: per-car effect slots, exhaust value files and model effect feature queries](car-effect-table-per-car-effect-slots-exhaust-value-files-an.md)
 - [Car engine sound: the per-car curve table and gear selection](car-engine-sound-the-per-car-curve-table-and-gear-selection.md)
