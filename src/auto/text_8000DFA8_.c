@@ -524,7 +524,7 @@ void initUiModule(void) {
     extern f32 getPictureHeight(s32, s32);
     extern void Abend_Log(const char *, ...);
     extern char sArtNotFoundLogMsg[]; /* "init_box_info: art resource %s was not found!" */
-    extern char lbl_802FC590[]; /* "init_box_info: art resource %s doesn't have enough parts!" */
+    extern char sArtNotEnoughPartsLogMsg[]; /* "init_box_info: art resource %s doesn't have enough parts!" */
     extern s32 gMultiRowArtName;    /* "centerrows2.art": rows for 2+ drivers */
     extern s32 gSingleRowArtName;    /* "center_rows.art": row for a single driver */
     extern f32 gCenterItemMaxWidth;    /* maximum width of a centred HUD text */
@@ -554,7 +554,7 @@ void initUiModule(void) {
         if (artSet == 0) {
             Abend_Log(sArtNotFoundLogMsg, artName);
         } else if (countArtSetEntries(artSet) < 4) {
-            Abend_Log(lbl_802FC590, artName);
+            Abend_Log(sArtNotEnoughPartsLogMsg, artName);
             releaseArtSet(sArtSetHolderObject[0x14]);
         } else {
             sArtSetHolderObject[0x15] = 0x66000000; /* translucent black tint */
@@ -580,7 +580,7 @@ void initUiModule(void) {
         if (artSet == 0) {
             Abend_Log(sArtNotFoundLogMsg, soloArtName);
         } else if (countArtSetEntries(artSet) < 4) {
-            Abend_Log(lbl_802FC590, soloArtName);
+            Abend_Log(sArtNotEnoughPartsLogMsg, soloArtName);
             releaseArtSet(sArtSetHolderObject[0x14]);
         } else {
             sArtSetHolderObject[0x15] = 0x66000000; /* translucent black tint */
