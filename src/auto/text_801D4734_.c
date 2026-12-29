@@ -1988,7 +1988,7 @@ extern "C" int fn_801D6948(void *out, void *object) {
     extern char lbl_8055ACD8;
     extern char lbl_8055ACE0;
     extern float sFramesPerSecond;
-    extern float lbl_80562B10;
+    extern float sDefaultSoundVolume;
     extern void *createSound3D(int, int, void *, void *);
     extern int createSoundObject(char *, int);
     extern void Abend_Log(char *);
@@ -2050,7 +2050,7 @@ extern "C" int fn_801D6948(void *out, void *object) {
         void *p = createSound3D(id, 5, &((float *)out)[9], &((float *)out)[6]);
         ((void **)out)[12] = p;
         if (p != 0) {
-            *(float *)((char *)p + 0x6C) = obj->value(base + 0x3C8, lbl_80562B10);
+            *(float *)((char *)p + 0x6C) = obj->value(base + 0x3C8, sDefaultSoundVolume);
         }
     } else {
         ((volatile int *)out)[12] = createSoundObject((char *)id, 1);
