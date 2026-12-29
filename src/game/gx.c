@@ -2250,6 +2250,12 @@ extern float PSVECMag(float *);
  * the attenuation constant/cone falloff from `scale` times 0.5. */
 void gxInitPointLight(void *light, const float *viewDir, const float *pos, const unsigned char *color, float scale) {
 #pragma opt_lifetimes on
+/* Aliases for the shared GX .sdata2 float constants (0x80564F80..0x80564F94). */
+#define gxLightMagMin lbl_80564F80 /* 0.001f: minimum vector length */
+#define gxAttenZero lbl_80564F88 /* 0.0f */
+#define gxAttenOne lbl_80564F8C /* 1.0f */
+#define gxNegOne lbl_80564F90 /* -1.0f */
+#define gxHalf lbl_80564F94 /* 0.5f */
     unsigned char rgba[4];
     float vec[3];
     float x, y, z, mag, k;
@@ -2260,15 +2266,20 @@ void gxInitPointLight(void *light, const float *viewDir, const float *pos, const
     z=viewDir[2]+pos[2];
     vec[0]=x; vec[1]=y; vec[2]=z;
     mag=PSVECMag(vec);
-    mag = mag > lbl_80564F80 ? mag : lbl_80564F80; /* clamp length to 0.001f */
-    k=lbl_80564F90/mag; /* -1.0f / length */
+    mag = mag > gxLightMagMin ? mag : gxLightMagMin; /* clamp length to 0.001f */
+    k=gxNegOne/mag; /* -1.0f / length */
     vec[0]*=k; vec[1]*=k; vec[2]*=k;
     GXGetLightDir_Internal(light,pos[0],pos[1],-pos[2],vec[0],vec[1],-vec[2]);
     {
-        float v=scale*lbl_80564F94; /* scale * 0.5f */
-        GXInitLightAttn(light,lbl_80564F88,lbl_80564F88,lbl_80564F8C,v,lbl_80564F88,lbl_80564F8C-v); /* 0, 0, 1, v, 0, 1-v */
+        float v=scale*gxHalf; /* scale * 0.5f */
+        GXInitLightAttn(light,gxAttenZero,gxAttenZero,gxAttenOne,v,gxAttenZero,gxAttenOne-v); /* 0, 0, 1, v, 0, 1-v */
     }
 }
+#undef gxLightMagMin
+#undef gxAttenZero
+#undef gxAttenOne
+#undef gxNegOne
+#undef gxHalf
 
 /* One entry of the scene light table (0x14 bytes): where the light sits, its
  * colour and how wide its cone is; gxInitPointLight turns it into a GX light object. */
