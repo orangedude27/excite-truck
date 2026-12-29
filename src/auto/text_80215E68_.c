@@ -16,7 +16,7 @@ static inline void drawUiWindowGroups_rotate(const f32 *m, f32 *out, const f32 *
 
 extern void *sPrimaryUiGroup;
 extern s32 sUiFrameState;
-extern u32 lbl_8055EF7C;
+extern u32 sPointerPictureArt;
 extern u32 lbl_8055EF8C;
 extern void (*sUiFrameCallback)(void);
 extern u8 sUiFadeActive;
@@ -226,7 +226,7 @@ extern f32 sViewCenterY;
   {
     widgetHandle = 0;
   }
-  if ((widgetHandle == 0) && (lbl_8055EF7C == 0))
+  if ((widgetHandle == 0) && (sPointerPictureArt == 0))
   {
     goto done;
   }
@@ -244,7 +244,7 @@ extern f32 sViewCenterY;
   }
   else
   {
-    gxDrawPictureAt(lbl_8055EF7C, 0, *xPtr, y, sUiZeroAlpha);
+    gxDrawPictureAt(sPointerPictureArt, 0, *xPtr, y, sUiZeroAlpha);
   }
   done:
   ;
@@ -426,7 +426,7 @@ extern u32 gUiModeFlag;
     for (index = 0; index < 16; index++) {
         sWindowGroupTable[index] = 0;
     }
-    lbl_8055EF7C = 0;
+    sPointerPictureArt = 0;
     lbl_8055EF8C = 0;
     sUiFrameCallback = 0;
 }
