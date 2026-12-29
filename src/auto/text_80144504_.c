@@ -217,6 +217,9 @@ extern f32 lbl_805615C0;
     return value * value;
 }
 
+/* Transforms a 3-component vector by a 4x4 float matrix: subtracts the
+   matrix's +9..+11 column from the vector, then multiplies out[i] = sum of
+   vec[j] * m[i][j] across j (interleaved by the scheduler for the target). */
 void transformVecByMatrix(float *out, float *vec, float (*m)[4])
 {
   float x = vec[0] - m[2][1];
