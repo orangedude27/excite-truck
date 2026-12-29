@@ -5206,6 +5206,24 @@
     }
    }
   },
+  "5259ffed83cf412a91c4fbcfb835662c": {
+   "basis": "matched",
+   "page": "inline-layouts-tagged-descriptions-buildinlinelayout-and-the",
+   "status": "proposed",
+   "created_at": 1798541688.1247792,
+   "updated_at": 1798541688.1247792,
+   "written": false,
+   "aside": "",
+   "by": "api-deepseek-v4.1-flash-1017-6",
+   "text": "A LAYT layout is stored big-endian on disc and is byte-swapped in place only on the load that actually reads it (getResourceData's firstLoad flag): the header id and every entry's 17 integer words are reversed while the name (+0x20) and text (+0x40) strings are left alone, and '|name' texts are replaced by the string-table entry they name, truncated at 0x40 bytes.",
+   "evidence": "[[loadLayout]] in src/auto/text_8022E0EC_.c: the swap loop runs only when getResourceData's firstLoad flag is set, reversing the header id and each entry's words at +0x00..+0x1c and +0x80..+0xb0 but not the strings at +0x20/+0x40; '|' texts are replaced via getLocalizedText and cut at 0x40 bytes; version != 5 or a missing resource ends in Abend_Panic.",
+   "cites": {
+    "loadLayout": {
+     "code": "",
+     "matched": true
+    }
+   }
+  },
   "5d216ac1992f40b59268e73a126944ea": {
    "basis": "matched",
    "page": "",
