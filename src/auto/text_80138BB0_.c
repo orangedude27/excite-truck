@@ -8,6 +8,14 @@ extern unsigned int lbl_8055E0F4;
 #pragma scheduling 603
 #define STATIC_DTOR_LIST_END  0xFFFF0000 /* "not on the dtor list" marker */
 #define END_OF_TABLE_SENTINEL 0x7F000000 /* list/table terminator (float 1.7e38) */
+/* NOTE (next agent): unit is still NonMatching — .text residual is the documented
+   post-RA scheduling wall (target shares one r3=0xffff between stw r3,E0F0 and the
+   return, lwz r0,0x14(r1) LR reload slotted between; MWCC materializes 0xffff twice).
+   file_status also shows "data: differs" and ".ctors: differs (> only yours:
+   _ctor_fn_80138BB0_0)" — the original may have NO .ctors entry at 0x802ED188
+   (check what word lives there; siblings like text_8013903C_ matched with
+   DECL_SECTION(".ctors$00") + __declspec .ctors, which needs types.h and a cast
+   here since funcptr_t is void(*)() and this ctor returns unsigned int). */
 /* .ctors initializer for this translation unit: registers its static-destructor
    record (lbl_8055E0E8) on the global dtor chain, then seeds the module's two
    state sentinels - STATIC_DTOR_LIST_END at lbl_8055E0F0 and END_OF_TABLE_SENTINEL
