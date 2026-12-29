@@ -180,12 +180,20 @@ static inline void sound3dRelease(void *p, int v) { ((Sound3DObj *)p)->release(v
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
-void fn_8020CD28(char *arg0)
+/* Per-frame road-sound update (the container vtable's update slot): walk the container's
+ * 0x24-byte entries; for the entry whose surface type matches the surface the truck is
+ * currently on (max of the four wheel-surface indices at owner+0x2410, i*0x74 stride),
+ * interpolate its volume over the speed window speed1..speed2..speed3 (clamped by the
+ * module's hi/lo constants) and its pitch over speed1..speed3, then push volume (x4) to
+ * the Sound3D object's +8 and pitch to +4, marking the +0x4D/+0x4E changed flags.
+ * Entries on a non-matching surface get stop flags (+0x4A=1, +0x4C=0) instead. */
+void RoadSnd_updateContainer(char *container)
 {
   char *e;
   int max = 0;
-  char *ctx = *((char **) (arg0 + 4));
+  char *owner = *((char **) (container + 4));
   int i;
+  int j;
   int v;
   f32 hi;
   f32 cur;
@@ -197,23 +205,21 @@ void fn_8020CD28(char *arg0)
     f32 d;
   for (i = 0; i < 4; i++)
   {
-    v = *((int *) (ctx + 0x2410 + i * 0x74));
-    if (v > max)
-    {
-      max = v;
-    }
+    v = *((int *) (owner + 0x2410 + i * 0x74));
+    max = (v > max) ? v : max;
   }
-  e = arg0;
+  e = container;
   hi = lbl_80563308;
   lo = lbl_8056330C;
-  cur = *((f32 *) (ctx + 0x25D4));
-  scale = lbl_80563304 * ((f32) (*((int *) (ctx + 0x2620))));
-  for (i = 0; i < (*((int *) (arg0 + 8))); e += 0x24, i++)
+  cur = *((f32 *) (owner + 0x25D4));
+  scale = lbl_80563304 * ((f32) (*((int *) (owner + 0x2620))));
+  for (j = 0; j < (*((int *) (container + 8))); e += 0x24, j++)
   {
-    if ((*((int *) (((char *) surfaceRecAt(max & 0xFFFFu)) + 0x10))) == (*((int *) (e + 0x10))))
+    int surf = *((int *) (((char *) surfaceRecAt(max)) + 0x10));
+    if (surf == (*((int *) (e + 0x10))))
     {
       char *obj = *((char **) (e + 0xC));
-      if (obj != (1 * 0))
+      if (obj != 0)
       {
         f32 a;
         f32 b;
