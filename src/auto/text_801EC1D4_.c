@@ -1612,22 +1612,26 @@ void MRModel_ReleaseModel(long);
 
 #pragma push
 #pragma scheduling 603
+/* Builds the dashboard of every live vehicle render object: for each non-zero
+   entry of gCarEffectIdTable (at most 8 render slots) it sets up that car's
+   dashboard from the current racer's state block, stopping at the first empty
+   slot. Returns the table entry that ended the walk (0 when all slots are used). */
 long setupAllVehicleDashboards(void)
 {
-  long *entries;
-  long context;
-  unsigned long i;
-  long value;
-  context = getRacerStateBlock();
-  entries = gCarEffectIdTable;
-  i = 0;
-  while ((value = (i < 8u) ? *entries : 0) != 0)
+  long *entry;
+  long racerState;
+  unsigned long slot;
+  long effectId;
+  racerState = getRacerStateBlock();
+  entry = gCarEffectIdTable;
+  slot = 0;
+  while ((effectId = (slot < 8u) ? *entry : 0) != 0)
   {
-    setupVehicleDashboard(value, context);
-    entries++;
-    i++;
+    setupVehicleDashboard(effectId, racerState);
+    entry++;
+    slot++;
   }
-  return value;
+  return effectId;
 }
 #pragma pop
 extern void *constructVehicleRenderObject();
