@@ -78,6 +78,7 @@ Written in decompdecomp from the decompiled code. Written pages can be edited he
 - [VF CP932 character-encoding codec](vf-cp932-character-encoding-codec.md)
 - [VF path splitting: drive prefix, tokens and wildcards](vf-path-splitting-drive-prefix-tokens-and-wildcards.md)
 - [Water reflection: the mirrored world matrix and the six-face env map](water-reflection-the-mirrored-world-matrix-and-the-six-face.md)
+- [Water subsystems: flat water, 3D pools, shallow areas and splash effects](water-subsystems-flat-water-3d-pools-shallow-areas-and-splas.md)
 - [Wave animation draw entries: the mlist wave collection (addWaveDrawEntry / drawFlaggedWaveModels)](wave-animation-draw-entries-the-mlist-wave-collection-addwav.md)
 - [Weather particles: the snow emitter record, frustum setup and per-frame culling](weather-particles-the-snow-emitter-record-frustum-setup-and.md)
 - [Weather: the level weather state, rain/thunder sound machine and race-state floats](weather-the-level-weather-state-rain-thunder-sound-machine-a.md)

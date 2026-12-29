@@ -6668,6 +6668,69 @@
     }
    }
   },
+  "water-subsystems-flat-water-3d-pools-shallow-areas-and-splas": {
+   "title": "Water subsystems: flat water, 3D pools, shallow areas and splash effects",
+   "topic": "mechanics",
+   "by": "api-qwen4-p3-high-1",
+   "file": "docs/water-subsystems-flat-water-3d-pools-shallow-areas-and-splas.md",
+   "updated_at": 1798577198.0891085,
+   "open_to_agents": true,
+   "sha256": "1bee2121f2dc997179ba4ce400a6d123ca936741ad391d4287eddc5b25a675b2",
+   "cites": {
+    "WaterPool_StepAll": {
+     "code": "",
+     "matched": true
+    },
+    "buildWaterPools": {
+     "code": "",
+     "matched": true
+    },
+    "checkWaterPoolSeparation": {
+     "code": "",
+     "matched": true
+    },
+    "createWaterSplashEmitter": {
+     "code": "",
+     "matched": true
+    },
+    "destroyShallowWaterAreas": {
+     "code": "",
+     "matched": true
+    },
+    "destroyWaterPools": {
+     "code": "",
+     "matched": true
+    },
+    "destroyWaterSplashEmitter": {
+     "code": "",
+     "matched": true
+    },
+    "destroyWaterSubsystems": {
+     "code": "",
+     "matched": true
+    },
+    "initWaterSubsystems": {
+     "code": "",
+     "matched": true
+    },
+    "loadShallowWaterAreas": {
+     "code": "",
+     "matched": true
+    },
+    "loadWaterConfig": {
+     "code": "",
+     "matched": true
+    },
+    "renderWater": {
+     "code": "",
+     "matched": true
+    },
+    "waterSplashCallback": {
+     "code": "",
+     "matched": true
+    }
+   }
+  },
   "wave-animation-draw-entries-the-mlist-wave-collection-addwav": {
    "title": "Wave animation draw entries: the mlist wave collection (addWaveDrawEntry / drawFlaggedWaveModels)",
    "topic": "mechanics",
