@@ -27,3 +27,7 @@ void constructCameraBlendGlobalArrays(void) {
     constructArrayElements(sBlendArr3, noopMatrixElementInit, 0, 0x30, 4);
 }
 #pragma pop
+
+#pragma force_active on
+__declspec(section ".ctors") void (* const _ctor_fn_80278168_0)(void) = constructCameraBlendGlobalArrays;
+#pragma force_active reset
