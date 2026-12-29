@@ -2369,7 +2369,7 @@ extern "C" int fn_801D707C(void *arg0, void *arg1) {
         virtual void v5();
         virtual float value(char *, float);
     };
-    extern char lbl_80338888[];
+    extern char sRingMasterNameMissingMsg[];
     extern char sRingOnSfxName[];
     extern char lbl_8055AC80;
     extern char sLengthKey;
@@ -2384,7 +2384,7 @@ extern "C" int fn_801D707C(void *arg0, void *arg1) {
 
     obj = (Dummy *)arg1;
     if (obj->check(&lbl_8055AC80) == 0) {
-        Abend_Log(lbl_80338888);
+        Abend_Log(sRingMasterNameMissingMsg);
         return 0;
     }
     src = obj->get(&lbl_8055AC80);
