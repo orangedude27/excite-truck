@@ -53,7 +53,7 @@ typedef struct TreeShadowListEntry {
     char shadow[0x34];
 } TreeShadowListEntry;
 
-/* Pool of 0x54-byte "roadobject[]" records (global lbl_8055FA78), built by
+/* Pool of 0x54-byte "roadobject[]" records (global gRoadObjectPool), built by
  * buildFallbackRoadObjectList, filled by fn_802BA010 and destroyed by destroyRoadObjectPool. */
 typedef struct RoadObjectPool {
     int items;     /* 0x00: base of the 0x54-byte record array */
@@ -114,7 +114,7 @@ extern int sXlteTypeTag;
 extern char sXLFanEmitterTextureNotFoundMsg[];
 extern int callWithCallback(void *, char *);
 extern int Abend_Panic(const char *, ...);
-extern void *lbl_8055FA78;
+extern void *gRoadObjectPool;
 extern void *gObjectGridPool;
 void destroyTreeShadowListPool(void *);
 void destroyRoadObjectPool(void *);
@@ -861,7 +861,7 @@ extern "C" void fn_802B9B68(void)
   }
   gRecordManager = manager;
   gTreeShadowListPool = 0;
-  lbl_8055FA78 = 0;
+  gRoadObjectPool = 0;
 }
 #pragma cplusplus off
 #pragma pop
@@ -906,7 +906,7 @@ void shutdownRenderSystem(void) {
     register int byteOffset;
     register long index;
     destroyTreeShadowListPool(&gTreeShadowListPool);
-    destroyRoadObjectPool(&lbl_8055FA78);
+    destroyRoadObjectPool(&gRoadObjectPool);
     index = 0;
     byteOffset = 0;
     while (index < sEntryList.count) {
@@ -950,7 +950,7 @@ void shutdownRenderSystem(void) {
     }
 }
 
-/* Destroy the roadobject[] record pool (*poolSlot, e.g. lbl_8055FA78),
+/* Destroy the roadobject[] record pool (*poolSlot, e.g. gRoadObjectPool),
  * freeing its 0x10-byte-cookie-prefixed record array and the pool header itself. */
 /* Destroy the roadobject record pool at *poolSlot: free its record array and header, then null the slot. */ void destroyRoadObjectPool(void* poolSlot) {
     RoadObjectPool* pool = *(RoadObjectPool**)poolSlot;
@@ -1054,7 +1054,7 @@ extern "C" void destroySubobject(void *, int);
 extern "C" double mslSqrt(void *, void *, short, float, float, float);
 extern "C" double fmodThunk(void *, float, double, float);
 extern "C" void Abend_Log(void *, ...);
-extern "C" void *lbl_8055FA78;
+extern "C" void *gRoadObjectPool;
 extern "C" void *lbl_8055FA84;
 extern "C" char lbl_8034A9C0[];
 extern "C" char s_tookMsFormat[];
@@ -1070,7 +1070,7 @@ extern void samplePathAtPackedPosition(void *, void *, int);
 extern void destroySubobject(void *, int);
 extern double mslSqrt(void *, void *, short, float, float, float);
 extern double fmodThunk(void *, float, double, float);
-extern void *lbl_8055FA78;
+extern void *gRoadObjectPool;
 extern char lbl_8034A9C0[];
 extern char s_tookMsFormat[];
 extern double lbl_80564CD0;
@@ -1215,7 +1215,7 @@ extern "C" void fn_802BA010(void *arg0, int arg1) {
                 for (index = 0; index < current->count; index++, entry++) {
                     SplineHit hit;
                     samplePathAtPackedPosition(&hit, &follower, entry->dist);
-                    record = ((RoadPool *)lbl_8055FA78)->Alloc();
+                    record = ((RoadPool *)gRoadObjectPool)->Alloc();
                     record->Init(entry->item, entry->radius, buffer);
 
                     hit.GetPos(&record->pos);
@@ -1307,7 +1307,7 @@ extern "C" void buildFallbackRoadObjectList(void) {
         *(int *)((char *)entry + 4) = 0;
         *(void **)((char *)entry + 0xC) = items;
     }
-    lbl_8055FA78 = entry;
+    gRoadObjectPool = entry;
     for (j = 0, off = 0; j < s.count; off = (void *)((int)off + 4), j++)
         fn_802BA010(*(void **)((char *)s.data + (int)off), j);
     s.data = 0;
