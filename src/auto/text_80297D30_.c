@@ -3,7 +3,7 @@
 
 extern char sStaticDtorRecord55F798[4]; /* static-dtor registration record (4 bytes, defined in another unit) */
 extern float s_piQuarter;
-extern float sPiQuarterConst; /* .sdata2 float pi/4 = 0.785398 */
+extern const float sPiQuarterConst; /* .sdata2 float pi/4 = 0.785398 */
 extern void fn_8000D838(void *record);
 #define registerStaticDtorRecord fn_8000D838 /* tag the record 0x31 and push it on gStaticDtorListHead */
 #pragma push
