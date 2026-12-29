@@ -808,7 +808,7 @@ extern "C" void drawLapTitle(s32 records, s32 player) {
                     }
                 }
             } else if (lapCount == lapNumber) {
-                const char* message = getLocalizedText(strings + 0x2A4);
+                const char* message = getLocalizedText(strings + STR_FINAL_LAP_KEY);
                 {
                     s32 spaceLeft = 0x20;
                     char* outText = scratch.leftLabel;
