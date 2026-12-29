@@ -1,6 +1,6 @@
 // kernel.cpp — engine kernel: stack check, PlatExitProcess, video/canvas init.
 // Recovered TU window 0x802E1728..0x802E3028 (see docs/attribution_analysis.md):
-// assert string "kernel.cpp". Static-init thunk registerStaticDtorRecord55FEF0 (+ .ctors slot
+// assert string "kernel.cpp". Static-init thunk registerStaticDtorRecord8055FEF0 (+ .ctors slot
 // 0x802ED5E8) remains in auto/text_802E3020_.c pending a promotion pass.
 
 typedef struct { char data[0x20]; } GXTexObj;
