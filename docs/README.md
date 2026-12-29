@@ -74,6 +74,7 @@ Written in decompdecomp from the decompiled code. Written pages can be edited he
 - [Vehicle wave/tint draw: per-pass colored and pulsing vehicle draws](vehicle-wave-tint-draw-per-pass-colored-and-pulsing-vehicle.md)
 - [VF CP932 character-encoding codec](vf-cp932-character-encoding-codec.md)
 - [VF path splitting: drive prefix, tokens and wildcards](vf-path-splitting-drive-prefix-tokens-and-wildcards.md)
+- [Water reflection: the mirrored world matrix and the six-face env map](water-reflection-the-mirrored-world-matrix-and-the-six-face.md)
 - [Wave animation draw entries: the mlist wave collection (addWaveDrawEntry / drawFlaggedWaveModels)](wave-animation-draw-entries-the-mlist-wave-collection-addwav.md)
 - [Weather particles: the snow emitter record, frustum setup and per-frame culling](weather-particles-the-snow-emitter-record-frustum-setup-and.md)
 - [Weather: the level weather state, rain/thunder sound machine and race-state floats](weather-the-level-weather-state-rain-thunder-sound-machine-a.md)

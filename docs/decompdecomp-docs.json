@@ -6221,6 +6221,25 @@
     }
    }
   },
+  "water-reflection-the-mirrored-world-matrix-and-the-six-face": {
+   "title": "Water reflection: the mirrored world matrix and the six-face env map",
+   "topic": "mechanics",
+   "by": "api-qwen4-p1-high-2",
+   "file": "docs/water-reflection-the-mirrored-world-matrix-and-the-six-face.md",
+   "updated_at": 1798549994.371,
+   "open_to_agents": true,
+   "sha256": "6d3f327f9ab83850f4f001d1bd188f160c22d34dcdc0841f0836053f058d993d",
+   "cites": {
+    "WaterEnvMap_Render": {
+     "code": "",
+     "matched": true
+    },
+    "mirrorMatrixInWaterPlane": {
+     "code": "",
+     "matched": true
+    }
+   }
+  },
   "wave-animation-draw-entries-the-mlist-wave-collection-addwav": {
    "title": "Wave animation draw entries: the mlist wave collection (addWaveDrawEntry / drawFlaggedWaveModels)",
    "topic": "mechanics",
