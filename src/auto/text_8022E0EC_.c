@@ -174,6 +174,17 @@ typedef struct LayoutDesc {
     LayoutSourceRecord *head;  /* +0x04 first source record */
 } LayoutDesc;
 
+/**
+ * Build the "autolyt"/"autoitem" LAYT layout for an inline '$'-tagged description,
+ * used in place of loadLayout when the layout name is dollar tagged.
+ *
+ * Allocates the 0x68-byte header plus the 100-entry (0x13400-byte) item table, fills
+ * the two fixed entries (the full-screen background image "savebkg1.img" and the
+ * description's title), then turns each source record into UI items stacked downward
+ * from y = 0x5A, most of them followed by a "uifnt.gtx" text helper that carries the
+ * record's label. Returns the layout block, whose +0x64 points at its first entry;
+ * unloadLayout frees it.
+ */
 void *buildInlineLayout(const LayoutDesc *desc) {
     unsigned char *layout;
     int y;
