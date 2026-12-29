@@ -11,7 +11,7 @@ extern char lbl_803401F8[];
 extern char lbl_80340220[];
 
 // "LAYT" layout resource.  loadLayout loads one through the resource manager
-// (getResourceData) and byte-swaps it; fn_8022E4C0 builds the same records in
+// (getResourceData) and byte-swaps it; buildInlineLayout builds the same records in
 // memory for the fallback dialog, and fn_802123B8 turns each entry into a
 // message-window node.  The block is big-endian: a 0x68-byte header followed
 // by 0x134-byte auto-item entries, the list ended by an entry whose first
@@ -158,7 +158,7 @@ static char sLayoutCorruptErr[] = "Corrupt layout %s";
 #pragma opt_propagation off
 #pragma readonly_strings off
 #pragma pool_strings off
-void *fn_8022E4C0(const void *arg0) {
+void *buildInlineLayout(const void *arg0) {
     unsigned char *base;
     int y;
     unsigned char *entry;
