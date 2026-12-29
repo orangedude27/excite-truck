@@ -1479,7 +1479,7 @@ extern "C" void FileFind_Close(s32);
 extern "C" void releaseResource(void *);
 extern "C" s32 gResSetFilePatterns[3];
 extern "C" const char lbl_8032AF4C[];
-extern "C" const char lbl_8032AF0C[];
+extern "C" const char sTocCountMismatchMsg[];
 extern "C" const char sReloadNoEthMsg[];
 extern "C" const char sReloadNotASetMsg[];
 extern "C" const char sReloadOpenFailMsg[];
@@ -1570,7 +1570,7 @@ suffix_done_2:
                                     Abend_Log(lbl_8032AF4C, filename);
                                     *(u32 *)(toc+8)=tocFileHeader[2]; *(u32 *)(toc+0x10)=tocFileHeader[4];
                                     readFileOrPanic(tocHandle, toc+0x14, tocFileHeader[3]*0x44);
-                                } else Abend_Log(lbl_8032AF0C, filename, tocFileHeader[3], *(u32 *)(toc+0xC));
+                                } else Abend_Log(sTocCountMismatchMsg, filename, tocFileHeader[3], *(u32 *)(toc+0xC));
                             }
                             releaseResource(toc);
                         } else Abend_Log(sReloadNoEthMsg, filename);
