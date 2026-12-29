@@ -2370,7 +2370,7 @@ extern "C" int fn_801D707C(void *arg0, void *arg1) {
         virtual float value(char *, float);
     };
     extern char lbl_80338888[];
-    extern char lbl_803388C8[];
+    extern char sRingOnSfxName[];
     extern char lbl_8055AC80;
     extern char sLengthKey;
     extern char sDelayKey;
@@ -2417,7 +2417,7 @@ copy_done:
     self->state = 1;
     self->field2C = 0.0f;
     self->triggered = 0;
-    self->sound = createSoundObject(lbl_803388C8, 1);
+    self->sound = createSoundObject(sRingOnSfxName, 1);
     return 1;
 }
 #pragma pop
