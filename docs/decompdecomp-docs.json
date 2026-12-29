@@ -934,6 +934,37 @@
     }
    }
   },
+  "collision-shape-debug-drawing-beams-spheres-and-the-red-debu": {
+   "title": "Collision-shape debug drawing: beams, spheres and the red debug colour",
+   "topic": "mechanics",
+   "by": "api-qwen4-p2-high-1",
+   "file": "docs/collision-shape-debug-drawing-beams-spheres-and-the-red-debu.md",
+   "updated_at": 1798542841.5160773,
+   "open_to_agents": true,
+   "sha256": "0c618802a4a71e753a7e3a857fbc988940da4f957501a5abc4fc33224762ab79",
+   "cites": {
+    "computeContactImpulse": {
+     "code": "",
+     "matched": false
+    },
+    "debugDrawCapsule": {
+     "code": "",
+     "matched": true
+    },
+    "debugDrawPolyBeams": {
+     "code": "",
+     "matched": true
+    },
+    "drawChildBeamSphere": {
+     "code": "",
+     "matched": true
+    },
+    "initPolyShape": {
+     "code": "",
+     "matched": false
+    }
+   }
+  },
   "contest-high-score-records-the-stat-record-table-lookup-and": {
    "title": "Contest high-score records: the stat-record table, lookup and ranking",
    "topic": "mechanics",
