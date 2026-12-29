@@ -3,7 +3,7 @@
 #include <types.h>
 
 extern s32 lbl_80498878[];
-extern s32 lbl_8055F228;
+extern s32 sDtorRecord_8055F228;
 extern s32 lbl_8055F230;
 void fn_8000D838(void *);
 
@@ -11,7 +11,7 @@ void fn_8000D838(void *);
 #pragma opt_propagation off
 #pragma opt_dead_assignments off
 /* RealName: Unknown_ctor_80245030
- * Initializes the global object at lbl_8055F228 and sets up associated state:
+ * Initializes the global object at sDtorRecord_8055F228 and sets up associated state:
  * clears/initializes lbl_80498878[0..4] to {0, 0x7B, 0, 0, 0} and sets
  * lbl_8055F230 to 0x7F000000. */
 void initGlobalStateStatics(void) {
@@ -23,7 +23,7 @@ void initGlobalStateStatics(void) {
 #define gStateValue lbl_8055F230
     s32 emptyType;
     s32 *p;
-    fn_8000D838(&lbl_8055F228);
+    fn_8000D838(&sDtorRecord_8055F228);
     p = gStateArray + 1; /* dead base store, kept by opt_dead_assignments off */
     gStateArray[0] = 0;
     emptyType = 0x7B;
