@@ -79,8 +79,8 @@ void initSavedRenderStateLights(void) {
     return sSavedRenderState;
 }
 
-/* Pointer to the saved ambient-light colour slot (sSavedRenderState[1]) of the UI render state. */
-/* Return a pointer to the saved ambient-light colour slot (sSavedRenderState[1]) of the UI render state. */ void *getSavedAmbientLightSlot(void) {
+/* Returns a pointer to the saved ambient-light colour slot
+ * (sSavedRenderState[1]) of the UI render state. */ void *getSavedAmbientLightSlot(void) {
     return &sSavedRenderState[1];
 }
 
