@@ -1067,7 +1067,7 @@ __repair_literal = 2;
 }
 
 extern void emitWheelSplash(int, void *, int);
-extern void fn_8029E130(void *, float *, float *, float);
+extern void emitVehicleSpray(void *, float *, float *, float);
 /* For a vehicle inside a 3D water pool, emit wheel splashes and place an effect at its transformed position when it is within the pool radius. */ void WaterPool_VehicleSplash(int pool, void **__restrict nearRecord) {
     extern void getRenderObjectModel(int);
     extern void *mrModelGetInstanceGroupList(void);
@@ -1122,7 +1122,7 @@ extern void fn_8029E130(void *, float *, float *, float);
     sp[0] += matrix[9];
     sp[1] += matrix[10];
     sp[2] += matrix[11];
-    fn_8029E130((void *)pool, sp, (float *)(near[0] + 0x34), lbl_80564688 * pose[7]);
+    emitVehicleSpray((void *)pool, sp, (float *)(near[0] + 0x34), lbl_80564688 * pose[7]);
 }
 
 #pragma pop
@@ -1374,7 +1374,7 @@ int WaterPool_ContainsPoint(void *arg0, void *arg1)
   }
   return result;
 }
-void fn_8029E130(void *arg0, float *pos, float *vel, float radius) {
+void emitVehicleSpray(void *arg0, float *pos, float *vel, float radius) {
  extern double mslSqrt(float);
  extern float randFloatBetween(float,float);
  extern void emitEffectEntryFullSpread(int,float *,float *);
