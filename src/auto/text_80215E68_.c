@@ -63,7 +63,7 @@ extern f32 sScreenFadeFactor;
 extern s32 sUiFadeResult;
 extern s32 destroyUiGroup(s32);
 extern s32 Abend_Panic(const char *, ...);
-extern char lbl_8033D7EC[];
+extern char sDeletingUnmanagedWindowMsg[];
 extern void updateUiGroup();
 extern u32 gUiModeFlag;
 extern char sSkipSpeakerRefreshFlag;
@@ -469,7 +469,7 @@ extern void *UiGroup_Init(void *, s32, s32, s32, s32, s32, s32);
             return;
         }
     }
-    Abend_Panic((const char *)(void *)&lbl_8033D7EC);
+    Abend_Panic((const char *)(void *)&sDeletingUnmanagedWindowMsg);
 }
 #pragma small_data on
 /* Request a fade/transition: store the requested result and signal the fade loop to proceed. */
