@@ -3250,7 +3250,9 @@ extern "C" void *createBoxShape(void *__restrict spawn) {
         s32 field34;        /* 0x34 */
     };
     SpawnBox *__restrict spawnBox = (SpawnBox *)spawn;
-    f32 radius = 50000.0f;
+    /* The volume primitives all use a huge nominal radius; the box is bounded by the
+       half-extent vector instead. */
+    f32 collisionRadius = 50000.0f;
     BoxVolumeShape *__restrict shape = (BoxVolumeShape *)operatorNew(0x38, sWallvolShapeName);
     if (shape != 0) {
         shape->vtable = (void **)sBaseShapeVtable;
@@ -3258,7 +3260,7 @@ extern "C" void *createBoxShape(void *__restrict spawn) {
         shape->field04 = 0;
         shape->field08 = 0;
         shape->tag = 0x424F5820; /* "BOX " */
-        shape->radius = radius;
+        shape->radius = collisionRadius;
         shape->factor = 0.2f;
         shape->segments = 100;
         shape->field1C = 0;
