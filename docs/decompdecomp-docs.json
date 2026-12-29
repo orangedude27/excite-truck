@@ -4024,6 +4024,37 @@
     }
    }
   },
+  "rain-weather-effect-samples-depth-range-and-drawing": {
+   "title": "Rain weather effect: samples, depth range and drawing",
+   "topic": "mechanics",
+   "by": "api-qwen4-p0-high-2",
+   "file": "docs/rain-weather-effect-samples-depth-range-and-drawing.md",
+   "updated_at": 1798545660.1489432,
+   "open_to_agents": true,
+   "sha256": "ead4b2e1e5dc924e3de74e8ca155aa737c65bfcdbd336927ee4538f85b89789c",
+   "cites": {
+    "destroyRainSystem": {
+     "code": "",
+     "matched": true
+    },
+    "drawRainParticles": {
+     "code": "",
+     "matched": true
+    },
+    "generateEffectSamples": {
+     "code": "",
+     "matched": true
+    },
+    "initRainEmitter": {
+     "code": "",
+     "matched": true
+    },
+    "updateRainDepthRange": {
+     "code": "",
+     "matched": true
+    }
+   }
+  },
   "replay-overlay-and-debug-replay-the-replay-clock-replay-hud": {
    "title": "Replay overlay and debug replay: the replay clock, Replay:* HUD and the cscript movie loop",
    "topic": "mechanics",
