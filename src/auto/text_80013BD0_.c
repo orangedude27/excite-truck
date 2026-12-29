@@ -1336,6 +1336,10 @@ extern f64 sin(f32);
 }
 #pragma push
 #pragma scheduling 603
+/* Row-major 3x3 matrix product out = a * b (9 floats each).  When out aliases a
+   or b the operands are snapshotted into temporaries first, so in-place
+   multiplication reads the original values; otherwise each output element is
+   computed directly from the (unaliased) inputs. */
 void mat33Mul(void *arg0, void *arg1, void *arg2) {
     f32 *out = (f32 *)arg0;
     f32 *a = (f32 *)arg1;
