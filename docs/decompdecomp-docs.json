@@ -6792,6 +6792,28 @@
     }
    }
   },
+  "6123faa68ff242ea8a835fc68bf1f14a": {
+   "basis": "matched",
+   "page": "unit-ctors-initializers-and-the-static-destructor-chain",
+   "status": "proposed",
+   "created_at": 1798552386.776482,
+   "updated_at": 1798552386.776482,
+   "written": false,
+   "aside": "",
+   "by": "api-qwen4-p1-high-2",
+   "text": "[[initTrackEffectGlobals]] (0x802A086C) extends the template for the track-effect module: after chaining its .sdata dtor record it constructs the 64 rows of `gTrackEffectTable` with the shared array-ctor fn_8002F53C (0x78-byte stride, per-row reset is the no-op `noopTrackEffectTableReset`), points `sTrackEffectBuffer` at its own 0x100-byte inline buffer and registers it as a global object with `resetAndFreeGlobalObject`, like [[initGlobalBufferStatic]].",
+   "evidence": "src/auto/text_802A086C_.c: initTrackEffectGlobals (0x802A086C) calls fn_8000D838 on its .sdata record, fn_8002F53C(gTrackEffectTable, noopTrackEffectTableReset, 0, 0x78, 0x40), sets sTrackEffectBuffer data=inlineBuffer/capacity=0x100/length=0, and __register_global_object(&sTrackEffectBuffer, resetAndFreeGlobalObject, sTrackEffectDtorLink); .ctors slot 0x802ED518.",
+   "cites": {
+    "initGlobalBufferStatic": {
+     "code": "",
+     "matched": true
+    },
+    "initTrackEffectGlobals": {
+     "code": "",
+     "matched": true
+    }
+   }
+  },
   "6fa8acca56d243f59b5112726887923b": {
    "basis": "matched",
    "page": "stat-memory-card-section-buffer-layout-keyed-records-and-poi",
