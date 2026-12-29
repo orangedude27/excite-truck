@@ -819,7 +819,7 @@ extern "C" void drawLapTitle(s32 records, s32 player) {
                         }
                     }
                 }
-                message = getLocalizedText(strings + 0x2B8);
+                message = getLocalizedText(strings + STR_GOAL_KEY);
                 {
                     s32 spaceLeft = 0x20;
                     char* outText = scratch.rightLabel;
