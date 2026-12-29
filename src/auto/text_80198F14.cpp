@@ -2910,7 +2910,7 @@ extern void pushOutPointPair(void*, s32, s32, s32, f32);
 }
 
 #pragma scheduling on
-extern "C" void fn_8019EBE0(void *self, s32 a, s32 b, s32 c, s32 d, s32 e, s32 f) {
+extern "C" void dispatchShapeHit(void *self, s32 a, s32 b, s32 c, s32 d, s32 e, s32 f) {
     s32 obj = *(s32 *)((u8 *)self + 4);
     if (obj != 0) {
         ((void (*)(s32, s32, s32, s32, s32, s32, s32, s32))applyExternalImpulse)(obj, (s32)self, a, b, c, d, e, f);
