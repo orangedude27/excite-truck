@@ -591,13 +591,12 @@ void fn_802CF10C(void)
       {
         for (; r5 < fb[3]; r5 += 2)
         {
-          int r6;
-          for (r6 = 0; r6 < fb[2]; r6++)
+          for (fb1 = 0; fb1 < fb[2]; fb1++)
           {
-            unsigned short *ptr = (unsigned short *) (fbBase + ((r6 + (r5 * fb[2])) * 2));
+            unsigned short *ptr = (unsigned short *) (fbBase + ((fb1 + (r5 * fb[2])) * 2));
             unsigned short v = *ptr;
             int t = v - 0x400;
-            if ((v & 0xFF) > t)
+            if (((u8)v) > t)
             {
               t = v & 0xFF;
             }
@@ -630,14 +629,15 @@ void fn_802CF10C(void)
       else
       {
         unsigned short fill = st->data[0];
-        int count = st->w;
         int m;
+        int count = st->w;
         for (m = 0; m < st->h; m++)
         {
+          int k;
           dst = (unsigned short *) (fbBase2 + ((st->x + (fb2[2] * (st->y + m))) * 2));
-          for (fb1 = 0; fb1 < count; fb1++)
+          for (k = 0; k < count; k++)
           {
-            dst[fb1] = fill;
+            dst[k] = fill;
           }
         }
       }
@@ -2261,14 +2261,9 @@ void gxInitPointLight(void *light, const float *a, const float *b, const unsigne
     vec[0]=x; vec[1]=y; vec[2]=z;
     mag=PSVECMag(vec);
     mag = mag > lbl_80564F80 ? mag : lbl_80564F80;
-    vx=vec[0]; vy=vec[1]; vz=vec[2];
     k=lbl_80564F90/mag;
-    bx=b[0];
-    z=vz*k; x=vx*k; y=vy*k;
-    by=b[1]; bz=-b[2];
-    nz=-z;
-    vec[0]=x; vec[1]=y; vec[2]=z;
-    GXGetLightDir_Internal(light,bx,by,bz,x,y,nz);
+    vec[0]*=k; vec[1]*=k; vec[2]*=k;
+    GXGetLightDir_Internal(light,b[0],b[1],-b[2],vec[0],vec[1],-vec[2]);
     {
         float v=scale*lbl_80564F94;
         GXInitLightAttn(light,lbl_80564F88,lbl_80564F88,lbl_80564F8C,v,lbl_80564F88,lbl_80564F8C-v);
