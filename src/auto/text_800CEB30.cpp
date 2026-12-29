@@ -432,7 +432,7 @@ extern "C" u8 sDeviceSlotTable[];
 extern "C" s32 NANDWrite(void *, const void *, u32);
 extern "C" u32 lbl_8055DDB0;
 extern "C" const char sHbmRemoteSpkFile[];
-extern "C" const char lbl_8031E974[];
+extern "C" const char sGetInstanceAssertMsg[];
 extern "C" s32 OSDisableInterrupts(void);
 extern "C" void OSRestoreInterrupts(s32);
 extern "C" s32 WPADCanSendStreamData(s32);
@@ -4890,7 +4890,7 @@ extern "C" void fn_800D16C4() {
     u32 enc[5];
     u16 buf[0x28];
     if (*(volatile u32*)&lbl_8055DDB0 == 0) {
-        Panic__Q26nw4hbm2dbFPCciPCce(sHbmRemoteSpkFile, 0x3F, lbl_8031E974);
+        Panic__Q26nw4hbm2dbFPCciPCce(sHbmRemoteSpkFile, 0x3F, sGetInstanceAssertMsg);
     }
     u8* p = (u8*)lbl_8055DDB0;
     for (s32 i = 0; i < 4; i++, p += 0x68) {
