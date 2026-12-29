@@ -6,7 +6,7 @@
 
 extern int File_Open(int);            /* opens the log file, returns its handle */
 extern void Abend_Log(const char *, ...);
-extern void *__AXGetStudio_8000D82C(void);
+extern void *__AXGetBuildStamp(void);
 extern char ABEND_Separator[];
 #define sSeparator     ABEND_Separator /* "================================" */
 extern int ABEND_LogFileHandle;
@@ -26,7 +26,7 @@ int Abend_InitLog(void) {
     /* Opens the log file, writes a separator banner, the studio name, and another separator. */
     sLogFileHandle = File_Open((int)&sLogFileName);
     Abend_Log(sSeparator);
-    Abend_Log(&sFmtPercentS, __AXGetStudio_8000D82C());
+    Abend_Log(&sFmtPercentS, __AXGetBuildStamp());
     Abend_Log(sSeparator);
     return 1;
 }

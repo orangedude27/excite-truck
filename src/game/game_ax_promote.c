@@ -1,6 +1,6 @@
 /* Promotion TU for the single clean-promotion game-region AX accessor stub.
  *
- * __AXGetStudio_8000D82C is at a clean auto-unit boundary (the next
+ * __AXGetBuildStamp is at a clean auto-unit boundary (the next
  * function starts at 0x8000D838), so the carve 0x8000D82C..0x8000D838 is
  * a strict 12-byte match with no remainder dependencies.
  *
@@ -16,7 +16,7 @@
 
 extern u8 sBuildStamp[];  /* .data */
 
-void* __AXGetStudio_8000D82C(void) {
+void* __AXGetBuildStamp(void) {
     /* Accessor: return the address of the global AX studio buffer at sBuildStamp. */
     return &sBuildStamp;
 }
