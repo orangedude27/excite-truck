@@ -498,16 +498,10 @@ extern "C" u32 getVirtualValue(GameVirtualObject* object, u32 argument, u32 fall
    lbl_8055D328 / lbl_8055D32C. */
 void fn_80005364(void) {
     fn_8000D838(&lbl_8055D320);
-    do {
-    lbl_802FAFA0[1] = localeEntryId;
-    lbl_8034EC40[0] = 0;
-    lbl_8034EC40[1] = 0x7B;
-    lbl_8034EC40[2] = 0;
-    lbl_8034EC40[3] = 0;
+    *(u32 *)&lbl_8055D328 = 0xFFFF0000; lbl_8034EC40[1] = 0x7B; lbl_8034EC40[0] = 0; lbl_802FAFA0[1] = localeEntryId;
+    lbl_8034EC40[3] = lbl_8034EC40[2] = 0;
     lbl_8034EC40[4] = 0;
-    *(u32 *)&lbl_8055D328 = 0xFFFF0000;
     *(u32 *)&lbl_8055D32C = 0x7F000000;
-    } while (0);
 }
 
 #pragma push
