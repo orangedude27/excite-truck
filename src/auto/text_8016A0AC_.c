@@ -451,7 +451,6 @@ s32 countGroupEntriesPassed(const char *groupName, s32 objectIndex) {
 #pragma pop
 
 #pragma use_lmw_stmw off
-/* Count how many named entries in the sModelEntryTable table match the given name (case-insensitive). */
 /* Count how many named entries in the sModelEntryTable table match the given name (case-insensitive). */ s32 countMatchingModelEntries(const char* name) {
     s32* entryCount;
     s32 entryOffset;
