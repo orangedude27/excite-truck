@@ -146,46 +146,52 @@ extern const char lbl_8055B978;
 extern float lbl_805635D8;
 extern float lbl_805635DC;
 #pragma push
+#pragma force_active on
+static char sLayoutVersionErr[] = "Wrong layout version in %s: %x != %x";
+static char sLayoutGetErr[] = "Can't get layout %s";
+static char sLayoutWriteErr[] = "Can't write %s";
+static char sLayoutCorruptErr[] = "Corrupt layout %s";
+#pragma pop
+#pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
 #pragma opt_propagation off
+#pragma readonly_strings off
+#pragma pool_strings off
 void *fn_8022E4C0(const void *arg0) {
     unsigned char *base;
     int y;
     unsigned char *entry;
-unsigned char *__repair_phase_entry;
+    unsigned char *cur;
     int dy;
-int __repair_phase_dy;
     int add_default;
     int index;
-    char *strings;
-    unsigned char *next;
     int zero;
+    unsigned char *next;
     int type;
-    float scale;
-    strings = lbl_803401F8;
-    base = operatorNew(0x68, &lbl_8055B960);
+
+    base = operatorNew(0x68, "autolyt");
     memset(base, 0, 0x68);
     *(unsigned char **)(base + 0x64) =
-        operatorNewArray(0x13400, strings + 0x60);
+        operatorNewArray(0x13400, "autoitem");
     memset(*(void **)(base + 0x64), 0, 0x13400);
-    add_default = 0;
-    entry = *(unsigned char **)(base + 0x64) + add_default * 0x134;
+    zero = 0;
+    entry = *(unsigned char **)(base + 0x64) + zero * 0x134;
     *(int *)(entry + 0x00) = 0x21;
     *(int *)(entry + 0x04) = 6;
-    *(int *)(entry + 0x08) = add_default;
-    *(int *)(entry + 0x0c) = add_default;
+    *(int *)(entry + 0x08) = zero;
+    *(int *)(entry + 0x0c) = zero;
     *(int *)(entry + 0x14) = 0x280;
     *(int *)(entry + 0x18) = 0x1e0;
-    ++add_default;
-    strcpy((char *)(entry + 0x40), strings + 0x6c);
+    ++zero;
+    strcpy((char *)(entry + 0x40), "savebkg1.img");
     {
-        int offset = add_default * 0x134;
+        int offset = zero * 0x134;
         unsigned char *entries = *(unsigned char **)(base + 0x64);
         char *title = *(char **)arg0;
         *(int *)(entries + offset) = 0x1c;
         entry = entries + offset;
-        index = 2 * 0x134;
+        index = 2;
         strcpy((char *)(entry + 0x40), title);
     }
     *(int *)(entry + 0x08) = 0x140;
@@ -193,128 +199,128 @@ int __repair_phase_dy;
     *(int *)(entry + 0x14) = 0x20;
     *(int *)(entry + 0x18) = 0x20;
     *(int *)(entry + 0x04) = 0xc;
-    *(float *)(entry + 0x1c) = lbl_805635D8;
-    strcpy((char *)(entry + 0x20), strings + 0x7c);
+    *(float *)(entry + 0x1c) = 40.0f;
+    strcpy((char *)(entry + 0x20), "uifnt.gtx");
     *(int *)(entry + 0x90) = -1;
     *(int *)(entry + 0x9c) = 0xff000000;
     *(int *)(entry + 0xb0) = 0x1a;
     *(int *)(entry + 0x84) = 2;
-    __repair_phase_entry = *(unsigned char **)((unsigned char *)arg0 + 4);
+    cur = *(unsigned char **)((unsigned char *)arg0 + 4);
     y = 0x5a;
-    for (; (type = *(int *)(__repair_phase_entry + 4)) != 0x7b; __repair_phase_entry += 0x14) {
+    for (; (type = *(int *)(cur + 4)) != 0x7b; cur += 0x14) {
         dy = 0x1e;
         add_default = 1;
         if (type == 6) {
             continue;
         }
         if (type == 9) {
-            next = *(unsigned char **)(base + 0x64) + index;
-            index += 0x134;
+            next = *(unsigned char **)(base + 0x64) + index * 0x134;
+            index++;
             *(int *)(next + 0x00) = 0x32;
             *(int *)(next + 0x08) = 0x10e;
             *(int *)(next + 0x0c) = y;
             *(int *)(next + 0x14) = 0x8a;
             *(int *)(next + 0x18) = 0xe;
-            strcpy((char *)(next + 0x20), *(char **)__repair_phase_entry);
+            strcpy((char *)(next + 0x20), *(char **)cur);
         } else if (type == 3) {
-            next = *(unsigned char **)(base + 0x64) + index;
-            index += 0x134;
+            next = *(unsigned char **)(base + 0x64) + index * 0x134;
+            index++;
             *(int *)(next + 0x00) = 0x1c;
-            sprintf((char *)(next + 0x40), &lbl_8055B968, *(char **)__repair_phase_entry);
+            sprintf((char *)(next + 0x40), "#%s", *(char **)cur);
             *(int *)(next + 0x08) = 0x12c;
             *(int *)(next + 0x0c) = y;
             *(int *)(next + 0x14) = 0x20;
             *(int *)(next + 0x18) = 0x20;
             *(int *)(next + 0x04) = 0xc;
-            *(float *)(next + 0x1c) = scale;
-            strcpy((char *)(next + 0x20), strings + 0x7c);
+            *(float *)(next + 0x1c) = 20.0f;
+            strcpy((char *)(next + 0x20), "uifnt.gtx");
             *(int *)(next + 0x90) = -1;
             *(int *)(next + 0x9c) = 0xff000000;
             *(int *)(next + 0xb0) = 0x1a;
             *(int *)(next + 0x84) = 2;
         } else if (type == 0x10 || type == 7) {
-            next = *(unsigned char **)(base + 0x64) + index;
-            index += 0x134;
+            next = *(unsigned char **)(base + 0x64) + index * 0x134;
+            index++;
             *(int *)(next + 0x00) = (type == 0x10) ? 0x31 : 0xa;
             *(int *)(next + 0x08) = 0x12c;
             *(int *)(next + 0x0c) = y;
             *(int *)(next + 0x14) = 0x72;
             *(int *)(next + 0x18) = 0x23;
-            strcpy((char *)(next + 0x20), *(char **)__repair_phase_entry);
-            strcpy((char *)(next + 0x40), &lbl_8055B96C);
+            strcpy((char *)(next + 0x20), *(char **)cur);
+            strcpy((char *)(next + 0x40), "Multi");
         } else if (type == 0) {
             add_default = 0;
-            next = *(unsigned char **)(base + 0x64) + index;
-            index += 0x134;
+            next = *(unsigned char **)(base + 0x64) + index * 0x134;
+            index++;
             *(int *)(next + 0x00) = 2;
             *(int *)(next + 0x04) = 0x19;
             *(int *)(next + 0x08) = 0xc8;
             *(int *)(next + 0x0c) = y;
             *(int *)(next + 0x14) = 0x72;
             *(int *)(next + 0x18) = 0x23;
-            strcpy((char *)(next + 0x20), *(char **)__repair_phase_entry);
-            strcpy((char *)(next + 0x40), *(char **)__repair_phase_entry);
+            strcpy((char *)(next + 0x20), *(char **)cur);
+            strcpy((char *)(next + 0x40), *(char **)cur);
         } else if (type == 2) {
-            if (__repair_phase_entry == *(unsigned char **)((unsigned char *)arg0 + 4)
-                || *(int *)(__repair_phase_entry - 0x10) != 9
-                || strcmp(*(char **)__repair_phase_entry, *(char **)(__repair_phase_entry - 0x14)) != 0) {
-                next = *(unsigned char **)(base + 0x64) + index;
-                index += 0x134;
+            if (cur == *(unsigned char **)((unsigned char *)arg0 + 4)
+                || *(int *)(cur - 0x10) != 9
+                || strcmp(*(char **)cur, *(char **)(cur - 0x14)) != 0) {
+                next = *(unsigned char **)(base + 0x64) + index * 0x134;
+                index++;
                 *(int *)(next + 0x00) = 7;
                 *(int *)(next + 0x08) = 0xc8;
                 *(int *)(next + 0x0c) = y;
                 *(int *)(next + 0x14) = 0x72;
                 *(int *)(next + 0x18) = 0x23;
-                strcpy((char *)(next + 0x20), *(char **)__repair_phase_entry);
-                strcpy((char *)(next + 0x40), &lbl_8055B974);
+                strcpy((char *)(next + 0x20), *(char **)cur);
+                strcpy((char *)(next + 0x40), "%d");
             } else {
                 continue;
             }
         } else if (type == 0xc) {
-            next = *(unsigned char **)(base + 0x64) + index;
-            index += 0x134;
+            next = *(unsigned char **)(base + 0x64) + index * 0x134;
+            index++;
             *(int *)(next + 0x00) = 9;
             *(int *)(next + 0x08) = 0xc8;
             *(int *)(next + 0x0c) = y;
             *(int *)(next + 0x14) = 0x72;
             *(int *)(next + 0x18) = 0x23;
-            strcpy((char *)(next + 0x20), *(char **)__repair_phase_entry);
-            strcpy((char *)(next + 0x40), &lbl_8055B978);
+            strcpy((char *)(next + 0x20), *(char **)cur);
+            strcpy((char *)(next + 0x40), "text");
         } else if (type == 0xa) {
-            next = *(unsigned char **)(base + 0x64) + index;
-            index += 0x134;
+            next = *(unsigned char **)(base + 0x64) + index * 0x134;
+            index++;
             *(int *)(next + 0x00) = 0x17;
             *(int *)(next + 0x08) = 0xc8;
             *(int *)(next + 0x0c) = y;
             *(int *)(next + 0x14) = 0xc8;
             *(int *)(next + 0x18) = 0x50;
-            strcpy((char *)(next + 0x20), *(char **)__repair_phase_entry);
+            strcpy((char *)(next + 0x20), *(char **)cur);
             dy = *(int *)(next + 0x18) + 5;
         } else if (type == 5) {
-            if (*(char **)__repair_phase_entry != 0) {
-                next = *(unsigned char **)(base + 0x64) + index;
-                index += 0x134;
+            if (*(char **)cur != 0) {
+                next = *(unsigned char **)(base + 0x64) + index * 0x134;
+                index++;
                 *(int *)(next + 0x00) = 0x1a;
                 *(int *)(next + 0x08) = 0xc8;
                 *(int *)(next + 0x0c) = y;
                 *(int *)(next + 0x14) = 0xc8;
                 *(int *)(next + 0x18) = 0x32;
-                strcpy((char *)(next + 0x20), *(char **)__repair_phase_entry);
+                strcpy((char *)(next + 0x20), *(char **)cur);
                 dy = 0x32;
             }
         }
-        if (add_default && *(char **)__repair_phase_entry != 0) {
-            next = *(unsigned char **)(base + 0x64) + index;
-            index += 0x134;
+        if (add_default && *(char **)cur != 0) {
+            next = *(unsigned char **)(base + 0x64) + index * 0x134;
+            index++;
             *(int *)(next + 0x00) = 0x1c;
-            strcpy((char *)(next + 0x40), *(char **)__repair_phase_entry);
+            strcpy((char *)(next + 0x40), *(char **)cur);
             *(int *)(next + 0x08) = 0x64;
             *(int *)(next + 0x0c) = y;
             *(int *)(next + 0x14) = 0x20;
             *(int *)(next + 0x18) = 0x20;
             *(int *)(next + 0x04) = 0xc;
-            *(float *)(next + 0x1c) = scale;
-            strcpy((char *)(next + 0x20), strings + 0x7c);
+            *(float *)(next + 0x1c) = 20.0f;
+            strcpy((char *)(next + 0x20), "uifnt.gtx");
             *(int *)(next + 0x90) = -1;
             *(int *)(next + 0x9c) = 0xff000000;
             *(int *)(next + 0xb0) = 0x1a;
@@ -324,7 +330,6 @@ int __repair_phase_dy;
     }
     return base;
 }
-#pragma pop
 
 /* Destroy a loaded layout: free its entry array (+0x64) and then the layout object itself. */
 void unloadLayout(void *layout) {
