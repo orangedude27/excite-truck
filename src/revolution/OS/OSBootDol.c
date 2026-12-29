@@ -1,7 +1,7 @@
 #include <revolution/OS.h>
 #include <internal/printf.h>
 
-extern char lbl_80558F48[4];
+extern char sFmtPercentD[4];
 
 extern void getSavedMem1Region(u32* saveStart, u32* saveEnd);
 extern void fn_8004E538(s32 doloffset, u32 restartCode, void* regionStart,
@@ -18,7 +18,7 @@ void __OSBootDol(u32 doloffset, u32 restartCode, const char** argv) {
     void* saveEnd;
 
     getSavedMem1Region((u32*)&saveStart, (u32*)&saveEnd);
-    sprintf(doloffInString, lbl_80558F48, doloffset);
+    sprintf(doloffInString, sFmtPercentD, doloffset);
     argvlen = 0;
 
     if (argv != 0) {
