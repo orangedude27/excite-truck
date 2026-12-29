@@ -8,8 +8,9 @@ extern int gRaceResultStateWord;              /* state word right behind it */
 void fn_8000D838(void *);
 void initRaceResultModule(void);
 
-#pragma section ".ctors$00"
-DECL_SECTION(".ctors$00") funcptr_t D_802ED23C = initRaceResultModule;
+#pragma force_active on
+__declspec(section ".ctors") void (* const _ctor_fn_801AE570_0)(void) = initRaceResultModule;
+#pragma force_active reset
 
 void initRaceResultModule(void) {
     /* C++ static initializer (its .ctors entry is at 0x802ED23C) of the race-result
