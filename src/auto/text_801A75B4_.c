@@ -24,7 +24,10 @@ extern int gControllerConfig[]; /* 4 controller configs of 0x64 bytes, reset by 
  * array means sCurrControllerRows + sPrevControllerRows form a 0x320-byte block,
  * with the pointer copies directly behind it. */
 typedef struct ControllerInputState { float f[8]; unsigned char b[0x20]; int w[8]; unsigned char c; } ControllerInputState;
-typedef struct Tail_801A7A5C { float x, y; unsigned char a, b, c; } Tail_801A7A5C;
+/* The pointer half of the input snapshot: screen-normalized x/y plus the three
+ * pointer buttons.  Two of them are kept (current and previous). */
+typedef struct PointerStateCopy { float x, y; unsigned char a, b, c; } PointerStateCopy;
+typedef PointerStateCopy Tail_801A7A5C;
 static ControllerInputState sCurrControllerRows[4] = {0};
 static ControllerInputState sPrevControllerRows[4] = {0};
 static Tail_801A7A5C sCurrPointerCopy = {0};
