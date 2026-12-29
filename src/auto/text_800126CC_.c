@@ -286,7 +286,7 @@ extern int findChassisClassType(int chassisName);
 extern void assertEveFieldAbsent(char *fieldName, void *fieldChecker, char *ownerName);
 extern int findEventIdByName(void);
 extern float lbl_8056035C;
-extern char lbl_80558B04[];
+extern char strEveFieldLeague[];
 extern char lbl_80558B0C[];
 extern char lbl_80558B14[];
 extern char lbl_80558B1C[4];
@@ -299,7 +299,7 @@ extern char lbl_80558B50[];
 extern char lbl_80558B58[];
 extern char lbl_80558B60[];
 extern int sprintf(char *, char *, ...);
-extern char lbl_80558B04[4];
+extern char strEveFieldLeague[4];
 extern char lbl_80558B0C[4];
 extern char lbl_80558B14[4];
 extern char lbl_80558B24[4];
@@ -343,9 +343,9 @@ void fillEveRecord(void *arg0, int arg1, void *arg2, void *arg3)
     i++;
   }
   while (i < 4);
-  if (((int (*)(void *, char *)) (*((void **) (((char *) (*((void **) a2))) + 0xC))))(a2, lbl_80558B04) != 0)
+  if (((int (*)(void *, char *)) (*((void **) (((char *) (*((void **) a2))) + 0xC))))(a2, strEveFieldLeague) != 0)
   {
-    i = ((int (*)(void *, char *, char *)) (*((void **) (((char *) (*((void **) a2))) + 0x54))))(a2, lbl_80558B04, spD0);
+    i = ((int (*)(void *, char *, char *)) (*((void **) (((char *) (*((void **) a2))) + 0x54))))(a2, strEveFieldLeague, spD0);
   }
   else
   {
@@ -493,7 +493,7 @@ void fillEveRecord(void *arg0, int arg1, void *arg2, void *arg3)
         *((int *) (entry + 0x18)) = ((int (*)(void *, char *, int)) (*((void **) (((char *) (*((void **) ch))) + 0x20))))(ch, lbl_80558B50, 1);
         *((int *) (entry + 0x1C)) = ((int (*)(void *, char *, int)) (*((void **) (((char *) (*((void **) ch))) + 0x20))))(ch, lbl_80558B38, 0x3E8);
         *((void **) (entry + 0x20)) = ch;
-        assertEveFieldAbsent(lbl_80558B04, ch, buf10);
+        assertEveFieldAbsent(strEveFieldLeague, ch, buf10);
         assertEveFieldAbsent(lbl_80558B58, ch, buf10);
         assertEveFieldAbsent(lbl_80558B60, ch, buf10);
         if (((H2(ch, base + 0x268) != 0) || (H2(ch, base + 0x278) != 0)) && ((H2(ch, base + 0x268) == 0) || (H2(ch, base + 0x278) == 0)))
