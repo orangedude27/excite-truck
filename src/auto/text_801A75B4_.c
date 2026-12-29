@@ -27,7 +27,6 @@ typedef struct ControllerInputState { float f[8]; unsigned char b[0x20]; int w[8
 /* The pointer half of the input snapshot: screen-normalized x/y plus the three
  * pointer buttons.  Two of them are kept (current and previous). */
 typedef struct PointerStateCopy { float x, y; unsigned char a, b, c; } PointerStateCopy;
-typedef PointerStateCopy Tail_801A7A5C;
 static ControllerInputState sCurrControllerRows[4] = {0};
 static ControllerInputState sPrevControllerRows[4] = {0};
 static PointerStateCopy sCurrPointerCopy = {0};
