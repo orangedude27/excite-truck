@@ -7784,6 +7784,57 @@
      "matched": true
     }
    }
+  },
+  "zone-lite-track-line-display-zonelite-tex-and-the-start-lap": {
+   "title": "Zone-Lite track-line display: zonelite.tex and the start/lap/finish model slots",
+   "topic": "mechanics",
+   "by": "api-qwen4-p2-high-1",
+   "file": "docs/zone-lite-track-line-display-zonelite-tex-and-the-start-lap.md",
+   "updated_at": 1798649238.5332437,
+   "open_to_agents": true,
+   "sha256": "b4d3bb55bb94d48e580e6c3cbe0b57a9ebb99646f3c047f6eb592b763d2253c2",
+   "cites": {
+    "destroyZoneLiteDisplay": {
+     "code": "",
+     "matched": true
+    },
+    "fn_802A9090": {
+     "code": "",
+     "matched": false
+    },
+    "fn_802A9428": {
+     "code": "",
+     "matched": false
+    },
+    "initZoneLiteDisplay": {
+     "code": "",
+     "matched": true
+    },
+    "isZoneLiteModeActive": {
+     "code": "",
+     "matched": true
+    },
+    "queryGroundHeight": {
+     "code": "",
+     "matched": true
+    },
+    "resetZoneLiteDisplay": {
+     "code": "",
+     "matched": false
+    },
+    "setZoneLiteForceSlot": {
+     "code": "",
+     "matched": true
+    },
+    "updateZoneLiteThunk": {
+     "code": "",
+     "matched": true
+    },
+    "zoneLiteOrientationUpdateThunk": {
+     "code": "",
+     "matched": true
+    }
+   }
   }
  },
  "generated": [

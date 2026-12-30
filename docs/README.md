@@ -93,6 +93,7 @@ Written in decompdecomp from the decompiled code. Written pages can be edited he
 - [Weather particles: the snow emitter record, frustum setup and per-frame culling](weather-particles-the-snow-emitter-record-frustum-setup-and.md)
 - [Weather: the level weather state, rain/thunder sound machine and race-state floats](weather-the-level-weather-state-rain-thunder-sound-machine-a.md)
 - [WPAD input-report decoding: the extended DPD format's two reports (0x3E and 0x3F)](wpad-input-report-decoding-the-extended-dpd-format-s-two-rep.md)
+- [Zone-Lite track-line display: zonelite.tex and the start/lap/finish model slots](zone-lite-track-line-display-zonelite-tex-and-the-start-lap.md)
 
 ## Assets and file formats
 
