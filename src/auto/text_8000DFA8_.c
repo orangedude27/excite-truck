@@ -1315,12 +1315,10 @@ void queueHorizontalLabelBorder(f32 x, f32 y, f32 stripWidth) {
         following->unk_0x14 = value488;
     }
 }
-#pragma scheduling invalid_target
 extern u32 lbl_802ED788[];
 extern u32 lbl_802ED7A0[];
 extern s32 sHudColorWhite64;
 extern s32 sHudColorBlack64;
-#pragma scheduling invalid_target
 /* Queue a vertical label-border strip pair: a white quad (x, y, table width from
    lbl_802ED788[2], stripHeight) followed by a black shadow quad offset (+1, -1)
    with the width from lbl_802ED7A0[2], appended to the queued-quad buffer used by
