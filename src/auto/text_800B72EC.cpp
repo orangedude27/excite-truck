@@ -5959,27 +5959,27 @@ extern "C" u16 fn_800BDE18(s32 arg0, s32 arg1, s32 arg2, s32 *arg3)
 {
   s32 remaining = arg2;
   s32 take;
-  s32 bitsInByte;
+  u32 bitsInByte;
   s32 position = *arg3;
   s32 piece;
-  s16 result = 0;
-  u8 *data = ((u8 *) arg1) + (position >> 3);
+  u16 result = 0;
+  arg1 += (position >> 3);
   bitsInByte = 8 - (position & 7);
   while (remaining > 0)
   {
     if (bitsInByte == 0)
     {
       bitsInByte = 8;
-      data++;
+      arg1++;
     }
     take = bitsInByte;
     if (((u32) remaining) < ((u32) bitsInByte))
     {
       take = remaining;
     }
-    piece = lowBitMasks[bitsInByte] & data[0];
+    piece = lowBitMasks[bitsInByte] & *(u8 *)arg1;
     piece >>= bitsInByte - take;
-    result = (s16) (result | (piece << (remaining - take)));
+    result = (u16) (result | (piece << (remaining - take)));
     bitsInByte -= take;
     remaining -= take;
   }
@@ -10321,7 +10321,7 @@ extern "C" void* __dt__Q36nw4hbm3lyt19ArcResourceAccessorFv(void* self, s32 dele
 extern "C" void parseHomeButtonConfig(unsigned char *);
 extern "C" void parseQuotedFieldTable(void *);
 extern "C" void *__ct__Q36nw4hbm3lyt19ArcResourceAccessorFv(void *);
-extern "C" s32 fn_800D53FC(void *, void *, const char *);
+extern "C" s32 arcResourceAccessorAttach(void *, void *, const char *);
 extern "C" void *fn_800D6EEC(void *);
 extern "C" char lbl_805597B8[];
 void fn_800C6CE8(void *arg0)
@@ -10349,7 +10349,7 @@ void fn_800C6CE8(void *arg0)
   {
     Panic__Q26nw4hbm2dbFPCciPCce((const char *) strings, 0x24c, (const char *) (strings + 0xb70));
   }
-  fn_800D53FC(acc, *((void **) (p + 4)), lbl_805597B8);
+  arcResourceAccessorAttach(acc, *((void **) (p + 4)), lbl_805597B8);
   if ((*((int *) ((*((char **) (p + 4))) + 0x20))) == 0)
   {
     register char *pane;
@@ -11883,7 +11883,7 @@ extern "C" void* __ct__Q36nw4hbm3lyt19ArcResourceAccessorFv(void *accessor);
 extern "C" const char sArcResourceAccessorFile[];
 #pragma push
 #pragma opt_common_subs off
-extern "C" s32 fn_800D53FC(void *arg0, void *arg1, const char *arg2);
+extern "C" s32 arcResourceAccessorAttach(void *arg0, void *arg1, const char *arg2);
 
 #pragma pop
 

@@ -3423,7 +3423,7 @@ extern "C" void *deleteHomeButtonController(void *controller, s32 flag);
 extern "C" void parseHomeButtonConfig(unsigned char *);
 extern "C" void parseQuotedFieldTable(void *);
 extern "C" void *__ct__Q36nw4hbm3lyt19ArcResourceAccessorFv(void *);
-extern "C" s32 fn_800D53FC(void *, void *, const char *);
+extern "C" s32 arcResourceAccessorAttach(void *, void *, const char *);
 extern "C" void *fn_800D6EEC(void *);
 extern "C" char lbl_805597B8[];
 extern void fn_800C6CE8(void *arg0);
@@ -5026,7 +5026,7 @@ extern "C" const char sArcResourceAccessorFile[];
 #pragma pool_data on
 #pragma pool_strings off
 #pragma readonly_strings on
-extern "C" s32 fn_800D53FC(void *arg0, void *arg1, const char *arg2) {
+extern "C" s32 arcResourceAccessorAttach(void *arg0, void *arg1, const char *arg2) {
     static const char s_arc_file[0x7C] = "lyt_arcResourceAccessor.cpp";
     void *handle = arg1;
     const char *name = arg2;

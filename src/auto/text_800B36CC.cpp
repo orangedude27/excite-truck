@@ -20007,7 +20007,7 @@ extern "C" void* __dt__Q36nw4hbm3lyt19ArcResourceAccessorFv(void* self, s32 dele
 extern "C" void parseHomeButtonConfig(unsigned char *);
 extern "C" void parseQuotedFieldTable(void *);
 extern "C" void *__ct__Q36nw4hbm3lyt19ArcResourceAccessorFv(void *);
-extern "C" s32 fn_800D53FC(void *, void *, const char *);
+extern "C" s32 arcResourceAccessorAttach(void *, void *, const char *);
 extern "C" void *fn_800D6EEC(void *);
 extern "C" char lbl_805597B8[];
 void fn_800C6CE8(void *arg0)
@@ -20035,7 +20035,7 @@ void fn_800C6CE8(void *arg0)
   {
     Panic__Q26nw4hbm2dbFPCciPCce((const char *) strings, 0x24c, (const char *) (strings + 0xb70));
   }
-  fn_800D53FC(acc, *((void **) (p + 4)), lbl_805597B8);
+  arcResourceAccessorAttach(acc, *((void **) (p + 4)), lbl_805597B8);
   if ((*((int *) ((*((char **) (p + 4))) + 0x20))) == 0)
   {
     register char *pane;
@@ -23132,7 +23132,7 @@ extern "C" void* __ct__Q36nw4hbm3lyt19ArcResourceAccessorFv(void *accessor) {
 extern "C" const char sArcResourceAccessorFile[];
 #pragma push
 #pragma opt_common_subs off
-extern "C" s32 fn_800D53FC(void *arg0, void *arg1, const char *arg2) {
+extern "C" s32 arcResourceAccessorAttach(void *arg0, void *arg1, const char *arg2) {
     const char *file = sArcResourceAccessorFile;
     void *handle = arg1;
     const char *name = arg2;
