@@ -3478,37 +3478,33 @@ extern "C" void fn_802854E0(void *arg0) {
     extern float lbl_8056423C, lbl_80564240, lbl_805641FC;
     extern float s_floatEpsilon[];
     extern int lbl_80347EF0[], lbl_80347F10[];
-    float half, step, cx, cy, radius, base, one, zero, angle, x, y;
+    float step, cx, cy, radius, base, one, zero, angle, x, y;
     char *q;
     int i;
     char *p = (char *)arg0;
-    half = lbl_80564228;
-    if (*(List **)(p + 0x60) != 0) {
-        if (*(unsigned char *)(p + 0xcd) != 0) {
-            screenToCentered(&x, &y, *(int *)(p+4), *(int *)(p+8));
-            cx = x + lbl_80564228 * (float)*(int *)(p+12);
-            cy = y - lbl_80564228 * (float)*(int *)(p+16);
-            radius = lbl_80564230 * (float)*(int *)(p+12);
-            if ((*(List **)(p+0x60))->count() == 4) step = lbl_80564234;
-            else step = lbl_80564238;
-            base=lbl_8056423C; one=lbl_80564240; zero=lbl_805641FC;
-            for (q=p, i=0; i<(*(List **)(p+0x60))->count(); q+=4, i++) {
-                angle = base + step * ((float)i - half * (float)((*(List **)(p+0x60))->count()-1));
-                x = cx + radius * (float)cos(angle);
-                y = cy + radius * (float)sin(angle);
-                if ((*(List **)(p+0x60))->get(i)->active()) {
-                    if (!((float)__fabs(*(float *)(q+0xb4)-zero) <= s_floatEpsilon[0])) {
-                        ((Draw *)((void *(*)(void))getCareerManager)())->draw(lbl_80347EF0,20,-1,x,y);
-                        ((Draw *)((void *(*)(void))getCareerManager)())->blend(lbl_80347F10,20,-1,x,y,one-*(float *)(q+0xb4));
-                    } else {
-                        ((Draw *)((void *(*)(void))getCareerManager)())->draw(lbl_80347F10,20,-1,x,y);
-                    }
-                } else {
-                    ((Draw *)((void *(*)(void))getCareerManager)())->draw(lbl_80347EF0,20,-1,x,y);
-                }
+    if (*(List **)(p + 0x60) == 0 || *(unsigned char *)(p + 0xcd) == 0) {
+        return;
+    }
+    screenToCentered(&x, &y, *(int *)(p+4), *(int *)(p+8));
+    cx = x + 0.5f * (float)*(int *)(p+12);
+    cy = y - 0.5f * (float)*(int *)(p+16);
+    radius = lbl_80564230 * (float)*(int *)(p+12);
+    if ((*(List **)(p+0x60))->count() == 4) step = lbl_80564234;
+    else step = lbl_80564238;
+    base=lbl_8056423C; one=lbl_80564240; zero=lbl_805641FC;
+    for (q=p, i=0; i<(*(List **)(p+0x60))->count(); q+=4, i++) {
+        angle = base + step * ((float)i - 0.5f * (float)((*(List **)(p+0x60))->count()-1));
+        x = cx + radius * (float)cos(angle);
+        y = cy + radius * (float)sin(angle);
+        if ((*(List **)(p+0x60))->get(i)->active()) {
+            if (!((float)__fabs(*(float *)(q+0xb4)-zero) <= s_floatEpsilon[0])) {
+                ((Draw *)((void *(*)(void))getCareerManager)())->draw(lbl_80347EF0,20,-1,x,y);
+                ((Draw *)((void *(*)(void))getCareerManager)())->blend(lbl_80347F10,20,-1,x,y,one-*(float *)(q+0xb4));
+            } else {
+                ((Draw *)((void *(*)(void))getCareerManager)())->draw(lbl_80347F10,20,-1,x,y);
             }
         } else {
-            return;
+            ((Draw *)((void *(*)(void))getCareerManager)())->draw(lbl_80347EF0,20,-1,x,y);
         }
     }
 }
