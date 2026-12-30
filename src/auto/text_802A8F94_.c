@@ -11,7 +11,7 @@ extern f32 sZoneLiteZero;
 
 extern u8 gZoneLiteForceSlot;
 extern char lbl_804BD6F8[];
-extern f32 sZoneLiteDefaultExtent, sZoneLiteHalfScale, sZoneLiteOne, lbl_80564980;
+extern f32 sZoneLiteDefaultExtent, sZoneLiteHalfScale, sZoneLiteOne, sZoneLiteNegOne;
 extern void MRModel_GetBoundingBoxArray(void *, f32 *);
 extern void PSVECCrossProduct(f32 *, f32 *, f32 *);
 extern void PSVECNormalize(f32 *, f32 *);
@@ -171,9 +171,9 @@ void fn_802A9090(f32 *pos, f32 *dir)
   PSVECCrossProduct(m + 6, m, m + 3);
   if ((*((u32 *) (((char *) getSceneState()) + 0x10))) & 2)
   {
-    m[0] *= lbl_80564980;
-    m[1] *= lbl_80564980;
-    m[2] *= lbl_80564980;
+    m[0] *= sZoneLiteNegOne;
+    m[1] *= sZoneLiteNegOne;
+    m[2] *= sZoneLiteNegOne;
   }
 }
 extern u8 gZoneLiteCrossPos;
