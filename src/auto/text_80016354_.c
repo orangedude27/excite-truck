@@ -843,6 +843,16 @@ extern char lbl_802FD040[];
 extern unsigned char sPlayerNameFormat[];
 extern void *memset(void *, int, unsigned int);
 static struct {
+    struct {
+        u32 unk0;
+        s32 id;
+        char name[0x40];
+        s32 rating;
+        u8 pad[0x10];
+    } d[11];
+    u8 pad[0x410 - 11 * 0x5C];
+} sLocalDriverPool;
+static struct {
     u32 unk0;
     s32 id;
     char name[0x40];
@@ -853,23 +863,14 @@ static u8 sLocalDriversPad[0x410 - sizeof(sLocalDrivers)];
 static u8 sLocalSlotFlags[4][8];
 static u8 sLocalSlotData[4][0x68];
 #pragma processor 750
-void initDriverRecord(int arg0)
-{
-  unsigned char *base = sBaseDrivers;
-  int offset = arg0 * 0x5C;
-  unsigned char *entryBase = base;
-  unsigned char *entry = entryBase + offset;
-  int index = arg0;
-  s32 offset68;
-  short offset8;
-  memset(entry, 0, 0x5C);
-  *((int *) (entry + 4)) = -1000;
-  ((void (*)(char *, int, const char *, ...)) boundedSprintf)((char *) (entry + 8), 0x40, (const char *) sPlayerNameFormat, index + 1);
-  offset68 = index * 0x68;
-  *((int *) (entry + 0x48)) = 1000;
-  offset8 = index * 8;
-  base[((((((((((0x430 + offset68) & 0xFFFFFFFFFFFFFFFFu) & 0xFFFFFFFFFFFFFFFFu) & 0xFFFFFFFFFFFFFFFFu) & 0xFFFFFFFFFFFFFFFFu) & 0xFFFFFFFFFFFFFFFFu) & 0xFFFFFFFFFFFFFFFFu) & 0xFFFFFFFFFFFFFFFFu) & 0xFFFFFFFFFFFFFFFFu) & 0xFFFFFFFFFFFFFFFFu) & 0xFFFFFFFFFFFFFFFFu] = 0;
-  base[0x410 + offset8] = 0;
+void initDriverRecord(int arg0) {
+    memset(&sLocalDrivers[arg0], 0, 0x5C);
+    sLocalDrivers[arg0].id = -1000;
+    ((void (*)(char *, int, const char *, ...))boundedSprintf)(
+        sLocalDrivers[arg0].name, 0x40, (const char *)sPlayerNameFormat, arg0 + 1);
+    sLocalDrivers[arg0].rating = 1000;
+    sLocalSlotFlags[arg0][0] = 0;
+    sLocalSlotData[arg0][0] = 0;
 }
 #pragma processor reset
 void fillVehicleSlotColor(const void *vehicleInfo, int slotIndex, void *slotRecord) {
