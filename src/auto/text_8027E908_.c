@@ -3483,7 +3483,7 @@ extern "C" void drawCareerIconRing(void *arg0) {
     extern void screenToCentered(float *, float *, int, int);
     extern double cos(double), sin(double), __fabs(double);
     extern float lbl_80564228, sCareerRingRadiusScale, sCareerRingStepAngleFour, sCareerRingStepAngleDefault;
-    extern float lbl_8056423C, lbl_80564240, lbl_805641FC;
+    extern float sCareerRingBaseAngle, lbl_80564240, lbl_805641FC;
     extern float s_floatEpsilon[];
     extern int sEmptyStarArt[], sFullStarArt[];
     float stepAngle, centerX, centerY, ringRadius, baseAngle, blendBase, fullFill, angle, iconX, iconY;
@@ -3499,7 +3499,7 @@ extern "C" void drawCareerIconRing(void *arg0) {
     ringRadius = sCareerRingRadiusScale * (float)*(int *)(p+12);
     if ((*(CareerRingList **)(p+0x60))->count() == 4) stepAngle = sCareerRingStepAngleFour;
     else stepAngle = sCareerRingStepAngleDefault;
-    baseAngle=lbl_8056423C; blendBase=lbl_80564240; fullFill=lbl_805641FC;
+    baseAngle=sCareerRingBaseAngle; blendBase=lbl_80564240; fullFill=lbl_805641FC;
     for (fillOffset=p, entry=0; entry<(*(CareerRingList **)(p+0x60))->count(); fillOffset+=4, entry++) {
         angle = baseAngle + stepAngle * ((float)entry - 0.5f * (float)((*(CareerRingList **)(p+0x60))->count()-1));
         iconX = centerX + ringRadius * (float)cos(angle);
