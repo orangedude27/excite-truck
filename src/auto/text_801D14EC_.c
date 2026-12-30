@@ -74,7 +74,7 @@ extern float engineCurveSampleStartSpeed;
  * (100000 = never, for the top gear). The downshift band
  * rec[i].downshiftLo..rec[i].downshiftHi is 85%/90% of the previous gear's upshift
  * point, clamped by the speed limit and the gear ratio. */
-void initCarEngineSound(CarEngineSoundState *gear, int carIndex)
+void initCarEngineSound(CarEngineSoundState *state, int carIndex)
 {
   float speedSquared; /* dead store (assigned only, never read): the match needs the assignment form */
   unsigned char *tuning = gCarTable[carIndex];
@@ -86,18 +86,18 @@ void initCarEngineSound(CarEngineSoundState *gear, int carIndex)
   float rpmBlend;
   float rpmHigh;
   do { rpmGain = *((float *) (tuning + 0x35c));
-  gear->mul = rpmGain;
+  state->mul = rpmGain;
   rpmHigh = *((float *) (tuning + 0x2544));
   rpmLow = *((float *) (tuning + 0x23e8));
   rpmBlend = *((float *) (tuning + 0x358)); } while (0);
-  gear->div = (.10472f * (rpmLow + (rpmBlend * (rpmHigh - rpmLow)))) / rpmGain;
+  state->div = (.10472f * (rpmLow + (rpmBlend * (rpmHigh - rpmLow)))) / rpmGain;
   speedLimit = curve[12];
-  memset(gear->rec, 0, 0x70);
-  gear->max = *((int *) (ratios + 0x34));
+  memset(state->rec, 0, 0x70);
+  state->max = *((int *) (ratios + 0x34));
   {
     /* Copy the per-gear ratios (0x38 in the tuning bundle, one float per gear). */
     unsigned char *src = ratios;
-    unsigned char *dst = (unsigned char *) gear;
+    unsigned char *dst = (unsigned char *) state;
     int i;
     for (i = 0; i < (*((int *) (ratios + 0x34))); i++)
     {
@@ -115,16 +115,16 @@ void initCarEngineSound(CarEngineSoundState *gear, int carIndex)
     float curveValue;
     float nextCurveValue;
     float excess;
-    CarSoundGear *rec = gear->rec;
-    unsigned char *prevRec = (unsigned char *) gear;
+    CarSoundGear *gearRec = state->rec;
+    unsigned char *prevRow = (unsigned char *) state;
     int gearCount;
     int gearIndex;
-    for (gearIndex = 0; (gearCount = gear->max) > gearIndex; rec++, prevRec += 16, gearIndex++)
+    for (gearIndex = 0; (gearCount = state->max) > gearIndex; gearRec++, prevRow += 16, gearIndex++)
     {
-      ratio = rec->ratio;
+      ratio = gearRec->ratio;
       if (gearIndex < (gearCount - 1))
       {
-        nextRatio = rec[1].ratio;
+        nextRatio = gearRec[1].ratio;
         for (speed = engineCurveSampleStartSpeed; speed < speedLimit; speed += 50.0f)
         {
           {
@@ -151,64 +151,64 @@ void initCarEngineSound(CarEngineSoundState *gear, int carIndex)
           }
           {
             float curOutput = ratio * (curveValue - (curve[7] * speed)); /* this gear's curve output */
-          if (nextSpeed > curve[11])
-            {
-              excess = nextSpeed - curve[8];
-              if (0.0f > excess)
+            if (nextSpeed > curve[11])
               {
-                excess = 0.0f;
-              }
-              nextCurveValue = curve[10];
-              {
-                float nextSpeed2 = nextSpeed * nextSpeed;
-                float above = (curve[3] + ((curve[2] * nextSpeed) + (curve[1] * nextSpeed2))) - (curve[9] * excess);
+                excess = nextSpeed - curve[8];
+                if (0.0f > excess)
                 {
-                    float chosen;
-                    if (nextCurveValue > above) {
-                        chosen = nextCurveValue;
-                    } else {
-                        chosen = above;
-                    }
-                    nextCurveValue = chosen;
+                  excess = 0.0f;
+                }
+                nextCurveValue = curve[10];
+                {
+                  float nextSpeed2 = nextSpeed * nextSpeed;
+                  float above = (curve[3] + ((curve[2] * nextSpeed) + (curve[1] * nextSpeed2))) - (curve[9] * excess);
+                  {
+                      float chosen;
+                      if (nextCurveValue > above) {
+                          chosen = nextCurveValue;
+                      } else {
+                          chosen = above;
+                      }
+                      nextCurveValue = chosen;
+                  }
                 }
               }
-            }
-            else
-            {
-              nextCurveValue = curve[6] + ((curve[5] * nextSpeed) + (curve[4] * ((0, nextSpeed * nextSpeed))));
-            }
-            if ((nextRatio * (nextCurveValue - (curve[7] * nextSpeed))) > curOutput)
-            {
-              break;
+              else
+              {
+                nextCurveValue = curve[6] + ((curve[5] * nextSpeed) + (curve[4] * ((0, nextSpeed * nextSpeed))));
+              }
+              if ((nextRatio * (nextCurveValue - (curve[7] * nextSpeed))) > curOutput)
+              {
+                break;
+              }
             }
           }
-        }
 
-        rec->upshiftSpeed = speed / ratio;
-      }
-      else
-      {
-        rec->upshiftSpeed = 100000.0f;
-      }
-      if ((gearIndex - 1) >= 0)
-      {
-        nextRatio = speedLimit / ratio;
-        ratio = *((float *) (prevRec + 0x20));
-        if (ratio > nextRatio)
+          gearRec->upshiftSpeed = speed / ratio;
+        }
+        else
         {
-          ratio = nextRatio;
+          gearRec->upshiftSpeed = 100000.0f;
         }
-        rec->downshiftLo = 0.85f * ratio;
-        rec->downshiftHi = 0.9f * ratio;
+        if ((gearIndex - 1) >= 0)
+        {
+          nextRatio = speedLimit / ratio;
+          ratio = *((float *) (prevRow + 0x20));
+          if (ratio > nextRatio)
+          {
+            ratio = nextRatio;
+          }
+          gearRec->downshiftLo = 0.85f * ratio;
+          gearRec->downshiftHi = 0.9f * ratio;
+        }
+        else
+        {
+          gearRec->downshiftLo = 0.0f;
+          gearRec->downshiftHi = 0.0f;
+        }
       }
-      else
-      {
-        rec->downshiftLo = 0.0f;
-        rec->downshiftHi = 0.0f;
-      }
-    }
 
-  }
+    }
 }
 
 #pragma dont_inline on
