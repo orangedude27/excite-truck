@@ -5787,7 +5787,12 @@ extern s32 lbl_802F3238[];
  * `slotA` in place, an even index writes the scaled value to `slotB`.  When the
  * object's mode word (+4) is 0 the per-instance table is not used at all: the two
  * 8-entry crossfade ramps (tab1/tab0) are multiplied into the pair instead and both
- * slots are written.  The mixer loops call this for every slot pair of a row block. */
+ * slots are written.  The mixer loops call this for every slot pair of a row block.
+ *
+ * The four ramps are duplicated here as function-local constants, in the same order as
+ * the shared table lbl_802F3238 (see RampTables) that the byte-identical copies of this
+ * routine in the sibling overlays read: reading the shared table from this unit changes
+ * the emitted relocations and loses the match. */
 extern "C" void applyRampScalePair(void *state, s16 rampSet, s16 index, void *slotAPtr, void *slotBPtr) {
     /* Crossfade ramps used when the object's mode word is 0: `index` selects the factor
      * that fades slot A out (tab1, 1.0 -> 0) and slot B in (tab0, 0 -> 1.0). */
