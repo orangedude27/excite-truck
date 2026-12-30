@@ -54,7 +54,7 @@ void initCarEngineSound();
 
 extern void *memset(void *, int, unsigned long);
 extern unsigned char *carEntryArray;
-extern float lbl_80562A50, lbl_80562A54, lbl_80562A5C, lbl_80562A60, lbl_80562A64, lbl_80562A68;
+extern float lbl_80562A50, engineCurveSampleStartSpeed, lbl_80562A5C, lbl_80562A60, lbl_80562A64, lbl_80562A68;
 #pragma push
 #pragma processor 750
 #pragma scheduling invalid_target
@@ -122,7 +122,7 @@ void initCarEngineSound(Obj801D *gear, int carIndex)
       if (gearIndex < (gearCount - 1))
       {
         nextRatio = rec[1].a;
-        for (speed = lbl_80562A54; speed < limit; speed += 50.0f)
+        for (speed = engineCurveSampleStartSpeed; speed < limit; speed += 50.0f)
         {
           {
             float rpm = speed / ratio;
