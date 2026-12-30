@@ -5770,7 +5770,17 @@ extern "C" void fn_800BC538(u8 *arg0, u8 *arg1, u8 *arg2, s32 arg3, u8 *arg4, s1
 
 
 extern s32 lbl_802F3238[];
-extern "C" void applyRampScalePair(void *arg0, s16 arg1, s16 arg2, void *arg3, void *arg4) {
+/* Apply one ramp step to a pair of 12.20 fixed-point mixer slots.
+ *
+ * The object at `state` carries a 33-entry per-instance ramp table (+0xA6E) filled on
+ * first use from one of two shared constant ramps: `rampSet` 1 selects the steep one
+ * (halving every two entries), any other value the shallow one (halving every four).
+ * `index` selects the factor: an odd index keeps `slotB` equal to `slotA` and scales
+ * `slotA` in place, an even index writes the scaled value to `slotB`.  When the
+ * object's mode word (+4) is 0 the per-instance table is not used at all: the two
+ * 8-entry crossfade ramps (tab1/tab0) are multiplied into the pair instead and both
+ * slots are written.  The mixer loops call this for every slot pair of a row block. */
+extern "C" void applyRampScalePair(void *state, s16 rampSet, s16 index, void *slotAPtr, void *slotBPtr) {
     static const s32 tab0[8] = {
         0x00000000, 0x00036195, 0x0005DB3D, 0x00080000,
         0x000A24C2, 0x000C9E6A, 0x00100000, 0x00100000,
@@ -5804,20 +5814,20 @@ extern "C" void applyRampScalePair(void *arg0, s16 arg1, s16 arg2, void *arg3, v
         0x00100000, 0x00100000, 0x000016A0, 0x000016A0,
         0x00100000,
     };
-    Fn800BD710Obj *obj = (Fn800BD710Obj *)arg0;
-    s32 *out0 = (s32 *)arg3;
-    s32 *out1 = (s32 *)arg4;
+    Fn800BD710Obj *obj = (Fn800BD710Obj *)state;
+    s32 *slotA = (s32 *)slotAPtr;
+    s32 *slotB = (s32 *)slotBPtr;
     if (obj->mode == 0) {
-        s32 v = *out0;
-        s32 a = tab1[arg2];
-        s32 b = tab0[arg2];
-        *out1 = fn_800C0E7C_fxmul(v, a);
-        *out0 = fn_800C0E7C_fxmul(*out0, b);
+        s32 v = *slotA;
+        s32 a = tab1[index];
+        s32 b = tab0[index];
+        *slotB = fn_800C0E7C_fxmul(v, a);
+        *slotA = fn_800C0E7C_fxmul(*slotA, b);
         return;
     }
     if (obj->inited == 0) {
         obj->inited = 1;
-        if (arg1 == 1) {
+        if (rampSet == 1) {
             for (s32 i = 0; i < 33; i++) {
                 obj->tab[i] = (s16)tab3[i];
             }
@@ -5827,13 +5837,13 @@ extern "C" void applyRampScalePair(void *arg0, s16 arg1, s16 arg2, void *arg3, v
             }
         }
     }
-    if ((arg2 & 1) == 1) {
-        s32 v = obj->tab[(s16)(arg2 + 1)];
-        *out1 = *out0;
-        *out0 = fn_800C0E7C_fxmul(*out0, v);
+    if ((index & 1) == 1) {
+        s32 v = obj->tab[(s16)(index + 1)];
+        *slotB = *slotA;
+        *slotA = fn_800C0E7C_fxmul(*slotA, v);
         return;
     }
-    *out1 = fn_800C0E7C_fxmul(*out0, obj->tab[arg2]);
+    *slotB = fn_800C0E7C_fxmul(*slotA, obj->tab[index]);
 }
 
 extern "C" s16 fn_800BDD7C(s32, s32, s32 *);
