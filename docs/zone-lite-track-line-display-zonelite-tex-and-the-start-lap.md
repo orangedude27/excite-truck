@@ -14,9 +14,16 @@ Zone-Lite is the track-crossing line display used by the 0x1803xx scene family (
 - records the active flag in `gZoneLiteActive`;
 - gets the track crossing point and plane normal from `findDecalTrackCrossing`, and derives the side normal by rotating the plane normal 90 degrees ((x,y) -> (y,-x));
 - creates up to four MR models from a fixed name table at `sZoneLiteTextureName` (.data 0x8031B168): the texture name is **"zonelite.tex"** and the four model slots are **start.mod, lap2.mod, lap3.mod, finish.mod** (each slot is a {name, model} pair in `gZoneLiteModelSlots`);
-- builds the display orientation via `fn_802A9090` (see below), clears the force-slot flag and registers the texture.
+- builds the display orientation via `fn_802A9090` (see below), clears the force-slot flag and registers the texture;
+- finishes by calling [resetZoneLiteDisplay](../src/auto/text_802A8F94_.c "[[resetZoneLiteDisplay]]").
+
+The constructor `fn_802A95B4` (`src/auto/text_802A95B4_.c`) points `gZoneLiteDisplay`'s slot table (+0x48) at the name table (+0x10) and registers a `destroyModelRefObject` finalizer for each of the four slots.
 
 [destroyZoneLiteDisplay](../src/auto/text_802A8F94_.c "[[destroyZoneLiteDisplay]]") (called from `releaseDecalDisplay`) releases the four model slots (setting them to -1) and releases the texture, marking its id as unloaded (-2).
+
+## Display object
+
+`gZoneLiteDisplay` (.data 0x804BD6F8) holds the projected endpoints at +0x00 (start) and +0x0C (end), the model-slot table at +0x48, and the orientation matrix at +0x68.
 
 ## Orientation
 
@@ -34,4 +41,6 @@ Zone-Lite is the track-crossing line display used by the 0x1803xx scene family (
 - the chosen slot is the current "kind" index (`displayKind`, from `getGameStateSub` state), forced to slot 3 (finish) when `gZoneLiteForceSlot` is set (by gate objects via [setZoneLiteForceSlot](../src/auto/text_802A8F94_.c "[[setZoneLiteForceSlot]]")) or kind >= limit;
 - the chosen slot's model gets `MRModel_SetInstanceTransform` from the static transform `s_zoneLiteTransform`.
 
-[resetZoneLiteDisplay](../src/auto/text_802A8F94_.c "[[resetZoneLiteDisplay]]") clears both per-player state records to {carKind, displayKind, lastValue} = -1 and timeLeft = 0.0.
+## Reset
+
+[resetZoneLiteDisplay](../src/auto/text_802A8F94_.c "[[resetZoneLiteDisplay]]") clears the separate `.data` array `gZoneLitePlayerState[2]` (0x804BD790): both players' {carKind, displayKind, lastValue} to -1 and `timeLeft` to 0.0. No other C code references that array; the per-frame logic above uses `s_zoneLiteState` instead.

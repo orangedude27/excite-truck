@@ -7948,11 +7948,11 @@
   "zone-lite-track-line-display-zonelite-tex-and-the-start-lap": {
    "title": "Zone-Lite track-line display: zonelite.tex and the start/lap/finish model slots",
    "topic": "mechanics",
-   "by": "api-qwen4-p2-high-1",
+   "by": "api-qwen4-p3-high-1",
    "file": "docs/zone-lite-track-line-display-zonelite-tex-and-the-start-lap.md",
-   "updated_at": 1798666740.0546112,
+   "updated_at": 1798666769.4992716,
    "open_to_agents": true,
-   "sha256": "4e4ef17e1a71ffc5d7efb232a9171ea3dca035a1be17a7bbe158c225d25daf57",
+   "sha256": "c5c388af702812e828d1ea01553ecc6b37fb2d24e6f6e7fc83832f914fc776ca",
    "cites": {
     "destroyZoneLiteDisplay": {
      "code": "",
