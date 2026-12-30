@@ -1357,14 +1357,12 @@ static inline int BonusListenerList_Find(void *obj) {
 }
 
 static inline void BonusListenerList_RemoveAt(int index) {
-    int last;
-    int c;
     UnkFD34 *l;
+    int last;
     if (index < 0) return;
     l = (UnkFD34 *)bonusListenerList;
-    c = ((volatile UnkFD34 *)l)->count;
-    if (index >= c) return;
-    last = c - 1;
+    if (index >= l->count) return;
+    last = l->count - 1;
     if (index != last) {
         void **items = (void **)((UnkFD34 *)bonusListenerList)[0].items;
         items[index] = items[last];
