@@ -417,8 +417,6 @@ int constructNewArray(int, int, int, int);
     }
 }
 
-/* Initializes each element in the gCarStateRecords object table by calling
- * resetCarEngineSoundState on every entry (0x9C bytes each) up to activeCarCount. */
 /* Reset every car's engine-sound state: call resetCarEngineSoundState on each 0x9C-byte gCarStateRecords entry up to activeCarCount. */ void resetAllCarEngineSounds(void) {
     int offset = 0;
     int index = 0;
