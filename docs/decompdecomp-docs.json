@@ -2106,6 +2106,97 @@
     }
    }
   },
+  "driver-and-vehicle-tables-the-driver-vehicle-subsystem-in-ma": {
+   "title": "Driver and vehicle tables: the driver/vehicle subsystem in main/auto/text_80016354_",
+   "topic": "mechanics",
+   "by": "api-qwen4-p3-high-1",
+   "file": "docs/driver-and-vehicle-tables-the-driver-vehicle-subsystem-in-ma.md",
+   "updated_at": 1798623326.9572282,
+   "open_to_agents": true,
+   "sha256": "8a840bf554b862063deae96729011d72973a2e892d2d6e8bc7edf35bf1376340",
+   "cites": {
+    "applyDriverSelection": {
+     "code": "",
+     "matched": true
+    },
+    "buildDriverVehicleTables": {
+     "code": "",
+     "matched": true
+    },
+    "checkDuplicateNumbers": {
+     "code": "",
+     "matched": true
+    },
+    "fillVehicleSlotColor": {
+     "code": "",
+     "matched": true
+    },
+    "findCarDefById": {
+     "code": "",
+     "matched": true
+    },
+    "getDriverVehicleTuning": {
+     "code": "",
+     "matched": true
+    },
+    "getVehicleByIndex": {
+     "code": "",
+     "matched": true
+    },
+    "getVehicleByNumber": {
+     "code": "",
+     "matched": true
+    },
+    "getVehicleSlotRecord": {
+     "code": "",
+     "matched": true
+    },
+    "initDriverRecord": {
+     "code": "",
+     "matched": true
+    },
+    "initDriverVehicleData": {
+     "code": "",
+     "matched": true
+    },
+    "parseColorString": {
+     "code": "",
+     "matched": true
+    },
+    "refreshVehicleSlotColors": {
+     "code": "",
+     "matched": true
+    },
+    "registerDriverFromNode": {
+     "code": "",
+     "matched": true
+    },
+    "registerVehicleFromNode": {
+     "code": "",
+     "matched": false
+    },
+    "setDriverAlternateVehicle": {
+     "code": "",
+     "matched": true
+    },
+    "setDriverVehicleOverride": {
+     "code": "",
+     "matched": true
+    },
+    "setIdentSlotName": {
+     "code": "",
+     "matched": true
+    },
+    "setupPlayerDriver": {
+     "code": "",
+     "matched": true
+    },
+    "shutdownDriverVehicleTables": {
+     "code": "",
+     "matched": true
+    }
+   }
+  },
   "dvd-drive-error-handling-the-errorinfo-ring-di-status-dispat": {
    "title": "DVD drive error handling: the __ErrorInfo ring, DI status dispatch and the retry/motor/cover paths",
    "topic": "mechanics",
