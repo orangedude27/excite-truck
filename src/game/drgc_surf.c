@@ -569,7 +569,6 @@ void drDrawSurfLayout22(void *surf) {
 }
 #pragma push
 #pragma processor 750
-#pragma scheduling gekko
 /* Layout-25 drawer: displace each 0x18-byte vertex along two cpuLightParams
  * directions, then add two y-only gSurfAngleTable displacements (s16 weights). */
 void drDrawSurfLayout25(struct SurfDraw *surface) {
