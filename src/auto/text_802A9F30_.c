@@ -522,7 +522,6 @@ extern "C" void DrawList_RestoreNormalMode(void);
 extern "C" int gAirStreamTextureId, lbl_8055CC70, lbl_8055CC74, lbl_8055CC78;
 extern "C" float sTrailAlphaScale;
 extern "C" void drawAirStreamTrail(int arg0, int arg1, int arg2) {
-    f32 __repair_pin_1 = 255.0f; f32 __repair_pin_0 = 0.125f;
     struct LocalHelper {
         static inline int roundInt(float x) {
             return (int)(x < 0.0f ? x - 0.5f : 0.5f + x);
@@ -532,12 +531,12 @@ extern "C" void drawAirStreamTrail(int arg0, int arg1, int arg2) {
         }
     };
     float *arg;
-    volatile float sp10, spC, sp8;
+    float pos[3];
+    float baseV;
     int i;
     DrawList_ResetAndBeginMode2(gAirStreamTextureId);
     GetPlayerCarIndex(-1);
     if (*(float *)((char *)arg1 + 0xCC) > 0.01f) {
-        float baseV;
         beginDrawListPass(0x10);
         baseV = *(float *)((char *)arg1 + 0xC0);
         arg = (float *)arg1;
@@ -547,24 +546,20 @@ extern "C" void drawAirStreamTrail(int arg0, int arg1, int arg2) {
             int alpha;
             unsigned char r, g, b;
             unsigned int color;
-            float px = arg[0];
-            float pz = arg[2];
-            float py = arg[1];
-            sp8 = px;
-            spC = py;
-            sp10 = pz;
+            pos[0] = arg[0];
+            pos[1] = arg[1];
+            pos[2] = arg[2];
             if (i > 1) {
                 n = (0x10 - (i + 1)) / 2;
             }
-    unsigned int lo, hi;
             r = lbl_8055CC70;
+            t = (float)n / 8.0f;
             g = lbl_8055CC78;
             b = lbl_8055CC74;
-            t = (float)n * (__repair_pin_0 = 0.125f);
-            falpha = sTrailAlphaScale * (t * ((__repair_pin_1 = 255.0f) * (*(float *)((char *)arg1 + 0xCC) * *(float *)((char *)arg1 + 0xD0))));
+            falpha = sTrailAlphaScale * (t * (255.0f * (*(float *)((char *)arg1 + 0xCC) * *(float *)((char *)arg1 + 0xD0))));
             alpha = LocalHelper::roundInt(falpha);
             color = LocalHelper::packColor(alpha, r, g, b);
-            updateDrawListActiveFlag(color, 1, sp8, spC, sp10, (i % 2) ? 0.0f : 1.0f, baseV - t);
+            updateDrawListActiveFlag(color, 1, pos[0], pos[1], pos[2], (i % 2) ? 0.0f : 1.0f, baseV - t);
         }
         DrawList_endMeshPass();
     }
@@ -581,7 +576,6 @@ extern __declspec(section ".sdata2") const double lbl_80564A40;
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
-#pragma scheduling invalid_target
 void drawEntryPuffs(int arg0, int arg1, int arg2)
 {
   extern void DrawList_ResetAndBeginMode2(int);
