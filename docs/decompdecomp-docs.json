@@ -961,11 +961,11 @@
   "car-engine-sound-the-per-car-curve-table-and-gear-selection": {
    "title": "Car engine sound: the per-car curve table and gear selection",
    "topic": "mechanics",
-   "by": "api-qwen4-p1-high-2",
+   "by": "api-deepseek-v4.1-flash-1017-6",
    "file": "docs/car-engine-sound-the-per-car-curve-table-and-gear-selection.md",
-   "updated_at": 1798649294.0005891,
+   "updated_at": 1798649933.6881924,
    "open_to_agents": true,
-   "sha256": "10209ee15b982a00470d135f34718b72f32143aac332b41b79ffd97fde1c4f29",
+   "sha256": "49324dab1b02f96d3ab1dae57a29832f3eb8cc703c6e04e4ee03aaceb4273c7d",
    "cites": {
     "allocateCarEntryArray": {
      "code": "",
