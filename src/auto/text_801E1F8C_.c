@@ -382,12 +382,11 @@ extern "C" void collideActiveObjectGroups(void **groups, s32 groupCount) {
 }
 #pragma pop
 extern double __fabs(double);
-#pragma scheduling invalid_target
 #pragma push
 #pragma cplusplus on
 #pragma processor 750
 #pragma use_lmw_stmw off
-#pragma auto_inline off
+#pragma dont_inline on
 extern "C" s32 raycastCollisionWorld(f32 *arg0, f32 *arg1, f32 *arg2, s32 arg3, s32 *arg4, void **arg5, void **arg6, s32 arg7, s32 (*arg_sp8)(s32)) {
     class Item {
       public:
