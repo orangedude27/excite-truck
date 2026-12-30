@@ -856,14 +856,19 @@ static u8 sLocalSlotFlags[4][8];
 static u8 sLocalSlotData[4][0x68];
 #pragma push
 #pragma use_lmw_stmw off
-void initDriverRecord(int arg0) {
-    memset(&sLocalDriverPool.d[arg0], 0, 0x5C);
-    sLocalDriverPool.d[arg0].id = -1000;
+/* (Re)initialize base-driver slot `driverIndex` (0..3): zero its 0x5C-byte record,
+ * mark it unassigned with the sentinel id -1000, give it the default name
+ * "Player-<n>" (1-based), set the default rating 1000, and clear the slot's
+ * lookup flag and data bytes. Called by initDriverVehicleData and by the
+ * resetPlayerDriver thunk (resetDriverSlot) whenever the base table is reset. */
+void initDriverRecord(int driverIndex) {
+    memset(&sLocalDriverPool.d[driverIndex], 0, 0x5C);
+    sLocalDriverPool.d[driverIndex].id = -1000;
     ((void (*)(char *, int, const char *, ...))boundedSprintf)(
-        sLocalDriverPool.d[arg0].name, 0x40, (const char *)sPlayerNameFormat, arg0 + 1);
-    sLocalDriverPool.d[arg0].rating = 1000;
-    sLocalSlotFlags[arg0][0] = 0;
-    sLocalSlotData[arg0][0] = 0;
+        sLocalDriverPool.d[driverIndex].name, 0x40, (const char *)sPlayerNameFormat, driverIndex + 1);
+    sLocalDriverPool.d[driverIndex].rating = 1000;
+    sLocalSlotFlags[driverIndex][0] = 0;
+    sLocalSlotData[driverIndex][0] = 0;
 }
 #pragma pop
 void fillVehicleSlotColor(const void *vehicleInfo, int slotIndex, void *slotRecord) {
