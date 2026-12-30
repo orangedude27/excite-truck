@@ -324,9 +324,10 @@ void fn_802A9428(void)
 }
 #pragma push
 #pragma opt_propagation off
-/* Reset the per-player ZoneLite display state: for both player slots clear
- * carKind/displayKind/lastValue to -1 and timeLeft to 0.0f. Called at the
- * end of initZoneLiteDisplay, after the display models are created. */
+/* Clear gZoneLitePlayerState (the .data pair at 0x804BD790; not the per-frame
+ * s_zoneLiteState used by fn_802A9428): for both player slots set
+ * carKind/displayKind/lastValue to -1 and timeLeft to 0.0f. Called at the end
+ * of initZoneLiteDisplay, after the display models are created. */
 void resetZoneLiteDisplay(void) {
     int player;
     for (player = 0; player < 2; player++) {
