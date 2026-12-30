@@ -790,10 +790,8 @@ extern char lbl_802FD040[];
 #pragma push
 #pragma use_lmw_stmw off
 #pragma scheduling on
-/* Report every pair of drivers, and every pair of vehicles, that were given the
- * same number: both lists are walked as an O(n^2) triangle and each clash is
- * printed to the debug console with the two names and the number. */
-/* Print a debug message for every pair of drivers, and every pair of vehicles, that share the same number (O(n^2) scan of both lists). */ void checkDuplicateNumbers(void) {
+/* Print a debug message for every pair of drivers, and every pair of vehicles, that share the same number (O(n^2) scan of both lists). */
+void checkDuplicateNumbers(void) {
     {
         register int nextOffset;
         register int offset;
