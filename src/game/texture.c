@@ -534,42 +534,48 @@ extern void releaseResource(void *);
 extern void releaseTextureSlotResource(int);
 extern void releaseCachedTextureRef(int);
 extern char sGxForgetTextureRefcountMsg[];
-#pragma opt_strength_reduction off
-void releaseTextureRef(int arg0)
-{
-  int *entry;
-  int offset;
-  char *base;
-  if (arg0 == (-1))
+  #pragma opt_strength_reduction off
+  /* Release one reference to a texture slot: panic if the slot is in range but not
+   * loaded, delegate cached slots to releaseCachedTextureRef, otherwise drop the
+   * ref count and on the last reference free its resource (+0x2C) and GPU texture
+   * object (+0x28). */
+  void releaseTextureRef(int textureSlot)
   {
-    return;
-  }
-  if ((arg0 >= 0) && (arg0 < 0x200))
-  {
-    offset = arg0 * 0x4C;
-    base = (char *) gTextureSlotTable;
-    entry = (int *) (base + offset);
-    if (entry[0] <= 0)
+    int *textureEntry;
+    int slotOffset;
+    char *slotBase;
+    if (textureSlot == (-1))
     {
-      Abend_Panic(sGxForgetTextureRefcountMsg, (base + offset) + 4, entry[0]);
+      return;
+    }
+    if ((textureSlot >= 0) && (textureSlot < 0x200))
+    {
+      slotOffset = textureSlot * 0x4C;
+      slotBase = (char *) gTextureSlotTable;
+      textureEntry = (int *) (slotBase + slotOffset);
+      if (textureEntry[0] <= 0)
+      {
+        /* In-range slot with a non-positive ref count: panic with its name. */
+        Abend_Panic(sGxForgetTextureRefcountMsg, (slotBase + slotOffset) + 4, textureEntry[0]);
+      }
+    }
+    slotOffset = textureSlot * 0x4C;
+    textureEntry = (int *) (((char *) gTextureSlotTable) + slotOffset);
+    if ((*((unsigned char *) (((char *) textureEntry) + 0x30))) != 0)
+    {
+      /* Cached slot: releaseCachedTextureRef drops the count and frees the GPU object. */
+      releaseCachedTextureRef(textureSlot);
+      return;
+    }
+    textureEntry[0]--;
+    if ((textureEntry[0] == 0) && (textureEntry[0x2C / 4] != 0))
+    {
+      releaseTextureSlotResource(textureSlot);
+      releaseResource((void *) textureEntry[0x2C / 4]);
+      textureEntry[0x2C / 4] = 0;
+      ((void (*)(int)) drFreeTexture)(textureEntry[0x28 / 4]);
     }
   }
-  offset = arg0 * 0x4C;
-  entry = (int *) (((char *) gTextureSlotTable) + offset);
-  if ((*((unsigned char *) (((char *) entry) + 0x30))) != 0)
-  {
-    releaseCachedTextureRef(arg0);
-    return;
-  }
-  entry[0]--;
-  if ((entry[0] == 0) && (entry[0x2C / 4] != 0))
-  {
-    releaseTextureSlotResource(arg0);
-    releaseResource((void *) entry[0x2C / 4]);
-    entry[0x2C / 4] = 0;
-    ((void (*)(int)) drFreeTexture)(entry[0x28 / 4]);
-  }
-}
 /* Release one reference to a cached texture slot: drop its ref count and, on
  * the last reference, clear its resource handle (+0x2C) and free its GPU
  * texture object (+0x28). */
