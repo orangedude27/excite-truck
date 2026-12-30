@@ -106,7 +106,10 @@ struct Fn800BC538Obj {
     s16 longThr[22];
     s16 shortThr[12];
 };
-struct Fn800BD710Obj {
+/* The slice of a mixer/slot object that applyRampScalePair touches: the mode word at
+ * +4, the "ramp table built" flag at +0x9E8 and the 33-entry per-instance ramp table
+ * at +0xA6E. */
+struct RampScaleState {
     u8 pad0[4];
     s32 mode;
     u8 pad8[0x9E8 - 8];
@@ -114,6 +117,7 @@ struct Fn800BD710Obj {
     u8 pad9EC[0xA6E - 0x9EC];
     s16 tab[33];
 };
+typedef struct RampScaleState Fn800BD710Obj; /* previous generated name */
 extern "C" s32 VFiPFDIR_CheckEntry(u8 *, u8 *, s32, s32, u32, s32, s32 *, s32);
 extern "C" s32 VFiPFENT_LoadLFNEntryFieldsFromBuf(void *, void *);
 extern "C" s32 VFiPFFAT_FormatShortNameField(void *, void *, s32);
