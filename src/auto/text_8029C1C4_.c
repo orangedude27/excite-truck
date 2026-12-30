@@ -787,9 +787,6 @@ void fn_8029CD48(void *object) {
         }
     }
 }
-#pragma push
-#pragma processor 750
-#pragma scheduling invalid_target
 void *initWaterPool(void *arg0, void *arg1, float *arg2, int arg3) {
 #pragma opt_common_subs off
 #pragma use_lmw_stmw off
