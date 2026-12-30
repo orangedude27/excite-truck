@@ -1985,6 +1985,9 @@ typedef struct {
 } GXState802D0EEC;
 
 void gxSyncRenderState(void) {
+    unsigned char __repair_narrow_0;
+    unsigned char __repair_narrow_1;
+    unsigned char __repair_narrow_2;
     extern unsigned int lbl_8055FD74;
     extern unsigned int gTevColor2;
     extern unsigned char gGxIntParamsPending;
@@ -2015,8 +2018,6 @@ void gxSyncRenderState(void) {
     volatile unsigned char lightColor[4];
     unsigned int diff;
     register GXState802D0EEC *s = (GXState802D0EEC *)lbl_804C5650;
-    FogRec802D0EEC *fog;
-    LightRec802D0EEC *light;
     unsigned char *pB0;
     int lo, hi;
     int fogType;
@@ -2092,20 +2093,19 @@ void gxSyncRenderState(void) {
         packed = ((unsigned int (*)(unsigned int))gxArgbToRgba)(gGxIntParams[1]);
         tevColor[3] = packed;
         tevColor[0] = packed >> 24;
-        tevColor[1] = packed >> 16;
         tevColor[2] = packed >> 8;
+        tevColor[1] = packed >> 16;
         ((void (*)(int, void *))GXSetTevColor)(3, (void *)tevColor);
         gGxIntParamsPending = 0;
     }
 
-    fog = &s->fog;
-    if (fog->enabled != 0) {
+    if (s->fog.enabled != 0) {
         fogType = 0;
-        fog->enabled = 0;
-        fogColor[0] = fog->c1;
-        fogColor[1] = fog->c2;
-        fogColor[2] = fog->c3;
-        fogColor[3] = fog->c4;
+        s->fog.enabled = 0;
+        fogColor[2] = s->fog.c3;
+        fogColor[0] = s->fog.c1;
+        fogColor[1] = s->fog.c2;
+        fogColor[3] = s->fog.c4;
         if (s->raw[0x4160] != 0)
             fogType = 2;
         ((void (*)(int, unsigned char *, void *, float, float, float, float))GXSetFog)(
@@ -2113,45 +2113,47 @@ void gxSyncRenderState(void) {
             s->fog.p2, s->fog.p3);
     }
 
-    light = &s->light;
-    if (light->enabled != 0) {
-        light->enabled = 0;
+    if (s->light.enabled != 0) {
+        s->light.enabled = 0;
         packed = gxPackRGBA(0xFF, 0xFF, 0xFF, 0xFF);
         whiteColor[3] = packed;
         whiteColor[0] = packed >> 24;
-        whiteColor[1] = packed >> 16;
         whiteColor[2] = packed >> 8;
+        whiteColor[1] = packed >> 16;
         packed = gxPackRGBA(0, 0, 0, 0xFF);
-        lightPos[0] = light->p0 * lbl_80564FC4;
-        lightPos[1] = light->p1 * lbl_80564FC4;
-        lightPos[2] = light->p2 * lbl_80564FC4;
+        lightPos[0] = s->light.p0 * lbl_80564FC4;
+        lightPos[2] = s->light.p2 * lbl_80564FC4;
+        lightPos[1] = s->light.p1 * lbl_80564FC4;
         blackColor[0] = packed >> 24;
         blackColor[3] = packed;
-        blackColor[1] = packed >> 16;
         blackColor[2] = packed >> 8;
-        GXInitLightPos(light->obj, lightPos[0], lightPos[1], -lightPos[2]);
-        scale = light->scale;
-        lightColor[3] = light->c3;
-        lightColor[0] = (unsigned char)(int)(scale * (float)light->c0);
-        lightColor[1] = (unsigned char)(int)(scale * (float)light->c1);
-        lightColor[2] = (unsigned char)(int)(scale * (float)light->c2);
+        blackColor[1] = packed >> 16;
+        GXInitLightPos(s->light.obj, lightPos[0], lightPos[1], -lightPos[2]);
+        scale = s->light.scale;
+        __repair_narrow_0 = (unsigned char) (int)(scale * (float)s->light.c0);
+        __repair_narrow_1 = (unsigned char) (int)(scale * (float)s->light.c1);
+        __repair_narrow_2 = (unsigned char) (int)(scale * (float)s->light.c2);
+        lightColor[3] = s->light.c3;
+        lightColor[0] = __repair_narrow_0;
+        lightColor[1] = __repair_narrow_1;
+        lightColor[2] = __repair_narrow_2;
         lightColorWord = *(int *)lightColor;
-        GXInitLightColor(light->obj, (unsigned char *)&lightColorWord);
+        GXInitLightColor(s->light.obj, (unsigned char *)&lightColorWord);
         ((void (*)(void *, float, float, int))GXInitLightDistAttn_Internal)(
-            light->obj, lbl_80564F8C, lbl_80564F8C, 0);
-        GXLoadLightObjImm(light->obj, 1);
+            s->light.obj, lbl_80564F8C, lbl_80564F8C, 0);
+        GXLoadLightObjImm(s->light.obj, 1);
         matColor0 = *(int *)whiteColor;
         GXSetChanMatColor_Internal(0, &matColor0);
-        packed = gxPackRGBA(0, 0, 0, light->c8);
+        packed = gxPackRGBA(0, 0, 0, s->light.c8);
         matColor2[3] = packed;
         matColor2[0] = packed >> 24;
-        matColor2[1] = packed >> 16;
         matColor2[2] = packed >> 8;
+        matColor2[1] = packed >> 16;
         GXSetChanMatColor_Internal(2, (void *)matColor2);
-        ambColor0[0] = light->c4;
-        ambColor0[1] = light->c5;
-        ambColor0[2] = light->c6;
-        ambColor0[3] = light->c7;
+        ambColor0[0] = s->light.c4;
+        ambColor0[1] = s->light.c5;
+        ambColor0[2] = s->light.c6;
+        ambColor0[3] = s->light.c7;
         GXSetChanAmbColor_Internal(0, (void *)ambColor0);
         ambient2Color = *(int *)blackColor;
         GXSetChanAmbColor_Internal(2, &ambient2Color);
@@ -2159,9 +2161,9 @@ void gxSyncRenderState(void) {
 
     if ((unsigned int)(unsigned char)gLightingEnabled != (unsigned int)lbl_8055FD85 ||
         lbl_8055FD84 != 0) {
+        lbl_8055FD84 = 0;
         pB0 = s->raw + 0xB0;
         lbl_8055FD85 = gLightingEnabled;
-        lbl_8055FD84 = 0;
         if (*(int *)(pB0 + 4) == 0)
             *pB0 = 1;
         GXSetNumChans(1);
@@ -2290,12 +2292,14 @@ typedef struct SceneLight_802D18E8 {
 } SceneLight_802D18E8;
 /* The fallback light used when the scene table is empty: colour first, then the
  * position and the strength the colour is scaled by. */
+#ifndef GX_BSS_STRUCTS_DEFINED
 typedef struct DefaultLight_802D18E8 {
     /* 0x00 */ unsigned char c[4];
     /* 0x04 */ unsigned char pad[8];
     /* 0x0C */ float pos[3];
     /* 0x18 */ float strength;
 } DefaultLight_802D18E8;
+#endif
 extern int gSceneLightCount;   /* scene light table: entries in it */
 extern int gLightObjCount;   /* light objects loaded into GX light channels */
 extern float lbl_80564FD4; /* 64.0f: cone scale of the fallback light */
@@ -2313,6 +2317,7 @@ static unsigned char sBssGap_B0_802CF850[0x4110 - 0xB0]; /* 0xB0..0x4110 */
 static void *sXfbBlock_802CF850[5];              /* 0x4110..0x4124: gXfbBlock */
 static unsigned char sBssGap_4124_802CF850[4];   /* 0x4124..0x4128 */
 /* Full-screen clear state (gGxParams). */
+#ifndef GX_BSS_STRUCTS_DEFINED
 typedef struct ClearState_802D2218 {
     /* 0x00 */ unsigned char dirty;
     /* 0x01 */ unsigned char pad01[0x23];
@@ -2323,6 +2328,7 @@ typedef struct ClearState_802D2218 {
     /* 0x2E */ unsigned char color[4];
     /* 0x32 */ unsigned char pad32[6];
 } ClearState_802D2218;
+#endif
 static ClearState_802D2218 sClearState_802D2218;  /* gGxParams */
 static unsigned char sFogState_802D2218[0x20];    /* gGxFogState */
 static DefaultLight_802D18E8 sDefaultLight_802D18E8; /* gPendingTevState */
@@ -3208,7 +3214,9 @@ void gxApplyRequestedBlendMode(void) {
         unsigned int lowMapped;
         int high;
         int low;
-        high = gRequestedBlendMode >> 8;
+        int temp;
+        temp = gRequestedBlendMode >> 8;
+        high = temp;
         low = gRequestedBlendMode & 0xFF;
         lowMapped = gxRemapBlendFactor(low);
         GXSetBlendMode(1, gxRemapBlendFactor(high), lowMapped, 5);
@@ -3613,7 +3621,7 @@ extern void GXLoadTexMtxImm(void *, unsigned int, unsigned char);
 }
 
 #pragma push
-#pragma scheduling on
+#pragma scheduling 603
 void reinitGXVertexState(void) {
     unsigned int id;
 
