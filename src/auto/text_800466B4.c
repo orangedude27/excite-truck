@@ -108,25 +108,25 @@ extern f32 lbl_80560C20;
 
 void select_1obj_continue_head(void *arg0, void *arg1)
 {
-  u8 *input = ((u8 *) arg1) + 0x20;
-  u8 *output = ((u8 *) arg0) + 0xEC;
+  DPDObject *input = &((WPADStatus *)arg1)->obj[3];
+  KPADObject *output = &((KPADInsideStatus *)arg0)->kobj_sample[3];
   do
   {
-    if ((*((u16 *) (input + 4))) != 0)
+    if (input->size != 0)
     {
-      *((f32 *) (output + 0)) = (0.001953125f * ((f32) (*((s16 *) (input + 0))))) - 0.9990234375f;
-      *((f32 *) (output + 4)) = (0.001953125f * ((f32) (*((s16 *) (input + 2))))) - 0.7490234375f;
-      output[8] = 0;
-      output[9] = 0;
+      output->center.x = (0.001953125f * (f32)input->x) - 0.9990234375f;
+      output->center.y = (0.001953125f * (f32)input->y) - 0.7490234375f;
+      output->flags.f.error_fg = 0;
+      output->flags.f.state_fg = 0;
     }
     else
     {
-      ((s8 *)output)[8] = -1;
+      output->flags.f.error_fg = -1;
     }
-    output -= 0xC;
-    input -= 8;
+    output--;
+    input--;
   }
-  while (((u8 *)arg0 + 0xC8) <= output);
+  while (output >= ((KPADInsideStatus *)arg0)->kobj_sample);
 }
 
 extern f32 lbl_80558EB8;
@@ -868,7 +868,7 @@ init_samples:
 #pragma pop
 extern void WPADiInit(void);
 extern s32 wudGetStatusThunk(void);
-extern void KPADSetSensorHeight(void *, s32);
+extern void KPADSetSensorHeight();
 extern u8 getDPDSensitivity(void);
 extern void OSRegisterVersion(const char *);
 extern f32 lbl_80558E8C;
