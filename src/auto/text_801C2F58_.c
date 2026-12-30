@@ -2006,7 +2006,7 @@ extern s32 sTypedSampleNumber;
 #define sSampleNumber sTypedSampleNumber /* numeric sound-sample index typed into sInputLine */
 extern char lbl_8055E83A;
 extern char lbl_8055E83C;
-extern void (*lbl_8055E868)(void);
+extern void (*sMenuAction)(void); /* the active debug-menu action callback */
 extern s32 sDebugCurveMode;
 extern int atoi(const char *);
 extern char sDebugPosFlag;
