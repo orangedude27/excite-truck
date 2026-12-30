@@ -665,7 +665,7 @@ void *clearGateChallengeEntryList(void *challenge, s32 deleteFlag) {
 #pragma dont_inline reset
 
 extern int strFormatS;
-extern f32 lbl_80561844;
+extern f32 sPopupWrapMargin;
 extern void drawUiFrameArtSet(void *, s32, s32);
 extern void gameToScreenPosition(f32 *, f32 *, s32, f32, f32);
 extern void drawWordWrappedText(s32, s32, s32 *, s32, f32, f32, f32, f32, ...);
@@ -707,7 +707,7 @@ extern "C" void drawPopupFrameAndMessage(s32 arg0, s32 arg1, s32 arg_sp0) {
             *(s32 *)((u8 *)temp_r3_3 + 0xC));
         f32 firstValue = *(f32 *)((u8 *)temp_r3 + 0x10);
         f32 settingValue = *(f32 *)((u8 *)temp_r3_3 + 0x10);
-        f32 delta = firstValue - lbl_80561844;
+        f32 delta = firstValue - sPopupWrapMargin;
         drawWordWrappedText(*(s32 *)((u8 *)temp_r3_3 + 0x18),
             *(s32 *)((u8 *)temp_r3_3 + 0x14), (s32 *)&strFormatS, arg1,
             settingValue, spC, sp8, delta);
