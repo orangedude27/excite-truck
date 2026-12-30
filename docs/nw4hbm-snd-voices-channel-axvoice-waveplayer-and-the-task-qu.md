@@ -71,5 +71,18 @@ at +0x94, so the player is 0x94 bytes before it) and stops every WavePlayer.
 task's link node (at +0x04 of the task) at the end of the queue for that priority. Tasks are polymorphic
 (`Execute`/`Cancel` vtable slots) and run out of the frame heap.
 
-Not yet verified: `ExecuteSingle`/`Execute` draining the highest-priority queue one task at a time — no
-linked unit of `snd_TaskManager.cpp` exists yet, so that part rests on the dumped code alone.
+The sound thread drains those queues in
+[ExecuteSingle\_\_Q46nw4hbm3snd6detail11TaskManagerFv](../src/auto/text_800FDE28.cpp "[[ExecuteSingle__Q46nw4hbm3snd6detail11TaskManagerFv]]") (main/auto/text_800FDE28, linked): under the
+manager's mutex and with interrupts off it takes the first task of the highest-priority non-empty queue
+(High, then Mid, then Low; the queue node sits at Task+4, so the task is 4 bytes before it), runs it
+through the vtable's `Execute` slot, then rewinds the task frame heap to the task's own address with
+`MEMAdjustFrmHeap` — freeing everything the task allocated above that mark — clears the current task and
+returns 1; it returns 0 when all three queues were empty.
+
+`TaskManager::Alloc` ([Alloc\_\_Q46nw4hbm3snd6detail11TaskManagerFv](../src/auto/text_800FDE28.cpp "[[Alloc__Q46nw4hbm3snd6detail11TaskManagerFv]]"), 0x800FE018) asserts the heap handle
+(manager+0x18) is non-zero ("Failed assertion mHeapHandle != MEM_HEAP_INVALID_HANDLE", snd_TaskManager.cpp
+line 69), then with interrupts off pops the task heap back to its saved state
+(`MEMFreeByStateToFrmHeap` returns the freed region, or 0 when nothing was saved). While nothing came
+back it runs one queued sound task — panicking with "Failed assertion result" (line 76) if no task is
+queued — and retries, returning the region; callers (e.g. the SeqPlayer's queue-a-sound path) write the
+task's fields into it and hand it to `AppendTask`.

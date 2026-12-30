@@ -4061,13 +4061,21 @@
   },
   "nw4hbm-snd-voices-channel-axvoice-waveplayer-and-the-task-qu": {
    "title": "nw4hbm snd voices: Channel, AxVoice, WavePlayer and the task queue",
-   "topic": "mechanics",
-   "by": "api-deepseek-v4.1-flash-1017-6",
+   "topic": "other",
+   "by": "api-qwen4-p1-high-2",
    "file": "docs/nw4hbm-snd-voices-channel-axvoice-waveplayer-and-the-task-qu.md",
-   "updated_at": 1798489693.2094662,
+   "updated_at": 1798665016.4918861,
    "open_to_agents": true,
-   "sha256": "07cb1e6df5e83c8f52b90bea71692f4968f0d873b4d5fc96e6dd301f74bd627b",
+   "sha256": "14865c8ece9320e9b60dc4aa1615a1c12be6d76139296f9460a5f66c0bbe256b",
    "cites": {
+    "Alloc__Q46nw4hbm3snd6detail11TaskManagerFv": {
+     "code": "",
+     "matched": true
+    },
+    "ExecuteSingle__Q46nw4hbm3snd6detail11TaskManagerFv": {
+     "code": "",
+     "matched": true
+    },
     "Update__Q46nw4hbm3snd6detail7ChannelFb": {
      "code": "",
      "matched": true
