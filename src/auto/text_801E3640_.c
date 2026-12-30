@@ -513,6 +513,7 @@ void fn_801E41E0(void *arg0, char arg1, float farg0)
   DrawList_RestoreNormalMode();
   DrawList_resetAlpha();
 }
+#pragma pop
 #pragma push
 #pragma opt_common_subs off
 /* Draw the three basis axes of a 3x4 transform (three axis vectors followed by
