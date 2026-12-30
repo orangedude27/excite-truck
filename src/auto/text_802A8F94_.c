@@ -267,20 +267,13 @@ extern void MRModel_SetInstanceTransform(s32, void *);
 #pragma use_lmw_stmw off
 void fn_802A9428(void)
 {
-  typedef struct 
-  {
-    u8 unk00[0x48];
-    s32 unk48[4][2];
-    u8 unk68[0x30];
-    Unk804BD790 unk98[2];
-  } Unk804BD6F8;
   s32 index;
   s32 kind;
   s32 value;
   s32 selected;
   s32 *current;
   f32 elapsed;
-  Unk804BD6F8 *base = (Unk804BD6F8 *) lbl_804BD6F8;
+
   if (gZoneLiteActive == 0)
   {
     return;
@@ -289,68 +282,59 @@ void fn_802A9428(void)
   index = getCurrentPlayerIndex();
   kind = GetPlayerCarIndex(-1);
   value = *((s32 *) (((u8 *) getCarRecord()) + 0x1C));
-  if ((kind != ((Unk804BD790 *) (((u32) base) + 0x98))[index].a) || (value < base->unk98[index].c))
+  if ((kind != s_zoneLiteState[index].a) || (value < s_zoneLiteState[index].c))
   {
-    base->unk98[index].d = lbl_80564978;
-    base->unk98[index].a = kind;
-    base->unk98[index].b = value;
-    base->unk98[index].c = value;
+    s_zoneLiteState[index].d = lbl_80564978;
+    s_zoneLiteState[index].a = kind;
+    s_zoneLiteState[index].b = value;
+    s_zoneLiteState[index].c = value;
   }
-  else
-    if (value != base->unk98[index].c)
+  else if (value != s_zoneLiteState[index].c)
   {
-    base->unk98[index].b = base->unk98[index].c;
-    base->unk98[index].c = value;
-    base->unk98[index].d = lbl_80564984;
+    s_zoneLiteState[index].b = s_zoneLiteState[index].c;
+    s_zoneLiteState[index].c = value;
+    s_zoneLiteState[index].d = lbl_80564984;
   }
-  else
-    if (base->unk98[index].d < lbl_80564988)
+  else if (s_zoneLiteState[index].d < lbl_80564988)
   {
-    base->unk98[index].b = base->unk98[index].c;
+    s_zoneLiteState[index].b = s_zoneLiteState[index].c;
   }
   else
   {
     elapsed = readFrameTime();
-    base->unk98[index].d -= elapsed;
+    s_zoneLiteState[index].d -= elapsed;
   }
-  kind = base->unk98[index].b;
-  current = (s32 *) getGameStateSub(&base->unk98[index].a);
+  kind = s_zoneLiteState[index].b;
+  current = (s32 *) getGameStateSub(&s_zoneLiteState[index].a);
   {
     s32 limit = current[2];
     if ((gZoneLiteForceSlot != 0) || (kind >= limit))
     {
       selected = 3;
     }
-    else
-      if (((u32) (kind + 1)) < 4U)
+    else if (((u32) (kind + 1)) < 4U)
     {
       selected = kind;
     }
   }
   if (selected >= 0)
   {
-    s32 *slot = base->unk48[selected];
-    if (slot[1] != (-1))
+    if (s_zoneLiteSlots[selected][1] != (-1))
     {
-      MRModel_SetInstanceTransform(slot[1], base->unk68);
+      MRModel_SetInstanceTransform(s_zoneLiteSlots[selected][1], s_zoneLiteTransform);
     }
   }
 }
-#pragma pop
-void resetZoneLiteDisplay(void)
-{
-  unsigned short base = (u32) lbl_804BD790;
-  f32 f = lbl_80564978;
-  volatile s32 *p = (volatile s32 *) base;
-  p[2] = -1;
-  p[1] = -1;
-  p[0] = -1;
-  *((volatile f32 *) (p + 3)) = f;
-  p[6] = -1;
-  p[5] = -1;
-  p[4] = -1;
-  *((volatile f32 *) (p + 7)) = f;
+#pragma push
+#pragma opt_propagation off
+void resetZoneLiteDisplay(void) {
+    int i;
+    for (i = 0; i < 2; i++) {
+        lbl_804BD790[i].a = lbl_804BD790[i].b = lbl_804BD790[i].c = -1;
+        lbl_804BD790[i].d = 0.0f;
+    }
 }
+#pragma pop
 /* Tail-call alias: forwards the (pos, dir) pair straight to fn_802A9090. */
 /* Tail-call thunk to fn_802A9090: updates the ZoneLite display orientation from a (pos, dir) pair projected onto the terrain. */ void zoneLiteOrientationUpdateThunk(f32 *pos, f32 *dir) {
     fn_802A9090(pos, dir);
