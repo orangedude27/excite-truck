@@ -2541,6 +2541,7 @@ extern f32 fltMinMag;
 
 #pragma push
 #pragma processor 750
+#pragma scheduling on
 #pragma dont_inline off
 extern "C" f32 computeContactImpulse(void *arg0, f32 *arg1, void *arg2, f32 *arg3, f32 *arg4, f32 farg0, f32 farg1)
 {
