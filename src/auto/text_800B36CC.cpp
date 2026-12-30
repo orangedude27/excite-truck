@@ -21196,7 +21196,7 @@ extern "C" void soundOnCallback__Q210homebutton10ControllerFP7OSAlarmP9OSContext
     *((u8 *)controllerEntry + 0x41) = 0;
 }
 
-extern "C" void *fn_800D0E68(void *arg0, s32 arg1, s32 arg2)
+extern "C" void *homeButtonControllerConstructor(void *arg0, s32 arg1, s32 arg2)
 {
   u8 *base = lbl_80407600;
   s32 temp_r30;
