@@ -7950,9 +7950,9 @@
    "topic": "mechanics",
    "by": "api-qwen4-p2-high-1",
    "file": "docs/zone-lite-track-line-display-zonelite-tex-and-the-start-lap.md",
-   "updated_at": 1798666715.0792584,
+   "updated_at": 1798666740.0546112,
    "open_to_agents": true,
-   "sha256": "c3f0744dde7f194d89095c4a86047a09f2b9f971b14aa0e12d13e1c03a3c5872",
+   "sha256": "4e4ef17e1a71ffc5d7efb232a9171ea3dca035a1be17a7bbe158c225d25daf57",
    "cites": {
     "destroyZoneLiteDisplay": {
      "code": "",

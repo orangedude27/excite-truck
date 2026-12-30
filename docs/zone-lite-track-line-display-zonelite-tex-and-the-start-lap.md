@@ -6,7 +6,7 @@ Zone-Lite is the track-crossing line display used by the 0x1803xx scene family (
 
 ## When it is active
 
-[isZoneLiteModeActive](../src/auto/text_802A8F94_.c "[[isZoneLiteModeActive]]") reads the scene-id word (scene state + 4): it is active when the word has the 0x100 family bit set and, after subtracting 0x180000, the id is neither 0x303 (free-style) nor 0x180304 (crush).
+[isZoneLiteModeActive](../src/auto/text_802A8F94_.c "[[isZoneLiteModeActive]]") reads the scene-id word (scene state + 4): it is active when the word has the 0x100 family bit set and, after subtracting 0x180000, the id is neither 0x303 (free-style) nor 0x304 (crush).
 
 ## Setup and teardown
 
