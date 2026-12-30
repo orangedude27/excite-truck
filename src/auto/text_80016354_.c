@@ -616,7 +616,7 @@ extern "C" void registerDriverFromNode(void *configNode) {
 #pragma use_lmw_stmw off
 extern char sResourceFileNames[];
 __declspec(section ".sdata") extern char STR_CHASSIS[];
-__declspec(section ".sdata") extern char lbl_80558C10[];
+__declspec(section ".sdata") extern char STR_NO_AI[];
 __declspec(section ".sdata") extern char lbl_80558BD0[];
 extern char *gameStrrchr(char *, int);
 extern "C" char *getLocalizedText(char *);
@@ -672,7 +672,7 @@ extern "C" void registerVehicleFromNode(void *arg0) {
     *(unsigned char *)(entry + 0x2C) = c;
     v29 = ((Interface *)arg0)->m10(base + 0x74, 0);
     v30 = ((Interface *)arg0)->m10(base + 0x84, 0);
-    v31 = ((Interface *)arg0)->m10(lbl_80558C10, 0);
+    v31 = ((Interface *)arg0)->m10(STR_NO_AI, 0);
     r26 = (char *)0;
     if (v29 != 0) {
         *(int *)(entry + 8) = 0;
