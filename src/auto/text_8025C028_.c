@@ -65,6 +65,9 @@ extern void drawPictureScaled(int, unsigned char, int, float, float, float, floa
 extern void drawTexturedQuad(int, int, float, float, float, float, float, float, float, float);
 extern float lbl_80563B40, lbl_80563B44, lbl_80563B48;
 extern double lbl_80563B50;
+#pragma push
+#pragma processor 750
+#pragma paired_single off
 void fn_8025CC78(void *p, int arg1) {
     float spC, sp8, outC, out8, f29, f28, f27, f26, f25, f24;
     float tmpA, tmpB;
