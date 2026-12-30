@@ -5771,9 +5771,39 @@ extern "C" void fn_800BC538(u8 *arg0, u8 *arg1, u8 *arg2, s32 arg3, u8 *arg4, s1
 
 extern s32 lbl_802F3238[];
 extern "C" void fn_800BD710(void *arg0, s16 arg1, s16 arg2, void *arg3, void *arg4) {
-    u8 *t = (u8 *)lbl_802F3238;
-    s32 *tab0 = (s32 *)lbl_802F3238;
-    s32 *tab1 = (s32 *)(lbl_802F3238 + 0x20);
+    static const s32 tab0[8] = {
+        0x00000000, 0x00036195, 0x0005DB3D, 0x00080000,
+        0x000A24C2, 0x000C9E6A, 0x00100000, 0x00100000,
+    };
+    static const s32 tab1[8] = {
+        0x00100000, 0x000C9E6A, 0x000A24C2, 0x00080000,
+        0x0005DB3D, 0x00036195, 0x00000000, 0x00000000,
+    };
+    static const s32 tab2[42] = {
+        0x00100000, 0x00100000, 0x000D744F, 0x000D744F,
+        0x000B504F, 0x000B504F, 0x0009837F, 0x0009837F,
+        0x00080000, 0x00080000, 0x0006BA27, 0x0006BA27,
+        0x0005A827, 0x0005A827, 0x0004C1BF, 0x0004C1BF,
+        0x00040000, 0x00040000, 0x00035D13, 0x00035D13,
+        0x0002D414, 0x0002D414, 0x000260DF, 0x000260DF,
+        0x00020000, 0x00020000, 0x0001AE89, 0x0001AE89,
+        0x00016A09, 0x00016A09, 0x0001306F, 0x0001306F,
+        0x00010000,
+        0x00000D0D, 0x0D0D0D0D, 0x01010E0E, 0x0E0E0E0E,
+        0x02020F0F, 0x0F0F0F0F, 0x03030F0F, 0x0F0F0F0F,
+        0x04000000,
+    };
+    static const s32 tab3[33] = {
+        0x00100000, 0x00100000, 0x000B504F, 0x000B504F,
+        0x00080000, 0x00080000, 0x0005A827, 0x0005A827,
+        0x00040000, 0x00040000, 0x0002D414, 0x0002D414,
+        0x00020000, 0x00020000, 0x00016A09, 0x00016A09,
+        0x00010000, 0x00010000, 0x0000B504, 0x0000B504,
+        0x00008000, 0x00008000, 0x00005A82, 0x00005A82,
+        0x00004000, 0x00004000, 0x00002D41, 0x00002D41,
+        0x00100000, 0x00100000, 0x000016A0, 0x000016A0,
+        0x00100000,
+    };
     Fn800BD710Obj *obj = (Fn800BD710Obj *)arg0;
     s32 *out0 = (s32 *)arg3;
     s32 *out1 = (s32 *)arg4;
@@ -5788,72 +5818,22 @@ extern "C" void fn_800BD710(void *arg0, s16 arg1, s16 arg2, void *arg3, void *ar
     if (obj->inited == 0) {
         obj->inited = 1;
         if (arg1 == 1) {
-            s32 i = 0;
-            u8 *src = t + 0xE8;
-            u8 *dst = (u8 *)obj;
-            for (s32 c = 0; c < 2; c++) {
-                i += 0x10;
-                *(s16 *)(dst + 0xA6E) = (s16)*(s32 *)(src + 0x0);
-                *(s16 *)(dst + 0xA70) = (s16)*(s32 *)(src + 0x4);
-                *(s16 *)(dst + 0xA72) = (s16)*(s32 *)(src + 0x8);
-                *(s16 *)(dst + 0xA74) = (s16)*(s32 *)(src + 0xC);
-                *(s16 *)(dst + 0xA76) = (s16)*(s32 *)(src + 0x10);
-                *(s16 *)(dst + 0xA78) = (s16)*(s32 *)(src + 0x14);
-                *(s16 *)(dst + 0xA7A) = (s16)*(s32 *)(src + 0x18);
-                *(s16 *)(dst + 0xA7C) = (s16)*(s32 *)(src + 0x1C);
-                *(s16 *)(dst + 0xA7E) = (s16)*(s32 *)(src + 0x20);
-                *(s16 *)(dst + 0xA80) = (s16)*(s32 *)(src + 0x24);
-                *(s16 *)(dst + 0xA82) = (s16)*(s32 *)(src + 0x28);
-                *(s16 *)(dst + 0xA84) = (s16)*(s32 *)(src + 0x2C);
-                *(s16 *)(dst + 0xA86) = (s16)*(s32 *)(src + 0x30);
-                s32 e = *(s32 *)(src + 0x38);
-                *(s16 *)(dst + 0xA88) = (s16)*(s32 *)(src + 0x34);
-                s32 f = *(s32 *)(src + 0x3C);
-                src += 0x40;
-                *(s16 *)(dst + 0xA8A) = (s16)e;
-                *(s16 *)(dst + 0xA8C) = (s16)f;
-                dst += 0x20;
+            for (s32 i = 0; i < 33; i++) {
+                obj->tab[i] = (s16)tab3[i];
             }
-            *(s16 *)((u8 *)obj + i * 2 + 0xA6E) = (s16)*(s32 *)(t + 0xE8 + i * 4);
         } else {
-            u8 *src = t + 0x40;
-            s32 i = 0;
-            u8 *dst = (u8 *)obj;
-            for (s32 c = 0; c < 2; c++) {
-                i += 0x10;
-                *(s16 *)(dst + 0xA6E) = (s16)*(s32 *)(src + 0x0);
-                *(s16 *)(dst + 0xA70) = (s16)*(s32 *)(src + 0x4);
-                *(s16 *)(dst + 0xA72) = (s16)*(s32 *)(src + 0x8);
-                *(s16 *)(dst + 0xA74) = (s16)*(s32 *)(src + 0xC);
-                *(s16 *)(dst + 0xA76) = (s16)*(s32 *)(src + 0x10);
-                *(s16 *)(dst + 0xA78) = (s16)*(s32 *)(src + 0x14);
-                *(s16 *)(dst + 0xA7A) = (s16)*(s32 *)(src + 0x18);
-                *(s16 *)(dst + 0xA7C) = (s16)*(s32 *)(src + 0x1C);
-                *(s16 *)(dst + 0xA7E) = (s16)*(s32 *)(src + 0x20);
-                *(s16 *)(dst + 0xA80) = (s16)*(s32 *)(src + 0x24);
-                *(s16 *)(dst + 0xA82) = (s16)*(s32 *)(src + 0x28);
-                *(s16 *)(dst + 0xA84) = (s16)*(s32 *)(src + 0x2C);
-                *(s16 *)(dst + 0xA86) = (s16)*(s32 *)(src + 0x30);
-                s32 e = *(s32 *)(src + 0x38);
-                *(s16 *)(dst + 0xA88) = (s16)*(s32 *)(src + 0x34);
-                s32 f = *(s32 *)(src + 0x3C);
-                src += 0x40;
-                *(s16 *)(dst + 0xA8A) = (s16)e;
-                *(s16 *)(dst + 0xA8C) = (s16)f;
-                dst += 0x20;
+            for (s32 i = 0; i < 33; i++) {
+                obj->tab[i] = (s16)tab2[i];
             }
-            *(s16 *)((u8 *)obj + i * 2 + 0xA6E) = (s16)*(s32 *)(t + 0x40 + i * 4);
         }
     }
     if ((arg2 & 1) == 1) {
-        s16 v = *(s16 *)((u8 *)obj + (s16)(arg2 + 1) * 2 + 0xA6E);
+        s32 v = obj->tab[(s16)(arg2 + 1)];
         *out1 = *out0;
         *out0 = fn_800C0E7C_fxmul(*out0, v);
         return;
     }
-    s32 v = *out0;
-    s16 tv = *(s16 *)((u8 *)obj + arg2 * 2 + 0xA6E);
-    *out1 = fn_800C0E7C_fxmul(v, tv);
+    *out1 = fn_800C0E7C_fxmul(*out0, obj->tab[arg2]);
 }
 
 extern "C" s16 fn_800BDD7C(s32, s32, s32 *);
