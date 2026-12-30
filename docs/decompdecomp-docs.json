@@ -6405,6 +6405,73 @@
     }
    }
   },
+  "texture-slot-table-0x4c-byte-records-refcounts-and-the-relea": {
+   "title": "Texture slot table: 0x4C-byte records, refcounts and the release paths",
+   "topic": "mechanics",
+   "by": "api-qwen4-p2-high-1",
+   "file": "docs/texture-slot-table-0x4c-byte-records-refcounts-and-the-relea.md",
+   "updated_at": 1798664977.7526271,
+   "open_to_agents": true,
+   "sha256": "98c7c0da30cec584a357fabd775cae7d41d078350da01099d54a616c1785004e",
+   "cites": {
+    "Texture_InvalidateLastBoundSlot": {
+     "code": "",
+     "matched": true
+    },
+    "bindTextureSlotToUnit": {
+     "code": "",
+     "matched": true
+    },
+    "createTextureManager": {
+     "code": "",
+     "matched": false
+    },
+    "destroyTextureManager": {
+     "code": "",
+     "matched": true
+    },
+    "drFreeTexture": {
+     "code": "",
+     "matched": true
+    },
+    "freeTextureRecord": {
+     "code": "",
+     "matched": true
+    },
+    "getTextureSlotName": {
+     "code": "",
+     "matched": true
+    },
+    "initTextureState": {
+     "code": "",
+     "matched": true
+    },
+    "releaseCachedTextureRef": {
+     "code": "",
+     "matched": true
+    },
+    "releaseTextureRef": {
+     "code": "",
+     "matched": true
+    },
+    "releaseTextureSlotResource": {
+     "code": "",
+     "matched": false
+    },
+    "setTextureSlotName": {
+     "code": "",
+     "matched": true
+    },
+    "shutdownTextureState": {
+     "code": "",
+     "matched": true
+    },
+    "texSelectSlot": {
+     "code": "",
+     "matched": true
+    }
+   }
+  },
   "the-track-sol-solb-collision-resource-header-byte-swap-solid": {
    "title": "The track.sol (SOLB) collision resource: header, byte-swap, solid records and quadtree",
    "topic": "formats",
