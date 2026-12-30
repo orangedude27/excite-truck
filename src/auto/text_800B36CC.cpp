@@ -19804,7 +19804,7 @@ extern "C" s32 TRKMessageSend(void *);
 extern "C" void InitSoundSystem__Q36nw4hbm3snd11SoundSystemFll(s32, s32);
 extern "C" void *memorySoundArchiveCtor(void *);
 extern "C" s32 Setup__Q36nw4hbm3snd18MemorySoundArchiveFPCv(void *, s32);
-extern "C" void fn_800CEF60(void *, void *, s32);
+extern "C" void HBMBase_setupSoundArchivePlayer(void *, void *, s32);
 #pragma push
 #pragma opt_propagation off
 extern "C" void HBMBase_setupMemorySoundArchive(s32 arg0, void *arg1, u32 arg2) {
@@ -19833,7 +19833,7 @@ extern "C" void HBMBase_setupMemorySoundArchive(s32 arg0, void *arg1, u32 arg2) 
     if (Setup__Q36nw4hbm3snd18MemorySoundArchiveFPCv(*(void * volatile *)((u8 *)base + 0x5C8), arg0) == 0) {
         Panic__Q26nw4hbm2dbFPCciPCce(msgs->file, (s32)0xF01, msgs->msg80);
     }
-    fn_800CEF60(base, *(void * volatile *)((u8 *)base + 0x5C8), 0);
+    HBMBase_setupSoundArchivePlayer(base, *(void * volatile *)((u8 *)base + 0x5C8), 0);
 }
 #pragma pop
 extern "C" void homeButtonShutdownAndFreeHeap(void) {
@@ -26131,7 +26131,7 @@ extern "C" void soundHeapCreate(void *, void *, u32);
 extern "C" s32 fn_800F6C7C(void *, s32, void *, s32);
 #pragma push
 #pragma use_lmw_stmw off
-extern "C" void fn_800CEF60(void *object, void *archive, s32 enable) {
+extern "C" void HBMBase_setupSoundArchivePlayer(void *object, void *archive, s32 enable) {
  u8 *self=(u8 *)object;
  typedef void (*PanicFn)(const char *, s32, const char *, ...);
  const char *file=(const char *)lbl_8031D840;

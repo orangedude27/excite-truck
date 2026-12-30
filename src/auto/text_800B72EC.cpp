@@ -10106,7 +10106,7 @@ extern "C" s32 TRKMessageSend(void *);
 extern "C" void InitSoundSystem__Q36nw4hbm3snd11SoundSystemFll(s32, s32);
 extern "C" void *memorySoundArchiveCtor(void *);
 extern "C" s32 Setup__Q36nw4hbm3snd18MemorySoundArchiveFPCv(void *, s32);
-extern "C" void fn_800CEF60(void *, void *, s32);
+extern "C" void HBMBase_setupSoundArchivePlayer(void *, void *, s32);
 #pragma push
 #pragma pool_data on
 #pragma pool_strings off
@@ -10147,7 +10147,7 @@ extern "C" void HBMBase_setupMemorySoundArchive(s32 soundArchiveData, void *heap
     if (Setup__Q36nw4hbm3snd18MemorySoundArchiveFPCv(*(void * volatile *)((u8 *)homeButton + 0x5C8), soundArchiveData) == 0) {
         Panic__Q26nw4hbm2dbFPCciPCce(s_hbmbase_file, (s32)0xF01, s_hbmbase_setup_msg);
     }
-    fn_800CEF60(homeButton, *(void * volatile *)((u8 *)homeButton + 0x5C8), 0);
+    HBMBase_setupSoundArchivePlayer(homeButton, *(void * volatile *)((u8 *)homeButton + 0x5C8), 0);
 }
 #pragma pop
 /* Shut down the home-button sound manager, then destroy the frame heap backing its allocator. */ extern "C" void homeButtonShutdownAndFreeHeap(void) {
@@ -12711,7 +12711,7 @@ extern "C" void soundHeapCreate(void *, void *, u32);
 extern "C" s32 fn_800F6C7C(void *, s32, void *, s32);
 #pragma push
 #pragma use_lmw_stmw off
-extern "C" void fn_800CEF60(void *object, void *archive, s32 enable);
+extern "C" void HBMBase_setupSoundArchivePlayer(void *object, void *archive, s32 enable);
 
 #pragma pop
 

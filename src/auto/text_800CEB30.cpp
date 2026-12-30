@@ -3396,7 +3396,7 @@ extern "C" s32 TRKMessageSend(void *);
 extern "C" void InitSoundSystem__Q36nw4hbm3snd11SoundSystemFll(s32, s32);
 extern "C" void *memorySoundArchiveCtor(void *);
 extern "C" s32 Setup__Q36nw4hbm3snd18MemorySoundArchiveFPCv(void *, s32);
-extern "C" void fn_800CEF60(void *, void *, s32);
+extern "C" void HBMBase_setupSoundArchivePlayer(void *, void *, s32);
 #pragma push
 #pragma opt_propagation off
 
@@ -7007,7 +7007,7 @@ extern "C" s32 LoadGroup__Q36nw4hbm3snd18SoundArchivePlayerFUlPQ36nw4hbm3snd22So
 #pragma pool_data on
 #pragma pool_strings off
 #pragma readonly_strings off
-extern "C" void fn_800CEF60(void *object, void *archive, s32 enable) {
+extern "C" void HBMBase_setupSoundArchivePlayer(void *object, void *archive, s32 enable) {
  static const char sFile[0xd2c] = "HBMBase.cpp";
  static const char sMsgB[0xe7] = "NW4HBM:Failed assertion b";
  static const char sMsgPlayer[0x2d] = "NW4HBM:Failed assertion mpSoundArchivePlayer";
