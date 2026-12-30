@@ -951,8 +951,7 @@ void drawUiLabel(s32 message, s32 regionId, s32 unused) {
     extern f32 getLayoutRegionSplitTop(s32);
     extern void queueColoredQuad(s32, f32, f32, f32, f32);
     extern void queueHorizontalLabelBorder(f32, f32, f32);
-#define QV_PARAM f32
-    extern void queueVerticalLabelBorder(QV_PARAM, QV_PARAM, QV_PARAM);
+    extern void queueVerticalLabelBorder(f32, f32, f32);
     extern void drawScaledText(s32, s32, const char *, f32, f32, f32, ...);
     extern f32 gFloatHalf;
     extern f32 gFloatOne;
@@ -1325,9 +1324,9 @@ extern s32 sHudColorBlack64;
    with the width from lbl_802ED7A0[2], appended to the queued-quad buffer used by
    drawUiLabel. */
 #pragma c99 on
-void queueVerticalLabelBorder(QV_PARAM x, QV_PARAM y, QV_PARAM stripHeight) {
+void queueVerticalLabelBorder(f32 x, f32 y, f32 stripHeight) {
     if (gQueuedQuadCount < 0xFF) {
-        Unk0x18 quadA = { (f32)x, (f32)y, 1.0f, (f32)stripHeight, sHudColorWhite64, sHudColorWhite64 };
+        Unk0x18 quadA = { x, y, 1.0f, stripHeight, sHudColorWhite64, sHudColorWhite64 };
         Unk0x18 *dst = &gQueuedQuadEntries[gQueuedQuadCount++];
         dst->unk_0x00 = quadA.unk_0x00;
         dst->unk_0x04 = quadA.unk_0x04;
@@ -1336,14 +1335,14 @@ void queueVerticalLabelBorder(QV_PARAM x, QV_PARAM y, QV_PARAM stripHeight) {
         dst->unk_0x10 = quadA.unk_0x10;
         dst->unk_0x14 = quadA.unk_0x14;
         {
-            Unk0x18 quadB = { (f32)x + 1.0f, (f32)y - 1.0f, 1.0f, (f32)stripHeight, sHudColorBlack64, sHudColorBlack64 };
-            dst = &gQueuedQuadEntries[gQueuedQuadCount++];
-            dst->unk_0x00 = quadB.unk_0x00;
-            dst->unk_0x04 = quadB.unk_0x04;
-            dst->unk_0x08 = quadB.unk_0x08;
-            dst->unk_0x0C = quadB.unk_0x0C;
-            dst->unk_0x10 = quadB.unk_0x10;
-            dst->unk_0x14 = quadB.unk_0x14;
+            Unk0x18 quadB = { x + 1.0f, y - 1.0f, 1.0f, stripHeight, sHudColorBlack64, sHudColorBlack64 };
+            Unk0x18 *dst2 = &gQueuedQuadEntries[gQueuedQuadCount++];
+            dst2->unk_0x00 = quadB.unk_0x00;
+            dst2->unk_0x04 = quadB.unk_0x04;
+            dst2->unk_0x08 = quadB.unk_0x08;
+            dst2->unk_0x0C = quadB.unk_0x0C;
+            dst2->unk_0x10 = quadB.unk_0x10;
+            dst2->unk_0x14 = quadB.unk_0x14;
         }
     }
 }
