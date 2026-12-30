@@ -685,6 +685,11 @@ extern void setUiText(void *, const char *, ...);
  * prompt.  titleMessageId is the title's message id, bodyMessageId the body's,
  * popupEntry the popup's data argument from pushPopup (not used while drawing). */
 extern "C" void drawPopupFrameAndMessage(s32 titleMessageId, s32 bodyMessageId, s32 popupEntry) {
+    // HUD manager vtable (object: sUiManager, created with the "hud" save object
+    // name).  f0/f2 are unused slots; find() returns a named text element (its
+    // +4/+8 position, +0xC justification mode, +0x10 scale, +0x14/+0x18 string),
+    // lookup() a named frame panel (+0x10 width), create() instantiates a named
+    // art-set resource.
     struct UiManager {
         virtual void f0();
         virtual void *find(const char *);
