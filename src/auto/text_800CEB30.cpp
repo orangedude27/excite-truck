@@ -4561,29 +4561,25 @@ extern "C" void soundOnCallback__Q210homebutton10ControllerFP7OSAlarmP9OSContext
 
 extern "C" void *fn_800D0E68(void *arg0, s32 arg1, s32 arg2)
 {
-  u8 *base = lbl_80407600;
-  s32 temp_r30;
+  static OSAlarm sAlarm[4];
+  static OSAlarm sAlarmSoundOff[4];
+  static void *sThis[4];
   s32 zero = 0;
   *((s32 *) (((u8 *) arg0) + 0x20)) = zero;
   *((s32 *) arg0) = arg1;
   *(((u8 *) arg0) + 0x1C) = zero;
   *((f32 *) (((u8 *) arg0) + 4)) = 1.0f;
   *((s32 *) (((u8 *) arg0) + 0x24)) = arg2;
-  do
-  {
-    *((s32 *) (((u8 *) arg0) + 0x28)) = zero;
-    *((s32 *) (((u8 *) arg0) + 0x2C)) = zero;
-    *(((u8 *) arg0) + 0x40) = zero;
-  }
-  while (0);
+  *((s32 *) (((u8 *) arg0) + 0x28)) = zero;
+  *((s32 *) (((u8 *) arg0) + 0x2C)) = zero;
+  *(((u8 *) arg0) + 0x40) = zero;
   *(((u8 *) arg0) + 0x41) = 0;
-  if ((arg1 + 1) < (4 + 1))
+  if (arg1 < 4)
   {
-    temp_r30 = arg1 * 0x30;
     wpadChannelInfoReceived[arg1] = zero;
-    OSCreateAlarm((OSAlarm *) (base + temp_r30));
-    OSCreateAlarm((OSAlarm *) ((base + 0xC0) + temp_r30));
-    *((void **) ((base + 0x180) + (arg1 * 4))) = arg0;
+    OSCreateAlarm(&sAlarm[arg1]);
+    OSCreateAlarm(&sAlarmSoundOff[arg1]);
+    sThis[arg1] = arg0;
   }
   return arg0;
 }
