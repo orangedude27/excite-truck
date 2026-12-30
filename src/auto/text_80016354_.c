@@ -862,17 +862,18 @@ static struct {
 static u8 sLocalDriversPad[0x410 - sizeof(sLocalDrivers)];
 static u8 sLocalSlotFlags[4][8];
 static u8 sLocalSlotData[4][0x68];
-#pragma processor 750
+#pragma push
+#pragma use_lmw_stmw off
 void initDriverRecord(int arg0) {
-    memset(&sLocalDrivers[arg0], 0, 0x5C);
-    sLocalDrivers[arg0].id = -1000;
+    memset(&sLocalDriverPool.d[arg0], 0, 0x5C);
+    sLocalDriverPool.d[arg0].id = -1000;
     ((void (*)(char *, int, const char *, ...))boundedSprintf)(
-        sLocalDrivers[arg0].name, 0x40, (const char *)sPlayerNameFormat, arg0 + 1);
-    sLocalDrivers[arg0].rating = 1000;
+        sLocalDriverPool.d[arg0].name, 0x40, (const char *)sPlayerNameFormat, arg0 + 1);
+    sLocalDriverPool.d[arg0].rating = 1000;
     sLocalSlotFlags[arg0][0] = 0;
     sLocalSlotData[arg0][0] = 0;
 }
-#pragma processor reset
+#pragma pop
 void fillVehicleSlotColor(const void *vehicleInfo, int slotIndex, void *slotRecord) {
     /* Fill a vehicle's slot record with the color index chosen for one of its
      * four slots: use the preferred color offset by the slot when set, or else
