@@ -397,7 +397,7 @@ extern "C" void fn_8018C5A0(char *arg0, char *arg1)
   char *p19;
   char *p20;
   int i;
-  char *p30;
+  register char *p30;
   int j;
   Vec_8018 v;
   Vec_8018 zero;
@@ -434,9 +434,8 @@ extern "C" void fn_8018C5A0(char *arg0, char *arg1)
 
   *((int *) (((char *) arg0) + 0x5F8)) = *(*((int **) (((char *) arg0) + 0x26C)));
   {
-    float d = lbl_80561F80 * (*((float *) (((char *) arg1) + 8)));
-    *((float *) (((char *) arg0) + 0x5F4)) = lbl_80561F7C / d;
-    if (*((float *) (((char *) arg0) + 0x314)) >= lbl_80561F84)
+    *((float *) (((char *) arg0) + 0x5F4)) = 1818.0f / (0.4545f * (*((float *) (((char *) arg1) + 8))));
+    if (*((float *) (((char *) arg0) + 0x314)) >= -0.0001f)
     {
       *((float *) (((char *) arg0) + 0x5F4)) *= *((float *) (((char *) arg0) + 0x314));
     }
@@ -810,18 +809,18 @@ void fn_8018DA5C(char *arg0, char *arg1)
   char *out = arg1;
   int n;
   int n_b;
-  float inv = 1.0f - 0.8f;
+  float rx;
   float ry;
-  float mult;
   float rz;
   float smooth = 0.8f;
   for (n_b = 0; n_b < (*((int *) (((char *) arg0) + 0x5f8))); n_b++)
   {
+    rx = (*((float *) (((char *) p) + 0xd94))) * smooth;
     ry = (*((float *) (((char *) p) + 0xd98))) * smooth;
     rz = (*((float *) (((char *) p) + 0xd9c))) * smooth;
-    *((float *) (((char *) p) + 0xd94)) = ((*((float *) (((char *) p) + 0xd94))) * smooth) + ((*((float *) (((char *) p) + 0x5fc))) * inv);
-    *((float *) (((char *) p) + 0xd98)) = ry + ((*((float *) (((char *) p) + 0x600))) * inv);
-    *((float *) (((char *) p) + 0xd9c)) = rz + ((*((float *) (((char *) p) + 0x604))) * inv);
+    *((float *) (((char *) p) + 0xd94)) = rx + ((1.0f - 0.8f) * (*((float *) (((char *) p) + 0x5fc))));
+    *((float *) (((char *) p) + 0xd98)) = ry + ((1.0f - 0.8f) * (*((float *) (((char *) p) + 0x600))));
+    *((float *) (((char *) p) + 0xd9c)) = rz + ((1.0f - 0.8f) * (*((float *) (((char *) p) + 0x604))));
     p += 12;
     *((float *) (((char *) out) + 0x2e0)) = v[0];
     *((float *) (((char *) out) + 0x2e4)) = v[1];
@@ -834,10 +833,9 @@ void fn_8018DA5C(char *arg0, char *arg1)
     float f = *((float *) (((char *) arg0) + 0x26e8));
     float bias = 0.2f * (*((float *) (((char *) arg0) + 0x26e4)));
     float scale = 0.1f * (*((float *) (((char *) arg0) + 0x26ec)));
-    float cached;
+    float mult;
     f = (f > (-0.25f)) ? (f) : (-0.25f);
     mult = 0.5f * f;
-    cached = 0.0f;
     out = arg1 + 12;
     for (n = 1; n < (*((int *) (((char *) arg0) + 0x5f8))); n++, out += 12)
     {
@@ -846,22 +844,22 @@ void fn_8018DA5C(char *arg0, char *arg1)
       float t;
       char *entry = (*((char **) (((char *) arg0) + 0x26c))) + (n * 0x34);
       float ez = *((float *) (((char *) entry) + 0x28));
-      vec.x = cached;
+      vec.x = 0.0f;
       dist = (float) fabs(ez);
       t = dist - 0.7f;
       vec.x += scale * ((-0.3f) * ((*((float *) (((char *) entry) + 0x20))) * t));
-      vec.y = cached + (scale * ((-0.3f) * ((*((float *) (((char *) entry) + 0x24))) * t)));
-      vec.z = cached + (((-0.5f) * ez) * scale);
+      vec.y = 0.0f + (scale * ((-0.3f) * ((*((float *) (((char *) entry) + 0x24))) * t)));
+      vec.z = 0.0f + (((-0.5f) * ez) * scale);
       t = 3.0f - dist;
-      if (cached > t)
+      if (0.0f > t)
       {
-        t = cached;
+        t = 0.0f;
       }
       vec.y += mult * ((*((float *) (((char *) ((*((char **) (((char *) arg0) + 0x26c))) + (n * 0x34))) + 0x24))) * t);
       t = 3.0f - ((float) fabs(*((float *) (((char *) entry) + 0x28))));
-      if (cached > t)
+      if (0.0f > t)
       {
-        t = cached;
+        t = 0.0f;
       }
       vec.x += bias * t;
       *((float *) (((char *) out) + 0x2e0)) = vec.x;
@@ -908,18 +906,18 @@ void fn_8018DA5C(char *arg0, char *arg1)
         }
         else
         {
-          Transform8018 tmp;
-          float *d = tmp.rot.m;
+          float tmp[12];
           float *b = (float *) (entry + 0x48);
           float *a = (float *) (entry + 0x18);
           int k;
           for (k = 0; k < 12; k++)
           {
-            d[k] = b[k] + (blend * (a[k] - b[k]));
+            float t1 = a[k], t0 = b[k];
+            tmp[k] = t0 + (blend * (t1 - t0));
           }
 
-          ((Transform8018 *) dest)->rot = tmp.rot;
-          ((Transform8018 *) dest)->pos = tmp.pos;
+          ((Transform8018 *) dest)->rot = ((Transform8018 *) tmp)->rot;
+          ((Transform8018 *) dest)->pos = ((Transform8018 *) tmp)->pos;
         }
         *((int *) (((char *) ((arg1 + (index * 0x34)) + 0xa7c)) + 0x30)) = 1 << (*((int *) (((char *) table) + 8)));
       }
@@ -1850,8 +1848,6 @@ loop_80:
     }
 }
 
-#pragma push
-#pragma scheduling 603
 void fn_8018F2C0(void *arg0, void *arg1) {
     unsigned char *p = (unsigned char *)arg1;
     char *s = (char *)arg1;
@@ -2021,8 +2017,14 @@ extern "C" void fn_8018F76C(void *arg0, int arg1) {
         unsigned char pad0[0x70];
         Vec4 wheelRadii;
     };
-    struct LocalMtx33 {
-        float m[9];
+    struct F3 {
+        float v[3];
+    };
+    struct Transform {
+        F3 r0;
+        F3 r1;
+        F3 r2;
+        float pos[3];
     };
     struct RawVec3 {
         int x, y, z;
@@ -2031,8 +2033,7 @@ extern "C" void fn_8018F76C(void *arg0, int arg1) {
     char *state = base + arg1 * 0x74;
     if (*(int *)(state + 0x241C) & 8)
         ((void (*)(const char *, ...))Abend_Log)(lbl_80332E40, arg1, *(int *)(base + 0x1EC));
-    float mtx[9];
-    float pos[3];
+    Transform xform;
     float radii[4];
     float vel[3];
     float out[3];
@@ -2052,30 +2053,30 @@ extern "C" void fn_8018F76C(void *arg0, int arg1) {
     radii[arg1] *= 0.15f;
     Vec4 v4(radii[0], radii[1], radii[2], radii[3]);
     rec->wheelRadii = v4;
-    *(LocalMtx33 *)mtx = *(LocalMtx33 *)(base + 0x3C);
-    pos[0] = *(float *)(state + 0x23D0);
-    pos[1] = *(float *)(state + 0x23D4);
-    pos[2] = *(float *)(state + 0x23D8);
-    pos[0] += mtx[3] * 0.3f;
-    pos[1] += mtx[4] * 0.3f;
-    pos[2] += mtx[5] * 0.3f;
-    ((void (*)(void *, float *, float *))velocityAtPoint)(arg0, vel, pos);
+    xform.r0 = *(F3 *)(base + 0x3C);
+    xform.r1 = *(F3 *)(base + 0x48);
+    xform.r2 = *(F3 *)(base + 0x54);
+    xform.pos[0] = *(float *)(state + 0x23D0);
+    xform.pos[1] = *(float *)(state + 0x23D4);
+    xform.pos[2] = *(float *)(state + 0x23D8);
+    xform.pos[0] += 0.3f * xform.r1.v[0];
+    xform.pos[1] += 0.3f * xform.r1.v[1];
+    xform.pos[2] += 0.3f * xform.r1.v[2];
+    ((void (*)(void *, float *, float *))velocityAtPoint)(arg0, vel, xform.pos);
     float val = *(float *)(state + 0x23AC);
     if ((float)__fabs((double)val) < 5.0f) {
         float k;
         if (val > 0.0f) {
             k = 0.0f;
-            k = *(float *)(state + 0x23AC);
-        } else {
-            k = *(float *)(state + 0x23AC);
         }
-        out[0] = mtx[0] * k;
-        out[1] = mtx[1] * k;
-        out[2] = mtx[2] * k;
+        k = *(float *)(state + 0x23AC);
+        out[0] = xform.r0.v[0] * k;
+        out[1] = xform.r0.v[1] * k;
+        out[2] = xform.r0.v[2] * k;
         out[0] += *(float *)(base + 0x124);
         out[1] += *(float *)(base + 0x128);
         out[2] += *(float *)(base + 0x12C);
-        updateCurrentEffectSlot(*(int *)(base + 0x1EC), arg1, (int)mtx, (int)vel, (int)out);
+        updateCurrentEffectSlot(*(int *)(base + 0x1EC), arg1, (int)&xform, (int)vel, (int)out);
     }
     *(int *)(state + 0x241C) |= 8;
 }
