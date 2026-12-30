@@ -362,7 +362,7 @@ void updateCarGearState(int arg0, int idx)
     float x;
     if (cur != 0)
     {
-      x = p->mul * p->rec[getAbs(cur) - 1].a;
+      x = p->mul * p->rec[getAbs(cur) - 1].ratio;
     }
     else
     {
