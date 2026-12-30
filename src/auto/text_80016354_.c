@@ -840,18 +840,22 @@ extern char lbl_802FD040[];
     }
 }
 #pragma pop
-extern unsigned char sPlayerNameFormat[];
+extern unsigned char sPlayerNameFormat[];  /* "Player-%d": default base-driver name */
 extern void *memset(void *, int, unsigned int);
+/* File-local view of the fixed base-driver record table (11 slots of 0x5C bytes;
+ * slots 0..3 are the playable base drivers). initDriverRecord resets one slot:
+ * id = -1000 means "unassigned", name = "Player-<n>", rating = 1000. */
 static struct {
     struct {
         u32 unk0;
-        s32 id;
-        char name[0x40];
-        s32 rating;
+        s32 id;          /* driver number; -1000 while the slot is unassigned */
+        char name[0x40]; /* "Player-<slot+1>" by default */
+        s32 rating;      /* 1000 by default */
         u8 pad[0x10];
     } d[11];
     u8 pad[0x410 - 11 * 0x5C];
 } sLocalDriverPool;
+/* Per-slot lookup byte tables cleared (byte 0) alongside each driver record. */
 static u8 sLocalSlotFlags[4][8];
 static u8 sLocalSlotData[4][0x68];
 #pragma push
