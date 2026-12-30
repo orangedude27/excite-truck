@@ -255,7 +255,7 @@ static u8 s_zoneLitePad00[0x48] = {0};
 static s32 s_zoneLiteSlots[4][2] = {0};
 static u8 s_zoneLiteTransform[0x30] = {0};
 static ZoneLitePlayerState s_zoneLiteState[2] = {0};
-extern f32 lbl_80564984;
+extern f32 sZoneLiteTimeReset;
 extern f32 lbl_80564988;
 extern s32 getCurrentPlayerIndex(void);
 extern s32 GetPlayerCarIndex(s32);
@@ -293,7 +293,7 @@ void fn_802A9428(void)
   {
     s_zoneLiteState[index].displayKind = s_zoneLiteState[index].lastValue;
     s_zoneLiteState[index].lastValue = value;
-    s_zoneLiteState[index].timeLeft = lbl_80564984;
+    s_zoneLiteState[index].timeLeft = sZoneLiteTimeReset;
   }
   else if (s_zoneLiteState[index].timeLeft < lbl_80564988)
   {
