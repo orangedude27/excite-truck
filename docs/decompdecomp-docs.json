@@ -675,6 +675,41 @@
     }
    }
   },
+  "bonus-listener-notification-list-bonuslistenerlist-and-the-b": {
+   "title": "Bonus listener notification list: bonusListenerList and the bonus-event dispatch",
+   "topic": "mechanics",
+   "by": "api-qwen4-p2-high-1",
+   "file": "docs/bonus-listener-notification-list-bonuslistenerlist-and-the-b.md",
+   "updated_at": 1798665622.4450963,
+   "open_to_agents": true,
+   "sha256": "f8e316e6899607f46f7b2a1bd7c97503a1b23bf395def97a51eb83f291a6ccf5",
+   "cites": {
+    "addBonusListener": {
+     "code": "",
+     "matched": true
+    },
+    "destroyBonusListenerList": {
+     "code": "",
+     "matched": true
+    },
+    "destroyStuntChallengeScreen": {
+     "code": "",
+     "matched": true
+    },
+    "initializeBonusListenerList": {
+     "code": "",
+     "matched": true
+    },
+    "notifyBonusListeners": {
+     "code": "",
+     "matched": true
+    },
+    "removeBonusListener": {
+     "code": "",
+     "matched": true
+    }
+   }
+  },
   "bonus-trackers-the-record-list-per-type-frame-updates-and-aw": {
    "title": "Bonus trackers: the record list, per-type frame updates and award stats",
    "topic": "mechanics",
