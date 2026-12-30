@@ -32,8 +32,8 @@ and that is how the curve evaluator treats it:
 [fillCarEntry](../src/auto/text_801D1184_.c "[[fillCarEntry]]") takes the car object `gCarTable[carIndex]`, gathers three of its
 acoustic parameters (the floats at +0x2DC, +0x2E4 and +0x2E8) plus two more floats
 out of the car's tuning bundle at +0x32C, and passes them to
-[buildCarEngineSoundCurve](../src/auto/text_8018185C_.c "[[buildCarEngineSoundCurve]]") with a 1.25 scale (`carEntryBundleScale`) applied to the
-first. That helper packs the six scalars into a local array and calls
+[buildCarEngineSoundCurve](../src/auto/text_8018185C_.c "[[buildCarEngineSoundCurve]]") with a 1.25 scale (`carEntryBundleScale`) applied to
+the first. That helper packs the six scalars into a local array and calls
 [computeEngineSoundCurve](../src/auto/text_8018185C_.c "[[computeEngineSoundCurve]]"), which is where the coefficients above are actually
 computed: it normalises the RPM terms (5252.0f / value), clamps small divisors to
 1e-05f, derives the excess-range start as `y / 8000`, and writes the two
@@ -56,19 +56,44 @@ volumes. [updateEngineSoundEntries](../src/auto/text_801D1184_.c "[[updateEngine
 [updateEngineSoundCollection](../src/game/engsnd.c "[[updateEngineSoundCollection]]") is the sibling mixer (main/game/engsnd) that later
 turns per-entry values into playback rates and volumes for the sound objects.
 
-## Gear selection (unverified decompilation)
+## Gear selection
 
-A second, per-car record (the object behind `Obj801D`, 0x2C bytes plus eight
-16-byte gear records) drives the actual gear/rpm behaviour. [initCarEngineSound](../src/auto/text_801D14EC_.c "[[initCarEngineSound]]")
-samples the same curve table to build, for each gear, the speed interval
-`[r->b, r->c..d]` at which the next gear should be engaged, scaling each record
-by the car's gear ratios (`gCarTable[idx] + 0x32C`). [updateCarGearState](../src/auto/text_801D14EC_.c "[[updateCarGearState]]")
-(0x801D183C) is the per-frame update: it compares the current rpm against the
-current gear's interval and steps the gear index up or down, holds a shift timer
-so a gear change cannot be made in quick succession, and finally sets the
-playback multiplier to `p->mul * gear[|gear| - 1].a`. [resetCarEngineSoundState](../src/auto/text_801D14EC_.c "[[resetCarEngineSoundState]]")
-clears the dynamic half of that record between races so the car starts in first
-gear with no shift timer.
+A second per-car record (the object behind `CarEngineSoundState`/`Obj801D`,
+0x2C bytes of scalars plus a table of 16-byte gear rows) drives gear/rpm
+behaviour. [initCarEngineSound](../src/auto/text_801D14EC_.c "[[initCarEngineSound]]") builds it once per car from
+`cfg = gCarTable[carIndex]`:
+
+* `state->mul` = float at `cfg+0x35C`; `state->div` =
+  `0.10472f * (cfgBase + cfgScale*(cfgTop - cfgBase)) / mul` with cfgBase =
+  `cfg+0x23E8`, cfgScale = `cfg+0x358`, cfgTop = `cfg+0x2544` (0.10472 ≈ 2π/60,
+  an RPM→rad/s conversion); `state->max` = int at `cfg+0x360`.
+* each gear row starts as `rec[i].a` = float at `cfg+0x364 + 4*i` (the per-gear
+  ratio copied from the tuning bundle at `cfg+0x32C`), the whole gear array is
+  first cleared by a 0x70-byte memset (at most 7 gears fit).
+* for every gear but the top one, it scans `speed` upward from
+  `engineCurveSampleStartSpeed` (3500) in steps of 50.0f while
+  `speed < curve[12]`, evaluating the same two-branch curve value as
+  [updateCarEngineSoundEntry](../src/auto/text_801D1184_.c "[[updateCarEngineSoundEntry]]") (without the gain) at `speed` and at the next
+  gear's equivalent speed (`y = speed * rec[i+1].a / rec[i].a`), forming an
+  output estimate `base * (value - curve[7]*speed)` for each gear, and stops at
+  the first speed where the next gear's estimate exceeds the current gear's.
+  That speed over `rec[i].a` becomes the upshift point `rec[i].b`; the top gear
+  gets `rec[i].b = 100000.0f` (never upshift).
+* `rec[i].c = 0.85 * min(curve[12]/rec[i].a, rec[i-1].b)` and
+  `rec[i].d = 0.9 *` the same min (first gear: both 0) — a hysteresis band below
+  the upshift point.
+
+[updateCarGearState](../src/auto/text_801D14EC_.c "[[updateCarGearState]]") (0x801D183C) is the per-frame update: it computes a target
+speed `v = (k + b*(m*a - k)) / div` (m = `cfg+0x25D8`, k = `cfg+0x25CC`, a/b =
+tuning floats `0x80562A6C`/`0x80562A70`), steps the gear index up when
+`v > rec[cur-1].b` and down when `v` falls below the band
+`rec[cur-1].d + gain*(rec[cur-1].c - rec[cur-1].d)` (gain = `cfg+0x25F4`), holds
+shift timers (`timer1`/`timer2`) so a gear change cannot repeat in quick
+succession (force-commit after 0.25 s, blip `f4` by 0.8 upshift / -1.0 downshift),
+and finally sets the playback multiplier to `state->mul * rec[|gear| - 1].a`
+scaled by -0.67 for reverse gear. [resetCarEngineSoundState](../src/auto/text_801D14EC_.c "[[resetCarEngineSoundState]]") clears the dynamic
+half of that record between races so the car starts in first gear with no shift
+timer.
 
 The split of responsibility matters when porting: the 13-float table is pure
 data derived from the car's tuning, while the gear record is runtime state that
