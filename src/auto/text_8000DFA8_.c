@@ -951,7 +951,7 @@ void drawUiLabel(s32 message, s32 regionId, s32 unused) {
     extern f32 getLayoutRegionSplitTop(s32);
     extern void queueColoredQuad(s32, f32, f32, f32, f32);
     extern void queueHorizontalLabelBorder(f32, f32, f32);
-#define QV_PARAM f64
+#define QV_PARAM f32
     extern void queueVerticalLabelBorder(QV_PARAM, QV_PARAM, QV_PARAM);
     extern void drawScaledText(s32, s32, const char *, f32, f32, f32, ...);
     extern f32 gFloatHalf;
