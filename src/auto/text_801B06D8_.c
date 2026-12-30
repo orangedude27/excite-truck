@@ -273,7 +273,7 @@ extern "C" void fn_801B08FC(void *arg0, void *arg1)
       if ((*((s32 *) (n + 0x10))) == 0)
       {
         Ent *tbl = (Ent *) sDeityUpdateQueue;
-        s32 cnt = sDeityUpdateQueue[0x10];
+        register s32 cnt = sDeityUpdateQueue[0x10];
         f32 key = ((float) sCurrentGameTime) - ((sFrameSeconds * ((f32) (cur + 1))) / 16.0f);
         if ((u32) cnt < 8)
         {
@@ -812,7 +812,7 @@ extern void refreshParticipantFlag(s32);
 #pragma cplusplus off
 #pragma cplusplus on
 #pragma push
-#pragma processor 750
+#pragma scheduling on
 extern "C" void updateDeitySlotProgress(s32 arg0, f32 farg0) {
     struct Progress {
         virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
@@ -835,7 +835,6 @@ extern "C" void updateDeitySlotProgress(s32 arg0, f32 farg0) {
         virtual void complete(s32, s32);
     };
     u8 *state = (u8 *)arg0;
-    register s32 copied;
     s32 one;
     s32 resource;
     s32 count;
@@ -868,7 +867,7 @@ extern "C" void updateDeitySlotProgress(s32 arg0, f32 farg0) {
                 if (count == (s32)sDeitySlotCutoff + 1)
                     lbl_8055E698 = 1;
             }
-            copied = *(s32 *)(state + 0x14);
+            register s32 copied = *(s32 *)(state + 0x14);
             *(s32 *)(state + 0x68) = copied;
             if (copied == (s32)sDeitySlotCutoff + 1) {
                 Abend_Log(lbl_80335AD8, *(s32 *)(state + 0x60), farg0);
@@ -1856,7 +1855,10 @@ extern "C" void fn_801B2910(void) {
     if (sSubtaskManager != 0) {
         ((Obj *)sSubtaskManager)->v7();
     }
-    armRaceStartDeadline(sCurrentGameTime + lbl_80562618);
+    {
+        f32 t = sCurrentGameTime;
+        armRaceStartDeadline(lbl_80562618 + t);
+    }
     one = (s32)sDeitySlotCount == 1;
     if (one) {
         f31 = lbl_805625BC;
@@ -1868,12 +1870,11 @@ extern "C" void fn_801B2910(void) {
     } else {
         f30 = lbl_805625B8;
     }
-    p = sDeitySlotOrderTable;
     a = 0;
     b = 0;
-    for (i = 0; i < (s32)sDeitySlotCount; i++, p++) {
-        u8 *o = (u8 *)sDeitySlotTable + (*p << 7);
-        if ((i & 1) || one) {
+    for (s32 k = 0; k < (s32)sDeitySlotCount; k++) {
+        u8 *o = (u8 *)sDeitySlotTable + (sDeitySlotOrderTable[k] << 7);
+        if ((k & 1) || one) {
             *(s32 *)(o + 0x34) = a;
             *(f32 *)(o + 0x38) = f30;
             a = ((Obj *)o)->v6();
@@ -2114,7 +2115,8 @@ extern "C" s32 deitySlotGetResourceType(s32 slotIndex) {
 extern f32 lbl_8056261C;
 extern f32 fn_801365C4(void *, void *);
 extern double __fabs(double);
-#pragma scheduling on
+#pragma push
+#pragma processor 750
 f32 getDeitySlotRankGap(s32 arg0, s32 arg1) {
     void *base = sDeitySlotTable;
     void *obj0 = (u8 *)base + (arg0 << 7);
@@ -2122,6 +2124,7 @@ f32 getDeitySlotRankGap(s32 arg0, s32 arg1) {
     void *first;
     void *second;
     s32 difference;
+    s32 borrow;
 
     if (*(s32 *)((u8 *)obj0 + 8) - 1 < *(s32 *)((u8 *)obj1 + 8) - 1) {
         first = obj0;
@@ -2130,11 +2133,8 @@ f32 getDeitySlotRankGap(s32 arg0, s32 arg1) {
         first = obj1;
         second = obj0;
     }
-    difference = (*(u32 *)((u8 *)first + 0x14) -
-                  *(u32 *)((u8 *)second + 0x14)) -
-                 ((u32)*(u32 *)((u8 *)first + 0x74) <
-                  (u32)*(u32 *)((u8 *)second + 0x74));
-    if (difference != 0)
+    borrow = *(u32 *)((u8 *)first + 0x74) < *(u32 *)((u8 *)second + 0x74);
+    if ((difference = (*(s32 *)((u8 *)first + 0x14) - *(s32 *)((u8 *)second + 0x14)) - borrow) != 0)
         return lbl_8056261C * (f32)difference;
     {
         double magnitude = __fabs((f64)fn_801365C4(*(void **)((u8 *)second + 0x58),
