@@ -7846,6 +7846,24 @@
     }
    }
   },
+  "3f0ee006fdd6474289dae8c9821da503": {
+   "basis": "matched",
+   "page": "car-engine-sound-the-per-car-curve-table-and-gear-selection",
+   "status": "proposed",
+   "created_at": 1798649077.7991781,
+   "updated_at": 1798649077.7991781,
+   "written": false,
+   "aside": "",
+   "by": "api-deepseek-v4.1-flash-1017-6",
+   "text": "The shifter's 16-byte gear record (Rec801D) has fixed roles: a = gear ratio copied from the car's tuning bundle (gCarTable[carIndex]+0x32C+0x38), b = upshift speed to the next gear (100000.0f = never, top gear), c/d = downshift band, written as 0.85f/0.9f of the previous gear's b. The state record is 0x9C bytes with its gear array cleared by a 0x70-byte memset, so at most 7 gears are filled.",
+   "evidence": "[[initCarEngineSound]] (0x801D1540, matched): rec[i].a copied from gCarTable[idx]+0x32C+0x38; rec[i].b is the sampled upshift speed (100000.0f for the top gear); rec[i].c/rec[i].d = 0.85f/0.9f of the previous gear's b (*(float*)(prevRec+0x20)), clamped by curve[12]/ratio; memset(rec,0,0x70) = 7 records inside a 0x9C-byte state record.",
+   "cites": {
+    "initCarEngineSound": {
+     "code": "",
+     "matched": true
+    }
+   }
+  },
   "50dface3c83144ed939a83e6fdbd5af4": {
    "basis": "assembly",
    "page": "nearby-map-mesh-drawing-and-the-shadow-map-overlay",
