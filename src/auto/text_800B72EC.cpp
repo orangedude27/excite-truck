@@ -5818,7 +5818,7 @@ extern "C" void applyRampScalePair(void *state, s16 rampSet, s16 index, void *sl
         0x00100000, 0x00100000, 0x000016A0, 0x000016A0,
         0x00100000,
     };
-    Fn800BD710Obj *obj = (Fn800BD710Obj *)state;
+    RampScaleState *obj = (RampScaleState *)state;
     s32 *slotA = (s32 *)slotAPtr;
     s32 *slotB = (s32 *)slotBPtr;
     if (obj->mode == 0) {
