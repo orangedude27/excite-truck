@@ -1,3 +1,4 @@
+// Camera-move / spline evaluation unit (auto text at 0x801A6370). (build re-check probe)
 // Session note (after 2026-06-29): claimed fn_800D0E68 via claim_readable; it is the
 // homebutton::Controller constructor. rename_symbol fn_800D0E68 -> homeButtonControllerConstructor
 // applied in all 4 files. Readable bodies + purpose comments landed via edit_file in
