@@ -29,7 +29,7 @@ typedef struct {
 typedef Rec801D CarSoundGear;          /* one gear's row of the engine-sound shift table */
 typedef Obj801D CarEngineSoundState;   /* one car's engine-sound state record in gCarStateRecords */
 extern unsigned char *gCarTable[];
-extern float sEngineZero, rpmOvershootScale, rpmCorrectionWeight, downshiftHoldLimit, shiftHoldLimit, frameDeltaTime, shiftChangeTimeout, upshiftBlipAmount, downshiftBlipAmount, lbl_80562A8C;
+extern float sEngineZero, rpmOvershootScale, rpmCorrectionWeight, downshiftHoldLimit, shiftHoldLimit, frameDeltaTime, shiftChangeTimeout, upshiftBlipAmount, downshiftBlipAmount, reverseGearRateScale;
 extern int getAbs(int);
 #pragma scheduling invalid_target
 extern char lbl_80338238[];
@@ -367,7 +367,7 @@ void updateCarGearState(int arg0, int idx)
     p->out = x;
     if (cur < 0)
     {
-      p->out = (float)(double)x * lbl_80562A8C;
+      p->out = (float)(double)x * reverseGearRateScale;
     }
   }
 }
