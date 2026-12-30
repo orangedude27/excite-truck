@@ -8172,9 +8172,13 @@ void fn_8012440C(void *arg0, void *arg1) {
 #pragma opt_lifetimes on
 #pragma opt_dead_code on
 #pragma opt_common_subs on
-void fftSplitDirectKernel(void *arg0, void *arg1) {
-    f32 *a = (f32 *)arg0;
-    f32 *w = (f32 *)arg1;
+/* Fixed 16-point split-radix butterfly stage: eight complex samples (re/im pairs)
+ * transformed in place, with the one twiddle w[1] expanded across the odd-indexed
+ * outputs; used by the n==16 paths of fftForwardTransform/fftInverseRadix4Core and
+ * by fftSplitCore, which follow it with a fixed result reorder. */
+void fftSplitDirectKernel(void *samples, void *twiddles) {
+    f32 *a = (f32 *)samples;
+    f32 *w = (f32 *)twiddles;
     f32 wn4r, x0r, x0i, x1r, x1i, x2r, x2i, x3r, x3i;
     f32 y0r, y0i, y1r, y1i, y2r, y2i, y3r, y3i;
     f32 y4r, y4i, y5r, y5i, y6r, y6i, y7r, y7i;
