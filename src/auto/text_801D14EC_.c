@@ -5,12 +5,7 @@
  * from the car's tuning bundle at +0x32C; b (upshift) is the sampled speed at which
  * this gear hands over to the next one; c (downshiftLo) and d (downshiftHi) bound the
  * band below which the shifter drops a gear, 85%/90% of the previous gear's upshift. */
-typedef struct {
-    union {
-        struct { float ratio, upshiftSpeed, downshiftLo, downshiftHi; };
-        struct { float a, b, c, d; };
-    };
-} Rec801D;
+typedef struct { float ratio, upshiftSpeed, downshiftLo, downshiftHi; } Rec801D;
 /* Per-car engine-sound state: one 0x9C-byte record per active car in gCarStateRecords
  * (rec[] is declared as eight records but only max <= 7 gears are ever filled, which is
  * why the rec-array memset below is 0x70 bytes). out is the playback multiplier the
