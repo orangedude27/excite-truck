@@ -315,7 +315,7 @@ void buildLookAtFrame(float *frame, const float *target, const float *eye) {
 #pragma pop
 extern void applyViewMatrixRecord(unsigned int *, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int);
 #pragma push
-#pragma processor 750
+#pragma scheduling full
 #pragma dont_inline on
 /* Copy the 12-word matrix at src into the current draw-list matrix buffer, then hand words 10..4 to applyViewMatrixRecord. */
 void DrawList_loadMatrix(unsigned int *src) {
