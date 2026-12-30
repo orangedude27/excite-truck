@@ -2149,7 +2149,7 @@ funcptr_t setDebugPositionToReference(void) {
     sndvec_copy(&sPosSlot, &sRefPos.v);
     sDebugPosFlag = 1;
     sndvec_copy(&sSavedPos, &sRefPos.v);
-    lbl_8055E868 = saveDebugReferencePosition;
+    sMenuAction = saveDebugReferencePosition;
     return saveDebugReferencePosition;
 }
 void resetDebugPosition(void) {
