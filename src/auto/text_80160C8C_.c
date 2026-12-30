@@ -679,48 +679,52 @@ extern void drawWordWrappedText(s32, s32, s32 *, s32, f32, f32, f32, f32, ...);
 extern void setUiText(void *, const char *, ...);
 #pragma scheduling 603
 #pragma cplusplus on
-extern "C" void drawPopupFrameAndMessage(s32 arg0, s32 arg1, s32 arg_sp0) {
-    struct Service {
+/* Popup draw callback (registered with pushPopup): draws the popup's two frame
+ * panels from the popup art set, draws the body message word-wrapped inside the
+ * back panel's width, sets the formatted title text, then draws the "continue"
+ * prompt.  titleMessageId is the title's message id, bodyMessageId the body's. */
+extern "C" void drawPopupFrameAndMessage(s32 titleMessageId, s32 bodyMessageId, s32 arg_sp0) {
+    struct UiManager {
         virtual void f0();
         virtual void *find(const char *);
         virtual void f2();
         virtual void *lookup(const char *);
         virtual s32 create(const char *);
     };
-    u8 *text = sUiNamePool;
-    f32 spC;
-    f32 sp8;
-    void *temp_r3;
-    void *temp_r3_2;
-    register void *temp_r3_3;
+    u8 *uiNames = sUiNamePool;
+    f32 screenX;
+    f32 screenY;
+    void *backPanel;
+    void *frontPanel;
+    register void *messageElement;
 
     if (sUiManager != 0) {
-        temp_r3 = ((Service *)sUiManager)->lookup((const char *)text + 0xC8);
-        if (temp_r3 != 0) {
-            drawUiFrameArtSet(temp_r3, 0x96FFFFFF,
-                (s32)((Service *)sUiManager)->create((const char *)text + 0xD4));
+        backPanel = ((UiManager *)sUiManager)->lookup((const char *)uiNames + UI_POPUP_BACK);
+        if (backPanel != 0) {
+            drawUiFrameArtSet(backPanel, 0x96FFFFFF,
+                (s32)((UiManager *)sUiManager)->create((const char *)uiNames + UI_POPUP_ARTSET));
         }
-        temp_r3_2 = ((Service *)sUiManager)->lookup((const char *)text + 0xE4);
-        if (temp_r3_2 != 0) {
-            drawUiFrameArtSet(temp_r3_2, -1,
-                (s32)((Service *)sUiManager)->create((const char *)text + 0xD4));
+        frontPanel = ((UiManager *)sUiManager)->lookup((const char *)uiNames + UI_POPUP_FRONT);
+        if (frontPanel != 0) {
+            drawUiFrameArtSet(frontPanel, -1,
+                (s32)((UiManager *)sUiManager)->create((const char *)uiNames + UI_POPUP_ARTSET));
         }
-        temp_r3_3 = ((Service *)sUiManager)->find((const char *)text + 0xF0);
+        messageElement = ((UiManager *)sUiManager)->find((const char *)uiNames + UI_POPUP_MESSAGE);
         ((void (*)(f32 *, f32 *, f32, f32, s32))gameToScreenPosition)(
-            &spC,
-            &sp8,
-            *(f32 *)((u8 *)temp_r3_3 + 4),
-            *(f32 *)((u8 *)temp_r3_3 + 8),
-            *(s32 *)((u8 *)temp_r3_3 + 0xC));
-        f32 firstValue = *(f32 *)((u8 *)temp_r3 + 0x10);
-        f32 settingValue = *(f32 *)((u8 *)temp_r3_3 + 0x10);
-        f32 delta = firstValue - sPopupWrapMargin;
-        drawWordWrappedText(*(s32 *)((u8 *)temp_r3_3 + 0x18),
-            *(s32 *)((u8 *)temp_r3_3 + 0x14), (s32 *)&strFormatS, arg1,
-            settingValue, spC, sp8, delta);
-        setUiText(sUiManager, (const char *)text + 0xFC,
-            &strFormatS, arg0);
-        ((Service *)sUiManager)->find((const char *)text + 0x110);
+            &screenX,
+            &screenY,
+            *(f32 *)((u8 *)messageElement + 4),
+            *(f32 *)((u8 *)messageElement + 8),
+            *(s32 *)((u8 *)messageElement + 0xC));
+        f32 panelWidth = *(f32 *)((u8 *)backPanel + 0x10);
+        f32 textScale = *(f32 *)((u8 *)messageElement + 0x10);
+        f32 wrapWidth = panelWidth - sPopupWrapMargin;
+        drawWordWrappedText(*(s32 *)((u8 *)messageElement + 0x18),
+            *(s32 *)((u8 *)messageElement + 0x14), (s32 *)&strFormatS, bodyMessageId,
+            textScale, screenX, screenY, wrapWidth);
+        setUiText(sUiManager, (const char *)uiNames + UI_POPUP_TITLE,
+            &strFormatS, titleMessageId);
+        ((UiManager *)sUiManager)->find((const char *)uiNames + UI_CONTINUE);
         drawEntryText();
     }
 }
