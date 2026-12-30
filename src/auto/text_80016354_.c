@@ -53,10 +53,8 @@ void initDriverVehicleData(void) {
     #undef sRecordCount
 }
 #pragma scheduling reset
-/* Resets/tears down the global object state used by this subsystem: clears
- * counters/handles, frees the primary buffers (gVehicleInfoList, sDriverInfoList),
- * and destroys the two auxiliary objects (sDriverValueFile, sExtraValueFile) if set. */
-/* Tear down the driver/vehicle subsystem: free the driver and vehicle tables and release the parsed value files. */ void shutdownDriverVehicleTables(void) {
+/* Tear down the driver/vehicle subsystem: free the driver and vehicle tables and release the parsed value files. */
+void shutdownDriverVehicleTables(void) {
     extern void *sDriverValueFile;
     extern void *sExtraValueFile;
     gVehicleInfoCount = 0;
