@@ -232,7 +232,7 @@ void resetCarEngineSoundState(int record, int carIndex) {
 #pragma push
 #pragma processor 750
 #pragma scheduling invalid_target
-void fn_801D183C(int arg0, int idx)
+void updateCarGearState(int arg0, int idx)
 {
   Obj801D *p = (Obj801D *) arg0;
   unsigned char *cfg = gCarTable[idx];
@@ -404,16 +404,16 @@ extern int freeNewArrayBlock(int);
 extern int activeCarCount;
 extern int lbl_8055ABD8;
 extern float sEngineZero;
-void fn_801D183C(int, int);
+void updateCarGearState(int, int);
 void initCarEngineSoundThunk(void);
 int operatorNewArray(int, int *);
 int constructNewArray(int, int, int, int);
-/* Update every active car's 0x9C-byte state record in gCarStateRecords via fn_801D183C. */ void updateActiveCarStates(void) {
-    /* Call fn_801D183C on each 0x9C-byte entry in the table at gCarStateRecords. */
+/* Update every active car's 0x9C-byte state record in gCarStateRecords via updateCarGearState. */ void updateActiveCarStates(void) {
+    /* Call updateCarGearState on each 0x9C-byte entry in the table at gCarStateRecords. */
     int offset = 0;
     int index = 0;
     while (index < activeCarCount) {
-        fn_801D183C(gCarStateRecords + offset, index);
+        updateCarGearState(gCarStateRecords + offset, index);
         offset += 0x9c;
         index++;
     }
