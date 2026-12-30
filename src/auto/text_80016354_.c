@@ -617,7 +617,7 @@ extern "C" void registerDriverFromNode(void *configNode) {
 extern char sResourceFileNames[];
 __declspec(section ".sdata") extern char STR_CHASSIS[];
 __declspec(section ".sdata") extern char STR_NO_AI[];
-__declspec(section ".sdata") extern char lbl_80558BD0[];
+__declspec(section ".sdata") extern char FMT_DEC[];
 extern char *gameStrrchr(char *, int);
 extern "C" char *getLocalizedText(char *);
 extern int parseColorString(const char *);
@@ -774,7 +774,7 @@ extern "C" void registerVehicleFromNode(void *arg0) {
         else *(int *)(entry + 0xA4) &= ~(1 << -count2);
         eidx++;
     }
-    boundedSprintf(entry + 0x5C, 8, lbl_80558BD0, *(int *)(entry + 4) & 0xBFFFFFFF);
+    boundedSprintf(entry + 0x5C, 8, FMT_DEC, *(int *)(entry + 4) & 0xBFFFFFFF);
     gVehicleInfoCount = (void *)((int)gVehicleInfoCount + 1);
 }
 #pragma cplusplus reset
