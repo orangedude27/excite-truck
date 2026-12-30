@@ -55,7 +55,7 @@ void initCarEngineSound();
 
 extern void *memset(void *, int, unsigned long);
 extern unsigned char *carEntryArray;
-extern float lbl_80562A50, engineCurveSampleStartSpeed, lbl_80562A5C, lbl_80562A60, lbl_80562A64, lbl_80562A68;
+extern float engineCurveSampleStartSpeed;
 #pragma push
 #pragma processor 750
 #pragma scheduling invalid_target
