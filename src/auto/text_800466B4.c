@@ -868,7 +868,7 @@ init_samples:
 #pragma pop
 extern void WPADiInit(void);
 extern s32 wudGetStatusThunk(void);
-extern void KPADSetSensorHeight();
+extern void KPADSetSensorHeight(void *);
 extern u8 getDPDSensitivity(void);
 extern void OSRegisterVersion(const char *);
 extern f32 lbl_80558E8C;
@@ -886,8 +886,11 @@ void KPADInit(void) {
     u8 rawValue;
     u8 *p;
     s32 i;
+
     WPADiInit();
-    if (wudGetStatusThunk() != 3) return;
+    while (wudGetStatusThunk() != 3) {
+    }
+
     p = lbl_8037C808;
     f29 = lbl_80560BD8;
     f30 = lbl_80560BE4;
@@ -896,33 +899,32 @@ void KPADInit(void) {
         *(s32 *)(p + 0x3FC) = 0;
         *(s32 *)(p + 0x3F0) = 0;
         *(s32 *)(p + 0x3F4) = 0;
-        *(s32 *)(p + 0x5C) = 0xFD;
         *(s32 *)(p + 0x3F8) = 0;
+        *(s32 *)(p + 0x5C) = 0xFD;
         *(s16 *)(p + 0x114) = i - 4;
+
         read_kpad_stick(i, (KPADInsideStatus *)p);
+
         *(f32 *)(p + 0xA8) = lbl_80558E8C;
-        *(s32 *)(p + 0xBC) = lbl_8055D980;
         *(u32 *)(p + 0xAC) = lbl_80558E90;
+        *(u32 *)(p + 0xB0) = lbl_80558E94;
         *(u32 *)(p + 0xB4) = lbl_80558E98;
         *(u32 *)(p + 0xB8) = lbl_80558E9C;
-        *(u32 *)(p + 0xB0) = lbl_80558E94;
+        *(s32 *)(p + 0xBC) = lbl_8055D980;
         *(s32 *)(p + 0xC0) = lbl_8055D984;
-        KPADSetSensorHeight(p, lbl_8055D980);
-        *(f32 *)(p + 0xA0) = f29;
-        *(f32 *)(p + 0x98) = f29;
-        *(f32 *)(p + 0x90) = f29;
-        *(f32 *)(p + 0x88) = f29;
-        *(f32 *)(p + 0xA4) = f30;
-        *(f32 *)(p + 0x9C) = f30;
-        *(f32 *)(p + 0x94) = f30;
-        *(f32 *)(p + 0x8C) = f30;
+
+        KPADSetSensorHeight(p);
+
+        *(f32 *)(p + 0x88) = *(f32 *)(p + 0x90) = *(f32 *)(p + 0x98) = *(f32 *)(p + 0xA0) = f29;
+        *(f32 *)(p + 0x8C) = *(f32 *)(p + 0x94) = *(f32 *)(p + 0x9C) = *(f32 *)(p + 0xA4) = f30;
         rawValue = getDPDSensitivity();
-        *(u16 *)(p + 0x3E0) = 0x9C40;
+        *(u16 *)(p + 0x3E0) = 40000;
         *(u16 *)(p + 0x3E2) = 0;
-        *(u16 *)(p + 0x3E8) = 0x9C40;
+        *(u16 *)(p + 0x3E8) = 40000;
         *(u16 *)(p + 0x3EA) = 0;
         lbl_80558EB8 = f30 + (f32)rawValue;
     }
+
     lbl_8055D99C = f30 / lbl_80558EBC;
     lbl_8055D9A8[0] = lbl_80560BEC + lbl_80558EB4;
     lbl_8055D9B0 = lbl_80558EA0 / lbl_80560BE0;
@@ -932,11 +934,14 @@ void KPADInit(void) {
     lbl_8055D9A8[1] = lbl_80560C30 + lbl_80558EB4;
     lbl_8055D998 = lbl_80560BEC / lbl_80558EBC;
     lbl_8055D994 = lbl_80558EA8 * lbl_80558EA8;
+
     p = lbl_8037C808 + 0xC00;
-    do {
+    __repair_rows: {
         reset_kpad(p);
         p -= 0x400;
-    } while (p >= lbl_8037C808);
+    }
+if (p >= lbl_8037C808) goto __repair_rows;
+
     OSRegisterVersion(lbl_80558E88);
 }
 #pragma fp_contract reset
