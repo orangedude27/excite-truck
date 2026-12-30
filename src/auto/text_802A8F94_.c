@@ -17,7 +17,6 @@ extern void PSVECCrossProduct(f32 *, f32 *, f32 *);
 extern void PSVECNormalize(f32 *, f32 *);
 extern void fn_80128668(void*);
 /* Global destructor for the model-group registry: clear its groups pointer, count and capacity, and free the storage when shouldFree > 0. */ void *destroyModelGroupRegistry(void *obj, s32 shouldFree) {
-    /* Clear a 3-word object and optionally free it. */
     if (obj != 0) {
         if (obj != 0) {
             *(s32 *)obj = 0;
