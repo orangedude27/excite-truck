@@ -124,10 +124,10 @@ void initCarEngineSound(CarEngineSoundState *gear, int carIndex)
     int gearIndex;
     for (gearIndex = 0; (gearCount = gear->max) > gearIndex; rec++, prevRec += 16, gearIndex++)
     {
-      ratio = rec->a;
+      ratio = rec->ratio;
       if (gearIndex < (gearCount - 1))
       {
-        nextRatio = rec[1].a;
+        nextRatio = rec[1].ratio;
         for (speed = engineCurveSampleStartSpeed; speed < speedLimit; speed += 50.0f)
         {
           {
