@@ -1996,8 +1996,8 @@ void drawArtPanel(void *panel, s32 colorId, s32 texSlot) {
         drawArtEntry((void *)textEntry, (void *)artSet, (u32)pictureIndex);
 }
 #pragma pop
-#pragma dont_inline on
 #pragma push
+#pragma dont_inline on
 /* Resolve an art set via the owner's vtable (slot 4, key artSetIndex) and, if both the entry and the set are non-null, draw the widget art with drawArtEntry. */ extern "C" void hudDrawWidgetArt(void *owner, s32 artEntry, s32 artSetIndex, s32 pictureIndex) {
     /* Look up an object via arg0's vtable (slot f(arg2)); if arg1 and the result are non-null, forward them to drawArtEntry. */
     class V {
@@ -2012,7 +2012,6 @@ void drawArtPanel(void *panel, s32 colorId, s32 texSlot) {
     if (artEntry != 0 && artSet != 0)
         drawArtEntry((void *)artEntry, (void *)artSet, (u32)pictureIndex);
 }
-#pragma dont_inline reset
 #pragma pop
   extern "C" void interpolateHudEntry(void *, s32, s32, f32);
 /* Formats a message with vsprintf, checks for overflow, builds a prefix via interpolateHudEntry, then forwards it for output. */
