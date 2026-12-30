@@ -11,7 +11,7 @@ extern f32 sZoneLiteZero;
 
 extern u8 gZoneLiteForceSlot;
 extern char lbl_804BD6F8[];
-extern f32 sZoneLiteDefaultExtent, sZoneLiteHalfScale, lbl_8056497C, lbl_80564980;
+extern f32 sZoneLiteDefaultExtent, sZoneLiteHalfScale, sZoneLiteOne, lbl_80564980;
 extern void MRModel_GetBoundingBoxArray(void *, f32 *);
 extern void PSVECCrossProduct(f32 *, f32 *, f32 *);
 extern void PSVECNormalize(f32 *, f32 *);
@@ -162,7 +162,7 @@ void fn_802A9090(f32 *pos, f32 *dir)
     m[2] = dz;
     m[1] = sZoneLiteZero;
     m[3] = sZoneLiteZero;
-    m[4] = lbl_8056497C;
+    m[4] = sZoneLiteOne;
     m[5] = sZoneLiteZero;
   }
   PSVECCrossProduct(m, m + 3, m + 6);
