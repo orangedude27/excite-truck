@@ -47,7 +47,6 @@ void createCarelemgrSecond(void) {
 }
 #pragma scheduling on
 
-extern float sEngineZero;
 void initCarEngineSound();
 /* Tail-call trampoline into initCarEngineSound. */ void initCarEngineSoundThunk(void) {
     initCarEngineSound();
