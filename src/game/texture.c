@@ -550,9 +550,9 @@ void releaseTextureRef(int arg0)
     offset = arg0 * 0x4C;
     base = (char *) gTextureSlotTable;
     entry = (int *) (base + offset);
-    if ((entry[0] - 1) <= (0 - 1))
+    if (entry[0] <= 0)
     {
-      Abend_Panic(lbl_8034B8E0, (base + offset) + 4);
+      Abend_Panic(lbl_8034B8E0, (base + offset) + 4, entry[0]);
     }
   }
   offset = arg0 * 0x4C;
