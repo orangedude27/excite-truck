@@ -3496,8 +3496,12 @@ extern "C" void drawCareerIconRing(void *widget) {
     };
     extern void screenToCentered(float *, float *, int, int);
     extern double cos(double), sin(double), __fabs(double);
-    extern float sCareerRingRadiusScale, sCareerRingStepAngleFour, sCareerRingStepAngleDefault;
-    extern float sCareerRingBaseAngle, sCareerRingBlendBase, sFillComplete;
+    extern float sCareerRingRadiusScale;
+    extern float sCareerRingStepAngleFour;
+    extern float sCareerRingStepAngleDefault;
+    extern float sCareerRingBaseAngle;
+    extern float sCareerRingBlendBase;
+    extern float sFillComplete;
     extern float s_floatEpsilon[];
     extern int sEmptyStarArt[], sFullStarArt[];
     float stepAngle, centerX, centerY, ringRadius, baseAngle, blendBase, fullFill, angle, iconX, iconY;
