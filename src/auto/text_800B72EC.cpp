@@ -117,7 +117,6 @@ struct RampScaleState {
     u8 pad9EC[0xA6E - 0x9EC];
     s16 tab[33];
 };
-typedef struct RampScaleState Fn800BD710Obj; /* previous generated name */
 extern "C" s32 VFiPFDIR_CheckEntry(u8 *, u8 *, s32, s32, u32, s32, s32 *, s32);
 extern "C" s32 VFiPFENT_LoadLFNEntryFieldsFromBuf(void *, void *);
 extern "C" s32 VFiPFFAT_FormatShortNameField(void *, void *, s32);
