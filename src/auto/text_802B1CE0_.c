@@ -690,8 +690,10 @@ extern int callWithCallback(void *, int);
 extern int ResourceEntry_GetName(void *);
 extern void Abend_Panic(const char *, ...);
 #pragma push
+#pragma processor 750
 #pragma cplusplus on
 #pragma use_lmw_stmw off
+#pragma scheduling off
 /**
  * ObjectPlacer constructor -- constructObjectSetPlacer calls this for every
  * model sub-item named "object" after allocating the 0x2A8-byte object
