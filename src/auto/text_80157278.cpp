@@ -971,11 +971,10 @@ extern "C" void* CarHitTracker_create(void* arg0, s32 arg1, s32 arg2) {
     *(void**)arg0 = &lbl_8032EDD4[0];
     struct Elem { f32 x; f32 y; };
     Elem* q = (Elem*)((u8*)arg0 + 0x24C);
-    Elem* end = q + 8;
     do {
         q->x = 0.0f;
         q++;
-    } while (q < end);
+    } while (q < (Elem*)((u8*)arg0 + 0x28C));
     temp2 = (u8*)arg0;
     *(s32*)(temp2 + 0x298) = arg2;
     *(f32*)(temp2 + 0x290) = 0.0f;
@@ -1013,6 +1012,8 @@ extern "C" void* JumpComboTracker_create(void* self, s32 config, s32 courseIndex
     *(void**)self = s_jumpComboTrackerVtable;
     return self;
 }
+#pragma push
+#pragma opt_propagation off
 extern "C" void *ThrowTracker_create(void *self, s32 arg1, s32 arg2)
 {
     extern char lbl_8032EF08[];
@@ -1032,8 +1033,8 @@ extern "C" void *ThrowTracker_create(void *self, s32 arg1, s32 arg2)
         p += 0x38;
     } while (p < base + 0x244);
 
-    *(s32 *)(base + 0xc) = 0;
     *(s32 *)(base + 0x4) = arg2;
+    *(s32 *)(base + 0xc) = 0;
     *(s32 *)(base + 0x244) = arg1;
     *(s32 *)(base + 0x258) = 0;
     *(f32 *)(base + 0x250) = 0.5f;
@@ -1041,17 +1042,18 @@ extern "C" void *ThrowTracker_create(void *self, s32 arg1, s32 arg2)
     *(s32 *)(base + 0x248) = 0;
     *(void **)base = lbl_8032EF08;
     q = base + 0x270;
+    end = base + 0x2f0;
     do {
         *(s32 *)(q + 0x0) = 0;
         *(s32 *)(q + 0x4) = 0;
         q += 0x10;
-    } while (q < (char *)self + 0x2f0);
+    } while (q < end);
 
     *(s32 *)(base + 0x26c) = 0;
     *(u8 *)(base + 0x2f0) = 0;
     return self;
 }
-#pragma scheduling on
+#pragma pop
 extern "C" f32 F32_ONE;
 extern "C" f32 lbl_80561758;
 extern "C" void* getRaceStateBlock(void);
@@ -1344,10 +1346,11 @@ extern void lbl_8032F350(void);
 #pragma always_inline on
 static inline int BonusListenerList_Find(void *obj) {
     UnkFD34 *l = (UnkFD34 *)bonusListenerList;
-    s32 *p = l->items;
+    void **p = (void **)l->items;
+    int n = *(volatile int *)&l->count;
     int i = 0;
-    for (; i < l->count; i++) {
-        if ((void *)*p == obj) return i;
+    for (; i < n; i++) {
+        if (*p == obj) return i;
         p++;
     }
     return -1;
