@@ -305,8 +305,6 @@ void *findPathStretch(float *point, void *unused, void *list) {
 #pragma processor 750
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
-#pragma push
-#pragma scheduling 603
 void fn_801355C0(void *arg0, s32 arg1, s32 arg2, void *arg3, s32 arg4) {
     extern double mslSqrt(float);
     extern double __fabs(double);
