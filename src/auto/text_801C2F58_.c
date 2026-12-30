@@ -2133,7 +2133,7 @@ static inline void sndvec_copy(Vec *dst, Vec *src) {
 
 #pragma push
 #pragma opt_propagation on
-funcptr_t fn_801C7990(void) {
+funcptr_t setDebugPositionToReference(void) {
     static char pad_238[0x4D4 - 0x238];
     static Vec sSavedPos;
     static struct {
@@ -2905,7 +2905,7 @@ void fn_801C855C(void)
   items = (struct Entry *) operatorNewArray(0x20, &lbl_8055AA78);
   *((struct Entry **) (((char *) root) + 0x100)) = items;
   items[0].name = (void *) (base + 0x7f8);
-  items[0].callback = (void *) fn_801C7990;
+  items[0].callback = (void *) setDebugPositionToReference;
   items[0].id = 0x11;
   items[0].flags = 0x0;
   items = (struct Entry *) (*((volatile struct Entry **) (((char *) root) + 0x100)));
