@@ -1180,12 +1180,12 @@ void releaseTextureSlotResource(int arg0)
   char *temp_r31;
   char *temp_r29;
   char *temp_r30;
-  int mergeCandidate;
   char *node;
   char **scanLink;
   char *pool;
   char **link;
   char **mergeLink;
+  int mergeCandidate;
   int merged;
   int pageSize;
   char *other;
