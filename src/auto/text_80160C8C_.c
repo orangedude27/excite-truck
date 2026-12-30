@@ -657,8 +657,8 @@ void *clearGateChallengeEntryList(void *challenge, s32 deleteFlag) {
 }
 
 #pragma dont_inline on
-/* Handles simple system events when available; event 3 clears a flag and runs cleanup, returning success. */
-/* Handles system event 3 for an active challenge task: clears the selected subtask index (selectedSubtaskIndex) and restarts the physics fade via restartPhysicsFade, returning 1 if handled. */ s32 handleChallengeSystemEvent(s32 eventId) {
+/* Handles system event 3 for an active challenge task: clears the selected subtask index (selectedSubtaskIndex) and restarts the physics fade via restartPhysicsFade, returning 1 if handled. */
+s32 handleChallengeSystemEvent(s32 eventId) {
     if (isChallengeTaskActive() != 0) {
         switch (eventId) {
         case 3:
