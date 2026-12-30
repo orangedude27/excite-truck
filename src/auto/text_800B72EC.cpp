@@ -5782,14 +5782,14 @@ extern "C" void fn_800BC538(u8 *arg0, u8 *arg1, u8 *arg2, s32 arg3, u8 *arg4, s1
 extern s32 lbl_802F3238[];
 /** Apply one ramp step to a pair of 12.20 fixed-point mixer slots.
  *
- * The object at `state` carries a 33-entry per-instance ramp table (+0xA6E) filled on
+ * The object at `effectPtr` carries a 33-entry per-instance ramp table (+0xA6E) filled on
  * first use from one of two shared constant ramps: `rampSet` 1 selects the steep one
  * (halving every two entries), any other value the shallow one (halving every four).
- * `index` selects the factor: an odd index keeps `slotB` equal to `slotA` and scales
- * `slotA` in place, an even index writes the scaled value to `slotB`.  When the
- * object's mode word (+4) is 0 the per-instance table is not used at all: the two
- * 8-entry crossfade ramps (tab1/tab0) are multiplied into the pair instead and both
- * slots are written.  The mixer loops call this for every slot pair of a row block.
+ * `step` selects the factor: an odd step keeps slotB equal to slotA and scales slotA in
+ * place, an even step writes the scaled value to slotB.  When the object's mode word
+ * (+4) is 0 the per-instance table is not used at all: the two 8-entry crossfade ramps
+ * (fadeOutRamp/fadeInRamp) are multiplied into the pair instead and both slots are
+ * written.  The mixer loops call this for every slot pair of a row block.
  *
  * The four ramps are duplicated here as function-local constants, in the same order as
  * the shared table lbl_802F3238 (see RampTables) that the byte-identical copies of this
