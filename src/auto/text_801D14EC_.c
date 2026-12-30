@@ -76,19 +76,19 @@ extern float engineCurveSampleStartSpeed;
 void initCarEngineSound(CarEngineSoundState *gear, int carIndex)
 {
   float speedSquared;
-  unsigned char *cfg = gCarTable[carIndex];
+  unsigned char *tuning = gCarTable[carIndex];
   float *curve = (float *) (carEntryArray + (carIndex * 0x34));
-  unsigned char *ratios = cfg + 0x32c;
+  unsigned char *ratios = tuning + 0x32c;
   float speedLimit;
   float rpmGain;
   float rpmLow;
   float rpmBlend;
   float rpmHigh;
-  do { rpmGain = *((float *) (cfg + 0x35c));
+  do { rpmGain = *((float *) (tuning + 0x35c));
   gear->mul = rpmGain;
-  rpmHigh = *((float *) (cfg + 0x2544));
-  rpmLow = *((float *) (cfg + 0x23e8));
-  rpmBlend = *((float *) (cfg + 0x358)); } while (0);
+  rpmHigh = *((float *) (tuning + 0x2544));
+  rpmLow = *((float *) (tuning + 0x23e8));
+  rpmBlend = *((float *) (tuning + 0x358)); } while (0);
   gear->div = (.10472f * (rpmLow + (rpmBlend * (rpmHigh - rpmLow)))) / rpmGain;
   speedLimit = curve[12];
   memset(gear->rec, 0, 0x70);
