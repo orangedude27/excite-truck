@@ -5795,23 +5795,23 @@ extern s32 lbl_802F3238[];
  * the shared table lbl_802F3238 (see RampTables) that the byte-identical copies of this
  * routine in the sibling overlays read: reading the shared table from this unit changes
  * the emitted relocations and loses the match. */
-extern "C" void applyRampScalePair(void *state, s16 rampSet, s16 index, void *slotAPtr, void *slotBPtr) {
-    /* Crossfade ramps used when the object's mode word is 0: `index` selects the factor
-     * that fades slot A out (tab1, 1.0 -> 0) and slot B in (tab0, 0 -> 1.0). */
-    static const s32 tab0[8] = {
+extern "C" void applyRampScalePair(void *effectPtr, s16 rampSet, s16 step, void *slotAPtr, void *slotBPtr) {
+    /* Crossfade ramps used when the object's mode word is 0: `step` selects the factor
+     * that fades slot A out (fadeOutRamp, 1.0 -> 0) and slot B in (fadeInRamp, 0 -> 1.0). */
+    static const s32 fadeInRamp[8] = {
         0x00000000, 0x00036195, 0x0005DB3D, 0x00080000,
         0x000A24C2, 0x000C9E6A, 0x00100000, 0x00100000,
     };
-    static const s32 tab1[8] = {
+    static const s32 fadeOutRamp[8] = {
         0x00100000, 0x000C9E6A, 0x000A24C2, 0x00080000,
         0x0005DB3D, 0x00036195, 0x00000000, 0x00000000,
     };
-    /* Per-instance ramp sources.  tab3 halves every two entries (steep: about -3 dB per
-     * ramp step), tab2 every four (shallow: about -1.5 dB); a few of tab3's tail entries
-     * repeat 1.0 in the original data.  Only the low 16 bits of the first 33 words are
-     * copied.  tab2's trailing words are the byte-pattern constants that follow this ramp
-     * in the original .rodata and are never read. */
-    static const s32 tab2[42] = {
+    /* Per-instance ramp sources.  steepRamp halves every two entries (about -3 dB per
+     * ramp step, `rampSet` 1), shallowRamp every four (about -1.5 dB); a few of
+     * steepRamp's tail entries repeat 1.0 in the original data.  Only the low 16 bits of
+     * the first 33 words are copied.  shallowRamp's trailing words are the byte-pattern
+     * constants that follow this ramp in the original .rodata and are never read. */
+    static const s32 shallowRamp[42] = {
         0x00100000, 0x00100000, 0x000D744F, 0x000D744F,
         0x000B504F, 0x000B504F, 0x0009837F, 0x0009837F,
         0x00080000, 0x00080000, 0x0006BA27, 0x0006BA27,
@@ -5825,7 +5825,7 @@ extern "C" void applyRampScalePair(void *state, s16 rampSet, s16 index, void *sl
         0x02020F0F, 0x0F0F0F0F, 0x03030F0F, 0x0F0F0F0F,
         0x04000000,
     };
-    static const s32 tab3[33] = {
+    static const s32 steepRamp[33] = {
         0x00100000, 0x00100000, 0x000B504F, 0x000B504F,
         0x00080000, 0x00080000, 0x0005A827, 0x0005A827,
         0x00040000, 0x00040000, 0x0002D414, 0x0002D414,
@@ -5836,13 +5836,13 @@ extern "C" void applyRampScalePair(void *state, s16 rampSet, s16 index, void *sl
         0x00100000, 0x00100000, 0x000016A0, 0x000016A0,
         0x00100000,
     };
-    RampScaleState *effect = (RampScaleState *)state;
+    RampScaleState *effect = (RampScaleState *)effectPtr;
     s32 *slotA = (s32 *)slotAPtr;
     s32 *slotB = (s32 *)slotBPtr;
     if (effect->mode == 0) {
         s32 curA = *slotA;
-        s32 fadeOut = tab1[index];
-        s32 fadeIn = tab0[index];
+        s32 fadeOut = fadeOutRamp[step];
+        s32 fadeIn = fadeInRamp[step];
         *slotB = fn_800C0E7C_fxmul(curA, fadeOut);
         *slotA = fn_800C0E7C_fxmul(*slotA, fadeIn);
         return;
@@ -5851,21 +5851,21 @@ extern "C" void applyRampScalePair(void *state, s16 rampSet, s16 index, void *sl
         effect->inited = 1;
         if (rampSet == 1) {
             for (s32 i = 0; i < 33; i++) {
-                effect->tab[i] = (s16)tab3[i];
+                effect->tab[i] = (s16)steepRamp[i];
             }
         } else {
             for (s32 i = 0; i < 33; i++) {
-                effect->tab[i] = (s16)tab2[i];
+                effect->tab[i] = (s16)shallowRamp[i];
             }
         }
     }
-    if ((index & 1) == 1) {
-        s32 factor = effect->tab[(s16)(index + 1)];
+    if ((step & 1) == 1) {
+        s32 factor = effect->tab[(s16)(step + 1)];
         *slotB = *slotA;
         *slotA = fn_800C0E7C_fxmul(*slotA, factor);
         return;
     }
-    *slotB = fn_800C0E7C_fxmul(*slotA, effect->tab[index]);
+    *slotB = fn_800C0E7C_fxmul(*slotA, effect->tab[step]);
 }
 
 extern "C" s16 fn_800BDD7C(s32, s32, s32 *);
