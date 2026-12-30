@@ -269,8 +269,8 @@ void setupPlayerDriver(void *carDefId, int slotIndex) {
 #pragma pop
 extern unsigned char *sDriverInfoList;
 extern unsigned char *gVehicleInfoList;
-/* Set the vehicle override for all base driver entries with the given driver number, then the first matching dynamic entry. */
-/* Set the vehicle override for every base driver entry with the given driver number, then the first matching dynamic DriverInfoList entry. */ void setDriverVehicleOverride(int driverNumber, int vehicleOverride) {
+/* Set the vehicle override for every base driver entry with the given driver number, then the first matching dynamic DriverInfoList entry. */
+void setDriverVehicleOverride(int driverNumber, int vehicleOverride) {
     int baseIndex;
     unsigned char *record;
     for (baseIndex = 0, record = sBaseDrivers; baseIndex < (int)gBaseEntryCount; baseIndex++, record += 0x5C) {
