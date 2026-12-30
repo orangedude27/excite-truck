@@ -8168,6 +8168,10 @@ void fn_8012440C(void *arg0, void *arg1) {
     a[31] = x0i - x2r;
 }
 #pragma pop
+#pragma push
+#pragma opt_lifetimes on
+#pragma opt_dead_code on
+#pragma opt_common_subs on
 void fftSplitDirectKernel(void *arg0, void *arg1)
 {
   f32 temp_f0;
