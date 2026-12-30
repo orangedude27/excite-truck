@@ -258,8 +258,8 @@ int isBaseDriverId(int id, int index) {
 extern unsigned char sBaseDrivers[];
 extern unsigned char sBaseVehicleTable[];
 extern void *findCarDefById();
-/* Store carDefId in base driver slot slotIndex (+0x04), copy the vehicle fields (+0x4C, +0x50) from the matched car-def record, and reset the paired vehicle slot state (-1000). */ void setupPlayerDriver(void *carDefId, int slotIndex) {
-    /* Copy two fields (0x4C, 0x50) from the entry found for arg0 into slot arg1 of sBaseDrivers and reset its paired sBaseVehicleTable state. */
+/* Store carDefId in base driver slot slotIndex (+0x04), copy the vehicle fields (+0x4C, +0x50) from the matched car-def record, and reset the paired vehicle slot state (-1000). */
+void setupPlayerDriver(void *carDefId, int slotIndex) {
     void *entry = findCarDefById((int)carDefId);
     *(void **)(sBaseDrivers + slotIndex * 0x5C + 4) = carDefId;
     *(int *)(sBaseDrivers + slotIndex * 0x5C + 0x4C) = *(int *)((char *)entry + 0x4C);
