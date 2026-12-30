@@ -1282,7 +1282,6 @@ extern float getPictureHeight(s32, s32);
 extern float getPictureWidth(s32, s32);
 extern void drawPicture(s32, s32, float, float, float);
 extern void drawStyledText(int, void *, int, int, float, float, float, float, float, float, float, float);
-#pragma scheduling invalid_target
 void renderMrollStrip(void *arg0) {
     char *self = (char *)arg0;
     float sx, sy;
@@ -1758,6 +1757,7 @@ void MRoll_initControllerScreen(void *arg0, s32 arg1)
     s32 selected;
     unsigned refreshIndex;
     struct MRollSlot *slot;
+    u8 *widget;
 
     *((volatile u8 *)(&sSelectionResultReady)) = 0;
     base = (u8 *)arg0;
@@ -2155,8 +2155,8 @@ s32 handleMrollInput(void *arg0, s32 arg1) {
     register u8 *slot;
     s32 state0;
     s32 active;
-    unsigned long eq;
     s32 cond;
+    unsigned long eq;
     s32 modeB, mode;
     s32 cntSel;
     if (2 <= channel) return 0;
