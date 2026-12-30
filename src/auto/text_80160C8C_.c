@@ -369,6 +369,13 @@ extern unsigned char sUiNamePool[];
 #define UI_RESULTS_TITLE 0x4D4 // "results1":     banner title text element
 #define UI_RESULTS_BODY  0x57C // "results2":     banner body text element
 #define UI_CONTINUE      0x110 // "continue":     "press on" prompt
+// Popup widget names used by drawPopupFrameAndMessage (inferred from usage;
+// the pool strings past the first NUL could not be dumped directly).
+#define UI_POPUP_BACK    0xC8  // popup back frame panel (translucent)
+#define UI_POPUP_ARTSET  0xD4  // popup frame art set name
+#define UI_POPUP_FRONT   0xE4  // popup front frame panel (opaque)
+#define UI_POPUP_MESSAGE 0xF0  // popup message text element
+#define UI_POPUP_TITLE   0xFC  // popup title text element
 #define MSG_PASSED_HEAD  0x4E0 // "Tutorial:PASSED_HEAD"
 #define MSG_PASSED_BODY  0x4F8 // "Tutorial:PASSED_BODY"
 #define MSG_FAILED_HEAD  0x510 // "Tutorial:FAILED_HEAD"
