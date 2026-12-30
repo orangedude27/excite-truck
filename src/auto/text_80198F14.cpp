@@ -3702,6 +3702,9 @@ typedef struct Arg0_801A01E0 {
     float value;
 } Arg0_801A01E0;
 
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
 struct V3_801A01E0 {
     f32 x, y, z;
     inline V3_801A01E0(f32 a, f32 b, f32 c) {
@@ -3715,6 +3718,7 @@ struct V3_801A01E0 {
         z = a;
     }
 };
+#pragma pop
 extern "C" void fn_801A01E0(void* arg0, void* arg1, void* arg2) {
     volatile f32 inputA[2];
     f32 inputB[4];
