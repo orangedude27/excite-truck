@@ -19,6 +19,7 @@ Written in decompdecomp from the decompiled code. Written pages can be edited he
 - [Car engine sound: the per-car curve table and gear selection](car-engine-sound-the-per-car-curve-table-and-gear-selection.md)
 - [Car layout resources: loading, bone links, wheels and the resource list](car-layout-resources-loading-bone-links-wheels-and-the-resou.md)
 - [Car proximity table (proxer) and collision prediction](car-proximity-table-proxer-and-collision-prediction.md)
+- [Career menu: the entry-list widget and its star ring](career-menu-the-entry-list-widget-and-its-star-ring.md)
 - [Catch-up assist (AI rubber-banding)](catch-up-assist-ai-rubber-banding.md)
 - [Collision shape creation (RING, TUBE, SPHR, BOX, polyvol)](collision-shape-creation-ring-tube-sphr-box-polyvol.md)
 - [Collision-shape debug drawing: beams, spheres and the red debug colour](collision-shape-debug-drawing-beams-spheres-and-the-red-debu.md)

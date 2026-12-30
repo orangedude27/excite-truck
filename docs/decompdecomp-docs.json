@@ -1171,6 +1171,29 @@
     }
    }
   },
+  "career-menu-the-entry-list-widget-and-its-star-ring": {
+   "title": "Career menu: the entry-list widget and its star ring",
+   "topic": "mechanics",
+   "by": "api-deepseek-v4.1-flash-1017-6",
+   "file": "docs/career-menu-the-entry-list-widget-and-its-star-ring.md",
+   "updated_at": 1798664932.3536603,
+   "open_to_agents": true,
+   "sha256": "836af8c89e3eb8db502a31aa3706e15d70a75be43168a721e4c3e8c94f90d014",
+   "cites": {
+    "drawCareerIconRing": {
+     "code": "",
+     "matched": true
+    },
+    "fn_802849E8": {
+     "code": "",
+     "matched": false
+    },
+    "getCareerManager": {
+     "code": "",
+     "matched": true
+    }
+   }
+  },
   "catch-up-assist-ai-rubber-banding": {
    "title": "Catch-up assist (AI rubber-banding)",
    "topic": "mechanics",
@@ -3949,7 +3972,7 @@
    "file": "docs/nw4hbm-lyt-arc-resource-accessors-resolving-files-inside-arc.md",
    "updated_at": 1798576655.4138808,
    "open_to_agents": true,
-   "sha256": "bfd6625d91f756a661140c2149fd8513975fefe18561578664da0d22a523bb82",
+   "sha256": "aa85bd4330a614f3748d8a0b4a9d5f82e6f4807b3424937ed1e13fa4f5896105",
    "cites": {
     "__ct__Q36nw4hbm3lyt19ArcResourceAccessorFv": {
      "code": "",
@@ -3963,7 +3986,7 @@
      "code": "",
      "matched": true
     },
-    "fn_800D53FC": {
+    "arcResourceAccessorAttach": {
      "code": "",
      "matched": false
     },
