@@ -1176,21 +1176,21 @@
    "topic": "mechanics",
    "by": "api-deepseek-v4.1-flash-1017-6",
    "file": "docs/career-menu-the-entry-list-widget-and-its-star-ring.md",
-   "updated_at": 1798664932.3536603,
+   "updated_at": 1798665155.7677867,
    "open_to_agents": true,
-   "sha256": "836af8c89e3eb8db502a31aa3706e15d70a75be43168a721e4c3e8c94f90d014",
+   "sha256": "086e9b3a9a9f2afa13fc787fa8e4b89d71ab6638404dacb610bbfad6ed79f7e3",
    "cites": {
     "drawCareerIconRing": {
      "code": "",
      "matched": true
     },
-    "fn_802849E8": {
-     "code": "",
-     "matched": false
-    },
     "getCareerManager": {
      "code": "",
      "matched": true
+    },
+    "updateCareerEntryList": {
+     "code": "",
+     "matched": false
     }
    }
   },

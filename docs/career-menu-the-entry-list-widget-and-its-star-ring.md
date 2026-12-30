@@ -20,7 +20,7 @@ fields turn such a record into an *entry list*:
   the selected entry's name, `+0xB0` its value.
 * `+4`, `+8`, `+0xC`, `+0x10` — screen position and size of the ring's box.
 
-## Updating the list ([fn\_802849E8](../src/auto/text_8027E908_.c "[[fn_802849E8]]"))
+## Updating the list ([updateCareerEntryList](../src/auto/text_8027E908_.c "[[updateCareerEntryList]]"))
 
 Once the entry widget is ready (`ready(sel)` with `sel = -(record == gSelectedEntry)`)
 and its trail is idle, the record's flag `+0xCD` is raised and the update
@@ -29,10 +29,11 @@ refreshes, every frame:
 * the `active/n` counter (`boundedSprintf` with a 10-byte buffer),
 * the selected entry's name and value, fetched through
   [getCareerManager](../src/auto/text_8027E908_.c "[[getCareerManager]]")'s lookup object (`getName(getId())`, `getValue(getId())`),
-* the per-entry fill amounts: `delta = getFrameDeltaTime() / 0.5`, added for
-  active entries and subtracted for inactive ones, clamped to `[0, 1]` — a full
-  fade therefore takes half a second. The clamp is emitted as an `fsel`, so the
-  matched C reads as a pair of comparisons rather than `min`/`max`.
+* the per-entry fill amounts: `delta = getFrameDeltaTime() / 0.5`
+  (`sCareerEntryFadeSeconds`), added for active entries and subtracted for
+  inactive ones, clamped to `[0, 1]` — a full fade therefore takes half a
+  second. The clamp is emitted as an `fsel`, so the matched C reads as a pair of
+  comparisons rather than `min`/`max`.
 
 When `gPendingUnlockEntry` equals this record and its unlock trail has finished
 (status 2), the update clears the pending entry, deactivates its trail and moves
