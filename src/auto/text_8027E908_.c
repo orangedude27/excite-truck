@@ -3519,7 +3519,8 @@ extern "C" void drawCareerIconRing(void *widget) {
     baseAngle = sCareerRingBaseAngle;
     blendBase = sCareerRingBlendBase;
     fullFill = sFillComplete;
-    /* fillOffset walks the per-entry fill amounts (float at +0xB4 + 4*entry). */
+    /* fillOffset walks the per-entry fill amounts (float at +0xB4 + 4*entry).
+     * Each icon is a 20x20 sprite blitted through the career manager singleton. */
     for (fillOffset = (char *)p, entry = 0; entry < p->entries->count(); fillOffset += 4, entry++) {
         angle = baseAngle + stepAngle * ((float)entry - 0.5f * (float)(p->entries->count()-1));
         iconX = centerX + ringRadius * (float)cos(angle);
