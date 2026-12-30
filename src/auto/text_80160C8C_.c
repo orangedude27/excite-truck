@@ -670,7 +670,7 @@ extern void drawUiFrameArtSet(void *, s32, s32);
 extern void gameToScreenPosition(f32 *, f32 *, s32, f32, f32);
 extern void drawWordWrappedText(s32, s32, s32 *, s32, f32, f32, f32, f32, ...);
 extern void setUiText(void *, const char *, ...);
-#pragma scheduling invalid_target
+#pragma scheduling 603
 #pragma cplusplus on
 extern "C" void fn_80161438(s32 arg0, s32 arg1, s32 arg_sp0) {
     struct Service {
@@ -699,12 +699,12 @@ extern "C" void fn_80161438(s32 arg0, s32 arg1, s32 arg_sp0) {
                 (s32)((Service *)sUiManager)->create((const char *)text + 0xD4));
         }
         temp_r3_3 = ((Service *)sUiManager)->find((const char *)text + 0xF0);
-        f32 *pOutX = &spC;
-        f32 *pOutY = &sp8;
-        f32 value4 = *(f32 *)((u8 *)temp_r3_3 + 4);
-        f32 value8 = *(f32 *)((u8 *)temp_r3_3 + 8);
-        s32 valueC = *(s32 *)((u8 *)temp_r3_3 + 0xC);
-        gameToScreenPosition(pOutX, pOutY, valueC, value4, value8);
+        ((void (*)(f32 *, f32 *, f32, f32, s32))gameToScreenPosition)(
+            &spC,
+            &sp8,
+            *(f32 *)((u8 *)temp_r3_3 + 4),
+            *(f32 *)((u8 *)temp_r3_3 + 8),
+            *(s32 *)((u8 *)temp_r3_3 + 0xC));
         f32 firstValue = *(f32 *)((u8 *)temp_r3 + 0x10);
         f32 settingValue = *(f32 *)((u8 *)temp_r3_3 + 0x10);
         f32 delta = firstValue - lbl_80561844;
@@ -1685,10 +1685,13 @@ extern "C" void fn_801625E0(const void *arg0) {
         *(float *)(obj + 4) += *(float *)(obj + 0x38);
         if (*(s32 *)(obj + 0x34) != 0) {
             child = obj + 0xC;
-            for (u32 j = 0; j < 2; j++) {
+            j = 0;
+            __repair_rows: {
                 snapPointToGround(child);
+                j++;
                 child += 0xC;
             }
+if (j < 2) goto __repair_rows;
         }
         *(u8 *)(obj + 0x3C) = 1;
         if (*(s32 *)(obj + 0x34) != 0) {
