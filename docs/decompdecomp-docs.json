@@ -3089,6 +3089,85 @@
     }
    }
   },
+  "interlude-debug-menu-and-timeline-editor": {
+   "title": "Interlude debug menu and timeline editor",
+   "topic": "mechanics",
+   "by": "api-qwen4-p1-high-2",
+   "file": "docs/interlude-debug-menu-and-timeline-editor.md",
+   "updated_at": 1798622888.8439171,
+   "open_to_agents": true,
+   "sha256": "73a3ad0c30eb26a6c81752cb55c3118d8332e1eacce9d34a1307d9ed0d03da38",
+   "cites": {
+    "addSoundSampleToTimeline": {
+     "code": "",
+     "matched": true
+    },
+    "appendTimelineEntry": {
+     "code": "",
+     "matched": true
+    },
+    "applyWhoList": {
+     "code": "",
+     "matched": true
+    },
+    "applyWhoListAll": {
+     "code": "",
+     "matched": true
+    },
+    "consoleSetInterludeIndex": {
+     "code": "",
+     "matched": true
+    },
+    "fn_801C7C04": {
+     "code": "",
+     "matched": false
+    },
+    "fn_801C7FE4": {
+     "code": "",
+     "matched": false
+    },
+    "fn_801C855C": {
+     "code": "",
+     "matched": false
+    },
+    "menuActionIdle": {
+     "code": "",
+     "matched": true
+    },
+    "resetDebugMenuState": {
+     "code": "",
+     "matched": true
+    },
+    "resetDebugPosition": {
+     "code": "",
+     "matched": true
+    },
+    "saveDebugReferencePosition": {
+     "code": "",
+     "matched": true
+    },
+    "selectInterludeFollow": {
+     "code": "",
+     "matched": true
+    },
+    "selectInterludeMode2": {
+     "code": "",
+     "matched": true
+    },
+    "selectParkInterludeMode": {
+     "code": "",
+     "matched": true
+    },
+    "setDebugPositionToReference": {
+     "code": "",
+     "matched": true
+    },
+    "setMenuPositionZ": {
+     "code": "",
+     "matched": true
+    }
+   }
+  },
   "jumpcam-feedback-sfx-system": {
    "title": "JumpCam feedback SFX system",
    "topic": "other",

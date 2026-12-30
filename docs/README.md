@@ -38,6 +38,7 @@ Written in decompdecomp from the decompiled code. Written pages can be edited he
 - [HomeButton controller: the four WPAD remote slots, their alarms and callbacks](homebutton-controller-the-four-wpad-remote-slots-their-alarm.md)
 - [HUD list drawing: left, right and center row lists](hud-list-drawing-left-right-and-center-row-lists.md)
 - [Input bindings and control values: the 0x18-byte table, control descriptors and getInputValue](input-bindings-and-control-values-the-0x18-byte-table-contro.md)
+- [Interlude debug menu and timeline editor](interlude-debug-menu-and-timeline-editor.md)
 - [Locale and on-screen text formatting: languages, message table, number/time/ordinal formatting](locale-and-on-screen-text-formatting-languages-message-table.md)
 - [Main game loop: session lifecycle, frame poll loop and the scene loop](main-game-loop-session-lifecycle-frame-poll-loop-and-the-sce.md)
 - [Material node pool and per-object particle queues](material-node-pool-and-per-object-particle-queues.md)

@@ -87,7 +87,7 @@ The game's own code for sound and music, and why each function is listed. A reas
 | `0x800D1310` | [updateSound\_\_Q210homebutton10ControllerFv](../src/auto/text_800CEB30.cpp "[[updateSound__Q210homebutton10ControllerFv]]") |  | Its name | Matched C |
 | `0x800D1E5C` | [isChannelSoundActive](../src/auto/text_800CEB30.cpp "[[isChannelSoundActive]]") |  | Its name | Matched C |
 | `0x800D1E78` | [remoteSpkIsSoundPlaying](../src/auto/text_800CEB30.cpp "[[remoteSpkIsSoundPlaying]]") |  | Its name | Matched C |
-| `0x800E279C` | [\_\_ct\_\_Q46nw4hbm3snd6detail9AxManagerFv](../src/auto/text_800E252C.cpp "[[__ct__Q46nw4hbm3snd6detail9AxManagerFv]]") |  | Its name | Not matched yet |
+| `0x800E279C` | [\_\_ct\_\_Q46nw4hbm3snd6detail9AxManagerFv](../src/auto/text_800E252C.cpp "[[__ct__Q46nw4hbm3snd6detail9AxManagerFv]]") |  | Its name | Matched C |
 | `0x800E2CB8` | [\_\_dt\_\_Q36nw4hbm3snd18MemorySoundArchiveFv\_800E2CB8](../src/auto/text_800E252C.cpp "[[__dt__Q36nw4hbm3snd18MemorySoundArchiveFv_800E2CB8]]") |  | Its name | Matched C |
 | `0x800E2D10` | [GetInstance\_\_Q46nw4hbm3snd6detail9AxManagerFv](../src/auto/text_800E252C.cpp "[[GetInstance__Q46nw4hbm3snd6detail9AxManagerFv]]") |  | Its name | Matched C |
 | `0x800E2E24` | [Init\_\_Q46nw4hbm3snd6detail9AxManagerFv](../src/auto/text_800E252C.cpp "[[Init__Q46nw4hbm3snd6detail9AxManagerFv]]") |  | Its name | Not matched yet |
@@ -523,7 +523,7 @@ The game's own code for sound and music, and why each function is listed. A reas
 | `0x800FF89C` | [detail\_StopAllPlayers\_\_Q36nw4hbm3snd10WavePlayerFv](../src/auto/text_800FF708.cpp "[[detail_StopAllPlayers__Q36nw4hbm3snd10WavePlayerFv]]") |  | Its name | Matched C |
 | `0x800FF980` | [constructMemorySoundArchive2](../src/auto/text_800FF980_.c "[[constructMemorySoundArchive2]]") |  | Its name | Matched C |
 
-518 more are in decompdecomp.
+519 more are in decompdecomp.
 
 ## Library functions
 
