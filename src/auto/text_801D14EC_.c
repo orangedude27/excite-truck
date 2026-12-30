@@ -48,11 +48,23 @@ extern float lbl_80562A50, lbl_80562A54, lbl_80562A5C, lbl_80562A60, lbl_80562A6
 #pragma push
 #pragma processor 750
 #pragma scheduling invalid_target
-void initCarEngineSound(Obj801D *p, int idx)
+/* Builds the engine-sound gear box of one car (gear, record carIndex of
+ * gCarStateRecords) right after the per-car tables are loaded.
+ *
+ * gear->mul and gear->div are the car's rpm scale factors (the interpolated
+ * +0x23E8/+0x2544 range mapped through 2*pi/60 and divided by the +0x35C gain).
+ * The gear ratios are copied from the car's tuning bundle (gCarTable[carIndex] +
+ * 0x32C) into rec[i].a, then for every gear the contractor samples the car's
+ * 13-float engine curve (carEntryArray entry [carIndex]) from 3500 up to the curve's
+ * speed limit in steps of 50 and records the first speed at which the next gear's
+ * curve value overtakes this gear's: that is the upshift point rec[i].b (100000 =
+ * never, for the top gear). The downshift band rec[i].c..rec[i].d is 85%/90% of the
+ * previous gear's upshift point, clamped by the speed limit and the gear ratio. */
+void initCarEngineSound(Obj801D *gear, int carIndex)
 {
   float new_var2;
-  unsigned char *cfg = gCarTable[idx];
-  float *curve = (float *) (carEntryArray + (idx * 0x34));
+  unsigned char *cfg = gCarTable[carIndex];
+  float *curve = (float *) (carEntryArray + (carIndex * 0x34));
   unsigned char *ratios = cfg + 0x32c;
   float new_var;
   float limit;
@@ -61,17 +73,18 @@ void initCarEngineSound(Obj801D *p, int idx)
   float scale;
   float top;
   do { v = *((float *) (cfg + 0x35c));
-  p->mul = v;
+  gear->mul = v;
   top = *((float *) (cfg + 0x2544));
   base = *((float *) (cfg + 0x23e8));
   scale = *((float *) (cfg + 0x358)); } while (0);
-  p->div = (.10472f * (base + (scale * (top - base)))) / v;
+  gear->div = (.10472f * (base + (scale * (top - base)))) / v;
   limit = curve[12];
-  memset(p->rec, 0, 0x70);
-  p->max = *((int *) (ratios + 0x34));
+  memset(gear->rec, 0, 0x70);
+  gear->max = *((int *) (ratios + 0x34));
   {
+    /* Copy the per-gear ratios (0x38 in the tuning bundle, one float per gear). */
     unsigned char *src = ratios;
-    unsigned char *dst = (unsigned char *) p;
+    unsigned char *dst = (unsigned char *) gear;
     int i;
     for (i = 0; i < (*((int *) (ratios + 0x34))); i++)
     {
@@ -82,103 +95,103 @@ void initCarEngineSound(Obj801D *p, int idx)
 
   }
   {
-    float a;
-    float b;
-    float x;
-    float y;
-    float t;
-    float u;
-    float z;
-    Rec801D *r = p->rec;
-    unsigned char *prev = (unsigned char *) p;
-    int count;
-    int i;
-    for (i = 0; (count = p->max) > i; r++, prev += 16, i++)
+    float ratio;
+    float nextRatio;
+    float speed;
+    float nextSpeed;
+    float value;
+    float nextValue;
+    float excess;
+    Rec801D *rec = gear->rec;
+    unsigned char *prevRec = (unsigned char *) gear;
+    int gearCount;
+    int gearIndex;
+    for (gearIndex = 0; (gearCount = gear->max) > gearIndex; rec++, prevRec += 16, gearIndex++)
     {
-      a = r->a;
-      if (i < (count - 1))
+      ratio = rec->a;
+      if (gearIndex < (gearCount - 1))
       {
-        b = r[1].a;
-        for (x = lbl_80562A54; x < limit; x += 50.0f)
+        nextRatio = rec[1].a;
+        for (speed = lbl_80562A54; speed < limit; speed += 50.0f)
         {
           {
-            float ratio = x / a;
-            y = ratio * b;
+            float rpm = speed / ratio;
+            nextSpeed = rpm * nextRatio;
           }
-          if (x > curve[11])
+          if (speed > curve[11])
           {
-            z = x - curve[8];
-            if (0.0f > z)
+            excess = speed - curve[8];
+            if (0.0f > excess)
             {
-              z = 0.0f;
+              excess = 0.0f;
             }
-            t = curve[10];
+            value = curve[10];
             {
-              float x2 = x * x;
-              float tp = (curve[3] + ((curve[2] * x) + (curve[1] * x2))) - (curve[9] * z);
-              t = (t > tp) ? t : tp;
+              float speed2 = speed * speed;
+              float above = (curve[3] + ((curve[2] * speed) + (curve[1] * speed2))) - (curve[9] * excess);
+              value = (value > above) ? value : above;
             }
           }
           else
           {
-            t = curve[6] + ((curve[5] * x) + (curve[4] * (new_var2 = x * x)));
+            value = curve[6] + ((curve[5] * speed) + (curve[4] * (new_var2 = speed * speed)));
           }
           {
-            float tx = a * (t - (curve[7] * x));
-            if (y > curve[11])
+            float curOutput = ratio * (value - (curve[7] * speed));
+            if (nextSpeed > curve[11])
             {
-              z = y - curve[8];
-              if (0.0f > z)
+              excess = nextSpeed - curve[8];
+              if (0.0f > excess)
               {
-                z = 0.0f;
+                excess = 0.0f;
               }
-              u = curve[10];
+              nextValue = curve[10];
               {
-                float y2 = y * y;
-                float up = (curve[3] + ((curve[2] * y) + (curve[1] * y2))) - (curve[9] * z);
+                float nextSpeed2 = nextSpeed * nextSpeed;
+                float above = (curve[3] + ((curve[2] * nextSpeed) + (curve[1] * nextSpeed2))) - (curve[9] * excess);
                 {
                     float chosen;
-                    if (u > up) {
-                        chosen = u;
+                    if (nextValue > above) {
+                        chosen = nextValue;
                     } else {
-                        chosen = up;
+                        chosen = above;
                     }
-                    u = chosen;
+                    nextValue = chosen;
                 }
               }
             }
             else
             {
-              u = curve[6] + ((curve[5] * y) + (curve[4] * ((0, y * y))));
+              nextValue = curve[6] + ((curve[5] * nextSpeed) + (curve[4] * ((0, nextSpeed * nextSpeed))));
             }
-            if ((b * (u - (curve[7] * y))) > tx)
+            if ((nextRatio * (nextValue - (curve[7] * nextSpeed))) > curOutput)
             {
               break;
             }
           }
         }
 
-        r->b = x / a;
+        rec->b = speed / ratio;
       }
       else
       {
-        r->b = 100000.0f;
+        rec->b = 100000.0f;
       }
-      if ((i - 1) >= 0)
+      if ((gearIndex - 1) >= 0)
       {
-        b = limit / a;
-        a = *((float *) (prev + 0x20));
-        if (a > b)
+        nextRatio = limit / ratio;
+        ratio = *((float *) (prevRec + 0x20));
+        if (ratio > nextRatio)
         {
-          a = b;
+          ratio = nextRatio;
         }
-        r->c = 0.85f * a;
-        r->d = 0.9f * a;
+        rec->c = 0.85f * ratio;
+        rec->d = 0.9f * ratio;
       }
       else
       {
-        r->c = 0.0f;
-        r->d = 0.0f;
+        rec->c = 0.0f;
+        rec->d = 0.0f;
       }
     }
 
