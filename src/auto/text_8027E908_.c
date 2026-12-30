@@ -3464,7 +3464,7 @@ extern "C" void updateCareerEntryList(void *arg0) {
  * star ("star_small_full") - or, while the entry's fill amount (the float at
  * p+0xB4 + 4*entry, animated towards 1 by updateCareerEntryList) is still below 1, it draws the
  * empty star and blends the full one on top with 2.0 - fill. */
-extern "C" void drawCareerIconRing(void *arg0) {
+extern "C" void drawCareerIconRing(void *widget) {
     class CareerRingItem { public:
         virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
         virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
@@ -3489,7 +3489,7 @@ extern "C" void drawCareerIconRing(void *arg0) {
     float stepAngle, centerX, centerY, ringRadius, baseAngle, blendBase, fullFill, angle, iconX, iconY;
     char *fillOffset;
     int entry;
-    char *p = (char *)arg0;
+    char *p = (char *)widget;
     if (*(CareerRingList **)(p + 0x60) == 0 || *(unsigned char *)(p + 0xcd) == 0) {
         return;
     }
