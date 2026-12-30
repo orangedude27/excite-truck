@@ -4684,6 +4684,41 @@
     }
    }
   },
+  "popup-queue-queued-popups-and-the-tutorial-results-banner": {
+   "title": "Popup queue, queued popups and the tutorial results banner",
+   "topic": "mechanics",
+   "by": "api-qwen4-p1-high-2",
+   "file": "docs/popup-queue-queued-popups-and-the-tutorial-results-banner.md",
+   "updated_at": 1798623985.7510896,
+   "open_to_agents": true,
+   "sha256": "65ac5be78f84810ee1a6824fab1124b2b88cbb6e8bcf1ca0e9cc225049ec1aa0",
+   "cites": {
+    "drawPopupFrameAndMessage": {
+     "code": "",
+     "matched": true
+    },
+    "drawTutorialResultsBanner": {
+     "code": "",
+     "matched": true
+    },
+    "pushPopup": {
+     "code": "",
+     "matched": true
+    },
+    "resetChallengeTitlePopups": {
+     "code": "",
+     "matched": true
+    },
+    "showPopup": {
+     "code": "",
+     "matched": true
+    },
+    "tryShowPopup": {
+     "code": "",
+     "matched": true
+    }
+   }
+  },
   "popups-the-nine-row-popup-table-the-queued-popup-and-the-pus": {
    "title": "Popups: the nine-row popup table, the queued popup and the pushPopup queue",
    "topic": "mechanics",
