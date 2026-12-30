@@ -2117,27 +2117,6 @@ extern "C" void interpolateHudEntry(void *arg0, s32 arg1, s32 arg2, f32 arg3)
   *((f32 *) (dst + 0x10)) = z;
   d[6] = lerpPackedColor(w18, other18, factor);
 }
-struct StyleVec2 {
-    f32 x;
-    f32 y;
-};
-struct DrawStylePanelLayout {
-    u32 kind;
-    StyleVec2 pos;
-    s32 mode;
-    f32 width;
-    f32 height;
-    f32 u0;
-    f32 v0;
-    f32 u1;
-    f32 v1;
-};
-static inline StyleVec2 lerpStyleVec2(const StyleVec2 &a, const StyleVec2 &b, f32 t) {
-    StyleVec2 r;
-    r.y = a.y + t * (b.y - a.y);
-    r.x = a.x + t * (b.x - a.x);
-    return r;
-}
 extern "C" void interpolateDrawStyle(void *dst, s32 srcArg, s32 endArg, f32 t)
 {
   struct State
