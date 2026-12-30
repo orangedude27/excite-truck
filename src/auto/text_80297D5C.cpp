@@ -916,9 +916,9 @@ extern "C" void addEffectEntry(void *arg0, unsigned int arg1, void *arg2, void *
   float result;
   float x;
   float y;
-  float y3;
   float z;
   float x3;
+  float y3;
   float z3;
   float x4;
   float y4;
@@ -929,6 +929,7 @@ extern "C" void addEffectEntry(void *arg0, unsigned int arg1, void *arg2, void *
   float *src;
   float *out;
   int i;
+
   work.angle = arg5;
   if (findReusableEffectSlot(arg0, &work.index) == 0)
   {
@@ -938,22 +939,40 @@ extern "C" void addEffectEntry(void *arg0, unsigned int arg1, void *arg2, void *
   *((unsigned int *) dst) = arg1;
   *((int *) (dst + 0x34)) = 1;
   result = getGameTimeSeconds();
-  y = ((float *) arg2)[1] + ((float *) arg3)[1];
-  z = ((float *) arg2)[2] + ((float *) arg3)[2];
-  x = (((float *) arg2)[0] + ((float *) arg3)[0]) + ((float *) arg4)[0];
-  *((float *) (dst + 0x38)) = result;
-  y = y + ((float *) arg4)[1];
-  z += ((float *) arg4)[2];
-  *((float *) (dst + 0x3C)) = zeroConstantFloat;
-  x4 = x + (((float *) arg4)[0] * lbl_805645D8);
-  z3 = z + (((float *) arg3)[2] * lbl_805645D8);
-  x3 = x + (((float *) arg3)[0] * lbl_805645D8);
-  y4 = y + (((float *) arg4)[1] * lbl_805645D8);
-  x34 = x4 + (((float *) arg3)[0] * lbl_805645D8);
-  y3 = y + (((float *) arg3)[1] * lbl_805645D8);
-  z4 = z + (((float *) arg4)[2] * lbl_805645D8);
-  z34 = z4 + (((float *) arg3)[2] * lbl_805645D8);
-  y34 = y4 + (((float *) arg3)[1] * lbl_805645D8);
+  {
+    float a2x = ((float *) arg2)[0];
+    float a3x = ((float *) arg3)[0];
+    float s = lbl_805645D8;
+    float t0 = a2x + a3x;
+    float a4x = ((float *) arg4)[0];
+    float a2y = ((float *) arg2)[1];
+    float a3y = ((float *) arg3)[1];
+    x = t0 + a4x;
+    x4 = x + (a4x * s);
+    *((float *) (dst + 0x38)) = result;
+    {
+      float t1 = a2y + a3y;
+      float a4y = ((float *) arg4)[1];
+      y = t1 + a4y;
+      {
+        float a3z = ((float *) arg3)[2];
+        *((float *) (dst + 0x3C)) = zeroConstantFloat;
+        y3 = y + (a3y * s);
+        y4 = y + (a4y * s);
+        {
+          float a2z = ((float *) arg2)[2];
+          float a4z = ((float *) arg4)[2];
+          z = (a2z + a3z) + a4z;
+          x3 = x + (a3x * s);
+          x34 = x4 + (a3x * s);
+          y34 = y4 + (a3y * s);
+          z4 = z + (a4z * s);
+          z3 = z + (a3z * s);
+          z34 = z4 + (a3z * s);
+        }
+      }
+    }
+  }
   work.points[0] = x;
   work.points[1] = y;
   work.points[2] = z;
@@ -963,9 +982,9 @@ extern "C" void addEffectEntry(void *arg0, unsigned int arg1, void *arg2, void *
   work.points[6] = x4;
   work.points[7] = y4;
   work.points[8] = z4;
-  work.points[11] = z34;
   work.points[9] = x34;
   work.points[10] = y34;
+  work.points[11] = z34;
   noopTerrainChunkScaleHook(lbl_8055CA70, lbl_8055CA7C);
   {
     float step = lbl_805645DC;
@@ -2142,7 +2161,7 @@ extern "C" void fn_8029B274(void *arg0, float *c, unsigned char arg2, void *arg3
   float h1;
   float h2;
   float px;
-  volatile short pad;
+  V3 *qp = &q;
   float py;
   float pz;
   float cx;
@@ -2158,26 +2177,22 @@ extern "C" void fn_8029B274(void *arg0, float *c, unsigned char arg2, void *arg3
   px = cx + (temp3 * neg);
   temp2 = a->y;
   py = c[1] + (temp2 * (&neg)[0]);
-  q.x = px;
-  q.y = py;
+  qp->x = px;
+  qp->y = py;
   h1 = lbl_8056460C * f;
   h2 = lbl_805645D8;
   h2 *= f;
   pz = temp + (a->z * neg);
-  q.x = px + (((V3 *) arg4)->x * f);
-  q.y = py + (((V3 *) arg4)->y * f);
-  q.z = pz + (b->z * f);
+  qp->x = px + (((V3 *) arg4)->x * f);
+  qp->y = py + (((V3 *) arg4)->y * f);
+  qp->z = pz + (b->z * f);
   r.x = q.x + (a->x * h1);
   r.y = (0, q.y + (a->y * h1));
   if (1)
   {
-    float temp4;
-    temp4 = q.z + (h1 * a->z);
-    r.z = temp4;
+    r.z = q.z + (h1 * a->z);
     s.x = q.x + (b->x * h2);
-    s.y = q.y + ((&h2)[0] * b->y);
-    s.z = q.z + (b->z * h2);
-    t.x = r.x + (b->x * h2);
+    t.x = r.x + (b->x * h2); s.z = q.z + (b->z * h2); s.y = q.y + ((&h2)[0] * b->y);
     t.y = r.y + (((V3 *) arg4)->y * h2);
   }
   t.z = (0, r.z + (((V3 *) arg4)->z * h2));
@@ -2192,8 +2207,8 @@ extern "C" void fn_8029B274(void *arg0, float *c, unsigned char arg2, void *arg3
 #pragma processor 750
 extern "C" void fn_8029B43C(void *arg0, void *entry, unsigned char arg2, float f, float, float, float, float)
 {
-  float b;
   float h;
+  float b;
   float *p = (float *) entry;
   float v[12];
   float sp14;
@@ -2202,10 +2217,10 @@ extern "C" void fn_8029B43C(void *arg0, void *entry, unsigned char arg2, float f
   float sp8;
   float neg;
   float a;
+  float h2;
   float b2;
   float c;
   float neg2;
-  float h2;
   float a2;
   float c2;
   float temp;
@@ -2488,16 +2503,13 @@ extern "C" void updateBackfireRecord(void *__restrict arg0, void *__restrict arg
         int unused;
         int value;
     };
-    struct FlagBits {
-        u32 hi : 28;
-        u32 lo : 4;
-    };
     int count;
     int index;
     char *record;
     int size;
     void *info;
     int value;
+    u32 flag;
 
     if (((const Args *)arg1)->index < 0)
         return;
@@ -2506,8 +2518,8 @@ extern "C" void updateBackfireRecord(void *__restrict arg0, void *__restrict arg
     if (index >= count)
         return;
     record = (char *)arg0 + index * 0x14;
-    switch (((const FlagBits *)(record + 4))->lo) {
-    case 1:
+    flag = *(u32 *)(record + 4) & 0xF;
+    if (flag == 1U || flag == 1U) {
         info = getNoteTrack(index);
         index = ((const Args *)arg1)->index;
         value = ((const Args *)arg1)->value;
@@ -2530,8 +2542,6 @@ extern "C" void updateBackfireRecord(void *__restrict arg0, void *__restrict arg
             *(int *)(record + 0x14) = (int)getTrackNote(info, value);
         }
     }
-L_done:
-    return;
 }
 /* Advance one 0x14-byte behaviour record in 'mgr' (record 'recordIndex'). 'update' == 0
    resets the record's state and clears its item pointer; otherwise a state-3 record becomes 1
@@ -2645,6 +2655,11 @@ extern "C" void updateBackfireRecord(void*, void*);
 extern "C" int boostFireStartEventHandler(int*);
 extern "C" int boostFireActivateEventHandler(int*);
 extern "C" void* createFXSequence(char*);
+#pragma push
+#pragma processor 750
+#pragma scheduling on
+#pragma dont_inline off
+#pragma auto_inline on
 struct TorchFireRecord {
     unsigned int f0;
     unsigned int f4;
@@ -2658,9 +2673,6 @@ struct TorchFireMan {
     int count;
 };
 extern "C" void updateTorchFireRecord(void*, void*);
-#pragma push
-#pragma processor 750
-#pragma scheduling on
 void updateTorchFireRecord(void *arg0, void *arg1)
 {
   register char *scan = (char *) arg0;
