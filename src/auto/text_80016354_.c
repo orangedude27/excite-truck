@@ -73,8 +73,8 @@ void shutdownDriverVehicleTables(void) {
     }
 }
 
-/* Return the DriverInfo at `index` in the DAV-loaded driver table. */
-/* Return the 0x5C-byte driver record for `index` in the DAV-loaded driver table. */ void *getCarDef(int index) {
+/* Return the 0x5C-byte driver record for `index` in the DAV-loaded driver table. */
+void *getCarDef(int index) {
     return sDriverInfoList + index * DRIVER_SIZE;
 }
 
