@@ -19,12 +19,17 @@ extern unsigned int lbl_8055E0F4;
           siblings like text_8013903C_ matched with
     DECL_SECTION(".ctors$00") + __declspec .ctors, which needs types.h and a cast
     here since funcptr_t is void(*)() and this ctor returns unsigned int).
-    NOTE (this session): harness arg-stripping bug blocked get_candidate,
-    get_assembly, compile_and_diff, release_function, add_note, try_compiler
-    ("missing target_function"), so no compile was possible; lease allowed to
-    expire. file_status still says ".ctors: differs (> only yours)" for the
-         0x802ED188 word — verify the original's word there before keeping or
-     dropping the __declspec .ctors entry. Best score 101, remaining local
+         NOTE (this session): harness arg-stripping bug blocked get_candidate,
+     get_assembly, compile_and_diff, release_function, add_note, try_compiler
+     ("missing target_function"), so no compile was possible; lease allowed to
+     expire. file_status still says ".ctors: differs (> only yours)" for the
+     0x802ED188 word — verify the original's word there before keeping or
+     dropping the __declspec .ctors entry. Sibling src/auto/text_8013903C_.c
+     (matched) shows the original .ctors layout: it places D_802ED18C via
+     DECL_SECTION(".ctors$00") plus its own __declspec entry, so the unknown
+     original word is exactly 0x802ED188 (one word before the sibling's) —
+     read it (working get_assembly/read_data needed; read_data rejects the raw
+     address) before deciding keep/drop of _ctor_fn_80138BB0_0. Best score 101, remaining local
      repairs 0: do not retry unchanged families.
      NOTE (untested lead, from a session that could not compile either): keep the
      assignment/return form and stop the scheduler reordering the two sdarel
