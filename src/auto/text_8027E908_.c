@@ -415,6 +415,7 @@ extern "C" void *getCareerManager(void);
 
 #pragma push
 #pragma use_lmw_stmw off
+#pragma opt_propagation off
 extern "C" void fn_8027EEE4(int arg0) {
     extern void boundedSprintf(char *, int, const char *, ...);
     extern int getLocalizedText(int);
