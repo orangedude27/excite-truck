@@ -7983,6 +7983,24 @@
     }
    }
   },
+  "b1fe44f822f346fd819cdbe2085d549e": {
+   "basis": "matched",
+   "page": "audio-effect-gain-ramps-threshold-envelopes-ramp-steps-and-t",
+   "status": "proposed",
+   "created_at": 1798623605.1027837,
+   "updated_at": 1798623605.1027837,
+   "written": false,
+   "aside": "",
+   "by": "api-deepseek-v4.1-flash-1017-6",
+   "text": "The gain-ramp effect code is duplicated per overlay unit: about fifteen `src/auto/text_*.cpp` units each carry their own file-local `RampScaleState` struct and their own byte-identical copy of [[applyRampScalePair]] (with the `fn_800C0E7C_fxmul` 12.20 multiply at the top of each file), so a struct field or helper rename must be applied to every copy at once.",
+   "evidence": "Identical `struct RampScaleState` definitions (grep 's16 tab[33];') and identical applyRampScalePair bodies appear in ~15 overlay units: src/auto/text_800A485C.cpp, text_800B36CC.cpp, text_800B72EC.cpp, text_800C7C68.cpp, text_800CEB30.cpp, text_800D4F98.cpp and their siblings.",
+   "cites": {
+    "applyRampScalePair": {
+     "code": "",
+     "matched": true
+    }
+   }
+  },
   "bbcfaaaea9b4490db5f01a1d955b7c1f": {
    "basis": "matched",
    "page": "untrimmed-auto-units-in-the-0x80034194-dsp-dvd-dump-break-th",
