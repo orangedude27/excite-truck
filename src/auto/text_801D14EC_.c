@@ -27,7 +27,7 @@ typedef struct {
     Rec801D rec[8];
 } Obj801D;
 extern unsigned char *gCarTable[];
-extern float sEngineZero, lbl_80562A6C, lbl_80562A70, lbl_80562A74, lbl_80562A78, lbl_80562A7C, lbl_80562A80, lbl_80562A84, lbl_80562A88, lbl_80562A8C;
+extern float sEngineZero, rpmOvershootScale, lbl_80562A70, lbl_80562A74, lbl_80562A78, lbl_80562A7C, lbl_80562A80, lbl_80562A84, lbl_80562A88, lbl_80562A8C;
 extern int getAbs(int);
 #pragma scheduling invalid_target
 extern char lbl_80338238[];
@@ -279,7 +279,7 @@ void fn_801D183C(int arg0, int idx)
     }
     r = &p->rec[cur - 1];
     m = *((float *) (cfg + 0x25D8));
-    a = lbl_80562A6C;
+    a = rpmOvershootScale;
     prod = m * a;
     k = *((float *) (cfg + 0x25CC));
     b = lbl_80562A70;
