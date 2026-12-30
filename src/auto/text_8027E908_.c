@@ -3496,6 +3496,10 @@ extern "C" void drawCareerIconRing(void *widget) {
     };
     extern void screenToCentered(float *, float *, int, int);
     extern double cos(double), sin(double), __fabs(double);
+    /* Ring geometry constants (radians/degrees as stored): radius scale 0.3 of the
+     * widget width, 40-degree step for a 4-entry ring, 35 degrees otherwise, base
+     * angle 3*pi/2 (bottom of the circle), and the blend base 2.0 used as
+     * alpha = 2.0 - fill while an unlocked entry's star fades in. */
     extern float sCareerRingRadiusScale;
     extern float sCareerRingStepAngleFour;
     extern float sCareerRingStepAngleDefault;
