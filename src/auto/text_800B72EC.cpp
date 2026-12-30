@@ -75,7 +75,10 @@ struct Fn800D3B40Str {
 #pragma dont_inline on
 #pragma scheduling on
 extern s32 lbl_802F3238[];
-struct Fn800BD710Tbl {
+/* Layout of the shared constant table lbl_802F3238: two 8-entry 12.20 crossfade ramps
+ * (a at +0, b at +0x20 s32 words), then a 33-value ramp with its trailing byte-pattern
+ * words (c at +0x40) and the half-step 33-value ramp (d at +0xE8). */
+struct RampTables {
     s32 a[8];
     s32 b[8];
     s32 c[42];
