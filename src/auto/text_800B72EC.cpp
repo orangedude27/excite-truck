@@ -109,9 +109,11 @@ struct Fn800BC538Obj {
     s16 longThr[22];
     s16 shortThr[12];
 };
-/* The slice of a mixer/slot object that applyRampScalePair touches: the mode word at
- * +4, the "ramp table built" flag at +0x9E8 and the 33-entry per-instance ramp table
- * at +0xA6E. */
+/* The slice of the audio-effect object (see Fn800BC538Obj for the whole layout) that
+ * applyRampScalePair touches.  `mode` (+4) is the effect's variant word; `inited`
+ * (+0x9E8, in the hole Fn800BC538Obj leaves between shortInit and shortVal) records
+ * that the per-instance ramp table has been built; `tab` (+0xA6E) holds its 33 12.20
+ * factors, one per ramp step of the effect. */
 struct RampScaleState {
     u8 pad0[4];
     s32 mode;
