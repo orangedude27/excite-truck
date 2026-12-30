@@ -399,7 +399,6 @@ extern int freeNewArrayBlock(int);
 
 extern int activeCarCount;
 extern int lbl_8055ABD8;
-extern float sEngineZero;
 void updateCarGearState(int, int);
 void initCarEngineSoundThunk(void);
 int operatorNewArray(int, int *);
