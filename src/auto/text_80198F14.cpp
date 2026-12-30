@@ -3707,6 +3707,7 @@ typedef struct Arg0_801A01E0 {
 #pragma always_inline on
 struct V3_801A01E0 {
     f32 x, y, z;
+    inline V3_801A01E0() {}
     inline V3_801A01E0(f32 a, f32 b, f32 c) {
         x = a;
         y = b;
