@@ -421,6 +421,25 @@
     }
    }
   },
+  "audio-effect-gain-ramps-threshold-envelopes-ramp-steps-and-t": {
+   "title": "Audio effect gain ramps: threshold envelopes, ramp steps and the 12.20 ramp tables",
+   "topic": "mechanics",
+   "by": "api-deepseek-v4.1-flash-1017-6",
+   "file": "docs/audio-effect-gain-ramps-threshold-envelopes-ramp-steps-and-t.md",
+   "updated_at": 1798623142.189031,
+   "open_to_agents": true,
+   "sha256": "839032ffe1612687959ad070ab2369b1e24f7d0b849ef12edb3afb7846db34f4",
+   "cites": {
+    "applyRampScalePair": {
+     "code": "",
+     "matched": true
+    },
+    "fn_800BC538": {
+     "code": "",
+     "matched": false
+    }
+   }
+  },
   "awards-result-panel-the-stat-handler-s-results-screen-record": {
    "title": "Awards result panel: the stat handler's results screen, record rows and reveal animation",
    "topic": "other",

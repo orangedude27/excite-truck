@@ -7,6 +7,7 @@ Written in decompdecomp from the decompiled code. Written pages can be edited he
 - [2D icon panels (art panels): the 0x28-byte style record, screen mapping, mode-2 draw list](2d-icon-panels-art-panels-the-0x28-byte-style-record-screen.md)
 - [Achievement banner display](achievement-banner-display.md)
 - [AI skill/speed table: contest factors, difficulty interpolation, jittered times](ai-skill-speed-table-contest-factors-difficulty-interpolatio.md)
+- [Audio effect gain ramps: threshold envelopes, ramp steps and the 12.20 ramp tables](audio-effect-gain-ramps-threshold-envelopes-ramp-steps-and-t.md)
 - [AXFX exponential reverb (REVERBHI\_EXP)](axfx-exponential-reverb-reverbhi-exp.md)
 - [Ball bodies: allocation, spawn, follow modes, stepping and destruction](ball-bodies-allocation-spawn-follow-modes-stepping-and-destr.md)
 - [Boat Models on the Stage](boat-models-on-the-stage.md)
