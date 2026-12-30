@@ -4092,12 +4092,12 @@ extern "C" void fn_800D01AC(void *arg0, void *arg1) {
     };
     struct LNode { LNode *next; LNode *prev; };
     struct LList { s32 count; LNode node; };
+    u8 *self = (u8 *)arg0;
     void *sent1;
     void *sent2;
     LList *list = (LList *)arg1;
     void *object;
     u8 *node = (u8 *)list->node.next;
-    u8 *self = (u8 *)arg0;
     void *entry;
     u8 *member;
     void *child;
@@ -7008,29 +7008,35 @@ extern "C" s32 LoadGroup__Q36nw4hbm3snd18SoundArchivePlayerFUlPQ36nw4hbm3snd22So
 #pragma pool_strings off
 #pragma readonly_strings off
 extern "C" void fn_800CEF60(void *object, void *archive, s32 enable) {
+ static const char sFile[0xd2c] = "HBMBase.cpp";
+ static const char sMsgB[0xe7] = "NW4HBM:Failed assertion b";
+ static const char sMsgPlayer[0x2d] = "NW4HBM:Failed assertion mpSoundArchivePlayer";
+ static const char sMsgHandle[0x26] = "NW4HBM:Failed assertion mpSoundHandle";
+ static const char sMsgHeap[0x24] = "NW4HBM:Failed assertion mpSoundHeap";
+ static const char sMsgValid[] = "NW4HBM:Failed assertion mpSoundHeap->IsValid()";
  u8 *self=(u8 *)object;
  typedef void (*PanicFn)(const char *, s32, const char *, ...);
  void *p, *stream, *buffer;
  unsigned long size, streamSize;
  p=MEMAllocFromAllocator((MEMAllocator *)gHbmAllocator,0xd8);
  if (p) { if (p) { p=__ct__Q36nw4hbm3snd18SoundArchivePlayerFv(p); } *(void **)(self+0x5c0)=p; }
- if(!*(void * volatile *)(self+0x5c0)) ((PanicFn)Panic__Q26nw4hbm2dbFPCciPCce)("HBMBase.cpp",0xe62,"NW4HBM:Failed assertion mpSoundArchivePlayer");
+ if(!*(void * volatile *)(self+0x5c0)) ((PanicFn)Panic__Q26nw4hbm2dbFPCciPCce)(sFile,0xe62,sMsgPlayer);
  size=GetRequiredMemSize__Q36nw4hbm3snd18SoundArchivePlayerFPCQ36nw4hbm3snd12SoundArchive(*(void **)(self+0x5c0),archive);
  streamSize=GetRequiredStrmBufferSize__Q36nw4hbm3snd18SoundArchivePlayerFPCQ36nw4hbm3snd12SoundArchive(*(void **)(self+0x5c0),archive);
  stream=MEMAllocFromAllocator((MEMAllocator *)gHbmAllocator,streamSize);
  buffer=MEMAllocFromAllocator((MEMAllocator *)gHbmAllocator,size);
- if(!Setup__Q36nw4hbm3snd18SoundArchivePlayerFPCQ36nw4hbm3snd12SoundArchivePvUlPvUl(*(void **)(self+0x5c0),archive,buffer,size,stream,streamSize)) ((PanicFn)Panic__Q26nw4hbm2dbFPCciPCce)("HBMBase.cpp",0xe74,"NW4HBM:Failed assertion b");
+ if(!Setup__Q36nw4hbm3snd18SoundArchivePlayerFPCQ36nw4hbm3snd12SoundArchivePvUlPvUl(*(void **)(self+0x5c0),archive,buffer,size,stream,streamSize)) ((PanicFn)Panic__Q26nw4hbm2dbFPCciPCce)(sFile,0xe74,sMsgB);
  p=MEMAllocFromAllocator((MEMAllocator *)gHbmAllocator,4);
  if (p) { if (p) { *(u32 *)p=0; } *(void **)(self+0x5d4)=p; }
- if(!*(void * volatile *)(self+0x5d4)) ((PanicFn)Panic__Q26nw4hbm2dbFPCciPCce)("HBMBase.cpp",0xe7b,"NW4HBM:Failed assertion mpSoundHandle");
+ if(!*(void * volatile *)(self+0x5d4)) ((PanicFn)Panic__Q26nw4hbm2dbFPCciPCce)(sFile,0xe7b,sMsgHandle);
  if(enable) {
   p=MEMAllocFromAllocator((MEMAllocator *)gHbmAllocator,0x2c);
   if (p) { if (p) { p=__ct__Q36nw4hbm3snd9SoundHeapFv(p); } *(void **)(self+0x5d0)=p; }
-  if(!*(void * volatile *)(self+0x5d0)) ((PanicFn)Panic__Q26nw4hbm2dbFPCciPCce)("HBMBase.cpp",0xe84,"NW4HBM:Failed assertion mpSoundHeap");
+  if(!*(void * volatile *)(self+0x5d0)) ((PanicFn)Panic__Q26nw4hbm2dbFPCciPCce)(sFile,0xe84,sMsgHeap);
   p=MEMAllocFromAllocator((MEMAllocator *)gHbmAllocator,0x60000);
   soundHeapCreate(*(void **)(self+0x5d0),p,0x60000);
-  if(!*(u32 *)(*(u8 **)(self+0x5d0)+0x1c)) ((PanicFn)Panic__Q26nw4hbm2dbFPCciPCce)("HBMBase.cpp",0xe8b,"NW4HBM:Failed assertion mpSoundHeap->IsValid()");
-  if(!LoadGroup__Q36nw4hbm3snd18SoundArchivePlayerFUlPQ36nw4hbm3snd22SoundMemoryAllocatableUl(*(void **)(self+0x5c0),0,*(void **)(self+0x5d0),0)) ((PanicFn)Panic__Q26nw4hbm2dbFPCciPCce)("HBMBase.cpp",0xe8e,"NW4HBM:Failed assertion b");
+  if(!*(u32 *)(*(u8 **)(self+0x5d0)+0x1c)) ((PanicFn)Panic__Q26nw4hbm2dbFPCciPCce)(sFile,0xe8b,sMsgValid);
+  if(!LoadGroup__Q36nw4hbm3snd18SoundArchivePlayerFUlPQ36nw4hbm3snd22SoundMemoryAllocatableUl(*(void **)(self+0x5c0),0,*(void **)(self+0x5d0),0)) ((PanicFn)Panic__Q26nw4hbm2dbFPCciPCce)(sFile,0xe8e,sMsgB);
  } else *(void **)(self+0x5d0)=0;
 }
 #pragma pop
