@@ -489,8 +489,8 @@ __declspec(section ".sdata") extern char STR_VEHICLE[];
 extern void registerDriverFromNode(void *);
 extern void registerVehicleFromNode(void *);
 #pragma cplusplus on
-/* Walk a config node's children and register each "driver" or "vehicle" entry via its handler. */ extern "C" void registerDriversAndVehicles(void **parentNode) {
-    /* Iterate child nodes and dispatch "driver"/"vehicle" entries to their handlers. */
+/* Walk a config node's children and register each "driver" or "vehicle" entry via its handler. */
+extern "C" void registerDriversAndVehicles(void **parentNode) {
     struct Node {
         virtual const char *name();
     };
