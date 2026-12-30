@@ -314,7 +314,9 @@ void buildLookAtFrame(float *frame, const float *target, const float *eye) {
 }
 #pragma pop
 extern void applyViewMatrixRecord(unsigned int *, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int);
-#pragma scheduling invalid_target
+#pragma push
+#pragma processor 750
+#pragma dont_inline on
 /* Copy the 12-word matrix at src into the current draw-list matrix buffer, then hand words 10..4 to applyViewMatrixRecord. */
 void DrawList_loadMatrix(unsigned int *src) {
     register unsigned int v3 = src[3];
@@ -335,6 +337,8 @@ void DrawList_loadMatrix(unsigned int *src) {
     dst[8] = v8; dst[9] = v9; dst[10] = v10; dst[11] = v11;
     applyViewMatrixRecord((unsigned int *)dst, v10, v9, v8, v7, v6, v5, v4);
 }
+#pragma pop
+#pragma scheduling invalid_target
 #pragma scheduling on
 /* Return the buffer holding the current camera/view matrix (a 3x4 float matrix). */
 /* Return a pointer to the current draw-list/view matrix buffer (12-word 3x4 at lbl_804C1410). */ void *DrawList_getCurrentMatrix(void) {
