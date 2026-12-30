@@ -8036,6 +8036,24 @@
     }
    }
   },
+  "ae8d8790f4d14958bdf403832e4919cf": {
+   "basis": "assembly",
+   "page": "car-engine-sound-the-per-car-curve-table-and-gear-selection",
+   "status": "proposed",
+   "created_at": 1798649121.1273847,
+   "updated_at": 1798649121.1273847,
+   "written": false,
+   "aside": "",
+   "by": "api-deepseek-v4.1-flash-1017-6",
+   "text": "Upshift points are found by sampling, not analytically: speed runs from 3500 to curve[12] in steps of 50, and the first speed at which the next gear's output (its ratio times the curve value at speed/ratio*nextRatio) exceeds the current gear's output becomes rec[i].b. The per-frame shifter runs at ~1/60 s, holds 0.5 s (2.5 s when dropping back), force-commits after 0.25 s, blips f4 by 0.8 / -1.0 and scales reverse gears by -0.67.",
+   "evidence": "[[initCarEngineSound]] samples speed from engineCurveSampleStartSpeed (3500.0f) to curve[12] in 50.0f steps, breaking at the first speed where nextRatio*curveValue(speed/ratio*nextRatio) beats ratio*curveValue(speed); the per-frame shifter (fn_801D183C) uses frameDeltaTime 0.0166834f, hold limits 0.5f/2.5f, a 0.25f commit timeout, 0.8f/-1.0f blips and a -0.67f reverse scale.",
+   "cites": {
+    "initCarEngineSound": {
+     "code": "",
+     "matched": true
+    }
+   }
+  },
   "b1fe44f822f346fd819cdbe2085d549e": {
    "basis": "matched",
    "page": "audio-effect-gain-ramps-threshold-envelopes-ramp-steps-and-t",
