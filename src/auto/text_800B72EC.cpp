@@ -5836,36 +5836,36 @@ extern "C" void applyRampScalePair(void *state, s16 rampSet, s16 index, void *sl
         0x00100000, 0x00100000, 0x000016A0, 0x000016A0,
         0x00100000,
     };
-    RampScaleState *obj = (RampScaleState *)state;
+    RampScaleState *effect = (RampScaleState *)state;
     s32 *slotA = (s32 *)slotAPtr;
     s32 *slotB = (s32 *)slotBPtr;
-    if (obj->mode == 0) {
-        s32 cur = *slotA;
+    if (effect->mode == 0) {
+        s32 curA = *slotA;
         s32 fadeOut = tab1[index];
         s32 fadeIn = tab0[index];
-        *slotB = fn_800C0E7C_fxmul(cur, fadeOut);
+        *slotB = fn_800C0E7C_fxmul(curA, fadeOut);
         *slotA = fn_800C0E7C_fxmul(*slotA, fadeIn);
         return;
     }
-    if (obj->inited == 0) {
-        obj->inited = 1;
+    if (effect->inited == 0) {
+        effect->inited = 1;
         if (rampSet == 1) {
             for (s32 i = 0; i < 33; i++) {
-                obj->tab[i] = (s16)tab3[i];
+                effect->tab[i] = (s16)tab3[i];
             }
         } else {
             for (s32 i = 0; i < 33; i++) {
-                obj->tab[i] = (s16)tab2[i];
+                effect->tab[i] = (s16)tab2[i];
             }
         }
     }
     if ((index & 1) == 1) {
-        s32 factor = obj->tab[(s16)(index + 1)];
+        s32 factor = effect->tab[(s16)(index + 1)];
         *slotB = *slotA;
         *slotA = fn_800C0E7C_fxmul(*slotA, factor);
         return;
     }
-    *slotB = fn_800C0E7C_fxmul(*slotA, obj->tab[index]);
+    *slotB = fn_800C0E7C_fxmul(*slotA, effect->tab[index]);
 }
 
 extern "C" s16 fn_800BDD7C(s32, s32, s32 *);
