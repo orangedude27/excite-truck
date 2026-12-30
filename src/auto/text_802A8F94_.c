@@ -342,7 +342,6 @@ void resetZoneLiteDisplay(void) {
     fn_802A9090(pos, dir);
 }
 
-/* Set the global flag read by fn_802A9428 when choosing a model slot. */
 /* Set the global flag read when choosing a model slot in zone-lite mode. */ void setZoneLiteForceSlot(u8 value) {
     gZoneLiteForceSlot = value;
 }
