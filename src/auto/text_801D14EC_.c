@@ -76,22 +76,22 @@ extern float lbl_80562A50, engineCurveSampleStartSpeed, lbl_80562A5C, lbl_80562A
  * previous gear's upshift point, clamped by the speed limit and the gear ratio. */
 void initCarEngineSound(Obj801D *gear, int carIndex)
 {
-  float new_var2;
+  float speedSquared;
   unsigned char *cfg = gCarTable[carIndex];
   float *curve = (float *) (carEntryArray + (carIndex * 0x34));
   unsigned char *ratios = cfg + 0x32c;
-  float limit;
-  float v;
-  float base;
-  float scale;
-  float top;
-  do { v = *((float *) (cfg + 0x35c));
-  gear->mul = v;
-  top = *((float *) (cfg + 0x2544));
-  base = *((float *) (cfg + 0x23e8));
-  scale = *((float *) (cfg + 0x358)); } while (0);
-  gear->div = (.10472f * (base + (scale * (top - base)))) / v;
-  limit = curve[12];
+  float speedLimit;
+  float rpmGain;
+  float rpmLow;
+  float rpmBlend;
+  float rpmHigh;
+  do { rpmGain = *((float *) (cfg + 0x35c));
+  gear->mul = rpmGain;
+  rpmHigh = *((float *) (cfg + 0x2544));
+  rpmLow = *((float *) (cfg + 0x23e8));
+  rpmBlend = *((float *) (cfg + 0x358)); } while (0);
+  gear->div = (.10472f * (rpmLow + (rpmBlend * (rpmHigh - rpmLow)))) / rpmGain;
+  speedLimit = curve[12];
   memset(gear->rec, 0, 0x70);
   gear->max = *((int *) (ratios + 0x34));
   {
@@ -125,7 +125,7 @@ void initCarEngineSound(Obj801D *gear, int carIndex)
       if (gearIndex < (gearCount - 1))
       {
         nextRatio = rec[1].a;
-        for (speed = engineCurveSampleStartSpeed; speed < limit; speed += 50.0f)
+        for (speed = engineCurveSampleStartSpeed; speed < speedLimit; speed += 50.0f)
         {
           {
             float rpm = speed / ratio;
@@ -147,7 +147,7 @@ void initCarEngineSound(Obj801D *gear, int carIndex)
           }
           else
           {
-            value = curve[6] + ((curve[5] * speed) + (curve[4] * (new_var2 = speed * speed)));
+            value = curve[6] + ((curve[5] * speed) + (curve[4] * (speedSquared = speed * speed)));
           }
           {
             float curOutput = ratio * (value - (curve[7] * speed));
@@ -192,7 +192,7 @@ void initCarEngineSound(Obj801D *gear, int carIndex)
       }
       if ((gearIndex - 1) >= 0)
       {
-        nextRatio = limit / ratio;
+        nextRatio = speedLimit / ratio;
         ratio = *((float *) (prevRec + 0x20));
         if (ratio > nextRatio)
         {
