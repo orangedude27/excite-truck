@@ -5850,9 +5850,9 @@ extern "C" void applyRampScalePair(void *state, s16 rampSet, s16 index, void *sl
         }
     }
     if ((index & 1) == 1) {
-        s32 v = obj->tab[(s16)(index + 1)];
+        s32 factor = obj->tab[(s16)(index + 1)];
         *slotB = *slotA;
-        *slotA = fn_800C0E7C_fxmul(*slotA, v);
+        *slotA = fn_800C0E7C_fxmul(*slotA, factor);
         return;
     }
     *slotB = fn_800C0E7C_fxmul(*slotA, obj->tab[index]);
