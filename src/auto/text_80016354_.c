@@ -363,19 +363,19 @@ void resetPlayerDriver(void) {
 
 #pragma dont_inline getBaseDriver
 /* Copy a driver's saved vehicle-tuning record into out (enabled flag plus 24 floats), or fill out with the default vehicle tuning when no saved record exists for the driver id. */ void getDriverVehicleTuning(void *tuning, int driverId) {
-    extern unsigned char lbl_80357C20[];
+    extern unsigned char sSavedDriverTunings[];
     extern void *initDefaultVehicleTuning(void *);
     int recordIndex;
     int driverIndex;
 
-    /* Find a matching active record in the 0x68-byte table lbl_80357C20 by id; copy its fields to out, or fall back to initDefaultVehicleTuning. */
+    /* Find a matching active record in the 0x68-byte table sSavedDriverTunings by id; copy its fields to out, or fall back to initDefaultVehicleTuning. */
     recordIndex = -1;
     for (driverIndex = 0; driverIndex < *(int *)&gBaseEntryCount && recordIndex == -1; driverIndex++) {
         if (driverId == *(int *)((unsigned char *)getVehicleByIndex(*(int *)((unsigned char *)getBaseDriver(driverIndex) + 0x4C)) + 4))
             recordIndex = driverIndex;
     }
     if (recordIndex != -1) {
-        unsigned char *base = lbl_80357C20;
+        unsigned char *base = sSavedDriverTunings;
         int offset = recordIndex * 0x68;
         if (base[offset] != 0) {
             unsigned char *record = base + offset;
