@@ -3482,7 +3482,7 @@ extern "C" void drawCareerIconRing(void *arg0) {
     };
     extern void screenToCentered(float *, float *, int, int);
     extern double cos(double), sin(double), __fabs(double);
-    extern float lbl_80564228, sCareerRingRadiusScale, sCareerRingStepAngleFour, sCareerRingStepAngleDefault;
+    extern float sCareerRingRadiusScale, sCareerRingStepAngleFour, sCareerRingStepAngleDefault;
     extern float sCareerRingBaseAngle, sCareerRingBlendBase, lbl_805641FC;
     extern float s_floatEpsilon[];
     extern int sEmptyStarArt[], sFullStarArt[];
