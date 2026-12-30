@@ -33,10 +33,7 @@ int gModelPool58[3] = {0};
 int gModelInstances[3] = {0};
 int gModelDisplayEntryPool[3] = {0};
 int gModelNameOverrideTable[3] = {0};
-#pragma push
-#pragma small_data off
-int gModelUnk88 = 0;
-#pragma pop
+__declspec(section ".data") int gModelUnk88 = 0;
 extern const char lbl_8034B1D8[];
 extern s8 gModelBatchActive;
 extern s8 gModelDisplayDirty;
