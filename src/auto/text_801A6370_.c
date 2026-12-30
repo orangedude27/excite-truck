@@ -40,6 +40,11 @@
 // name, param names and offset-documenting comment). Next step: bisect via compile diff
 // which store group MWCC merges under struct typing (likely 0x28/0x2C zeros or the
 // 0x40/0x41 flags) before retrying; the guard gives no diff feedback.
+// 2026-06 session (follow-up): claim_readable still serves homeButtonControllerConstructor
+// (lease 25767ebe69465d13f218ffb6, expires 1798623800, NOT renewed by polling - verified
+// expires_at unchanged across polls). get_candidate/make_readable still fail "missing
+// target_function". Docs queues (facts_to_write, pages_to_check) verified EMPTY. No new
+// functions claimable until the lease expires; next agent should poll claim_readable then.
 // offsetResourceVertices (0x801C27D8) comment/naming work is DONE via guard-verified
 // edit_file in src/auto/text_801C109C.cpp (WAVE_PUSH_SCALE + block comment); the
 // readable flag only flips via make_readable/polish_function, which stay broken.
