@@ -439,7 +439,7 @@ void drawSolidBeam(void *from, void *to, int color, float width) {
 }
 
 #pragma push
-#pragma scheduling on
+#pragma scheduling 603
 void fn_801E41E0(void *arg0, char arg1, float farg0)
 {
   struct LocalData
