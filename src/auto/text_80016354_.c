@@ -14,7 +14,7 @@ extern unsigned char *gVehicleInfoList;
 extern int stricmp(const char *, const char *);
 extern int getVehicleByIndex(int);
 extern void *sVehicleSlotTable;
-extern char lbl_802FCEA8[];
+extern char sResourceFileNames[];
 extern void *sDriverValueFile;
 extern int getValueFile(void *);
 extern int operatorNewArray(int, void *);
@@ -35,9 +35,9 @@ void initDriverVehicleData(void) {
     #define sRecordCount      gBaseEntryCount  /* registered base-table record count */
     int slotIndex;
 
-    sDriverValueFile = (void *)getValueFile(&lbl_802FCEA8[0xC]);          /* "dirt.val" driver value file */
-    sDriverList = (void *)operatorNewArray(0x11F8, &lbl_802FCEA8[0x18]);  /* "DriverInfoList" */
-    gVehicleInfoList = (void *)operatorNewArray(0x20D0, &lbl_802FCEA8[0x28]); /* "VehicleInfoList" */
+    sDriverValueFile = (void *)getValueFile(&sResourceFileNames[0xC]);          /* "dirt.val" driver value file */
+    sDriverList = (void *)operatorNewArray(0x11F8, &sResourceFileNames[0x18]);  /* "DriverInfoList" */
+    gVehicleInfoList = (void *)operatorNewArray(0x20D0, &sResourceFileNames[0x28]); /* "VehicleInfoList" */
     buildDriverVehicleTables();
     sRecordCount = 0;
 
@@ -614,7 +614,7 @@ extern "C" void registerDriverFromNode(void *configNode) {
 #pragma push
 #pragma cplusplus on
 #pragma use_lmw_stmw off
-extern char lbl_802FCEA8[];
+extern char sResourceFileNames[];
 __declspec(section ".sdata") extern char lbl_80558C08[];
 __declspec(section ".sdata") extern char lbl_80558C10[];
 __declspec(section ".sdata") extern char lbl_80558BD0[];
@@ -649,7 +649,7 @@ extern "C" void registerVehicleFromNode(void *arg0) {
     int c;
     int count;
     count = (int)gVehicleInfoCount;
-    base = lbl_802FCEA8;
+    base = sResourceFileNames;
     entry = (char *)gVehicleInfoList + count * 0xA8;
     *(int *)entry = count;
     *(int *)(entry + 4) = (int)gVehicleInfoCount | 0x40000000;
@@ -784,7 +784,7 @@ extern "C" void registerVehicleFromNode(void *arg0) {
 extern char lbl_802FD00C[];
 extern char lbl_802FD040[];
 /* The two lists registerDriverFromNode and registerVehicleFromNode build up, both allocated under the
- * names in lbl_802FCEA8 and holding at most 50 entries:
+ * names in sResourceFileNames and holding at most 50 entries:
  *   DriverInfo  { int id; int number; char name[0x40]; ... }  0x5C bytes
  *   VehicleInfo { int id; int number; ... char name[]; ... }  0xA8 bytes
  * The number at +4 is what the game hands out to a driver / vehicle and has to
