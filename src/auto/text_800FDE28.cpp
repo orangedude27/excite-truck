@@ -194,26 +194,27 @@ extern "C" s32 MEMFreeByStateToFrmHeap(s32);
 #pragma readonly_strings off
 extern "C" s32 Alloc__Q46nw4hbm3snd6detail11TaskManagerFv(void *arg0)
 {
-    u32 temp_r31;
-    static const char sFile[] = "snd_TaskManager.cpp";
-    static const char sPad[0x68 - 20] = "";
-    static const char sMsg1[] = "NW4HBM:Failed assertion mHeapHandle != MEM_HEAP_INVALID_HANDLE";
-    static const char sMsg2[] = "NW4HBM:Failed assertion result";
-    const char *base = sFile;
+    struct AutoInterruptLock {
+        u32 mOld;
+        AutoInterruptLock() : mOld(OSDisableInterrupts()) {}
+        ~AutoInterruptLock() { OSRestoreInterrupts(mOld); }
+    };
     s32 var_r29;
+    static char sFile[0x68] = "snd_TaskManager.cpp";
+    static char sMsg1[0x40] = "NW4HBM:Failed assertion mHeapHandle != MEM_HEAP_INVALID_HANDLE";
+    static char sMsg2[] = "NW4HBM:Failed assertion result";
 
     if (*(s32 *)((u8 *)arg0 + 0x18) == 0) {
-        Panic__Q26nw4hbm2dbFPCciPCce((const char *)((u8 *)base + 0), 0x45, base + 0x68);
+        Panic__Q26nw4hbm2dbFPCciPCce(sFile, 0x45, sMsg1);
     }
-    temp_r31 = OSDisableInterrupts();
+    AutoInterruptLock lock;
     var_r29 = MEMFreeByStateToFrmHeap(*(s32 *)((u8 *)arg0 + 0x18));
     while (var_r29 == 0) {
         if (ExecuteSingle__Q46nw4hbm3snd6detail11TaskManagerFv(arg0) == 0) {
-            Panic__Q26nw4hbm2dbFPCciPCce((const char *)((u8 *)base + 0), 0x4C, base + 0xA8);
+            Panic__Q26nw4hbm2dbFPCciPCce(sFile, 0x4C, sMsg2);
         }
         var_r29 = MEMFreeByStateToFrmHeap(*(s32 *)((u8 *)arg0 + 0x18));
     }
-    OSRestoreInterrupts(temp_r31);
     return var_r29;
 }
 #pragma pop
