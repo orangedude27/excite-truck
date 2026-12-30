@@ -3462,7 +3462,7 @@ extern "C" void updateCareerEntryList(void *arg0) {
  * entries and 35 degrees otherwise, and the ring radius is 0.3 * the widget width.
  * An idle entry draws the empty star ("star_small_empty"), an active one the full
  * star ("star_small_full") - or, while the entry's fill amount (the float at
- * p+0xB4 + 4*entry, animated towards 1 by the caller) is still below 1, it draws the
+ * p+0xB4 + 4*entry, animated towards 1 by updateCareerEntryList) is still below 1, it draws the
  * empty star and blends the full one on top with 2.0 - fill. */
 extern "C" void drawCareerIconRing(void *arg0) {
     class CareerRingItem { public:
