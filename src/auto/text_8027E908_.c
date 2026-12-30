@@ -3249,7 +3249,7 @@ extern "C" float lbl_8056420C;
 extern "C" float lbl_80564210;
 extern "C" float lbl_80564214;
 extern "C" float lbl_80564218;
-extern "C" float lbl_80564228;
+extern "C" float sCareerEntryFadeSeconds;
 extern "C" float lbl_8056422C;
 extern unsigned char lbl_804B3068[];
 #pragma push
@@ -3384,7 +3384,7 @@ extern "C" void fn_802849E8(void *arg0) {
         p[0xcc] = (unsigned char)w->isActive();
         {
             float *f = (float *)(p + 0xb4);
-            register float half = getFrameDeltaTime() / lbl_80564228;
+            register float half = getFrameDeltaTime() / sCareerEntryFadeSeconds;
             float mn = lbl_805641FC, mx = sZeroFloat_80564200;
             for (idx = 0; idx < w->count(); idx++) {
                 register float delta = w->get(idx)->active() != 0 ? half : -half;
