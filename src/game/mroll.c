@@ -1282,7 +1282,10 @@ extern float getPictureHeight(s32, s32);
 extern float getPictureWidth(s32, s32);
 extern void drawPicture(s32, s32, float, float, float);
 extern void drawStyledText(int, void *, int, int, float, float, float, float, float, float, float, float);
-void renderMrollStrip(void *arg0) {
+#pragma push
+#pragma scheduling on
+#pragma cplusplus on
+extern "C" void renderMrollStrip(void *arg0) {
     char *self = (char *)arg0;
     float sx, sy;
     if (*(int *)(self + 0x28) != 0 && ((Fn241820Obj *)self)->vt->isActive(self) != 0) {
@@ -1365,6 +1368,7 @@ void renderMrollStrip(void *arg0) {
         drawStyledText(0xCC, self + 0x5C, 0, 0, x + lbl_80563784 * w, y + lbl_80563784 * h, gZeroF32, w, h, lbl_80563764, x, y);
     }
 }
+#pragma pop
 
 #pragma push
 #pragma scheduling invalid_target
