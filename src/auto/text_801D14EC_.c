@@ -26,6 +26,8 @@ typedef struct {
     float mul;
     Rec801D rec[8];
 } Obj801D;
+typedef Rec801D CarSoundGear;          /* one gear's row of the engine-sound shift table */
+typedef Obj801D CarEngineSoundState;   /* one car's engine-sound state record in gCarStateRecords */
 extern unsigned char *gCarTable[];
 extern float sEngineZero, rpmOvershootScale, rpmCorrectionWeight, downshiftHoldLimit, lbl_80562A78, lbl_80562A7C, lbl_80562A80, lbl_80562A84, lbl_80562A88, lbl_80562A8C;
 extern int getAbs(int);
