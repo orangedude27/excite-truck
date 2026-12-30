@@ -852,14 +852,6 @@ static struct {
     } d[11];
     u8 pad[0x410 - 11 * 0x5C];
 } sLocalDriverPool;
-static struct {
-    u32 unk0;
-    s32 id;
-    char name[0x40];
-    s32 rating;
-    u8 pad[0x10];
-} sLocalDrivers[11];
-static u8 sLocalDriversPad[0x410 - sizeof(sLocalDrivers)];
 static u8 sLocalSlotFlags[4][8];
 static u8 sLocalSlotData[4][0x68];
 #pragma push
