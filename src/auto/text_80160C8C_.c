@@ -682,7 +682,8 @@ extern void setUiText(void *, const char *, ...);
 /* Popup draw callback (registered with pushPopup): draws the popup's two frame
  * panels from the popup art set, draws the body message word-wrapped inside the
  * back panel's width, sets the formatted title text, then draws the "continue"
- * prompt.  titleMessageId is the title's message id, bodyMessageId the body's. */
+ * prompt.  titleMessageId is the title's message id, bodyMessageId the body's,
+ * popupEntry the popup's data argument from pushPopup (not used while drawing). */
 extern "C" void drawPopupFrameAndMessage(s32 titleMessageId, s32 bodyMessageId, s32 popupEntry) {
     struct UiManager {
         virtual void f0();
