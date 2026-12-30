@@ -291,12 +291,12 @@ void updateCarGearState(int arg0, int idx)
     b = rpmCorrectionWeight;
     div = p->div;
     diff1 = prod - k;
-    c = r->c;
+    c = r->downshiftLo;
     v = (k + (b * diff1)) / div;
-    lo = r->d + (g * (c - r->d));
+    lo = r->downshiftHi + (g * (c - r->downshiftHi));
     if (cur > 0)
     {
-      if (v > r->b)
+      if (v > r->upshiftSpeed)
       {
         if (cur < p->max)
         {
