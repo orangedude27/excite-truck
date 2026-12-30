@@ -3513,7 +3513,9 @@ extern "C" void drawCareerIconRing(void *widget) {
     ringRadius = sCareerRingRadiusScale * (float)p->width;
     if (p->entries->count() == 4) stepAngle = sCareerRingStepAngleFour;
     else stepAngle = sCareerRingStepAngleDefault;
-    baseAngle=sCareerRingBaseAngle; blendBase=sCareerRingBlendBase; fullFill=sFillComplete;
+    baseAngle = sCareerRingBaseAngle;
+    blendBase = sCareerRingBlendBase;
+    fullFill = sFillComplete;
     for (fillOffset=(char *)p, entry=0; entry<p->entries->count(); fillOffset+=4, entry++) {
         angle = baseAngle + stepAngle * ((float)entry - 0.5f * (float)(p->entries->count()-1));
         iconX = centerX + ringRadius * (float)cos(angle);
