@@ -3456,18 +3456,26 @@ extern "C" void fn_802849E8(void *arg0) {
 }
 #pragma push
 #pragma processor 750
+/* Draws the career menu's entry-icon ring. The icons of the widget's entry list
+ * (p+0x60) are placed on a circle around the widget centre: the first icon sits at
+ * 3*pi/2 (bottom), the step between icons is 40 degrees when the list has four
+ * entries and 35 degrees otherwise, and the ring radius is 0.3 * the widget width.
+ * An idle entry draws the empty star ("star_small_empty"), an active one the full
+ * star ("star_small_full") - or, while the entry's fill amount (the float at
+ * p+0xB4 + 4*entry, animated towards 1 by the caller) is still below 1, it draws the
+ * empty star and blends the full one on top with 2.0 - fill. */
 extern "C" void drawCareerIconRing(void *arg0) {
-    class Item { public:
+    class CareerRingItem { public:
         virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
         virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
         virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
         virtual void v12(); virtual void v13(); virtual int active();
     };
-    class List { public:
+    class CareerRingList { public:
         virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-        virtual int count(); virtual Item *get(int);
+        virtual int count(); virtual CareerRingItem *get(int);
     };
-    class Draw { public:
+    class SpriteBlitter { public:
         virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
         virtual void draw(void *, int, int, float, float);
         virtual void blend(void *, int, int, float, float, float);
@@ -3478,33 +3486,33 @@ extern "C" void drawCareerIconRing(void *arg0) {
     extern float lbl_8056423C, lbl_80564240, lbl_805641FC;
     extern float s_floatEpsilon[];
     extern int lbl_80347EF0[], lbl_80347F10[];
-    float step, cx, cy, radius, base, one, zero, angle, x, y;
-    char *q;
-    int i;
+    float stepAngle, centerX, centerY, ringRadius, baseAngle, blendBase, fullFill, angle, iconX, iconY;
+    char *fillOffset;
+    int entry;
     char *p = (char *)arg0;
-    if (*(List **)(p + 0x60) == 0 || *(unsigned char *)(p + 0xcd) == 0) {
+    if (*(CareerRingList **)(p + 0x60) == 0 || *(unsigned char *)(p + 0xcd) == 0) {
         return;
     }
-    screenToCentered(&x, &y, *(int *)(p+4), *(int *)(p+8));
-    cx = x + 0.5f * (float)*(int *)(p+12);
-    cy = y - 0.5f * (float)*(int *)(p+16);
-    radius = lbl_80564230 * (float)*(int *)(p+12);
-    if ((*(List **)(p+0x60))->count() == 4) step = lbl_80564234;
-    else step = lbl_80564238;
-    base=lbl_8056423C; one=lbl_80564240; zero=lbl_805641FC;
-    for (q=p, i=0; i<(*(List **)(p+0x60))->count(); q+=4, i++) {
-        angle = base + step * ((float)i - 0.5f * (float)((*(List **)(p+0x60))->count()-1));
-        x = cx + radius * (float)cos(angle);
-        y = cy + radius * (float)sin(angle);
-        if ((*(List **)(p+0x60))->get(i)->active()) {
-            if (!((float)__fabs(*(float *)(q+0xb4)-zero) <= s_floatEpsilon[0])) {
-                ((Draw *)((void *(*)(void))getCareerManager)())->draw(lbl_80347EF0,20,-1,x,y);
-                ((Draw *)((void *(*)(void))getCareerManager)())->blend(lbl_80347F10,20,-1,x,y,one-*(float *)(q+0xb4));
+    screenToCentered(&iconX, &iconY, *(int *)(p+4), *(int *)(p+8));
+    centerX = iconX + 0.5f * (float)*(int *)(p+12);
+    centerY = iconY - 0.5f * (float)*(int *)(p+16);
+    ringRadius = lbl_80564230 * (float)*(int *)(p+12);
+    if ((*(CareerRingList **)(p+0x60))->count() == 4) stepAngle = lbl_80564234;
+    else stepAngle = lbl_80564238;
+    baseAngle=lbl_8056423C; blendBase=lbl_80564240; fullFill=lbl_805641FC;
+    for (fillOffset=p, entry=0; entry<(*(CareerRingList **)(p+0x60))->count(); fillOffset+=4, entry++) {
+        angle = baseAngle + stepAngle * ((float)entry - 0.5f * (float)((*(CareerRingList **)(p+0x60))->count()-1));
+        iconX = centerX + ringRadius * (float)cos(angle);
+        iconY = centerY + ringRadius * (float)sin(angle);
+        if ((*(CareerRingList **)(p+0x60))->get(entry)->active()) {
+            if (!((float)__fabs(*(float *)(fillOffset+0xb4)-fullFill) <= s_floatEpsilon[0])) {
+                ((SpriteBlitter *)((void *(*)(void))getCareerManager)())->draw(lbl_80347EF0,20,-1,iconX,iconY);
+                ((SpriteBlitter *)((void *(*)(void))getCareerManager)())->blend(lbl_80347F10,20,-1,iconX,iconY,blendBase-*(float *)(fillOffset+0xb4));
             } else {
-                ((Draw *)((void *(*)(void))getCareerManager)())->draw(lbl_80347F10,20,-1,x,y);
+                ((SpriteBlitter *)((void *(*)(void))getCareerManager)())->draw(lbl_80347F10,20,-1,iconX,iconY);
             }
         } else {
-            ((Draw *)((void *(*)(void))getCareerManager)())->draw(lbl_80347EF0,20,-1,x,y);
+            ((SpriteBlitter *)((void *(*)(void))getCareerManager)())->draw(lbl_80347EF0,20,-1,iconX,iconY);
         }
     }
 }
