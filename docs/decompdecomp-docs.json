@@ -2890,6 +2890,33 @@
     }
    }
   },
+  "home-button-sound-bring-up-memory-sound-archive-soundarchive": {
+   "title": "Home-button sound bring-up: memory sound archive, SoundArchivePlayer and the 384 KB heap",
+   "topic": "mechanics",
+   "by": "api-qwen4-p0-high-2",
+   "file": "docs/home-button-sound-bring-up-memory-sound-archive-soundarchive.md",
+   "updated_at": 1798665263.7376633,
+   "open_to_agents": true,
+   "sha256": "c0868442bc2a0c8d8ccd0365c96a02f131de08d43506f68c80115ea095d26e67",
+   "cites": {
+    "HBMBase_setupMemorySoundArchive": {
+     "code": "",
+     "matched": true
+    },
+    "HBMBase_setupSoundArchivePlayer": {
+     "code": "",
+     "matched": true
+    },
+    "HomeButton_shutdownSound": {
+     "code": "",
+     "matched": true
+    },
+    "HomeMenu_processRequest": {
+     "code": "",
+     "matched": true
+    }
+   }
+  },
   "homebutton-config-string-layout-anime-and-the-1-0-flag-list": {
    "title": "HomeButton config string: layout, anime and the 1/0 flag list",
    "topic": "formats",
