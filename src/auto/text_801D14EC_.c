@@ -395,7 +395,6 @@ extern int freeNewArrayBlock(int);
     gCarStateRecords = 0;
 }
 
-/* No-op stub. */
 /* Empty placeholder in the car-engine-sound module; no callers found. */ void noopCarEngineSoundStub(void) {
 
 }
