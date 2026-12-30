@@ -246,7 +246,6 @@ void initZoneLiteDisplay(void) {
     }
 }
 #pragma scheduling on
-extern char gZoneLiteDisplay[];
 #pragma force_active on
 static u8 s_zoneLitePad00[0x48] = {0};
 #pragma force_active reset
