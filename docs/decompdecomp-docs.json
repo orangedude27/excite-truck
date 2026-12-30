@@ -682,7 +682,7 @@
    "file": "docs/bonus-trackers-the-record-list-per-type-frame-updates-and-aw.md",
    "updated_at": 1798397226.2335565,
    "open_to_agents": true,
-   "sha256": "ca7f4ecc59dc767c47098190432aca07074e4f73317d47a4d5568d70bd7ed394",
+   "sha256": "9bb7351231968e7dc8c517131c074fbb40007fe2ff1c3743d7a544876c08327b",
    "cites": {
     "AirTracker_create": {
      "code": "",
@@ -692,7 +692,7 @@
      "code": "",
      "matched": true
     },
-    "BonusListenerList_RemoveObject": {
+    "removeBonusListener": {
      "code": "",
      "matched": false
     },
@@ -8219,6 +8219,28 @@
      "matched": true
     },
     "shrinkRingBlock": {
+     "code": "",
+     "matched": true
+    }
+   }
+  },
+  "aaa595e92de5408ea8cd9558d58ab0ba": {
+   "basis": "matched",
+   "page": "",
+   "status": "proposed",
+   "created_at": 1798665401.3850248,
+   "updated_at": 1798665401.3850248,
+   "written": false,
+   "aside": "",
+   "by": "api-qwen4-p1-high-2",
+   "text": "The game's nw4hbm snd TaskManager allocates task storage from a MEM frame heap (MEMFreeByStateToFrmHeap pops a saved state and returns the region; MEMAdjustFrmHeap rewinds), not the unit heap the donor nw4hbm source shows.",
+   "evidence": "[[Alloc__Q46nw4hbm3snd6detail11TaskManagerFv]] calls MEMFreeByStateToFrmHeap on manager+0x18 and retries via ExecuteSingle; [[ExecuteSingle__Q46nw4hbm3snd6detail11TaskManagerFv]] rewinds with MEMAdjustFrmHeap. The donor uses MEMAllocFromUnitHeap, absent from this project.",
+   "cites": {
+    "Alloc__Q46nw4hbm3snd6detail11TaskManagerFv": {
+     "code": "",
+     "matched": true
+    },
+    "ExecuteSingle__Q46nw4hbm3snd6detail11TaskManagerFv": {
      "code": "",
      "matched": true
     }

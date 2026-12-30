@@ -46,6 +46,6 @@ Award statistics are pushed with `pushAwardStatEvent(statId, objectIndex, count)
 
 ## Event hooks
 
-Types also take direct events besides the frame updates: `recordTreeRunBonusEvent` keeps a ring of eight `{id, time, flag}` entries to drop repeats within 5 s, `startTreeRunBonusTracker` latches the first frame the player moves, `setStopFlagOnEvent6` raises the `+0x26C` stop flag, and `isTreeRunBonusTrackerStarted` reads the latched flag. [BonusListenerList\_RemoveObject](../src/auto/text_80157278.cpp "[[BonusListenerList_RemoveObject]]") unregisters a listener object from the bonus listener list.
+Types also take direct events besides the frame updates: `recordTreeRunBonusEvent` keeps a ring of eight `{id, time, flag}` entries to drop repeats within 5 s, `startTreeRunBonusTracker` latches the first frame the player moves, `setStopFlagOnEvent6` raises the `+0x26C` stop flag, and `isTreeRunBonusTrackerStarted` reads the latched flag. [removeBonusListener](../src/auto/text_80157278.cpp "[[removeBonusListener]]") unregisters a listener object from the bonus listener list.
 
 Basis: matched source of `src/auto/text_80157278.cpp` (`BonusGroup_create`, the `*_create` constructors, the update functions, `BonusTracker_reset`/`RingTracker_reset`/`resetCarThrowBonusTracker`, `finalizeBonusAccumulator`, `flushPendingBonusEvent`). The 0.8 s, 0.1 s, 10 s and two-frame constants were read from `.sdata2` (`lbl_805617A8` = 0.8, `lbl_805617A4` = 0.1, `lbl_805617A0` = 10, `lbl_8056179C` = 0.0333667, `lbl_8056177C` = 0.0166834).
