@@ -3503,15 +3503,15 @@ extern "C" void drawCareerIconRing(void *widget) {
     float stepAngle, centerX, centerY, ringRadius, baseAngle, blendBase, fullFill, angle, iconX, iconY;
     char *fillOffset;
     int entry;
-    CareerRingWidget *p = (CareerRingWidget *)widget;
-    if (p->entries == 0 || p->visible == 0) {
+    CareerRingWidget *ring = (CareerRingWidget *)widget;
+    if (ring->entries == 0 || ring->visible == 0) {
         return;
     }
-    screenToCentered(&iconX, &iconY, p->x, p->y);
-    centerX = iconX + 0.5f * (float)p->width;
-    centerY = iconY - 0.5f * (float)p->height;
-    ringRadius = sCareerRingRadiusScale * (float)p->width;
-    if (p->entries->count() == 4) {
+    screenToCentered(&iconX, &iconY, ring->x, ring->y);
+    centerX = iconX + 0.5f * (float)ring->width;
+    centerY = iconY - 0.5f * (float)ring->height;
+    ringRadius = sCareerRingRadiusScale * (float)ring->width;
+    if (ring->entries->count() == 4) {
         stepAngle = sCareerRingStepAngleFour;
     } else {
         stepAngle = sCareerRingStepAngleDefault;
@@ -3521,11 +3521,13 @@ extern "C" void drawCareerIconRing(void *widget) {
     fullFill = sFillComplete;
     /* fillOffset walks the per-entry fill amounts (float at +0xB4 + 4*entry).
      * Each icon is a 20x20 sprite blitted through the career manager singleton. */
-    for (fillOffset = (char *)p, entry = 0; entry < p->entries->count(); fillOffset += 4, entry++) {
-        angle = baseAngle + stepAngle * ((float)entry - 0.5f * (float)(p->entries->count()-1));
+    for (fillOffset = (char *)ring, entry = 0; entry < ring->entries->count(); fillOffset += 4, entry++) {
+        angle = baseAngle + stepAngle * ((float)entry - 0.5f * (float)(ring->entries->count()-1));
         iconX = centerX + ringRadius * (float)cos(angle);
         iconY = centerY + ringRadius * (float)sin(angle);
-        if (p->entries->get(entry)->active()) {
+        if (ring->entries->get(entry)->active()) {
+            /* An active entry whose fill amount has not reached 1 yet shows the empty
+             * star with the full star blended over it, fading in as the fill rises. */
             if (!((float)__fabs(*(float *)(fillOffset+0xb4)-fullFill) <= s_floatEpsilon[0])) {
                 ((SpriteBlitter *)getCareerManager())->draw(sEmptyStarArt,20,-1,iconX,iconY);
                 ((SpriteBlitter *)getCareerManager())->blend(sFullStarArt,20,-1,iconX,iconY,blendBase-*(float *)(fillOffset+0xb4));
