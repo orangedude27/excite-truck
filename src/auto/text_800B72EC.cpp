@@ -5804,9 +5804,10 @@ extern "C" void applyRampScalePair(void *state, s16 rampSet, s16 index, void *sl
         0x00100000, 0x000C9E6A, 0x000A24C2, 0x00080000,
         0x0005DB3D, 0x00036195, 0x00000000, 0x00000000,
     };
-    /* Per-instance ramp sources.  tab3 halves every two entries (steep: 1.0 -> 1/256
-     * over 32 steps), tab2 every four (shallow).  Only the low 16 bits of the first 33
-     * words are copied; tab2's trailing words belong to the constant block as it sits
+    /* Per-instance ramp sources.  tab3 halves every two entries (steep: about -3 dB per
+     * ramp step), tab2 every four (shallow: about -1.5 dB); a few of tab3's tail entries
+     * repeat 1.0 in the original data.  Only the low 16 bits of the first 33 words are
+     * copied.  tab2's trailing words are the byte-pattern constants that follow this ramp
      * in the original .rodata and are never read. */
     static const s32 tab2[42] = {
         0x00100000, 0x00100000, 0x000D744F, 0x000D744F,
