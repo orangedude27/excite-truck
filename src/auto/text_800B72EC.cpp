@@ -5780,7 +5780,7 @@ extern "C" void fn_800BC538(u8 *arg0, u8 *arg1, u8 *arg2, s32 arg3, u8 *arg4, s1
 
 
 extern s32 lbl_802F3238[];
-/* Apply one ramp step to a pair of 12.20 fixed-point mixer slots.
+/** Apply one ramp step to a pair of 12.20 fixed-point mixer slots.
  *
  * The object at `state` carries a 33-entry per-instance ramp table (+0xA6E) filled on
  * first use from one of two shared constant ramps: `rampSet` 1 selects the steep one
