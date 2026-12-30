@@ -1978,6 +1978,34 @@ typedef struct {
     unsigned char enabled;
     unsigned char pad1D[3];
 } FogRec802D0EEC;
+#define GX_BSS_STRUCTS_DEFINED
+typedef struct {
+    unsigned char r, g, b, a;
+} GXColor802D0EEC;
+typedef struct DefaultLight_802D18E8 {
+    /* 0x00 */ unsigned char c[4];
+    /* 0x04 */ unsigned char pad[8];
+    /* 0x0C */ float pos[3];
+    /* 0x18 */ float strength;
+} DefaultLight_802D18E8;
+typedef struct ClearState_802D2218 {
+    /* 0x00 */ unsigned char dirty;
+    /* 0x01 */ unsigned char pad01[0x23];
+    /* 0x24 */ int width;
+    /* 0x28 */ int height;
+    /* 0x2C */ unsigned char clearZ;
+    /* 0x2D */ unsigned char clearColor;
+    /* 0x2E */ unsigned char color[4];
+    /* 0x32 */ unsigned char pad32[6];
+} ClearState_802D2218;
+static ClearState_802D2218 sClearState_802D2218;
+static unsigned char sFogState_802D2218[0x20];
+static DefaultLight_802D18E8 sDefaultLight_802D18E8;
+static void BssOrder_802D0EEC(void) {
+    sClearState_802D2218.dirty = 0;
+    sFogState_802D2218[0] = 0;
+    sDefaultLight_802D18E8.c[0] = 0;
+}
 typedef struct {
     unsigned char raw[0x4160];
     FogRec802D0EEC fog;
