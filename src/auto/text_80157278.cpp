@@ -1344,7 +1344,8 @@ extern void lbl_8032F350(void);
     items[count] = listener;
 }
 #pragma always_inline on
-static inline int BonusListenerList_Find(void *obj) {
+/* Index of obj in the bonusListenerList vector, or -1 if not present. */
+static inline int findBonusListenerIndex(void *obj) {
     UnkFD34 *l = (UnkFD34 *)bonusListenerList;
     void **p = (void **)((volatile UnkFD34 *)bonusListenerList)->items;
     int n = ((volatile UnkFD34 *)l)->count;
@@ -1356,7 +1357,8 @@ static inline int BonusListenerList_Find(void *obj) {
     return -1;
 }
 
-static inline void BonusListenerList_RemoveAt(int index) {
+/* Remove the listener at index: swap in the last item, then decrement count. */
+static inline void removeBonusListenerAt(int index) {
     UnkFD34 *l;
     int last;
     if (index < 0) return;
@@ -1374,10 +1376,11 @@ static inline void BonusListenerList_RemoveAt(int index) {
 #pragma auto_inline on
 #pragma dont_inline off
 #pragma always_inline on
-extern "C" void removeBonusListener(void *object) {
-    int index = BonusListenerList_Find(object);
+/* Remove listener from the bonus notification list if present (no-op otherwise). */
+extern "C" void removeBonusListener(void *listener) {
+    int index = findBonusListenerIndex(listener);
     if (index == -1) return;
-    BonusListenerList_RemoveAt(index);
+    removeBonusListenerAt(index);
 }
 #pragma pop
 /* Index of a bonus event name in sBonusCategoryNames (15 entries) via stricmp, or -1 if absent. */ extern "C" s32 getBonusCategoryIndex(const char* name) {
