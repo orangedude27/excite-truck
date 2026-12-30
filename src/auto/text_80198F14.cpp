@@ -3701,6 +3701,20 @@ typedef struct Arg0_801A01E0 {
     char pad[0x178];
     float value;
 } Arg0_801A01E0;
+
+struct V3_801A01E0 {
+    f32 x, y, z;
+    inline V3_801A01E0(f32 a, f32 b, f32 c) {
+        x = a;
+        y = b;
+        z = c;
+    }
+    inline V3_801A01E0(f32 a) {
+        x = a;
+        y = a;
+        z = a;
+    }
+};
 extern "C" void fn_801A01E0(void* arg0, void* arg1, void* arg2) {
     volatile f32 inputA[2];
     f32 inputB[4];
