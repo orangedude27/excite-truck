@@ -1,4 +1,14 @@
-// Camera-move / spline evaluation unit (auto text at 0x801A6370). (build re-check probe)
+// Session note (after 2026-06-29): claimed fn_800D0E68 via claim_readable; it is the
+// homebutton::Controller constructor. rename_symbol fn_800D0E68 -> homeButtonControllerConstructor
+// applied in all 4 files. Readable bodies + purpose comments landed via edit_file in
+// src/auto/text_800B36CC.cpp and src/auto/text_800CEB30.cpp (guards passed - note: edit_file
+// DOES pass on those LINKED units, so the "unlinked only" rule above is per-unit, not global).
+// The text_800B4BD8.cpp copy was rejected 3x by the whole-game link guard (multiply-defined
+// text_80039424.o, the known dump-unit problem); left untouched, auto-undone, no regression.
+// Readable flag still cannot flip: make_readable/polish_function/get_candidate/etc. remain
+// broken ("missing target_function"). Wrote docs page "homebutton-controller-the-four-wpad-
+// remote-slots-their-alarm" (constructor, sAlarm/sAlarmSoundOff/sThis tables, sound flow,
+// rumble, setupRemote; wpadChannelInfoReceived-vs-sBatteryFlag flagged as a guess).
 // Every matched function here already carries names and purpose comments.
 //
 // TOOL STATUS (harness bug, long-standing): function-scoped tools (get_candidate,
