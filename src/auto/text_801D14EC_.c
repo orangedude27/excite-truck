@@ -172,8 +172,8 @@ void initCarEngineSound(CarEngineSoundState *gear, int carIndex)
                     nextCurveValue = chosen;
                 }
               }
-            }
-                          else
+                        }
+            else
             {
               nextCurveValue = curve[6] + ((curve[5] * nextSpeed) + (curve[4] * ((0, nextSpeed * nextSpeed))));
             }
