@@ -226,7 +226,6 @@ void initZoneLiteDisplay(void) {
 
 #pragma scheduling invalid_target
 /* Release the four active Zone-Lite model slots and the registered texture, marking the texture id as unloaded (-2); the teardown counterpart of initZoneLiteDisplay. */ void destroyZoneLiteDisplay(void) {
-    /* Release all four active model-slot references and clear the cached texture id. */
     s32 *modelSlot;
     s32 model;
     u32 slotIndex;
