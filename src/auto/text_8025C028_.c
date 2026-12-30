@@ -65,26 +65,22 @@ extern void drawPictureScaled(int, unsigned char, int, float, float, float, floa
 extern void drawTexturedQuad(int, int, float, float, float, float, float, float, float, float);
 extern float lbl_80563B40, lbl_80563B44, lbl_80563B48;
 extern double lbl_80563B50;
-#pragma scheduling invalid_target
-#pragma processor 750
-#pragma paired_single off
 void fn_8025CC78(void *p, int arg1) {
     float spC, sp8, outC, out8, f29, f28, f27, f26, f25, f24;
     float tmpA, tmpB;
     unsigned int color, packed;
     int blue, green, red;
-    int scale;
     char *item;
     if (*(unsigned char *)((char *)p + 0x20) == 0)
         return;
     screenToCentered(&spC, &sp8, *(int *)((char *)p + 4), *(int *)((char *)p + 8));
     f25 = (float)*(int *)((char *)p + 0xC);
-    tmpB = lbl_80563B40 + sp8;
+    tmpB = 3.0f + sp8;
     f24 = (float)*(int *)((char *)p + 0x10);
-    tmpA = spC - lbl_80563B40;
+    tmpA = spC - 3.0f;
     drawPictureScaled(*(int *)((char *)p + 0x28), *(unsigned char *)((char *)p + 0x2C), -1,
-        tmpA, tmpB, lbl_80563B44,
-        lbl_80563B48 + f25, lbl_80563B48 + f24);
+        tmpA, tmpB, 0.0f,
+        6.0f + f25, 6.0f + f24);
     item = (char *)**(void ***)((char *)p + 0x18) + *(int *)((char *)p + 0x1C) * 0x38;
     out8 = sp8;
     outC = spC;
@@ -94,12 +90,11 @@ void fn_8025CC78(void *p, int arg1) {
     f29 = *(float *)(item + 0x34);
     color = *(unsigned int *)((char *)p + 0x24);
     drawTexturedQuad(*(int *)(item + 0x20), -1, outC, out8, f25, f24, f26, f27, f28, f29);
-    scale = 65025;
-    blue = (int)(unsigned char)color * scale;
+    blue = (int)(unsigned char)color * 65025;
     blue = (blue / 256) / 256;
-    green = (int)(unsigned char)(color >> 8) * scale;
+    green = (int)(unsigned char)(color >> 8) * 65025;
     green = (green / 256) / 256;
-    red = (int)(unsigned char)(color >> 16) * scale;
+    red = (int)(unsigned char)(color >> 16) * 65025;
     red = (red / 256) / 256;
     packed = (red & 255) << 16;
     packed |= 0xFF000000;
@@ -117,9 +112,11 @@ void fn_8025C054(void)
   int running;
   Menu menu;
   void *temp;
+  void *temp2;
   menu.entries[0].type = 8;
   menu.entries[0].label = &sEmptyLabel;
-  temp = (void *) applyUiMenuIndex;
+  temp2 = (void *) applyUiMenuIndex;
+  temp = temp2;
   menu.entries[0].value = temp;
   menu.entries[0].flags = 0;
   menu.entries[0].id = 0;
