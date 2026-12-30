@@ -5026,7 +5026,7 @@ extern "C" const char sArcResourceAccessorFile[];
 #pragma pool_data on
 #pragma pool_strings off
 #pragma readonly_strings on
-/* nw4hbm::lyt::ArcResourceAccessor::Attach(archiveStart, resourceRootDirectory): panics when the
+/** nw4hbm::lyt::ArcResourceAccessor::Attach(archiveStart, resourceRootDirectory): panics when the
  * accessor is already attached or either pointer is NULL, then opens the archive into mArcHandle
  * (+0x04), records archiveStart in mArcBuf (+0x20) and copies the resource root directory into
  * mResRootDir (+0x30, at most 127 chars, NUL-terminated). Returns true on success, false if
