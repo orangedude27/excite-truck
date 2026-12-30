@@ -7771,6 +7771,60 @@
      "matched": true
     }
    }
+  },
+  "fd9697bb8124463c9ec830cc8960138f": {
+   "basis": "matched",
+   "page": "ooura-real-fft-dct-the-game-s-audio-transform-pipeline",
+   "status": "proposed",
+   "created_at": 1798622235.3964057,
+   "updated_at": 1798622235.3964057,
+   "written": false,
+   "aside": "",
+   "by": "api-qwen4-p1-high-2",
+   "text": "Small-n complex stages use fixed kernels: [[fftRadix2Butterfly]] n==4, [[fftFixed8]]/[[fftInverseFixed8]] n==8, [[fftSplitDirectKernel]]+[[reorderFFT16Result]]/[[reorderFFT16ResultFwd]] n==16, [[fft32Butterfly]]+[[reorderFFT32Result]] n==32. [[fftSplitDirectKernel]] expands twiddle w[1] across its odd outputs and is reused by [[fftSplitCore]]/[[fftSplitCoreMirror]] for n==0x40.",
+   "evidence": "fftForwardTransform/fftInverseRadix4Core dispatch (~5829-5923) and fftSplitCore/fftSplitCoreMirror (~7762-7805) in src/auto/text_801166C8_.c; all cited functions are matched C.",
+   "cites": {
+    "fft32Butterfly": {
+     "code": "",
+     "matched": true
+    },
+    "fftFixed8": {
+     "code": "",
+     "matched": true
+    },
+    "fftInverseFixed8": {
+     "code": "",
+     "matched": true
+    },
+    "fftRadix2Butterfly": {
+     "code": "",
+     "matched": true
+    },
+    "fftSplitCore": {
+     "code": "",
+     "matched": true
+    },
+    "fftSplitCoreMirror": {
+     "code": "",
+     "matched": true
+    },
+    "fftSplitDirectKernel": {
+     "code": "",
+     "matched": true
+    },
+    "reorderFFT16Result": {
+     "code": "",
+     "matched": true
+    },
+    "reorderFFT16ResultFwd": {
+     "code": "",
+     "matched": true
+    },
+    "reorderFFT32Result": {
+     "code": "",
+     "matched": true
+    }
+   }
   }
  }
 }
