@@ -151,7 +151,7 @@ void initCarEngineSound(CarEngineSoundState *gear, int carIndex)
           }
           {
             float curOutput = ratio * (curveValue - (curve[7] * speed));
-            if (nextSpeed > curve[11])
+                        if (nextSpeed > curve[11])
             {
               excess = nextSpeed - curve[8];
               if (0.0f > excess)
@@ -172,7 +172,7 @@ void initCarEngineSound(CarEngineSoundState *gear, int carIndex)
                     nextCurveValue = chosen;
                 }
               }
-                        }
+            }
             else
             {
               nextCurveValue = curve[6] + ((curve[5] * nextSpeed) + (curve[4] * ((0, nextSpeed * nextSpeed))));
