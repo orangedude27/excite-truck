@@ -59,21 +59,21 @@ extern float engineCurveSampleStartSpeed;
 #pragma push
 #pragma processor 750
 #pragma scheduling invalid_target
-/* Builds the engine-sound gear box of one car (gear, record carIndex of
+/* Builds the engine-sound gear box of one car (state, record carIndex of
  * gCarStateRecords) right after the per-car tables are loaded.
  *
- * gear->mul and gear->div are the car's rpm scale factors (the interpolated
+ * state->mul and state->div are the car's rpm scale factors (the interpolated
  * +0x23E8/+0x2544 range mapped through 2*pi/60 and divided by the +0x35C gain);
  * the 0.10472f must stay a literal here - loading the shared .sdata2 constant of the
  * same value changes the schedule and loses the match.
  * The gear ratios are copied from the car's tuning bundle (gCarTable[carIndex] +
- * 0x32C) into rec[i].ratio, then for every gear it samples the car's
+ * 0x32C) into gearRec[i].ratio, then for every gear it samples the car's
  * 13-float engine curve (carEntryArray entry [carIndex]) from 3500 up to the curve's
  * speed limit in steps of 50 and records the first speed at which the next gear's
- * curve output overtakes this gear's: that is the upshift point rec[i].upshiftSpeed
- * (100000 = never, for the top gear). The downshift band
- * rec[i].downshiftLo..rec[i].downshiftHi is 85%/90% of the previous gear's upshift
- * point, clamped by the speed limit and the gear ratio. */
+ * curve output overtakes this gear's: that is the upshift point
+ * gearRec[i].upshiftSpeed (100000 = never, for the top gear). The downshift band
+ * gearRec[i].downshiftLo..gearRec[i].downshiftHi is 85%/90% of the previous gear's
+ * upshift point, clamped by the speed limit and the gear ratio. */
 void initCarEngineSound(CarEngineSoundState *state, int carIndex)
 {
   float speedSquared; /* dead store (assigned only, never read): the match needs the assignment form */
