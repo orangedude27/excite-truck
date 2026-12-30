@@ -173,10 +173,10 @@ void initCarEngineSound(CarEngineSoundState *gear, int carIndex)
                 }
               }
             }
-            else
-                          {
-nextCurveValue = curve[6] + ((curve[5] * nextSpeed) + (curve[4] * ((0, nextSpeed * nextSpeed))));
-}
+                          else
+            {
+              nextCurveValue = curve[6] + ((curve[5] * nextSpeed) + (curve[4] * ((0, nextSpeed * nextSpeed))));
+            }
             if ((nextRatio * (nextCurveValue - (curve[7] * nextSpeed))) > curOutput)
             {
               break;
