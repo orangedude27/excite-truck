@@ -5026,21 +5026,26 @@ extern "C" const char sArcResourceAccessorFile[];
 #pragma pool_data on
 #pragma pool_strings off
 #pragma readonly_strings on
-extern "C" s32 arcResourceAccessorAttach(void *arg0, void *arg1, const char *arg2) {
+/* nw4hbm::lyt::ArcResourceAccessor::Attach(archiveStart, resourceRootDirectory): panics when the
+ * accessor is already attached or either pointer is NULL, then opens the archive into mArcHandle
+ * (+0x04), records archiveStart in mArcBuf (+0x20) and copies the resource root directory into
+ * mResRootDir (+0x30, at most 127 chars, NUL-terminated). Returns true on success, false if
+ * ARCInitHandle failed. */
+extern "C" s32 arcResourceAccessorAttach(void *accessor, void *archiveStart, const char *resourceRootDirectory) {
     static const char s_arc_file[0x7C] = "lyt_arcResourceAccessor.cpp";
-    void *handle = arg1;
-    const char *name = arg2;
-    void *self = arg0;
+    void *handle = archiveStart;
+    const char *rootDir = resourceRootDirectory;
+    void *self = accessor;
     if (*(s32 *)((u8 *)self + 0x20) != 0)
         Panic__Q26nw4hbm2dbFPCciPCce(s_arc_file, 0xDC, "NW4HBM:Failed assertion ! IsAttached()");
     if (handle == 0)
         Panic__Q26nw4hbm2dbFPCciPCce(s_arc_file, 0xDD, "NW4HBM:Pointer must not be NULL (archiveStart)");
-    if (name == 0)
+    if (rootDir == 0)
         Panic__Q26nw4hbm2dbFPCciPCce(s_arc_file, 0xDE, "NW4HBM:Pointer must not be NULL (resourceRootDirectory)");
     if (ARCInitHandle(handle, (ARCHandle *)((u8 *)self + 4)) == 0)
         return 0;
     *(void **)((u8 *)self + 0x20) = handle;
-    strncpy((char *)self + 0x30, name, 0x7F);
+    strncpy((char *)self + 0x30, rootDir, 0x7F);
     *((u8 *)self + 0xAF) = 0;
     return 1;
 }
