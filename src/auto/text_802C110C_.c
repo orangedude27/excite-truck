@@ -330,7 +330,7 @@ __declspec(section ".sdata") extern char lbl_8055CFA4[];
 __declspec(section ".sdata") extern char lbl_8055CFAC[];
 __declspec(section ".sdata") extern char lbl_8055CFB8[];
 __declspec(section ".sdata") extern char sNameParam[];
-extern void fn_801FA7F4(int, f32 *, void *);
+extern "C" void fn_801FA7F4(int, f32 *, void *);
 #pragma push
 #pragma processor 750
 #pragma cplusplus on
