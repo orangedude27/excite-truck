@@ -60,11 +60,11 @@ void initCarEngineSound(Obj801D *p, int idx)
   float base;
   float scale;
   float top;
-  v = *((float *) (cfg + 0x35c));
+  do { v = *((float *) (cfg + 0x35c));
   p->mul = v;
   top = *((float *) (cfg + 0x2544));
   base = *((float *) (cfg + 0x23e8));
-  scale = *((float *) (cfg + 0x358));
+  scale = *((float *) (cfg + 0x358)); } while (0);
   p->div = (.10472f * (base + (scale * (top - base)))) / v;
   limit = curve[12];
   memset(p->rec, 0, 0x70);
@@ -89,11 +89,6 @@ void initCarEngineSound(Obj801D *p, int idx)
     float t;
     float u;
     float z;
-    float zero = sEngineZero;
-    float dscale = lbl_80562A68;
-    float cscale = lbl_80562A64;
-    float last = lbl_80562A60;
-    float step = lbl_80562A5C;
     Rec801D *r = p->rec;
     unsigned char *prev = (unsigned char *) p;
     int count;
@@ -104,62 +99,62 @@ void initCarEngineSound(Obj801D *p, int idx)
       if (i < (count - 1))
       {
         b = r[1].a;
-        for (x = lbl_80562A54; x < limit; x += step)
+        for (x = lbl_80562A54; x < limit; x += 50.0f)
         {
-          y = (x / a) * b;
-          if (x > ((0, curve[11])))
+          {
+            float ratio = x / a;
+            y = ratio * b;
+          }
+          if (x > curve[11])
           {
             z = x - curve[8];
-            if (zero > z)
+            if (0.0f > z)
             {
-              z = zero;
+              z = 0.0f;
             }
             t = curve[10];
             {
-              float tp = (curve[3] + ((curve[1] * (x * x)) + (curve[2] * x))) - (curve[9] * z);
-              if (t > tp)
-              {
-                t = t;
-              }
-              else
-              {
-                t = tp;
-              }
+              float x2 = x * x;
+              float tp = (curve[3] + ((curve[2] * x) + (curve[1] * x2))) - (curve[9] * z);
+              t = (t > tp) ? t : tp;
             }
           }
           else
           {
             t = curve[6] + ((curve[5] * x) + (curve[4] * (new_var2 = x * x)));
           }
-          t = a * (t - (curve[7] * x));
-          if (y > curve[11])
           {
-            z = y - curve[8];
-            if (zero > z)
+            float tx = a * (t - (curve[7] * x));
+            if (y > curve[11])
             {
-              z = zero;
+              z = y - curve[8];
+              if (0.0f > z)
+              {
+                z = 0.0f;
+              }
+              u = curve[10];
+              {
+                float y2 = y * y;
+                float up = (curve[3] + ((curve[2] * y) + (curve[1] * y2))) - (curve[9] * z);
+                {
+                    float chosen;
+                    if (u > up) {
+                        chosen = u;
+                    } else {
+                        chosen = up;
+                    }
+                    u = chosen;
+                }
+              }
             }
-            new_var = curve[9];
-            u = curve[10];
+            else
             {
-              float up = (curve[3] + ((curve[2] * y) + (curve[1] * (y * y)))) - (new_var * z);
-              if (u > up)
-              {
-                u = u;
-              }
-              else
-              {
-                u = up;
-              }
+              u = curve[6] + ((curve[5] * y) + (curve[4] * ((0, y * y))));
             }
-          }
-          else
-          {
-            u = curve[6] + ((curve[5] * y) + (curve[4] * ((0, y * y))));
-          }
-          if ((b * (u - (curve[7] * y))) > t)
-          {
-            break;
+            if ((b * (u - (curve[7] * y))) > tx)
+            {
+              break;
+            }
           }
         }
 
@@ -167,24 +162,23 @@ void initCarEngineSound(Obj801D *p, int idx)
       }
       else
       {
-        r->b = last;
+        r->b = 100000.0f;
       }
       if ((i - 1) >= 0)
       {
-        x = limit;
-        x = x / a;
-        y = *((float *) (prev + 0x20));
-        if (y > x)
+        b = limit / a;
+        a = *((float *) (prev + 0x20));
+        if (a > b)
         {
-          y = x;
+          a = b;
         }
-        r->c = cscale * y;
-        r->d = dscale * y;
+        r->c = 0.85f * a;
+        r->d = 0.9f * a;
       }
       else
       {
-        r->c = zero;
-        r->d = zero;
+        r->c = 0.0f;
+        r->d = 0.0f;
       }
     }
 
@@ -222,10 +216,7 @@ void fn_801D183C(int arg0, int idx)
   int cur;
   float lim;
   int tgt;
-  float x;
-  int new_var2;
   float t1;
-  float new_var;
   p->f4 = 0.0f;
   if (in == (-10))
   {
@@ -233,9 +224,6 @@ void fn_801D183C(int arg0, int idx)
     {
       { int repair_store_value = 1; p->target = repair_store_value; }
       p->cur = 1;
-    }
-    if (p)
-    {
     }
   }
   else
@@ -248,8 +236,7 @@ void fn_801D183C(int arg0, int idx)
     cur = p->in;
     p->cur = cur;
   }
-  else
-    if (cur == (*p).target)
+  else if (cur == p->target)
   {
     Rec801D *r;
     float lo;
@@ -273,7 +260,7 @@ void fn_801D183C(int arg0, int idx)
     prod = m * a;
     k = *((float *) (cfg + 0x25CC));
     b = lbl_80562A70;
-    div = (0, p->div);
+    div = p->div;
     diff1 = prod - k;
     c = r->c;
     v = (k + (b * diff1)) / div;
@@ -287,8 +274,7 @@ void fn_801D183C(int arg0, int idx)
           cur++;
         }
       }
-      else
-        if (v < lo)
+      else if (v < lo)
       {
         if (cur > 1)
         {
@@ -307,43 +293,35 @@ void fn_801D183C(int arg0, int idx)
       f = 1;
     }
     lim = (f) ? (lbl_80562A74) : (lbl_80562A78);
-    if (((cur >= (1 ^ 0)) && (tgt >= 1)) && (!(p->timer2 > lim)))
+    if ((cur >= 1) && (tgt >= 1) && (!(p->timer2 > lim)))
     {
       cur = tgt;
       p->cur = tgt;
     }
   }
-  tgt = p->target;
   {
+    float t2 = p->timer2;
     float dt = lbl_80562A7C;
-    p->timer2 = p->timer2 + dt;
+    tgt = p->target;
+    p->timer2 = t2 + dt;
     if (tgt != cur)
     {
       t1 = p->timer1 + dt;
       p->timer1 = t1;
-      if (((cur >= 1) && (tgt >= 1)) && (t1 > lbl_80562A80))
+      if ((cur < 1) || (tgt < 1) || (t1 > lbl_80562A80))
       {
         p->prev = p->target;
         p->target = cur;
         p->timer1 = 0.0f;
-        p->timer2 = 0.f;
+        p->timer2 = 0.0f;
       }
-      else
+      else if ((cur > 1) && (tgt > cur))
       {
-        new_var2 = cur;
-        if ((cur > 1) && (tgt > new_var2))
-        {
-          p->f4 = lbl_80562A84;
-        }
-        else
-          if ((tgt < cur) && (tgt != 0))
-        {
-          new_var = lbl_80562A88;
-          p->f4 = new_var;
-          if (p)
-          {
-          }
-        }
+        p->f4 = lbl_80562A84;
+      }
+      else if ((tgt < cur) && (tgt != 0))
+      {
+        p->f4 = lbl_80562A88;
       }
     }
     else
@@ -351,20 +329,21 @@ void fn_801D183C(int arg0, int idx)
       p->timer1 = 0.0f;
     }
   }
-  if (cur != 0)
   {
-    x = p->rec[getAbs(cur) - 1].a * p->mul;
-  }
-  else
-  {
-    x = 0.0f;
-  }
-  p->out = x;
-  if (cur < 0)
-  {
-    p->out = (float) x;
-    p->out = lbl_80562A8C;
-    p->out = p->out * p->out;
+    float x;
+    if (cur != 0)
+    {
+      x = p->mul * p->rec[getAbs(cur) - 1].a;
+    }
+    else
+    {
+      x = 0.0f;
+    }
+    p->out = x;
+    if (cur < 0)
+    {
+      p->out = (float)(double)x * lbl_80562A8C;
+    }
   }
 }
 #pragma pop
