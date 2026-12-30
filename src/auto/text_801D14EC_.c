@@ -1,7 +1,17 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
+/* One gear of a car's engine-sound gear box. a (ratio) is the gear ratio copied
+ * from the car's tuning bundle at +0x32C; b (upshift) is the sampled speed at which
+ * this gear hands over to the next one; c (downshiftLo) and d (downshiftHi) bound the
+ * band below which the shifter drops a gear, 85%/90% of the previous gear's upshift. */
 typedef struct { float a, b, c, d; } Rec801D;
+/* Per-car engine-sound state: one 0x9C-byte record per active car in gCarStateRecords
+ * (rec[] is declared as eight records but only max <= 7 gears are ever filled, which is
+ * why the rec-array memset below is 0x70 bytes). out is the playback multiplier the
+ * engine sound runs at, f4 a shift blip (0.8 up, -1 down), in the requested gear (-10 =
+ * "no change"), cur/prev/target the gear numbers (negative = reverse), timer1/timer2 the
+ * shift hold timers, div/mul the rpm scale factors and rec the gear table. */
 typedef struct {
     float out;
     float f4;
