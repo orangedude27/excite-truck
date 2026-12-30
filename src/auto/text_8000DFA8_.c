@@ -1325,7 +1325,7 @@ extern s32 sHudColorBlack64;
    with the width from lbl_802ED7A0[2], appended to the queued-quad buffer used by
    drawUiLabel. */
 #pragma c99 on
-void queueVerticalLabelBorder(f64 x, f64 y, f64 stripHeight) {
+void queueVerticalLabelBorder(QV_PARAM x, QV_PARAM y, QV_PARAM stripHeight) {
     if (gQueuedQuadCount < 0xFF) {
         Unk0x18 quadA = { (f32)x, (f32)y, 1.0f, (f32)stripHeight, sHudColorWhite64, sHudColorWhite64 };
         Unk0x18 *dst = &gQueuedQuadEntries[gQueuedQuadCount++];
