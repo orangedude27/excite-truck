@@ -2139,16 +2139,16 @@ static inline void sndvec_copy(Vec *dst, Vec *src) {
  * resetDebugPosition (id 0x12), which resets the slot and clears the flag. */
 funcptr_t setDebugPositionToReference(void) {
     static char pad_238[0x4D4 - 0x238];
-    static Vec sSavedPos;
+    static Vec sSavedDebugPos;
     static struct {
         Vec v;
         char pad[0x6F8 - 0x4E0 - 12];
-    } sRefPos;
-    static Vec sPosSlot;
+    } sDebugRefPos;
+    static Vec sDebugPosSlot;
 
-    sndvec_copy(&sPosSlot, &sRefPos.v);
+    sndvec_copy(&sDebugPosSlot, &sDebugRefPos.v);
     sDebugPosFlag = 1;
-    sndvec_copy(&sSavedPos, &sRefPos.v);
+    sndvec_copy(&sSavedDebugPos, &sDebugRefPos.v);
     sMenuAction = saveDebugReferencePosition;
     return saveDebugReferencePosition;
 }
