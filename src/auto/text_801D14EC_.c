@@ -112,8 +112,8 @@ void initCarEngineSound(CarEngineSoundState *gear, int carIndex)
     float nextRatio;
     float speed;
     float nextSpeed;
-    float value;
-    float nextValue;
+    float curveValue;
+    float nextCurveValue;
     float excess;
     CarSoundGear *rec = gear->rec;
     unsigned char *prevRec = (unsigned char *) gear;
@@ -138,19 +138,19 @@ void initCarEngineSound(CarEngineSoundState *gear, int carIndex)
             {
               excess = 0.0f;
             }
-            value = curve[10];
+            curveValue = curve[10];
             {
               float speed2 = speed * speed;
               float above = (curve[3] + ((curve[2] * speed) + (curve[1] * speed2))) - (curve[9] * excess);
-              value = (value > above) ? value : above;
+              curveValue = (curveValue > above) ? curveValue : above;
             }
           }
           else
           {
-            value = curve[6] + ((curve[5] * speed) + (curve[4] * (speedSquared = speed * speed)));
+            curveValue = curve[6] + ((curve[5] * speed) + (curve[4] * (speedSquared = speed * speed)));
           }
           {
-            float curOutput = ratio * (value - (curve[7] * speed));
+            float curOutput = ratio * (curveValue - (curve[7] * speed));
             if (nextSpeed > curve[11])
             {
               excess = nextSpeed - curve[8];
@@ -158,26 +158,26 @@ void initCarEngineSound(CarEngineSoundState *gear, int carIndex)
               {
                 excess = 0.0f;
               }
-              nextValue = curve[10];
+              nextCurveValue = curve[10];
               {
                 float nextSpeed2 = nextSpeed * nextSpeed;
                 float above = (curve[3] + ((curve[2] * nextSpeed) + (curve[1] * nextSpeed2))) - (curve[9] * excess);
                 {
                     float chosen;
-                    if (nextValue > above) {
-                        chosen = nextValue;
+                    if (nextCurveValue > above) {
+                        chosen = nextCurveValue;
                     } else {
                         chosen = above;
                     }
-                    nextValue = chosen;
+                    nextCurveValue = chosen;
                 }
               }
             }
             else
             {
-              nextValue = curve[6] + ((curve[5] * nextSpeed) + (curve[4] * ((0, nextSpeed * nextSpeed))));
+              nextCurveValue = curve[6] + ((curve[5] * nextSpeed) + (curve[4] * ((0, nextSpeed * nextSpeed))));
             }
-            if ((nextRatio * (nextValue - (curve[7] * nextSpeed))) > curOutput)
+            if ((nextRatio * (nextCurveValue - (curve[7] * nextSpeed))) > curOutput)
             {
               break;
             }
