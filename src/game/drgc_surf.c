@@ -569,6 +569,7 @@ void drDrawSurfLayout22(void *surf) {
 }
 #pragma push
 #pragma processor 750
+#pragma scheduling gekko
 /* Layout-25 drawer: displace each 0x18-byte vertex along two cpuLightParams
  * directions, then add two y-only gSurfAngleTable displacements (s16 weights). */
 void drDrawSurfLayout25(struct SurfDraw *surface) {
@@ -622,68 +623,57 @@ void drDrawSurfLayout25(struct SurfDraw *surface) {
  * scale at +0xC, queue the transform in lbl_804D6C44 (or inline it when full), plus
  * two y-only angle-table displacements from the s16 halves at +0x10/+0x12. */
 void drDrawSurfLayout27(void *surf) {
-    register u8 *src = *(u8 **)((u8 *)surf + 0x20);
-    register s32 count = *(s32 *)((u8 *)surf + 0x1C);
     register void *object = surf;
+    register u8 *src = (u8 *)((struct SurfDraw *)object)->positions;
+    register s32 count = ((struct SurfDraw *)object)->vertexCount;
     f32 *base = (f32 *)gxAllocDisplayListBuffer(count * 12);
     s32 index;
     s32 cached;
-    register s32 i;
-    register f32 *out;
-    s32 temp;
-    f32 y;
-    f32 x;
-    f32 first;
-    f32 z;
-    f32 second;
+    s32 i;
 
     if (base != 0) {
-        register u8 *cache = lbl_804D6C44;
-        temp = *(s32 *)(cache + 0x4000);
-        index = temp;
+        register struct SurfXformQueue *cache = (struct SurfXformQueue *)lbl_804D6C44;
+        index = cache->queued;
         if (index < 0x400) {
-            *(s32 *)(cache + 0x4000) = index + 1;
-            *(s32 *)(cache + index * 0x10) = count;
-            *(u8 **)(cache + index * 0x10 + 4) = src;
-            *(f32 **)(cache + index * 0x10 + 8) = base;
-            *(s32 *)(cache + index * 0x10 + 0xC) = 0;
+            cache->queued = index + 1;
+            cache->entry[index].count = count;
+            cache->entry[index].src = src;
+            cache->entry[index].dst = base;
+            cache->entry[index].flag = 0;
             cached = 1;
         } else {
             cached = 0;
         }
 
         if (cached == 0) {
-            f32 factor = lbl_80564FF0;
-            out = base;
+            register f32 *out = base;
             for (i = count; i > 0; i--) {
-                volatile FifoVec3 pos;
-                f32 scale = *(f32 *)(src + 0xC);
+                FifoVec3 pos;
+                f32 scale;
+                f32 dispA, dispB;
                 s16 half0 = *(s16 *)(src + 0x10);
                 s16 half1 = *(s16 *)(src + 0x12);
                 u8 index0 = src[0x14];
                 u8 index1 = src[0x15];
-                y = *(f32 *)(src + 0x4) + lbl_804C56F0[1] * scale;
-                x = *(f32 *)(src + 0x0) + lbl_804C56F0[0] * scale;
-                first = factor * (f32)half0;
-                y += first * gSurfAngleTable[index0];
-                z = *(f32 *)(src + 0x8) + lbl_804C56F0[2] * scale;
-                second = factor * (f32)half1;
-                y += second * gSurfAngleTable[index1];
-                out[0] = x;
-                pos.y = y;
-                pos.x = x;
+                scale = *(f32 *)(src + 0xC);
+                pos.y = *(f32 *)(src + 0x4) + lbl_804C56F0[1] * scale;
+                pos.x = *(f32 *)(src + 0x0) + lbl_804C56F0[0] * scale;
+                pos.z = *(f32 *)(src + 0x8) + lbl_804C56F0[2] * scale;
+                dispA = ((1.0f / 255.0f) * (f32)half0) * gSurfAngleTable[index0];
+                dispB = ((1.0f / 255.0f) * (f32)half1) * gSurfAngleTable[index1];
+                out[0] = pos.x;
+                out[1] = pos.y + dispA + dispB;
+                out[2] = pos.z;
                 src += 0x18;
-                out[1] = y;
-                out[2] = z;
-                pos.z = z;
                 out += 3;
             }
         }
 
-        GXSetArray(9, base, 0xC);
-        GXSetArray(0xB, *(void **)((u8 *)object + 0x24), 2);
-        GXSetArray(0xD, *(void **)((u8 *)object + 0x28), 4);
-        GXCallDisplayList(*(void **)((u8 *)object + 0x30), *(u32 *)((u8 *)object + 0x2C));
+        GXSetArray(GX_VA_POS, base, 0xC);
+        GXSetArray(GX_VA_CLR0, ((struct SurfDraw *)object)->normals, 2);
+        GXSetArray(GX_VA_TEX0, ((struct SurfDraw *)object)->colors, 4);
+        GXCallDisplayList(((struct SurfDraw *)object)->displayList,
+                          ((struct SurfDraw *)object)->listSize);
     }
 }
 #pragma push
