@@ -173,10 +173,13 @@ void initCarEngineSound(CarEngineSoundState *gear, int carIndex)
                 }
               }
             }
-            else
-            {
-              nextCurveValue = curve[6] + ((curve[5] * nextSpeed) + (curve[4] * ((0, nextSpeed * nextSpeed))));
-            }
+                          else
+              {
+                /* The (0, expr) comma stops MWCC reusing this gear's speedSquared
+                 * temporary; the two-step "chosen" block above is the same max() as the
+                 * ?: used for the current gear, but this form schedules differently. */
+                nextCurveValue = curve[6] + ((curve[5] * nextSpeed) + (curve[4] * ((0, nextSpeed * nextSpeed))));
+              }
             if ((nextRatio * (nextCurveValue - (curve[7] * nextSpeed))) > curOutput)
             {
               break;
