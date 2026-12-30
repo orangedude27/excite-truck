@@ -80,7 +80,6 @@ void initCarEngineSound(Obj801D *gear, int carIndex)
   unsigned char *cfg = gCarTable[carIndex];
   float *curve = (float *) (carEntryArray + (carIndex * 0x34));
   unsigned char *ratios = cfg + 0x32c;
-  float new_var;
   float limit;
   float v;
   float base;
