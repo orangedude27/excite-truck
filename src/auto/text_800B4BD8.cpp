@@ -15104,7 +15104,7 @@ report:
     return result;
 }
 
-extern "C" void fn_800BD710(void *, s16, s16, void *, void *);
+extern "C" void applyRampScalePair(void *, s16, s16, void *, void *);
 extern "C" { DECL_SECTION(".rodata") extern Fn800BC538Tbl lbl_8031BFA8[6]; }
 extern "C" u8 lbl_80559250;
 extern "C" u8 lbl_80559258;
@@ -15158,7 +15158,7 @@ extern "C" void fn_800BC538(u8 *arg0, u8 *arg1, u8 *arg2, s32 arg3, u8 *arg4, s1
                     }
                 }
                 if (i >= lim)
-                    fn_800BD710(arg0, *(s16 *)(arg7 + 2), arg5[*p + 21], a, b);
+                    applyRampScalePair(arg0, *(s16 *)(arg7 + 2), arg5[*p + 21], a, b);
             }
             arg4 += 4;
             b += 4;
@@ -15204,7 +15204,7 @@ extern "C" void fn_800BC538(u8 *arg0, u8 *arg1, u8 *arg2, s32 arg3, u8 *arg4, s1
                         }
                     }
                     for (j = 0; j < 3; j++)
-                        fn_800BD710(arg0, *(s16 *)(arg7 + 2), (arg6 + sel * 3)[0x24 + j], arg4 + j * 0x900 + i * 4, arg4 + 0x2400 + j * 0x900 + i * 4);
+                        applyRampScalePair(arg0, *(s16 *)(arg7 + 2), (arg6 + sel * 3)[0x24 + j], arg4 + j * 0x900 + i * 4, arg4 + 0x2400 + j * 0x900 + i * 4);
                 }
             }
             p += 4;
@@ -15257,7 +15257,7 @@ extern "C" void fn_800BC538(u8 *arg0, u8 *arg1, u8 *arg2, s32 arg3, u8 *arg4, s1
                     break;
                 }
             }
-            fn_800BD710(arg0, *(s16 *)(arg7 + 2), arg5[sel + 21], a, b);
+            applyRampScalePair(arg0, *(s16 *)(arg7 + 2), arg5[sel + 21], a, b);
         }
         a += 4;
         b += 4;
@@ -15277,7 +15277,7 @@ extern "C" void fn_800BC538(u8 *arg0, u8 *arg1, u8 *arg2, s32 arg3, u8 *arg4, s1
                 }
             }
             for (j = 0; j < 3; j++)
-                fn_800BD710(arg0, *(s16 *)(arg7 + 2), (arg6 + sel * 3)[0x24 + j], arg4 + j * 0x900 + i * 4, arg4 + 0x2400 + j * 0x900 + i * 4);
+                applyRampScalePair(arg0, *(s16 *)(arg7 + 2), (arg6 + sel * 3)[0x24 + j], arg4 + j * 0x900 + i * 4, arg4 + 0x2400 + j * 0x900 + i * 4);
         }
     }
 }
@@ -15285,7 +15285,7 @@ extern "C" void fn_800BC538(u8 *arg0, u8 *arg1, u8 *arg2, s32 arg3, u8 *arg4, s1
 
 
 extern s32 lbl_802F3238[];
-extern "C" void fn_800BD710(void *arg0, s16 arg1, s16 arg2, void *arg3, void *arg4) {
+extern "C" void applyRampScalePair(void *arg0, s16 arg1, s16 arg2, void *arg3, void *arg4) {
     u8 *t = (u8 *)lbl_802F3238;
     s32 *tab0 = (s32 *)lbl_802F3238;
     s32 *tab1 = (s32 *)(lbl_802F3238 + 0x20);

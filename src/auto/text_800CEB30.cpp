@@ -3069,7 +3069,7 @@ extern "C" const char sSdErrorFmt[];
 extern "C" s32 sdRegisterIntrCallback(s32 *arg0, s32 arg1, s32 *arg2);
 
 
-extern "C" void fn_800BD710(void *, s16, s16, void *, void *);
+extern "C" void applyRampScalePair(void *, s16, s16, void *, void *);
 extern "C" { DECL_SECTION(".rodata") extern Fn800BC538Tbl lbl_8031BFA8[6]; }
 extern "C" u8 lbl_80559250;
 extern "C" u8 lbl_80559258;
@@ -3099,7 +3099,7 @@ extern "C" void fn_800BC538(u8 *arg0, u8 *arg1, u8 *arg2, s32 arg3, u8 *arg4, s1
 
 
 extern s32 lbl_802F3238[];
-extern "C" void fn_800BD710(void *arg0, s16 arg1, s16 arg2, void *arg3, void *arg4);
+extern "C" void applyRampScalePair(void *arg0, s16 arg1, s16 arg2, void *arg3, void *arg4);
 
 
 extern "C" s16 fn_800BDD7C(s32, s32, s32 *);
