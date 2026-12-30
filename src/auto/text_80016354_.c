@@ -451,7 +451,7 @@ void *getVehicleSlotRecord(void *vehicleEntry, int slot) {
 
 extern void *sDriverValueFile;
 extern void *sExtraValueFile;
-extern char lbl_802FCEEC[];
+extern char STR_NO_VEHICLES[];
 extern void loadCarClassObjects(void);
 extern void freeCarClassObjects(void);
 extern void checkDuplicateNumbers(void);
@@ -473,7 +473,7 @@ extern void Abend_Panic(const char *, ...);
     gVehicleInfoCount = 0;
     if (sDriverValueFile != 0) registerDriversAndVehicles(sDriverValueFile);
     if (sExtraValueFile != 0) registerDriversAndVehicles(sExtraValueFile);
-    if (gVehicleInfoCount == 0) Abend_Panic(lbl_802FCEEC);
+    if (gVehicleInfoCount == 0) Abend_Panic(STR_NO_VEHICLES);
     for (driverIndex = 0, driverOffset = 0; driverIndex < (int)sDriverInfoCount; driverOffset += 0x5C, driverIndex++) {
         vehicleCount = (int)gVehicleInfoCount;
         foundVehicle = 0;
