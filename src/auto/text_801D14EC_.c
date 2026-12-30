@@ -201,13 +201,13 @@ void initCarEngineSound(CarEngineSoundState *gear, int carIndex)
         {
           ratio = nextRatio;
         }
-        rec->c = 0.85f * ratio;
-        rec->d = 0.9f * ratio;
+        rec->downshiftLo = 0.85f * ratio;
+        rec->downshiftHi = 0.9f * ratio;
       }
       else
       {
-        rec->c = 0.0f;
-        rec->d = 0.0f;
+        rec->downshiftLo = 0.0f;
+        rec->downshiftHi = 0.0f;
       }
     }
 
