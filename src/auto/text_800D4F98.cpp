@@ -5025,17 +5025,18 @@ extern "C" const char sArcResourceAccessorFile[];
 #pragma push
 #pragma pool_data on
 #pragma pool_strings off
-#pragma readonly_strings off
+#pragma readonly_strings on
 extern "C" s32 fn_800D53FC(void *arg0, void *arg1, const char *arg2) {
+    static const char s_arc_file[0x7C] = "lyt_arcResourceAccessor.cpp";
     void *handle = arg1;
     const char *name = arg2;
     void *self = arg0;
     if (*(s32 *)((u8 *)self + 0x20) != 0)
-        Panic__Q26nw4hbm2dbFPCciPCce("lyt_arcResourceAccessor.cpp", 0xDC, "NW4HBM:Failed assertion ! IsAttached()");
+        Panic__Q26nw4hbm2dbFPCciPCce(s_arc_file, 0xDC, "NW4HBM:Failed assertion ! IsAttached()");
     if (handle == 0)
-        Panic__Q26nw4hbm2dbFPCciPCce("lyt_arcResourceAccessor.cpp", 0xDD, "NW4HBM:Pointer must not be NULL (archiveStart)");
+        Panic__Q26nw4hbm2dbFPCciPCce(s_arc_file, 0xDD, "NW4HBM:Pointer must not be NULL (archiveStart)");
     if (name == 0)
-        Panic__Q26nw4hbm2dbFPCciPCce("lyt_arcResourceAccessor.cpp", 0xDE, "NW4HBM:Pointer must not be NULL (resourceRootDirectory)");
+        Panic__Q26nw4hbm2dbFPCciPCce(s_arc_file, 0xDE, "NW4HBM:Pointer must not be NULL (resourceRootDirectory)");
     if (ARCInitHandle(handle, (ARCHandle *)((u8 *)self + 4)) == 0)
         return 0;
     *(void **)((u8 *)self + 0x20) = handle;
