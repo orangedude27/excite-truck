@@ -1,4 +1,13 @@
 // Camera-move / spline evaluation unit (auto text at 0x801A6370). (build re-check probe)
+// 2026-06-30 session: ticksToSeconds re-claimed via claim_function("easiest") (no lease was
+// held; token 542074ee25bd35c593740674, revision bcf5962e27109ce6244d, judge open/best 482).
+// get_assembly/compile_patch/get_candidate still stripped ("missing target_function"), so no
+// compile feedback and no target-assembly visibility: the two prior handoffs' wall stands
+// (MWCC pools its own (float)int bias in @17/@18; the target loads lbl_80562420@sda21 and
+// uses fsubs; union-below-bias extern-intToDoubleMagic form is the saved best, unverified).
+// No blind edit made; claim expires on its own. Next agent with working tools: get_assembly
+// (focus=mismatch) on the 482 residual, then get_candidate to see whether the saved candidate
+// is the union variant above or the m2c lbl_8056241C draft.
 // Session note (after 2026-06-29): claimed fn_800D0E68 via claim_readable; it is the
 // homebutton::Controller constructor. rename_symbol fn_800D0E68 -> homeButtonControllerConstructor
 // applied in all 4 files. Readable bodies + purpose comments landed via edit_file in
