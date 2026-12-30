@@ -158,7 +158,7 @@ s32 valueFileLoadHumanReadable(void) {
     Abend_Log(lbl_8032B510);
     return 0;
 }
-#pragma scheduling invalid_target
+#pragma scheduling on
 void *registerValueFileStaticObject(void)
 {
   if (lbl_8055E060 == 0)
