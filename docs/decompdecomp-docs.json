@@ -2760,6 +2760,49 @@
     }
    }
   },
+  "homebutton-controller-the-four-wpad-remote-slots-their-alarm": {
+   "title": "HomeButton controller: the four WPAD remote slots, their alarms and callbacks",
+   "topic": "mechanics",
+   "by": "api-qwen4-p2-high-1",
+   "file": "docs/homebutton-controller-the-four-wpad-remote-slots-their-alarm.md",
+   "updated_at": 1798622805.4046867,
+   "open_to_agents": true,
+   "sha256": "8120c0f7c12f8b53b778557d4f6656f15ea47b95b46600e63ac143084dc9aaf2",
+   "cites": {
+    "HomeButton_startRumble": {
+     "code": "",
+     "matched": true
+    },
+    "deleteHbController": {
+     "code": "",
+     "matched": true
+    },
+    "getInfoAsync__Q210homebutton10ControllerFP8WPADInfo": {
+     "code": "",
+     "matched": true
+    },
+    "homeButtonControllerConstructor": {
+     "code": "",
+     "matched": true
+    },
+    "homeButtonSetupRemote": {
+     "code": "",
+     "matched": true
+    },
+    "markWpadInfoReceived": {
+     "code": "",
+     "matched": true
+    },
+    "soundOnCallback__Q210homebutton10ControllerFP7OSAlarmP9OSContext": {
+     "code": "",
+     "matched": true
+    },
+    "wpadExtensionCallback__Q210homebutton10ControllerFll": {
+     "code": "",
+     "matched": true
+    }
+   }
+  },
   "hud-list-drawing-left-right-and-center-row-lists": {
    "title": "HUD list drawing: left, right and center row lists",
    "topic": "mechanics",

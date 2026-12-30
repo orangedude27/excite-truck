@@ -35,6 +35,7 @@ Written in decompdecomp from the decompiled code. Written pages can be edited he
 - [GC surface drawing: the drgc\_surf layout dispatch and vertex-array drawers](gc-surface-drawing-the-drgc-surf-layout-dispatch-and-vertex.md)
 - [GX FIFOs: CPU and GP geometry pipelines and the sc barrier](gx-fifos-cpu-and-gp-geometry-pipelines-and-the-sc-barrier.md)
 - [GX scene lighting](gx-scene-lighting.md)
+- [HomeButton controller: the four WPAD remote slots, their alarms and callbacks](homebutton-controller-the-four-wpad-remote-slots-their-alarm.md)
 - [HUD list drawing: left, right and center row lists](hud-list-drawing-left-right-and-center-row-lists.md)
 - [Input bindings and control values: the 0x18-byte table, control descriptors and getInputValue](input-bindings-and-control-values-the-0x18-byte-table-contro.md)
 - [Locale and on-screen text formatting: languages, message table, number/time/ordinal formatting](locale-and-on-screen-text-formatting-languages-message-table.md)
