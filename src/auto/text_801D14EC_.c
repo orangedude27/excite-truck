@@ -76,7 +76,7 @@ extern float engineCurveSampleStartSpeed;
  * point, clamped by the speed limit and the gear ratio. */
 void initCarEngineSound(CarEngineSoundState *gear, int carIndex)
 {
-  float speedSquared;
+  float speedSquared; /* dead store (assigned only, never read): the match needs the assignment form */
   unsigned char *tuning = gCarTable[carIndex];
   float *curve = (float *) (carEntryArray + (carIndex * 0x34));
   unsigned char *ratios = tuning + 0x32c;
