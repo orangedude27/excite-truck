@@ -36,11 +36,12 @@ extern unsigned int lbl_8055E0F4;
    state sentinels - STATIC_DTOR_LIST_END at lbl_8055E0F0 and END_OF_TABLE_SENTINEL
    at lbl_8055E0F4 - and returns 0xFFFF0000, the value the caller set. */
 unsigned int registerDtor_8055E0E8(void) {
-    fn_8000D838(&lbl_8055E0E8);
+    registerStaticDtorRecord(&lbl_8055E0E8);
     lbl_8055E0F4 = END_OF_TABLE_SENTINEL;
     lbl_8055E0F0 = STATIC_DTOR_LIST_END;
     return STATIC_DTOR_LIST_END;
 }
+#undef registerStaticDtorRecord
 
 #pragma force_active on
 __declspec(section ".ctors") unsigned int (* const _ctor_fn_80138BB0_0)(void) = registerDtor_8055E0E8;
