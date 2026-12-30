@@ -732,8 +732,8 @@ extern "C" void drawPopupFrameAndMessage(s32 titleMessageId, s32 bodyMessageId, 
 #pragma cplusplus off
 #pragma scheduling on
 
-/* Sum the number of "challenge" elements across contest entries [0, count). */
-/* Sum the "challenge" element counts of every contest whose tutorial id is in [0, tutorialIdLimit); used for gTutorialChallengeCount in startTutorialChallenge. */ s32 sumChallengeElements(s32 tutorialIdLimit) {
+/* Sum the "challenge" element counts of every contest whose tutorial id is in [0, tutorialIdLimit); used for gTutorialChallengeCount in startTutorialChallenge. */
+s32 sumChallengeElements(s32 tutorialIdLimit) {
     s32 total = 0;
     s32 tutorialId = 0;
     goto test;
