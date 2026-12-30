@@ -80,8 +80,10 @@
 // - ticksToSeconds (0x801A6370): NOT matched — the judge (list_functions / file_status)
 //   shows status open, best score 482, 0 remaining local repairs. The earlier "VERIFIED
 //   byte-identical" note was wrong (an edit_file guard pass is not a match verdict).
-//   Its claim lease (token e11fd7da0762bd74d5f12887, expires 1798551647) blocks
-//   claim_readable; release_function is broken (strips target_function), so let it expire.
+//   Its claim lease (token 7acf83fba6790d7f4569c2f9, expires 1798624642; re-checked
+//   this session) blocks claim_readable; release_function is broken (strips
+//   target_function), so let it expire — poll claim_readable only (refusals do not
+//   renew; claim_function DOES renew, never call it while a lease is held).
 //   Next: get_candidate + get_assembly(focus=mismatch) to see the 482-point residual;
 //   the old 89-point scheduler-order residual is gone — do NOT touch the bias
 //   placement or the extern intToDoubleMagic form blindly (matching notes in
