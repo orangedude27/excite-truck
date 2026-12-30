@@ -960,12 +960,12 @@
   },
   "car-engine-sound-the-per-car-curve-table-and-gear-selection": {
    "title": "Car engine sound: the per-car curve table and gear selection",
-   "topic": "mechanics",
-   "by": "api-deepseek-v4.1-flash-1017-6",
+   "topic": "other",
+   "by": "api-qwen4-p3-high-1",
    "file": "docs/car-engine-sound-the-per-car-curve-table-and-gear-selection.md",
-   "updated_at": 1798478738.9351387,
+   "updated_at": 1798649139.20738,
    "open_to_agents": true,
-   "sha256": "6e31ea0273499d4de9056f1840748adedc06450a228206f3bfbe76d9d1a92bcb",
+   "sha256": "f61bf25eaac484c0b1819b4080f6da81e6e0b0ba80d349d399b06c92269127bb",
    "cites": {
     "allocateCarEntryArray": {
      "code": "",
@@ -973,7 +973,7 @@
     },
     "buildCarEngineSoundCurve": {
      "code": "",
-     "matched": false
+     "matched": true
     },
     "computeEngineSoundCurve": {
      "code": "",
@@ -995,7 +995,15 @@
      "code": "",
      "matched": true
     },
+    "initCarEngineSound": {
+     "code": "",
+     "matched": true
+    },
     "initCarEntry": {
+     "code": "",
+     "matched": true
+    },
+    "resetCarEngineSoundState": {
      "code": "",
      "matched": true
     },
@@ -1006,6 +1014,10 @@
     "updateCarEngineSoundEntry": {
      "code": "",
      "matched": true
+    },
+    "updateCarGearState": {
+     "code": "",
+     "matched": false
     },
     "updateEngineSoundCollection": {
      "code": "",

@@ -32,8 +32,8 @@ and that is how the curve evaluator treats it:
 [fillCarEntry](../src/auto/text_801D1184_.c "[[fillCarEntry]]") takes the car object `gCarTable[carIndex]`, gathers three of its
 acoustic parameters (the floats at +0x2DC, +0x2E4 and +0x2E8) plus two more floats
 out of the car's tuning bundle at +0x32C, and passes them to
-[buildCarEngineSoundCurve](../src/auto/text_8018185C_.c "[[buildCarEngineSoundCurve]]") with a 1.25 scale (`carEntryBundleScale`) applied to
-the first. That helper packs the six scalars into a local array and calls
+[buildCarEngineSoundCurve](../src/auto/text_8018185C_.c "[[buildCarEngineSoundCurve]]") with a 1.25 scale (`carEntryBundleScale`) applied to the
+first. That helper packs the six scalars into a local array and calls
 [computeEngineSoundCurve](../src/auto/text_8018185C_.c "[[computeEngineSoundCurve]]"), which is where the coefficients above are actually
 computed: it normalises the RPM terms (5252.0f / value), clamps small divisors to
 1e-05f, derives the excess-range start as `y / 8000`, and writes the two
@@ -59,16 +59,16 @@ turns per-entry values into playback rates and volumes for the sound objects.
 ## Gear selection (unverified decompilation)
 
 A second, per-car record (the object behind `Obj801D`, 0x2C bytes plus eight
-16-byte gear records) drives the actual gear/rpm behaviour. `initCarEngineSound`
+16-byte gear records) drives the actual gear/rpm behaviour. [initCarEngineSound](../src/auto/text_801D14EC_.c "[[initCarEngineSound]]")
 samples the same curve table to build, for each gear, the speed interval
 `[r->b, r->c..d]` at which the next gear should be engaged, scaling each record
-by the car's gear ratios (`gCarTable[idx] + 0x32C`). `fn_801D183C` is the
-per-frame update: it compares the current rpm against the current gear's
-interval and steps the gear index up or down, holds a shift timer so a gear
-change cannot be made in quick succession, and finally sets the playback
-multiplier to `p->mul * gear[|gear| - 1].a`. `resetCarEngineSoundState` clears
-the dynamic half of that record between races so the car starts in first gear
-with no shift timer.
+by the car's gear ratios (`gCarTable[idx] + 0x32C`). [updateCarGearState](../src/auto/text_801D14EC_.c "[[updateCarGearState]]")
+(0x801D183C) is the per-frame update: it compares the current rpm against the
+current gear's interval and steps the gear index up or down, holds a shift timer
+so a gear change cannot be made in quick succession, and finally sets the
+playback multiplier to `p->mul * gear[|gear| - 1].a`. [resetCarEngineSoundState](../src/auto/text_801D14EC_.c "[[resetCarEngineSoundState]]")
+clears the dynamic half of that record between races so the car starts in first
+gear with no shift timer.
 
 The split of responsibility matters when porting: the 13-float table is pure
 data derived from the car's tuning, while the gear record is runtime state that
