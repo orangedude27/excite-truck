@@ -287,11 +287,8 @@ extern double lbl_805644C0;
 #pragma scheduling 603
 #pragma processor 750
 #pragma dont_inline off
-static inline float flareInvLerpClamp(float x, float lo, float hi) {
-    float t = (x - lo) / (hi - lo);
-    t = 1.0f < t ? 1.0f : t;
-    t = t > 0.0f ? t : 0.0f;
-    return t;
+static inline float flareInvLerp(float x, float lo, float hi) {
+    return (x - lo) / (hi - lo);
 }
 void drawFlareQuad(void *arg0, int arg1) {
     struct Vec3 {
