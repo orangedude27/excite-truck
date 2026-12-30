@@ -310,7 +310,6 @@ void *findPathStretch(float *point, void *unused, void *list) {
 void fn_801355C0(void *arg0, s32 arg1, s32 arg2, void *arg3, s32 arg4) {
     extern double mslSqrt(float);
     extern double __fabs(double);
-    extern float lbl_80561330;
     typedef struct { void *node; float frac; s32 unk8; } State;
     void *node;
     void *next;
@@ -326,9 +325,7 @@ void fn_801355C0(void *arg0, s32 arg1, s32 arg2, void *arg3, s32 arg4) {
     st->unk8 = *(s32 *)((char *)arg0 + 0xC);
     if (((s32 (*)(void *, void *, void *, void *))projectPointOnPathDefault)(arg0, (void *)arg1, arg3, &st->frac) != 0) return;
     if (st->node == 0) {
-        float *temp;
-        temp = (float *)arg1;
-        st->node = findPathStretch(temp, (void *)arg2, *(void **)((char *)arg0 + 0x2C));
+        st->node = findPathStretch((float *)arg1, (void *)arg2, *(void **)((char *)arg0 + 0x2C));
         st->frac = 0.0f;
     }
     if (st->node == 0) return;
@@ -363,7 +360,6 @@ void fn_801355C0(void *arg0, s32 arg1, s32 arg2, void *arg3, s32 arg4) {
         st->frac = dot / *(float *)((char *)st->node + 0x18);
     }
 }
-#pragma pop
 
 #pragma ctrloop on
 s32 pathFollowerStep(Unk_80135278 *self, const float *point)
