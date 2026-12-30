@@ -5,9 +5,6 @@ extern unsigned char lbl_8055E118;
 extern unsigned int lbl_8042F7A8[5];
 extern unsigned int lbl_8055E120, lbl_8055E124, lbl_8055E128;
 
-#pragma scheduling invalid_target
-#pragma opt_propagation off
-#pragma opt_dead_assignments off
 void fn_801398B0(void) {
     register unsigned int v;
     register unsigned int *p;
@@ -25,6 +22,3 @@ void fn_801398B0(void) {
     p = &lbl_8055E128;
     *p = 0xFFFF0000;
 }
-#pragma opt_dead_assignments reset
-#pragma opt_propagation reset
-#pragma scheduling on
