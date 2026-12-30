@@ -385,7 +385,6 @@ long __dt__Q36nw4hbm3snd18MemorySoundArchiveFv_801D1AB4(long self, long shouldDe
 }
 
 extern int gCarStateRecords;
-extern float sEngineZero;
 extern int freeNewArrayBlock(int);
 /* Free the car-element array (allocated with a 0x10-byte header before the pointer) and clear its global. */ void freeCarStateRecords(void) {
     if (gCarStateRecords != 0) {
