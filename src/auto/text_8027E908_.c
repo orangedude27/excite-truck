@@ -3480,8 +3480,8 @@ extern "C" void drawCareerIconRing(void *widget) {
     };
     class SpriteBlitter { public:
         virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-        virtual void draw(void *, int, int, float, float);
-        virtual void blend(void *, int, int, float, float, float);
+        virtual void draw(void *art, int size, int mode, float x, float y);
+        virtual void blend(void *art, int size, int mode, float x, float y, float alpha);
     };
     struct CareerRingWidget {
         char pad00[0x04];
