@@ -2144,9 +2144,9 @@ funcptr_t setDebugPositionToReference(void) {
         Vec v;
         char pad[0x6F8 - 0x4E0 - 12];
     } sDebugRefPos;
-    static Vec sDebugPosSlot;
+    static Vec sItemPosSlot;
 
-    sndvec_copy(&sDebugPosSlot, &sDebugRefPos.v);
+    sndvec_copy(&sItemPosSlot, &sDebugRefPos.v);
     sDebugPosFlag = 1;
     sndvec_copy(&sSavedDebugPos, &sDebugRefPos.v);
     sMenuAction = saveDebugReferencePosition;
