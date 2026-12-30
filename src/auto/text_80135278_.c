@@ -363,6 +363,7 @@ void fn_801355C0(void *arg0, s32 arg1, s32 arg2, void *arg3, s32 arg4) {
         st->frac = dot / *(float *)((char *)st->node + 0x18);
     }
 }
+#pragma pop
 
 #pragma ctrloop on
 s32 pathFollowerStep(Unk_80135278 *self, const float *point)
