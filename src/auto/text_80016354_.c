@@ -452,8 +452,8 @@ extern void registerDriversAndVehicles(void **);
 extern void Abend_Panic(const char *, ...);
 #pragma push
 #pragma processor 750
-/* Rebuilds vehicle-related lookup data: resets counts, loads driver/vehicle tables if present, resolves each entry's vehicle index, then finalizes initialization. */
-/* Rebuild the driver/vehicle tables: reset both counts, load entries from the driver and vehicle config sections, resolve each driver's vehicle index (falling back to a round-robin assignment), then check for duplicate numbers and release the car-class search manager. */ void buildDriverVehicleTables(void) {
+/* Rebuild the driver/vehicle tables: reset both counts, load entries from the driver and vehicle config sections, resolve each driver's vehicle index (falling back to a round-robin assignment), then check for duplicate numbers and release the car-class search manager. */
+void buildDriverVehicleTables(void) {
     int driverOffset;
     unsigned char *vehiclePtr;
     int driverIndex;
