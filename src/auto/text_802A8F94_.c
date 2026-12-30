@@ -6,7 +6,7 @@ extern s32 gZoneLiteTextureId;
 extern char gZoneLiteModelSlots[];
 typedef struct { s32 carKind; s32 displayKind; s32 lastValue; f32 timeLeft; } ZoneLitePlayerState;
 __declspec(section ".data") extern ZoneLitePlayerState gZoneLitePlayerState[2];
-extern f32 lbl_80564978;
+extern f32 sZoneLiteZero;
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern u8 gZoneLiteForceSlot;
@@ -160,10 +160,10 @@ void fn_802A9090(f32 *pos, f32 *dir)
     m[0x28 / 4] = f9;
     m[0] = dx2;
     m[2] = dz;
-    m[1] = lbl_80564978;
-    m[3] = lbl_80564978;
+    m[1] = sZoneLiteZero;
+    m[3] = sZoneLiteZero;
     m[4] = lbl_8056497C;
-    m[5] = lbl_80564978;
+    m[5] = sZoneLiteZero;
   }
   PSVECCrossProduct(m, m + 3, m + 6);
   PSVECNormalize(m, m);
@@ -284,7 +284,7 @@ void fn_802A9428(void)
   value = *((s32 *) (((u8 *) getCarRecord()) + 0x1C));
   if ((kind != s_zoneLiteState[index].carKind) || (value < s_zoneLiteState[index].lastValue))
   {
-    s_zoneLiteState[index].timeLeft = lbl_80564978;
+    s_zoneLiteState[index].timeLeft = sZoneLiteZero;
     s_zoneLiteState[index].carKind = kind;
     s_zoneLiteState[index].displayKind = value;
     s_zoneLiteState[index].lastValue = value;
@@ -349,4 +349,4 @@ void resetZoneLiteDisplay(void) {
 }
 extern u8 gZoneLiteActive;
 extern s32 gZoneLiteTextureId;
-extern f32 lbl_80564978;
+extern f32 sZoneLiteZero;
