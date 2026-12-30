@@ -255,7 +255,7 @@ static u8 s_zoneLitePad00[0x48] = {0};
 #pragma force_active reset
 static s32 s_zoneLiteSlots[4][2] = {0};
 static u8 s_zoneLiteTransform[0x30] = {0};
-static Unk804BD790 s_zoneLiteState[2] = {0};
+static ZoneLitePlayerState s_zoneLiteState[2] = {0};
 extern f32 lbl_80564984;
 extern f32 lbl_80564988;
 extern s32 getCurrentPlayerIndex(void);
@@ -283,30 +283,30 @@ void fn_802A9428(void)
   index = getCurrentPlayerIndex();
   kind = GetPlayerCarIndex(-1);
   value = *((s32 *) (((u8 *) getCarRecord()) + 0x1C));
-  if ((kind != s_zoneLiteState[index].a) || (value < s_zoneLiteState[index].c))
+  if ((kind != s_zoneLiteState[index].carKind) || (value < s_zoneLiteState[index].lastValue))
   {
-    s_zoneLiteState[index].d = lbl_80564978;
-    s_zoneLiteState[index].a = kind;
-    s_zoneLiteState[index].b = value;
-    s_zoneLiteState[index].c = value;
+    s_zoneLiteState[index].timeLeft = lbl_80564978;
+    s_zoneLiteState[index].carKind = kind;
+    s_zoneLiteState[index].displayKind = value;
+    s_zoneLiteState[index].lastValue = value;
   }
-  else if (value != s_zoneLiteState[index].c)
+  else if (value != s_zoneLiteState[index].lastValue)
   {
-    s_zoneLiteState[index].b = s_zoneLiteState[index].c;
-    s_zoneLiteState[index].c = value;
-    s_zoneLiteState[index].d = lbl_80564984;
+    s_zoneLiteState[index].displayKind = s_zoneLiteState[index].lastValue;
+    s_zoneLiteState[index].lastValue = value;
+    s_zoneLiteState[index].timeLeft = lbl_80564984;
   }
-  else if (s_zoneLiteState[index].d < lbl_80564988)
+  else if (s_zoneLiteState[index].timeLeft < lbl_80564988)
   {
-    s_zoneLiteState[index].b = s_zoneLiteState[index].c;
+    s_zoneLiteState[index].displayKind = s_zoneLiteState[index].lastValue;
   }
   else
   {
     elapsed = readFrameTime();
-    s_zoneLiteState[index].d -= elapsed;
+    s_zoneLiteState[index].timeLeft -= elapsed;
   }
-  kind = s_zoneLiteState[index].b;
-  current = (s32 *) getGameStateSub(&s_zoneLiteState[index].a);
+  kind = s_zoneLiteState[index].displayKind;
+  current = (s32 *) getGameStateSub(&s_zoneLiteState[index].carKind);
   {
     s32 limit = current[2];
     if ((gZoneLiteForceSlot != 0) || (kind >= limit))
