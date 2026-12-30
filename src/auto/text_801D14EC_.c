@@ -113,7 +113,7 @@ void initCarEngineSound(CarEngineSoundState *gear, int carIndex)
     float value;
     float nextValue;
     float excess;
-    Rec801D *rec = gear->rec;
+    CarSoundGear *rec = gear->rec;
     unsigned char *prevRec = (unsigned char *) gear;
     int gearCount;
     int gearIndex;
