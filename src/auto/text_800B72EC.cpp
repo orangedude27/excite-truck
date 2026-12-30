@@ -5787,6 +5787,8 @@ extern s32 lbl_802F3238[];
  * 8-entry crossfade ramps (tab1/tab0) are multiplied into the pair instead and both
  * slots are written.  The mixer loops call this for every slot pair of a row block. */
 extern "C" void applyRampScalePair(void *state, s16 rampSet, s16 index, void *slotAPtr, void *slotBPtr) {
+    /* Crossfade ramps used when the object's mode word is 0: `index` selects the factor
+     * that fades slot A out (tab1, 1.0 -> 0) and slot B in (tab0, 0 -> 1.0). */
     static const s32 tab0[8] = {
         0x00000000, 0x00036195, 0x0005DB3D, 0x00080000,
         0x000A24C2, 0x000C9E6A, 0x00100000, 0x00100000,
