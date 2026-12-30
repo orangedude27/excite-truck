@@ -943,20 +943,20 @@ void resetFontTemplateWord(void) {
 #pragma push
 #pragma opt_peephole reset
 f32 getTextWidth(s32 font, char *text, f32 extra) {
-    f32 width;
-    f32 height;
+    register f32 width;
+    register f32 height;
     f64 escapeWidth;
     f32 escapeScale;
-    s32 index;
-    s32 tokenIndex;
-    s32 tokenOffset;
+    register s32 index;
+    register s32 tokenIndex;
+    register s32 tokenOffset;
     u8 *next;
     u16 codepoint;
     u8 *character;
     u8 first;
-    u8 *entry;
-    u8 *glyphs;
-    u8 *glyph;
+    register u8 *entry;
+    register u8 *glyphs;
+    register u8 *glyph;
     s32 consumed;
 
     if (text == NULL) {
@@ -967,57 +967,61 @@ f32 getTextWidth(s32 font, char *text, f32 extra) {
     index = 0;
     height = width;
     strlen(text);
-    while ((s8)*(volatile u8 *)(text + index) != 0) {
-        escapeWidth = (f32)*(u8 *)(font + 4);
-        escapeScale = (f32)*(u8 *)(font + 4);
+    goto char_test;
 
-        if ((s8)*(volatile u8 *)(text + index) == '\\') {
-            u8 *temp;
-            temp = (u8 *)text + index + 1;
-            character = temp;
-            for (tokenIndex = 0, tokenOffset = 0; tokenIndex < ((s32 *)gArtSetRecords)[1]; tokenOffset += 0x1C, tokenIndex++) {
-                const char *token = *(const char **)(*(u8 **)gArtSetRecords + tokenOffset);
-                if (strcollThunk((const char *)character, token, strlen(token)) == 0) {
-                    entry = *(u8 **)gArtSetRecords + (u32)tokenIndex * 0x1C;
-                    if (*(s32 *)(entry + 0xC) != 0) {
-                        escapeScale /= getPictureHeight(*(s32 *)(entry + 0xC), *(s32 *)(entry + 0x10));
-                        escapeWidth = *(f32 *)(entry + 4) * (escapeScale * getPictureWidth(*(s32 *)(entry + 0xC), *(s32 *)(entry + 0x10)))
-                                    + *(f32 *)(entry + 4) * (*(f32 *)(entry + 0x18) * escapeScale);
-                    } else {
-                        escapeWidth = escapeScale * *(f32 *)(entry + 4);
-                    }
-                    consumed = strlen(*(const char **)(*(u8 **)gArtSetRecords + tokenIndex * 0x1C)) + 1;
-                    goto match;
+char_body:
+    escapeWidth = (f32)*(u8 *)(font + 4);
+    escapeScale = (f32)*(u8 *)(font + 4);
+
+    if ((s8)*(volatile u8 *)(text + index) == '\\') {
+        u8 *temp;
+        temp = (u8 *)text + index + 1;
+        character = temp;
+        for (tokenIndex = 0, tokenOffset = 0; tokenIndex < ((s32 *)gArtSetRecords)[1]; tokenOffset += 0x1C, tokenIndex++) {
+            const char *token = *(const char **)(*(u8 **)gArtSetRecords + tokenOffset);
+            if (strcollThunk((const char *)character, token, strlen(token)) == 0) {
+                entry = *(u8 **)gArtSetRecords + (u32)tokenIndex * 0x1C;
+                if (*(s32 *)(entry + 0xC) != 0) {
+                    escapeScale /= getPictureHeight(*(s32 *)(entry + 0xC), *(s32 *)(entry + 0x10));
+                    escapeWidth = *(f32 *)(entry + 4) * (*(f32 *)(entry + 0x18) * escapeScale)
+                                + *(f32 *)(entry + 4) * (escapeScale * getPictureWidth(*(s32 *)(entry + 0xC), *(s32 *)(entry + 0x10)));
+                } else {
+                    escapeWidth = escapeScale * *(f32 *)(entry + 4);
                 }
+                consumed = strlen(*(const char **)(*(u8 **)gArtSetRecords + tokenIndex * 0x1C)) + 1;
+                goto match;
             }
         }
-        consumed = 0;
-    match:
-        if (consumed != 0) {
-            index += consumed;
-            width += (f32)escapeWidth;
-            continue;
-        }
-
-        first = text[index];
-        character = (u8 *)text + index;
-        if ((first & 0xF0) == 0xE0) {
-            codepoint = ((first & 0x0F) << 12) | ((character[1] & 0x3F) << 6) | (character[2] & 0x3F);
-            next = character + 3;
-        } else if ((first & 0xE0) == 0xC0) {
-            codepoint = ((first & 0x1F) << 6) | __rlwinm(character[1], 0, 26, 23);
-            next = character + 2;
-        } else {
-            codepoint = first & 0x7F;
-            next = character + 1;
-        }
-
-        glyphs = *(u8 **)(font + 0x10);
-        glyph = glyphs + (u16)codepoint * 0x1C;
-        index += next - character;
-        width += *(f32 *)(glyph + 4);
-        height += *(f32 *)glyph + *(f32 *)(glyph + 8);
     }
+    consumed = 0;
+match:
+    if (consumed != 0) {
+        index += consumed;
+        width += (f32)escapeWidth;
+        goto char_test;
+    }
+
+    first = text[index];
+    character = (u8 *)text + index;
+    if ((first & 0xF0) == 0xE0) {
+        codepoint = ((first & 0x0F) << 12) | ((character[1] & 0x3F) << 6) | (character[2] & 0x3F);
+        next = character + 3;
+    } else if ((first & 0xE0) == 0xC0) {
+        codepoint = ((first & 0x1F) << 6) | __rlwinm(character[1], 0, 26, 23);
+        next = character + 2;
+    } else {
+        codepoint = first & 0x7F;
+        next = character + 1;
+    }
+
+    glyphs = *(u8 **)(font + 0x10);
+    glyph = glyphs + (u16)codepoint * 0x1C;
+    index += next - character;
+    width += *(f32 *)(glyph + 4);
+    height += *(f32 *)glyph + *(f32 *)(glyph + 8);
+
+char_test:
+    if ((s8)*(volatile u8 *)(text + index) != 0) goto char_body;
 
     height *= extra;
     return (width + height) * *(f32 *)((u8 *)getCurrentUIContext() + 0x38);
@@ -1743,14 +1747,11 @@ enum {
 }
 #pragma pop
 
-#pragma push
-#pragma scheduling invalid_target
 void loadDefaultFont(const char *arg0)
 {
   textQueueBase = (s32) ((void *(*)(s32, const char *)) operatorNewArray)(0x2100, lbl_80340614);
   *((u64 *) (&lbl_8055F058)) = (u64) ((u32) (loadFontTexture(arg0) & 0xFF));
 }
-#pragma pop
 /* Release the active font and free the text-queue buffer, clearing both globals. */ void shutdownTextRendering(void) {
     /* Release the active font and free the text-queue buffer, clearing both globals. */
     releaseFontBlock(gActiveFont);
