@@ -5869,7 +5869,7 @@ extern "C" void applyRampScalePair(void *effectPtr, s16 rampSet, s16 step, void 
 }
 
 extern "C" s16 fn_800BDD7C(s32, s32, s32 *);
-extern "C" s16 fn_800BDE18(s32, s32, s32, s32 *);
+extern "C" u16 fn_800BDE18(s32, s32, s32, s32 *);
 extern s16 lbl_802F3418[];
 extern s16 lbl_802F3478[];
 extern "C" s32 lbl_802F33C8[];
@@ -5955,7 +5955,7 @@ extern "C" s16 fn_800BDD7C(s32 arg0, s32 arg1, s32 *arg2) {
     return 1;
 }
 #pragma pop
-extern "C" s16 fn_800BDE18(s32 arg0, s32 arg1, s32 arg2, s32 *arg3)
+extern "C" u16 fn_800BDE18(s32 arg0, s32 arg1, s32 arg2, s32 *arg3)
 {
   s32 remaining = arg2;
   s32 take;
