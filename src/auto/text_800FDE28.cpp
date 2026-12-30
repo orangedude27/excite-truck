@@ -192,30 +192,36 @@ extern "C" s32 MEMFreeByStateToFrmHeap(s32);
 #pragma pool_data on
 #pragma pool_strings off
 #pragma readonly_strings off
-extern "C" s32 Alloc__Q46nw4hbm3snd6detail11TaskManagerFv(void *arg0)
+/* nw4hbm::snd::detail::TaskManager::Alloc (snd_TaskManager.cpp, asserts at lines
+   69 and 76 = 0x45/0x4C): assert the task heap handle (manager+0x18) is valid, then,
+   with interrupts off, pop the task heap back to its saved state - the callee returns
+   the freed region, or 0 when there is nothing to free.  While nothing came back, run
+   one queued sound task (which frees memory back to the heap; panic if no task is
+   queued) and retry.  Returns the region. */
+extern "C" s32 Alloc__Q46nw4hbm3snd6detail11TaskManagerFv(void *taskManager)
 {
     struct AutoInterruptLock {
         u32 mOld;
         AutoInterruptLock() : mOld(OSDisableInterrupts()) {}
         ~AutoInterruptLock() { OSRestoreInterrupts(mOld); }
     };
-    s32 var_r29;
+    s32 allocBuf;
     static char sFile[0x68] = "snd_TaskManager.cpp";
     static char sMsg1[0x40] = "NW4HBM:Failed assertion mHeapHandle != MEM_HEAP_INVALID_HANDLE";
     static char sMsg2[] = "NW4HBM:Failed assertion result";
 
-    if (*(s32 *)((u8 *)arg0 + 0x18) == 0) {
+    if (*(s32 *)((u8 *)taskManager + 0x18) == 0) {
         Panic__Q26nw4hbm2dbFPCciPCce(sFile, 0x45, sMsg1);
     }
     AutoInterruptLock lock;
-    var_r29 = MEMFreeByStateToFrmHeap(*(s32 *)((u8 *)arg0 + 0x18));
-    while (var_r29 == 0) {
-        if (ExecuteSingle__Q46nw4hbm3snd6detail11TaskManagerFv(arg0) == 0) {
+    allocBuf = MEMFreeByStateToFrmHeap(*(s32 *)((u8 *)taskManager + 0x18));
+    while (allocBuf == 0) {
+        if (ExecuteSingle__Q46nw4hbm3snd6detail11TaskManagerFv(taskManager) == 0) {
             Panic__Q26nw4hbm2dbFPCciPCce(sFile, 0x4C, sMsg2);
         }
-        var_r29 = MEMFreeByStateToFrmHeap(*(s32 *)((u8 *)arg0 + 0x18));
+        allocBuf = MEMFreeByStateToFrmHeap(*(s32 *)((u8 *)taskManager + 0x18));
     }
-    return var_r29;
+    return allocBuf;
 }
 #pragma pop
 // Read a count field from the task manager's frame heap (manager+0x18, heap+0x40); callers compare it against a minimum before allocating a task.
