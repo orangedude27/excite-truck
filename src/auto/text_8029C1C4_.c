@@ -912,7 +912,6 @@ void *initWaterPool(void *arg0, void *arg1, float *arg2, int arg3) {
     createPuddleEntry(scratch, *(float *)((char *)arg0 + 0x60), f1, f4, f0, f5, f6, f7, f8, f9, f10, f11, f12, f11, f12);
     return arg0;
 }
-#pragma pop
 void *destroyWaterPool(void *pool, int deleteSelf) {
     /* Release the texture ref and owned buffers of one water pool; when deleteSelf > 0 also free the pool object itself. */
 #define freeCppObject fn_80128668  /* C++ "new" deallocator: MemFreeRing(obj, 3) */
