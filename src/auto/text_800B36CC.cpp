@@ -21196,33 +21196,38 @@ extern "C" void soundOnCallback__Q210homebutton10ControllerFP7OSAlarmP9OSContext
     *((u8 *)controllerEntry + 0x41) = 0;
 }
 
-extern "C" void *homeButtonControllerConstructor(void *arg0, s32 arg1, s32 arg2)
+/* homebutton::Controller constructor (see SDK HBMController.hpp): initializes one WPAD
+ * remote's controller state - channel at +0, speaker volume 1.0 at +4, rumble and the
+ * sound handle/callback flags cleared, RemoteSpk pointer at +0x24 - then, for a valid
+ * channel, clears the battery flag, creates the sound and sound-off OSAlarms and
+ * registers this object in the per-channel table. Returns the controller. */
+extern "C" void *homeButtonControllerConstructor(void *controller, s32 chan, s32 remoteSpk)
 {
   u8 *base = lbl_80407600;
-  s32 temp_r30;
+  s32 alarmSlot;
   s32 zero = 0;
-  *((s32 *) (((u8 *) arg0) + 0x20)) = zero;
-  *((s32 *) arg0) = arg1;
-  *(((u8 *) arg0) + 0x1C) = zero;
-  *((f32 *) (((u8 *) arg0) + 4)) = 1.0f;
-  *((s32 *) (((u8 *) arg0) + 0x24)) = arg2;
+  *((s32 *) (((u8 *) controller) + 0x20)) = zero;
+  *((s32 *) controller) = chan;
+  *(((u8 *) controller) + 0x1C) = zero;
+  *((f32 *) (((u8 *) controller) + 4)) = 1.0f;
+  *((s32 *) (((u8 *) controller) + 0x24)) = remoteSpk;
   do
   {
-    *((s32 *) (((u8 *) arg0) + 0x28)) = zero;
-    *((s32 *) (((u8 *) arg0) + 0x2C)) = zero;
-    *(((u8 *) arg0) + 0x40) = zero;
+    *((s32 *) (((u8 *) controller) + 0x28)) = zero;
+    *((s32 *) (((u8 *) controller) + 0x2C)) = zero;
+    *(((u8 *) controller) + 0x40) = zero;
   }
   while (0);
-  *(((u8 *) arg0) + 0x41) = 0;
-  if ((arg1 + 1) < (4 + 1))
+  *(((u8 *) controller) + 0x41) = 0;
+  if ((chan + 1) < (4 + 1))
   {
-    temp_r30 = arg1 * 0x30;
-    wpadChannelInfoReceived[arg1] = zero;
-    OSCreateAlarm((OSAlarm *) (base + temp_r30));
-    OSCreateAlarm((OSAlarm *) ((base + 0xC0) + temp_r30));
-    *((void **) ((base + 0x180) + (arg1 * 4))) = arg0;
+    alarmSlot = chan * 0x30;
+    wpadChannelInfoReceived[chan] = zero;
+    OSCreateAlarm((OSAlarm *) (base + alarmSlot));
+    OSCreateAlarm((OSAlarm *) ((base + 0xC0) + alarmSlot));
+    *((void **) ((base + 0x180) + (chan * 4))) = controller;
   }
-  return arg0;
+  return controller;
 }
 
 /* Destroy helper: detach the nw4r::snd::SoundHandle at offset 0x20, then optionally free the object. */
