@@ -32,6 +32,14 @@
 // despite the reply saying "unchanged". Confirmed: never call claim_function
 // while any lease is held; only poll claim_readable (refusals do not renew).
 // Wait until epoch 1798579442, then claim_readable serves the next readable.
+// 2026-06 session (claim_readable homeButtonControllerConstructor): make_readable/
+// polish_function/release_function still stripped ("missing target_function"). Three
+// struct-typed rewrites of the constructor in src/auto/text_800CEB30.cpp (local struct +
+// ctl pointer; cast-only field access; file-scope HBControllerFields) were ALL guard-
+// rejected as changing codegen, so the cast-based matched C stays (it already has the
+// name, param names and offset-documenting comment). Next step: bisect via compile diff
+// which store group MWCC merges under struct typing (likely 0x28/0x2C zeros or the
+// 0x40/0x41 flags) before retrying; the guard gives no diff feedback.
 // offsetResourceVertices (0x801C27D8) comment/naming work is DONE via guard-verified
 // edit_file in src/auto/text_801C109C.cpp (WAVE_PUSH_SCALE + block comment); the
 // readable flag only flips via make_readable/polish_function, which stay broken.
