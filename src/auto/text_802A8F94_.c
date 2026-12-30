@@ -10,7 +10,7 @@ extern f32 sZoneLiteZero;
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern u8 gZoneLiteForceSlot;
-extern char lbl_804BD6F8[];
+extern char gZoneLiteDisplay[];
 extern f32 sZoneLiteDefaultExtent, sZoneLiteHalfScale, sZoneLiteOne, sZoneLiteNegOne;
 extern void MRModel_GetBoundingBoxArray(void *, f32 *);
 extern void PSVECCrossProduct(f32 *, f32 *, f32 *);
@@ -79,7 +79,7 @@ void fn_802A9090(f32 *pos, f32 *dir)
     f32 x;
     f32 y;
   };
-  f32 *g = (f32 *) lbl_804BD6F8;
+  f32 *g = (f32 *) gZoneLiteDisplay;
   f32 *m;
   f32 w[6];
   f32 c[3];
@@ -101,9 +101,9 @@ void fn_802A9090(f32 *pos, f32 *dir)
   ns = -r[0];
   r[0] = r[1];
   r[1] = ns;
-  if ((*((s32 *) (lbl_804BD6F8 + 0x4C))) != ((-1) & 0xFFFFu))
+  if ((*((s32 *) (gZoneLiteDisplay + 0x4C))) != ((-1) & 0xFFFFu))
   {
-    MRModel_GetBoundingBoxArray(*((void **) (lbl_804BD6F8 + 0x4C)), w);
+    MRModel_GetBoundingBoxArray(*((void **) (gZoneLiteDisplay + 0x4C)), w);
     if (1)
     {
     }
@@ -123,11 +123,11 @@ void fn_802A9090(f32 *pos, f32 *dir)
   b[0] = p0 + (r[0] * s);
   b[1] = p1 + (r[1] * s);
   projectPointToGround(c, a);
-  ((f32 *) lbl_804BD6F8)[0] = c[0];
+  ((f32 *) gZoneLiteDisplay)[0] = c[0];
   g[1] = c[1];
   g[2] = c[2];
   projectPointToGround(d, b);
-  m = ((f32 *) lbl_804BD6F8) + (0x68 / 4);
+  m = ((f32 *) gZoneLiteDisplay) + (0x68 / 4);
   {
     f32 x = g[0] + d[0];
     f32 y = g[1] + d[1];
@@ -246,7 +246,7 @@ void initZoneLiteDisplay(void) {
     }
 }
 #pragma scheduling on
-extern char lbl_804BD6F8[];
+extern char gZoneLiteDisplay[];
 #pragma force_active on
 static u8 s_zoneLitePad00[0x48] = {0};
 #pragma force_active reset
