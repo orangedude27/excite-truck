@@ -334,8 +334,8 @@ void fn_802A9428(void)
 void resetZoneLiteDisplay(void) {
     int player;
     for (player = 0; player < 2; player++) {
-        ((ZoneLitePlayerState *)gZoneLitePlayerState)[player].carKind = ((ZoneLitePlayerState *)gZoneLitePlayerState)[player].displayKind = ((ZoneLitePlayerState *)gZoneLitePlayerState)[player].lastValue = -1;
-        ((ZoneLitePlayerState *)gZoneLitePlayerState)[player].timeLeft = 0.0f;
+        gZoneLitePlayerState[player].carKind = gZoneLitePlayerState[player].displayKind = gZoneLitePlayerState[player].lastValue = -1;
+        gZoneLitePlayerState[player].timeLeft = 0.0f;
     }
 }
 #pragma pop
