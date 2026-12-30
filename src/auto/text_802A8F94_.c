@@ -328,11 +328,14 @@ void fn_802A9428(void)
 }
 #pragma push
 #pragma opt_propagation off
+/* Reset the per-player ZoneLite display state: for both player slots clear
+ * carKind/displayKind/lastValue to -1 and timeLeft to 0.0f. Called at the
+ * end of initZoneLiteDisplay, after the display models are created. */
 void resetZoneLiteDisplay(void) {
-    int i;
-    for (i = 0; i < 2; i++) {
-        gZoneLitePlayerState[i].a = gZoneLitePlayerState[i].b = gZoneLitePlayerState[i].c = -1;
-        gZoneLitePlayerState[i].d = 0.0f;
+    int player;
+    for (player = 0; player < 2; player++) {
+        ((ZoneLitePlayerState *)gZoneLitePlayerState)[player].carKind = ((ZoneLitePlayerState *)gZoneLitePlayerState)[player].displayKind = ((ZoneLitePlayerState *)gZoneLitePlayerState)[player].lastValue = -1;
+        ((ZoneLitePlayerState *)gZoneLitePlayerState)[player].timeLeft = 0.0f;
     }
 }
 #pragma pop
