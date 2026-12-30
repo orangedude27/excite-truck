@@ -1962,7 +1962,6 @@ int gxRemapBlendFactor(int factor) {
 
 #pragma push
 #pragma dont_inline on
-#pragma scheduling invalid_target
 typedef struct {
     unsigned char c0, c1, c2, c3;
     unsigned char c4, c5, c6, c7, c8;
