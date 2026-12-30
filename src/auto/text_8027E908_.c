@@ -3533,7 +3533,7 @@ extern "C" void drawCareerIconRing(void *widget) {
                 ((SpriteBlitter *)getCareerManager())->draw(sFullStarArt,20,-1,iconX,iconY);
             }
         } else {
-            ((SpriteBlitter *)((void *(*)(void))getCareerManager)())->draw(sEmptyStarArt,20,-1,iconX,iconY);
+            ((SpriteBlitter *)getCareerManager())->draw(sEmptyStarArt,20,-1,iconX,iconY);
         }
     }
 }
