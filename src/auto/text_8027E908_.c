@@ -3456,7 +3456,7 @@ extern "C" void fn_802849E8(void *arg0) {
 }
 #pragma push
 #pragma processor 750
-extern "C" void fn_802854E0(void *arg0) {
+extern "C" void drawCareerIconRing(void *arg0) {
     class Item { public:
         virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
         virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
