@@ -3485,7 +3485,7 @@ extern "C" void drawCareerIconRing(void *arg0) {
     extern float lbl_80564228, lbl_80564230, lbl_80564234, lbl_80564238;
     extern float lbl_8056423C, lbl_80564240, lbl_805641FC;
     extern float s_floatEpsilon[];
-    extern int sEmptyStarArt[], lbl_80347F10[];
+    extern int sEmptyStarArt[], sFullStarArt[];
     float stepAngle, centerX, centerY, ringRadius, baseAngle, blendBase, fullFill, angle, iconX, iconY;
     char *fillOffset;
     int entry;
@@ -3507,9 +3507,9 @@ extern "C" void drawCareerIconRing(void *arg0) {
         if ((*(CareerRingList **)(p+0x60))->get(entry)->active()) {
             if (!((float)__fabs(*(float *)(fillOffset+0xb4)-fullFill) <= s_floatEpsilon[0])) {
                 ((SpriteBlitter *)((void *(*)(void))getCareerManager)())->draw(sEmptyStarArt,20,-1,iconX,iconY);
-                ((SpriteBlitter *)((void *(*)(void))getCareerManager)())->blend(lbl_80347F10,20,-1,iconX,iconY,blendBase-*(float *)(fillOffset+0xb4));
+                ((SpriteBlitter *)((void *(*)(void))getCareerManager)())->blend(sFullStarArt,20,-1,iconX,iconY,blendBase-*(float *)(fillOffset+0xb4));
             } else {
-                ((SpriteBlitter *)((void *(*)(void))getCareerManager)())->draw(lbl_80347F10,20,-1,iconX,iconY);
+                ((SpriteBlitter *)((void *(*)(void))getCareerManager)())->draw(sFullStarArt,20,-1,iconX,iconY);
             }
         } else {
             ((SpriteBlitter *)((void *(*)(void))getCareerManager)())->draw(sEmptyStarArt,20,-1,iconX,iconY);
