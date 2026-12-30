@@ -3483,6 +3483,17 @@ extern "C" void drawCareerIconRing(void *widget) {
         virtual void draw(void *, int, int, float, float);
         virtual void blend(void *, int, int, float, float, float);
     };
+    struct CareerRingWidget {
+        char pad00[0x04];
+        int x;                          /* +0x04 */
+        int y;                          /* +0x08 */
+        int width;                      /* +0x0C */
+        int height;                     /* +0x10 */
+        char pad14[0x4C];               /* +0x14 */
+        CareerRingList *entries;        /* +0x60 */
+        char pad64[0x69];               /* +0x64, per-entry fill amounts start at +0xB4 */
+        unsigned char visible;          /* +0xCD */
+    };
     extern void screenToCentered(float *, float *, int, int);
     extern double cos(double), sin(double), __fabs(double);
     extern float sCareerRingRadiusScale, sCareerRingStepAngleFour, sCareerRingStepAngleDefault;
@@ -3492,22 +3503,22 @@ extern "C" void drawCareerIconRing(void *widget) {
     float stepAngle, centerX, centerY, ringRadius, baseAngle, blendBase, fullFill, angle, iconX, iconY;
     char *fillOffset;
     int entry;
-    char *p = (char *)widget;
-    if (*(CareerRingList **)(p + 0x60) == 0 || *(unsigned char *)(p + 0xcd) == 0) {
+    CareerRingWidget *p = (CareerRingWidget *)widget;
+    if (p->entries == 0 || p->visible == 0) {
         return;
     }
-    screenToCentered(&iconX, &iconY, *(int *)(p+4), *(int *)(p+8));
-    centerX = iconX + 0.5f * (float)*(int *)(p+12);
-    centerY = iconY - 0.5f * (float)*(int *)(p+16);
-    ringRadius = sCareerRingRadiusScale * (float)*(int *)(p+12);
-    if ((*(CareerRingList **)(p+0x60))->count() == 4) stepAngle = sCareerRingStepAngleFour;
+    screenToCentered(&iconX, &iconY, p->x, p->y);
+    centerX = iconX + 0.5f * (float)p->width;
+    centerY = iconY - 0.5f * (float)p->height;
+    ringRadius = sCareerRingRadiusScale * (float)p->width;
+    if (p->entries->count() == 4) stepAngle = sCareerRingStepAngleFour;
     else stepAngle = sCareerRingStepAngleDefault;
     baseAngle=sCareerRingBaseAngle; blendBase=sCareerRingBlendBase; fullFill=sFillComplete;
-    for (fillOffset=p, entry=0; entry<(*(CareerRingList **)(p+0x60))->count(); fillOffset+=4, entry++) {
-        angle = baseAngle + stepAngle * ((float)entry - 0.5f * (float)((*(CareerRingList **)(p+0x60))->count()-1));
+    for (fillOffset=(char *)p, entry=0; entry<p->entries->count(); fillOffset+=4, entry++) {
+        angle = baseAngle + stepAngle * ((float)entry - 0.5f * (float)(p->entries->count()-1));
         iconX = centerX + ringRadius * (float)cos(angle);
         iconY = centerY + ringRadius * (float)sin(angle);
-        if ((*(CareerRingList **)(p+0x60))->get(entry)->active()) {
+        if (p->entries->get(entry)->active()) {
             if (!((float)__fabs(*(float *)(fillOffset+0xb4)-fullFill) <= s_floatEpsilon[0])) {
                 ((SpriteBlitter *)((void *(*)(void))getCareerManager)())->draw(sEmptyStarArt,20,-1,iconX,iconY);
                 ((SpriteBlitter *)((void *(*)(void))getCareerManager)())->blend(sFullStarArt,20,-1,iconX,iconY,blendBase-*(float *)(fillOffset+0xb4));
