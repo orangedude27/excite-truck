@@ -154,11 +154,8 @@ void* getVehicleInfoCount(void) {
     return gVehicleInfoCount;
 }
 
-/* The 0x5C-byte record whose id matches `id` (findCarDefById) holds, at +0x4C, the
- * index of a 0xA8-byte entry; return that entry's address (getVehicleByIndex hands
- * out entries: the first gVehicleInfoCount of them live in the dynamic table
- * gVehicleInfoList, the rest in the static table sBaseVehicleTable). */
-/* Return the vehicle entry for car-def `carDefId` (index at +0x4C of the car-def record). */ void *findVehicleByCarDefId(int carDefId) {
+/* Return the vehicle entry for car-def `carDefId` (index at +0x4C of the car-def record). */
+void *findVehicleByCarDefId(int carDefId) {
     return (void *)getVehicleByIndex(*(int *)((char *)findCarDefById(carDefId) + 0x4C));
 }
 
