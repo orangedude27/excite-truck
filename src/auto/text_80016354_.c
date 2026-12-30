@@ -174,8 +174,8 @@ int countVehiclesByName(const char *name) {
 
 #pragma push
 #pragma use_lmw_stmw off
-/* Return the matchIndex-th 0xA8-byte VehicleInfo entry in gVehicleInfoList whose name (+0x2C) equals `name` case-insensitively, or the table base when there is no such entry. */ void *findRecordByName(const char *name, int matchIndex) {
-    /* Find the Nth 0xA8-byte entry whose name at +0x2C matches (case-insensitive); returns base on miss. */
+/* Return the matchIndex-th 0xA8-byte VehicleInfo entry in gVehicleInfoList whose name (+0x2C) equals `name` case-insensitively, or the table base when there is no such entry. */
+void *findRecordByName(const char *name, int matchIndex) {
     int byteOffset;
     int matchCount;
     int entryIndex;
