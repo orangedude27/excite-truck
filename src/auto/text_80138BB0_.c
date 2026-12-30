@@ -22,9 +22,14 @@ extern unsigned int lbl_8055E0F4;
     get_assembly, compile_and_diff, release_function, add_note, try_compiler
     ("missing target_function"), so no compile was possible; lease allowed to
     expire. file_status still says ".ctors: differs (> only yours)" for the
-    0x802ED188 word — verify the original's word there before keeping or
-    dropping the __declspec .ctors entry. Best score 101, remaining local
-    repairs 0: do not retry unchanged families. */
+         0x802ED188 word — verify the original's word there before keeping or
+     dropping the __declspec .ctors entry. Best score 101, remaining local
+     repairs 0: do not retry unchanged families.
+     NOTE (untested lead, from a session that could not compile either): keep the
+     assignment/return form and stop the scheduler reordering the two sdarel
+     stores — try `*(volatile unsigned int *)&lbl_8055E0F0 = STATIC_DTOR_LIST_END;`
+     with `return STATIC_DTOR_LIST_END;` (target wants `stw r0,F4` before
+     `stw r3,F0`), or a `#pragma scheduling off` around the two stores. */
 /* .ctors initializer for this translation unit: registers its static-destructor
    record (lbl_8055E0E8) on the global dtor chain, then seeds the module's two
    state sentinels - STATIC_DTOR_LIST_END at lbl_8055E0F0 and END_OF_TABLE_SENTINEL
