@@ -197,8 +197,6 @@ int getTextureResourceSize(int textureName) {
 
 #pragma use_lmw_stmw off
 int buildTexRequest(void *arg0, int arg1, int arg2, int arg3, int arg4) {
-char *__repair_addr;
-
     register unsigned char *src = (unsigned char *)arg1;
     register int value = arg2;
     register int mode1 = arg3;
@@ -206,6 +204,8 @@ char *__repair_addr;
     register int *dst = (int *)arg0;
     unsigned char c5, c12, c4, c7, c6, c10;
     unsigned short h12, h0, h2;
+    
+    
 
     memset(arg0, 0, 0x34);
     c5 = src[5];
@@ -217,16 +217,14 @@ char *__repair_addr;
     c10 = src[0xA];
     h0 = *(unsigned short *)src;
     h2 = *(unsigned short *)(src + 2);
-__repair_addr = (char *)(src + 0x14);
-
-    arg2 = *(int *)(__repair_addr);
+    arg2 = *(int *)(src + 0x14);
     arg3 = c12 & 1;
     dst[2] = arg3;
     dst[0] = c5 & 0x7F;
     dst[3] = h12;
     dst[4] = c6;
     dst[5] = c7;
-    do { dst[6] = c12;
+    __repair_rows: { dst[6] = c12;
     *(unsigned char *)((char *)arg0 + 0x1C) = c10;
     dst[1] = value;
     dst[11] = arg2;
@@ -243,7 +241,8 @@ __repair_addr = (char *)(src + 0x14);
     } else if (mode2 == 5) {
         arg3 |= 4;
         dst[2] = arg3;
-    } } while (0);
+    } }
+if (0) goto __repair_rows;
 }
 #pragma dont_inline on
 // Creates a texture from a descriptor and name, logging creation to the current scene when needed.
@@ -534,7 +533,7 @@ void RegisterTextureWithResource(int textureName, int resourceHandle) {
 extern void releaseResource(void *);
 extern void releaseTextureSlotResource(int);
 extern void releaseCachedTextureRef(int);
-extern char lbl_8034B8E0[];
+extern char sGxForgetTextureRefcountMsg[];
 #pragma opt_strength_reduction off
 void releaseTextureRef(int arg0)
 {
@@ -552,7 +551,7 @@ void releaseTextureRef(int arg0)
     entry = (int *) (base + offset);
     if (entry[0] <= 0)
     {
-      Abend_Panic(lbl_8034B8E0, (base + offset) + 4, entry[0]);
+      Abend_Panic(sGxForgetTextureRefcountMsg, (base + offset) + 4, entry[0]);
     }
   }
   offset = arg0 * 0x4C;
