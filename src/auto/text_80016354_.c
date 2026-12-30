@@ -615,7 +615,7 @@ extern "C" void registerDriverFromNode(void *configNode) {
 #pragma cplusplus on
 #pragma use_lmw_stmw off
 extern char sResourceFileNames[];
-__declspec(section ".sdata") extern char lbl_80558C08[];
+__declspec(section ".sdata") extern char STR_CHASSIS[];
 __declspec(section ".sdata") extern char lbl_80558C10[];
 __declspec(section ".sdata") extern char lbl_80558BD0[];
 extern char *gameStrrchr(char *, int);
@@ -654,7 +654,7 @@ extern "C" void registerVehicleFromNode(void *arg0) {
     *(int *)entry = count;
     *(int *)(entry + 4) = (int)gVehicleInfoCount | 0x40000000;
     {
-        char *s = ((Interface *)arg0)->m3(lbl_80558C08, count);
+        char *s = ((Interface *)arg0)->m3(STR_CHASSIS, count);
         int n = 0x20;
         char *dst = entry + 0x2C;
         while (*dst++ = *s++) {
