@@ -8306,6 +8306,10 @@ void fftSplitDirectKernel(void *arg0, void *arg1)
 }
 
 #pragma push
+#pragma opt_lifetimes off
+#pragma opt_dead_code off
+#pragma opt_common_subs off
+#pragma push
 #pragma scheduling off
 /* Butterfly kernel for one FFT quarter (quarter 1 in fftSplitCore, also quarter 3 in fftSplitCoreMirror): pairs the 16 samples as complex c0-c4, c1-c5, c2-c6, c3-c7 with re/im swapped and scales the cross terms by the three twiddle scalars at +0x4, +0x10 and +0x14. */ void fftSplitSwapKernel(void *data, void *twiddles) {
     f32 v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v31, v30, v29, v28, v27, v26, v25, v24, v23, v22, v21, v20, v19;
