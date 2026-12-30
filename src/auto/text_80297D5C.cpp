@@ -2655,11 +2655,6 @@ extern "C" void updateBackfireRecord(void*, void*);
 extern "C" int boostFireStartEventHandler(int*);
 extern "C" int boostFireActivateEventHandler(int*);
 extern "C" void* createFXSequence(char*);
-#pragma push
-#pragma processor 750
-#pragma scheduling on
-#pragma dont_inline off
-#pragma auto_inline on
 struct TorchFireRecord {
     unsigned int f0;
     unsigned int f4;
@@ -2673,6 +2668,9 @@ struct TorchFireMan {
     int count;
 };
 extern "C" void updateTorchFireRecord(void*, void*);
+#pragma push
+#pragma processor 750
+#pragma scheduling on
 void updateTorchFireRecord(void *arg0, void *arg1)
 {
   register char *scan = (char *) arg0;
