@@ -1367,7 +1367,7 @@ static inline void BonusListenerList_RemoveAt(int index) {
         void **items = (void **)((UnkFD34 *)bonusListenerList)[0].items;
         items[index] = items[last];
     }
-    ((UnkFD34 *)bonusListenerList)[0].count = ((UnkFD34 *)bonusListenerList)[0].count - 1;
+    ((volatile UnkFD34 *)bonusListenerList)->count = ((volatile UnkFD34 *)bonusListenerList)->count - 1;
 }
 #pragma push
 #pragma inline_depth(8)
