@@ -2133,6 +2133,10 @@ static inline void sndvec_copy(Vec *dst, Vec *src) {
 
 #pragma push
 #pragma opt_propagation on
+/* Debug-menu item callback (id 0x11): copy the debug reference position into the
+ * position slot and the saved debug position, set the position flag (sDebugPosFlag),
+ * install saveDebugReferencePosition as the menu action and return it. Mirror of
+ * resetDebugPosition (id 0x12), which resets the slot and clears the flag. */
 funcptr_t setDebugPositionToReference(void) {
     static char pad_238[0x4D4 - 0x238];
     static Vec sSavedPos;
