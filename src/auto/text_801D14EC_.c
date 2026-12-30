@@ -187,11 +187,11 @@ void initCarEngineSound(CarEngineSoundState *gear, int carIndex)
           }
         }
 
-        rec->b = speed / ratio;
+        rec->upshiftSpeed = speed / ratio;
       }
       else
       {
-        rec->b = 100000.0f;
+        rec->upshiftSpeed = 100000.0f;
       }
       if ((gearIndex - 1) >= 0)
       {
