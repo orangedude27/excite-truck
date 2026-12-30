@@ -64,7 +64,9 @@ extern float lbl_80562A50, engineCurveSampleStartSpeed, lbl_80562A5C, lbl_80562A
  * gCarStateRecords) right after the per-car tables are loaded.
  *
  * gear->mul and gear->div are the car's rpm scale factors (the interpolated
- * +0x23E8/+0x2544 range mapped through 2*pi/60 and divided by the +0x35C gain).
+ * +0x23E8/+0x2544 range mapped through 2*pi/60 and divided by the +0x35C gain);
+ * the 0.10472f must stay a literal here - loading the shared .sdata2 constant of the
+ * same value changes the schedule and loses the match.
  * The gear ratios are copied from the car's tuning bundle (gCarTable[carIndex] +
  * 0x32C) into rec[i].a, then for every gear the contractor samples the car's
  * 13-float engine curve (carEntryArray entry [carIndex]) from 3500 up to the curve's
