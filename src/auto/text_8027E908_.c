@@ -3457,13 +3457,16 @@ extern "C" void updateCareerEntryList(void *arg0) {
 #pragma push
 #pragma processor 750
 /* Draws the career menu's entry-icon ring. The icons of the widget's entry list
- * (p+0x60) are placed on a circle around the widget centre: the first icon sits at
+ * (+0x60) are placed on a circle around the widget centre: the first icon sits at
  * 3*pi/2 (bottom), the step between icons is 40 degrees when the list has four
  * entries and 35 degrees otherwise, and the ring radius is 0.3 * the widget width.
  * An idle entry draws the empty star ("star_small_empty"), an active one the full
  * star ("star_small_full") - or, while the entry's fill amount (the float at
- * p+0xB4 + 4*entry, animated towards 1 by updateCareerEntryList) is still below 1, it draws the
- * empty star and blends the full one on top with 2.0 - fill. */
+ * +0xB4 + 4*entry, animated towards 1 by updateCareerEntryList) is still below 1, it draws the
+ * empty star and blends the full one on top with 2.0 - fill.
+ *
+ * Widget fields used: +0x04/+0x08 screen position, +0x0C width, +0x10 height,
+ * +0x60 the entry list, +0xB4+4*entry per-entry fill amount, +0xCD visible flag. */
 extern "C" void drawCareerIconRing(void *widget) {
     class CareerRingItem { public:
         virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
