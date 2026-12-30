@@ -197,7 +197,8 @@ extern "C" s32 MEMFreeByStateToFrmHeap(s32);
    with interrupts off, pop the task heap back to its saved state - the callee returns
    the freed region, or 0 when there is nothing to free.  While nothing came back, run
    one queued sound task (which frees memory back to the heap; panic if no task is
-   queued) and retry.  Returns the region. */
+        queued) and retry.  Returns the region.  The name is the SDK's mangled symbol
+     for nw4hbm::snd::detail::TaskManager::Alloc() and is kept as-is. */
 extern "C" s32 Alloc__Q46nw4hbm3snd6detail11TaskManagerFv(void *taskManager)
 {
     struct AutoInterruptLock {
