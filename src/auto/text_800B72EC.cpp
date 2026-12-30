@@ -5830,11 +5830,11 @@ extern "C" void applyRampScalePair(void *state, s16 rampSet, s16 index, void *sl
     s32 *slotA = (s32 *)slotAPtr;
     s32 *slotB = (s32 *)slotBPtr;
     if (obj->mode == 0) {
-        s32 v = *slotA;
-        s32 a = tab1[index];
-        s32 b = tab0[index];
-        *slotB = fn_800C0E7C_fxmul(v, a);
-        *slotA = fn_800C0E7C_fxmul(*slotA, b);
+        s32 cur = *slotA;
+        s32 fadeOut = tab1[index];
+        s32 fadeIn = tab0[index];
+        *slotB = fn_800C0E7C_fxmul(cur, fadeOut);
+        *slotA = fn_800C0E7C_fxmul(*slotA, fadeIn);
         return;
     }
     if (obj->inited == 0) {
