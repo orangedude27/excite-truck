@@ -904,10 +904,8 @@ void fillVehicleSlotColor(const void *vehicleInfo, int slotIndex, void *slotReco
     slot->colorIndex2 = derivedColor;
 }
 #pragma dont_inline on
-/* 'Drvr' resource callback: clear the 0x960-byte sVehicleSlotTable, then for every
- * vehicle in gVehicleInfoList that is not borrowing another vehicle's data (flags +0xA0
- * bit 2), fill its four slot color records via getVehicleSlotRecord/fillVehicleSlotColor. */
-/* Clear the vehicle slot color table, then refill slot colors for every non-borrowing vehicle in the driver list. */ void refreshVehicleSlotColors(void) {
+/* Clear the vehicle slot color table, then refill slot colors for every non-borrowing vehicle in the driver list. */
+void refreshVehicleSlotColors(void) {
     int offset;
     int count;
     void *entry;
