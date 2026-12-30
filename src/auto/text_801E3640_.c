@@ -438,6 +438,8 @@ void drawSolidBeam(void *from, void *to, int color, float width) {
     drawGradientBeam(from, to, color, color, width);
 }
 
+#pragma push
+#pragma scheduling on
 void fn_801E41E0(void *arg0, char arg1, float farg0)
 {
   struct LocalData
