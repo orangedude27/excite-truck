@@ -305,6 +305,8 @@ void *findPathStretch(float *point, void *unused, void *list) {
 #pragma processor 750
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
+#pragma push
+#pragma scheduling on
 void fn_801355C0(void *arg0, s32 arg1, s32 arg2, void *arg3, s32 arg4) {
     extern double mslSqrt(float);
     extern double __fabs(double);
@@ -319,13 +321,14 @@ void fn_801355C0(void *arg0, s32 arg1, s32 arg2, void *arg3, s32 arg4) {
     float zero;
     float epsilon;
     float one;
-    float dx1, dy1, dx2, dy2;
     State *st = (State *)arg3;
     int i;
     st->unk8 = *(s32 *)((char *)arg0 + 0xC);
     if (((s32 (*)(void *, void *, void *, void *))projectPointOnPathDefault)(arg0, (void *)arg1, arg3, &st->frac) != 0) return;
     if (st->node == 0) {
-        st->node = findPathStretch((float *)arg1, (void *)arg2, *(void **)((char *)arg0 + 0x2C));
+        float *temp;
+        temp = (float *)arg1;
+        st->node = findPathStretch(temp, (void *)arg2, *(void **)((char *)arg0 + 0x2C));
         st->frac = 0.0f;
     }
     if (st->node == 0) return;
@@ -743,6 +746,7 @@ volatile int fn_80136068(void *arg0, void *arg1, int arg2)
     float fraction;
     int saved;
   } locals;
+  void *temp;
   int changed;
   int status;
   int base;
@@ -758,7 +762,8 @@ volatile int fn_80136068(void *arg0, void *arg1, int arg2)
   float value;
   float edge;
   float delta;
-  if ((*((void **) (self + 0x2C))) == 0)
+  temp = *((void **) (self + 0x2C));
+  if (temp == 0)
   {
     return 2;
   }
@@ -853,15 +858,14 @@ volatile int fn_80136068(void *arg0, void *arg1, int arg2)
   *((char **) (self + 0x5C)) = *((char **) (self + 4));
   setPathRightPerpendicular(arg0);
   {
-    old48 = *((float *) (self + 0x48));
     old40 = *((float *) (self + 0x40));
+    old48 = *((float *) (self + 0x48));
     *((float *) (self + 0x48)) = (*((float *) ((*((char **) (self + 4))) + 0x1C))) + ((*((float *) ((*((char **) (self + 4))) + 0x18))) * (*((float *) (self + 8))));
-    *((float *) (self + 0x40)) = ((*((float *) (self + 0x18))) * (*((float *) (self + 0x14)))) + ((-(*((float *) (self + 0x10)))) * (*((float *) (self + 0x1C))));
     keep = 1;
+    *((float *) (self + 0x40)) = ((*((float *) (self + 0x18))) * (*((float *) (self + 0x14)))) + ((*((float *) (self + 0x1C))) * (-(*((float *) (self + 0x10)))));
     if (!changed)
     {
-      char *cur = *((char * volatile *) (self + 4));
-      int diff = 1;
+      int diff = 1; char *cur = *((char * volatile *) (self + 4));
       if ((*((unsigned char *) (locals.node + 0x35))) == (*((unsigned char *) (cur + 0x35))))
       {
         if ((*((unsigned char *) (locals.node + 0x34))) == (*((unsigned char *) (cur + 0x34))))
