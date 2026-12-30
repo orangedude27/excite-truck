@@ -67,12 +67,13 @@ extern float engineCurveSampleStartSpeed;
  * the 0.10472f must stay a literal here - loading the shared .sdata2 constant of the
  * same value changes the schedule and loses the match.
  * The gear ratios are copied from the car's tuning bundle (gCarTable[carIndex] +
- * 0x32C) into rec[i].a, then for every gear the contractor samples the car's
+ * 0x32C) into rec[i].ratio, then for every gear the contractor samples the car's
  * 13-float engine curve (carEntryArray entry [carIndex]) from 3500 up to the curve's
  * speed limit in steps of 50 and records the first speed at which the next gear's
- * curve value overtakes this gear's: that is the upshift point rec[i].b (100000 =
- * never, for the top gear). The downshift band rec[i].c..rec[i].d is 85%/90% of the
- * previous gear's upshift point, clamped by the speed limit and the gear ratio. */
+ * curve output overtakes this gear's: that is the upshift point rec[i].upshiftSpeed
+ * (100000 = never, for the top gear). The downshift band
+ * rec[i].downshiftLo..rec[i].downshiftHi is 85%/90% of the previous gear's upshift
+ * point, clamped by the speed limit and the gear ratio. */
 void initCarEngineSound(CarEngineSoundState *gear, int carIndex)
 {
   float speedSquared;
