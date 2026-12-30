@@ -660,7 +660,7 @@ extern "C" void fn_8027F288(Fn8027F288Obj *arg0, Fn8027F288Obj *arg1) {
     extern char lbl_802FA8D8[];
     extern int lbl_802FA93C[];
     extern int lbl_8055C7D0, lbl_8055C7D8, lbl_8055C7E4, lbl_8055C7EC;
-    extern float lbl_805641F8, lbl_805641FC, sZeroFloat_80564200;
+    extern float lbl_805641F8, sFillComplete, sZeroFloat_80564200;
     extern void *gCareerManager;
     extern unsigned int gSelectedEntry;
     struct Entry { void *label; int type; void *value; int flags; int id; };
@@ -704,7 +704,7 @@ extern "C" void fn_8027F288(Fn8027F288Obj *arg0, Fn8027F288Obj *arg1) {
     frame.widget.unk14 = zero;
     frame.widget.unk38 = lbl_805641F8;
     frame.widget.unk40 = two;
-    frame.widget.unk3C = lbl_805641FC;
+    frame.widget.unk3C = sFillComplete;
     frame.widget.unk18 = zero;
     frame.widget.unk50 = zero;
     frame.widget.unk5C = zero;
@@ -728,7 +728,7 @@ extern "C" void fn_8027F288(Fn8027F288Obj *arg0, Fn8027F288Obj *arg1) {
         frame.widget.unk64 = 1;
         for (; i < ((GetInt0)(*(void ***)frame.widget.object)[6])(frame.widget.object); ++i) {
             item = ((GetItemAt)(*(void ***)frame.widget.object)[7])(frame.widget.object, i);
-            frame.widget.values[i] = ((GetInt0)(*(void ***)item)[16])(item) ? lbl_805641FC : sZeroFloat_80564200;
+            frame.widget.values[i] = ((GetInt0)(*(void ***)item)[16])(item) ? sFillComplete : sZeroFloat_80564200;
         }
         frame.widget.unkCC = ((GetByte0)(*(void ***)frame.widget.object)[10])(frame.widget.object);
     }
@@ -922,7 +922,7 @@ int fn_8027F958(int *selection, void *collection) {
     extern int lbl_8055F68C, lbl_8055F690;
     extern void *gPendingUnlockEntry;
     extern unsigned char lbl_8055F6A0;
-    extern float lbl_805641F8, lbl_805641FC, sZeroFloat_80564200;
+    extern float lbl_805641F8, sFillComplete, sZeroFloat_80564200;
     extern int getLocalizedText(int);
     extern int activateSelectedEntryTrail(void), goBackToListEntry(void), returnToPageEntry(void), prevEntryOnPage(void);
     extern FN81138_RET playSelectionAndUnlockTrails(void);
@@ -947,7 +947,7 @@ int fn_8027F958(int *selection, void *collection) {
     object = ((GetItem)(*(void ***)collection)[4])(collection, 0);
     mode = ((GetInt)(*(void ***)object)[5])(object);
     defaultScale = lbl_805641F8;
-    defaultValue = lbl_805641FC;
+    defaultValue = sFillComplete;
     widgetVtable = lbl_80348798;
     index = gUiEntryList.count;
     storage = gUiEntryList.items;
@@ -1064,7 +1064,7 @@ int fn_8027F958(int *selection, void *collection) {
         value = widget->values;
         for (j = 0; j < ((GetInt)(*(void ***)widget->object)[6])(widget->object); ++j) {
             item = ((GetItem)(*(void ***)widget->object)[7])(widget->object, j);
-            *value++ = ((GetInt)(*(void ***)item)[16])(item) ? lbl_805641FC : sZeroFloat_80564200;
+            *value++ = ((GetInt)(*(void ***)item)[16])(item) ? sFillComplete : sZeroFloat_80564200;
         }
         widget->unkCC = ((GetByte)(*(void ***)widget->object)[10])(widget->object);
     }
@@ -1914,7 +1914,7 @@ extern "C" unsigned char sUiListStateVtable[];
 extern "C" unsigned char lbl_8055F6A0;
 extern "C" int lbl_802FA848;
 extern "C" int gUiMenuState;
-extern "C" float lbl_80564204, lbl_805641FC, sZeroFloat_80564200, lbl_80564208;
+extern "C" float lbl_80564204, sFillComplete, sZeroFloat_80564200, lbl_80564208;
 extern "C" unsigned char lbl_80348738[];
 extern "C" char lbl_8055C818[8];
 extern "C" void *selectedEbiEntry;
@@ -2014,7 +2014,7 @@ extern "C" int fn_802812B4(int *arg0, void *arg1, int *arg2, void *arg3) {
         rec->unk14 = 0;
         rec->unk40 = 1;
         rec->unk38 = lbl_80564204;
-        rec->unk3C = lbl_805641FC;
+        rec->unk3C = sFillComplete;
         rec->unk18 = 0;
         *(volatile unsigned char *)((unsigned char *)o + 0x50) = 0;
         *(volatile unsigned char *)((unsigned char *)o + 0x5C) = 0;
@@ -2073,7 +2073,7 @@ extern "C" int fn_802812B4(int *arg0, void *arg1, int *arg2, void *arg3) {
         rec->unk14 = 0;
         rec->unk40 = 1;
         rec->unk38 = lbl_80564204;
-        rec->unk3C = lbl_805641FC;
+        rec->unk3C = sFillComplete;
         rec->unk18 = 0;
         *(volatile unsigned char *)((unsigned char *)o + 0x50) = 0;
         *(volatile unsigned char *)((unsigned char *)o + 0x5C) = 0;
@@ -2132,7 +2132,7 @@ extern "C" int fn_802812B4(int *arg0, void *arg1, int *arg2, void *arg3) {
         rec->unk14 = 0;
         rec->unk40 = 1;
         rec->unk38 = lbl_80564204;
-        rec->unk3C = lbl_805641FC;
+        rec->unk3C = sFillComplete;
         rec->unk18 = 0;
         *(volatile unsigned char *)((unsigned char *)o + 0x50) = 0;
         *(volatile unsigned char *)((unsigned char *)o + 0x5C) = 0;
@@ -2191,7 +2191,7 @@ extern "C" int fn_802812B4(int *arg0, void *arg1, int *arg2, void *arg3) {
         rec->unk14 = 0;
         rec->unk40 = 1;
         rec->unk38 = lbl_80564204;
-        rec->unk3C = lbl_805641FC;
+        rec->unk3C = sFillComplete;
         rec->unk18 = 0;
         *(volatile unsigned char *)((unsigned char *)o + 0x50) = 0;
         *(volatile unsigned char *)((unsigned char *)o + 0x5C) = 0;
@@ -2250,7 +2250,7 @@ extern "C" int fn_802812B4(int *arg0, void *arg1, int *arg2, void *arg3) {
         rec->unk14 = 0;
         rec->unk40 = 1;
         rec->unk38 = lbl_80564204;
-        rec->unk3C = lbl_805641FC;
+        rec->unk3C = sFillComplete;
         rec->unk18 = 0;
         *(volatile unsigned char *)((unsigned char *)o + 0x50) = 0;
         *(volatile unsigned char *)((unsigned char *)o + 0x5C) = 0;
@@ -3244,7 +3244,7 @@ extern "C" float getFrameDeltaTime(void);
 extern "C" void deactivateTrailByName(char *);
 extern "C" void *gPendingUnlockEntry;
 extern "C" char sUnlockTrailFormat[];
-extern "C" float lbl_805641FC;
+extern "C" float sFillComplete;
 extern "C" float lbl_8056420C;
 extern "C" float lbl_80564210;
 extern "C" float lbl_80564214;
@@ -3313,19 +3313,19 @@ extern "C" void updateCareerEntryList(void *arg0) {
         *(float *)(p + 0x3c) = a;
         switch (t) {
         case 1:
-            a = (a < lbl_805641FC) ? a : lbl_805641FC;
+            a = (a < sFillComplete) ? a : sFillComplete;
             shape = a * a;
             break;
         case 2:
-            a = (a < lbl_805641FC) ? a : lbl_805641FC;
+            a = (a < sFillComplete) ? a : sFillComplete;
             shape = (a < lbl_80564210) ? lbl_80564210
-                  : (a > lbl_805641FC) ? lbl_805641FC
+                  : (a > sFillComplete) ? sFillComplete
                   : (a > sZeroFloat_80564200)
                         ? a * (lbl_80564214 * a * a) + lbl_80564218 * a * a
                         : a * (lbl_80564214 * a * a) - lbl_80564218 * a * a;
             break;
         default:
-            shape = (*(float *)(p + 0x3c) < lbl_805641FC) ? *(float *)(p + 0x3c) : lbl_805641FC;
+            shape = (*(float *)(p + 0x3c) < sFillComplete) ? *(float *)(p + 0x3c) : sFillComplete;
             break;
         }
         f2 = (float)*(int *)(p + 0x28);
@@ -3336,7 +3336,7 @@ extern "C" void updateCareerEntryList(void *arg0) {
                     (int)(f3 + shape * (f5 - f3)) - *(int *)(p + 8),
                     f2, f3);
         if (p[0x44] != 0) {
-            if (*(float *)(p + 0x3c) >= lbl_805641FC) {
+            if (*(float *)(p + 0x3c) >= sFillComplete) {
                 p[0x44] = 0;
                 *(int *)(p + 0x20) = 1;
             }
@@ -3385,7 +3385,7 @@ extern "C" void updateCareerEntryList(void *arg0) {
         {
             float *f = (float *)(p + 0xb4);
             register float half = getFrameDeltaTime() / sCareerEntryFadeSeconds;
-            float mn = lbl_805641FC, mx = sZeroFloat_80564200;
+            float mn = sFillComplete, mx = sZeroFloat_80564200;
             for (idx = 0; idx < w->count(); idx++) {
                 register float delta = w->get(idx)->active() != 0 ? half : -half;
                 float val = *f + delta;
@@ -3398,7 +3398,7 @@ extern "C" void updateCareerEntryList(void *arg0) {
             float dt = getFrameDeltaTime() / lbl_8056422C;
             if ((unsigned int)arg0 == gSelectedEntry) {
                 float val = *(float *)(p + 0x68) + dt;
-                val = (lbl_805641FC < val) ? lbl_805641FC : val;
+                val = (sFillComplete < val) ? sFillComplete : val;
                 *(float *)(p + 0x68) = val;
             } else {
                 float val = *(float *)(p + 0x68) - dt;
@@ -3483,7 +3483,7 @@ extern "C" void drawCareerIconRing(void *arg0) {
     extern void screenToCentered(float *, float *, int, int);
     extern double cos(double), sin(double), __fabs(double);
     extern float sCareerRingRadiusScale, sCareerRingStepAngleFour, sCareerRingStepAngleDefault;
-    extern float sCareerRingBaseAngle, sCareerRingBlendBase, lbl_805641FC;
+    extern float sCareerRingBaseAngle, sCareerRingBlendBase, sFillComplete;
     extern float s_floatEpsilon[];
     extern int sEmptyStarArt[], sFullStarArt[];
     float stepAngle, centerX, centerY, ringRadius, baseAngle, blendBase, fullFill, angle, iconX, iconY;
@@ -3499,7 +3499,7 @@ extern "C" void drawCareerIconRing(void *arg0) {
     ringRadius = sCareerRingRadiusScale * (float)*(int *)(p+12);
     if ((*(CareerRingList **)(p+0x60))->count() == 4) stepAngle = sCareerRingStepAngleFour;
     else stepAngle = sCareerRingStepAngleDefault;
-    baseAngle=sCareerRingBaseAngle; blendBase=sCareerRingBlendBase; fullFill=lbl_805641FC;
+    baseAngle=sCareerRingBaseAngle; blendBase=sCareerRingBlendBase; fullFill=sFillComplete;
     for (fillOffset=p, entry=0; entry<(*(CareerRingList **)(p+0x60))->count(); fillOffset+=4, entry++) {
         angle = baseAngle + stepAngle * ((float)entry - 0.5f * (float)((*(CareerRingList **)(p+0x60))->count()-1));
         iconX = centerX + ringRadius * (float)cos(angle);
@@ -3743,19 +3743,19 @@ void fn_80285CB8(void *arg0) {
     *(float *)(b + 0x3C) = alpha;
     switch (*(int *)(b + 0x40)) {
     case 1:
-        alpha = (alpha < lbl_805641FC) ? alpha : lbl_805641FC;
+        alpha = (alpha < sFillComplete) ? alpha : sFillComplete;
         shape = alpha * alpha;
         break;
     case 2:
-        alpha = (alpha < lbl_805641FC) ? alpha : lbl_805641FC;
+        alpha = (alpha < sFillComplete) ? alpha : sFillComplete;
         shape = (alpha < lbl_80564210) ? lbl_80564210
-              : (alpha > lbl_805641FC) ? lbl_805641FC
+              : (alpha > sFillComplete) ? sFillComplete
               : (alpha > sZeroFloat_80564200)
                     ? alpha * (lbl_80564214 * alpha * alpha) + lbl_80564218 * alpha * alpha
                     : alpha * (lbl_80564214 * alpha * alpha) - lbl_80564218 * alpha * alpha;
         break;
     default:
-        shape = (*(float *)(b + 0x3C) < lbl_805641FC) ? *(float *)(b + 0x3C) : lbl_805641FC;
+        shape = (*(float *)(b + 0x3C) < sFillComplete) ? *(float *)(b + 0x3C) : sFillComplete;
         break;
     }
     f4 = (float)*(int *)(b + 0x30);
@@ -3765,7 +3765,7 @@ void fn_80285CB8(void *arg0) {
     UIMoveGroup(*(int *)(b + 0x1C), (int)(f2 + shape * (f4 - f2)) - *(int *)(b + 0x04),
                 (int)(f3 + shape * (f5 - f3)) - *(int *)(b + 0x08));
     if (b[0x44] != 0) {
-        int done = *(float *)(b + 0x3C) >= lbl_805641FC;
+        int done = *(float *)(b + 0x3C) >= sFillComplete;
         if (done) {
             b[0x44] = 0;
             *(int *)(b + 0x20) = 1;
@@ -3853,7 +3853,7 @@ void fn_80285CB8(void *arg0) {
         dt = getFrameDeltaTime() / lbl_8056422C;
         dt = ((void *)b == selectedEbiEntry) ? dt : -dt;
         lim = *(float *)(b + 0x64) + dt;
-        lim = (lbl_805641FC < lim) ? lbl_805641FC : lim;
+        lim = (sFillComplete < lim) ? sFillComplete : lim;
         lim = (lim > sZeroFloat_80564200) ? lim : sZeroFloat_80564200;
         *(int *)(b + 0x4C) = *(int *)(b + 0x08);
         b[0x50] = 1;
@@ -4128,7 +4128,7 @@ extern "C" void updateEbiEntryPanel(void *arg0) {
             int i, off, flag;
             for (i = 0, off = 0; i < *(int *)(self + 0x44); off += 0x1e, i++) {
                 if (getTrailStatusByName((char *)(*(int *)(self + 0x40) + off)) != 0) {
-                    *(float *)(self + 0x178) = lbl_805641FC;
+                    *(float *)(self + 0x178) = sFillComplete;
                     flag = 1;
                     goto check_flag;
                 }
@@ -4328,7 +4328,7 @@ typedef struct TallyPanel {
  * counter widget the tally is marked skipped and the bar is emptied. */
 void startScoreUpTally(void *tally) {
     extern float sZeroFloat_80564200; // 0.0f
-    extern float lbl_805641FC; // 1.0f
+    extern float sFillComplete; // 1.0f
     extern char lbl_80347FB4[]; // "scoreup_tally"
     extern int hideActiveWindowGroup(int);
     extern void *getCareerManager(void);
@@ -4343,7 +4343,7 @@ void startScoreUpTally(void *tally) {
         ((struct Fn87238B *)getCareerManager())->v12(lbl_80347FB4);
 #pragma cplusplus reset
         hideActiveWindowGroup(0x1f);
-        panel->barValue = lbl_805641FC;
+        panel->barValue = sFillComplete;
         return;
     }
     {
@@ -4355,7 +4355,7 @@ void startScoreUpTally(void *tally) {
 }
 #pragma dont_inline reset
 extern float sZeroFloat_80564200;
-extern float lbl_805641FC;
+extern float sFillComplete;
 extern void* getCareerManager(void);
 extern int hideActiveWindowGroup(int);
 #pragma cplusplus on
