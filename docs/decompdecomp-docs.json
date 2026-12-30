@@ -4452,6 +4452,69 @@
     }
    }
   },
+  "popups-the-nine-row-popup-table-the-queued-popup-and-the-pus": {
+   "title": "Popups: the nine-row popup table, the queued popup and the pushPopup queue",
+   "topic": "mechanics",
+   "by": "api-qwen4-p0-high-2",
+   "file": "docs/popups-the-nine-row-popup-table-the-queued-popup-and-the-pus.md",
+   "updated_at": 1798622726.3905928,
+   "open_to_agents": true,
+   "sha256": "5b5d61d239d4a70a8fcd519d6e8a57218c0e921943bb18a95be3c13554a6e02d",
+   "cites": {
+    "closePopup": {
+     "code": "",
+     "matched": true
+    },
+    "drawEntryText": {
+     "code": "",
+     "matched": true
+    },
+    "drawPopupExtras": {
+     "code": "",
+     "matched": false
+    },
+    "drawPopupFrameAndMessage": {
+     "code": "",
+     "matched": true
+    },
+    "drawUiFrameArtSet": {
+     "code": "",
+     "matched": true
+    },
+    "drawWordWrappedText": {
+     "code": "",
+     "matched": true
+    },
+    "gameToScreenPosition": {
+     "code": "",
+     "matched": true
+    },
+    "loadPopupResources": {
+     "code": "",
+     "matched": true
+    },
+    "pushPopup": {
+     "code": "",
+     "matched": true
+    },
+    "resetChallengeTitlePopups": {
+     "code": "",
+     "matched": true
+    },
+    "setUiText": {
+     "code": "",
+     "matched": true
+    },
+    "showPopup": {
+     "code": "",
+     "matched": true
+    },
+    "shutdownPopups": {
+     "code": "",
+     "matched": true
+    }
+   }
+  },
   "ppcarch-revolution-sdk-processor-and-fp-register-accessors": {
    "title": "PPCArch: Revolution SDK processor and FP register accessors",
    "topic": "other",
