@@ -672,7 +672,7 @@ extern void drawWordWrappedText(s32, s32, s32 *, s32, f32, f32, f32, f32, ...);
 extern void setUiText(void *, const char *, ...);
 #pragma scheduling 603
 #pragma cplusplus on
-extern "C" void fn_80161438(s32 arg0, s32 arg1, s32 arg_sp0) {
+extern "C" void drawPopupFrameAndMessage(s32 arg0, s32 arg1, s32 arg_sp0) {
     struct Service {
         virtual void f0();
         virtual void *find(const char *);
@@ -1487,7 +1487,7 @@ extern "C" void resetChallengeTitlePopups(void *challenge, s32 arg1) {
         virtual void f3();
         virtual void *getTitle(s32 *, s32 *);
     };
-    extern void fn_80161438(void);
+    extern void drawPopupFrameAndMessage(void);
     extern void pushPopup(void *, s32, void (*)(void), s32);
     s32 entryOffset;
     s32 *popupEntry;
@@ -1503,7 +1503,7 @@ extern "C" void resetChallengeTitlePopups(void *challenge, s32 arg1) {
         char *entries = *(char **)((char *)challenge + 0x34);
         popupEntry = (s32 *)(entries + entryOffset);
         void *title = ((TitleProvider *)provider)->getTitle(&sTitleAttrKey, &sNoAttrDefault);
-        pushPopup(title, popupEntry[0], fn_80161438, popupEntry[1]);
+        pushPopup(title, popupEntry[0], drawPopupFrameAndMessage, popupEntry[1]);
     }
 }
 #pragma cplusplus off
@@ -1646,7 +1646,7 @@ extern "C" void fn_801625E0(const void *arg0) {
     };
     extern float lbl_80561848;
     extern float lbl_8056184C;
-    extern void fn_80161438(void);
+    extern void drawPopupFrameAndMessage(void);
     extern void pushPopup(void *, s32, void (*)(void), s32);
     extern void snapPointToGround(void *);
     extern void zoneLiteOrientationUpdateThunk(f32 *, f32 *, f32, f32);
@@ -1665,7 +1665,7 @@ extern "C" void fn_801625E0(const void *arg0) {
         char *entries = *(char **)((char *)arg0 + 0x34);
         s32 *entry = (s32 *)(entries + offset);
         void *result = ((Dummy *)obj)->f4(&sTitleAttrKey, &sNoAttrDefault);
-        pushPopup(result, entry[0], fn_80161438, entry[1]);
+        pushPopup(result, entry[0], drawPopupFrameAndMessage, entry[1]);
         offset += 8;
         i++;
     }
@@ -1909,7 +1909,7 @@ extern "C" s32 drawContinueText(void *hud) {
         void *paramNode = *(void **)(self + 4);
         popupEntry = (s32 *)(*(char **)(self + 0x34) + entryOffset);
         void *title = ((ChallengeParamNode *)paramNode)->attrString(&sTitleAttrKey, &sNoAttrDefault);
-        pushPopup(title, popupEntry[0], (void (*)())fn_80161438, popupEntry[1]);
+        pushPopup(title, popupEntry[0], (void (*)())drawPopupFrameAndMessage, popupEntry[1]);
         entryOffset += 8;
         index++;
     }
@@ -2367,7 +2367,7 @@ loop_check:
         void *obj = *(void **)(self + 4);
         popupEntry = (s32 *)(*(char **)(self + 0x34) + entryOffset);
         void *result = ((Dummy *)obj)->f4(&sTitleAttrKey, &sNoAttrDefault);
-        pushPopup(result, popupEntry[0], (void (*)())fn_80161438, popupEntry[1]);
+        pushPopup(result, popupEntry[0], (void (*)())drawPopupFrameAndMessage, popupEntry[1]);
         entryOffset += 8;
         index++;
     }
@@ -3448,7 +3448,7 @@ void initChallengeLevelSelectMenu(void *arg0) {
     setCurrentCameraByName(uiStrings + 0x630, 0);
     popupMessage = getLocalizedText(uiStrings + 0x654);
     popupArg = getLocalizedText(uiStrings + 0x63C);
-    pushPopup((void *)popupArg, popupMessage, (void (*)())fn_80161438, 0);
+    pushPopup((void *)popupArg, popupMessage, (void (*)())drawPopupFrameAndMessage, 0);
 }
 extern void setMenuHoldsGameFlag(unsigned char);
 typedef struct Work_80164D64 {
@@ -3552,7 +3552,7 @@ extern "C" s32 drawChallengeLevelSelectMenu(void *menu) {
 #define FX(r)(*(f32*)&(r).pos.x)
 #define FY(r)(*(f32*)&(r).pos.y)
  char *uiNames=(char*)sUiNamePool; ContestRec *contest; void *baseIcon,*altIcon,*selectionSprite,*markerSprite; SelIcon markerLocked,markerUnlocked,sel; EntryIcon entry; char levelName[10]; f32 pulse; u8 pulseAlpha;
- if(*((u8*)menu+6)!=0){s32 bodyText=getLocalizedText(uiNames+0x680);s32 headText=getLocalizedText(uiNames+0x66C);((void(*)(s32,s32))fn_80161438)(headText,bodyText);}
+ if(*((u8*)menu+6)!=0){s32 bodyText=getLocalizedText(uiNames+0x680);s32 headText=getLocalizedText(uiNames+0x66C);((void(*)(s32,s32))drawPopupFrameAndMessage)(headText,bodyText);}
  else{
   if(getOverlayFadeValue()>100)updateUiAnimationClock(1);
   drawArtPanel((s32)((UiManager*)sUiManager)->getBarTop((const char*)&lbl_8055A0F8),-1,sTextureBarTop);
