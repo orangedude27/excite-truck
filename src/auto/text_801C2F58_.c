@@ -2134,9 +2134,17 @@ static inline void sndvec_copy(Vec *dst, Vec *src) {
 #pragma push
 #pragma opt_propagation on
 funcptr_t fn_801C7990(void) {
-    sndvec_copy(&sDebugPosSlot, &sDebugRefPosition);
+    static char pad_238[0x4D4 - 0x238];
+    static Vec sSavedPos;
+    static struct {
+        Vec v;
+        char pad[0x6F8 - 0x4E0 - 12];
+    } sRefPos;
+    static Vec sPosSlot;
+
+    sndvec_copy(&sPosSlot, &sRefPos.v);
     sDebugPosFlag = 1;
-    sndvec_copy(&savedDebugPosition, &sDebugRefPosition);
+    sndvec_copy(&sSavedPos, &sRefPos.v);
     lbl_8055E868 = saveDebugReferencePosition;
     return saveDebugReferencePosition;
 }
