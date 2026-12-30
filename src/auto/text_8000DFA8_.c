@@ -951,7 +951,8 @@ void drawUiLabel(s32 message, s32 regionId, s32 unused) {
     extern f32 getLayoutRegionSplitTop(s32);
     extern void queueColoredQuad(s32, f32, f32, f32, f32);
     extern void queueHorizontalLabelBorder(f32, f32, f32);
-    extern void queueVerticalLabelBorder();
+#define QV_PARAM f64
+    extern void queueVerticalLabelBorder(QV_PARAM, QV_PARAM, QV_PARAM);
     extern void drawScaledText(s32, s32, const char *, f32, f32, f32, ...);
     extern f32 gFloatHalf;
     extern f32 gFloatOne;
@@ -1323,81 +1324,30 @@ extern s32 sHudColorBlack64;
    lbl_802ED788[2], stripHeight) followed by a black shadow quad offset (+1, -1)
    with the width from lbl_802ED7A0[2], appended to the queued-quad buffer used by
    drawUiLabel. */
+#pragma c99 on
 void queueVerticalLabelBorder(f64 x, f64 y, f64 stripHeight) {
-    register u32 *configA;
-    register Unk0x18 *current;
-    volatile s32 sp34, sp30;
-    volatile f32 sp2C, sp28, sp24, sp20;
-    volatile s32 sp1C, sp18;
-    volatile f32 sp14, sp10, spC, sp8;
-    register s32 index, next, offset;
-    register u32 *configB;
-    register Unk0x18 *base;
-    register Unk0x18 *following;
-    register s32 value484;
-    register s32 value488;
-    register f32 temp_f0;
-    register f32 temp_f5;
-    register f32 temp_f6;
-    register f32 temp_f4_2;
-    register f32 temp_f4_1;
-    u32 word;
-
-    index = gQueuedQuadCount;
-    if (index < 0xFF) {
-        f32 temp;
-        configA = (u32 *)&lbl_802ED788;
-        value484 = *(volatile s32 *)&sHudColorWhite64;
-        temp_f0 = (f32)x;
-        offset = index * 0x18;
-        word = configA[2];
-        temp_f5 = (f32)y;
-        value488 = *(volatile s32 *)&sHudColorBlack64;
-        base = gQueuedQuadEntries;
-        temp_f6 = (f32)stripHeight;
-        *(volatile u32 *)&sp28 = word;
-        current = (Unk0x18 *)((u8 *)base + offset);
-        next = index + 1;
-        current->unk_0x00 = temp_f0;
-        current->unk_0x04 = temp_f5;
-        current->unk_0x08 = sp28;
-        current->unk_0x0C = temp_f6;
-        current->unk_0x14 = value484;
-        current->unk_0x10 = value484;
-        temp_f4_1 = *(volatile f32 *)&gFloatOne;
-        temp = temp_f4_1 + (f32)x;
-        temp_f5 = temp;
-        temp_f4_2 = (f32)y - temp_f4_1;
-        configB = (u32 *)&lbl_802ED7A0;
-        *(volatile u32 *)&sp10 = configB[2];
-        offset = next * 0x18;
-        following = (Unk0x18 *)((u8 *)base + offset);
-        *(volatile u32 *)&sp20 = configA[0];
-        following->unk_0x04 = temp_f4_2;
-        following->unk_0x00 = temp_f5;
-        *(volatile u32 *)&sp24 = configA[1];
-        *(volatile u32 *)&sp2C = configA[3];
-        following->unk_0x08 = sp10;
-        following->unk_0x0C = temp_f6;
-        *(volatile u32 *)&sp8 = configB[0];
-        *(volatile u32 *)&spC = configB[1];
-        *(volatile u32 *)&sp14 = configB[3];
-        following->unk_0x10 = value488;
-        sp20 = (f32)x;
-        sp24 = (f32)y;
-        sp2C = (f32)stripHeight;
-        sp30 = value484;
-        sp34 = value484;
-        sp8 = temp_f5;
-        spC = temp_f4_2;
-        sp14 = (f32)stripHeight;
-        sp18 = value488;
-        sp1C = value488;
-        gQueuedQuadCount = next + 1;
-        following->unk_0x14 = value488;
+    if (gQueuedQuadCount < 0xFF) {
+        Unk0x18 quadA = { (f32)x, (f32)y, 1.0f, (f32)stripHeight, sHudColorWhite64, sHudColorWhite64 };
+        Unk0x18 *dst = &gQueuedQuadEntries[gQueuedQuadCount++];
+        dst->unk_0x00 = quadA.unk_0x00;
+        dst->unk_0x04 = quadA.unk_0x04;
+        dst->unk_0x08 = quadA.unk_0x08;
+        dst->unk_0x0C = quadA.unk_0x0C;
+        dst->unk_0x10 = quadA.unk_0x10;
+        dst->unk_0x14 = quadA.unk_0x14;
+        {
+            Unk0x18 quadB = { (f32)x + 1.0f, (f32)y - 1.0f, 1.0f, (f32)stripHeight, sHudColorBlack64, sHudColorBlack64 };
+            dst = &gQueuedQuadEntries[gQueuedQuadCount++];
+            dst->unk_0x00 = quadB.unk_0x00;
+            dst->unk_0x04 = quadB.unk_0x04;
+            dst->unk_0x08 = quadB.unk_0x08;
+            dst->unk_0x0C = quadB.unk_0x0C;
+            dst->unk_0x10 = quadB.unk_0x10;
+            dst->unk_0x14 = quadB.unk_0x14;
+        }
     }
 }
-
+#pragma c99 off
 void resetHudList0(void);
 void resetHudList1(void);
 void resetHudList2(void);
