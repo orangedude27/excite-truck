@@ -222,8 +222,8 @@ void *findVehicleByFlags(unsigned int mask, int matchIndex) {
     return tableBase;
 }
 #pragma scheduling on
-/* Return the DriverInfo at `index` in the fixed base-driver table. */
-/* Returns a pointer to the DRIVER_SIZE-byte base DriverInfo entry at index in sBaseDrivers. */ void *getBaseDriver(int index) { return sBaseDrivers + index * DRIVER_SIZE; }
+/* Returns a pointer to the DRIVER_SIZE-byte base DriverInfo entry at index in sBaseDrivers. */
+void *getBaseDriver(int index) { return sBaseDrivers + index * DRIVER_SIZE; }
 
 /* The vehicle driven by the base driver at `index`: that DriverInfo (0x5C stride, fixed
  * table sBaseDrivers) keeps the index of its VehicleInfo at +0x4C, and getVehicleByIndex
