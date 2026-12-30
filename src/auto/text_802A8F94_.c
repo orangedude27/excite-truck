@@ -345,6 +345,4 @@ void resetZoneLiteDisplay(void) {
 /* Set the global flag read when choosing a model slot in zone-lite mode. */ void setZoneLiteForceSlot(u8 value) {
     gZoneLiteForceSlot = value;
 }
-extern u8 gZoneLiteActive;
-extern s32 gZoneLiteTextureId;
-extern f32 sZoneLiteZero;
+
