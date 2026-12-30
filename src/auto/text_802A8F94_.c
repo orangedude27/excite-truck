@@ -6,7 +6,7 @@ extern s32 gZoneLiteTextureId;
 extern char gZoneLiteModelSlots[];
 typedef struct { s32 a, b, c; f32 d; } Unk804BD790;
 typedef struct { s32 carKind; s32 displayKind; s32 lastValue; f32 timeLeft; } ZoneLitePlayerState;
-__declspec(section ".data") extern Unk804BD790 gZoneLitePlayerState[2];
+__declspec(section ".data") extern ZoneLitePlayerState gZoneLitePlayerState[2];
 extern f32 lbl_80564978;
 // split_file divides it into the game's real files (file_status shows its range).
 
