@@ -3527,8 +3527,8 @@ extern "C" void drawCareerIconRing(void *widget) {
         iconY = centerY + ringRadius * (float)sin(angle);
         if (p->entries->get(entry)->active()) {
             if (!((float)__fabs(*(float *)(fillOffset+0xb4)-fullFill) <= s_floatEpsilon[0])) {
-                ((SpriteBlitter *)((void *(*)(void))getCareerManager)())->draw(sEmptyStarArt,20,-1,iconX,iconY);
-                ((SpriteBlitter *)((void *(*)(void))getCareerManager)())->blend(sFullStarArt,20,-1,iconX,iconY,blendBase-*(float *)(fillOffset+0xb4));
+                ((SpriteBlitter *)getCareerManager())->draw(sEmptyStarArt,20,-1,iconX,iconY);
+                ((SpriteBlitter *)getCareerManager())->blend(sFullStarArt,20,-1,iconX,iconY,blendBase-*(float *)(fillOffset+0xb4));
             } else {
                 ((SpriteBlitter *)((void *(*)(void))getCareerManager)())->draw(sFullStarArt,20,-1,iconX,iconY);
             }
