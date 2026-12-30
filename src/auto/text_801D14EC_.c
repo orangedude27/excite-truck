@@ -72,7 +72,7 @@ extern float lbl_80562A50, engineCurveSampleStartSpeed, lbl_80562A5C, lbl_80562A
  * curve value overtakes this gear's: that is the upshift point rec[i].b (100000 =
  * never, for the top gear). The downshift band rec[i].c..rec[i].d is 85%/90% of the
  * previous gear's upshift point, clamped by the speed limit and the gear ratio. */
-void initCarEngineSound(Obj801D *gear, int carIndex)
+void initCarEngineSound(CarEngineSoundState *gear, int carIndex)
 {
   float speedSquared;
   unsigned char *cfg = gCarTable[carIndex];
