@@ -1374,7 +1374,7 @@ static inline void BonusListenerList_RemoveAt(int index) {
 #pragma auto_inline on
 #pragma dont_inline off
 #pragma always_inline on
-extern "C" void BonusListenerList_RemoveObject(void *object) {
+extern "C" void removeBonusListener(void *object) {
     int index = BonusListenerList_Find(object);
     if (index == -1) return;
     BonusListenerList_RemoveAt(index);

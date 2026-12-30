@@ -1860,7 +1860,7 @@ extern "C" s32 drawContinueText(void *hud) {
         *((void **)screen + 0x56C / 4) = base2Vtable;
         base2 = (char *)screen;
         if (screen != 0) base2 += 0x56C;
-        BonusListenerList_RemoveObject(base2);
+        removeBonusListener(base2);
         if ((u32)screen + 0x570 != 0) {
             if ((u32)screen + 0x570 != 0) {
                 *(s32 *)((char *)screen + 0x570) = 0;
