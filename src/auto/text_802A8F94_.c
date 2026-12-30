@@ -5,7 +5,7 @@ extern u8 gZoneLiteActive;
 extern s32 gZoneLiteTextureId;
 extern char gZoneLiteModelSlots[];
 typedef struct { s32 a, b, c; f32 d; } Unk804BD790;
-__declspec(section ".data") extern Unk804BD790 lbl_804BD790[2];
+__declspec(section ".data") extern Unk804BD790 gZoneLitePlayerState[2];
 extern f32 lbl_80564978;
 // split_file divides it into the game's real files (file_status shows its range).
 
@@ -330,8 +330,8 @@ void fn_802A9428(void)
 void resetZoneLiteDisplay(void) {
     int i;
     for (i = 0; i < 2; i++) {
-        lbl_804BD790[i].a = lbl_804BD790[i].b = lbl_804BD790[i].c = -1;
-        lbl_804BD790[i].d = 0.0f;
+        gZoneLitePlayerState[i].a = gZoneLitePlayerState[i].b = gZoneLitePlayerState[i].c = -1;
+        gZoneLitePlayerState[i].d = 0.0f;
     }
 }
 #pragma pop
