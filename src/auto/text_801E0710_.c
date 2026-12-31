@@ -163,6 +163,14 @@ public:
     virtual void d6() {}
     virtual void d7(s32 arg0) {}
 };
+class BoostVTable_801E0890 {
+public:
+    virtual s32 v0() { return 0; }
+    virtual void *v1(s32 arg0) { return 0; }
+    virtual void v2() {}
+    virtual void v3() {}
+    virtual void v4(void *a, void *b) {}
+};
 #pragma cplusplus off
 
 extern void NWC24Data_Init_801E1028(void *);
@@ -377,7 +385,7 @@ void buildBoostAreas(void *arg0) {
     Vec2_801E0890 *a;
     register void *it;
     long idx;
-    f32 k2, w1, d, k1, k3, v, w;
+    f32 w1, d, v, w;
     void *p;
     register Cell_801E0890 *cell;
     f32 temp;
@@ -385,9 +393,6 @@ void buildBoostAreas(void *arg0) {
     ((void (*)(void *, void *, void *))(*(void ***)p)[6])(p, ref + 0x2C, ref + 0x3C);
     it = getQuietValueFile();
     if (it) {
-        k1 = lbl_80562C8C;
-        k3 = lbl_80562C88;
-        k2 = lbl_80562C84;
         for (idx = 0; (item = ((void *(*)(void *, s32))(*(void ***)it)[3])(it, idx)) != 0; idx++) {
             rec = &obj->recs[obj->count++];
             poly = readNumberedIntPairs(item);
@@ -403,7 +408,7 @@ void buildBoostAreas(void *arg0) {
                 sharedNoopStub(&sp10);
                 a = &poly->p[best];
                 addVector2(&sp10, a, &poly->p[(best + 1) % poly->n]);
-                scaleVector2(&sp10, &sp10, lbl_80562C80);
+                scaleVector2(&sp10, &sp10, 0.5f);
                 sharedNoopStub(&sp18);
                 subtractVector2(&sp18, &sp8, &sp10);
                 normalizeVector2(&sp18);
@@ -412,12 +417,12 @@ void buildBoostAreas(void *arg0) {
                 addScaledVec2((f32 *)&sp20, (f32 *)&sp20, (f32 *)&sp18, -dotVec2((f32 *)&sp18, (f32 *)&sp20));
                 rec->quad = createBoostAreaQuad(4);
                 addVector2(&rec->quad->p[0], &sp10, &sp20);
-                addScaledVec2((f32 *)&rec->quad->p[1], (f32 *)&sp10, (f32 *)&sp20, lbl_80562C78);
-                addScaledVec2((f32 *)&rec->quad->p[2], (f32 *)&sp8, (f32 *)&sp20, lbl_80562C78);
+                addScaledVec2((f32 *)&rec->quad->p[1], (f32 *)&sp10, (f32 *)&sp20, -1.0f);
+                addScaledVec2((f32 *)&rec->quad->p[2], (f32 *)&sp8, (f32 *)&sp20, -1.0f);
                 addVector2(&rec->quad->p[3], &sp8, &sp20);
                 rec->quad->n = 4;
-                rec->nu = maxInt(2, (s32)((k2 + getVec2Distance(&rec->quad->p[0], &rec->quad->p[1])) / k3));
-                rec->nv = maxInt(2, (s32)((k2 + getVec2Distance(&rec->quad->p[1], &rec->quad->p[2])) / k3));
+                rec->nu = maxInt(2, (s32)((2.5f + getVec2Distance(&rec->quad->p[0], &rec->quad->p[1])) / 5.0f));
+                rec->nv = maxInt(2, (s32)((2.5f + getVec2Distance(&rec->quad->p[1], &rec->quad->p[2])) / 5.0f));
                 rec->cells = operatorNewArray(rec->nu * rec->nv * 0x18, ref + 0x4C);
                 for (i = 0; i < rec->nv; i++) {
                     temp = (f32)i / (f32)(rec->nv - 1);
@@ -426,7 +431,7 @@ void buildBoostAreas(void *arg0) {
                     copyWordPair(&sp28, &t1);
                     t2 = lerpVec2(&rec->quad->p[0], &rec->quad->p[3], v);
                     copyWordPair(&sp30, &t2);
-                    w1 = k1 - v;
+                    w1 = 1.0f - v;
                     for (j = 0; j < rec->nu; j++) {
                         w = (f32)j / (f32)(rec->nu - 1);
                         t3 = lerpVec2(&sp28, &sp30, w);
@@ -441,14 +446,14 @@ void buildBoostAreas(void *arg0) {
                     }
                 }
                 normalizeVector2(&sp20);
-                addScaledVec2((f32 *)&rec->quad->p[0], (f32 *)&rec->quad->p[0], (f32 *)&sp20, lbl_80562C8C);
-                addScaledVec2((f32 *)&rec->quad->p[0], (f32 *)&rec->quad->p[0], (f32 *)&sp18, lbl_80562C90);
-                addScaledVec2((f32 *)&rec->quad->p[1], (f32 *)&rec->quad->p[1], (f32 *)&sp20, lbl_80562C78);
-                addScaledVec2((f32 *)&rec->quad->p[1], (f32 *)&rec->quad->p[1], (f32 *)&sp18, lbl_80562C90);
-                addScaledVec2((f32 *)&rec->quad->p[2], (f32 *)&rec->quad->p[2], (f32 *)&sp20, lbl_80562C78);
-                addScaledVec2((f32 *)&rec->quad->p[2], (f32 *)&rec->quad->p[2], (f32 *)&sp18, lbl_80562C94);
-                addScaledVec2((f32 *)&rec->quad->p[3], (f32 *)&rec->quad->p[3], (f32 *)&sp20, lbl_80562C8C);
-                addScaledVec2((f32 *)&rec->quad->p[3], (f32 *)&rec->quad->p[3], (f32 *)&sp18, lbl_80562C94);
+                addScaledVec2((f32 *)&rec->quad->p[0], (f32 *)&rec->quad->p[0], (f32 *)&sp20, 1.0f);
+                addScaledVec2((f32 *)&rec->quad->p[0], (f32 *)&rec->quad->p[0], (f32 *)&sp18, -2.0f);
+                addScaledVec2((f32 *)&rec->quad->p[1], (f32 *)&rec->quad->p[1], (f32 *)&sp20, -1.0f);
+                addScaledVec2((f32 *)&rec->quad->p[1], (f32 *)&rec->quad->p[1], (f32 *)&sp18, -2.0f);
+                addScaledVec2((f32 *)&rec->quad->p[2], (f32 *)&rec->quad->p[2], (f32 *)&sp20, -1.0f);
+                addScaledVec2((f32 *)&rec->quad->p[2], (f32 *)&rec->quad->p[2], (f32 *)&sp18, 2.0f);
+                addScaledVec2((f32 *)&rec->quad->p[3], (f32 *)&rec->quad->p[3], (f32 *)&sp20, 1.0f);
+                addScaledVec2((f32 *)&rec->quad->p[3], (f32 *)&rec->quad->p[3], (f32 *)&sp18, 2.0f);
                 t4 = fn_80139C5C(rec->quad);
                 copyWordPair(&sp40, &t4);
                 expandVec2ToVec3(&rec->cx, &sp40);
@@ -460,11 +465,14 @@ void buildBoostAreas(void *arg0) {
             freeRingAllocBlockAlias(poly);
             if (ok == 0) {
                 s32 ri = *(volatile s32 *)&obj->count - 1;
-                if (ri >= 0 && ri < *(volatile s32 *)&obj->count) {
-                    s32 last = *(volatile s32 *)&obj->count - 1;
-                    if (ri != last)
-                        obj->recs[ri] = obj->recs[last];
-                    obj->count = *(volatile s32 *)&obj->count - 1;
+                if (ri >= 0) {
+                    s32 cnt = *(volatile s32 *)&obj->count;
+                    if (ri < cnt) {
+                        s32 last = cnt - 1;
+                        if (ri != last)
+                            obj->recs[ri] = obj->recs[last];
+                        obj->count = *(volatile s32 *)&obj->count - 1;
+                    }
                 }
             }
         }
