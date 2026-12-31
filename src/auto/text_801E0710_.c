@@ -286,7 +286,7 @@ extern void Abend_Log(const char *, ...);
 extern void *createBoostAreaQuad(int);
 extern void addScaledVec2(f32 *, f32 *, f32 *, f32);
 extern f32 dotVec2(f32 *, f32 *);
-extern float getVec2Distance();
+extern float getVec2Distance(const void *, const void *);
 extern int maxInt(int, int);
 extern f32 lbl_80562C8C;
 extern f32 lbl_80562C80, lbl_80562C84, lbl_80562C88, lbl_80562C90, lbl_80562C94;
