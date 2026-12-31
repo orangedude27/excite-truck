@@ -788,7 +788,7 @@ void RunSceneLoop(void) {
     f32 view[3][4];
     u32 vv;
     var16 = 0;
-    gRestartRequestFlags = var16;
+    ((u8 *)&gRestartRequestFlags)[0] = var16;
 
     p24 = gReplayStrings;
     ((u8 *)&gRestartRequestFlags)[1] = var16;
