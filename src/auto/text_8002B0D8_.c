@@ -21,13 +21,13 @@ static const double huge = 1.0e300;
 #define __LO(x) (*(1+(int*)&x))
 
 /* e_pow.c constants (see src/MSL/e_pow.c); unnamed in the game's .sdata2. */
-extern double lbl_802EE4D8[];
-extern double lbl_805607E8, lbl_805607F0, lbl_805607F8, lbl_80560800, lbl_80560808, lbl_80560810;
-extern double lbl_80560818, lbl_80560820, lbl_80560828, lbl_80560830, lbl_80560838, lbl_80560840;
-extern double lbl_80560848, lbl_80560850, lbl_80560858, lbl_80560860, lbl_80560868, lbl_80560870;
-extern double lbl_80560878, lbl_80560880, lbl_80560888, lbl_80560890, lbl_80560898, lbl_805608A0;
-extern double lbl_805608A8, lbl_805608B0, lbl_805608B8, lbl_805608C0, lbl_805608C8, lbl_805608D0;
-extern double lbl_805608D8, lbl_805608E0, lbl_805608E8;
+extern const double lbl_802EE4D8[];
+extern const double lbl_805607E8, lbl_805607F0, lbl_805607F8, lbl_80560800, lbl_80560808, lbl_80560810;
+extern const double lbl_80560818, lbl_80560820, lbl_80560828, lbl_80560830, lbl_80560838, lbl_80560840;
+extern const double lbl_80560848, lbl_80560850, lbl_80560858, lbl_80560860, lbl_80560868, lbl_80560870;
+extern const double lbl_80560878, lbl_80560880, lbl_80560888, lbl_80560890, lbl_80560898, lbl_805608A0;
+extern const double lbl_805608A8, lbl_805608B0, lbl_805608B8, lbl_805608C0, lbl_805608C8, lbl_805608D0;
+extern const double lbl_805608D8, lbl_805608E0, lbl_805608E8;
 extern int lbl_8055D680;
 extern double fdlibm_scalbn(int, double);
 #define pow_one      lbl_805607E8
@@ -640,7 +640,12 @@ double x;
 double __ieee754_pow(x, y)
 double x, y;
 {
-    double *pow_tbl = lbl_802EE4D8;
+    typedef struct {
+        double bp[2];
+        double dp_h[2];
+        double dp_l[2];
+    } pow_tbl_t;
+    pow_tbl_t *pow_tbl = (pow_tbl_t *)lbl_802EE4D8;
     double z, ax, z_h, z_l, p_h, p_l;
     double y1, t1, t2, r, s, t, u, v, w;
     int i, j, k, yisint, n;
@@ -694,12 +699,14 @@ double x, y;
     ax = __fabs(x);
     if (lx == 0) {
         if (ix == 0x7ff00000 || ix == 0 || ix == 0x3ff00000) {
-            if (hy < 0) z = pow_one / (z = ax);
+            z = ax; *(volatile double *)&z = z;
+            if (hy < 0) { z = pow_one / z; *(volatile double *)&z = z; }
             if (hx < 0) {
                 if (((ix - 0x3ff00000) | yisint) == 0) {
-                    z = (z - z) / (z - z);
-                } else if (yisint == 1)
-                    z = -z;
+                    z = (z - z) / (z - z); *(volatile double *)&z = z;
+                } else if (yisint == 1) {
+                    z = -z; *(volatile double *)&z = z;
+                }
             }
             return z;
         }
@@ -717,7 +724,7 @@ double x, y;
         }
         if (ix < 0x3fefffff) return (hy < 0) ? pow_inf : pow_zero;
         if (ix > 0x3ff00000) return (hy > 0) ? pow_inf : pow_zero;
-        t = x - pow_one;
+        t = x - pow_one; *(volatile double *)&t = t;
         w = (t * t) * (pow_half - t * (pow_third - pow_quarter * t));
         u = pow_ivln2_h * t;
         v = pow_ivln2_l * t - pow_ivln2 * w;
@@ -736,18 +743,19 @@ double x, y;
         else { k = 0; n += 1; ix -= 0x00100000; }
         __HI(ax) = ix;
 
-        u = ax - pow_bp(k);
-        v = pow_one / (ax + pow_bp(k));
+        u = ax - pow_tbl->bp[k];
+        v = pow_one / (ax + pow_tbl->bp[k]);
         ss = u * v;
         s_h = ss;
         __LO(s_h) = 0;
         t_h = pow_zero;
-        __HI(t_h) = (0x00080000 + (k << 18)) + (((ix >> 1) | 0x20000000));
-        t_l = ax - (t_h - pow_bp(k));
-        s_l = v * (t_l * (u - s_h * t_h) - s_h);
+        __HI(t_h) = ((ix >> 1) | 0x20000000) + 0x00080000 + (k << 18);
+        t_l = ax - (t_h - pow_tbl->bp[k]);
+        s_l = v * ((u - s_h * t_h) - s_h * t_l);
         s2 = ss * ss;
         r = s2 * s2 * (pow_L1 + s2 * (pow_L2 + s2 * (pow_L3 + s2 * (pow_L4 + s2 * (pow_L5 + pow_L6 * s2)))));
-        r = (s_l * (s_h + ss)) + r;
+        r += s_l * (s_h + ss);
+        t = (double)n; *(volatile double *)&t = t;
         s2 = s_h * s_h;
         t_h = pow_three + s2 + r;
         __LO(t_h) = 0;
@@ -758,11 +766,10 @@ double x, y;
         __LO(p_h) = 0;
         p_l = v - (p_h - u);
         z_h = pow_cp_h * p_h;
-        z_l = pow_cp_l * p_h + pow_cp * p_l + pow_dp_l(k);
-        t = (double)n;
-        t1 = (((z_h + z_l) + pow_dp_h(k)) + t);
+        z_l = pow_cp_l * p_h + pow_cp * p_l + pow_tbl->dp_l[k];
+        t1 = (((z_h + z_l) + pow_tbl->dp_h[k]) + t);
         __LO(t1) = 0;
-        t2 = z_l - (((t1 - t) - pow_dp_h(k)) - z_h);
+        t2 = z_l - (((t1 - t) - pow_tbl->dp_h[k]) - z_h);
     }
 
     s = pow_one;
@@ -771,7 +778,7 @@ double x, y;
     y1 = y;
     __LO(y1) = 0;
     p_l = (y - y1) * t1 + y * t2;
-    p_h = y1 * t1;
+    p_h = y1 * t1; *(volatile double *)&p_h = p_h;
     z = p_l + p_h;
     j = __HI(z);
     i = __LO(z);
@@ -798,7 +805,7 @@ double x, y;
         __HI(t) = (n & ~(0x000fffff >> k));
         n = ((n & 0x000fffff) | 0x00100000) >> (20 - k);
         if (j < 0) n = -n;
-        p_h -= t;
+        p_h -= t; *(volatile double *)&p_h = p_h;
     }
     t = p_l + p_h;
     __LO(t) = 0;
@@ -806,8 +813,9 @@ double x, y;
     v = pow_lg2 * (p_l - (t - p_h)) + pow_lg2_l * t;
     z = u + v;
     w = v - (z - u);
-    t = z * z;
+    t = z * z; *(volatile double *)&t = t;
     t1 = z - t * (pow_P1 + t * (pow_P2 + t * (pow_P3 + t * (pow_P4 + pow_P5 * t))));
+    *(volatile double *)&t1 = t1;
     r = (z * t1) / (t1 - pow_two) - (w + z * w);
     z = pow_one - (r - z);
     j = __HI(z);
