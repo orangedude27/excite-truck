@@ -1103,9 +1103,9 @@ char isSceneActive(void) {
 s32 consumeGameRestartRequest(void) {
     s32 restartRequested = 0;
 
-    if ((u8)gSceneActive == 0 && (u8)gRestartRequestFlags != 0)
+    if ((u8)gSceneActive == 0 && ((u8 *)&gRestartRequestFlags)[0] != 0)
         restartRequested = 1;
-    gRestartRequestFlags = 0;
+    ((u8 *)&gRestartRequestFlags)[0] = 0;
     return restartRequested;
 }
 
