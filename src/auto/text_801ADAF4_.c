@@ -307,103 +307,44 @@ extern "C" void updateVehicleNodeForces(VehicleNode *node, VehicleBody *veh) {
 }
 
 void *fn_801AE180(void) {
-    s32 temp_r12, temp_r3, temp_r8_2, temp_r9, var_r4, var_r5, var_r5_2, var_r8;
-    u32 temp_r11;
-    void **temp_r31;
-    void *temp_r3_2, *temp_r5;
-    u8 *temp_r3_3, *temp_r5_2, *temp_r7, *temp_r8, *var_r6;
+    struct NodePool {
+        struct NodeChunk {
+            struct NodeChunk *next;
+            s32 count;
+            VehicleNode elems[64];
+        } *head;
+        void *tag;
+    } *pool;
+    struct NodeChunk *chunk;
 
-    temp_r31 = sNodeListHead;
-    temp_r3_2 = *temp_r31;
-    if ((temp_r3_2 == 0) || (*(s32 *)((u8 *)temp_r3_2 + 4) == 0x40)) {
-        temp_r3_3 = (u8 *)operatorNew(0xA08, *(void **)((u8 *)temp_r31 + 4));
-        if (temp_r3_3 != 0) {
-            var_r6 = temp_r3_3 + 0x30;
-            temp_r5_2 = temp_r3_3 + 0xA08;
-            F(temp_r3_3, 0xC) = floatZeroPointZero; F(temp_r3_3, 0x10) = floatZeroPointZero;
-            F(temp_r3_3, 0x14) = floatZeroPointZero; F(temp_r3_3, 0x18) = lbl_8056254C;
-            F(temp_r3_3, 0x1C) = lbl_80562550; F(temp_r3_3, 0x20) = floatZeroPointZero;
-            F(temp_r3_3, 0x24) = floatZeroPointZero; F(temp_r3_3, 0x28) = floatZeroPointZero;
-            F(temp_r3_3, 0x2C) = floatZeroPointZero; *(s32 *)(temp_r3_3 + 8) = 0;
-            if (var_r6 < temp_r5_2) {
-                temp_r8 = temp_r3_3 + 0x30;
-                temp_r9 = temp_r5_2 - temp_r8;
-                temp_r11 = (temp_r9 + 0x27) / 40;
-                temp_r12 = temp_r11 + 1;
-                temp_r7 = temp_r3_3 + 0x8C8;
-                if (temp_r12 > 8) {
-                    var_r4 = 0; var_r5 = 0;
-                    if (temp_r7 <= temp_r5_2) {
-                        var_r8 = 1;
-                        if (!(temp_r9 & 0x80000000) && ((temp_r9 + 0x27) & 0x80000000)) var_r8 = 0;
-                        if (var_r8 != 0) var_r5 = 1;
-                    }
-                    if (var_r5 != 0) {
-                        temp_r8_2 = temp_r11 & 0x80000000;
-                        var_r5_2 = 1;
-                        if ((temp_r8_2 == 0) && (temp_r8_2 != (s32)(temp_r12 & 0x80000000))) var_r5_2 = 0;
-                        if (var_r5_2 != 0) var_r4 = 1;
-                    }
-                    if (var_r4 != 0) {
-                        for (; var_r6 < temp_r7; var_r6 += 0x140) {
-                            F(var_r6,4)=floatZeroPointZero; F(var_r6,8)=floatZeroPointZero; F(var_r6,0xC)=floatZeroPointZero;
-                            F(var_r6,0x10)=lbl_8056254C; F(var_r6,0x14)=lbl_80562550; F(var_r6,0x18)=floatZeroPointZero;
-                            F(var_r6,0x1C)=floatZeroPointZero; F(var_r6,0x20)=floatZeroPointZero; F(var_r6,0x24)=floatZeroPointZero;
-                            *(s32 *)(var_r6+0)=0;
-                            F(var_r6,0x2C)=floatZeroPointZero; F(var_r6,0x30)=floatZeroPointZero; F(var_r6,0x34)=floatZeroPointZero;
-                            F(var_r6,0x38)=lbl_8056254C; F(var_r6,0x3C)=lbl_80562550; F(var_r6,0x40)=floatZeroPointZero;
-                            F(var_r6,0x44)=floatZeroPointZero; F(var_r6,0x48)=floatZeroPointZero; F(var_r6,0x4C)=floatZeroPointZero;
-                            *(s32 *)(var_r6+0x28)=0;
-                            F(var_r6,0x54)=floatZeroPointZero; F(var_r6,0x58)=floatZeroPointZero; F(var_r6,0x5C)=floatZeroPointZero;
-                            F(var_r6,0x60)=lbl_8056254C; F(var_r6,0x64)=lbl_80562550; F(var_r6,0x68)=floatZeroPointZero;
-                            F(var_r6,0x6C)=floatZeroPointZero; F(var_r6,0x70)=floatZeroPointZero; F(var_r6,0x74)=floatZeroPointZero;
-                            *(s32 *)(var_r6+0x50)=0;
-                            F(var_r6,0x7C)=floatZeroPointZero; F(var_r6,0x80)=floatZeroPointZero; F(var_r6,0x84)=floatZeroPointZero;
-                            F(var_r6,0x88)=lbl_8056254C; F(var_r6,0x8C)=lbl_80562550; F(var_r6,0x90)=floatZeroPointZero;
-                            F(var_r6,0x94)=floatZeroPointZero; F(var_r6,0x98)=floatZeroPointZero; F(var_r6,0x9C)=floatZeroPointZero;
-                            *(s32 *)(var_r6+0x78)=0;
-                            F(var_r6,0xA4)=floatZeroPointZero; F(var_r6,0xA8)=floatZeroPointZero; F(var_r6,0xAC)=floatZeroPointZero;
-                            F(var_r6,0xB0)=lbl_8056254C; F(var_r6,0xB4)=lbl_80562550; F(var_r6,0xB8)=floatZeroPointZero;
-                            F(var_r6,0xBC)=floatZeroPointZero; F(var_r6,0xC0)=floatZeroPointZero; F(var_r6,0xC4)=floatZeroPointZero;
-                            *(s32 *)(var_r6+0xA0)=0;
-                            F(var_r6,0xCC)=floatZeroPointZero; F(var_r6,0xD0)=floatZeroPointZero; F(var_r6,0xD4)=floatZeroPointZero;
-                            F(var_r6,0xD8)=lbl_8056254C; F(var_r6,0xDC)=lbl_80562550; F(var_r6,0xE0)=floatZeroPointZero;
-                            F(var_r6,0xE4)=floatZeroPointZero; F(var_r6,0xE8)=floatZeroPointZero; F(var_r6,0xEC)=floatZeroPointZero;
-                            *(s32 *)(var_r6+0xC8)=0;
-                            F(var_r6,0xF4)=floatZeroPointZero; F(var_r6,0xF8)=floatZeroPointZero; F(var_r6,0xFC)=floatZeroPointZero;
-                            F(var_r6,0x100)=lbl_8056254C; F(var_r6,0x104)=lbl_80562550; F(var_r6,0x108)=floatZeroPointZero;
-                            F(var_r6,0x10C)=floatZeroPointZero; F(var_r6,0x110)=floatZeroPointZero; F(var_r6,0x114)=floatZeroPointZero;
-                            *(s32 *)(var_r6+0xF0)=0;
-                            F(var_r6,0x11C)=floatZeroPointZero; F(var_r6,0x120)=floatZeroPointZero; F(var_r6,0x124)=floatZeroPointZero;
-                            F(var_r6,0x128)=lbl_8056254C; F(var_r6,0x12C)=lbl_80562550; F(var_r6,0x130)=floatZeroPointZero;
-                            F(var_r6,0x134)=floatZeroPointZero; F(var_r6,0x138)=floatZeroPointZero; F(var_r6,0x13C)=floatZeroPointZero;
-                            *(s32 *)(var_r6+0x118)=0;
-                        }
-                    }
-                }
-                {
-                    u32 n = ((u32)(temp_r5_2 - var_r6) + 0x27) / 0x28;
-#pragma ctrloop on
-                    do {
-                        F(var_r6,4)=floatZeroPointZero; F(var_r6,8)=floatZeroPointZero; F(var_r6,0xC)=floatZeroPointZero;
-                        F(var_r6,0x10)=lbl_8056254C; F(var_r6,0x14)=lbl_80562550; F(var_r6,0x18)=floatZeroPointZero;
-                        F(var_r6,0x1C)=floatZeroPointZero; F(var_r6,0x20)=floatZeroPointZero; F(var_r6,0x24)=floatZeroPointZero;
-                        *(s32 *)(var_r6+0)=0;
-                        var_r6 += 0x28;
-                    } while (--n != 0);
-#pragma ctrloop reset
-                }
-            }
-            *(s32 *)(temp_r3_3+4) = 0;
-            *(void **)temp_r3_3 = 0;
+    pool = (struct NodePool *)sNodeListHead;
+    if (pool->head == 0 || pool->head->count == 64) {
+        chunk = (struct NodeChunk *)operatorNew(sizeof(struct NodeChunk), pool->tag);
+        if (chunk != 0) {
+            VehicleNode *p = chunk->elems;
+            do {
+                f32 *temp;
+                temp = p->pos;
+                temp[0] = floatZeroPointZero;
+                p->pos[1] = floatZeroPointZero;
+                p->pos[2] = floatZeroPointZero;
+                p->forceScale = lbl_8056254C;
+                p->limitScale = lbl_80562550;
+                p->spin = floatZeroPointZero;
+                p->acc[0] = floatZeroPointZero;
+                p->acc[1] = floatZeroPointZero;
+                p->acc[2] = floatZeroPointZero;
+                p->next = 0;
+                p++;
+            } while (p < chunk->elems + 64);
+            chunk->count = 0;
+            chunk->next = 0;
         }
-        *(void **)temp_r3_3 = *temp_r31;
-        *temp_r31 = temp_r3_3;
+        chunk->next = pool->head;
+        pool->head = chunk;
     }
-    temp_r5 = *temp_r31;
-    temp_r3 = *(s32 *)((u8 *)temp_r5 + 4);
-    *(s32 *)((u8 *)temp_r5 + 4) = temp_r3 + 1;
-    return (u8 *)temp_r5 + temp_r3 * 0x28 + 8;
+    chunk = pool->head;
+    return &chunk->elems[chunk->count++];
 }
  #pragma scheduling on
 void fn_801AE4C4(void) {
@@ -411,8 +352,8 @@ void fn_801AE4C4(void) {
     if (result != NULL) {
         *(s32 *)result = 0;
         *(void **)((u8 *)result + 4) = &lbl_8055A8B8;
-        sNodeListHead = result;
     }
+    sNodeListHead = result;
 }
 
 #pragma scheduling off
