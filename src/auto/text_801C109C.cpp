@@ -183,7 +183,7 @@ extern "C" float lbl_80562904, lbl_8056290C, lbl_80562918, lbl_8056291C, lbl_805
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
-#pragma scheduling invalid_target
+#pragma scheduling 603
 void solveParticleConstraints(int arg0)
 {
   char *base = (char *) arg0;
@@ -814,7 +814,7 @@ loop:
         float cx = arg2[0];
         float cz = arg2[2];
         float temp;
-        temp = *(float *)(sourceData + offset);
+        temp = *(float *)(offset + sourceData);
         delta[0] = temp - cx;
         delta[1] = *(float *)(sourceData + offset + 4) - cy;
         delta[2] = *(float *)(sourceData + offset + 8) - cz;
@@ -832,7 +832,7 @@ loop:
         char *dst = dstBase + offset;
         char *src = srcBase + offset;
         float sourceOutX = *(float *)(srcBase + offset);
-        *(float *)(dstBase + offset) = sourceOutX + xs;
+        *(float *)(offset + dstBase) = sourceOutX + xs;
         offset += 0xC;
         *(float *)(dst + 4) = *(float *)(src + 4) + cross[1] * scale;
         *(float *)(dst + 8) = *(float *)(src + 8) + cross[2] * scale;
