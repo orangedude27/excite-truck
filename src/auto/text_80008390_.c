@@ -1083,7 +1083,7 @@ skip16:
     }
     gSceneActive = 0;
     setReplayModeEnabled(1);
-    gRestartRequestFlags = var16 == 1;
+    ((u8 *)&gRestartRequestFlags)[0] = var16 == 1;
     ((u8 *)&gRestartRequestFlags)[1] = var16 == 2;
 }
 /* Main-loop entry thunk: tail-calls the scene loop, which initializes the subsystems, runs the per-frame update/dispatch cycle and tears down on exit. */ void enterSceneLoop(void) {
