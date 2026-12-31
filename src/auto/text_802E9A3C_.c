@@ -310,6 +310,8 @@ extern char gSdCardPresent, lbl_8055D2A4;
     *dest = 0;
 }
 
+#pragma processor 750
+#pragma use_lmw_stmw off
 void mp3BgCallback(void) {
     extern int OSTryLockMutex(void *);
     extern void OSUnlockMutex(void *);
@@ -352,8 +354,8 @@ void mp3BgCallback(void) {
         }
         if (changed != 0) {
             int count;
-            int i;
             SongEntry *entry;
+            int i;
             count = lbl_8056007C;
             *(int *)&gMusicDashSongCount = count;
             for (i = 0; i < lbl_8056007C; i++) {
@@ -364,35 +366,34 @@ void mp3BgCallback(void) {
                 dst->safeName = src->safeName;
             }
             ((long (*)(char *, ...))Abend_Log)(strings + 0x1CC);
-            for (i = 0, entry = (SongEntry *)gScannedSongTable; i < *(int *)&gMusicDashSongCount; entry++, i++)
+            for (entry = (SongEntry *)gScannedSongTable, i = 0; i < *(int *)&gMusicDashSongCount; entry++, i++)
                 ((long (*)(char *, ...))Abend_Log)(strings + 0x1DC, i, entry->safeName.bytes);
         }
         OSUnlockMutex(&gSongTableMutex);
     }
 
-    if ((unsigned char)gSoundStartPending != 0 || gMusicSampleRate != gAppliedSampleRate) {
-        if (lbl_805600BC >= 0x23FE0 || (unsigned char)gSoundStartPending == 0) {
-            int *songId = (int *)&pcmReadPos;
+    if (*(volatile unsigned char *)&gSoundStartPending != 0 || gMusicSampleRate != gAppliedSampleRate) {
+        if (lbl_805600BC >= 0x23FE0 || *(volatile unsigned char *)&gSoundStartPending == 0) {
             int song;
             int i;
-            ((long (*)(char *, ...))Abend_Log)(strings + 0x1E8, pcmWritePos, songId[0], songId[1]);
-            if (songId[0] != songId[1])
+            ((long (*)(char *, ...))Abend_Log)(strings + 0x1E8, pcmWritePos, (&pcmReadPos)[0], (&pcmReadPos)[1]);
+            if ((&pcmReadPos)[0] != (&pcmReadPos)[1])
                 ((long (*)(char *, ...))Abend_Log)(strings + 0x208);
-            song = songId[0];
+            song = (&pcmReadPos)[0];
             for (i = 0; i < 2; i++) {
                 spuChannelStop((&spuChannelSlots)[i]);
-                songId[i] = song;
+                (&pcmReadPos)[i] = song;
                 lbl_805600D2 = 1;
             }
             gSoundStartPending = 0;
             {
-                float scale = lbl_805651B8;
-                for (i = 0; i < 2; i++)
-                    spuSetVoiceRate((&spuChannelSlots)[i], (float)gMusicSampleRate / scale);
+                int j;
+                for (j = 0; j < 2; j++)
+                    spuSetVoiceRate((&spuChannelSlots)[j], (float)gMusicSampleRate / 44100.0f);
             }
+            gAppliedSampleRate = gMusicSampleRate;
         }
     }
-    gAppliedSampleRate = gMusicSampleRate;
 
     {
         float f;
@@ -402,7 +403,15 @@ void mp3BgCallback(void) {
             float t = (lbl_805651BC * (float)delta - lbl_805651C4) / lbl_805651C8;
             float temp;
             f = lbl_805651C0;
-            f = f >= t ? t : f;
+            {
+                float chosen;
+                if (f < t) {
+                    chosen = f;
+                } else {
+                    chosen = t;
+                }
+                f = chosen;
+            }
             f = f > lbl_805651C4 ? f : lbl_805651C4;
             temp = lbl_805651C0 + f * lbl_805651CC;
             f = temp;
@@ -421,8 +430,6 @@ void mp3BgCallback(void) {
         }
     }
 }
-
-#pragma use_lmw_stmw off
 // Scans a directory (and up to maxDepth-1 levels below it) for .mp3 files,
 // appending each one to the song table lbl_80508818 -- 100 entries of 0x610:
 // the directory it was found in (0x200), its file name (0x208) and that name
@@ -1229,7 +1236,7 @@ void shutdownMp3Music(void) {
 
 /* Get the number of music tracks found by the last music dash (gMusicDashSongCount). */
 void* getTrackMusicSongCount(void) {
-    return gMusicDashSongCount;
+    return (void *)gMusicDashSongCount;
 }
 
 /* Returns the music-file path stored at +0x408 of scanned music entry
