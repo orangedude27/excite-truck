@@ -110,7 +110,7 @@ extern void initPadStates(void);
 extern void endFrameFlush(void);
 extern void stopReplayPlayback(void);
 extern void setCameraWantedSubjectForPlayer(void *, s32);
-extern char gRestartRequestFlags;
+extern u8 gRestartRequestFlags[2];
 extern char gSceneActive;
 extern char lbl_8055D36C;
 extern char lbl_805589B0;
