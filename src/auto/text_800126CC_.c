@@ -310,6 +310,10 @@ extern char strColonSpaceFormat[4];
 extern char strEveFieldRounds[4];
 extern char strEveFieldDate[4];
 extern char strEveFieldTime[4];
+extern void *memset(void *, int, unsigned int);
+extern char *strncpy(char *, const char *, unsigned int);
+extern int stricmp(const char *, const char *);
+extern void fillEveRecord(void *, int, void *, void *);
 #define H2(o, k) ((int (*)(void *, char *))*(void **)((char *)*(void **)(o) + 0xC))((o), (k))
 #define H3(o, k, v) ((int (*)(void *, char *, int))*(void **)((char *)*(void **)(o) + 0xC))((o), (k), (v))
 void fillEveRecord(void *arg0, int arg1, void *arg2, void *arg3)
