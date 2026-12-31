@@ -110,7 +110,7 @@ extern void initPadStates(void);
 extern void endFrameFlush(void);
 extern void stopReplayPlayback(void);
 extern void setCameraWantedSubjectForPlayer(void *, s32);
-extern u8 gRestartRequestFlags[2];
+extern char gRestartRequestFlags[2];
 extern char gSceneActive;
 extern char lbl_8055D36C;
 extern char lbl_805589B0;
@@ -769,45 +769,39 @@ void updateDebugReplay(void)
 #pragma processor 750
 #pragma use_lmw_stmw off
 void RunSceneLoop(void) {
-    register void *p14;
-    register s32 var15;
-    register s32 var16;
-    register s32 var17;
-    register s32 var18;
-    register s32 var19;
-    register s32 var20;
-    register s32 var21;
-    register s32 var22;
-    register u32 var23;
-    register char *p24;
-    register s32 var25;
-    register s32 var26;
-    register s32 *p27;
-    register char *p28;
-    register s32 flag31;
+    s32 flag31;
+    char *p24;
+    u32 var23;
+    s32 var22;
+    s32 var21;
+    s32 var20;
+    s32 var19;
+    s32 var18;
+    s32 var17;
+    s32 var16;
+    s32 var15;
+    void *p14;
     f32 view[3][4];
     u32 vv;
-    var16 = 0;
-    ((u8 *)&gRestartRequestFlags)[0] = var16;
 
+    gRestartRequestFlags[0] = 0;
     p24 = gReplayStrings;
-    ((u8 *)&gRestartRequestFlags)[1] = var16;
+    gRestartRequestFlags[1] = 0;
     setReplayModeEnabled(0);
     getPlayerEntryCount();
     __AXGetStackHead_80137CFC(0);
     setActiveController();
     p14 = getPlayerConfigLong(0);
     gReplayOverlay = createSaveObject(p24 + 0x258);
-    var15 = 1;
-    gSceneActive = var15;
-    lbl_8055D36C = var16;
-    lbl_805589B0 = var15;
+    gSceneActive = 1;
+    lbl_8055D36C = 0;
+    lbl_805589B0 = 1;
     gReplayClock[0] = KERNEL_GetTimeMs();
-    gReplayClock[1] = var16;
+    gReplayClock[1] = 0;
     *(s32 *)(gOverlayFadeTimer + 4) = -0x258;
-    *(s32 *)(gOverlayFadeTimer + 8) = var16;
-    gOverlayFadeTimer[0] = var15;
-    g_soundTestVariant = var16;
+    *(s32 *)(gOverlayFadeTimer + 8) = 0;
+    gOverlayFadeTimer[0] = 1;
+    g_soundTestVariant = 0;
     setGameFlowState(1);
     startCutsceneReplayPlayback();
     restartPhysicsFade();
@@ -818,19 +812,13 @@ void RunSceneLoop(void) {
     var19 = KERNEL_GetTimeMs() - 0x7D0;
     var18 = getActiveCameraMode();
     var17 = 0;
-    g_soundTestInputMode = var17;
+    g_soundTestInputMode = 0;
     var16 = 0;
-    if (canAccessStatsThunk() != 0)
-        goto skip16;
-    var16 = 1;
-skip16:
+    if (canAccessStatsThunk() == 0)
+        var16 = 1;
     resetHudState();
     setPlayerSlotState(0, 0);
     KERNEL_GetTimeMs();
-    p28 = gOverlayFadeTimer;
-    var25 = 1;
-    var26 = 0;
-    p27 = gReplayClock;
     while (var22 == 0 || var21 < 0x3C) {
         buildSoundTestCommandIds();
         if (var22 != 0)
@@ -853,10 +841,10 @@ skip16:
             sPrevHomeMenuActive = vv;
             if (vv != 0) {
                 if (isPhysicsReady() == 0) {
-                    sSoundResumePending = var25;
+                    sSoundResumePending = 1;
                     __AXDSPInitCallback_801769E0();
                 } else {
-                    sSoundResumePending = var26;
+                    sSoundResumePending = 0;
                 }
             } else if (sSoundResumePending != 0) {
                 Sound_start();
@@ -877,14 +865,14 @@ skip16:
                 updateDebugReplay();
             if (var22 == 0 && g_soundTestInputMode != 0) {
                 if ((unsigned short)var15 != 0) {
-                    s32 cur = p27[1];
-                    if (cur - *(s32 *)(p28 + 8) >= 0xBB8) {
-                        if (cur - *(s32 *)(p28 + 4) >= 0x258)
-                            *(s32 *)(p28 + 4) = cur;
+                    s32 cur = gReplayClock[1];
+                    if (cur - *(s32 *)(gOverlayFadeTimer + 8) >= 0xBB8) {
+                        if (cur - *(s32 *)(gOverlayFadeTimer + 4) >= 0x258)
+                            *(s32 *)(gOverlayFadeTimer + 4) = cur;
                         else
-                            *(s32 *)(p28 + 4) = 2 * cur - *(s32 *)(p28 + 4) - 0x258;
+                            *(s32 *)(gOverlayFadeTimer + 4) = 2 * cur - *(s32 *)(gOverlayFadeTimer + 4) - 0x258;
                     }
-                    *(s32 *)(p28 + 8) = cur;
+                    *(s32 *)(gOverlayFadeTimer + 8) = cur;
                 }
                 switch ((unsigned short)var15) {
                 case 0x126:
@@ -898,11 +886,11 @@ skip16:
                     updateUiAnimationClock(1);
                     break;
                 case 0x1B:
-                    g_soundTestInputMode = var26;
+                    g_soundTestInputMode = 0;
                     break;
                 case 0xD:
                     if (var16 == 2)
-                        g_soundTestInputMode = var26;
+                        g_soundTestInputMode = 0;
                     else {
                         startDspIfIdle();
                         var22 = 1;
@@ -913,35 +901,33 @@ skip16:
                 }
                 goto after_first;
             }
-            if (getOverlayFadeValue() != 0) {
+            if (getOverlayFadeValue() != 0)
                 var15 = 0;
-                var15 = SoundTest_keyToCommand((unsigned short)var15);
-                if (var15 != 0 && isSoundTestModeCommand(var15) == 0) {
-                    s32 cur = p27[1];
-                    if (cur - *(s32 *)(p28 + 8) >= 0xBB8) {
-                        if (cur - *(s32 *)(p28 + 4) >= 0x258)
-                            *(s32 *)(p28 + 4) = cur;
-                        else
-                            *(s32 *)(p28 + 4) = 2 * cur - *(s32 *)(p28 + 4) - 0x258;
-                    }
-                    *(s32 *)(p28 + 8) = cur;
-                    {
-                        s32 valid = 0;
-                        if (cur - *(s32 *)(p28 + 8) < 0xBB8 && cur - *(s32 *)(p28 + 4) >= 0x258)
-                            valid = 1;
-                        if (!valid)
-                            var15 = 0;
-                    }
+            var15 = SoundTest_keyToCommand((unsigned short)var15);
+            if (var15 != 0 && isSoundTestModeCommand(var15) == 0) {
+                s32 cur = gReplayClock[1];
+                if (cur - *(s32 *)(gOverlayFadeTimer + 8) >= 0xBB8) {
+                    if (cur - *(s32 *)(gOverlayFadeTimer + 4) >= 0x258)
+                        *(s32 *)(gOverlayFadeTimer + 4) = cur;
+                    else
+                        *(s32 *)(gOverlayFadeTimer + 4) = 2 * cur - *(s32 *)(gOverlayFadeTimer + 4) - 0x258;
+                }
+                *(s32 *)(gOverlayFadeTimer + 8) = cur;
+                {
+                    s32 valid = 0;
+                    if (cur - *(s32 *)(gOverlayFadeTimer + 8) < 0xBB8 && cur - *(s32 *)(gOverlayFadeTimer + 4) >= 0x258)
+                        valid = 1;
+                    if (!valid)
+                        var15 = 0;
                 }
             }
             if (var17 != 0 && (u32)(var15 - 2) <= 3)
                 var15 = 0;
-            if (var15 == 0x12)
-                {
-                    var15 = 0x10;
-                    if (g_soundTestVariant == 0)
-                        var15 = 0x11;
-                }
+            if (var15 == 0x12) {
+                var15 = 0x10;
+                if (g_soundTestVariant == 0)
+                    var15 = 0x11;
+            }
             if (isSoundTestCommand(var15) == 0)
                 var15 = 0;
             flag31 = var15 != 0;
@@ -982,10 +968,10 @@ skip16:
                         selectNextFreeCarSlot(0);
                     break;
                 case 9:
-                    g_soundTestInputMode = var25;
+                    g_soundTestInputMode = 1;
                     break;
                 case 10:
-                    lbl_8055D36C = var26;
+                    lbl_8055D36C = 0;
                     var19 = KERNEL_GetTimeMs();
                     __AXDSPInitCallback_801769E0();
                     restartPhysicsFade();
@@ -1002,10 +988,10 @@ skip16:
                     lbl_805589B0 = (u8)lbl_805589B0 == 0;
                     break;
                 case 13:
-                    g_soundTestVariant = var26;
+                    g_soundTestVariant = 0;
                     break;
                 case 14:
-                    g_soundTestVariant = var25;
+                    g_soundTestVariant = 1;
                     break;
                 case 15:
                 case 16:
@@ -1048,13 +1034,13 @@ skip16:
         DrawList_drawLetterboxBars(0);
         flag31 = KERNEL_GetTimeMs();
         if (HomeMenu_isActive() == 0) {
-            p27[1] += flag31 - gReplayClock[0];
+            gReplayClock[1] += flag31 - gReplayClock[0];
         }
         {
-            s32 cur = p27[1];
+            s32 cur = gReplayClock[1];
             gReplayClock[0] = flag31;
-            if (cur - *(s32 *)(p28 + 4) >= 0x258 && cur - *(s32 *)(p28 + 8) > 0xBB8 && cur - *(s32 *)(p28 + 8) < 0xE10)
-                *(s32 *)(p28 + 4) = cur;
+            if (cur - *(s32 *)(gOverlayFadeTimer + 4) >= 0x258 && cur - *(s32 *)(gOverlayFadeTimer + 8) > 0xBB8 && cur - *(s32 *)(gOverlayFadeTimer + 8) < 0xE10)
+                *(s32 *)(gOverlayFadeTimer + 4) = cur;
         }
         if (isCscriptMoviePlayingBack() == 0) {
             if (g_soundTestInputMode != 0)
@@ -1083,8 +1069,8 @@ skip16:
     }
     gSceneActive = 0;
     setReplayModeEnabled(1);
-    ((u8 *)&gRestartRequestFlags)[0] = var16 == 1;
-    ((u8 *)&gRestartRequestFlags)[1] = var16 == 2;
+    gRestartRequestFlags[0] = var16 == 1;
+    gRestartRequestFlags[1] = var16 == 2;
 }
 /* Main-loop entry thunk: tail-calls the scene loop, which initializes the subsystems, runs the per-frame update/dispatch cycle and tears down on exit. */ void enterSceneLoop(void) {
 /* Main-loop entry thunk: tail-call the scene loop, which initializes the
