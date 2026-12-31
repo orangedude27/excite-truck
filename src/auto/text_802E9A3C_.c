@@ -14,7 +14,7 @@ extern int spuSetVoiceVolume(int, float);
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern char lbl_805600C8;
-extern void *gMusicDashSongCount;
+extern int gMusicDashSongCount;
 extern int waitForMp3ThreadExit(void);
 long gMp3Stream[16] = {0};
 static char sMp3TrackTitle[0x60] = {0};
