@@ -3039,6 +3039,8 @@ extern "C" void fn_80141574(char *arg0) {
                             *(f32 *)(e + 0x84) = f30;
                         if (*(u8 *)(*(u8 **)(e + 0x104) + 0x1E) != 0) {
                             switch (fn_8013CBC0(e, i)) {
+case 0: break;
+
                             case 1:
                                 *(void **)(e + 0x104) = nextArrayItemWrapped(self, *(void **)(e + 0x104));
                                 break;
@@ -3058,6 +3060,8 @@ extern "C" void fn_80141574(char *arg0) {
                             }
                         } else {
                             switch (fn_8013CBC0(e, i)) {
+case 0: break;
+
                             case 1: {
                                 updateCarEntryState(e);
                                 *(f32 *)(e + 0x108) = floatMax(floatMin(*(f32 *)(e + 0x108), lbl_805614FC), *(f32 *)(e + 0x108) - *(f32 *)(cfg + 0x34));
@@ -3085,9 +3089,7 @@ extern "C" void fn_80141574(char *arg0) {
                                 recordCarEntryCheckpoint(e);
                                 fn_801421D8(self, e);
                                 if (*(s32 *)(e + 0xE8) == *(s32 *)(cfg + 4)) {
-                                    s32 base = *(s32 *)(getCurrentZoneEntry(self) + 4);
-                                    void *cur = *(void **)(e + 0x104);
-                                    s32 n = (s32)((u8 *)cur - (u8 *)base) / 36;
+                                    s32 n = (s32)((u8 *)*(void **)(e + 0x104) - *(u8 **)(getCurrentZoneEntry(self) + 4)) / 36;
                                     flag = advanceToNextZone(self) == 0;
                                     if (*(s32 *)(e + 0x100) == *(s32 *)(cfg + 4)) {
                                         s32 fc = *(s32 *)(e + 0xFC);
@@ -3097,8 +3099,8 @@ extern "C" void fn_80141574(char *arg0) {
                                     ((void (*)(void *, void *))getZoneState28Copy)(e + 0x64, e + 0x48);
                                     invalidateWidget((void *)*(s32 *)(self + 0x278));
                                     resetZoneEntryCounters(e);
-                                    void *np = (void *)((u8 *)base + n * 0x24);
-                                    *(void **)(e + 0x104) = nextArrayItemWrapped(self, np);
+                                    *(void **)(e + 0x104) = (void *)(*(u8 **)(getCurrentZoneEntry(self) + 4) + n * 0x24);
+                                    *(void **)(e + 0x104) = nextArrayItemWrapped(self, *(void **)(e + 0x104));
                                 } else {
                                     *(void **)(e + 0x104) = nextArrayItemWrapped(self, *(void **)(e + 0x104));
                                     invalidateWidget((void *)*(s32 *)(self + 0x270));
@@ -3116,22 +3118,18 @@ extern "C" void fn_80141574(char *arg0) {
                             }
                             }
                         }
-                        getRegisteredObject(i);
-                        f32 vf = isSpinning(e) != 0 ? lbl_80561498 : kZeroScalar;
+                        f32 vf = isSpinning((u8 *)getRegisteredObject(i)) != 0 ? lbl_80561498 : kZeroScalar;
                         *(f32 *)(e + 0x108) = floatMax(vf, *(f32 *)(e + 0x108) - f29);
                         if (suddenDeathAdjustLevel(e, lbl_80561590) == 0 && ((s32 (*)(void *))isSoundObjectPlaying)((void *)*(s32 *)(self + 0x27C)) == 0)
                             invalidateWidget((void *)*(s32 *)(self + 0x27C));
                         if (lbl_8055E1BC == 0 && isNearlyZero(*(f32 *)(e + 0x108)) != 0)
                             *(f32 *)(e + 0x94) = f31;
-                        u32 rr = (u32)ringBufPeek((RingBuf8013D2C4 *)(self + 0xC0), 0);
-                        if (rr != 0) {
-                            while (rr != 0) {
-                                if (hasElapsedAtLeastOneSecond((f32 *)rr, f30) != 0) {
-                                    f32 add = *(f32 *)((u8 *)rr + 4);
-                                    *(f32 *)(self + 0x94) = *(f32 *)(self + 0x94) + add;
-                                    ringBufPop((RingBuf8013D2C4 *)(self + 0xC0));
-                                }
-                                rr = (u32)ringBufPeek((RingBuf8013D2C4 *)(self + 0xC0), 0);
+                        if (ringBufPeek((RingBuf8013D2C4 *)(self + 0xC0), 0) != 0) {
+                            while (ringBufPeek((RingBuf8013D2C4 *)(self + 0xC0), 0) != 0 &&
+                                   hasElapsedAtLeastOneSecond((f32 *)ringBufPeek((RingBuf8013D2C4 *)(self + 0xC0), 0), f30) != 0) {
+                                f32 add = *(f32 *)((u8 *)ringBufPeek((RingBuf8013D2C4 *)(self + 0xC0), 0) + 4);
+                                *(f32 *)(self + 0x94) = *(f32 *)(self + 0x94) + add;
+                                ringBufPop((RingBuf8013D2C4 *)(self + 0xC0));
                             }
                             if (*(f32 *)(self + 0x94) > f31)
                                 startTimer(self + 0x8C);
@@ -3149,11 +3147,9 @@ extern "C" void fn_80141574(char *arg0) {
                             setChallengeCompleteTexts((char *)(self + 0x134));
                         *(s32 *)(e + 0x11C) = 1;
                         *(f32 *)(e + 0x120) = f30;
-                        s32 v = (s32)floorFloat(*(f32 *)(e + 0x108));
-                        *(s32 *)(e + 0x114) = v;
-                        s32 tot = *(s32 *)(e + 0x10C) + v;
-                        *(s32 *)(e + 0x10C) = tot;
-                        pushAwardIfEnabled(i, tot, getGradeRank(tot));
+                        *(s32 *)(e + 0x114) = (s32)floorFloat(*(f32 *)(e + 0x108));
+                        *(s32 *)(e + 0x10C) += *(s32 *)(e + 0x114);
+                        pushAwardIfEnabled(i, *(s32 *)(e + 0x10C), getGradeRank(*(s32 *)(e + 0x10C)));
                         pushAwardsRaceTimeIfEnabled(i, 1, *(f32 *)(e + 0x108));
                         if (*(u8 *)(e + 0x118) != 0)
                             updateRecordTotalScore(self, i);
@@ -3165,10 +3161,11 @@ extern "C" void fn_80141574(char *arg0) {
     } else {
         f32 f0 = *(f32 *)(self + 0x250) - lbl_8056158C;
         f32 v = kZeroScalar;
-        v = v < f0 ? f0 : v;
+        v = v > f0 ? v : f0;
         *(f32 *)(self + 0x250) = v;
-        if ((f32)__fabs((f64)v) <= s_floatEpsilon[0]) {
-            updateResultsOverlayRow(self + 0x134, (void *)(*(u8 **)(self + 0xB8) + getVehicleSlotIndex(0) * 0x12C));
+        if ((f32)__fabs((f64)(*(f32 *)(self + 0x250))) <= s_floatEpsilon[0]) {
+            s32 slot = getVehicleSlotIndex(0);
+            updateResultsOverlayRow(self + 0x134, (void *)(*(u8 **)(self + 0xB8) + slot * 0x12C));
         }
     }
 }
@@ -3492,7 +3489,9 @@ extern "C" void fn_801421D8(void *arg0, void *arg1) {
     s32 m, n2;
     u8 *row;
     register s32 n;
-    *(f32 *)(b + 0xB4) = getGameElapsedSeconds(b + 0xB0);
+    f32 *temp;
+    temp = (f32 *)(b + 0xB4);
+    *temp = getGameElapsedSeconds(b + 0xB0);
     f32 time = getCurrentGameTime() - *(f32 *)(b + 0x84);
     time -= *(f32 *)(lbl_8042FB3C + 0x24);
     f32 one = kZeroScalar;
