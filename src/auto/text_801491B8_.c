@@ -1931,10 +1931,12 @@ extern "C" void fn_8014D918(void *arg0, s32 arg1, s32 arg2) {
     Rec *b, *a;
     void *obj;
     char storage[0x64];
-    f32 t, time, rate, x;
+    f32 t, time, rate;
     Rec v;
     char *strs = (char *)hiScoreTargetStrings;
-    obj = *(void **)((u8 *)arg0 + 0x68);
+    void *temp;
+    temp = *(void **)((u8 *)arg0 + 0x68);
+    obj = temp;
     t = lbl_80561648;
     {
         f32 d = *(f32 *)((u8 *)obj + 0x8DC) - *(f32 *)((u8 *)obj + 0x8D4);
@@ -2114,12 +2116,13 @@ extern "C" void *createBetamaster(void) {
         u32 *table2 = vtables + 0x47;
         void *cleanupFn = destroyGrowcoinArray;
         *(u32 **)(obj + 0x8) = table2;
-        *(u8 * *)(obj + 0x14) = obj + 0x20;
         *(u32 **)(obj + 0xC) = vtables + 0x4C;
+        *(u8 * *)(obj + 0x14) = obj + 0x20;
         *(s32 *)(obj + 0x1C) = 0x80;
         *(s32 *)(obj + 0x18) = 0;
+        s32 cap2 = 0x40;
         *(u8 * *)(obj + 0x220) = obj + 0x22C;
-        *(s32 *)(obj + 0x228) = 0x40;
+        *(s32 *)(obj + 0x228) = cap2;
         *(s32 *)(obj + 0x224) = 0;
         *(u8 * *)(obj + 0x32C) = obj + 0x338;
         *(s32 *)(obj + 0x334) = 0x20;
@@ -2127,11 +2130,9 @@ extern "C" void *createBetamaster(void) {
         *(u8 * *)(obj + 0x3B8) = obj + 0x3C4;
         *(s32 *)(obj + 0x3C0) = 0x20;
         *(s32 *)(obj + 0x3BC) = 0;
-        ((void (*)(void *, void *, void *, s32, s32, s32, void *))fn_8002F53C)(obj + 0x454, initFn, cleanupFn, 0x240, 2, 0x20, obj + 0x338);
+        ((void (*)(void *, void *, void *, s32, s32))fn_8002F53C)(obj + 0x454, initFn, cleanupFn, 0x240, 2);
         LfoObj *lfo = *(LfoObj **)((u8 *)getContestSlotEntry(*getRaceStateBlock()) + 0x20);
-        f64 value = lfo->eval((void *)(strings + 0x344), lbl_805616CC);
-        *(f32 *)(obj + 0x8DC) = value;
-        *(f32 *)(obj + 0x8E0) = (f32)value;
+        *(f32 *)(obj + 0x8E0) = *(f32 *)(obj + 0x8DC) = lfo->eval((void *)(strings + 0x344), lbl_805616CC);
         *(f32 *)(obj + 0x8D8) = getDifficultySettingFloat(strings + 0x3E0);
         *(void * *)(obj + 0x8E8) = createSoundObject(strings + 0x3F0, 1);
         *(void * *)(obj + 0x8EC) = createSoundObject(strings + 0x400, 1);
@@ -2155,11 +2156,10 @@ extern "C" void *createBetamaster(void) {
         betamasterInstance = obj;
         raceLayout1P = createSaveObject(strings + 0x424);
         raceLayout2P = createSaveObject(strings + 0x430);
-        if (isWidescreenMode()) {
-            lbl_8055E240 = createSaveObject(strings + 0x440);
-        } else {
-            lbl_8055E240 = createSaveObject(strings + 0x458);
-        }
+        s32 wide = isWidescreenMode();
+        u8 *wideName = strings + 0x458;
+        if (wide) wideName = strings + 0x440;
+        lbl_8055E240 = createSaveObject(wideName);
         lbl_8055E244 = createSaveObject(strings + 0x46C);
         lbl_8055E248 = createSaveObject(strings + 0x478);
         obj[0x9E0] = 0;
@@ -4627,10 +4627,7 @@ extern "C" s32 fn_80153D00(s32 arg0, s32 arg1) {
     f32 maxv;
     f32 diff;
     s32 r28;
-    unsigned int r27;
-    s32 r30;
-    s32 r26;
-    s32 v344;
+    s32 r27;
     void *p = getGameStateSub();
     smooth = lbl_805616E4;
     v1 = smooth - lbl_80561694;
@@ -4642,99 +4639,105 @@ extern "C" s32 fn_80153D00(s32 arg0, s32 arg1) {
     v7 = v6 - lbl_80561694;
     v9 = v7 - lbl_8056168C;
     x = *(f32 *)((u8 *)p + 0x10);
-    { s32 obj; switch (GetRacerCount()) { default: obj = raceLayout1P; break; case 2: obj = raceLayout2P; break; } r28 = ((Dummy *)obj)->method(strings + 0xC34); }
-    { s32 obj; switch (GetRacerCount()) { default: obj = raceLayout1P; break; case 2: obj = raceLayout2P; break; } r27 = ((Dummy *)obj)->method(strings + 0xC44); }
+    { s32 obj; if (GetRacerCount() == 2) obj = *(volatile long *)&raceLayout2P; else obj = *(volatile long *)&raceLayout1P; r28 = ((Dummy *)obj)->method(strings + 0xC34); }
+    { s32 obj; if (GetRacerCount() == 2) obj = *(volatile long *)&raceLayout2P; else obj = *(volatile long *)&raceLayout1P; r27 = ((Dummy *)obj)->method(strings + 0xC44); }
     if (x < v9) drawCountdownTimer();
     if (isChallengeTaskActive() == 0) {
     if (x < smooth) {
+        s32 panel;
+        s32 detail;
         clamped = sOneScale;
         u = (x - v1) / (v2 - v1);
         clamped = (clamped < u) ? clamped : u;
         clamped = (clamped > lbl_80561648) ? clamped : lbl_80561648;
         fv = clamped * sOneScale;
         v1 = lbl_80561648 + fv;
-        { s32 obj; switch (GetRacerCount()) { default: obj = raceLayout1P; break; case 2: obj = raceLayout2P; break; } r30 = ((Dummy *)obj)->method(strings + 0xC54); }
-        { s32 obj; switch (GetRacerCount()) { default: obj = raceLayout1P; break; case 2: obj = raceLayout2P; break; } r26 = ((Dummy *)obj)->method(strings + 0xC60); }
+        { s32 obj; if (GetRacerCount() == 2) obj = *(volatile long *)&raceLayout2P; else obj = *(volatile long *)&raceLayout1P; panel = ((Dummy *)obj)->method(strings + 0xC54); }
+        { s32 obj; if (GetRacerCount() == 2) obj = *(volatile long *)&raceLayout2P; else obj = *(volatile long *)&raceLayout1P; detail = ((Dummy *)obj)->method(strings + 0xC60); }
         notifyScoreOverlayUpdate(GetPlayerCarIndex(arg1), 0);
-        if (r28 != 0 && r27 != 0 && r30 != 0 && r26 != 0) {
-            smooth = (v1 < lbl_805616B8) ? lbl_805616B8 : (v1 > sOneScale) ? sOneScale : (v1 > lbl_80561648) ? (v1 * (lbl_805616BC * v1 * v1) + (lbl_80561674 * v1) * v1) : (v1 * (lbl_805616BC * v1 * v1) - (lbl_80561674 * v1) * v1);
+        if (r28 != 0 && r27 != 0 && panel != 0 && detail != 0) {
+            smooth = (v1 < lbl_805616B8) ? lbl_805616B8 : (v1 > sOneScale) ? sOneScale : (v1 > lbl_80561648) ? (v1 * (-2.0f * v1 * v1) + 3.0f * v1 * v1) : (v1 * (-2.0f * v1 * v1) - 3.0f * v1 * v1);
             GetRacerCount();
             hudPrintFormatted((void *)r28, r27, getLocalizedText(strings + 0xC74), smooth);
             formatGroupedInt(buf80, 0x14, getRankStatValue());
-            *(s32 *)(buf60 + 0) = *(s32 *)r30;
-            *(s32 *)(buf60 + 4) = *(s32 *)(r30 + 4);
-            *(s32 *)(buf60 + 8) = *(s32 *)(r30 + 8);
-            *(s32 *)(buf60 + 0xC) = *(s32 *)(r30 + 0xC);
-            *(f32 *)(buf60 + 0x10) = *(f32 *)(r30 + 0x10);
-            *(s32 *)(buf60 + 0x14) = *(s32 *)(r30 + 0x14);
-            *(s32 *)(buf60 + 0x18) = *(s32 *)(r30 + 0x18);
-            *(s32 *)(buf60 + 0x1C) = *(s32 *)(r30 + 0x1C);
+            *(s32 *)(buf60 + 0) = *(s32 *)panel;
+            { s32 w2; s32 w1; w1 = *(volatile s32 *)(panel + 4); w2 = *(volatile s32 *)(panel + 8); *(s32 *)(buf60 + 4) = w1; *(s32 *)(buf60 + 8) = w2; }
+            *(s32 *)(buf60 + 0xC) = *(s32 *)(panel + 0xC);
+            *(f32 *)(buf60 + 0x10) = *(f32 *)(panel + 0x10);
+            *(s32 *)(buf60 + 0x14) = *(s32 *)(panel + 0x14);
+            *(s32 *)(buf60 + 0x18) = *(s32 *)(panel + 0x18);
+            *(s32 *)(buf60 + 0x1C) = *(s32 *)(panel + 0x1C);
             GetRacerCount();
             *(f32 *)(buf60 + 4) -= lbl_8056163C * measureStyledTextWidth(buf60, buf80);
-            smooth = (v1 < lbl_805616B8) ? lbl_805616B8 : (v1 > sOneScale) ? sOneScale : (v1 > lbl_80561648) ? (v1 * (lbl_805616BC * v1 * v1) + (lbl_80561674 * v1) * v1) : (v1 * (lbl_805616BC * v1 * v1) - (lbl_80561674 * v1) * v1);
+            smooth = (v1 < lbl_805616B8) ? lbl_805616B8 : (v1 > sOneScale) ? sOneScale : (v1 > lbl_80561648) ? (v1 * (-2.0f * v1 * v1) + 3.0f * v1 * v1) : (v1 * (-2.0f * v1 * v1) - 3.0f * v1 * v1);
             GetRacerCount();
-            hudPrintFormatted(buf60, r26, buf80, smooth);
+            hudPrintFormatted(buf60, detail, buf80, smooth);
         }
     }
     if (x < v3) {
-        r30 = (s32)getDifficultySceneType();
-        switch (r30) {
-        case 0: r30 = 1; break;
-        case 1: r30 = 3; break;
-        case 2: r30 = 5; break;
-        default: Abend_Log(strings + 0x2F0, r30); r30 = 1; break;
+        s32 diffType;
+        s32 detail;
+        s32 v344;
+        diffType = (s32)getDifficultySceneType();
+        switch (diffType) {
+        case 0: diffType = 1; break;
+        case 1: diffType = 3; break;
+        case 2: diffType = 5; break;
+        default: Abend_Log(strings + 0x2F0, diffType); diffType = 1; break;
         }
-        { s32 obj; switch (GetRacerCount()) { default: obj = raceLayout1P; break; case 2: obj = raceLayout2P; break; } hudDrawWidgetPair(obj, strings + 0x334, strings + 0x228, r30); }
-        { s32 obj; switch (GetRacerCount()) { default: obj = raceLayout1P; break; case 2: obj = raceLayout2P; break; } hudDrawWidgetPair(obj, strings + 0x350, strings + 0x360, 0); }
+        { s32 obj; if (GetRacerCount() == 2) obj = *(volatile long *)&raceLayout2P; else obj = *(volatile long *)&raceLayout1P; hudDrawWidgetPair(obj, strings + 0x334, strings + 0x228, diffType); }
+        { s32 obj; if (GetRacerCount() == 2) obj = *(volatile long *)&raceLayout2P; else obj = *(volatile long *)&raceLayout1P; hudDrawWidgetPair(obj, strings + 0x350, strings + 0x360, 0); }
         clamped = sOneScale;
         u = (x - v4) / (v5 - v4);
         clamped = (clamped < u) ? clamped : u;
         clamped = (clamped > lbl_80561648) ? clamped : lbl_80561648;
         fv = clamped * sOneScale;
         v1 = lbl_80561648 + fv;
-        { s32 obj; switch (GetRacerCount()) { default: obj = raceLayout1P; break; case 2: obj = raceLayout2P; break; } r26 = ((Dummy *)obj)->method(strings + 0xC90); }
-        { s32 obj; switch (GetRacerCount()) { default: obj = raceLayout1P; break; case 2: obj = raceLayout2P; break; } v344 = ((Dummy *)obj)->method(strings + 0x344); }
-        if (r28 != 0 && r27 != 0 && r26 != 0 && v344 != 0) {
+        { s32 obj; if (GetRacerCount() == 2) obj = *(volatile long *)&raceLayout2P; else obj = *(volatile long *)&raceLayout1P; detail = ((Dummy *)obj)->method(strings + 0xC90); }
+        { s32 obj; if (GetRacerCount() == 2) obj = *(volatile long *)&raceLayout2P; else obj = *(volatile long *)&raceLayout1P; v344 = ((Dummy *)obj)->method(strings + 0x344); }
+        if (r28 != 0 && r27 != 0 && detail != 0 && v344 != 0) {
             diff = *(f32 *)(arg0 + 0x8DC) - *(f32 *)(arg0 + 0x8D4);
             maxv = lbl_80561648;
-            maxv = (diff >= maxv) ? diff : maxv;
-            smooth = (v1 < lbl_805616B8) ? lbl_805616B8 : (v1 > sOneScale) ? sOneScale : (v1 > lbl_80561648) ? (v1 * (lbl_805616BC * v1 * v1) + (lbl_80561674 * v1) * v1) : (v1 * (lbl_805616BC * v1 * v1) - (lbl_80561674 * v1) * v1);
-            interpolateHudEntry(buf40, r26, v344, smooth);
-            smooth = (v1 < lbl_805616B8) ? lbl_805616B8 : (v1 > sOneScale) ? sOneScale : (v1 > lbl_80561648) ? (v1 * (lbl_805616BC * v1 * v1) + (lbl_80561674 * v1) * v1) : (v1 * (lbl_805616BC * v1 * v1) - (lbl_80561674 * v1) * v1);
+            maxv = (maxv > diff) ? maxv : diff;
+            smooth = (v1 < lbl_805616B8) ? lbl_805616B8 : (v1 > sOneScale) ? sOneScale : (v1 > lbl_80561648) ? (v1 * (-2.0f * v1 * v1) + 3.0f * v1 * v1) : (v1 * (-2.0f * v1 * v1) - 3.0f * v1 * v1);
+            interpolateHudEntry(buf40, detail, v344, smooth);
+            smooth = (v1 < lbl_805616B8) ? lbl_805616B8 : (v1 > sOneScale) ? sOneScale : (v1 > lbl_80561648) ? (v1 * (-2.0f * v1 * v1) + 3.0f * v1 * v1) : (v1 * (-2.0f * v1 * v1) - 3.0f * v1 * v1);
             GetRacerCount();
             hudPrintFormatted((void *)r28, r27, getLocalizedText(strings + 0xC9C), smooth);
             ((void (*)(void *, f32))appendTimeToTextEntry)(buf40, maxv);
         }
     }
     if (x < v6) {
+        s32 panel;
+        s32 detail;
         clamped = sOneScale;
         u = (x - v7) / (v9 - v7);
         clamped = (clamped < u) ? clamped : u;
         clamped = (clamped > lbl_80561648) ? clamped : lbl_80561648;
         fv = clamped * sOneScale;
         v1 = lbl_80561648 + fv;
-        r30 = (s32)findLapBody0Element(arg1, fv);
-        r26 = findLapNumberElement(arg1);
-        if (r28 != 0 && r27 != 0 && r30 != 0 && r26 != 0) {
-            smooth = (v1 < lbl_805616B8) ? lbl_805616B8 : (v1 > sOneScale) ? sOneScale : (v1 > lbl_80561648) ? (v1 * (lbl_805616BC * v1 * v1) + (lbl_80561674 * v1) * v1) : (v1 * (lbl_805616BC * v1 * v1) - (lbl_80561674 * v1) * v1);
+        panel = (s32)findLapBody0Element(arg1, fv);
+        detail = findLapNumberElement(arg1);
+        if (r27 != 0 && r27 != 0 && panel != 0 && detail != 0) {
+            s32 lapCount;
+            smooth = (v1 < lbl_805616B8) ? lbl_805616B8 : (v1 > sOneScale) ? sOneScale : (v1 > lbl_80561648) ? (v1 * (-2.0f * v1 * v1) + 3.0f * v1 * v1) : (v1 * (-2.0f * v1 * v1) - 3.0f * v1 * v1);
             GetRacerCount();
             hudPrintFormatted((void *)r28, r27, getLocalizedText(strings + 0xCB8), smooth);
-            r27 = *(s32 *)((u8 *)getGameStateSub() + 8);
-            writeTextNumber(buf28, 0x14, r27);
-            *(s32 *)(buf8 + 0) = *(s32 *)r30;
-            *(s32 *)(buf8 + 4) = *(s32 *)(r30 + 4);
-            *(s32 *)(buf8 + 8) = *(s32 *)(r30 + 8);
-            *(s32 *)(buf8 + 0xC) = *(s32 *)(r30 + 0xC);
-            *(f32 *)(buf8 + 0x10) = *(f32 *)(r30 + 0x10);
-            *(s32 *)(buf8 + 0x14) = *(s32 *)(r30 + 0x14);
-            *(s32 *)(buf8 + 0x18) = *(s32 *)(r30 + 0x18);
-            *(s32 *)(buf8 + 0x1C) = *(s32 *)(r30 + 0x1C);
+            lapCount = *(s32 *)((u8 *)getGameStateSub() + 8);
+            writeTextNumber(buf28, 0x14, lapCount);
+            *(s32 *)(buf8 + 0) = *(s32 *)panel;
+            { s32 w2; s32 w1; w1 = *(volatile s32 *)(panel + 4); w2 = *(volatile s32 *)(panel + 8); *(s32 *)(buf8 + 4) = w1; *(s32 *)(buf8 + 8) = w2; }
+            *(s32 *)(buf8 + 0xC) = *(s32 *)(panel + 0xC);
+            *(f32 *)(buf8 + 0x10) = *(f32 *)(panel + 0x10);
+            *(s32 *)(buf8 + 0x14) = *(s32 *)(panel + 0x14);
+            *(s32 *)(buf8 + 0x18) = *(s32 *)(panel + 0x18);
+            *(s32 *)(buf8 + 0x1C) = *(s32 *)(panel + 0x1C);
             GetRacerCount();
             *(f32 *)(buf8 + 4) -= lbl_8056163C * measureStyledTextWidth(buf8, buf28);
-            smooth = (v1 < lbl_805616B8) ? lbl_805616B8 : (v1 > sOneScale) ? sOneScale : (v1 > lbl_80561648) ? (v1 * (lbl_805616BC * v1 * v1) + (lbl_80561674 * v1) * v1) : (v1 * (lbl_805616BC * v1 * v1) - (lbl_80561674 * v1) * v1);
+            smooth = (v1 < lbl_805616B8) ? lbl_805616B8 : (v1 > sOneScale) ? sOneScale : (v1 > lbl_80561648) ? (v1 * (-2.0f * v1 * v1) + 3.0f * v1 * v1) : (v1 * (-2.0f * v1 * v1) - 3.0f * v1 * v1);
             GetRacerCount();
-            hudPrintFormatted(buf8, r26, buf28, smooth);
-            setLapReadout(arg1, 0, r27);
+            hudPrintFormatted(buf8, detail, buf28, smooth);
+            setLapReadout(arg1, 0, lapCount);
         }
     }
     }
@@ -4937,7 +4940,9 @@ extern "C" void fn_80154754(u8 *self) {
         *(f32 *)(slot + 0xA38) = 0.0f;
         *(f32 *)(slot + 0xA40) = 0.0f;
         *(f32 *)(slot + 0xA44) = 0.0f;
-        void *res = getContestRecordEntry(getCurrentIdentSlot(), getRaceStateBlock()[0], getRaceStateBlock()[2], 0);
+        void **lfo1 = getRaceStateBlock();
+        void **lfo2 = getRaceStateBlock();
+        void *res = getContestRecordEntry(getCurrentIdentSlot(), lfo2[0], lfo1[2], 0);
         if (res != 0) {
             *(s32 *)(slot + 0xA08) = *(s32 *)((u8 *)res + 4);
         } else {
@@ -4953,15 +4958,16 @@ extern "C" void fn_80154754(u8 *self) {
         *(f32 *)(slot + 0xA3C) = 0.0f;
         *(s32 *)(slot + 0xA1C) = 1;
         (*(VObj3_80154754 **)(slot + 0x9F4))->call();
-        register u8 *owner = *(u8 **)(slot + 0x9EC);
+        u8 *owner = *(u8 **)(slot + 0x9EC);
         u8 *node = *(u8 **)(owner + 0x124C);
         u8 *next = node ? *(u8 **)(node + 0x11C) : 0;
         while (node) {
             *(f32 *)(node + 8) = 99999.0f;
             *(f32 *)(node + 0xC) = 0.0f;
             u8 *prev = *(u8 **)(node + 0x120);
-            if (prev) *(u8 **)(prev + 0x11C) = *(u8 **)(node + 0x11C);
-            else *(u8 **)(owner + 0x124C) = *(u8 **)(node + 0x11C);
+            u8 *nnext = *(u8 **)(node + 0x11C);
+            if (prev) *(u8 **)(prev + 0x11C) = nnext;
+            else *(u8 **)(owner + 0x124C) = nnext;
             prev = *(u8 **)(node + 0x11C);
             if (prev) *(u8 **)(prev + 0x120) = *(u8 **)(node + 0x120);
             else *(u8 **)(owner + 0x1250) = *(u8 **)(node + 0x120);
@@ -5140,7 +5146,9 @@ void fn_80154D30(char *p) {
     f32 zero;
     u8 *strings = hiScoreTargetStrings;
     u8 *fallback, *sound1, *sound2;
-    *(s32 *)(p+0xfe4)=gCarCount;
+    s32 *temp;
+    temp = (s32 *)(p+0xfe4);
+    *temp=gCarCount;
     i=0;
     if (*(s32 *)(p+0xfe4) > 0) {
     fallback=strings+0xd14;
@@ -5289,6 +5297,8 @@ extern s32 isSubTaskChallengeOver(void);
 extern s32 lbl_80559EC0;
 #pragma cplusplus on
 extern "C" void fn_8015536C(void *arg0, void *arg1, s32 index) {
+char *__repair_addr;
+
     class VArg1 {
     public:
         virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
@@ -5340,7 +5350,9 @@ extern "C" void fn_8015536C(void *arg0, void *arg1, s32 index) {
     VArg1 *varg1 = (VArg1 *)arg1;
     s32 state = self->entries[index].state;
     s32 flag;
-    if (state == 0) {
+    s32 temp;
+    temp = self->entries[index].state;
+    if (temp == 0) {
         flag = 0;
     } else if (state == 1) {
         flag = 1;
@@ -5353,8 +5365,10 @@ extern "C" void fn_8015536C(void *arg0, void *arg1, s32 index) {
             s32 id = *(s32 *)(item + 0xC0);
             if (id == varg1->v7(item)) {
                 item = self->items[i];
-                if ((f32)__fabs(*(f32 *)(item + 0x34)) <= s_floatEpsilon[0]) {
-                    if ((f32)__fabs(*(f32 *)((u8 *)gCarTable[index] + 0x2690)) <= s_floatEpsilon[0] &&
+__repair_addr = (char *)(item + 0x34);
+
+                if (s_floatEpsilon[0] >= (f32)__fabs(*(f32 *)(__repair_addr))) {
+                    if (s_floatEpsilon[0] >= (f32)__fabs(*(f32 *)((u8 *)gCarTable[index] + 0x2690)) &&
                         isSubTaskChallengeOver() == 0) {
                         item[index + 0xC4] = 1;
                     }
@@ -5363,13 +5377,12 @@ extern "C" void fn_8015536C(void *arg0, void *arg1, s32 index) {
         }
     }
     if (varg1->v6() == 0x73) {
-        s32 positive = *(f32 *)((u8 *)gCarTable[index] + 0x25BC) > s_floatEpsilon[0];
-        register u8 *flags = self->entries[index].flags;
-        if (self->entries[index].flags[0]) {
+        register u8 *flags = (u8 *)&self->entries[index] + 0xA8; s32 positive = *(f32 *)((u8 *)gCarTable[index] + 0x25BC) > s_floatEpsilon[0];
+        if (flags[0]) {
             self->entries[index].obj->v13(gCarTable[self->entries[index].carId]);
         }
         if (flags[1]) {
-            f32 zero = lbl_80561648;
+            f32 zero = 0.0f;
             self->entries[index].f3C = zero;
             self->entries[index].f1C = 0.5f * self->entries[index].f1C;
             self->entries[index].fA4 = 0;
@@ -5379,16 +5392,16 @@ extern "C" void fn_8015536C(void *arg0, void *arg1, s32 index) {
             while (node) {
                 if (node[4]) {
                     u8 *prev = *(u8 **)(node + 0x120);
-                    if (prev) {
-                        *(u8 **)(prev + 0x11C) = *(u8 **)(node + 0x11C);
-                    } else {
+                    if (!(prev)) {
                         *(u8 **)(owner + 0x124C) = *(u8 **)(node + 0x11C);
+                    } else {
+                        *(u8 **)(prev + 0x11C) = *(u8 **)(node + 0x11C);
                     }
                     prev = *(u8 **)(node + 0x11C);
-                    if (prev) {
-                        *(u8 **)(prev + 0x120) = *(u8 **)(node + 0x120);
-                    } else {
+                    if (!(prev)) {
                         *(u8 **)(owner + 0x1250) = *(u8 **)(node + 0x120);
+                    } else {
+                        *(u8 **)(prev + 0x120) = *(u8 **)(node + 0x120);
                     }
                     *(u8 **)(node + 0x120) = 0;
                     *(u8 **)(node + 0x11C) = 0;
