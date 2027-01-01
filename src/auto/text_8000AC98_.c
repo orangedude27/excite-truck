@@ -209,7 +209,15 @@ extern int Abend_Log();
 #pragma small_data off
 #pragma use_lmw_stmw off
 #pragma dont_inline on
-void startupGameSession(void *arg0)
+/**
+ * Starts a game session: begins the race scene from the session config block
+ * (gGameModeTable-relative strings for the shutdown hook and resource waits),
+ * loads all UI/sound/managers resources, seeds the per-player record option
+ * slots (clamped by isAllowedSettingValue), then flags the game loop running
+ * and restores the sound system. sessionConfig points at the active game-mode
+ * config block; its +0x3E8 word feeds initAllowedSettingValues.
+ */
+void startupGameSession(void *sessionConfig)
 {
   int zero = 0;
   char *config = gGameModeTable;
@@ -224,7 +232,7 @@ void startupGameSession(void *arg0)
   sPostRaceFrameCount = zero;
   active = isGameActive();
   gGameStateIndex = zero;
-  beginRaceScene(arg0);
+  beginRaceScene(sessionConfig);
   callback = callResetHudOverlaysHook;
   startupMessage = config + 0x21C;
   setShutdownHook(callback, startupMessage);
@@ -240,7 +248,7 @@ void startupGameSession(void *arg0)
   initTrackMusicResources();
   initDebugResources();
   Sound_start();
-  ((void (*)(int)) initAllowedSettingValues)(*((int *) (((char *) arg0) + 0x3E8)));
+  ((void (*)(int)) initAllowedSettingValues)(*((int *) (((char *) sessionConfig) + 0x3E8)));
   entry = sPlayerRecords;
   i = 0;
   do
