@@ -123,7 +123,7 @@ extern f32 lbl_8056197C;
 extern void freeArrayWithCallback(void*, void *(*)(void*, s32));
 extern void* releaseModelRecordElement(void*, s32);
 extern char sModelRecordTable[];
-extern ModelEntryPool gModelEntryPool;
+extern ModelEntryArray gModelEntryPool;
 extern f32 sFloatMinusOne;
 extern f32 lbl_8056195C;
 extern f32 sCurrentGameTime;
