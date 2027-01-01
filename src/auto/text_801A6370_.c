@@ -121,8 +121,9 @@ extern void slerpQuat(int, void *, void *, float);
        scaled by secondsPerTick.  tickGapToTime rescales the result; cameraMoveHasTimeLeft
        compares it against two seconds to decide whether a move still has time left.
 
-               MATCHING NOTES (bias-below-union variant; judge still shows status open /
-        best 482, so "byte-identical" here is UNVERIFIED — recompile and confirm):
+                       MATCHING NOTES (bias-below-union variant — SUPERSEDED: the plain form
+        `secondsPerTick * (float)(nowTick - startTick)` is the saved best at
+        score 200; see CURRENT STATE. Kept for the residual subf/stwu hunt):
        - The int-to-double conversion bias must stay the extern intToDoubleMagic
          (0x4330000080000000 at 0x80562420, another unit's .sdata2, loaded @sda21);
          a local literal makes MWCC pool its own copy in this unit's .sdata2.
