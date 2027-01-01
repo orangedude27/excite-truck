@@ -5853,7 +5853,7 @@ struct VFiPFStrPos {
 #define PF_ALT_SEP          sDirSepSlash  /* "/"  the same separator */
 #define PF_WILDCARD_ANY     sDirStarWildcard  /* "*"  stands for any name */
 #define PF_WILDCARD_ONE     sDirQuestionWildcard  /* "?"  stands for any character */
-#define PF_WILDCARD_ALL     lbl_8055922C  /* "*.*"  stands for any name and any extension */
+#define PF_WILDCARD_ALL     sDirAnyFilePattern  /* "*.*"  stands for any name and any extension */
 
 /*
  * The VFiPF file system manager at vfManagerBlock.
@@ -5942,7 +5942,7 @@ extern "C" VFT_RET VFiPFPATH_transformFromUnicodeToNormal(u16 *, u16 *);
 extern "C" s32 vfLockAcquire(void *);
 extern "C" void vfLockRelease(void *);
 extern "C" { DECL_SECTION(".sdata") extern const u8 sDirStarWildcard[]; }
-extern "C" { DECL_SECTION(".sdata") extern const u8 lbl_8055922C[]; }
+extern "C" { DECL_SECTION(".sdata") extern const u8 sDirAnyFilePattern[]; }
 #pragma opt_lifetimes off
 extern "C" void getNamesFromPathToken(char *shortName, u16 *longName, void *token);
 
