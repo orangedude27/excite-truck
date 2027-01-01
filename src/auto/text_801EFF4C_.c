@@ -441,7 +441,7 @@ extern "C" double __fabs(double);
  * its square.  value44 is the resource's "dist" and value48 the "range" value
  * (default 500) squared.  Without the key, a single entry loads the "<value>.mod"
  * model at distance zero.  The table is stored at WheelMod+0xEC. */
-/* Load the wheel's LOD model table from the "detached wheel" resource: up to eight models "<value><lod>.mod", each with its squared switch distance. */ extern "C" void loadWheelLodTable(void *arg0, void *arg1) {
+extern "C" void loadWheelLodTable(void *arg0, void *arg1) {
     class WheelLodResource {
     public:
         virtual void unused0();
