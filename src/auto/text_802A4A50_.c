@@ -1685,11 +1685,11 @@ void generateFrustumEffectSamples(void *effect)
   horizScale = tanHalfFov / aspectScale;
   if (velZ >= EFFECT_MIN_FALL_VELOCITY)
   {
-    halfSpread = lbl_80564850;
-    one = lbl_8056485C;
+    halfSpread = FLOAT_HALF;
+    one = FLOAT_ONE;
     while (((*((volatile s32 *) (bytes + 4))) ^ 0) < (*((volatile s32 *) (bytes + 8))))
     {
-      f32 t = randFloatBetween(lbl_80564858, lbl_8056485C);
+      f32 t = randFloatBetween(FLOAT_ZERO, FLOAT_ONE);
       scaled = halfSpread * t;
       halfScaled = scaled;
       dirFactor = halfSpread - halfScaled;
