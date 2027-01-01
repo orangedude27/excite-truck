@@ -12,7 +12,7 @@ void releaseValueFile(s32);
 s32 isUnlockableAllowed(const char *, s32);
 s32 Abend_Panic(void *, void *);
 void collectScheduleUnlockables(void);
-void fn_80018CCC(void);
+void buildUnlockLimitsRegistry(void);
 void *getValueFile(void *);
 extern const char lbl_80558C50[] __attribute__((section(".sdata2")));
 extern const char lbl_802FD2F4[];
@@ -125,7 +125,7 @@ typedef struct UnlockableTable {
    each one whose name matches the category string, register its display name in
    sUnlockableLimits (appending a row when new) and store its two bound properties
    plus the category name; called by initUnlocks after collectScheduleUnlockables. */
-extern "C" void fn_80018CCC(void) {
+extern "C" void buildUnlockLimitsRegistry(void) {
     struct Manager { virtual void unused(); virtual void *get(int); };
     struct Item {
         virtual const char *name();
@@ -590,7 +590,7 @@ __declspec(section ".data") extern void *lbl_802FD2DC;
 /* Load the unlock/properties manager from common.res/unlock.val, build the schedule unlockables and unlock limits, and clear the reset-requested flag. */ void initUnlocks(void) {
     sUnlockManager = getValueFile(&sUnlockValPath);
     collectScheduleUnlockables();
-    fn_80018CCC();
+    buildUnlockLimitsRegistry();
     sResetRequested = 0;
 }
 /* Alarm callback wrapper: read the current player's stored lifetime "score" (counter 0) achievement value. */
