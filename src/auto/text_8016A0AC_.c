@@ -667,7 +667,7 @@ struct PathSimpleArray {
 
 struct PathModelGlobalState {
     u8 pad00[0x10];
-    PathSimpleArray<Entry28> pool;
+    PathSimpleArray<ModelEntry> pool;
     u8 pad28[0x10];
     PathSimpleArray<PathAEntry> aMgr;
     u8 pad50[0x10];
