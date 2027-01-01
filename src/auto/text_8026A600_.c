@@ -18,6 +18,7 @@ extern void Camera_InitSplineCursor(void *);
 }
 
 #pragma scheduling invalid_target
+#pragma dont_inline on
 /* How far `point` lies along `direction` measured from `origin`:
  * dot(point - origin, direction).  The difference is built on the stack as a
  * plain 3-float vector before PSVECDotProduct; the camera code calls it with a
@@ -32,37 +33,38 @@ float pointDistanceAlongDirection(const float *point, const float *origin, const
     diff[2] = point[2] - origin[2];
     return PSVECDotProduct(diff, direction);
 }
+#pragma dont_inline off
 
-extern float s_floatEpsilon;
+__declspec(section ".data") extern float s_floatEpsilon;
 extern int gFrameCount;
-extern float lbl_80563D18;
-extern float lbl_80563D10;
-extern float lbl_80563D14;
-extern float lbl_80563D20;
-extern float lbl_80563D24;
-extern float lbl_80563D28;
-extern float lbl_80563D2C;
-extern float lbl_80563D1C;
+extern const float lbl_80563D18;
+extern const float lbl_80563D10;
+extern const float lbl_80563D14;
+extern const float lbl_80563D20;
+extern const float lbl_80563D24;
+extern const float lbl_80563D28;
+extern const float lbl_80563D2C;
+extern const float lbl_80563D1C;
 extern int isReplayPlayback(void);
 extern void setGameFlowState(int);
 extern int getActiveRacerCount(void);
 extern int isArenaSlotAvailable(int);
 extern int isReplaySpinActive(void);
 extern void *getRaceStateBlock(void);
-extern float lbl_80563D08;
-extern float lbl_80563D30;
-extern float lbl_80563D34;
-extern float lbl_80563D38;
-extern float lbl_80563D3C;
-extern float lbl_80563D40;
-extern float lbl_80563D44;
-extern float lbl_80563D48;
-extern float lbl_80563D4C;
-extern float lbl_80563D50;
-extern float lbl_80563D54;
-extern float lbl_80563D58;
-extern float lbl_80563D5C;
-extern double lbl_80563D60;
+extern const float lbl_80563D08;
+extern const float lbl_80563D30;
+extern const float lbl_80563D34;
+extern const float lbl_80563D38;
+extern const float lbl_80563D3C;
+extern const float lbl_80563D40;
+extern const float lbl_80563D44;
+extern const float lbl_80563D48;
+extern const float lbl_80563D4C;
+extern const float lbl_80563D50;
+extern const float lbl_80563D54;
+extern const float lbl_80563D58;
+extern const float lbl_80563D5C;
+extern const double lbl_80563D60;
 extern void buildEulerRotationMatrix(void *, void *);
 extern void mat33Mul(void *, void *, void *);
 extern double atan2Thunk(float, float);
@@ -78,6 +80,10 @@ typedef struct Vec3_8026A698 {
     float x, y, z;
 } Vec3_8026A698;
 
+typedef struct Mat33_8026A698 {
+    float m[9];
+} Mat33_8026A698;
+
 typedef struct Transform_8026A698 {
     float m[9];
     Vec3_8026A698 pos;
@@ -85,10 +91,12 @@ typedef struct Transform_8026A698 {
 
 static inline void Mtx3MultVec_8026A698(const float *m, const float *v, float *out) {
     if (out == v) {
-        float x = v[0], y = v[1], z = v[2];
-        out[0] = z * m[6] + (x * m[0] + y * m[3]);
-        out[1] = z * m[7] + (x * m[1] + y * m[4]);
-        out[2] = z * m[8] + (x * m[2] + y * m[5]);
+        float t0 = v[2] * m[6] + (v[0] * m[0] + v[1] * m[3]);
+        float t1 = v[2] * m[7] + (v[0] * m[1] + v[1] * m[4]);
+        float t2 = v[2] * m[8] + (v[0] * m[2] + v[1] * m[5]);
+        out[0] = t0;
+        out[1] = t1;
+        out[2] = t2;
     } else {
         out[0] = v[2] * m[6] + (v[0] * m[0] + v[1] * m[3]);
         out[1] = v[2] * m[7] + (v[0] * m[1] + v[1] * m[4]);
@@ -97,209 +105,261 @@ static inline void Mtx3MultVec_8026A698(const float *m, const float *v, float *o
 }
 #pragma push
 #pragma processor 750
+#pragma use_lmw_stmw off
 int fn_8026A698(void *arg0, int arg1) {
     char *p = (char *)arg0;
     char *o = *(char **)(p + 0x140);
     char *e = (char *)arenaEventSlots + arg1 * 0x6C;
     int flag = 1;
-    int r, inv, s, use;
-    float t;
-    float sp10, sp14;
-    float mtxStart[3], mtxEnd[3];
-    float spA8[3], spB4[3];
-    float mtx114[9], mtxF0[9], mtxCC[9], mtx138[9];
-    float ang114[3], angF0[3], angCC[3];
-    float rayHit[3], rayVal[3], sp8_, spC_, sp9C_;
-    float sp18[3], sp48[3], sp3C[3], sp24[3];
-    float sp54[3], sp60[3], sp6C[3];
-    float sp78_, sp7C_, sp80_;
-    float v0, f30, f31, f29;
-    int i;
-    float a0, a1, a2, c0, c1, c2;
-    float d0, d1, d2;
-    float t3, t4, t5;
-    float fv, fv2;
-    int mode;
+    int isMultiplayer;
+    int use;
 
-    if ((unsigned)(*(int *)(o + 0x10) + 0xAFBD0000) == 0x4152U) {
+    if (*(unsigned int *)(o + 0x10) == 0x50434152U) {
         char *q = *(char **)(o + 0x270C);
         int (*f)(void *) = *(int (**)(void *))(*(char **)q + 0x14);
-        if (f(q) & 0x20) flag = 0;
+        if (f(q) & 0x20) {
+            flag = 0;
+        }
     }
-    mode = *(int *)(p + 0x10);
-    if (isReplayPlayback() != 0 || mode == 0x11 || mode == 0x15 ||
+
+    if (isReplayPlayback() != 0 || *(int *)(p + 0x10) == 0x11 || *(int *)(p + 0x10) == 0x15 ||
         (*(int *)((char *)getRaceStateBlock() + 4) & 0x4000) || flag != 0) {
-        if (*(unsigned char *)e) setGameFlowState(1);
+        if (*(unsigned char *)e != 0) {
+            setGameFlowState(1);
+        }
         *(float *)(e + 0x60) = lbl_80563D18;
         *(unsigned char *)e = 0;
         return 0;
     }
 
-    r = getActiveRacerCount();
-    inv = r ^ 1;
-    s = (unsigned)((inv >> 1) - (inv & r)) >> 31;
+    isMultiplayer = (getActiveRacerCount() > 1);
     use = 0;
-    t = *(float *)(o + 0x2690);
-    if ((float)fabs(t) > s_floatEpsilon) {
-        if (isArenaSlotAvailable(*(int *)(o + 0x1EC)) != 0) use = 1;
+    if ((float)fabs(*(float *)(*(char **)(p + 0x140) + 0x2690)) > s_floatEpsilon) {
+        if (isArenaSlotAvailable(*(int *)(*(char **)(p + 0x140) + 0x1EC)) != 0) {
+            use = 1;
+        }
     }
+
     if (use == 0) {
         *(float *)(e + 0x60) = lbl_80563D18;
-        if (*(unsigned char *)e) {
+        if (*(unsigned char *)e != 0) {
             *(unsigned char *)e = 0;
-            if (s == 0) *(char *)(p + 0x138) = 1;
+            if (isMultiplayer == 0) {
+                *(unsigned char *)(p + 0x138) = 1;
+            }
             setGameFlowState(1);
         }
         return 0;
     }
-    if (s != 0) {
+
+    if (isMultiplayer != 0) {
         *(unsigned char *)e = 1;
         return 0;
     }
+
     if (isReplaySpinActive() != 0) {
         *(unsigned char *)e = 0;
         setGameFlowState(1);
         return 0;
     }
-    if (*(unsigned char *)e != 0) {
-        *(char *)(p + 0x138) = 0;
-        goto common;
+
+    if (*(unsigned char *)e == 0) {
+        float dists[2];
+        int i;
+        float f29;
+        dists[0] = lbl_80563D10;
+        dists[1] = lbl_80563D14;
+
+        for (i = 0; i < 2; i++) {
+            Vec3_8026A698 rayStart;
+            Vec3_8026A698 localDir;
+            Vec3_8026A698 rayDir;
+            Vec3_8026A698 rayEnd;
+            Vec3_8026A698 rayHit;
+            Vec3_8026A698 rayNormal;
+            float spC_;
+            float sp8_;
+
+            rayStart = *(Vec3_8026A698 *)(p + 0xE4);
+            localDir.x = (i != 0) ? lbl_80563D1C : lbl_80563D20;
+            localDir.y = lbl_80563D18;
+            localDir.z = lbl_80563D18;
+
+            Mtx3MultVec_8026A698((const float *)(p + 0xC0), &localDir.x, &rayDir.x);
+
+            rayStart.x += rayDir.x * lbl_80563D24;
+            rayStart.y += rayDir.y * lbl_80563D24;
+            rayStart.z += rayDir.z * lbl_80563D24;
+            rayEnd.x = rayStart.x + rayDir.x * lbl_80563D28;
+            rayEnd.y = rayStart.y + rayDir.y * lbl_80563D28;
+            rayEnd.z = rayStart.z + rayDir.z * lbl_80563D28;
+
+            if (collisionRaycast(&rayStart, &rayEnd, &rayHit, &rayNormal, &spC_, &sp8_, 0) != 0) {
+                dists[i] = pointDistanceAlongDirection(&rayHit.x, &rayStart.x, &rayDir.x);
+            }
+        }
+
+        *(unsigned char *)(p + 0x138) = 1;
+        *(unsigned char *)e = 1;
+        *(Transform_8026A698 *)(e + 4) = *(Transform_8026A698 *)(p + 0x88);
+        *(float *)(e + 0x34) = *(float *)(p + 0x194);
+        *(float *)(e + 0x38) = (float)atan2Thunk(*(float *)(e + 0x1C), *(float *)(e + 0x24));
+
+        f29 = lbl_80563D2C;
+        if (PSVECDotProduct((char *)(*(void **)(p + 0x140)) + 0x118, p + 0xC0) <= lbl_80563D18) {
+            f29 = -f29;
+        }
+        *(float *)(e + 0x64) = f29;
+
+        {
+            float maxDist = (dists[0] >= dists[1]) ? dists[0] : dists[1];
+            if (maxDist < lbl_80563D30) {
+                if (dists[0] > dists[1]) {
+                    *(float *)(e + 0x64) = -(float)fabs(*(float *)(e + 0x64));
+                } else {
+                    *(float *)(e + 0x64) = (float)fabs(*(float *)(e + 0x64));
+                }
+            }
+        }
+
+        if (*(float *)(e + 0x64) > lbl_80563D18) {
+            *(float *)(e + 0x38) += lbl_80563D2C;
+        } else {
+            *(float *)(e + 0x38) -= lbl_80563D2C;
+        }
+
+        *(float *)(e + 0x64) *= lbl_80563D34;
+        {
+            float px = *(float *)(p + 0xE4);
+            float py = *(float *)(p + 0xE8);
+            float pz = *(float *)(p + 0xEC);
+            *(float *)(e + 0x3C) = px;
+            *(float *)(e + 0x40) = py;
+            *(float *)(e + 0x44) = pz;
+            *(float *)(e + 0x48) = px;
+            *(float *)(e + 0x4C) = py;
+            *(float *)(e + 0x50) = pz;
+        }
+        *(float *)(e + 0x54) = lbl_80563D18;
+        *(float *)(e + 0x58) = lbl_80563D18;
+        *(float *)(e + 0x5C) = lbl_80563D18;
+        *(int *)(e + 0x68) = gFrameCount;
+    } else {
+        *(unsigned char *)(p + 0x138) = 0;
     }
 
-    sp10 = lbl_80563D10;
-    sp14 = lbl_80563D14;
-    f30 = lbl_80563D18;
-    f31 = lbl_80563D24;
-    f29 = lbl_80563D28;
-    for (i = 0; i < 2; i++) {
-        c0 = *(float *)(o + 0xE4);
-        c1 = *(float *)(o + 0xE8);
-        c2 = *(float *)(o + 0xEC);
-        v0 = (i != 0) ? lbl_80563D1C : lbl_80563D20;
-        spB4[0] = v0; spB4[1] = f30; spB4[2] = f30;
-        a0 = (f30 * *(float *)(o + 0xD8)) + ((v0 * *(float *)(o + 0xC0)) + (f30 * *(float *)(o + 0xCC)));
-        a1 = (f30 * *(float *)(o + 0xDC)) + ((v0 * *(float *)(o + 0xC4)) + (f30 * *(float *)(o + 0xD0)));
-        a2 = (f30 * *(float *)(o + 0xE0)) + ((v0 * *(float *)(o + 0xC8)) + (f30 * *(float *)(o + 0xD4)));
-        spA8[0] = a0; spA8[1] = a1; spA8[2] = a2;
-        mtxStart[0] = c0 + a0 * f31;
-        mtxStart[1] = c1 + a1 * f31;
-        mtxStart[2] = c2 + a2 * f31;
-        mtxEnd[0] = mtxStart[0] + a0 * f29;
-        mtxEnd[1] = mtxStart[1] + a1 * f29;
-        mtxEnd[2] = mtxStart[2] + a2 * f29;
-        if (collisionRaycast(mtxStart, mtxEnd, rayHit, rayVal, &sp9C_, &sp8_, 0) != 0) {
-            if (i == 0) sp10 = pointDistanceAlongDirection(rayHit, mtxStart, spA8);
-            else sp14 = pointDistanceAlongDirection(rayHit, mtxStart, spA8);
-        }
-    }
-    *(char *)(p + 0x138) = 1;
-    *(unsigned char *)e = 1;
-    *(int *)(e + 4) = *(int *)(p + 0x88);
-    *(int *)(e + 8) = *(int *)(p + 0x8C);
-    *(int *)(e + 0xC) = *(int *)(p + 0x90);
-    *(int *)(e + 0x10) = *(int *)(p + 0x94);
-    *(int *)(e + 0x14) = *(int *)(p + 0x98);
-    *(int *)(e + 0x18) = *(int *)(p + 0x9C);
-    *(float *)(e + 0x1C) = *(float *)(p + 0xA0);
-    *(int *)(e + 0x20) = *(int *)(p + 0xA4);
-    *(float *)(e + 0x24) = *(float *)(p + 0xA8);
-    *(int *)(e + 0x28) = *(int *)(p + 0xAC);
-    *(int *)(e + 0x2C) = *(int *)(p + 0xB0);
-    *(int *)(e + 0x30) = *(int *)(p + 0xB4);
-    *(float *)(e + 0x34) = *(float *)(p + 0x194);
-    *(float *)(e + 0x38) = (float)atan2Thunk(*(float *)(e + 0x1C), *(float *)(e + 0x24));
-    f29 = lbl_80563D2C;
-    if (!(PSVECDotProduct((char *)(*(void **)(p + 0x140)) + 0x118, p + 0xC0) > lbl_80563D18)) f29 = -f29;
-    *(float *)(e + 0x64) = f29;
-    t = sp10;
-    if (t < sp14) t = sp14;
-    if (t < lbl_80563D30) {
-        if (sp10 > sp14) *(float *)(e + 0x64) = -(float)fabs(*(float *)(e + 0x64));
-        else *(float *)(e + 0x64) = (float)fabs(*(float *)(e + 0x64));
-    }
-    if (*(float *)(e + 0x64) > lbl_80563D18) *(float *)(e + 0x38) += lbl_80563D2C;
-    else *(float *)(e + 0x38) -= lbl_80563D2C;
-    *(float *)(e + 0x64) = *(float *)(e + 0x64) * lbl_80563D34;
-    *(float *)(e + 0x3C) = *(float *)(o + 0xE4);
-    *(float *)(e + 0x40) = *(float *)(o + 0xE8);
-    *(float *)(e + 0x44) = *(float *)(o + 0xEC);
-    *(float *)(e + 0x48) = *(float *)(o + 0xE4);
-    *(float *)(e + 0x4C) = *(float *)(o + 0xE8);
-    *(float *)(e + 0x50) = *(float *)(o + 0xEC);
-    *(float *)(e + 0x54) = lbl_80563D18;
-    *(float *)(e + 0x58) = lbl_80563D18;
-    *(float *)(e + 0x5C) = lbl_80563D18;
-    *(int *)(e + 0x68) = gFrameCount;
-    {
-        int diff = gFrameCount - *(int *)(e + 0x68);
-        double dd = (double)(unsigned)diff;
-        *(float *)(e + 0x60) = *(float *)(e + 0x60) + lbl_80563D38 * (float)(dd - 4503599627370496.0);
-    }
+    *(float *)(e + 0x60) += lbl_80563D38 * (float)(gFrameCount - *(int *)(e + 0x68));
+
     if (gFrameCount != *(int *)(e + 0x68)) {
-        sp78_ = *(float *)(o + 0xE4);
-        sp7C_ = *(float *)(o + 0xE8);
-        sp80_ = *(float *)(o + 0xEC);
-        t3 = sp78_ + *(float *)(o + 0xCC) * lbl_80563D3C;
-        t4 = sp7C_ + *(float *)(o + 0xD0) * lbl_80563D3C;
-        t5 = sp80_ + *(float *)(o + 0xD4) * lbl_80563D3C;
-        sp54[0] = t3 - *(float *)(e + 0x48);
-        sp6C[0] = t4 - *(float *)(e + 0x4C);
-        sp60[0] = t5 - *(float *)(e + 0x50);
-        sp54[1] = *(float *)(e + 0x54) + lbl_80563D40 * (sp54[0] - *(float *)(e + 0x54));
-        sp54[2] = *(float *)(e + 0x58) + lbl_80563D40 * (sp6C[0] - *(float *)(e + 0x58));
-        sp6C[1] = *(float *)(e + 0x5C) + lbl_80563D40 * (sp60[0] - *(float *)(e + 0x5C));
-        *(float *)(e + 0x54) = sp54[1];
-        *(float *)(e + 0x58) = sp54[2];
-        *(float *)(e + 0x5C) = sp6C[1];
-        *(float *)(e + 0x48) += sp54[1] * lbl_80563D20;
-        *(float *)(e + 0x4C) += sp54[2] * lbl_80563D20;
-        *(float *)(e + 0x50) += sp6C[1] * lbl_80563D20;
+        Vec3_8026A698 targetPos = *(Vec3_8026A698 *)(p + 0xE4);
+        Vec3_8026A698 delta;
+        float vx, vy, vz;
+
+        targetPos.x += *(float *)(p + 0xCC) * lbl_80563D3C;
+        targetPos.y += *(float *)(p + 0xD0) * lbl_80563D3C;
+        targetPos.z += *(float *)(p + 0xD4) * lbl_80563D3C;
+
+        *(Vec3_8026A698 *)(e + 0x3C) = targetPos;
+
+        delta.x = targetPos.x - *(float *)(e + 0x48);
+        delta.y = targetPos.y - *(float *)(e + 0x4C);
+        delta.z = targetPos.z - *(float *)(e + 0x50);
+
+        vx = *(float *)(e + 0x54) + lbl_80563D40 * (delta.x - *(float *)(e + 0x54));
+        vy = *(float *)(e + 0x58) + lbl_80563D40 * (delta.y - *(float *)(e + 0x58));
+        vz = *(float *)(e + 0x5C) + lbl_80563D40 * (delta.z - *(float *)(e + 0x5C));
+
+        *(float *)(e + 0x54) = vx;
+        *(float *)(e + 0x58) = vy;
+        *(float *)(e + 0x5C) = vz;
+
+        *(float *)(e + 0x48) += vx * lbl_80563D20;
+        *(float *)(e + 0x4C) += vy * lbl_80563D20;
+        *(float *)(e + 0x50) += vz * lbl_80563D20;
     }
-    sp48[0] = lbl_80563D18;
-    sp48[1] = *(float *)(e + 0x38) + *(float *)(e + 0x60) * *(float *)(e + 0x64);
-    sp48[2] = lbl_80563D18;
-    ang114[0] = *(float *)(e + 0x48);
-    ang114[1] = *(float *)(e + 0x4C);
-    ang114[2] = *(float *)(e + 0x50);
-    mtx138[0]=lbl_80563D20;mtx138[1]=lbl_80563D18;mtx138[2]=lbl_80563D18;
-    mtx138[3]=lbl_80563D18;mtx138[4]=lbl_80563D20;mtx138[5]=lbl_80563D18;
-    mtx138[6]=lbl_80563D18;mtx138[7]=lbl_80563D18;mtx138[8]=lbl_80563D20;
-    buildEulerRotationMatrix(mtx114, ang114);
-    mat33Mul(mtx138, mtx114, mtx138);
-    angF0[0]=lbl_80563D44; angF0[1]=lbl_80563D18; angF0[2]=lbl_80563D18;
-    buildEulerRotationMatrix(mtxF0, angF0);
-    mat33Mul(mtx138, mtxF0, mtx138);
-    sp18[0] = lbl_80563D48 * mtx138[6] + (lbl_80563D18 * mtx138[0] + lbl_80563D18 * mtx138[3]);
-    sp18[1] = lbl_80563D48 * mtx138[7] + (lbl_80563D18 * mtx138[1] + lbl_80563D18 * mtx138[4]);
-    sp18[2] = lbl_80563D48 * mtx138[8] + (lbl_80563D18 * mtx138[2] + lbl_80563D18 * mtx138[5]);
-    sp48[0] += sp18[0]; sp48[1] += sp18[1]; sp48[2] += sp18[2];
-    sp60[0]=sp48[0]; sp60[1]=sp48[1]; sp60[2]=sp48[2];
-    if (fn_801EA03C((char *)(*(void **)(p + 0x140)) + 0x6C, sp60) != 0) {
-        float delta = sp60[1] + lbl_80563D20 - *(float *)(sp48 + 1);
-        float maxd = lbl_80563D18;
-        *(float *)(sp48 + 1) += lbl_80563D20;
-        if (maxd < delta) maxd = delta;
-        *(float *)(sp48 + 1) = *(float *)(sp48 + 1) + maxd;
-        angCC[0] = (float)atan(maxd / lbl_80563D4C, *(float *)(sp48 + 1));
-        angCC[1] = lbl_80563D18;
-        angCC[2] = lbl_80563D18;
-        buildEulerRotationMatrix(mtxCC, angCC);
-        mat33Mul(mtx138, mtxCC, mtx138);
+
+    {
+        Transform_8026A698 xform;
+        float mtx114[9];
+        float mtxF0[9];
+        Vec3_8026A698 ang1;
+        Vec3_8026A698 ang2;
+        Vec3_8026A698 offsetIn;
+        Vec3_8026A698 offsetOut;
+        Vec3_8026A698 groundPos;
+        float u, s, f29;
+
+        xform.pos.x = *(float *)(e + 0x48);
+        xform.pos.y = *(float *)(e + 0x4C);
+        xform.pos.z = *(float *)(e + 0x50);
+        xform.m[0] = lbl_80563D20; xform.m[1] = lbl_80563D18; xform.m[2] = lbl_80563D18;
+        xform.m[3] = lbl_80563D18; xform.m[4] = lbl_80563D20; xform.m[5] = lbl_80563D18;
+        xform.m[6] = lbl_80563D18; xform.m[7] = lbl_80563D18; xform.m[8] = lbl_80563D20;
+
+        ang1.x = lbl_80563D18;
+        ang1.y = *(float *)(e + 0x38) + *(float *)(e + 0x60) * *(float *)(e + 0x64);
+        ang1.z = lbl_80563D18;
+        buildEulerRotationMatrix(mtx114, &ang1);
+        mat33Mul(xform.m, mtx114, xform.m);
+
+        ang2.x = lbl_80563D44;
+        ang2.y = lbl_80563D18;
+        ang2.z = lbl_80563D18;
+        buildEulerRotationMatrix(mtxF0, &ang2);
+        mat33Mul(xform.m, mtxF0, xform.m);
+
+        offsetIn.x = lbl_80563D18;
+        offsetIn.y = lbl_80563D18;
+        offsetIn.z = lbl_80563D48;
+        Mtx3MultVec_8026A698(xform.m, &offsetIn.x, &offsetOut.x);
+
+        xform.pos.x += offsetOut.x;
+        xform.pos.y += offsetOut.y;
+        xform.pos.z += offsetOut.z;
+
+        groundPos = xform.pos;
+        if (fn_801EA03C((char *)(*(void **)(p + 0x140)) + 0x6C, &groundPos) != 0) {
+            float diff, lift;
+            float mtxCC[9];
+            Vec3_8026A698 ang3;
+            groundPos.y += lbl_80563D20;
+            diff = groundPos.y - xform.pos.y;
+            lift = (lbl_80563D18 > diff) ? lbl_80563D18 : diff;
+            xform.pos.y += lift;
+            ang3.x = (float)atan((double)(lift / lbl_80563D4C));
+            ang3.y = lbl_80563D18;
+            ang3.z = lbl_80563D18;
+            buildEulerRotationMatrix(mtxCC, &ang3);
+            mat33Mul(xform.m, mtxCC, xform.m);
+        }
+
+        setGlobalTimeScale(lbl_80563D08);
+        setGameFlowState(2);
+
+        s = lbl_80563D50 * (lbl_80563D54 * *(float *)(e + 0x60));
+        u = (lbl_80563D20 < s) ? lbl_80563D20 : s;
+        if (u < lbl_80563D1C) {
+            f29 = lbl_80563D1C;
+        } else if (u > lbl_80563D20) {
+            f29 = lbl_80563D20;
+        } else if (u > lbl_80563D18) {
+            float a = lbl_80563D58 * u;
+            float b = lbl_80563D54 * u;
+            a *= u;
+            f29 = u * a + b * u;
+        } else {
+            float a = lbl_80563D58 * u;
+            float b = lbl_80563D54 * u;
+            a *= u;
+            f29 = u * a - b * u;
+        }
+
+        fn_8026E22C((char *)p + 0x58, e + 4, &xform, f29);
+        *(int *)(p + 0x10) = 5;
+        *(float *)(p + 0xBC) = *(float *)(e + 0x34) + f29 * (lbl_80563D5C - *(float *)(e + 0x34));
+        *(int *)(e + 0x68) = gFrameCount;
     }
-    setGlobalTimeScale(lbl_80563D08);
-    setGameFlowState(2);
-    fv = lbl_80563D20;
-    fv2 = lbl_80563D50 * (lbl_80563D54 * *(float *)(e + 0x60));
-    if (fv2 > fv) fv = fv2;
-    if (fv < lbl_80563D1C) f29 = lbl_80563D1C;
-    else if (fv > lbl_80563D20) f29 = lbl_80563D20;
-    else if (fv > lbl_80563D18) f29 = (fv * (lbl_80563D58 * fv * fv)) + (lbl_80563D54 * fv * fv);
-    else f29 = (fv * (lbl_80563D58 * fv * fv)) - (lbl_80563D54 * fv * fv);
-    fn_8026E22C((float *)p + 0x58/4, (float *)(e + 4), mtx138, f29);
-    *(int *)(p + 0x10) = 5;
-    *(float *)(p + 0xBC) = *(float *)(e + 0x34) + f29 * (lbl_80563D5C - *(float *)(e + 0x34));
-    *(int *)(e + 0x68) = gFrameCount;
-common:
+
     return 1;
 }
  #pragma pop
