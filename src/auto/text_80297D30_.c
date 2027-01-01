@@ -38,7 +38,7 @@ extern void fn_8000D838(void *record);
      residual is the text schedule or the ctor pointer value. */
 void initPiQuarterDefault55F7A0(void) {
     registerStaticDtorRecord(&sStaticDtorRecord55F798);
-    *(volatile float *)&s_piQuarter = *(const float *)&sPiQuarterConst;
+    s_piQuarter = sPiQuarterConst;
 }
 __declspec(section ".ctors") void (* const _ctor_fn_80297D30_0)(void) = initPiQuarterDefault55F7A0;
 #pragma force_active reset
