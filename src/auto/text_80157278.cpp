@@ -1347,9 +1347,9 @@ extern void lbl_8032F350(void);
 #pragma always_inline on
 /* Index of obj in the bonusListenerList vector, or -1 if not present. */
 static inline int findBonusListenerIndex(void *obj) {
-    UnkFD34 *l = (UnkFD34 *)bonusListenerList;
-    void **p = (void **)((volatile UnkFD34 *)bonusListenerList)->items;
-    int n = ((volatile UnkFD34 *)l)->count;
+    BonusListenerVector *l = (BonusListenerVector *)bonusListenerList;
+    void **p = (void **)((volatile BonusListenerVector *)bonusListenerList)->items;
+    int n = ((volatile BonusListenerVector *)l)->count;
     int i = 0;
     for (; i < n; i++) {
         if (*p == obj) return i;
