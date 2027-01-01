@@ -3376,6 +3376,7 @@ loop_80:
         updateRingChallengeResults((CrushRoundState8016B964 *)((u8 *)arg0 + 0xAC), temp_r5_2 + temp_r6_2, temp_r5_2, temp_r6_2);
     }
 }
+#pragma dont_inline reset
 #pragma cplusplus off
 
 extern f64 mslSqrt(f32, f32, f32, f32, f32);
