@@ -1112,7 +1112,7 @@ extern "C" void updateObstacle(void *obstacle) {
    circular peer ring (next peer at +0x224), propagation is enabled (flag at +0x223),
    and the frame counter is past 1, clears +0x223 on every peer and invokes the event
    sink's f0 handler for each peer in the ring, then activates `self` via activateObstacle. */
-void activateObstacleWithEvent(void *self, int **eventSink) {
+void activateObstacleWithEvent(void *self, void *event) {
     void *peer;
     peer = *(void **)((char *)self + 0x224);
     if (peer != 0 &&
@@ -1120,7 +1120,7 @@ void activateObstacleWithEvent(void *self, int **eventSink) {
         gFrameCount > 1) {
         while (peer != self) {
             *(unsigned char *)((char *)peer + 0x223) = 0;
-            ((struct ObstacleEventSink *)eventSink)->f0(peer);
+            ((struct ObstacleEventSink *)event)->f0(peer);
             peer = *(void **)((char *)peer + 0x224);
         }
         *(unsigned char *)((char *)self + 0x223) = 0;
