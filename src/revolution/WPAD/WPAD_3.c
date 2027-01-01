@@ -6684,7 +6684,7 @@ void decodeCoreAccDpdReport(s32 chan, u8* data)
 
 /*
  * No-op stub - the compiled body is a single `blr`.  The SDK leaves it here
- * among the HID report parsers (fn_80066634 below decodes the frequency
+ * among the HID report parsers (decodeInputReport35 below decodes the frequency
  * sensor / classic-controller extension data into the channel's control
  * block); nothing is ever done in this one.
  */
@@ -6692,7 +6692,7 @@ void noopHidReportParserHook(void) {
     //
 }
 
-void fn_80066634(s32 chan, u8 *data)
+void decodeInputReport35(s32 chan, u8 *data)
 {
   typedef struct 
   {
