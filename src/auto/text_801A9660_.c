@@ -1370,7 +1370,15 @@ extern void fn_801C1CBC(int, int, void *, int, void *, int, void *);
 extern float lbl_805624AC, lbl_805624F0, lbl_805624F4, lbl_805624F8;
 #pragma push
 #pragma opt_strength_reduction off
-void fn_801AC544(void *arg0) {
+/* Rebuild the shared fence rope after a post was (re)initialized: when the post passed in is
+   the last one of the fence, walk every post in sFencePostTable, take each post's rope point
+   (+0x244) into world space with its matrix (+0x1EC), and for a post that is towed by a parent
+   (+0x23C) also transform the parent's point and insert four interpolated points between the
+   two, linking them with the rope's 5-segment spacing (weight -0.5). Each post records its
+   point index at +0x254 and contributes an anchor (its +0x3C matrix) so the rope follows it,
+   then the whole network is handed to the rope solver (fn_801C1CBC). The `&anchorWorld ==
+   obj + 0x244` tests are the original aliasing checks and are required for the byte match. */
+void rebuildFenceRopeFromPosts(void *post) {
     struct Point {
         float x;
         float y;
@@ -1392,9 +1400,9 @@ void fn_801AC544(void *arg0) {
     struct Point points[320];
     struct Link links[320];
     struct Anchor anchors[64];
-    Vec a;
-    Vec b;
-    void **post;
+    Vec anchorWorld;
+    Vec parentAnchorWorld;
+    void **postCursor;
     int npoints;
     int nlinks;
     int nanchors;
@@ -1403,19 +1411,19 @@ void fn_801AC544(void *arg0) {
     int i_2;
     int j;
 
-    reinitFencePost(arg0);
-    if (*(int *)((char *)arg0 + 0x250) == sFencePostCount - 1 && sFenceRope != 0) {
-        post = sFencePostTable;
+    reinitFencePost(post);
+    if (*(int *)((char *)post + 0x250) == sFencePostCount - 1 && sFenceRope != 0) {
+        postCursor = sFencePostTable;
         npoints = 0;
         nlinks = 0;
         nanchors = 0;
-        for (i = 0; i < sFencePostCount; i++, post++) {
-            char *obj = (char *)*post;
+        for (i = 0; i < sFencePostCount; i++, postCursor++) {
+            char *obj = (char *)*postCursor;
             float *m = (float *)(obj + 0x1EC);
             float *objF = (float *)obj;
             char *parent;
 
-            if (&a == (Vec *)(obj + 0x244)) {
+            if (&anchorWorld == (Vec *)(obj + 0x244)) {
                 float m3, x, m0, y, m4, m1, z, m6, m7, m2, m5, m8;
                 m3 = m[3];
                 y = objF[0x248 / 4];
@@ -1429,35 +1437,35 @@ void fn_801AC544(void *arg0) {
                 z = objF[0x24C / 4];
                 m7 = m[7];
                 m8 = m[8];
-                a.x = (z * m6) + ((x * m0) + (y * m3));
-                a.y = (z * m7) + ((x * m1) + (y * m4));
-                a.z = (z * m8) + ((x * m2) + (y * m5));
+                anchorWorld.x = (z * m6) + ((x * m0) + (y * m3));
+                anchorWorld.y = (z * m7) + ((x * m1) + (y * m4));
+                anchorWorld.z = (z * m8) + ((x * m2) + (y * m5));
             } else {
                 {
                     float m6, m0, m3;
                     m3 = m[3];
                     m0 = m[0];
                     m6 = m[6];
-                    a.x = (objF[0x24C / 4] * m6) + ((objF[0x244 / 4] * m0) + (objF[0x248 / 4] * m3));
+                    anchorWorld.x = (objF[0x24C / 4] * m6) + ((objF[0x244 / 4] * m0) + (objF[0x248 / 4] * m3));
                 }
                 {
                     float m7, m1, m4;
                     m4 = m[4];
                     m1 = m[1];
                     m7 = m[7];
-                    a.y = (objF[0x24C / 4] * m7) + ((objF[0x244 / 4] * m1) + (objF[0x248 / 4] * m4));
+                    anchorWorld.y = (objF[0x24C / 4] * m7) + ((objF[0x244 / 4] * m1) + (objF[0x248 / 4] * m4));
                 }
                 {
                     float m8, m2, m5;
                     m5 = m[5];
                     m2 = m[2];
                     m8 = m[8];
-                    a.z = (objF[0x24C / 4] * m8) + ((objF[0x244 / 4] * m2) + (objF[0x248 / 4] * m5));
+                    anchorWorld.z = (objF[0x24C / 4] * m8) + ((objF[0x244 / 4] * m2) + (objF[0x248 / 4] * m5));
                 }
             }
-            a.x += m[9];
-            a.y += m[10];
-            a.z += m[11];
+            anchorWorld.x += m[9];
+            anchorWorld.y += m[10];
+            anchorWorld.z += m[11];
 
             parent = *(char **)(obj + 0x23C);
             if (parent != 0) {
@@ -1469,7 +1477,7 @@ void fn_801AC544(void *arg0) {
                 m = (float *)(parent + 0x1EC);
                 {
                     float *v = (float *)(parent + 0x244);
-                    if (&b == (Vec *)v) {
+                    if (&parentAnchorWorld == (Vec *)v) {
                         float m3, x, m0, y, m4, m1, z, m6, m7, m2, m5, m8;
                         m3 = m[3];
                         y = v[1];
@@ -1483,45 +1491,45 @@ void fn_801AC544(void *arg0) {
                         z = v[2];
                         m7 = m[7];
                         m8 = m[8];
-                        b.x = (z * m6) + ((x * m0) + (y * m3));
-                        b.y = (z * m7) + ((x * m1) + (y * m4));
-                        b.z = (z * m8) + ((x * m2) + (y * m5));
+                        parentAnchorWorld.x = (z * m6) + ((x * m0) + (y * m3));
+                        parentAnchorWorld.y = (z * m7) + ((x * m1) + (y * m4));
+                        parentAnchorWorld.z = (z * m8) + ((x * m2) + (y * m5));
                     } else {
                         {
                             float m6, m0, m3;
                             m3 = m[3];
                             m0 = m[0];
                             m6 = m[6];
-                            b.x = (v[2] * m6) + ((v[0] * m0) + (v[1] * m3));
+                            parentAnchorWorld.x = (v[2] * m6) + ((v[0] * m0) + (v[1] * m3));
                         }
                         {
                             float m7, m1, m4;
                             m4 = m[4];
                             m1 = m[1];
                             m7 = m[7];
-                            b.y = (v[2] * m7) + ((v[0] * m1) + (v[1] * m4));
+                            parentAnchorWorld.y = (v[2] * m7) + ((v[0] * m1) + (v[1] * m4));
                         }
                         {
                             float m8, m2, m5;
                             m5 = m[5];
                             m2 = m[2];
                             m8 = m[8];
-                            b.z = (v[2] * m8) + ((v[0] * m2) + (v[1] * m5));
+                            parentAnchorWorld.z = (v[2] * m8) + ((v[0] * m2) + (v[1] * m5));
                         }
                     }
                 }
-                b.x += m[9];
-                b.y += m[10];
-                b.z += m[11];
+                parentAnchorWorld.x += m[9];
+                parentAnchorWorld.y += m[10];
+                parentAnchorWorld.z += m[11];
 
                 for (j = 0; j < 5; j++, nlinks++) {
                     if (j > 0) {
                         float s, t;
                         t = (float)j / 5.0f;
                         s = 1.0f - t;
-                        points[npoints].x = (b.x * s) + (a.x * t);
-                        points[npoints].y = (b.y * s) + (a.y * t);
-                        points[npoints].z = (b.z * s) + (a.z * t);
+                        points[npoints].x = (parentAnchorWorld.x * s) + (anchorWorld.x * t);
+                        points[npoints].y = (parentAnchorWorld.y * s) + (anchorWorld.y * t);
+                        points[npoints].z = (parentAnchorWorld.z * s) + (anchorWorld.z * t);
                         points[npoints].a = 1.0f;
                         points[npoints].b = 1.0f;
                         npoints++;
@@ -1539,9 +1547,9 @@ void fn_801AC544(void *arg0) {
             nanchors++;
 
             *(int *)(obj + 0x254) = npoints;
-            points[npoints].x = a.x;
-            points[npoints].y = a.y;
-            points[npoints].z = a.z;
+            points[npoints].x = anchorWorld.x;
+            points[npoints].y = anchorWorld.y;
+            points[npoints].z = anchorWorld.z;
             points[npoints].a = 1.0f;
             points[npoints].b = 1.0f;
             npoints++;
