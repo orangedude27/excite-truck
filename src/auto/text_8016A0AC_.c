@@ -101,9 +101,7 @@ extern char sFreestyleRingModelFmt[];
 typedef struct { f32 f[9]; s32 w[3]; } FadeDrawXform;
 typedef struct { f32 f[9]; } Mat3x3;
 typedef struct { s32 w[3]; } Pos3;
-#define Blk8016A438 FadeDrawXform
-#define Mat9_8016A438 Mat3x3
-#define Vec3_8016A438 Pos3
+
 extern f32 getGameTimeSeconds(void);
 extern void DrawList_setAlpha(f32);
 extern void DrawList_resetAlpha(void);
