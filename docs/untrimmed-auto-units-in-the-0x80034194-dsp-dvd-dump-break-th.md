@@ -2,45 +2,54 @@
 
 # Untrimmed auto units in the 0x80034194 DSP/DVD dump and the whole-game link
 
-**Status: resolved (re-verified this session).** The whole-game link is GREEN again: a
-comment-only `edit_file` probe on the linked unit `src/auto/text_800056C8.c` landed with
-"every matched function still matches", and `file_status` reports `src/auto/text_800375A8.c`
-(1/1 matched) and `src/auto/text_80039424.c` (5/5 matched) as LINKED. The dump copies are
-still physically in those files (the surplus `fn_8003xxxx` bodies remain at their old line
-numbers), so whatever fixed the link did so on the build/harness side (surplus dump bodies are
-no longer pulled into the linked objects), not by trimming the sources. The old trim recipe
-below is kept only as history; **no user action is needed for the link any more.**
+**Status: RED (re-verified live this session).** A comment-only `edit_file` probe on the
+linked unit `src/auto/text_800D2480.cpp` was rejected with `multiply-defined:
+'__DVDHandleError' in text_80039424.o` (also `__DVDHandleFatalCommandResult`, `fn_80035C64`,
+`fn_80035CB4`, `fn_80035DA8`, `fn_80037A8C`, `__DVDHandleDriveError`, `fn_8003801C`,
+`too many link errors`). The same session's edit on the *not-yet-linked* unit
+`src/auto/text_80034194.c` landed ("every matched function still matches"), so the edit guard
+builds/links the whole game only for units that are already LINKED. Every guarded edit to a
+linked unit is therefore refused project-wide, comment-only ones included. An earlier revision
+of this page claimed the link was green; that is not the state of the tree now.
 
-## History: what the problem was
+## The three copies
 
-`src/auto/text_800375A8.c` and `src/auto/text_80039424.c` are linked units whose ranges are
-`0x800375A8-0x8003773C` (1 function, [onDiscHeaderReadComplete](../src/auto/text_800375A8.c "[[onDiscHeaderReadComplete]]")) and
-`0x80039424-0x8003998C` (5 functions, [dvdCancelAll](../src/auto/text_80039424.c "[[dvdCancelAll]]"), [cbForCancel](../src/auto/text_80039424.c "[[cbForCancel]]"),
-[DVDCancelAsyncCore](../src/auto/text_80039424.c "[[DVDCancelAsyncCore]]"), [DVDCancel](../src/auto/text_80039424.c "[[DVDCancel]]"), cancelSyncDoneCallback). Each file held a verbatim copy
-of the whole `0x80034194-0x8003A45C` DSP/DVD dump (~3348 lines), so both objects defined every
-dump symbol twice and the guard rejected every guarded edit project-wide with
-`multiply-defined` link errors (`fn_80035C64`, `__DVDHandleFatalCommandResult`,
-`fn_800393D4`, `__DVDGetCoverStatus`, ...), naming `text_80039424.o`. A third full copy was
-`src/revolution/DVD/dvd_donor.c` (unlinked slice `0x8003998C-0x80039CE4`). The documented fix
-was a coordinated three-file trim in one build; that recipe is obsolete now that the link is
-green without it.
+The whole `0x80034194`-`0x80039CE0` DSP/DVD region exists as three near-identical files:
 
-## What is still broken (verified live after the link fix)
+| file | unit status | owns (its real range) |
+| --- | --- | --- |
+| `src/auto/text_80034194.c` | not linked yet, 26/60 matched | `0x80034194-0x80035C64` |
+| `src/auto/text_800375A8.c` | LINKED, 1/1 matched | `0x800375A8-0x8003773C` ([onDiscHeaderReadComplete](../src/auto/text_800375A8.c "[[onDiscHeaderReadComplete]]")) |
+| `src/auto/text_80039424.c` | LINKED, 5/5 matched | `0x80039424-0x8003998C` ([DVDReadPrio](../src/auto/text_80034194.c "[[DVDReadPrio]]"), [DVDCancel](../src/auto/text_80039424.c "[[DVDCancel]]"), cancelSyncDoneCallback, [dvdCancelAll](../src/auto/text_80039424.c "[[dvdCancelAll]]"), [cbForCancel](../src/auto/text_80039424.c "[[cbForCancel]]")) |
 
-- The `target_function`-stripping bug stands: `get_candidate`, `get_function`, `get_assembly`,
+The two linked files still hold the full ~3600-line dump each; their line numbers line up
+(`fn_8003773C` at 2292, `DVDReadPrio` at 3315, `fn_80039CE0` at 3630), i.e. the surplus bodies
+are verbatim copies, so both objects define every dump symbol and the link stops.
+
+## Why an agent cannot trim it through the guarded tools
+
+The five functions that `src/auto/text_80039424.c` really owns reference symbols that only the
+surplus dump part defines: `stateReady`, `__DVDPopWaitingQueue`, `DVDCancelAsync`,
+`DVDCancelAsyncCore`, `ExecutingBlock`, `PauseFlag`, `DummyBlock`, `__DVDThreadQueue`. Trimming
+the surplus region in one file therefore leaves undefined references until the sibling file is
+trimmed too, and the guard requires a byte-identical build *after every single edit* - no
+intermediate state can pass. What is needed is the app's boundary/split machinery
+(`propose_change` with `keep`/`data`/`split_gap`/`delay_slot`), which is unusable while the
+`target_function`-stripping bug lasts (see below).
+
+History, kept as a recipe for the user: trim `src/auto/text_800375A8.c` **and**
+`src/auto/text_80039424.c` down to their own ranges in one go (drop everything outside the
+range, keep the includes/typedefs/externs the kept functions use, and declare the callees above
+and below the range as `extern`). A third full copy used to live in
+`src/revolution/DVD/dvd_donor.c` (unlinked slice `0x8003998C-0x80039CE4`).
+
+## What else is broken (verified this session)
+
+- The `target_function`-stripping bug stands: `get_function`, `get_candidate`, `get_assembly`,
   `compile_and_diff`, `compile_patch`, `try_local_repairs`, `polish_function`, `make_readable`,
-  `release_function`, `add_note` all return `bad arguments ... missing target_function`.
-  Working tools: `read_file`, `search_code`, `file_status`, `list_functions`, `edit_file`,
-  `rename_symbol`, `claim_readable`, `claim_function`, `get_claims`, docs tools.
-- A stuck claim lease on `initCreditsPageItem` (unit `main/auto/text_80263F30_`, best score 12,
-  rev `302b84a6498b41838c4d`, token `e0c1a32e475d1b4556bd6ab9`) blocks `claim_readable` and new
-  claims; it can be neither matched (compile tools dead) nor released (release dead). When the
-  compile tools are fixed: run `try_local_repairs` on that revision (remaining families:
-  signedness=3, declaration_order=1), then release.
-- `rename_symbol` still refuses wide renames (limit 50 units): the runtime static-destructor
-  registrar [fn\_8000D838](../src/auto/text_8000D838.c "[[fn_8000D838]]") (tags a record 0x31 and pushes it onto the global dtor chain, called
-  from ~100 .ctors thunks; this session its rename to `pushDtorRecord` was rejected with
-  "would rebuild 355 units") cannot get a descriptive global name, and its collision check
-  counts the per-file `#define` aliases (`registerStaticDtorRecord`, `pushStaticDtorRecord`,
-  `chainStaticDtorRecord`, `registerGlobalDtorRecord`, `registerDtorRecord`), so those names are
-  taken too.
+  `release_function`, `add_note` all answer `bad arguments ... missing target_function`, so no
+  readable flag can be set and `claim_readable` keeps returning the same function.
+- Working tools: `read_file`, `search_code`, `edit_file` (non-linked units only),
+  `file_status`, `get_claims`, `claim_readable` (no renewal on refusal), docs tools.
+- `rename_symbol` is effectively blocked for anything duplicated across the DSP/DVD and FFT
+  units, because a rename rebuilds the linked units too and the link is red.
