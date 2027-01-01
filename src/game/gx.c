@@ -1543,84 +1543,87 @@ int gxAllocTransformRecord(const void *matrix)
   return nextSlot;
 }
 #pragma pop
-void gxApplyTransformRecord(int arg0)
-{
-  unsigned char *a;
-  int *rec32;
-  unsigned char *rec8;
-  float tmp[12];
-  if (((unsigned) arg0) == ((unsigned) gLastAppliedRecordHandle))
+  /** Applies a transform record allocated by gxAllocTransformRecord: writes the record's
+   *  rotation/translation into gViewMtx and copies the record's TEV-color/light-state
+   *  block back into gPendingTevState (setting its dirty flags). Handle 0 restores the
+   *  identity matrix instead; the last applied handle is remembered so repeat calls are
+   *  no-ops. Both paths mark gXformDirty so the renderer reloads the view matrix.
+   *  (lbl_80564F8C is 1.0f and lbl_80564F88 is 0.0f in .sdata2.) */
+  void gxApplyTransformRecord(int handle)
   {
-    return;
+    float identity[12];
+    if (((unsigned) handle) == ((unsigned) gLastAppliedRecordHandle))
+    {
+      return;
+    }
+    if (handle != 0)
+    {
+      struct GxMat33 { float m[9]; };
+      struct GxVec3 { float v[3]; };
+      struct GxXform { struct GxMat33 rot; struct GxVec3 pos; };
+      struct GxRec {
+        struct GxMat33 rot;
+        struct GxVec3 pos;
+        unsigned char b[9];
+        unsigned char pad[3];
+        struct GxVec3 vec;
+        float f48;
+      };
+      struct GxLightState {
+        unsigned char b[9];
+        unsigned char pad[3];
+        struct GxVec3 vec;
+        float f18;
+        unsigned char pad2[0x40];
+        unsigned char dirty;
+      };
+      struct GxRec *rec = ((struct GxRec *) gGxRecordTable) + (handle - 1);
+      struct GxXform *dst = (struct GxXform *) gViewMtx;
+      struct GxLightState *ls = (struct GxLightState *) (&gPendingTevState);
+      unsigned char *temp;
+      dst->rot = rec->rot;
+      dst->pos = rec->pos;
+      gXformDirty = 1;
+      temp = ls->b;
+      temp[0] = rec->b[0];
+      ls->b[1] = rec->b[1];
+      ls->b[2] = rec->b[2];
+      ls->b[3] = rec->b[3];
+      ls->b[4] = rec->b[4];
+      ls->b[5] = rec->b[5];
+      ls->b[6] = rec->b[6];
+      ls->b[7] = rec->b[7];
+      ls->b[8] = rec->b[8];
+      ls->vec = rec->vec;
+      ls->f18 = rec->f48;
+      ls->dirty = 1;
+    }
+    else
+    {
+      float *srcWords = identity;
+      int *dstWords = (int *) gViewMtx;
+      identity[0] = lbl_80564F8C; identity[1] = lbl_80564F88;
+      identity[2] = lbl_80564F88; identity[3] = lbl_80564F88;
+      identity[4] = lbl_80564F8C; identity[5] = lbl_80564F88;
+      identity[6] = lbl_80564F88; identity[7] = lbl_80564F88;
+      identity[8] = lbl_80564F8C; identity[9] = lbl_80564F88;
+      identity[10] = lbl_80564F88; identity[11] = lbl_80564F88;
+      *(dstWords++) = ((int *) srcWords)[0];
+      *(dstWords++) = ((int *) srcWords)[1];
+      *(dstWords++) = ((int *) srcWords)[2];
+      *(dstWords++) = ((int *) srcWords)[3];
+      *(dstWords++) = ((int *) srcWords)[4];
+      *(dstWords++) = ((int *) srcWords)[5];
+      *(dstWords++) = ((int *) srcWords)[6];
+      *(dstWords++) = ((int *) srcWords)[7];
+      *(dstWords++) = ((int *) srcWords)[8];
+      *(dstWords++) = ((int *) srcWords)[9];
+      *(dstWords++) = ((int *) srcWords)[10];
+      *dstWords = ((int *) srcWords)[11];
+      gXformDirty = 1;
+    }
+    gLastAppliedRecordHandle = handle;
   }
-  if (arg0 != 0)
-  {
-    struct GxMat33 { float m[9]; };
-    struct GxVec3 { float v[3]; };
-    struct GxXform { struct GxMat33 rot; struct GxVec3 pos; };
-    struct GxRec {
-      struct GxMat33 rot;
-      struct GxVec3 pos;
-      unsigned char b[9];
-      unsigned char pad[3];
-      struct GxVec3 vec;
-      float f48;
-    };
-    struct GxLightState {
-      unsigned char b[9];
-      unsigned char pad[3];
-      struct GxVec3 vec;
-      float f18;
-      unsigned char pad2[0x40];
-      unsigned char dirty;
-    };
-    struct GxRec *rec = ((struct GxRec *) gGxRecordTable) + (arg0 - 1);
-    struct GxXform *dst = (struct GxXform *) gViewMtx;
-    struct GxLightState *ls = (struct GxLightState *) (&gPendingTevState);
-    unsigned char *temp;
-    dst->rot = rec->rot;
-    dst->pos = rec->pos;
-    gXformDirty = 1;
-    temp = ls->b;
-    temp[0] = rec->b[0];
-    ls->b[1] = rec->b[1];
-    ls->b[2] = rec->b[2];
-    ls->b[3] = rec->b[3];
-    ls->b[4] = rec->b[4];
-    ls->b[5] = rec->b[5];
-    ls->b[6] = rec->b[6];
-    ls->b[7] = rec->b[7];
-    ls->b[8] = rec->b[8];
-    ls->vec = rec->vec;
-    ls->f18 = rec->f48;
-    ls->dirty = 1;
-  }
-  else
-  {
-    float *t = tmp;
-    int *d = (int *) gViewMtx;
-    tmp[0] = lbl_80564F8C; tmp[1] = lbl_80564F88;
-    tmp[2] = lbl_80564F88; tmp[3] = lbl_80564F88;
-    tmp[4] = lbl_80564F8C; tmp[5] = lbl_80564F88;
-    tmp[6] = lbl_80564F88; tmp[7] = lbl_80564F88;
-    tmp[8] = lbl_80564F8C; tmp[9] = lbl_80564F88;
-    tmp[10] = lbl_80564F88; tmp[11] = lbl_80564F88;
-    *(d++) = ((int *) t)[0];
-    *(d++) = ((int *) t)[1];
-    *(d++) = ((int *) t)[2];
-    *(d++) = ((int *) t)[3];
-    *(d++) = ((int *) t)[4];
-    *(d++) = ((int *) t)[5];
-    *(d++) = ((int *) t)[6];
-    *(d++) = ((int *) t)[7];
-    *(d++) = ((int *) t)[8];
-    *(d++) = ((int *) t)[9];
-    *(d++) = ((int *) t)[10];
-    *d = ((int *) t)[11];
-    gXformDirty = 1;
-  }
-  gLastAppliedRecordHandle = arg0;
-}
 /* Screenshot hotkey handler: aborts an in-progress capture, otherwise stores the output filename, flags the capture pending, and optionally starts the tile-capture sweep immediately. */ void requestScreenshot(char *filename, int immediate)
 {
   extern unsigned long tileCaptureIndex;
