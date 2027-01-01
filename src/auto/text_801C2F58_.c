@@ -212,7 +212,7 @@ static inline void mtx_to_quat(float m[3][3], float *q) {
 #pragma use_lmw_stmw off
 #pragma ppc_psq_save off
 #pragma scheduling invalid_target
-void fn_801C2FF4(float *out, float *a, float *b, float weight)
+void slerpTransformMatrices(float *out, float *a, float *b, float weight)
 {
   float av[4];
   float bv[4];
@@ -1665,7 +1665,7 @@ s32 fn_801C5B68(char *arg0, s32 arg1) {
             }
             var_f23 = var_f0_2;
         }
-        fn_801C2FF4((f32 *)arg0, (f32 *)((char *)state + 0x68), (f32 *)arg0, var_f23);
+        slerpTransformMatrices((f32 *)arg0, (f32 *)((char *)state + 0x68), (f32 *)arg0, var_f23);
         (*(f32 *)((char *)(state) + 0x50)) = (f32) ((*(f32 *)((char *)(state) + 0x98)) + (var_f23 * ((*(f32 *)((char *)(state) + 0x50)) - (*(f32 *)((char *)(state) + 0x98)))));
     } else {
         {
