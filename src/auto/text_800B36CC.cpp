@@ -15299,29 +15299,29 @@ extern "C" void fn_800BC538(u8 *arg0, u8 *arg1, u8 *arg2, s32 arg3, u8 *arg4, s1
  * on first use from the shallow or steep ramp and applied (even step scales A into B,
  * odd step copies A to B and attenuates A).  All products are 12.20 fixed point. */
 extern s32 lbl_802F3238[];
-extern "C" void applyRampScalePair(void *arg0, s16 arg1, s16 arg2, void *arg3, void *arg4) {
-    u8 *t = (u8 *)lbl_802F3238;
-    s32 *tab0 = (s32 *)lbl_802F3238;
-    s32 *tab1 = (s32 *)(lbl_802F3238 + 0x20);
-    Fn800BD710Obj *obj = (Fn800BD710Obj *)arg0;
-    s32 *out0 = (s32 *)arg3;
-    s32 *out1 = (s32 *)arg4;
-    if (obj->mode == 0) {
-        s32 v = *out0;
-        s32 a = tab1[arg2];
-        s32 b = tab0[arg2];
-        *out1 = fn_800C0E7C_fxmul(v, a);
-        *out0 = fn_800C0E7C_fxmul(*out0, b);
+extern "C" void applyRampScalePair(void *effectPtr, s16 rampSet, s16 step, void *slotAPtr, void *slotBPtr) {
+    u8 *rampBytes = (u8 *)lbl_802F3238;
+    s32 *fadeInRamp = (s32 *)lbl_802F3238;
+    s32 *fadeOutRamp = (s32 *)(lbl_802F3238 + 0x20);
+    Fn800BD710Obj *effect = (Fn800BD710Obj *)effectPtr;
+    s32 *slotA = (s32 *)slotAPtr;
+    s32 *slotB = (s32 *)slotBPtr;
+    if (effect->mode == 0) {
+        s32 curA = *slotA;
+        s32 fadeOut = fadeOutRamp[step];
+        s32 fadeIn = fadeInRamp[step];
+        *slotB = fn_800C0E7C_fxmul(curA, fadeOut);
+        *slotA = fn_800C0E7C_fxmul(*slotA, fadeIn);
         return;
     }
-    if (obj->inited == 0) {
-        obj->inited = 1;
-        if (arg1 == 1) {
-            s32 i = 0;
-            u8 *src = t + 0xE8;
-            u8 *dst = (u8 *)obj;
-            for (s32 c = 0; c < 2; c++) {
-                i += 0x10;
+    if (effect->inited == 0) {
+        effect->inited = 1;
+        if (rampSet == 1) {
+            s32 entryOffset = 0;
+            u8 *src = rampBytes + 0xE8;
+            u8 *dst = (u8 *)effect;
+            for (s32 block = 0; block < 2; block++) {
+                entryOffset += 0x10;
                 *(s16 *)(dst + 0xA6E) = (s16)*(s32 *)(src + 0x0);
                 *(s16 *)(dst + 0xA70) = (s16)*(s32 *)(src + 0x4);
                 *(s16 *)(dst + 0xA72) = (s16)*(s32 *)(src + 0x8);
@@ -15335,21 +15335,21 @@ extern "C" void applyRampScalePair(void *arg0, s16 arg1, s16 arg2, void *arg3, v
                 *(s16 *)(dst + 0xA82) = (s16)*(s32 *)(src + 0x28);
                 *(s16 *)(dst + 0xA84) = (s16)*(s32 *)(src + 0x2C);
                 *(s16 *)(dst + 0xA86) = (s16)*(s32 *)(src + 0x30);
-                s32 e = *(s32 *)(src + 0x38);
+                s32 word0 = *(s32 *)(src + 0x38);
                 *(s16 *)(dst + 0xA88) = (s16)*(s32 *)(src + 0x34);
-                s32 f = *(s32 *)(src + 0x3C);
+                s32 word1 = *(s32 *)(src + 0x3C);
                 src += 0x40;
-                *(s16 *)(dst + 0xA8A) = (s16)e;
-                *(s16 *)(dst + 0xA8C) = (s16)f;
+                *(s16 *)(dst + 0xA8A) = (s16)word0;
+                *(s16 *)(dst + 0xA8C) = (s16)word1;
                 dst += 0x20;
             }
-            *(s16 *)((u8 *)obj + i * 2 + 0xA6E) = (s16)*(s32 *)(t + 0xE8 + i * 4);
+            *(s16 *)((u8 *)effect + entryOffset * 2 + 0xA6E) = (s16)*(s32 *)(rampBytes + 0xE8 + entryOffset * 4);
         } else {
-            u8 *src = t + 0x40;
-            s32 i = 0;
-            u8 *dst = (u8 *)obj;
-            for (s32 c = 0; c < 2; c++) {
-                i += 0x10;
+            u8 *src = rampBytes + 0x40;
+            s32 entryOffset = 0;
+            u8 *dst = (u8 *)effect;
+            for (s32 block = 0; block < 2; block++) {
+                entryOffset += 0x10;
                 *(s16 *)(dst + 0xA6E) = (s16)*(s32 *)(src + 0x0);
                 *(s16 *)(dst + 0xA70) = (s16)*(s32 *)(src + 0x4);
                 *(s16 *)(dst + 0xA72) = (s16)*(s32 *)(src + 0x8);
@@ -15363,26 +15363,26 @@ extern "C" void applyRampScalePair(void *arg0, s16 arg1, s16 arg2, void *arg3, v
                 *(s16 *)(dst + 0xA82) = (s16)*(s32 *)(src + 0x28);
                 *(s16 *)(dst + 0xA84) = (s16)*(s32 *)(src + 0x2C);
                 *(s16 *)(dst + 0xA86) = (s16)*(s32 *)(src + 0x30);
-                s32 e = *(s32 *)(src + 0x38);
+                s32 word0 = *(s32 *)(src + 0x38);
                 *(s16 *)(dst + 0xA88) = (s16)*(s32 *)(src + 0x34);
-                s32 f = *(s32 *)(src + 0x3C);
+                s32 word1 = *(s32 *)(src + 0x3C);
                 src += 0x40;
-                *(s16 *)(dst + 0xA8A) = (s16)e;
-                *(s16 *)(dst + 0xA8C) = (s16)f;
+                *(s16 *)(dst + 0xA8A) = (s16)word0;
+                *(s16 *)(dst + 0xA8C) = (s16)word1;
                 dst += 0x20;
             }
-            *(s16 *)((u8 *)obj + i * 2 + 0xA6E) = (s16)*(s32 *)(t + 0x40 + i * 4);
+            *(s16 *)((u8 *)effect + entryOffset * 2 + 0xA6E) = (s16)*(s32 *)(rampBytes + 0x40 + entryOffset * 4);
         }
     }
-    if ((arg2 & 1) == 1) {
-        s16 v = *(s16 *)((u8 *)obj + (s16)(arg2 + 1) * 2 + 0xA6E);
-        *out1 = *out0;
-        *out0 = fn_800C0E7C_fxmul(*out0, v);
+    if ((step & 1) == 1) {
+        s16 factor = *(s16 *)((u8 *)effect + (s16)(step + 1) * 2 + 0xA6E);
+        *slotB = *slotA;
+        *slotA = fn_800C0E7C_fxmul(*slotA, factor);
         return;
     }
-    s32 v = *out0;
-    s16 tv = *(s16 *)((u8 *)obj + arg2 * 2 + 0xA6E);
-    *out1 = fn_800C0E7C_fxmul(v, tv);
+    s32 curA = *slotA;
+    s16 tabFactor = *(s16 *)((u8 *)effect + step * 2 + 0xA6E);
+    *slotB = fn_800C0E7C_fxmul(curA, tabFactor);
 }
 
 extern "C" s16 fn_800BDD7C(s32, s32, s32 *);
