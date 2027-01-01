@@ -132,7 +132,7 @@ extern float randFloatInRange(int rngSlot, float minValue, float maxValue);
 extern void applyExternalImpulse(void *phob, int sourceId, int mergeKey, float *direction, float *contact, int tag, int contactOverride, void *owner, float magnitude);
 /* The blast's tunables: 1.0f, the minimum squared distance that still reacts,
    the contact-point jitter range, and how far the push is biased downwards. */
-extern float floatMinDistSq, floatOnePointZero, floatJitterMin, floatJitterMax, floatBlastDownBias;
+extern float blastMinDistSq, floatOnePointZero, floatJitterMin, floatJitterMax, floatBlastDownBias;
 #pragma cplusplus on
 /* A physics object (phob) as the blast sees it: only the "can this be pushed?"
    query, which is vtable slot 15, is called. */
@@ -181,7 +181,7 @@ extern "C" void applyRadialBlastAtPoint(float *origin, int sourceObject, float b
     gatherPhobLists(phobLists, &listCount, origin);
     fullFactor = floatOnePointZero;
     downBias = floatBlastDownBias;
-    minDistSq = floatMinDistSq;
+    minDistSq = blastMinDistSq;
     listIter = phobLists;
     for (listIndex=0; listIndex<listCount; ) {
         listNode = (void **)**listIter;
@@ -794,7 +794,6 @@ void fn_8017E3C4(void *arg0, void *arg1, short *arg2)
   void *veh;
   void **ftbl;
   char *p;
-  float t;
   float *out = (float *) arg1;
   if ((*((int *) (((char *) __AXFXGetLfoSinTable_801769CC()) + 4))) & 0x10000)
   {
@@ -822,20 +821,20 @@ void fn_8017E3C4(void *arg0, void *arg1, short *arg2)
   }
   veh = getDeitySlot(*((int *) (((char *) arg0) + 0x1F8)));
   p = (char *) ((struct VT8017DCB4 *) veh)->f4();
-  t = randFloatInRange(4, lbl_80561C38, lbl_80561C3C);
+  e = randFloatInRange(4, lbl_80561C38, lbl_80561C3C);
   kc.q = *((float **) (p + 4));
   kc.t = *((float *) (p + 8));
   kc.unk = *((int *) (p + 0xc));
   {
     struct KeyCtx *pkc = &kc;
-    while (t > kc.q[6])
+    while (e > kc.q[6])
     {
-      t -= pkc->q[6];
+      e -= pkc->q[6];
       pkc->q = *((float **) (((char *) pkc->q) + 0x14));
     }
   }
 
-  a = kc.q[10] + (((*((float **) (((char *) kc.q) + 0x14)))[10] - kc.q[10]) * kc.t);
+  a = kc.q[10] + (kc.t * ((*((float **) (((char *) kc.q) + 0x14)))[10] - kc.q[10]));
   jitter = randFloatInRange(4, (-a) * lbl_80561C40, a * lbl_80561C40);
   ((float *) arg1)[0] = kc.q[0] + (kc.t * ((*((float **) (((char *) kc.q) + 0x14)))[0] - kc.q[0]));
   ((float *) arg1)[1] = kc.q[1] + (kc.t * ((*((float **) (((char *) kc.q) + 0x14)))[1] - kc.q[1]));
@@ -858,7 +857,6 @@ void fn_8017E3C4(void *arg0, void *arg1, short *arg2)
   invalidateIndex(arg2);
   if (probeGroundSurface(arg2, query) == 0)
   {
-    float z0 = lbl_80561BE0;
     out[0] = kc.q[0] + (kc.t * ((*((float **) (((char *) kc.q) + 0x14)))[0] - kc.q[0]));
     out[1] = kc.q[1] + (kc.t * ((*((float **) (((char *) kc.q) + 0x14)))[1] - kc.q[1]));
     bd2[0] = kc.q[2] + (kc.t * ((*((float **) (((char *) kc.q) + 0x14)))[2] - kc.q[2]));
