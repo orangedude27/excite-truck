@@ -1173,13 +1173,13 @@ extern char sFreeListHeader;
 extern void cancelAsyncRequestStream(int);
 extern void drTexRecordFreeThunk(void *);
 extern void TexRequestMoveToFront(int **, int, int *);
-extern char lbl_8034B9F4;
+extern char sQuickUnloadName;
 #pragma push
 #pragma small_data on
 DECL_SECTION(".sdata") extern char gTextureManager[];
 #pragma push
 #pragma scheduling invalid_target
-DECL_SECTION(".data") extern char lbl_8034B9F4;
+DECL_SECTION(".data") extern char sQuickUnloadName;
 void releaseTextureSlotResource(int arg0)
 {
   char *temp_r31;
@@ -1250,7 +1250,7 @@ void releaseTextureSlotResource(int arg0)
     }
     while (merged != 0);
     *((int *) (temp_r30 + 0x44)) = 0;
-    ((void (*)(void *, void *)) textureNoopCallback)(temp_r30 + 4, &lbl_8034B9F4);
+    ((void (*)(void *, void *)) textureNoopCallback)(temp_r30 + 4, &sQuickUnloadName);
   }
   else
     if (merged == 1)
