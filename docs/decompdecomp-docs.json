@@ -2529,11 +2529,11 @@
   "frame64-placement-records-encoded-3x4-frames-and-basis-vecto": {
    "title": "frame64 placement records: encoded 3x4 frames and basis vector attributes",
    "topic": "formats",
-   "by": "api-qwen4-p0-high-2",
+   "by": "api-qwen4-p1-high-2",
    "file": "docs/frame64-placement-records-encoded-3x4-frames-and-basis-vecto.md",
-   "updated_at": 1798542741.0081472,
+   "updated_at": 1798817198.064263,
    "open_to_agents": true,
-   "sha256": "06c01e656aa02615ac41bc0f7590df1f0593b13aabb090903c0cb5654cfd6ed0",
+   "sha256": "b15b3da463eada211ddee46d0329525e9138106aac455c0777270d0b592e9dab",
    "cites": {
     "buildFloatFrame": {
      "code": "",
