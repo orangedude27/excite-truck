@@ -91,7 +91,7 @@ extern s32 nextStaticObjectId;
 extern u8 lbl_8055EC3C;
 extern void *staticGobList;
 extern void *staticGobListDrawLast;
-__declspec(section ".sdata") extern char lbl_8055B398[];
+__declspec(section ".sdata") extern char sKeyPath[];
 __declspec(section ".sdata") extern char lbl_8055B3A0[];
 extern u8 gBatchedGobVtable[];
 extern const float gZero;
@@ -2897,7 +2897,7 @@ extern "C" void fn_801FB420(const void *arg0, const void *arg1) {
     if ((self->flags & 4) != 0) {
         s32 isStatic;
         ParVObj *o34 = par->vobj;
-        if (o34 != 0 && o34->vC(lbl_8055B398) != 0) {
+        if (o34 != 0 && o34->vC(sKeyPath) != 0) {
             isStatic = 0;
         } else {
             s32 t = self->shapeType - 6;
