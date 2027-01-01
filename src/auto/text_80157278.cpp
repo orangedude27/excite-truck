@@ -1367,10 +1367,10 @@ static inline void removeBonusListenerAt(int index) {
     if (index >= l->count) return;
     last = l->count - 1;
     if (index != last) {
-        void **items = (void **)((UnkFD34 *)bonusListenerList)[0].items;
+        void **items = (void **)((BonusListenerVector *)bonusListenerList)[0].items;
         items[index] = items[last];
     }
-    ((volatile UnkFD34 *)bonusListenerList)->count = ((volatile UnkFD34 *)bonusListenerList)->count - 1;
+    ((volatile BonusListenerVector *)bonusListenerList)->count = ((volatile BonusListenerVector *)bonusListenerList)->count - 1;
 }
 #pragma push
 #pragma inline_depth(8)
