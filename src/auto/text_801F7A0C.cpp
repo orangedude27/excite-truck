@@ -13,7 +13,7 @@ extern "C" s32 activeAnimCount;
 extern "C" const char sKeyDropHeight[];
 extern "C" const f32 sOneInchInMeters;
 extern "C" {
-__declspec(section ".sdata") extern const char lbl_8055B3B8[];
+__declspec(section ".sdata") extern const char sKeyEWSound[];
 __declspec(section ".sdata") extern const char lbl_8055B3C0[];
 extern const char lbl_8033B578[];
 extern const char lbl_80488898[];
@@ -3540,7 +3540,7 @@ extern "C" void fn_801FC4E8(void *self, void *arg1) {
     struct ResourceValue { virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3(); virtual void a4(); virtual void a5(); virtual void a6(); virtual void a7(); virtual f32 value(const char *); };
     struct ResourceUpdate { virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3(); virtual void a4(); virtual void a5(); virtual void a6(); virtual void a7(); virtual f32 update(const char *, void *, f32); };
     struct Data { s32 a; s32 b; s32 c; u8 d; u8 pad[3]; void *item; };
-    Data *data = (Data *)operatorNew(0x18, (void *)lbl_8055B3B8);
+    Data *data = (Data *)operatorNew(0x18, (void *)sKeyEWSound);
     if (data != 0) {
         volatile s32 *input = (volatile s32 *)arg1;
         s32 a = input[9];
