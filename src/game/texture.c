@@ -380,22 +380,24 @@ extern unsigned int strlen(const char *);
  * allocate the first free one: validate the name, load its "TEX " resource when no
  * handle was passed, copy the name in, and create the named texture. Returns the
  * slot index, or -1 for an empty or '.'/'#'-prefixed placeholder name. */
+/* One 0x4C-byte entry of the gTextureSlotTable slot table. */
+struct Entry {
+    int refCount;            /* 0x00 reference count; <= 0 means the slot is free */
+    char name[0x20];         /* 0x04 texture name */
+    int type;                /* 0x24 type passed to the registrar */
+    int handle;              /* 0x28 GPU texture object, freed via drFreeTexture on the last reference */
+    int resource;            /* 0x2C backing resource handle, freed via releaseResource on the last reference */
+    unsigned char flag;      /* 0x30 nonzero: cached slot, released via releaseCachedTextureRef */
+    unsigned char pad[3];
+    int category;            /* 0x34 */
+    int unk38;               /* 0x38 */
+    int size;                /* 0x3C */
+    int texRecord;           /* 0x40 texture record handle freed when the slot manager state is 2 */
+    int poolBlock;           /* 0x44 memory-pool node freed with the record */
+    int unk48;               /* 0x48 bumped on each texSelectSlot bind */
+};
+
 int findOrAllocTextureSlot(int name, int type, int resource, int category) {
-    struct Entry {
-        int refCount;
-        char name[0x20];
-        int type;
-        int handle;
-        int resource;
-        unsigned char flag;
-        unsigned char pad[3];
-        int category;
-        int unk38;
-        int size;
-        int texRecord;
-        int poolBlock;
-        int unk48;
-    };
     unsigned strings;
     int flag;
     unsigned char first;
