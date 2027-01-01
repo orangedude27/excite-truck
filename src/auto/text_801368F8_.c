@@ -538,8 +538,8 @@ void updateProxerPairPredictions(Proxer *proxer) {
                 ((ProxPair *)__repair_phase_pair)->hitA = 1;
             }
         } else {
-            ((ProxPair *)((char *)proxer->pairs + pairOffset))->hitB = 0;
-            ((ProxPair *)((char *)proxer->pairs + pairOffset))->hitA = 0;
+            PAIR_AT(proxer, pairOffset)->hitB = 0;
+            PAIR_AT(proxer, pairOffset)->hitA = 0;
         }
         recomputeProxPairDistSq((char *)proxer->pairs + pairOffset);
     }
