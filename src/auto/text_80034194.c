@@ -1399,15 +1399,15 @@ extern void fn_80037A8C(void);
  * handling category: 0 = ignore, 1 = clear/recover, 2 = retry, 3 = fatal.
  * Updates lbl_8055D8B0 with the (masked) code and tracks repeats in lbl_8055D860,
  * with special cases for certain codes and the executing command/callback state. */
-s32 fn_80035CB4(u32 arg0) {
+s32 fn_80035CB4(u32 statusCode) {
     u32 diimmval;
 
-    if (arg0 == 0x20400) {
-        lbl_8055D8B0 = arg0;
+    if (statusCode == 0x20400) {
+        lbl_8055D8B0 = statusCode;
         return 1;
     }
 
-    diimmval = arg0 & 0x00FFFFFF;
+    diimmval = statusCode & 0x00FFFFFF;
 
     if (diimmval == 0x62800 ||
         diimmval == 0x23A00 ||
