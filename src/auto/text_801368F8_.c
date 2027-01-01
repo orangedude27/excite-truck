@@ -419,14 +419,17 @@ extern float sProxHalfScale, sProxOne, sProxTouchScale, sProxDefaultTime, sProxL
  * Only pairs in which both cars carry a common state bit (both racing, both under AI control, ...)
  * are predicted at all; every other pair is marked as neither hit.  The prediction assumes the
  * pair keeps its current velocity difference:
- *  - both cars moving the same way and closing in: the faster car runs into the other, so the
- *    time until the gap shrinks to one league radius is stored with hitA = 1 (or hitB = 1 when
- *    the gap is opening and the other car catches up instead);
- *  - moving in opposite directions (dz and dVelocity of opposite sign): they meet at the point
- *    where their paths cross, so the time is |dz / dVelocity| and both are flagged;
+ *  - both cars moving the same way: when sign * dz > 0 the time is
+ *    -((sign * dz - leagueRadius) / (sign * dVelocity)) and the hitA flag is used, otherwise the
+ *    time is -((leagueRadius + sign * dz) / (sign * dVelocity)) and the hitB flag is used, with
+ *    sign being the sign of the pair's velocity.  Either way the close-rate is compared against
+ *    sProxVelocityFloor first, so a pair that is not actually closing in only gets an immediate
+ *    hit (time = maxTime) when it is already within the limit distance;
+ *  - moving toward each other (dVelocity and dz of opposite sign): the time is
+ *    (|dz| - leagueRadius) / |dVelocity| and both cars are flagged;
  *  - otherwise nobody is hit.
- * A pair that already overlaps is hit immediately, and a meeting predicted beyond maxTime falls
- * back to maxTime when the pair is within the limit distance, else to "no hit".
+ * A pair whose `near` flag is already set is hit immediately, and a meeting predicted beyond
+ * maxTime falls back to maxTime when the pair is within the limit distance, else to "no hit".
  * The extra getLeagueData(-1) call and the __repair_* locals are there for the match: the
  * original reloads the league pointer and reuses those temporaries. */
 void updateProxPairPredictions(Proxer *proxer) {
