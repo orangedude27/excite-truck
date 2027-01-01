@@ -815,7 +815,7 @@ s32 buildCoursePathGraph(void) {
                                         {
                                             s32 found;
                                             s32 poolCount = gs->pool.count;
-                                            Entry28 *poolData = gs->pool.data;
+                                            ModelEntry *poolData = gs->pool.data;
                                             Entry28 *p = poolData;
                                             for (found = 0; found < poolCount; found++, p++) {
                                                 if (p->id == aEnt->id) {
