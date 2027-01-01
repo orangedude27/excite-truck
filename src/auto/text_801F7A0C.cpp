@@ -25,7 +25,7 @@ void *createSound3D(s32, s32, void *, void *);
 }
 extern "C" void EventUnInstallHandler(void *);
 extern "C" {
-extern u8 lbl_8033B418[], lbl_8033B53C[], sRingvolShapeName[], sTubevolShapeName[];
+extern u8 lbl_8033B418[], sEwcvPolyvolName[], sRingvolShapeName[], sTubevolShapeName[];
 extern u8 sBaseShapeVtable[], sRingShapeVtable[], sTubeShapeVtable[];
 extern const f32 lbl_80563010;
 extern f32 lbl_80562FFC;
@@ -3269,7 +3269,7 @@ extern "C" void createRingShape(void *__restrict spawn) {
  * and the effect's +0x4C float to the constructor. */
 /* Allocate the 0xE0-byte "ewcv:polyvol" effect for the given spawn point and construct its POLY records from the tag list at spawn+0x58. */ extern "C" void spawnPolyvolEffect(void* spawn) {
     register f32 value = 50000.0f;
-    void* effect = operatorNew(0xE0, lbl_8033B53C);
+    void* effect = operatorNew(0xE0, sEwcvPolyvolName);
     if (effect != 0) fn_801A324C(effect, 0, (char*)spawn + 0x58, value, *(f32*)((char*)spawn + 0x4C));
 }
 #pragma pop
@@ -3694,7 +3694,7 @@ extern "C" void mrModelDrawIfVisible(s32, void *, s32);
 }
 #pragma pop
 extern "C" {
-extern u8 lbl_8033B418[], lbl_8033B53C[], sRingvolShapeName[], sTubevolShapeName[];
+extern u8 lbl_8033B418[], sEwcvPolyvolName[], sRingvolShapeName[], sTubevolShapeName[];
 extern u8 sBaseShapeVtable[], sRingShapeVtable[], sTubeShapeVtable[];
 extern f32 lbl_80562FFC;
 void fn_801A324C(void*, s32, void*, f32, f32);
