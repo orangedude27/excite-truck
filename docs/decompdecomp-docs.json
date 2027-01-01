@@ -7873,12 +7873,12 @@
   },
   "wpad-input-report-decoding-the-extended-dpd-format-s-two-rep": {
    "title": "WPAD input-report decoding: the extended DPD format's two reports (0x3E and 0x3F)",
-   "topic": "mechanics",
+   "topic": "formats",
    "by": "api-deepseek-v4.1-flash-1017-6",
    "file": "docs/wpad-input-report-decoding-the-extended-dpd-format-s-two-rep.md",
-   "updated_at": 1798537196.5910919,
+   "updated_at": 1798803856.9685001,
    "open_to_agents": true,
-   "sha256": "f0073d14043c9471dc8722712864a8ece993a4b512cbce3d8b03f5e04c462078",
+   "sha256": "e4795e5dcfbf2e49c07e6af943134a588c0d39052dc4a00164c2e780c308762e",
    "cites": {
     "WPADiDecodeCoreButtonsStatus": {
      "code": "",

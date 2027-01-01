@@ -96,7 +96,6 @@ Written in decompdecomp from the decompiled code. Written pages can be edited he
 - [Wave animation draw entries: the mlist wave collection (addWaveDrawEntry / drawFlaggedWaveModels)](wave-animation-draw-entries-the-mlist-wave-collection-addwav.md)
 - [Weather particles: the snow emitter record, frustum setup and per-frame culling](weather-particles-the-snow-emitter-record-frustum-setup-and.md)
 - [Weather: the level weather state, rain/thunder sound machine and race-state floats](weather-the-level-weather-state-rain-thunder-sound-machine-a.md)
-- [WPAD input-report decoding: the extended DPD format's two reports (0x3E and 0x3F)](wpad-input-report-decoding-the-extended-dpd-format-s-two-rep.md)
 - [Zone-Lite track-line display: zonelite.tex and the start/lap/finish model slots](zone-lite-track-line-display-zonelite-tex-and-the-start-lap.md)
 
 ## Assets and file formats
@@ -112,6 +111,7 @@ Written in decompdecomp from the decompiled code. Written pages can be edited he
 - [The track.sol (SOLB) collision resource: header, byte-swap, solid records and quadtree](the-track-sol-solb-collision-resource-header-byte-swap-solid.md)
 - [Value files (.val) and value tables](value-files-val-and-value-tables.md)
 - [WPAD HID input reports: the dispatcher, the report IDs and the register-read reply](wpad-hid-input-reports-the-dispatcher-the-report-ids-and-the.md)
+- [WPAD input-report decoding: the extended DPD format's two reports (0x3E and 0x3F)](wpad-input-report-decoding-the-extended-dpd-format-s-two-rep.md)
 
 ## How it was built
 
