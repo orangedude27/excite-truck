@@ -69,6 +69,10 @@ struct XmlObj2 { XmlVTab2 *vt; };
 
 __declspec(section ".sdata") extern char sImgExtension[];
 extern char gUIStyleRecords[];
+/* One 0x74-byte UI text style record (slot in the gUIStyleRecords table).
+ * b0: active flag; +4: bitmap font handle; +8: font block handle;
+ * +0x64: stamp; +0x68: image art; +0x6C and +0x70: art sets;
+ * w38 defaults to 9; f34/f5C/f60 are float style values. */
 struct UIStyleRecord {
     unsigned char b0;
     unsigned char pad[3];
