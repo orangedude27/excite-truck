@@ -551,7 +551,7 @@ void initModelEntryElement(u8 *entry) {
             MRModel_ReleaseModel(*(void**)((u8*)element + 0x20));
             *(u8*)element = 0;
         }
-        if (deleteFlag > 0) fn_80128668(element);
+        if (deleteFlag > 0) freeCppObject(element);
     }
     return element;
 }
