@@ -61,7 +61,7 @@ extern s32 operatorNew(s32, s32*);
 /* buildProxerTable (the proxer constructor) is defined below with its real types. */
 extern f32 f_zero;
 extern f32 sNegativeOne;
-extern f32 lbl_80561370;
+extern f32 sFrameDuration;
 extern f32 sVelocitySmoothing;
 extern s32 sProxerSortSpec[];
 extern void proxerSortIndexArray(s32, s32 *, s32, s32, s32 *);
@@ -238,7 +238,7 @@ extern "C" void updateProxerCarEntry(void *arg0, s32 arg1) {
             *(float*)((char*)entry + 0xC) *= sNegativeOne;
         }
         f0 = *(float*)((char*)entry + 0xC);
-        f1 = (f0 - f2) / lbl_80561370;
+        f1 = (f0 - f2) / sFrameDuration;
         f3 = *(float*)((char*)entry + 0x10);
         f0 = (f1 - f3) * sVelocitySmoothing + f3;
         *(float*)((char*)entry + 0x10) = f0;
