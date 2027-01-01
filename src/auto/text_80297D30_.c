@@ -25,11 +25,20 @@ extern void fn_8000D838(void *record);
     blind edit_file variants cannot be judged and release_function cannot
     run; the lease self-expires. Next step when unblocked: compile_and_diff
     to confirm the 9/11 baseline, then attack the stfs sink.
-    New lead (file_status, unverified): the unit's .ctors 0x802ED508-0x802ED50C
-    differs with the _ctor_fn_80297D30_0 pointer marked "only yours" — the
-    original may not register a ctor entry here (function possibly called
-    directly). Check the original's .ctors before keeping the __declspec
-    pointer; a missing/extra ctor entry could also explain layout residuals. */
+    New lead (file_status, re-confirmed 2 sessions running): the unit's .ctors
+    0x802ED508-0x802ED50C differs — _ctor_fn_80297D30_0 is marked "only yours",
+    i.e. the ORIGINAL registers no ctor entry in this range. The function is
+    either called directly from another unit (no caller found in source yet) or
+    the original .ctors entry lives at a different address (our split placed
+    ours here). Do NOT delete the __declspec pointer blind: with no ctor entry
+    and no found caller the linker may drop the whole object and lose the
+    .text. Next step when function tools work: get_assembly(focus=mismatch) for
+    the exact stfs sink, and inspect the original .ctors around 0x802ED508
+    (read_data refused the address; use the matcher's section view) before
+    touching the pointer. All target_function tools still fail this session
+    with 'bad arguments: missing target_function' (claim/readable/compile/
+    release/get_assembly/get_function), so nothing was measured or changed
+    beyond these notes. */
 void initPiQuarterDefault55F7A0(void) {
     registerStaticDtorRecord(&sStaticDtorRecord55F798);
     s_piQuarter = sPiQuarterConst;
