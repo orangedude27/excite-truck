@@ -36,7 +36,7 @@ then anchor pulls against the +0x58 anchor point), and [fillParticleSimOutputs](
   [stepParticleSim](../src/auto/text_801C109C.cpp "[[stepParticleSim]]") step and copies the stepped point cloud back out to the caller's
   output buffer. Used by the fence-rope owners in `text_801A9660_`, `text_801BF210_` and
   `text_801FFB08_`.
-- [offsetResourceVertices](../src/auto/text_801C109C.cpp "[[offsetResourceVertices]]") — the same kick without the copy-out.
+- [applyWaveKick](../src/auto/text_801C109C.cpp "[[applyWaveKick]]") — the same kick without the copy-out.
   [applyWaveAnimationOffsets](../src/auto/text_8018185C_.c "[[applyWaveAnimationOffsets]]") (vehicle unit) calls it every frame for an object's two
   animation-resource handles (+0x26C4/+0x26C8): the first resource rides a sawtooth wave
   built from three `fmod` phases of `sCurrentGameTime` (x/y/z periods, centres and

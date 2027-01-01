@@ -4716,14 +4716,18 @@
   },
   "particle-simulation-ppsys-the-0x70-byte-sim-block-its-step-t": {
    "title": "Particle simulation (ppsys): the 0x70-byte sim block, its step, the wave kick and fence ropes",
-   "topic": "mechanics",
-   "by": "api-qwen4-p2-high-1",
+   "topic": "other",
+   "by": "api-qwen4-p1-high-2",
    "file": "docs/particle-simulation-ppsys-the-0x70-byte-sim-block-its-step-t.md",
-   "updated_at": 1798549257.39414,
+   "updated_at": 1798826907.8981686,
    "open_to_agents": true,
-   "sha256": "fcfb1b09ed82b8d6eba60e45bb85e03c05d64ab33690a6cda5b09308190f9eee",
+   "sha256": "29a2b4de4a4b78c4d6925dfe9d6835d9cea29ae314f55f6587128923c3ae51b6",
    "cites": {
     "applyWaveAnimationOffsets": {
+     "code": "",
+     "matched": true
+    },
+    "applyWaveKick": {
      "code": "",
      "matched": true
     },
@@ -4750,10 +4754,6 @@
     "integrateParticlePositions": {
      "code": "",
      "matched": false
-    },
-    "offsetResourceVertices": {
-     "code": "",
-     "matched": true
     },
     "solveParticleConstraints": {
      "code": "",
@@ -6732,7 +6732,7 @@
    "file": "docs/tedash-val-debug-viewer-input-events-tag-commands-and-object.md",
    "updated_at": 1798581492.6744757,
    "open_to_agents": true,
-   "sha256": "2c043827ba81a0b91bbb84cd7dcc0bfc3e8abb0944f9096419c802437c71666c",
+   "sha256": "f8a974074f2620b92548fa103209b2fb665b09d04d118fcb802618b4f3ffe1c5",
    "cites": {
     "adjustObjectTweakerValue": {
      "code": "",
@@ -6758,7 +6758,7 @@
      "code": "",
      "matched": true
     },
-    "fn_802B83CC": {
+    "dispatchDebugDragAction": {
      "code": "",
      "matched": false
     },
