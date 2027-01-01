@@ -1432,7 +1432,7 @@ extern void DrawList_restoreProjection(void *, int);
 #pragma push
 #pragma processor 750
 #pragma dont_inline on
-void fn_8025AE18(void *arg0) {
+void drawAchievementBannerModel(void *arg0) {
     typedef struct { float v[5]; } Float5;
     char *obj = (char *)arg0;
     float matrix[9];
