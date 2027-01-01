@@ -317,7 +317,7 @@ extern "C" s32 vfiToupper(s32);
 extern "C" s32 VFiPFCACHE_DoReadPage(void *, s32, s32, s32, s32);
 extern "C" { DECL_SECTION(".sdata") extern const u8 sPathEmptyName2[]; }
 extern "C" { DECL_SECTION(".sdata") extern const u8 sDirSepBackslash[]; }
-extern "C" { DECL_SECTION(".sdata") extern const u8 lbl_80559220[]; }
+extern "C" { DECL_SECTION(".sdata") extern const u8 sDirSepSlash[]; }
 extern "C" { DECL_SECTION(".sdata") extern const u8 lbl_80559224[]; }
 extern "C" { DECL_SECTION(".sdata") extern const u8 lbl_80559228[]; }
 extern "C" u32 readLe16(u8 *);
@@ -9822,7 +9822,7 @@ extern "C" s32 VFiPFSTR_StrNCmp(s32, const void *, s32, s32, s32);
 extern "C" void VFiPFSTR_MoveStrPos(void *, s16, s32);
 extern "C" const u8 sPathEmptyName2[];
 extern "C" const u8 sDirSepBackslash[];
-extern "C" const u8 lbl_80559220[];
+extern "C" const u8 sDirSepSlash[];
 extern "C" const u8 lbl_80559224[];
 extern "C" const u8 lbl_80559228[];
 
@@ -9840,7 +9840,7 @@ struct VFiPFStrPos {
 /* the strings a path is compared against */
 #define PF_PATH_END         sPathEmptyName2  /* ""  nothing left of the path */
 #define PF_SEP              sDirSepBackslash  /* "\\" separates two tokens */
-#define PF_ALT_SEP          lbl_80559220  /* "/"  the same separator */
+#define PF_ALT_SEP          sDirSepSlash  /* "/"  the same separator */
 #define PF_WILDCARD_ANY     lbl_80559224  /* "*"  stands for any name */
 #define PF_WILDCARD_ONE     lbl_80559228  /* "?"  stands for any character */
 #define PF_WILDCARD_ALL     lbl_8055922C  /* "*.*"  stands for any name and any extension */
@@ -10717,7 +10717,7 @@ extern "C" u8 lbl_80559231;
 extern "C" s32 getStrPosForm(void *, u32);
 extern "C" { DECL_SECTION(".sdata") extern const u8 sPathEmptyName2[]; }
 extern "C" { DECL_SECTION(".sdata") extern const u8 sDirSepBackslash[]; }
-extern "C" { DECL_SECTION(".sdata") extern const u8 lbl_80559220[]; }
+extern "C" { DECL_SECTION(".sdata") extern const u8 sDirSepSlash[]; }
 extern "C" { DECL_SECTION(".sdata") extern const u8 lbl_80559228[]; }
 extern "C" { DECL_SECTION(".sdata") extern const u8 lbl_80559234[]; }
 extern "C" const u8 lbl_80560D98;
@@ -10783,7 +10783,7 @@ if ((s16)charIndex >= 8)
 goto after_loop;
 isSeparator = 0;
 if (VFiPFSTR_StrNCmp((s32)p0, sDirSepBackslash, (s32)selector, (s16)charIndex, 1) == 0 ||
-VFiPFSTR_StrNCmp((s32)p0, lbl_80559220, (s32)selector, (s16)charIndex, 1) == 0)
+VFiPFSTR_StrNCmp((s32)p0, sDirSepSlash, (s32)selector, (s16)charIndex, 1) == 0)
 isSeparator = 1;
 if (isSeparator != 0)
 goto after_loop;
@@ -10797,7 +10797,7 @@ if ((s16)charIndex == 8 || foundSeparator == 1) {
 if (VFiPFSTR_StrNCmp((s32)p0, lbl_80559234, (s32)selector, (s16)charIndex, 1) != 0) {
 isSeparator = 0;
 if (VFiPFSTR_StrNCmp((s32)p0, sDirSepBackslash, (s32)selector, (s16)charIndex, 1) == 0 ||
-VFiPFSTR_StrNCmp((s32)p0, lbl_80559220, (s32)selector, (s16)charIndex, 1) == 0)
+VFiPFSTR_StrNCmp((s32)p0, sDirSepSlash, (s32)selector, (s16)charIndex, 1) == 0)
 isSeparator = 1;
 if (isSeparator != 0 && VFiPFSTR_StrNCmp((s32)p0, sPathEmptyName2, (s32)selector, (s16)charIndex, 1) != 0)
 goto return_result;
@@ -10820,7 +10820,7 @@ extern "C" const u8 lbl_80560D9D;
     #define PATH_MARKER_HI  lbl_80560D9D
     #define PATH_NUL        sPathEmptyName2
     #define PATH_BACKSLASH  sDirSepBackslash
-    #define PATH_SLASH      lbl_80559220
+    #define PATH_SLASH      sDirSepSlash
     #define PATH_MARKER_LEN 2
     #define PATH_END_INDEX  8
 
