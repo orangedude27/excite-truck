@@ -69,6 +69,12 @@
 //   not lapsed yet). No claim_function call made. Docs queues (facts_to_write,
 //   pages_to_check) empty. Same required user actions: clear lease token
 //   3653fdbd440e086b45a4989c and fix the argument-stripping bug.
+// - Session M: blockage re-verified (release_function/get_candidate/claim_readable
+//   all still fail on the stuck lease; lease expires_at 1798823179 unchanged).
+//   No source changes to any function body. Docs work done instead: corrected the
+//   move-record-camera-follow page (rev 7) — cameraMoveHasTimeLeft returns
+//   non-zero when time is UP, not while time is left. Same required user actions:
+//   clear lease token 3653fdbd440e086b45a4989c and fix the argument-stripping bug.
 
 extern void constructCarBase(void);
 extern void *constructSplinePoint(void *);
