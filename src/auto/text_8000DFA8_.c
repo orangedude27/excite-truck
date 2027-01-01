@@ -1078,8 +1078,8 @@ s32 scaledTextWidthFixed(s32 scaleValue, s32 text) {
     return (s32)(((f32)scaleValue * ((f32 (*)(s32, s32, f32))getTextWidth)(gDefaultUiFont, text, defaultScale)) / (f32)gUiTextScaleDivisor);
 }
 #pragma pop
-/* Measures text width with the default UI font, scaled by the given factor and the UI text scale. */
-/* Text width of a string in the default UI font, scaled by the given factor and gUITextScale. */ f32 scaledTextWidth(f32 scale, s32 text) {
+/* Text width of a string in the default UI font, scaled by the given factor and gUITextScale. */
+f32 scaledTextWidth(f32 scale, s32 text) {
     return (scale * ((f32 (*)(s32, s32, f32))getTextWidth)(gDefaultUiFont, text, gFloatOne)) * gUITextScale;
 }
 #pragma pop
