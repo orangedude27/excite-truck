@@ -1118,7 +1118,7 @@ extern s32 fn_80128668(void *);
 }
 
 #pragma cplusplus on
-extern "C" void fn_8024FBD8(void *arg0, s32 arg1) {
+extern "C" void playCrossedCarSequence(void *arg0, s32 arg1) {
     class Obj {
     public:
         virtual void destroy(int);
@@ -1156,8 +1156,8 @@ extern "C" void fn_8024FBD8(void *arg0, s32 arg1) {
     u8 *base = lbl_80344170;
     s32 i, count;
     void *object;
-    fn_8001880C();
     loadCarClassObjects();
+    fn_8001880C();
     CarUIModel_construct(stack+0x320, 1);
     *(s32 *)(stack+0x3f8) = getInputNibble();
     fn_8002F53C(stack+0x470, MRollStatLabel_init, MRollStatLabel_deletingDestructor, 0x28, 5);
@@ -1205,8 +1205,8 @@ extern "C" void fn_8024FBD8(void *arg0, s32 arg1) {
 *(void * *)(stack+0x5c)=stack+0x1a8;
 *(s32 *)(stack+0x60)=0;
 *(s32 *)(stack+0x64)=0;
-*(void * *)(stack+0x6c)=base+0x58;
-*(s32 *)(stack+0x68)=5;
+*(void * *)(stack+0x68)=base+0x58;
+*(s32 *)(stack+0x6c)=5;
 *(void * *)(stack+0x70)=stack+0x41c;
 *(s32 *)(stack+0x74)=0;
 *(s32 *)(stack+0x78)=0;
@@ -1286,8 +1286,8 @@ extern "C" void fn_8024FBD8(void *arg0, s32 arg1) {
         runDescriptorUiFlow((s32 *)stack, -0x3e7, -0x3e7, 1);
         i++;
     }
-    freeCarClassObjects();
     carStatsShutdown();
+    freeCarClassObjects();
     *(void **)(stack+0x180)=sDescriptorUiVtable;
     object = *(void **)(stack+0x308);
     if (object) {
@@ -2066,7 +2066,8 @@ extern "C" void fn_80251078(void *arg0, s32 index, s32 selected, f32 x, f32 y, f
     ((void (*)(s32, f32, f32, f32, f32, f32, s32, s32))drawPictureScaled)(*(s32 *)(self + 0x24), x, y, lbl_80563960, w, h, selected && active, flag);
     time = getScreenFadeFactor();
     if (active) {
-        f32 zero = lbl_80563960, half = lbl_80563980, one = lbl_80563964, factor = (anim - zero) / one;
+        f32 zero = lbl_80563960, half = lbl_80563980, one = lbl_80563964;
+        f32 factor = (anim - zero) / one;
         f32 alpha = lbl_80563984 * time;
         f32 center = x + half * w;
         s32 i;
@@ -2411,6 +2412,7 @@ extern "C" void fn_80251B04(void *arg0) {
     extern double __fabs(double);
     extern f32 getScreenFadeFactor(void);
     extern void drawPictureScaled(s32, s32, s32, f32, f32, f32, f32, f32);
+    extern void drawTexturedQuad(s32, s32, f32, f32, f32, f32, f32, f32, f32, f32);
     f32 temp_f3, temp_f10, f27, f26;
     s32 off, i;
     f32 temp2;
@@ -2418,7 +2420,7 @@ extern "C" void fn_80251B04(void *arg0) {
     temp_f10 = (f32)((s32)sScreenHeight / 2);
     temp_f3 = (lbl_80563990 * (f32)sScreenWidth) / lbl_80563994;
     f27 = temp_f10 - lbl_8056398C;
-    drawTexturedQuad(*(s32 *)((char *)arg0 + 0x20), -1, sScreenHeight,
+    drawTexturedQuad(*(s32 *)((char *)arg0 + 0x20), -1,
                 lbl_80563998 * temp_f3, lbl_8056399C, temp_f3, lbl_805639A0,
                 0.0f, 0.0f, lbl_805639A4, lbl_80563964);
     f26 = getScreenFadeFactor();
@@ -2426,26 +2428,26 @@ extern "C" void fn_80251B04(void *arg0) {
     off = 0;
     for (; i < *(s32 *)((char *)arg0 + 0x1C); off += 0xC, i++) {
         char *p = *(char **)((char *)arg0 + 0x18) + off;
-        f32 a, b, s, y, arg3, arg4, arg6, arg7;
+        f32 a, b, s, y, arg3, arg7;
         f32 temp;
+        f32 *temp3;
 
-        a = lbl_80563964 - (f32)__fabs(*(f32 *)(p + 8));
+        temp3 = (f32 *)(p + 8);
+        a = lbl_80563964 - (f32)__fabs(*temp3);
         a = a < f26 ? a : f26;
-        temp = f27 - (lbl_80563964 - a) * lbl_805639A8 * lbl_80563980;
-        temp2 = temp;
-        s = (lbl_805639A8 * a);
+        s = lbl_805639A8 * a;
         arg3 = lbl_805639AC * ((f32)i - (*(f32 *)((char *)arg0 + 0x28))) - lbl_805639B0;
+        temp = f27 - lbl_80563980 * (lbl_805639A8 * (lbl_80563964 - a));
+        temp2 = temp;
         y = temp2;
         b = (f32)__fabs((*(f32 *)((char *)arg0 + 0x28)) - (f32)i);
         if (lbl_80563964 < b) {
             b = lbl_80563964;
         }
         b = b > (0.0f) ? b : (0.0f);
-        arg6 = s + lbl_805639A4 * a;
         arg7 = lbl_80563964 - b;
-        arg4 = y + lbl_805639B4 * a;
         (*(void (**)(void *, s32, s32, f32, f32, f32, f32, f32))(*(char **)arg0 + 0x60))(
-            arg0, i, *(s32 *)p, arg3, arg4, lbl_805639AC, arg6, arg7);
+            arg0, i, *(s32 *)p, arg3, y + lbl_805639B4 * a, lbl_805639AC, s + lbl_805639A4 * a, arg7);
     }
     drawPictureScaled(*(s32 *)((char *)arg0 + 0x24), 2, -1,
                       lbl_805639B8, lbl_805639B4 + f27, 0.0f,
@@ -2527,6 +2529,37 @@ extern "C" void fn_80251D7C(void *arg0) {
         virtual void t20(); virtual void t21();
         virtual void fill(s32, void *, void *);
     };
+    struct CarStatEntry {
+        u8 *name;
+        s32 value;
+    };
+    struct CarStats {
+        s32 unk00;
+        CarStatEntry entries[5];
+    };
+    struct StatsPanel {
+        CarStats stats;           // 0x00..0x2B
+        u8 tables[5][0x28];       // 0x2C..0xF3
+        u8 labels[5][0x64];       // 0xF4..0x2E7
+        u8 tail[4];               // 0x2E8
+    };
+    struct MenuScreen {
+        u8 pad00[0x18];
+        Selector *selector;       // 0x18
+        s32 *unk1C;               // 0x1C
+        void *carModel;           // 0x20
+        StatsPanel *statsPanel;   // 0x24
+        u8 name[0x20];            // 0x28
+        u8 title[0x40];           // 0x48
+        u8 desc[0x80];            // 0x88
+        u8 sub[0x80];             // 0x108
+        Selector *unk188;         // 0x188
+        s32 selectedIdx;          // 0x18C
+        s32 prevIdx;              // 0x190
+        f32 timer194;             // 0x194
+        f32 timer198;             // 0x198
+        u8 activeFlag;            // 0x19C
+    };
     extern void setUiCarModelTinted(void *, s32);
     extern f32 getFrameDeltaTime(void);
     extern void showActiveWindowGroup(s32);
@@ -2536,22 +2569,17 @@ extern "C" void fn_80251D7C(void *arg0) {
     extern f32 lbl_80563960;
     extern const f32 lbl_80563970;
     extern unsigned char lbl_803446D4[], lbl_803446E0[], lbl_803446FC[], lbl_80344714[];
+
+    MenuScreen *self = (MenuScreen *)arg0;
     s32 idx;
-    u8 *fillDst;
-    void *objData;
-    s32 copy_a;
-    s32 copy_b;
+    StatsPanel *panel;
+    CarStats *objData;
     s32 loopCnt;
-    u8 *entryPtr;
-    u8 *dstPtr;
-    u8 *copyDst;
     void *save31;
-    u8 *tablePtr;
-    s32 n;
-    u8 *srcB;
+    u8 *srcA;
     u8 *dstA;
     s32 tempA;
-    u8 *srcA;
+    u8 *srcB;
     u8 *dstB;
     s32 tempB;
     u8 *srcC;
@@ -2559,48 +2587,50 @@ extern "C" void fn_80251D7C(void *arg0) {
     s32 tempC;
     u8 *srcD;
     u8 *dstD;
-    register s32 tempD;
+    s32 tempD;
     u8 *srcE;
-    s32 tempE;
     u8 *dstE;
+    s32 tempE;
     u8 *srcF;
     u8 *dstF;
     s32 tempF;
-    register u8 *srcG;
+    u8 *srcG;
     u8 *dstG;
     s32 tempG;
-    idx = M2C_FIELD(arg0, s32, 0x18C);
+    s32 n;
+
+    idx = self->selectedIdx;
     if (idx >= 0) {
-        if (idx < ((Selector*)M2C_FIELD(arg0, void **, 0x18))->getCount()) {
-            if (idx != M2C_FIELD(arg0, s32, 0x190)) {
-                void **o188 = M2C_FIELD(arg0, void **, 0x188);
-                M2C_FIELD(arg0, s32, 0x190) = idx;
+        if (idx < self->selector->getCount()) {
+            if (idx != self->prevIdx) {
+                Selector *o188 = self->unk188;
+                self->prevIdx = idx;
                 if (o188 != 0) {
-                    ((Selector*)o188)->v12(&lbl_80344714);
+                    o188->v12(&lbl_80344714);
                 }
-                srcA = (u8*)((Selector*)M2C_FIELD(arg0, void **, 0x18))->get0(M2C_FIELD(arg0, s32, 0x18C));
-                dstA = (u8*)arg0 + 0x28;
-                n = 0x20;
+                srcA = (u8 *)self->selector->get0(self->selectedIdx);
+                dstA = self->name;
+                idx = 0x20;
                 goto copy1_body;
 copy1_cnt:
-                n--;
-                if (n > 0) goto copy1_body;
-                M2C_FIELD(dstA, s8, -1) = 0;
+                idx--;
+                if (idx > 0) goto copy1_body;
+                dstA[-1] = 0;
                 goto copy1_end;
 copy1_body:
                 tempA = *srcA++;
                 *dstA++ = tempA;
                 if ((s8)tempA != 0) goto copy1_cnt;
 copy1_end: ;
-                save31 = (void *)findRecordByName((s32)arg0 + 0x28, 0);
-                srcB = (u8*)save31 + 0xC;
-                dstB = (u8*)arg0 + 0x48;
-                n = 0x40;
+                save31 = (void *)findRecordByName((s32)self->name, 0);
+                srcB = (u8 *)save31 + 0xC;
+                dstB = self->title;
+                idx = 0x40;
                 goto copy2_body;
 copy2_cnt:
-                n -= 1;
-                if (n > 0) goto copy2_body;
-                M2C_FIELD(dstB, s8, -1) = 0;
+                idx -= 1;
+                if (idx > 0) goto copy2_body;
+                dstB[-1] = 0;
                 goto copy2_end;
 copy2_body:
                 tempB = *srcB++;
@@ -2609,29 +2639,29 @@ copy2_body:
 copy2_end: ;
                 if (((u32)M2C_FIELD(save31, u32, 0xA0) & 2) == 0) {
                     srcC = &lbl_803446FC[0];
-                    dstC = (u8*)arg0 + 0x88;
-                    n = 0x80;
+                    dstC = self->desc;
+                    idx = 0x80;
                     goto copy3_body;
 copy3_cnt:
-                    n--;
-                    if (0 < n) goto copy3_body;
-                    M2C_FIELD(dstC, s8, -1) = 0;
+                    idx--;
+                    if (0 < idx) goto copy3_body;
+                    dstC[-1] = 0;
                     goto copy3_end;
 copy3_body:
                     tempC = *srcC++;
                     *dstC++ = tempC;
                     if ((s8)tempC != 0) goto copy3_cnt;
 copy3_end: ;
-                    setMenuIconSelectionValue(M2C_FIELD(arg0, void *, 0x20), M2C_FIELD((u8*)save31 + (M2C_FIELD(save31, s32, 0x94) * 4), s32, 0x64));
+                    setMenuIconSelectionValue(self->carModel, M2C_FIELD((u8 *)save31 + (M2C_FIELD(save31, s32, 0x94) * 4), s32, 0x64));
                 } else {
                     srcD = &lbl_803446E0[0];
-                    dstD = (u8*)arg0 + 0x88;
-                    n = 0x80;
+                    dstD = self->desc;
+                    idx = 0x80;
                     goto copy4_body;
 copy4_cnt:
-                    n--;
-                    if (0 < n) goto copy4_body;
-                    M2C_FIELD(dstD, s8, -1) = 0;
+                    idx--;
+                    if (0 < idx) goto copy4_body;
+                    dstD[-1] = 0;
                     goto copy4_end;
 copy4_body:
                     tempD = *srcD++;
@@ -2639,25 +2669,25 @@ copy4_body:
                     if ((s8)tempD != 0) goto copy4_cnt;
 copy4_end: ;
                     {
-                        void *p = M2C_FIELD(arg0, void *, 0x1C);
+                        s32 *p = self->unk1C;
                         if (p) {
-                            setMenuIconSelectionValue(M2C_FIELD(arg0, void *, 0x20), *(s32*)p);
+                            setMenuIconSelectionValue(self->carModel, *p);
                         } else {
-                            setMenuIconSelectionValue(M2C_FIELD(arg0, void *, 0x20), M2C_FIELD((u8*)save31 + (M2C_FIELD(save31, s32, 0x94) * 4), s32, 0x64));
+                            setMenuIconSelectionValue(self->carModel, M2C_FIELD((u8 *)save31 + (M2C_FIELD(save31, s32, 0x94) * 4), s32, 0x64));
                         }
                     }
                 }
                 {
-                    u8 *res = getLocalizedText((u8*)((s32)arg0 + 0x88));
-                    if (res != (u8*)((s32)arg0 + 0x88)) {
+                    u8 *res = getLocalizedText(self->desc);
+                    if (res != self->desc) {
                         srcE = res;
-                        dstE = (u8*)((s32)arg0 + 0x88);
-                        n = 0x80;
+                        dstE = self->desc;
+                        idx = 0x80;
                         goto copy5_body;
 copy5_cnt:
-                        n--;
-                        if (n > 0) goto copy5_body;
-                        M2C_FIELD(dstE, s8, -1) = 0;
+                        idx--;
+                        if (idx > 0) goto copy5_body;
+                        dstE[-1] = 0;
                         goto copy5_end;
 copy5_body:
                         tempE = *srcE++;
@@ -2666,112 +2696,75 @@ copy5_body:
 copy5_end: ;
                     }
                 }
-                srcF = (u8*)((Selector*)M2C_FIELD(arg0, void **, 0x18))->get1(M2C_FIELD(arg0, s32, 0x18C));
-                dstF = (u8*)arg0 + 0x108;
-                n = 0x80;
+                srcF = (u8 *)self->selector->get1(self->selectedIdx);
+                dstF = self->sub;
+                idx = 0x80;
                 goto copy6_body;
 copy6_cnt:
-                n--;
-                if (n > 0) goto copy6_body;
-                M2C_FIELD(dstF, s8, -1) = 0;
+                idx--;
+                if (idx > 0) goto copy6_body;
+                dstF[-1] = 0;
                 goto copy6_end;
 copy6_body:
                 tempF = *srcF++;
                 *dstF++ = tempF;
                 if ((s8)tempF != 0) goto copy6_cnt;
 copy6_end: ;
-                setUiCarModelTinted(M2C_FIELD(arg0, void *, 0x20), (M2C_FIELD(save31, u32, 0xA0) >> 2) & 1);
+                setUiCarModelTinted(self->carModel, (M2C_FIELD(save31, u32, 0xA0) >> 2) & 1);
             }
-            if (isUiCarObjectActive(M2C_FIELD(arg0, void *, 0x20)) != 0) {
-                if (M2C_FIELD(arg0, u8, 0x19C) == 0) {
+            if (isUiCarObjectActive(self->carModel) != 0) {
+                if (self->activeFlag == 0) {
                     activateTrailByName(&lbl_803446D4[0]);
                 }
-                M2C_FIELD(arg0, u8, 0x19C) = 1;
+                { int repair_store_value = 1; self->activeFlag = repair_store_value; }
             } else {
-                M2C_FIELD(arg0, f32, 0x194) = lbl_80563970;
+                self->timer194 = lbl_80563970;
             }
         }
     }
-    save31 = M2C_FIELD(arg0, void *, 0x24);
-    objData = ((void *(*)(void *))findCarStatsRecord)((u8*)arg0 + 0x28);
+    panel = self->statsPanel;
+    objData = ((CarStats *(*)(void *))findCarStatsRecord)(self->name);
     if (objData != 0) {
-        entryPtr = (u8*)save31;
-        dstPtr = (u8*)save31;
-        M2C_FIELD(save31, s32, 0) = M2C_FIELD(objData, s32, 0);
-        copyDst = (u8*)save31 + 0xF4;
-        fillDst = (u8*)save31 + 8;
-        tablePtr = (u8*)save31 + 0x2C;
-        loopCnt = 0;
-        copy_b = M2C_FIELD(objData, s32, 4);
-        copy_a = M2C_FIELD(objData, s32, 8);
-        M2C_FIELD(save31, s32, 4) = copy_b;
-        M2C_FIELD(save31, s32, 8) = copy_a;
-        copy_a = M2C_FIELD(objData, s32, 0xC);
-        copy_b = M2C_FIELD(objData, s32, 0x10);
-        M2C_FIELD(save31, s32, 0xC) = copy_a;
-        M2C_FIELD(save31, s32, 0x10) = copy_b;
-        copy_a = M2C_FIELD(objData, s32, 0x14);
-        copy_b = M2C_FIELD(objData, s32, 0x18);
-        M2C_FIELD(save31, s32, 0x14) = copy_a;
-        M2C_FIELD(save31, s32, 0x18) = copy_b;
-        copy_a = M2C_FIELD(objData, volatile s32, 0x1C);
-        copy_b = M2C_FIELD(objData, volatile s32, 0x20);
-        M2C_FIELD(save31, s32, 0x1C) = copy_a;
-        M2C_FIELD(save31, s32, 0x20) = copy_b;
-        copy_a = M2C_FIELD(objData, volatile s32, 0x24);
-        copy_b = M2C_FIELD(objData, volatile s32, 0x28);
-        M2C_FIELD(save31, s32, 0x24) = copy_a;
-        M2C_FIELD(save31, s32, 0x28) = copy_b;
-        do {
-            u8 *fillTail = (u8 *)save31 + 0x2E8;
-            srcG = M2C_FIELD(entryPtr, u8 *, 4);
+        s32 loopCnt_arm;
+        panel->stats = *objData;
+        for (loopCnt_arm = 0; loopCnt_arm < 5; loopCnt_arm++) {
+            srcG = panel->stats.entries[loopCnt_arm].name;
             if (srcG != 0) {
-                dstG = copyDst;
+                dstG = panel->labels[loopCnt_arm];
                 n = 0x64;
                 goto copy7_body;
 copy7_cnt:
                 n--;
                 if (n > 0) goto copy7_body;
-                M2C_FIELD(dstG, s8, -1) = 0;
+                dstG[-1] = 0;
                 goto copy7_end;
 copy7_body:
                 tempG = *srcG++;
                 *dstG++ = tempG;
-                if ((s8)tempG == 0) goto copy7_end;
-                goto copy7_cnt;
+                if ((s8)tempG != 0) goto copy7_cnt;
 copy7_end: ;
             } else {
-                M2C_FIELD(dstPtr, s8, 0xF4) = 0;
+                panel->labels[loopCnt_arm][0] = 0;
             }
-            ((Table *)tablePtr)->fill(loopCnt, fillDst, fillTail);
-            loopCnt += 1;
-            entryPtr += 8;
-            copyDst += 0x64;
-            dstPtr += 0x64;
-            fillDst += 8;
-            tablePtr += 0x28;
-        } while (5 > loopCnt);
+            ((Table *)panel->tables[loopCnt_arm])->fill(loopCnt_arm, &panel->stats.entries[loopCnt_arm].value, panel->tail);
+        }
     } else {
-        memset(save31, 0, 0x2C);
-        M2C_FIELD(save31, s8, 0xF4) = 0;
-        M2C_FIELD(save31, s8, 0x158) = 0;
-        M2C_FIELD(save31, s8, 0x1BC) = 0;
-        M2C_FIELD(save31, s8, 0x220) = 0;
-        M2C_FIELD(save31, s8, 0x284) = 0;
+        memset(&panel->stats, 0, sizeof(CarStats));
+        for (loopCnt = 0; loopCnt < 5; loopCnt++) {
+            panel->labels[loopCnt][0] = 0;
+        }
     }
     {
-        f32 tmp = M2C_FIELD(arg0, f32, 0x194) - getFrameDeltaTime();
-        f32 lim = (tmp > lbl_80563960) ? tmp : lbl_80563960;
-        M2C_FIELD(arg0, f32, 0x194) = lim;
-        if ((f32)__fabs((double)lim) <= s_floatEpsilon) {
+        f32 tmp = self->timer194 - getFrameDeltaTime();
+        self->timer194 = (lbl_80563960 > tmp) ? lbl_80563960 : tmp;
+        if ((f32)__fabs((double)self->timer194) <= s_floatEpsilon) {
             showActiveWindowGroup(0x1F);
         }
     }
     {
-        f32 tmp = M2C_FIELD(arg0, f32, 0x198) - getFrameDeltaTime();
-        f32 lim = (tmp > lbl_80563960) ? tmp : lbl_80563960;
-        M2C_FIELD(arg0, f32, 0x198) = lim;
-        if ((f32)__fabs((double)lim) <= s_floatEpsilon) {
+        f32 tmp = self->timer198 - getFrameDeltaTime();
+        self->timer198 = (lbl_80563960 > tmp) ? lbl_80563960 : tmp;
+        if ((f32)__fabs((double)self->timer198) <= s_floatEpsilon) {
             showActiveWindowGroup(0x1F);
         }
     }

@@ -3060,7 +3060,7 @@ exit_loop:
 }
 extern "C" int getUnlockableCount(void);
 extern "C" void *getUnlockableEntry(int);
-extern "C" int fn_8024FBD8(void *, int);
+extern "C" int playCrossedCarSequence(void *, int);
 extern "C" int stricmp(const char *, ...);
 extern "C" int sCarCategoryNameUpper;
 #pragma push
@@ -3112,7 +3112,7 @@ extern "C" void buildAndPlaySequenceBuffer(int oldPos, int newPos, void *srcSeq,
         ++entryIndex;
     }
     if (destination->getCount() > 0)
-        fn_8024FBD8(destination, param);
+        playCrossedCarSequence(destination, param);
     if (destination != 0)
         destination->destroy(1);
 }
