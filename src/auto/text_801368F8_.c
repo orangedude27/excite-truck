@@ -366,9 +366,11 @@ s32 valuesShareSign(f32 valueA, f32 valueB) {
 extern float PSVECDotProduct(const void *, const void *);
 #pragma push
 #pragma scheduling on
+/* Separating-axis style test: scale each object's +0x18 vector by its factor,
+ * add the +0x24 vector, and return TRUE when the delta of the two scaled
+ * centers projects positively onto objB's +0x18 axis. */
 s32 separatingAxisTest(const void *objA, const void *objB, f32 scaleA, f32 scaleB)
 {
-  /* Separating-axis style test: scale each object's +0x18 vector by its factor, add the +0x24 vector, and return TRUE when the delta of the two scaled centers projects positively onto objB's +0x18 axis. */
   struct { f32 x, y, z; } centerA, centerB, delta;
   centerA.x = (*((f32 *) (((char *) objA) + 0x18)) * scaleA) + *((f32 *) (((char *) objA) + 0x24));
   centerA.y = (*((f32 *) (((char *) objA) + 0x1C)) * scaleA) + *((f32 *) (((char *) objA) + 0x28));
