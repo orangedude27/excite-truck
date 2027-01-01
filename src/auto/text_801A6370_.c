@@ -1,5 +1,10 @@
 // Camera-move / spline evaluation unit (auto text at 0x801A6370).
 // === CURRENT STATE (latest session; supersede all dated notes below) ===
+// 2026-07 session B: ticksToSeconds re-held (token 87860cde..., rev bcf5962e27109ce6244d,
+// open/best 482). Stripping bug still live (get_candidate/get_assembly/release_function all
+// "missing target_function"); 0 local repairs left; no assembly visibility => no blind edit.
+// Lease expires on its own; next agent: poll claim_readable, and for ticksToSeconds run
+// get_assembly(focus=mismatch) as soon as tools work.
 // 2026-07 session: stripping bug STILL live (get_candidate/get_function/
 // get_assembly/release_function/polish_function all "bad arguments: missing
 // target_function"; release with claim token also fails). ticksToSeconds lease
