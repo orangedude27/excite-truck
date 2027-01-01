@@ -4939,9 +4939,11 @@ extern "C" const char lbl_8031F1A8[];
 }
 #pragma pop
 /* Recursively searches the ARC archive `handle` for the file `name` (case-insensitive),
-   descending into each subdirectory it finds and returning to the parent afterwards.
-   Returns the entry number of the first match found, or -1 if no file with that name
-   exists anywhere in the archive tree. Panics if any ARC directory operation fails. */
+   descending into each subdirectory it finds and returning to the parent afterwards
+   (sArcCurrentDir is "." and sArcParentDir is ".."). Returns the entry number of the
+   first match found, or -1 if no file with that name exists anywhere in the archive
+   tree. Every failed ARC directory operation panics with the accessor's assert text;
+   arcCloseDir is the ARC library close, asserted here as well. */
 extern "C" s32 findArcFileByName(ARCHandle *handle, const char *name) {
     ARCDir dir;
     ARCDirEntry entry;
