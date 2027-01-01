@@ -50,7 +50,7 @@ extern void setUiText(int, const char *, const char *, const char *, ...);
 extern void boundedSprintf(char *, int, const char *, ...);
 extern char *getMenuStateLabel(void);
 extern void computeHighlightPulse(unsigned char *, float *, unsigned int *, int);
-extern void hudDrawWidgetArt(int, Item8020D2D4 *, const char *, int, ...);
+extern void hudDrawWidgetArt(int, Item8020D2D4 *, const char *, int);
 extern void hudSetEntryText(void *, const char *, const char *, ...);
 extern void drawEntryText(void);
 extern void flushQueuedDrawing(void);
@@ -274,12 +274,11 @@ void initVolumeOptionsMenu(void) {
 #pragma use_lmw_stmw off
 extern "C" void fn_8020D2D4(void)
 {
-  unsigned long z;
   char buf130[0x30];
   char buf110[32];
   char bufF0[32];
   char bufD0[32];
-  Item8020D2D4 spB0;
+  ItemText8020D2D4 spB0;
   Item8020D2D4 sp94;
   Item8020D2D4 sp78;
   char buf58[32];
@@ -298,8 +297,9 @@ extern "C" void fn_8020D2D4(void)
   float f23;
   float f22;
   float f21;
-  unsigned int i;
+  int i;
   char *fmt = sMusicVolumeOptionKey;
+
   if (sVolMenuDrawCallback != 0)
   {
     ((void (*)(void)) sVolMenuDrawCallback)();
@@ -307,9 +307,8 @@ extern "C" void fn_8020D2D4(void)
   initDefaultViewMatrix(buf130);
   DrawList_loadMatrix(buf130);
   setCameraProjection(lbl_8056331C, lbl_80563324, lbl_80563328);
-  f21 = lbl_8056332C;
-  f21 *= ((float) KERNEL_GetTimeMs());
-  drawSolidQuad(0x7F000000 & 0xFFu, lbl_80563330, lbl_80563334, lbl_80563338, lbl_8056333C);
+  f21 = lbl_8056332C * ((float) KERNEL_GetTimeMs());
+  drawSolidQuad(0x7F000000, lbl_80563330, lbl_80563334, lbl_80563338, lbl_8056333C);
   if (sVolMenuLayout != 0)
   {
     setUiText(sVolMenuLayout, lbl_8055B630, lbl_8055B638, getLocalizedText(fmt + 0x68));
@@ -325,240 +324,200 @@ extern "C" void fn_8020D2D4(void)
     f29 = lbl_80563354;
     f27 = lbl_80563350;
     f28 = lbl_8056334C;
+    f30 = lbl_80563358;
     f31 = lbl_8056335C;
-    i = 0;
-    if (i < 3) {
-        f30 = lbl_80563358;
-        do {
-          int isSel;
-          char *name;
+    for (i = 0; i < 3; i++)
+    {
+      int isSel;
+      char *name;
+      {
+        int z;
+        for (z = 0; z < 8; z++)
+        {
+          ((unsigned int *) buf110)[z] = 0;
+        }
+      }
+      name = getLocalizedText(names.s[i]);
+      switch (i)
+      {
+        case 0:
+          boundedSprintf(buf110, 0x20, fmt + 0x78, name, (int) (f23 + (f22 * sMusicVolume)));
+          break;
+
+        case 1:
+          boundedSprintf(buf110, 0x20, fmt + 0x78, name, (int) (f23 + (f22 * sEffectsVolume)));
+          break;
+
+        case 4:
+          boundedSprintf(buf110, 0x20, fmt + 0x84, getMenuStateLabel());
+          break;
+
+        default:
+        {
+          int n = 0x20;
+          char *d = buf110;
+          while ((*d++ = *name++) != 0)
           {
-            
-            for (z = 0; z < 8; z++)
+            if (--n <= 0)
             {
-              ((unsigned int *) buf110)[z] = 0;
-            }
-
-          }
-          name = getLocalizedText(names.s[i]);
-          switch (i)
-          {
-            case 0:
-              boundedSprintf(buf110, 0x20, fmt + 0x78, name, (int) (f23 + (f22 * sMusicVolume)));
-              break;
-
-            case 1:
-              boundedSprintf(buf110, 0x20, fmt + 0x78, name, (int) (f23 + (f22 * sEffectsVolume)));
-              break;
-
-            case 4:
-              boundedSprintf(buf110, 0x20, fmt + 0x84, getMenuStateLabel());
-              break;
-
-            default:
-              if (1)
-            {
-            }
-            {
-              
-              char *d;
-              z = 0x20;
-              d = buf110;
-              do
-              {
-                volatile char c = *(name++);
-                *(d++) = c;
-                do
-                {
-                  if (c == 0)
-                  {
-                    break;
-                  }
-                }
-                while (0);
-              }
-              while ((--z) > 0);
-              if (z <= 0)
-              {
-                d[-1] = 0;
-              }
+              d[-1] = 0;
               break;
             }
-
           }
+          break;
+        }
+      }
 
-          boundedSprintf(bufF0, 0x20, fmt + 0x90, i & 0xFFFFu);
-          boundedSprintf(bufD0, 0x20, lbl_8055B63C, i);
-          isSel = i == sVolMenuSelection;
+      boundedSprintf(bufF0, 0x20, fmt + 0x90, i);
+      boundedSprintf(bufD0, 0x20, lbl_8055B63C, i);
+      isSel = (i == sVolMenuSelection);
+      {
+        ItemText8020D2D4 *it = ((Dummy_8020D2D4 *) sVolMenuLayout)->m1(bufD0);
+        spB0.h = it->h;
+        spB0.e = it->e;
+        spB0.f = it->f;
+        spB0.color = it->color;
+        spB0.g = it->g;
+      }
+      sp8 = 0xFF;
+      spC = f24;
+      if (isSel)
+      {
+        computeHighlightPulse(&sp8, &spC, &spB0.color, 1);
+      }
+      {
+        Item8020D2D4 *it = ((Dummy_8020D2D4 *) sVolMenuLayout)->m3(bufF0);
+        if (it != 0)
+        {
+          sp94.h = it->h;
+          sp94.e = it->e;
+          sp94.f = it->f;
+          sp94.color = it->color;
+          if (i == 2 && menuHasTrackMusicSongs() == 0)
           {
-            Item8020D2D4 *it;
-            it = ((Dummy_8020D2D4 *) sVolMenuLayout)->m3(bufD0);
-            spB0.h = it->h;
-            spB0.e = it->e;
-            spB0.f = it->f;
-            spB0.color = it->color;
+            sp94.color = (sp94.color & 0x00FF0000) | ((sp94.color >> 1) & 0x7F000000) | (sp94.color & 0xFFFF);
           }
-          spC = f24;
-          sp8 = 0xFF;
+          hudDrawWidgetArt(sVolMenuLayout, &sp94, fmt + 0xA0, isSel ? 1 : 2);
           if (isSel)
           {
-            computeHighlightPulse(&sp8, &spC, &spB0.color, 1);
+            sp78.h = it->h;
+            sp78.e = it->e;
+            sp78.f = it->f;
+            sp78.h.b = sp78.h.b - ((f23 * sp78.e) * spC);
+            sp78.h.c = sp78.h.c - ((f23 * sp78.f) * spC);
+            sp78.e = sp78.e * (f25 + spC);
+            sp78.f = sp78.f * (f25 + spC);
+            sp78.color = (it->color & 0x00FF0000) | (sp8 << 24) | (it->color & 0xFFFF);
+            hudDrawWidgetArt(sVolMenuLayout, &sp78, fmt + 0xA0, 1);
           }
+        }
+      }
+      if (isSel && ((i >= 0 && i < 5) || i == 4))
+      {
+        int a = 1;
+        int b = 1;
+        unsigned int c30;
+        unsigned int c24;
+        switch (i)
+        {
+          case 0:
+            if (((float) __fabs((double) sMusicVolume)) <= s_floatEpsilon)
+            {
+              a = 0;
+            }
+            if (f25 == sMusicVolume)
+            {
+              b = 0;
+            }
+            break;
+
+          case 1:
+            if (((float) __fabs((double) sEffectsVolume)) <= s_floatEpsilon)
+            {
+              a = 0;
+            }
+            if (f25 == sEffectsVolume)
+            {
+              b = 0;
+            }
+            break;
+
+          case 2:
+            b = 0;
+            a = 0;
+            break;
+        }
+
+        c30 = -1;
+        c24 = -1;
+        if (a == 0)
+        {
+          float f = ((f21 - lbl_8055EE98) - f24) / f26;
+          if (f25 < f)
           {
-            Item8020D2D4 *it;
-            it = ((Dummy_8020D2D4 *) (sVolMenuLayout & 0xFF))->m3(bufF0);
-            if (it != 0)
-            {
-              sp94.h = it->h;
-              sp94.e = it->e;
-              sp94.f = it->f;
-              sp94.color = it->color;
-              if ((i == 2) && (menuHasTrackMusicSongs() == 0))
-              {
-                sp94.color = ((sp94.color & 0x00FF0000) | (0x7F000000 & (sp94.color >> 1))) | (((((((((((sp94.color & 0xFFFF) & 0xFFFFFFFFFFFFFFFFu) & 0xFFFFFFFFFFFFFFFFu) & 0xFFFFFFFFFFFFFFFFu) & 0xFFFFFFFFFFFFFFFFu) & 0xFFFFFFFFFFFFFFFFu) & 0xFFFFFFFFFFFFFFFFu) & 0xFFFFFFFFFFFFFFFFu) & 0xFFFFFFFFFFFFFFFFu) & 0xFFFFFFFFFFFFFFFFu) & 0xFFFFFFFFFFFFFFFFu);
-              }
-              hudDrawWidgetArt(sVolMenuLayout, &sp94, fmt + 0xA0, (((-isSel) | isSel) >> 31) + 2);
-              if (isSel)
-              {
-                sp78.h = it->h;
-                sp78.e = it->e;
-                sp78.f = it->f;
-                sp78.h.b = sp78.h.b - ((f23 * sp78.e) * spC);
-                sp78.h.c = sp78.h.c - ((f23 * sp78.f) * spC);
-                sp78.e = sp78.e * (f25 + spC);
-                sp78.f = sp78.f * (f25 + spC);
-                sp78.color = ((it->color & 0x00FF0000) | (sp8 << 24)) | (it->color & 0xFFFF);
-                hudDrawWidgetArt(sVolMenuLayout, &sp78, fmt + 0xA0, 1, sp8);
-              }
-            }
+            f = f25;
           }
-          if (isSel && ((i <= (5 - 1)) & 0xFFFFu))
+          f = (f > f24) ? f : f24;
+          c30 = (((int) (f28 + (f * f27))) << 24) | 0xFFFFFF;
+        }
+        if (b == 0)
+        {
+          float f = ((f21 - lbl_8055EE9C) - f24) / f26;
+          if (f25 < f)
           {
-            int a;
-            int b;
-            unsigned int c30;
-            unsigned int c24;
-            a = 1;
-            b = 1;
-            switch (i)
-            {
-              case 0:
-                if (((float) __fabs((double) sMusicVolume)) <= s_floatEpsilon)
-              {
-                a = 0;
-              }
-                if (f25 == sMusicVolume)
-              {
-                b = 0;
-              }
-                break;
-
-              case 1:
-                if (((float) __fabs((double) sEffectsVolume)) <= s_floatEpsilon)
-              {
-                a = 0;
-              }
-                if (f25 == sEffectsVolume)
-              {
-                b = 0;
-              }
-                break;
-
-              case 2:
-                b = 0;
-                a = 0;
-                break;
-
-            }
-
-            c30 = -1;
-            c24 = -1;
-            if (a == 0)
-            {
-              float f;
-              f = ((f21 - lbl_8055EE98) - f24) / f26;
-              if (f25 < f)
-              {
-                f = f25;
-              }
-              if (f <= f24)
-              {
-                f = f24;
-              }
-              c30 = (((int) (f28 + (f * f27))) << (24 & 0xFFFFFFFFFFFFFFFF)) | 0xFFFFFF;
-            }
-            if (b == 0)
-            {
-              float f;
-              f = ((f21 - lbl_8055EE9C) - f24) / f26;
-              if (f25 < f)
-              {
-                f = f25;
-              }
-              if (f <= f24)
-              {
-                f = f24;
-              }
-              c24 = (((int) (f28 + (f * f27))) << 24) | 0xFFFFFF;
-            }
-            boundedSprintf(buf58, 0x20, fmt - (-0xAC), bufD0);
-            {
-              Item8020D2D4 *it;
-              it = ((Dummy_8020D2D4 *) sVolMenuLayout)->m3(buf58);
-              if (it != 0)
-              {
-                float f;
-                sp38.h = it->h;
-                sp38.e = it->e;
-                sp38.f = it->f;
-                f = ((f21 - lbl_8055EE98) - f29) / f30;
-                sp38.color = it->color;
-                if (f25 < f)
-                {
-                  f = f25;
-                }
-                if (f <= f24)
-                {
-                  f = f24;
-                }
-                sp38.color = c30;
-                sp38.h.b = sp38.h.b - (f24 + (f * f31));
-                hudDrawWidgetArt(sVolMenuLayout, &sp38, fmt + 0xBC, 1);
-              }
-            }
-            boundedSprintf(buf58, 0x20, fmt + 0xCC, bufD0);
-            {
-              Item8020D2D4 *it;
-              it = ((Dummy_8020D2D4 *) sVolMenuLayout)->m3(buf58);
-              if (it != 0)
-              {
-                float f;
-                sp1C.h = it->h;
-                sp1C.e = it->e;
-                sp1C.f = it->f;
-                f = ((f21 - lbl_8055EE9C) - f29) / f30;
-                sp1C.color = it->color;
-                if (f25 < f)
-                {
-                  f = f25;
-                }
-                if ((f24 + 1) > f)
-                {
-                  f = f24;
-                }
-                sp1C.color = c24;
-                sp1C.h.b = sp1C.h.b + (f24 + (f * f31));
-                hudDrawWidgetArt(sVolMenuLayout, &sp1C, fmt + 0xE0, 1);
-              }
-            }
+            f = f25;
           }
-          if ((i == (2 & 0xFFFFFFFFu)) && (menuHasTrackMusicSongs() == 0))
+          f = (f > f24) ? f : f24;
+          c24 = (((int) (f28 + (f * f27))) << 24) | 0xFFFFFF;
+        }
+        boundedSprintf(buf58, 0x20, fmt + 0xAC, bufD0);
+        {
+          Item8020D2D4 *it = ((Dummy_8020D2D4 *) sVolMenuLayout)->m3(buf58);
+          if (it != 0)
           {
-            z = ((spB0.color & 0xFFFF) & 0xFFu); spB0.color = ((spB0.color & 0x00FF0000) | ((spB0.color >> 1) & 0x7F000000)) | z;
+            float f;
+            sp38.h = it->h;
+            sp38.e = it->e;
+            sp38.f = it->f;
+            f = ((f21 - lbl_8055EE98) - f29) / f30;
+            sp38.color = it->color;
+            if (f25 < f)
+            {
+              f = f25;
+            }
+            f = (f > f24) ? f : f24;
+            sp38.color = c30;
+            sp38.h.b = sp38.h.b - (f24 + (f * f31));
+            hudDrawWidgetArt(sVolMenuLayout, &sp38, fmt + 0xBC, 1);
           }
-          hudSetEntryText(&spB0, lbl_8055B638, buf110);
-            i++;
-        } while (i < 3);
+        }
+        boundedSprintf(buf58, 0x20, fmt + 0xCC, bufD0);
+        {
+          Item8020D2D4 *it = ((Dummy_8020D2D4 *) sVolMenuLayout)->m3(buf58);
+          if (it != 0)
+          {
+            float f;
+            sp1C.h = it->h;
+            sp1C.e = it->e;
+            sp1C.f = it->f;
+            f = ((f21 - lbl_8055EE9C) - f29) / f30;
+            sp1C.color = it->color;
+            if (f25 < f)
+            {
+              f = f25;
+            }
+            f = (f > f24) ? f : f24;
+            sp1C.color = c24;
+            sp1C.h.b = sp1C.h.b + (f24 + (f * f31));
+            hudDrawWidgetArt(sVolMenuLayout, &sp1C, fmt + 0xE0, 1);
+          }
+        }
+      }
+      if (i == 2 && menuHasTrackMusicSongs() == 0)
+      {
+        spB0.color = (spB0.color & 0x00FF0000) | ((spB0.color >> 1) & 0x7F000000) | (spB0.color & 0xFFFF);
+      }
+      hudSetEntryText(&spB0, lbl_8055B638, buf110);
     }
 
     ((Dummy_8020D2D4 *) sVolMenuLayout)->m1(fmt + 0xF0);
