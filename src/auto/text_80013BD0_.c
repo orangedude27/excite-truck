@@ -1443,7 +1443,10 @@ extern void gameToScreenPosition(f32*,f32*,s32,f32,f32);
 #pragma use_lmw_stmw off
 #pragma processor 750
 #pragma scheduling on
-extern "C" void fn_80015F30(void* arg0) {
+/* Draws the HUD widgets, rotated screen line/quad and text entry of one art-set
+   group: widget frames via hudDrawWidgetWithArtSet, a screen-space line whose roll
+   tracks the race-state value, and a rotated quad + text entry from the art set. */
+extern "C" void fn_80015F30(void* hudContext) {
  struct Desc { s32 a; f32 x,y; s32 d; f32 w,h; s32 g,k; };
  struct Copy { s32 a,x,y,d; f32 w; s32 h,g,k; };
  class Obj { public:
@@ -1466,8 +1469,8 @@ extern "C" void fn_80015F30(void* arg0) {
  void* obj;
  struct Desc* desc;
  if(value>0.66f && positive) flag=1;
- hudDrawWidgetWithArtSet(*(void**)((u8*)arg0+0x50),base+0x228,*(s32*)((u8*)arg0+0x40),3);
- obj=*(void**)((u8*)arg0+0x50);
+ hudDrawWidgetWithArtSet(*(void**)((u8*)hudContext+0x50),base+0x228,*(s32*)((u8*)hudContext+0x40),3);
+ obj=*(void**)((u8*)hudContext+0x50);
  desc=((Obj*)obj)->find(base+0x234);
  if(desc) {
   if(flag || *(f32*)((u8*)*(void**)((u8*)sRaceState+0x2c)+0x2c4)>lbl_80560360) {
@@ -1477,7 +1480,7 @@ extern "C" void fn_80015F30(void* arg0) {
    if(a<0.0f) b=a-0.5f; else b=0.5f+a;
    rounded=(s32)b;
    f32 scale=(high-low)/lbl_8056040C;
-   ((void(*)(f32,f32,f32,f32,s32,s32,s32,f32,f32,f32,f32,f32,f32))drawScreenSpaceLines)(desc->x,desc->y,desc->w,desc->h,desc->g,rounded,*(s32*)((u8*)arg0+0x44),low,scale,0.5f,0.0f,1.0859375f,0.5859375f);
+   ((void(*)(f32,f32,f32,f32,s32,s32,s32,f32,f32,f32,f32,f32,f32))drawScreenSpaceLines)(desc->x,desc->y,desc->w,desc->h,desc->g,rounded,*(s32*)((u8*)hudContext+0x44),low,scale,0.5f,0.0f,1.0859375f,0.5859375f);
   } else {
    f32 a=lbl_8056040C*value;
    f32 b;
@@ -1485,20 +1488,20 @@ extern "C" void fn_80015F30(void* arg0) {
    if(lbl_80560360 > a) b=a-0.5f; else b=0.5f+a;
    rounded=(s32)b;
    f32 scale=(high-low)/lbl_8056040C;
-   ((void(*)(f32,f32,f32,f32,s32,s32,s32,f32,f32,f32,f32,f32,f32))drawScreenSpaceLines)(desc->x,desc->y,desc->w,desc->h,desc->g,rounded,*(s32*)((u8*)arg0+0x44),low,scale,0.0f,0.0f,0.5859375f,0.5859375f);
+   ((void(*)(f32,f32,f32,f32,s32,s32,s32,f32,f32,f32,f32,f32,f32))drawScreenSpaceLines)(desc->x,desc->y,desc->w,desc->h,desc->g,rounded,*(s32*)((u8*)hudContext+0x44),low,scale,0.0f,0.0f,0.5859375f,0.5859375f);
   }
  }
- hudDrawWidgetWithArtSet(*(void**)((u8*)arg0+0x50),base+0x240,*(s32*)((u8*)arg0+0x40),0);
- obj=*(void**)((u8*)arg0+0x50);
+ hudDrawWidgetWithArtSet(*(void**)((u8*)hudContext+0x50),base+0x240,*(s32*)((u8*)hudContext+0x40),0);
+ obj=*(void**)((u8*)hudContext+0x50);
  desc=((Obj*)obj)->find(base+0x24c);
  if(desc) {
   high=low+value*(high-low);
   f32 dx = desc->x;
   f32 dy = desc->y;
   gameToScreenPosition(&x,&y,desc->d,dx,dy);
-  drawRotatedScreenQuad(arg0,x,y,desc->w,desc->h,high);
+  drawRotatedScreenQuad(hudContext,x,y,desc->w,desc->h,high);
  }
- obj=*(void**)((u8*)arg0+0x50);
+ obj=*(void**)((u8*)hudContext+0x50);
  Copy* src=(Copy*)((Obj*)obj)->get(base+0x258);
  if(src) { s32 __x, __y;
  copy.a=src->a; __x=src->x; __y=src->y; copy.x=__x; copy.y=__y; copy.d=src->d;
