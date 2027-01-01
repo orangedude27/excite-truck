@@ -91,16 +91,22 @@ typedef struct Transform_8026A698 {
 
 static inline void Mtx3MultVec_8026A698(const float *m, const float *v, float *out) {
     if (out == v) {
-        float t0 = v[2] * m[6] + (v[0] * m[0] + v[1] * m[3]);
-        float t1 = v[2] * m[7] + (v[0] * m[1] + v[1] * m[4]);
-        float t2 = v[2] * m[8] + (v[0] * m[2] + v[1] * m[5]);
-        out[0] = t0;
-        out[1] = t1;
-        out[2] = t2;
+        float x, y, z;
+        float m00, m10, m20, m01, m11, m21, m02, m12, m22;
+        m10 = m[3]; m11 = m[4]; m12 = m[5]; m00 = m[0]; m01 = m[1]; m02 = m[2]; m20 = m[6]; m21 = m[7]; m22 = m[8];
+        x = v[0]; y = v[1]; z = v[2];
+        out[0] = z * m20 + (x * m00 + y * m10);
+        out[1] = z * m21 + (x * m01 + y * m11);
+        out[2] = z * m22 + (x * m02 + y * m12);
     } else {
-        out[0] = v[2] * m[6] + (v[0] * m[0] + v[1] * m[3]);
-        out[1] = v[2] * m[7] + (v[0] * m[1] + v[1] * m[4]);
-        out[2] = v[2] * m[8] + (v[0] * m[2] + v[1] * m[5]);
+        float m00, m10, m20, m01, m11, m21, m02, m12, m22;
+        float y;
+        m10 = m[3]; m00 = m[0]; m20 = m[6]; m11 = m[4]; m01 = m[1]; m21 = m[7]; m12 = m[5]; m02 = m[2]; m22 = m[8];
+        out[0] = v[2] * m20 + (v[0] * m00 + v[1] * m10);
+        y = v[1];
+        out[1] = v[2] * m21 + (v[0] * m01 + y * m11);
+        y = v[1];
+        out[2] = v[2] * m22 + (v[0] * m02 + y * m12);
     }
 }
 #pragma push
@@ -116,8 +122,7 @@ int fn_8026A698(void *arg0, int arg1) {
 
     if (*(unsigned int *)(o + 0x10) == 0x50434152U) {
         char *q = *(char **)(o + 0x270C);
-        int (*f)(void *) = *(int (**)(void *))(*(char **)q + 0x14);
-        if (f(q) & 0x20) {
+        if ((*(int (**)(void *))(*(char **)q + 0x14))(q) & 0x20) {
             flag = 0;
         }
     }
@@ -134,7 +139,7 @@ int fn_8026A698(void *arg0, int arg1) {
 
     isMultiplayer = (getActiveRacerCount() > 1);
     use = 0;
-    if ((float)fabs(*(float *)(*(char **)(p + 0x140) + 0x2690)) > s_floatEpsilon) {
+    if (!((float)__fabs(*(float *)(*(char **)(p + 0x140) + 0x2690)) <= s_floatEpsilon)) {
         if (isArenaSlotAvailable(*(int *)(*(char **)(p + 0x140) + 0x1EC)) != 0) {
             use = 1;
         }
@@ -167,16 +172,16 @@ int fn_8026A698(void *arg0, int arg1) {
         float dists[2];
         int i;
         float f29;
-        dists[0] = lbl_80563D10;
-        dists[1] = lbl_80563D14;
+        *(int *)&dists[0] = *(const int *)&lbl_80563D10;
+        *(int *)&dists[1] = *(const int *)&lbl_80563D14;
 
         for (i = 0; i < 2; i++) {
             Vec3_8026A698 rayStart;
             Vec3_8026A698 localDir;
             Vec3_8026A698 rayDir;
+            Vec3_8026A698 rayNormal;
             Vec3_8026A698 rayEnd;
             Vec3_8026A698 rayHit;
-            Vec3_8026A698 rayNormal;
             float spC_;
             float sp8_;
 
@@ -201,40 +206,43 @@ int fn_8026A698(void *arg0, int arg1) {
 
         *(unsigned char *)(p + 0x138) = 1;
         *(unsigned char *)e = 1;
-        *(Transform_8026A698 *)(e + 4) = *(Transform_8026A698 *)(p + 0x88);
+        *(Mat33_8026A698 *)(e + 4) = *(Mat33_8026A698 *)(p + 0x88);
+        *(Vec3_8026A698 *)(e + 0x28) = *(Vec3_8026A698 *)(p + 0xAC);
         *(float *)(e + 0x34) = *(float *)(p + 0x194);
         *(float *)(e + 0x38) = (float)atan2Thunk(*(float *)(e + 0x1C), *(float *)(e + 0x24));
 
         f29 = lbl_80563D2C;
-        if (PSVECDotProduct((char *)(*(void **)(p + 0x140)) + 0x118, p + 0xC0) <= lbl_80563D18) {
-            f29 = -f29;
-        }
+        f29 = (PSVECDotProduct((char *)(*(void **)(p + 0x140)) + 0x118, p + 0xC0) > lbl_80563D18) ? f29 : -f29;
         *(float *)(e + 0x64) = f29;
 
         {
-            float maxDist = (dists[0] >= dists[1]) ? dists[0] : dists[1];
+            float maxDist = (dists[0] < dists[1]) ? dists[1] : dists[0];
             if (maxDist < lbl_80563D30) {
                 if (dists[0] > dists[1]) {
-                    *(float *)(e + 0x64) = -(float)fabs(*(float *)(e + 0x64));
+                    *(float *)(e + 0x64) = -(float)__fabs(*(float *)(e + 0x64));
                 } else {
-                    *(float *)(e + 0x64) = (float)fabs(*(float *)(e + 0x64));
+                    *(float *)(e + 0x64) = (float)__fabs(*(float *)(e + 0x64));
                 }
             }
         }
 
-        if (*(float *)(e + 0x64) > lbl_80563D18) {
-            *(float *)(e + 0x38) += lbl_80563D2C;
-        } else {
-            *(float *)(e + 0x38) -= lbl_80563D2C;
+        {
+            float step = lbl_80563D2C;
+            if (*(float *)(e + 0x64) > lbl_80563D18) {
+                *(float *)(e + 0x38) += step;
+            } else {
+                *(float *)(e + 0x38) -= step;
+            }
         }
 
         *(float *)(e + 0x64) *= lbl_80563D34;
         {
-            float px = *(float *)(p + 0xE4);
-            float py = *(float *)(p + 0xE8);
-            float pz = *(float *)(p + 0xEC);
+            float px, py, pz;
+            px = *(float *)(p + 0xE4);
             *(float *)(e + 0x3C) = px;
+            py = *(float *)(p + 0xE8);
             *(float *)(e + 0x40) = py;
+            pz = *(float *)(p + 0xEC);
             *(float *)(e + 0x44) = pz;
             *(float *)(e + 0x48) = px;
             *(float *)(e + 0x4C) = py;
@@ -250,44 +258,48 @@ int fn_8026A698(void *arg0, int arg1) {
 
     *(float *)(e + 0x60) += lbl_80563D38 * (float)(gFrameCount - *(int *)(e + 0x68));
 
-    if (gFrameCount != *(int *)(e + 0x68)) {
-        Vec3_8026A698 targetPos = *(Vec3_8026A698 *)(p + 0xE4);
-        Vec3_8026A698 delta;
-        float vx, vy, vz;
-
-        targetPos.x += *(float *)(p + 0xCC) * lbl_80563D3C;
-        targetPos.y += *(float *)(p + 0xD0) * lbl_80563D3C;
-        targetPos.z += *(float *)(p + 0xD4) * lbl_80563D3C;
-
-        *(Vec3_8026A698 *)(e + 0x3C) = targetPos;
-
-        delta.x = targetPos.x - *(float *)(e + 0x48);
-        delta.y = targetPos.y - *(float *)(e + 0x4C);
-        delta.z = targetPos.z - *(float *)(e + 0x50);
-
-        vx = *(float *)(e + 0x54) + lbl_80563D40 * (delta.x - *(float *)(e + 0x54));
-        vy = *(float *)(e + 0x58) + lbl_80563D40 * (delta.y - *(float *)(e + 0x58));
-        vz = *(float *)(e + 0x5C) + lbl_80563D40 * (delta.z - *(float *)(e + 0x5C));
-
-        *(float *)(e + 0x54) = vx;
-        *(float *)(e + 0x58) = vy;
-        *(float *)(e + 0x5C) = vz;
-
-        *(float *)(e + 0x48) += vx * lbl_80563D20;
-        *(float *)(e + 0x4C) += vy * lbl_80563D20;
-        *(float *)(e + 0x50) += vz * lbl_80563D20;
-    }
-
     {
         Transform_8026A698 xform;
         float mtx114[9];
         float mtxF0[9];
+        float mtxCC[9];
+        Vec3_8026A698 targetPos;
+        Vec3_8026A698 delta;
+        Vec3_8026A698 groundPos;
+        Vec3_8026A698 vel;
         Vec3_8026A698 ang1;
         Vec3_8026A698 ang2;
         Vec3_8026A698 offsetIn;
+        Vec3_8026A698 ang3;
         Vec3_8026A698 offsetOut;
-        Vec3_8026A698 groundPos;
         float u, s, f29;
+
+        if (gFrameCount != *(int *)(e + 0x68)) {
+            targetPos = *(Vec3_8026A698 *)(p + 0xE4);
+            targetPos.x += *(float *)(p + 0xCC) * lbl_80563D3C;
+            targetPos.y += *(float *)(p + 0xD0) * lbl_80563D3C;
+            targetPos.z += *(float *)(p + 0xD4) * lbl_80563D3C;
+
+            *(float *)(e + 0x3C) = targetPos.x;
+            *(float *)(e + 0x40) = targetPos.y;
+            *(float *)(e + 0x44) = targetPos.z;
+
+            delta.x = targetPos.x - *(float *)(e + 0x48);
+            delta.y = targetPos.y - *(float *)(e + 0x4C);
+            delta.z = targetPos.z - *(float *)(e + 0x50);
+
+            vel.x = *(float *)(e + 0x54) + lbl_80563D40 * (delta.x - *(float *)(e + 0x54));
+            vel.y = *(float *)(e + 0x58) + lbl_80563D40 * (delta.y - *(float *)(e + 0x58));
+            vel.z = *(float *)(e + 0x5C) + lbl_80563D40 * (delta.z - *(float *)(e + 0x5C));
+
+            *(float *)(e + 0x54) = vel.x;
+            *(float *)(e + 0x58) = vel.y;
+            *(float *)(e + 0x5C) = vel.z;
+
+            *(float *)(e + 0x48) += vel.x * lbl_80563D20;
+            *(float *)(e + 0x4C) += vel.y * lbl_80563D20;
+            *(float *)(e + 0x50) += vel.z * lbl_80563D20;
+        }
 
         xform.pos.x = *(float *)(e + 0x48);
         xform.pos.y = *(float *)(e + 0x4C);
@@ -320,8 +332,6 @@ int fn_8026A698(void *arg0, int arg1) {
         groundPos = xform.pos;
         if (fn_801EA03C((char *)(*(void **)(p + 0x140)) + 0x6C, &groundPos) != 0) {
             float diff, lift;
-            float mtxCC[9];
-            Vec3_8026A698 ang3;
             groundPos.y += lbl_80563D20;
             diff = groundPos.y - xform.pos.y;
             lift = (lbl_80563D18 > diff) ? lbl_80563D18 : diff;
@@ -355,8 +365,8 @@ int fn_8026A698(void *arg0, int arg1) {
         }
 
         fn_8026E22C((char *)p + 0x58, e + 4, &xform, f29);
-        *(int *)(p + 0x10) = 5;
         *(float *)(p + 0xBC) = *(float *)(e + 0x34) + f29 * (lbl_80563D5C - *(float *)(e + 0x34));
+        *(int *)(p + 0x10) = 5;
         *(int *)(e + 0x68) = gFrameCount;
     }
 
