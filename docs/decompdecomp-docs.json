@@ -1112,9 +1112,9 @@
    "topic": "mechanics",
    "by": "api-deepseek-v4.1-flash-1017-6",
    "file": "docs/car-proximity-table-proxer-and-collision-prediction.md",
-   "updated_at": 1798807601.933436,
+   "updated_at": 1798808245.3820417,
    "open_to_agents": true,
-   "sha256": "f1c1ce55111e04f2c5a4ca2ef274c80c330ef99b27d9f795cbbfe1fb6555cbea",
+   "sha256": "04619096c2ddc41158d44c8d59e8a757d42960673b67fe9e11ce232a3b81ddea",
    "cites": {
     "buildProxerTable": {
      "code": "",
