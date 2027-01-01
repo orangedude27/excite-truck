@@ -70,17 +70,22 @@ typedef struct V3 { f32 x, y, z; } V3;
 /* v * 3x3 matrix m (rows of 3 floats); out may alias v */
 static inline void Mtx3MultVec(f32 *m, f32 *v, f32 *out) {
     if (out == v) {
-        out[0] = v[2] * m[6] + (v[0] * m[0] + v[1] * m[3]);
-        out[1] = v[2] * m[7] + (v[0] * m[1] + v[1] * m[4]);
-        out[2] = v[2] * m[8] + (v[0] * m[2] + v[1] * m[5]);
+        f32 x, y, z;
+        f32 m00, m10, m20, m01, m11, m21, m02, m12, m22;
+        m10 = m[3]; m11 = m[4]; m12 = m[5]; m00 = m[0]; m01 = m[1]; m02 = m[2]; m20 = m[6]; m21 = m[7]; m22 = m[8];
+        x = v[0]; y = v[1]; z = v[2];
+        out[0] = z * m20 + (x * m00 + y * m10);
+        out[1] = z * m21 + (x * m01 + y * m11);
+        out[2] = z * m22 + (x * m02 + y * m12);
     } else {
-        f32 x = v[0], y = v[1], z = v[2];
-        f32 a = y * m[3] + x * m[0];
-        f32 b = y * m[4] + x * m[1];
-        f32 c = y * m[5] + x * m[2];
-        out[0] = z * m[6] + a;
-        out[1] = z * m[7] + b;
-        out[2] = z * m[8] + c;
+        f32 m00, m10, m20, m01, m11, m21, m02, m12, m22;
+        f32 y;
+        m10 = m[3]; m00 = m[0]; m20 = m[6]; m11 = m[4]; m01 = m[1]; m21 = m[7]; m12 = m[5]; m02 = m[2]; m22 = m[8];
+        out[0] = v[2] * m20 + (v[0] * m00 + v[1] * m10);
+        y = v[1];
+        out[1] = v[2] * m21 + (v[0] * m01 + y * m11);
+        y = v[1];
+        out[2] = v[2] * m22 + (v[0] * m02 + y * m12);
     }
 }
 
@@ -109,6 +114,7 @@ typedef struct Words12 { u32 w[12]; } Words12;
 #pragma push
 #pragma processor 750
 void fn_8026B8A0(void) {
+#pragma opt_common_subs off
     s32 a, b, c;
     f32 dt;
     unsigned int ok;
@@ -156,15 +162,22 @@ void fn_8026B8A0(void) {
         } else if (s < lbl_80563DAC) {
             lbl_8055F4F4 = s + lbl_80563DA8;
         }
-        s = lbl_80563DB0;
         t = lbl_8055F4F8 + k * (dt * applyStickDeadzone(in[1]));
+        s = lbl_80563DB0;
         s = s < t ? s : t;
         s = s > lbl_80563DB4 ? s : lbl_80563DB4;
         lbl_8055F4F8 = s;
-        move.z = u * (dt * -applyStickDeadzone(in[2]));
-        move.x = u * (dt * applyStickDeadzone(in[3]));
-        move.y = lbl_80563D78;
-        Mtx3MultVec((f32 *)sCurrentDebugMatrix, &move.x, &mv.x);
+        {
+            f32 mz = u * (dt * -applyStickDeadzone(in[2]));
+            f32 mx = u * (dt * applyStickDeadzone(in[3]));
+            move.y = lbl_80563D78;
+            move.z = mz;
+            move.x = mx;
+        }
+        {
+            f32 *m = (f32 *)sCurrentDebugMatrix;
+            Mtx3MultVec(m, &move.x, &mv.x);
+        }
         ((f32 *)sCurrentDebugMatrix)[9] = ((f32 *)sCurrentDebugMatrix)[9] + mv.x;
         ((f32 *)sCurrentDebugMatrix)[10] = ((f32 *)sCurrentDebugMatrix)[10] + mv.y;
         ((f32 *)sCurrentDebugMatrix)[11] = ((f32 *)sCurrentDebugMatrix)[11] + mv.z;
@@ -178,11 +191,13 @@ void fn_8026B8A0(void) {
         } else if (isKeyPressed(0x2c) != 0) {
             dir = lbl_80563D98;
         }
-        temp2 = dt * (dir * lbl_80563DA4);
         push.x = dt * (z * sc);
         push.y = lbl_80563D78;
-        push.z = temp2;
-        Mtx3MultVec((f32 *)sCurrentDebugMatrix, &push.x, &fv.x);
+        push.z = dt * (dir * sc);
+        {
+            f32 *m = (f32 *)sCurrentDebugMatrix;
+            Mtx3MultVec(m, &push.x, &fv.x);
+        }
         ((f32 *)sCurrentDebugMatrix)[9] = ((f32 *)sCurrentDebugMatrix)[9] + fv.x;
         ((f32 *)sCurrentDebugMatrix)[10] = ((f32 *)sCurrentDebugMatrix)[10] + fv.y;
         ((f32 *)sCurrentDebugMatrix)[11] = ((f32 *)sCurrentDebugMatrix)[11] + fv.z;
@@ -201,38 +216,38 @@ void fn_8026B8A0(void) {
             f4 = lbl_80563D98 + (f32)a / lbl_80563DC8;
         } else {
             s32 lim = sScreenWidth - 0x50;
-            if (a > (sScreenWidth - 0x50)) {
+            if (a > lim) {
                 f4 = (f32)(a - lim) / lbl_80563DC8;
             }
         }
-        if (0x3c > b) {
+        if (b < 0x3c) {
             f5 = lbl_80563D98 + (f32)b / lbl_80563DCC;
         } else {
-            register s32 lim = sScreenHeight - 0x3c;
-            if (b > (sScreenHeight - 0x3c)) {
+            s32 lim = sScreenHeight - 0x3c;
+            if (b > lim) {
                 f5 = (f32)(b - lim) / lbl_80563DCC;
             }
         }
         q = dt * (f4 * p);
         p = dt * (-f5 * p);
         ((f32 *)sCurrentDebugMatrix)[9] = ((f32 *)sCurrentDebugMatrix)[9] + right.x * q + fwd.x * p;
-        ((f32 *)sCurrentDebugMatrix)[11] = ((f32 *)sCurrentDebugMatrix)[11] + right.z * q + fwd.z * p;
         ((f32 *)sCurrentDebugMatrix)[10] = ((f32 *)sCurrentDebugMatrix)[10] + right.y * q + fwd.y * p;
+        ((f32 *)sCurrentDebugMatrix)[11] = ((f32 *)sCurrentDebugMatrix)[11] + right.z * q + fwd.z * p;
     }
     {
-        f32 y = ((f32 *)sCurrentDebugMatrix)[10];
-        ((f32 *)sCurrentDebugMatrix)[10] = y + (temp2 - ((((f32 *)sCurrentDebugMatrix)[10]) - queryGroundHeight(((f32 *)sCurrentDebugMatrix)[9], ((f32 *)sCurrentDebugMatrix)[11])));
+        f32 dh = temp2 - (((f32 *)sCurrentDebugMatrix)[10] - queryGroundHeight(((f32 *)sCurrentDebugMatrix)[9], ((f32 *)sCurrentDebugMatrix)[11]));
+        ((f32 *)sCurrentDebugMatrix)[10] += dh;
     }
-    ((f32 *)sCurrentDebugMatrix)[1] = lbl_80563D78;
     ((f32 *)sCurrentDebugMatrix)[0] = lbl_80563D94;
-    ((f32 *)sCurrentDebugMatrix)[4] = lbl_80563D94;
+    ((f32 *)sCurrentDebugMatrix)[1] = lbl_80563D78;
     ((f32 *)sCurrentDebugMatrix)[2] = lbl_80563D78;
     ((f32 *)sCurrentDebugMatrix)[3] = lbl_80563D78;
-    ((f32 *)sCurrentDebugMatrix)[7] = lbl_80563D78;
+    ((f32 *)sCurrentDebugMatrix)[4] = lbl_80563D94;
     ((f32 *)sCurrentDebugMatrix)[5] = lbl_80563D78;
     ((f32 *)sCurrentDebugMatrix)[6] = lbl_80563D78;
-    ang1.x = lbl_80563D78;
+    ((f32 *)sCurrentDebugMatrix)[7] = lbl_80563D78;
     ((f32 *)sCurrentDebugMatrix)[8] = lbl_80563D94;
+    ang1.x = lbl_80563D78;
     ang1.y = lbl_8055F4F4;
     ang1.z = lbl_80563D78;
     buildEulerRotationMatrix(m1, &ang1);
@@ -1332,9 +1347,8 @@ void fn_8026DAA8(void *arg0) {
     case 4: {
         s32 id = getCameraSubject(0);
         u8 *base = (u8 *)getRegisteredObject(id) + 0x3C;
-        u8 *dbg = (u8 *)sCurrentDebugMatrix;
-        transformPoint((u8 *)self + 0x7C, dbg + 0x24, base);
-        mat33Mul((u8 *)self + 0x58, dbg, base);
+        transformPoint((u8 *)self + 0x7C, (u8 *)sCurrentDebugMatrix + 0x24, base);
+        mat33Mul((u8 *)self + 0x58, sCurrentDebugMatrix, base);
         break;
     }
     default: {
