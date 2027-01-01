@@ -989,8 +989,6 @@ void drawWheelInstance(void *instance, int lodIndex, float spinAngle) {
 }
 
 #pragma pop
-/* Reset callback: clear all 64 wheel-module slots in the (car, wheel) entry
- * table. The alarm-derived argument passed by the caller is not used. */
 /* Clears all 64 wheel-module slots of gWheelEntryTable (alarm-style reset callback; argument unused). */ void clearWheelEntryTable(int unused) {
     memset(gWheelEntryTable, 0, sizeof(gWheelEntryTable));
 }
