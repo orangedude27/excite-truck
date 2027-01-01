@@ -576,7 +576,6 @@ void TRKGetInput(void) {
     extern s32 lbl_8055D6F4;
     extern s32 lbl_8055D6F0;
     int i;
-    u32 (*buf)[0x360] = (u32 (*)[0x360])lbl_8035BFA0;
 
     lbl_8055D728 = 0;
     lbl_8055D724 = 0;
@@ -1641,7 +1640,10 @@ s32 AXRmtGetSamplesLeft(void) {
 extern u8 lbl_8035EE60[];
 extern void DCInvalidateRange(void *, u32);
 #pragma opt_common_subs off
-s32 AXRmtGetSamples(s32 arg0, s16 *arg1, s32 arg2) {
+/* Copy up to `requested` 16-bit samples of AXR remote audio channel `channel` from
+   the ring buffer into `dst`, clamping to the samples currently available, and
+   invalidate the DCache over the channel's buffer afterwards; returns the count copied. */
+s32 AXRmtGetSamples(s32 channel, s16 *dst, s32 requested) {
     s32 count;
     s32 index;
     s32 i;
@@ -1649,18 +1651,18 @@ s32 AXRmtGetSamples(s32 arg0, s16 *arg1, s32 arg2) {
     if (count < 0) count += AXRmtBuffLen;
     count = count - AXRmtCpuPtr;
     if (count < 0) count += AXRmtBuffLen;
-    if (arg2 > count) {
+    if (requested > count) {
         goto done_clamp;
     }
-    count = arg2;
+    count = requested;
 done_clamp:
     index = *(volatile s32 *)&AXRmtCpuPtr;
     for (i = count; i > 0; i--) {
-        *arg1++ = *(s16 *)((index << 1) + (u32)(lbl_8035EE60 + arg0 * 0x168));
+        *dst++ = *(s16 *)((index << 1) + (u32)(lbl_8035EE60 + channel * 0x168));
         index++;
         if (index >= AXRmtBuffLen) index = 0;
     }
-    DCInvalidateRange(lbl_8035EE60 + arg0 * 0x168, AXRmtBuffLen << 1);
+    DCInvalidateRange(lbl_8035EE60 + channel * 0x168, AXRmtBuffLen << 1);
     return count;
 }
 #pragma opt_common_subs reset
