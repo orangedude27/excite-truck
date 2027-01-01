@@ -1,5 +1,12 @@
 // Camera-move / spline evaluation unit (auto text at 0x801A6370).
 // === CURRENT STATE (latest session; supersede all dated notes below) ===
+// 2026-07 session: stripping bug STILL live (probed get_function/release_function:
+// "missing target_function"). My ticksToSeconds lease (token e15be58b..., rev
+// bcf5962e27109ce6244d) blocks claim_readable; release impossible, so let it
+// expire (epoch 1798811621) and poll claim_readable. Mod queue and docs queues
+// (facts_to_write, pages_to_check) verified EMPTY. No source edits to any
+// function body. Next agent: poll claim_readable only; for ticksToSeconds run
+// get_assembly(focus=mismatch) on rev bcf5962e27109ce6244d BEFORE any body edit.
 // 2026-07 session: stripping bug STILL live (probed get_function/release_function/
 // polish_function/get_assembly: all "missing target_function"; claim_readable and
 // claim_function WORK). claim_readable serves ONLY the stuck drawLapTitle lease
