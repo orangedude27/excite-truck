@@ -294,7 +294,7 @@ extern "C" s32 VFiPFCACHE_DoReadPage(void *, s32, s32, s32, s32);
 extern "C" { DECL_SECTION(".sdata") extern const u8 sPathEmptyName2[]; }
 extern "C" { DECL_SECTION(".sdata") extern const u8 sDirSepBackslash[]; }
 extern "C" { DECL_SECTION(".sdata") extern const u8 sDirSepSlash[]; }
-extern "C" { DECL_SECTION(".sdata") extern const u8 lbl_80559224[]; }
+extern "C" { DECL_SECTION(".sdata") extern const u8 sDirStarWildcard[]; }
 extern "C" { DECL_SECTION(".sdata") extern const u8 lbl_80559228[]; }
 extern "C" u32 readLe16(u8 *);
 extern "C" s32 getStrPosCode(void *);
@@ -2208,7 +2208,7 @@ extern "C" void VFiPFSTR_MoveStrPos(void *, s16, s32);
 extern "C" const u8 sPathEmptyName2[];
 extern "C" const u8 sDirSepBackslash[];
 extern "C" const u8 sDirSepSlash[];
-extern "C" const u8 lbl_80559224[];
+extern "C" const u8 sDirStarWildcard[];
 extern "C" const u8 lbl_80559228[];
 
 /*
@@ -2226,7 +2226,7 @@ struct VFiPFStrPos {
 #define PF_PATH_END         sPathEmptyName2  /* ""  nothing left of the path */
 #define PF_SEP              sDirSepBackslash  /* "\\" separates two tokens */
 #define PF_ALT_SEP          sDirSepSlash  /* "/"  the same separator */
-#define PF_WILDCARD_ANY     lbl_80559224  /* "*"  stands for any name */
+#define PF_WILDCARD_ANY     sDirStarWildcard  /* "*"  stands for any name */
 #define PF_WILDCARD_ONE     lbl_80559228  /* "?"  stands for any character */
 #define PF_WILDCARD_ALL     lbl_8055922C  /* "*.*"  stands for any name and any extension */
 
@@ -2316,7 +2316,7 @@ extern "C" s32 VFiPFSTR_StrCmp(void *, s32);
 extern "C" VFT_RET VFiPFPATH_transformFromUnicodeToNormal(u16 *, u16 *);
 extern "C" s32 vfLockAcquire(void *);
 extern "C" void vfLockRelease(void *);
-extern "C" { DECL_SECTION(".sdata") extern const u8 lbl_80559224[]; }
+extern "C" { DECL_SECTION(".sdata") extern const u8 sDirStarWildcard[]; }
 extern "C" { DECL_SECTION(".sdata") extern const u8 lbl_8055922C[]; }
 #pragma opt_lifetimes off
 extern "C" void getNamesFromPathToken(char *arg0, u16 *arg1, void *arg2);
