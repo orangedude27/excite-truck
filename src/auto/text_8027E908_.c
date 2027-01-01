@@ -516,6 +516,9 @@ extern "C" void showCareerDifficultyUnlockPopup(int arg0) {
 #pragma use_lmw_stmw off
 #pragma opt_propagation off
 extern "C" void showUnlockMessagePopup(int arg0) {
+    /* Shows the title message popup for an unlocked entry: formats the
+     * localized message at base+0x3D8 with the entry number, fills the
+     * title/message fields from the UI menu state, and runs the popup flow. */
     extern void boundedSprintf(char *, int, const char *, ...);
     extern int getLocalizedText(int);
     extern char lbl_802FA8AC[];
