@@ -1569,10 +1569,10 @@ void drawAllHudLists(s32 playerIndex) {
     drawCenterHudList(playerIndex);
 }
 
-/* Alternate entry to the 9-slice frame drawer: tail-call drawUiFrameAt with the cached frame art-set handle, forwarding color and the four float coords/scales still live in the float registers. */ void drawUiFrameAlt(s32 color) {
-    /* Alternate entry to the 9-slice frame drawer: tail-call drawUiFrameAt with the
-       cached frame art-set handle (frameArtSet) in its second slot, forwarding
-       color and the four float coords/scales still live in the float registers. */
+/* Alternate entry to the 9-slice frame drawer: tail-call drawUiFrameAt with the
+   cached frame art-set handle (frameArtSet) in its second slot, forwarding
+   color and the four float coords/scales still live in the float registers. */
+void drawUiFrameAlt(s32 color) {
     ((void (*)(s32, s32))drawUiFrameAt)(color, frameArtSet);
 }
 
