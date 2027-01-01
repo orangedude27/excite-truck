@@ -224,6 +224,24 @@ void resetEffectEntry(void *entry) { ((unsigned char *)entry)[4] = 0; }
 #define BRACKET_STATUS_TEXT_LEN 0x64
 #define GOAL_ENTRY_SIZE 0x3C /* stride of one "event_goal" entry */
 
+/* Layout of one "event_goal" goal entry, as filled by loadEventGoalEntry.  The vptr lives at +0
+ * and is never copied between entries; +0x14..+0x2B is a 0x18-byte grade-info block, whose last
+ * two words are copied separately from the pairs for matching reasons. */
+#define GOAL_OFF_VALID 4            /* nonzero while the entry may be used */
+#define GOAL_OFF_SCENE 8            /* the "event_goal" scene object */
+#define GOAL_OFF_CONTEST_ID 0xC     /* contest table id the goal resolved to */
+#define GOAL_OFF_GRADE_MET 0x10     /* contest's grade requirement already met */
+#define GOAL_OFF_DISPATCHED 0x11    /* contest event already dispatched */
+#define GOAL_OFF_RECORDED 0x12      /* player already has a contest record */
+#define GOAL_OFF_GRADE_BLOCK0 0x14
+#define GOAL_OFF_GRADE_BLOCK1 0x1C
+#define GOAL_OFF_GRADE_BLOCK2 0x24
+#define GOAL_OFF_GRADE_BLOCK3 0x28
+#define GOAL_OFF_GRADE 0x2C         /* contest grade the goal asks for */
+#define GOAL_OFF_CONTEXT 0x30       /* contest context value at load time */
+#define GOAL_OFF_SAVED_RECORD 0x34  /* the player's saved record value */
+#define GOAL_OFF_RECORD_PRESENT 0x38
+
 /* Offsets of the attribute names inside gEventPathStringPool. */
 #define ATTR_OFF_DIFFICULTY 0xCC
 #define ATTR_OFF_BRACKET_NAME 0xE0
