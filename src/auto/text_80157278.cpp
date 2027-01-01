@@ -386,10 +386,11 @@ public:
 
 extern "C" s32 bonusListenerList[];
 
-struct UnkFD34 {
+struct BonusListenerVector {
     s32* items;
     s32 count;
 };
+typedef struct BonusListenerVector UnkFD34;
 
 class UnkVt34 {
 public:
