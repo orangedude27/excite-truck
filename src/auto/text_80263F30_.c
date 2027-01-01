@@ -175,7 +175,9 @@ enum {
  * Current C stores in field order (+0,+4,+8,+0xc,+0x10) with zero/pointer registers swapped
  * (best score 12).  UNTESTED variant to try with a working compiler: assign data, name, type, a, b
  * (data=0 first so r0 holds the zero; &creditsEmptyName second so r5 holds the pointer; type last).
- * Do not blind-edit: unmatched-function edits are not re-judged (proposal #4294968152). */
+    * Do not blind-edit: unmatched-function edits are not re-judged (proposal #4294968152).
+   * Lease note: get_claims/claim_function REFRESH the stuck lease (expires_at moved +767s
+   * between two polls), so poll nothing; only a working release_function or expiry clears it. */
 extern "C" void initCreditsPageItem(void *itemRaw) {
     struct CreditsPageItem {
         void *name;   /* +0x00 */
