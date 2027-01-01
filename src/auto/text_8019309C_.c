@@ -2225,7 +2225,7 @@ void fn_80195F6C(void *arg0, void *arg1)
 }
 
 /* Per-frame orbit (race-director) scaling for one AI driver, run first in the
- * driver's state-0 tick (fn_80198530, from dispatchAIDriverState case 0).
+ * driver's state-0 tick (computeDrivingControls, from dispatchAIDriverState case 0).
  *
  * The car's current orbit speed factor -- the rubber-band multiplier the orbit
  * automation keeps per car (computeVehicleFactor; 1.0 while the automation is off, and
@@ -2566,13 +2566,13 @@ typedef union GroundPoint {
 }
 
 extern void updateStuckDriverState(void *);
-extern void fn_80198530(AIDriver *);
+extern void computeDrivingControls(AIDriver *);
 /* Per-tick AI driver update, dispatched on the drive-state word at +0x210: state 0 computes the driving controls and applies the grounded body tilt, state 1 runs the stuck-recovery tick (updateStuckDriverState: reverse gear, push forces, and the transition back to the pending state at +0x214). */ void dispatchAIDriverState(void *driver) {
     /* Dispatch the controller's per-tick update based on its current state. */
     int state = *(int *)((char *)driver + 0x210);
     switch (state) {
     case 0:
-        fn_80198530(driver);
+        computeDrivingControls(driver);
         updateGroundedBodyTilt(driver);
         return;
     case 1:
@@ -3885,7 +3885,7 @@ extern float PSVECMag(const void *);
 extern void getGroundHeightAndNormal(float *, float, float);
 extern int getAutomationByte5E(int), getAutomationEntryByte5F(int), getAutomationEntryByte60(int), isRacerProgressBelowThreshold(int);
 extern int getOrbitTuningFlag(void), throttleExceedsTurboThreshold(float);
-void fn_80198530(AIDriver *o)
+void computeDrivingControls(AIDriver *o)
 {
   float throttle;
   float brake;
