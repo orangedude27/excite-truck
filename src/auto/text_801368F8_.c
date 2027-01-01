@@ -438,6 +438,8 @@ void updateProxPairPredictions(Proxer *proxer) {
     float dz;
     float hitTime;
     float __repair_phase_t;
+    float zA;
+    float zB;
     float xA;
     float xB;
     register void *rowA, *rowB;
