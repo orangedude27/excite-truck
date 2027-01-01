@@ -72,7 +72,7 @@ extern s32 clearWpadIdleFlag(void);
 extern s32 wudGetStatus(void);
 extern void WPADiCreateEncryptKey(s32 chan);
 
-// Helper function declarations for fn_8005E09C
+// Helper function declarations for trackControllerActivity
 static BOOL IsControllerDataChanged(WPADCB* p, void* pLhs, void* pRhs);
 BOOL WPADiSendSetDataFormatReport(WPADCommandQueue* pQueue, s32 format, WPADCallback pCallback);
 extern void (*sWPADReportHandlers[])(u8 port, u8* p_rpt);
@@ -557,7 +557,7 @@ static BOOL IsControllerDataChanged(WPADCB* p, void* pLhs, void* pRhs) {
 #undef WPAD_ANALOG_CHANGED
 }
 #pragma pop
-void fn_8005E09C(s32 port)
+void trackControllerActivity(s32 port)
 {
   WPADCB *p2;
   u8 *new_var;
@@ -916,7 +916,7 @@ void wpadManageHandler(void)
       }
       if (((u8) lbl_8055DBFC) == 5)
       {
-        fn_8005E09C(var_r26);
+        trackControllerActivity(var_r26);
       }
       if (((u16) lbl_8055DBFA) == 0xA)
       {
@@ -5826,106 +5826,95 @@ void WPADiClearQueue_80063BD4(WPADCommandQueue* pQueue) {
 
 void getDevConfig(s32 chan, s32 result, WPADStatus* status, u8* data)
 {
-    const char* messages = (const char*)sWPADReportHandlers;
     u8* p = (u8*)gWPADCBs[chan];
-    u16 valueCC8 = lbl_80560CC8;
-    u16 valueCCA = lbl_80560CCA;
-    u16 valueCCC = lbl_80560CCC;
-    u16 valueCCE = lbl_80560CCE;
-    u16 valueCD0 = lbl_80560CD0;
-    u16 valueCD2 = lbl_80560CD2;
-    u16 valueCD4 = lbl_80560CD4;
-    u16 valueCD6 = lbl_80560CD6;
     u8* config = *(u8**)(p + 0x8B4);
-    u32 sum;
+    u8 sum;
+    u8 attempt;
     s32 i;
     s32 offset;
-    u8 attempt;
+    const s16 dummyObjX[] = { 0x7F, 0x7F, 0x380, 0x380 };
+    const s16 dummyObjY[] = { 0x5D, 0x2A2, 0x2A2, 0x5D };
 
-    *(u16*)&status->obj[0].x = valueCC8;
-    *(u16*)&status->obj[0].y = valueCD0;
-    status->obj[0].size = *(u16*)(p + 0x804);
-    status->obj[0].traceId = 0;
-    *(u16*)&status->obj[1].x = valueCCA;
-    *(u16*)&status->obj[1].y = valueCD2;
-    status->obj[1].size = *(u16*)(p + 0x804);
-    status->obj[1].traceId = 1;
-    *(u16*)&status->obj[2].x = valueCCC;
-    *(u16*)&status->obj[2].y = valueCD4;
-    status->obj[2].size = *(u16*)(p + 0x804);
-    status->obj[2].traceId = 2;
-    *(u16*)&status->obj[3].x = valueCCE;
-    *(u16*)&status->obj[3].y = valueCD6;
-    status->obj[3].size = *(u16*)(p + 0x804);
-    status->obj[3].traceId = 3;
-    *(s16*)(p + 0x7b4) = 0x212;
-    *(s16*)(p + 0x7b6) = 0x212;
-    *(s16*)(p + 0x7b8) = 0x212;
-    *(s16*)(p + 0x7ba) = 0x27C;
-    *(s16*)(p + 0x7bc) = 0x27C;
-    *(s16*)(p + 0x7be) = 0x27C;
+    for (attempt = 0; attempt < 4; attempt++) {
+        status->obj[attempt].x = dummyObjX[attempt];
+        status->obj[attempt].y = dummyObjY[attempt];
+        status->obj[attempt].size = *(u16*)(p + 0x804);
+        status->obj[attempt].traceId = attempt;
+    }
+
+    *(s16*)(p + 0x7b4) = 530;
+    *(s16*)(p + 0x7b6) = 530;
+    *(s16*)(p + 0x7b8) = 530;
+    *(s16*)(p + 0x7ba) = 636;
+    *(s16*)(p + 0x7bc) = 636;
+    *(s16*)(p + 0x7be) = 636;
     p[0x7C1] = 0;
     p[0x7C0] = 0;
-    if (result == 0) {
-        if (*(s32*)(p + 0x820) == 0) {
-            for (attempt = 0; attempt < 2; attempt++) {
-                offset = attempt * 11;
-                sum = 0;
-                for (i = offset; i < offset + 10; i++) {
-                    sum += config[i];
-                }
-                if ((u8)(sum + 0x55) == config[offset + 10]) {
-                    WPADDbgPrint(messages + 0x98);
-                    status->obj[0].x = (s16)(u16)data[offset + 0] | ((data[offset + 2] & 48) << 4);
-                    status->obj[0].y = 0x2FF - (s16)((s16)(u16)data[offset + 1] | ((data[offset + 2] & 192) << 2));
-                    status->obj[0].size = *(u16*)(p + 0x804);
-                    status->obj[0].traceId = 0;
-                    status->obj[1].x = (s16)(u16)data[offset + 3] | ((data[offset + 2] & 3) << 8);
-                    status->obj[1].y = 0x2FF - (s16)((s16)(u16)data[offset + 4] | ((data[offset + 2] & 12) << 6));
-                    status->obj[1].size = *(u16*)(p + 0x804);
-                    status->obj[1].traceId = 1;
-                    status->obj[2].x = (s16)(u16)data[offset + 5] | ((data[offset + 7] & 48) << 4);
-                    status->obj[2].y = 0x2FF - (s16)((s16)(u16)data[offset + 6] | ((data[offset + 7] & 192) << 2));
-                    status->obj[2].size = *(u16*)(p + 0x804);
-                    status->obj[2].traceId = 2;
-                    status->obj[3].x = (s16)(u16)data[offset + 8] | ((data[offset + 7] & 12) << 8);
-                    status->obj[3].y = 0x2FF - (s16)((s16)(u16)data[offset + 9] | ((data[offset + 7] & 12) << 6));
-                    status->obj[3].size = *(u16*)(p + 0x804);
-                    status->obj[3].traceId = 3;
-                    break;
-                }
-                WPADDbgPrint(messages + 0xB0);
-            }
-        } else {
-            WPADDbgPrint(messages + 0xC8);
-        }
+
+    if (result != 0) {
+        return;
+    }
+
+    if (*(s32*)(p + 0x820) == 0) {
         for (attempt = 0; attempt < 2; attempt++) {
-            offset = attempt * 10;
             sum = 0;
-            if (*(s32*)(p + 0x820) == 0) {
-                offset += 22;
-            }
-            for (i = offset; i < offset + 9; i++) {
+            offset = attempt * 11;
+            for (i = offset; i < offset + 10; i++) {
                 sum += config[i];
             }
-            if ((u8)(sum + 0x55) == config[offset + 9]) {
-                WPADDbgPrint(messages + 0x10C);
-                *(s16*)(p + 0x7b4) = (config[offset + 0] << 2) | ((config[offset + 3] >> 4) & 3);
-                *(s16*)(p + 0x7b6) = (config[offset + 1] << 2) | ((config[offset + 3] >> 2) & 3);
-                *(s16*)(p + 0x7b8) = (config[offset + 2] << 2) | ((config[offset + 3] >> 0) & 3);
-                *(s16*)(p + 0x7ba) = (config[offset + 4] << 2) | ((config[offset + 7] >> 4) & 3);
-                *(s16*)(p + 0x7bc) = (config[offset + 5] << 2) | ((config[offset + 7] >> 2) & 3);
-                *(s16*)(p + 0x7be) = (config[offset + 6] << 2) | ((config[offset + 7] >> 0) & 3);
-                p[0x7C1] = config[offset + 8] & 0x7F;
-                p[0x7C0] = config[offset + 8] & 0x80;
+            sum = (u8)(sum + 0x55);
+            if (sum == config[offset + 10]) {
+                WPADDbgPrint("Dpd Setting is ok.\n");
+                status->obj[0].x = (s16)(u16)data[offset] | (((offset + 2)[data] & 48) << 4);
+                status->obj[0].y = 0x2FF - (s16)((s16)(u16)(offset + 1)[data] | (((offset + 2)[data] & 192) << 2));
+                status->obj[0].size = *(u16*)(p + 0x804);
+                status->obj[0].traceId = 0;
+                status->obj[1].x = (s16)(u16)(offset + 3)[data] | (((offset + 2)[data] & 3) << 8);
+                status->obj[1].y = 0x2FF - (s16)((s16)(u16)(offset + 4)[data] | (((offset + 2)[data] & 12) << 6));
+                status->obj[1].size = *(u16*)(p + 0x804);
+                status->obj[1].traceId = 1;
+                status->obj[2].x = (s16)(u16)(offset + 5)[data] | (((offset + 7)[data] & 48) << 4);
+                status->obj[2].y = 0x2FF - (s16)((s16)(u16)(offset + 6)[data] | (((offset + 7)[data] & 192) << 2));
+                status->obj[2].size = *(u16*)(p + 0x804);
+                status->obj[2].traceId = 2;
+                status->obj[3].x = (s16)(u16)(offset + 8)[data] | (((offset + 7)[data] & 12) << 8);
+                status->obj[3].y = 0x2FF - (s16)((s16)(u16)(offset + 9)[data] | (((offset + 7)[data] & 12) << 6));
+                status->obj[3].size = *(u16*)(p + 0x804);
+                status->obj[3].traceId = 3;
                 break;
             }
-            WPADDbgPrint(messages + 0x118);
+            WPADDbgPrint("Dpd Setting is broken.\n");
         }
-        WPADDbgPrint(messages + 0x128, *(s16*)(p + 0x7B4), *(s16*)(p + 0x7B6), *(s16*)(p + 0x7B8));
-        WPADDbgPrint(messages + 0x150, *(s16*)(p + 0x7BA), *(s16*)(p + 0x7BC), *(s16*)(p + 0x7BE));
-        WPADDbgPrint(messages + 0x178, p[0x7C1], p[0x7C0]);
+    } else {
+        WPADDbgPrint("Old Firmware uses default values because it has no Dpd Setting.\n");
     }
+    for (attempt = 0; attempt < 2; attempt++) {
+        sum = 0;
+        offset = attempt * 10;
+        if (*(s32*)(p + 0x820) == 0) {
+            offset += 22;
+        }
+        for (i = offset; i < offset + 9; i++) {
+            sum += config[i];
+        }
+        sum = (u8)(sum + 0x55);
+        if (sum == config[offset + 9]) {
+            WPADDbgPrint("Acc is ok.\n");
+            *(s16*)(p + 0x7b4) = (config[offset + 0] << 2) | ((config[offset + 3] >> 4) & 3);
+            *(s16*)(p + 0x7b6) = (config[offset + 1] << 2) | ((config[offset + 3] >> 2) & 3);
+            *(s16*)(p + 0x7b8) = (config[offset + 2] << 2) | ((config[offset + 3] >> 0) & 3);
+            *(s16*)(p + 0x7ba) = (config[offset + 4] << 2) | ((config[offset + 7] >> 4) & 3);
+            *(s16*)(p + 0x7bc) = (config[offset + 5] << 2) | ((config[offset + 7] >> 2) & 3);
+            *(s16*)(p + 0x7be) = (config[offset + 6] << 2) | ((config[offset + 7] >> 0) & 3);
+            p[0x7C1] = config[offset + 8] & 0x7F;
+            p[0x7C0] = config[offset + 8] & 0x80;
+            break;
+        }
+        WPADDbgPrint("Acc is broken.\n");
+    }
+    WPADDbgPrint("0G:  accX = %d,  accY = %d,  accZ = %d\n", *(s16*)(p + 0x7B4), *(s16*)(p + 0x7B6), *(s16*)(p + 0x7B8));
+    WPADDbgPrint("1G:  accX = %d,  accY = %d,  accZ = %d\n", *(s16*)(p + 0x7BA), *(s16*)(p + 0x7BC), *(s16*)(p + 0x7BE));
+    WPADDbgPrint("Volume: %d,   Motor: %d\n", p[0x7C1], p[0x7C0]);
 }
 
 /* Parse the 0x20-byte extension-controller config block read back from the

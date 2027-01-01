@@ -1,5 +1,5 @@
 /* Excite Truck symbol-name alias */
-#define WPADiCheckContInputs fn_8005E09C
+#define WPADiCheckContInputs trackControllerActivity
 #undef WPADiCheckContInputs
 
 #include <revolution/version.h>

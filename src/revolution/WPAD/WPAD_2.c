@@ -72,7 +72,7 @@ extern s32 clearWpadIdleFlag(void);
 extern s32 wudGetStatus(void);
 extern void WPADiCreateEncryptKey(s32 chan);
 
-// Helper function declarations for fn_8005E09C
+// Helper function declarations for trackControllerActivity
 static BOOL IsControllerDataChanged(WPADCB* p, void* pLhs, void* pRhs);
 BOOL WPADiSendSetDataFormatReport(WPADCommandQueue* pQueue, s32 format, WPADCallback pCallback);
 extern void (*sWPADReportHandlers[])(u8 port, u8* p_rpt);
@@ -557,7 +557,7 @@ static BOOL IsControllerDataChanged(WPADCB* p, void* pLhs, void* pRhs) {
 #undef WPAD_ANALOG_CHANGED
 }
 #pragma pop
-void fn_8005E09C(s32 port)
+void trackControllerActivity(s32 port)
 {
   WPADCB *p2;
   u8 *new_var;
@@ -834,7 +834,7 @@ void wpadManageHandler(void) {
         }
 
         if (lbl_8055DBFC == 5) {
-            fn_8005E09C(chan);
+            trackControllerActivity(chan);
         }
 
         if (lbl_8055DBFA == 10) {
@@ -3853,6 +3853,7 @@ void fn_8005F3E8(s32 chan, s32 arg1) {
     BOOL intr;
     BOOL queueEnabled;
     u16 len;
+    s8 queueSize;
 
     cb = gWPADCBs[chan];
     if (arg1 == -1) {
@@ -4033,8 +4034,8 @@ void fn_8005F3E8(s32 chan, s32 arg1) {
         WPADCommand command;
         f64* cmdSrc;
         f64* cmdDst;
+        BOOL queueEnabled;
         BOOL innerEnabled;
-        s8 queueSize;
         u32 rAddr = addr;
         u16 rLen = len;
 
@@ -4075,8 +4076,8 @@ void fn_8005F3E8(s32 chan, s32 arg1) {
         WPADCommand command;
         f64* cmdSrc;
         f64* cmdDst;
+        BOOL queueEnabled;
         BOOL innerEnabled;
-        s8 queueSize;
 
         command.reportID = RPTID_REQUEST_STATUS;
         command.dataLength = RPT15_SIZE;
