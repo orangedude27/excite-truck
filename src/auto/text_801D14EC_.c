@@ -189,29 +189,28 @@ void initCarEngineSound(CarEngineSoundState *state, int carIndex)
 
         gearRec->upshiftSpeed = speed / ratio;
       }
-        else
-        {
-          gearRec->upshiftSpeed = 100000.0f;
-        }
-        if ((gearIndex - 1) >= 0)
-        {
-          nextRatio = speedLimit / ratio;
-          ratio = *((float *) (prevRow + 0x20));
-          if (ratio > nextRatio)
-          {
-            ratio = nextRatio;
-          }
-          gearRec->downshiftLo = 0.85f * ratio;
-          gearRec->downshiftHi = 0.9f * ratio;
-        }
-        else
-        {
-          gearRec->downshiftLo = 0.0f;
-          gearRec->downshiftHi = 0.0f;
-        }
+      else
+      {
+        gearRec->upshiftSpeed = 100000.0f;
       }
-
+      if ((gearIndex - 1) >= 0)
+      {
+        nextRatio = speedLimit / ratio;
+        ratio = *((float *) (prevRow + 0x20));
+        if (ratio > nextRatio)
+        {
+          ratio = nextRatio;
+        }
+        gearRec->downshiftLo = 0.85f * ratio;
+        gearRec->downshiftHi = 0.9f * ratio;
+      }
+      else
+      {
+        gearRec->downshiftLo = 0.0f;
+        gearRec->downshiftHi = 0.0f;
+      }
     }
+  }
 }
 
 #pragma dont_inline on
