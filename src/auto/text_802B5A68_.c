@@ -286,7 +286,7 @@ typedef struct {
     s32 unk54[5];
 } DebugViewerInputState;
 extern s32 gDebugInputState[26];
-extern void fn_802B83CC(void);
+extern void dispatchDebugDragAction(void);
 extern s32 redrawBrushPreview(s32);
 extern s32 PumpAndPopPointerEvent(void *);
 extern s32 gSelectedLayer;
@@ -1972,7 +1972,7 @@ s32 adjustSelectedDebugLowerValue(s32 deltaIndex) {
 }
 #pragma processor 750
 #pragma scheduling reset
-void fn_802B83CC(void)
+void dispatchDebugDragAction(void)
 {
       DebugViewerInputState *callbackState;
   Fn802B83CCEntry *entry;
@@ -2083,12 +2083,12 @@ void applyUiEventConfig(void *config) {
         gDebugInputState[3] = ((s32 *)config)[3];
         gDebugInputState[4] = ((s32 *)config)[4];
         scaleDebugInputToReferenceResolution(gDebugInputState);
-        fn_802B83CC();
+        dispatchDebugDragAction();
         redrawBrushPreview(gDebugInputState[0]);
     }
 }
 #pragma pop
-extern void fn_802B83CC(void);
+extern void dispatchDebugDragAction(void);
 extern void scaleDebugInputToReferenceResolution(void *);
 extern s32 redrawBrushPreview(s32);
 extern s32 PumpAndPopPointerEvent(void *);
