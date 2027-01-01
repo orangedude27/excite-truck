@@ -705,7 +705,7 @@ void drawValueBanner(s32 value, s32 unused) {
     extern void drawFormattedTextLine(f32, s32, f32, s32, f32, f32, s32, f32, const char *, ...);
     extern f32 lbl_80560300;
     extern f32 lbl_80560304;
-    extern f32 lbl_805602B0;
+    extern f32 gFloatTwo;
     f32 textScale;
     f32 baseX;
     f32 baseY;
@@ -729,7 +729,7 @@ void drawValueBanner(s32 value, s32 unused) {
         ((void (*)(s32, s32, f32, f32, f32, f32))drawPictureAt)(gInterludeArtFile, 0, iconX, iconY, gFloatZero, gFloatZero);
         ((void (*)(s32, s32, f32, f32, f32, f32))drawPictureAt)(gInterludeArtFile, 1, iconX + iconWidth, iconY, gFloatZero, gFloatZero);
     }
-    drawFormattedTextLine(lbl_805602B0 + baseX, gValueBannerFont, baseY - lbl_805602B0,
+    drawFormattedTextLine(gFloatTwo + baseX, gValueBannerFont, baseY - gFloatTwo,
                 0xFF000000, gFloatZero, textScale, 0xC, gFloatOne,
                 (const char *)&sPercentSFormatString, value);
     drawFormattedTextLine(baseX, gValueBannerFont, baseY, -1,
@@ -739,7 +739,7 @@ void drawValueBanner(s32 value, s32 unused) {
 
 extern void drawSolidQuad(s32, f32, f32, f32, f32);
 extern f32 lbl_80560308, lbl_8056030C, lbl_80560310, lbl_80560314;
-extern f32 lbl_805602B0, sRowHeightThirteen;
+extern f32 gFloatTwo, sRowHeightThirteen;
 
 /* Resources loadInterludeBannerResources loads for the interlude banner (names from the string
  * table at gGlyphIndexTable: "interlude.art" and the "uifnt.gtx" UI font). */
@@ -756,7 +756,7 @@ extern f32 lbl_805602B0, sRowHeightThirteen;
 #define INTERLUDE_SIDE_PAD lbl_8056030C /* 7.0f */
 #define INTERLUDE_EXTRA_WIDTH lbl_80560310 /* 14.0f, i.e. 2 * INTERLUDE_SIDE_PAD */
 #define INTERLUDE_PANEL_HEIGHT lbl_80560314 /* 26.0f, i.e. 2 * INTERLUDE_BOTTOM_GAP */
-#define TEXT_SHADOW_OFFSET lbl_805602B0 /* 2.0f: how far above the base line the text sits */
+#define TEXT_SHADOW_OFFSET gFloatTwo /* 2.0f: how far above the base line the text sits */
 #define ONE_PIXEL gFloatOne /* 1.0f: the shadow's pixel offset, and the text draw's default spacing */
 #define HALF_PIXEL gFloatHalf /* 0.5f */
 #define DEFAULT_SCALE gFloatZero /* 0.0f: "unscaled" for the sprite draw drawPictureAt */
@@ -838,7 +838,7 @@ void drawScaledText(s32 fontSet, s32 adjustFlags, const char *fmt, f32 scale, f3
 #pragma pop
 
 #pragma scheduling on
-extern f32 lbl_805602B0;
+extern f32 gFloatTwo;
 extern void queueTextDraw(char *, s32, s32, s32, f32, f32, f32);
 #pragma push
 #pragma processor 750
@@ -2537,7 +2537,7 @@ extern f32 getLayoutRegionWidth(s32);
 extern f32 getScreenLayoutLeft(void);
 extern f32 getRegionAnchorTop(s32);
 extern s32 sScreenWidth, sHudColorGray;
-extern f32 lbl_80560288, lbl_80560290, lbl_805602A0, lbl_805602A4, lbl_805602A8, lbl_805602AC, lbl_805602B0, lbl_805602B4;
+extern f32 lbl_80560288, lbl_80560290, lbl_805602A0, lbl_805602A4, lbl_805602A8, lbl_805602AC, gFloatTwo, lbl_805602B4;
 extern f64 lbl_80560298;
 extern char lbl_80558AAC, lbl_80558AB8, lbl_80558ABC, lbl_80558AC4;
 #pragma push
@@ -2566,7 +2566,7 @@ void drawRightHudList(s32 playerIndex) {
     entry = end + 8;
     limit = 0.0f;
     color = sHudColorGray;
-    two = lbl_805602B0;
+    two = gFloatTwo;
     half = gFloatHalf;
     twenty = lbl_805602B4;
     for (i = 0; i < *(s32 *)(end + 0x288); entry += 0x40, i++) {
