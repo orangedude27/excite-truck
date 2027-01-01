@@ -972,10 +972,10 @@ void buildUiViewFromVehicle(void *arg0, s32 arg1, s32 arg2)
 
 #pragma push
 #pragma processor 750
+#pragma use_lmw_stmw off
 #pragma dont_inline off
 void fn_80254938(void *arg0v, s32 arg1, s32 arg2, s32 arg3, s32 arg4, f32 farg0, f32 farg1) {
     extern double atan(double), ceil(double), cos(double), sin(double);
-    extern float dotProduct3(float, float, float, float, float, float);
     extern float getGroundHeightAndNormal(s32);
     extern void getUiCameraView(s32, void *);
     extern void buildUiViewFromVehicle(void *, int, int);
@@ -1007,10 +1007,8 @@ void fn_80254938(void *arg0v, s32 arg1, s32 arg2, s32 arg3, s32 arg4, f32 farg0,
         s32 iter;
 
         arg1 -= (scaledW - arg3) / 2;
-        halfH = 0.5f * (f32)arg4;
-        centerY = (f32)arg2 + halfH;
-        halfW = 0.5f * (f32)scaledW;
-        centerX = (f32)arg1 + halfW;
+        centerY = (f32)arg2 + (halfH = 0.5f * (f32)arg4);
+        centerX = (f32)arg1 + (halfW = 0.5f * (f32)scaledW);
 
         DrawList_getViewParams(&fovTan, &dummy, &dummy, &dummy);
         fovY = (fovTan * halfH) / halfW;
@@ -1026,13 +1024,29 @@ void fn_80254938(void *arg0v, s32 arg1, s32 arg2, s32 arg3, s32 arg4, f32 farg0,
             f32 focal = halfW / denom;
             f32 a0 = (f32)__fabs((f32)atan(left / focal));
             f32 a1 = (f32)__fabs((f32)atan(right / focal));
-            f32 angX = (left < 0.0f && right > 0.0f) ? (a0 + a1) : (f32)__fabs(a1 - a0);
-            f32 b0 = (f32)__fabs((f32)atan(top / focal));
-            f32 b1 = (f32)__fabs((f32)atan(bottom / focal));
-            f32 angY = (top < 0.0f && bottom > 0.0f) ? (b0 + b1) : (f32)__fabs(b1 - b0);
-            f32 minAng = angX < angY ? angX : angY;
-            f32 s = (f32)sin(0.5f * minAng);
-            f32 clampedSin = 0.01f > s ? 0.01f : s;
+            f32 angX;
+            f32 b0;
+            f32 b1;
+            f32 angY;
+            f32 minAng;
+            f32 s;
+            f32 clampedSin;
+
+            if (left < 0.0f && right > 0.0f) {
+                angX = a0 + a1;
+            } else {
+                angX = (f32)__fabs(a1 - a0);
+            }
+            b0 = (f32)__fabs((f32)atan(top / focal));
+            b1 = (f32)__fabs((f32)atan(bottom / focal));
+            if (top < 0.0f && bottom > 0.0f) {
+                angY = b0 + b1;
+            } else {
+                angY = (f32)__fabs(b1 - b0);
+            }
+            minAng = angX < angY ? angX : angY;
+            s = (f32)sin(0.5f * minAng);
+            clampedSin = 0.01f > s ? 0.01f : s;
             dist = 3.1902959f / clampedSin;
             offX = (0.5f * (left + right) * (fovTan * dist)) / halfW;
             offY = (0.5f * (top + bottom) * (-fovY * dist)) / halfH;
@@ -1071,43 +1085,14 @@ void fn_80254938(void *arg0v, s32 arg1, s32 arg2, s32 arg3, s32 arg4, f32 farg0,
             m[7] = 0.0f;
             m[8] = cy;
 
-            if (m == matX || m == m) {
-                f32 t0 = dotProduct3(m[0], matX[0], m[3], matX[1], m[6], matX[2]);
-                f32 t3 = dotProduct3(m[0], matX[3], m[3], matX[4], m[6], matX[5]);
-                f32 t6 = dotProduct3(m[0], matX[6], m[3], matX[7], m[6], matX[8]);
-                f32 t1 = dotProduct3(m[1], matX[0], m[4], matX[1], m[7], matX[2]);
-                f32 t4 = dotProduct3(m[1], matX[3], m[4], matX[4], m[7], matX[5]);
-                f32 t7 = dotProduct3(m[1], matX[6], m[4], matX[7], m[7], matX[8]);
-                f32 t2 = dotProduct3(m[2], matX[0], m[5], matX[1], m[8], matX[2]);
-                f32 t5 = dotProduct3(m[2], matX[3], m[5], matX[4], m[8], matX[5]);
-                f32 t8 = dotProduct3(m[2], matX[6], m[5], matX[7], m[8], matX[8]);
-                m[0] = t0;
-                m[3] = t3;
-                m[6] = t6;
-                m[1] = t1;
-                m[4] = t4;
-                m[7] = t7;
-                m[2] = t2;
-                m[5] = t5;
-                m[8] = t8;
-            } else {
-                m[0] = dotProduct3(m[0], matX[0], m[3], matX[1], m[6], matX[2]);
-                m[3] = dotProduct3(m[0], matX[3], m[3], matX[4], m[6], matX[5]);
-                m[6] = dotProduct3(m[0], matX[6], m[3], matX[7], m[6], matX[8]);
-                m[1] = dotProduct3(m[1], matX[0], m[4], matX[1], m[7], matX[2]);
-                m[4] = dotProduct3(m[1], matX[3], m[4], matX[4], m[7], matX[5]);
-                m[7] = dotProduct3(m[1], matX[6], m[4], matX[7], m[7], matX[8]);
-                m[2] = dotProduct3(m[2], matX[0], m[5], matX[1], m[8], matX[2]);
-                m[5] = dotProduct3(m[2], matX[3], m[5], matX[4], m[8], matX[5]);
-                m[8] = dotProduct3(m[2], matX[6], m[5], matX[7], m[8], matX[8]);
-            }
+            mtx33_mult(m, m, matX);
 
             *(f32 *)(arg0 + 0xCC) = lbl_80498E18[0] + *(f32 *)(arg0 + 0xC0) * -dist;
             *(f32 *)(arg0 + 0xD0) = lbl_80498E18[1] + *(f32 *)(arg0 + 0xC4) * -dist;
             *(f32 *)(arg0 + 0xD4) = lbl_80498E18[2] + *(f32 *)(arg0 + 0xC8) * -dist;
-            *(f32 *)(arg0 + 0xCC) += *(f32 *)(arg0 + 0xA8) * -offX + *(f32 *)(arg0 + 0xB4) * -offY;
-            *(f32 *)(arg0 + 0xD0) += *(f32 *)(arg0 + 0xAC) * -offX + *(f32 *)(arg0 + 0xB8) * -offY;
-            *(f32 *)(arg0 + 0xD4) += *(f32 *)(arg0 + 0xB0) * -offX + *(f32 *)(arg0 + 0xBC) * -offY;
+            *(f32 *)(arg0 + 0xCC) = *(f32 *)(arg0 + 0xCC) + *(f32 *)(arg0 + 0xA8) * -offX + *(f32 *)(arg0 + 0xB4) * -offY;
+            *(f32 *)(arg0 + 0xD0) = *(f32 *)(arg0 + 0xD0) + *(f32 *)(arg0 + 0xAC) * -offX + *(f32 *)(arg0 + 0xB8) * -offY;
+            *(f32 *)(arg0 + 0xD4) = *(f32 *)(arg0 + 0xD4) + *(f32 *)(arg0 + 0xB0) * -offX + *(f32 *)(arg0 + 0xBC) * -offY;
 
             if (sCurrentUiView == 0 || (getGroundHeightAndNormal(0) + 2.0f * fovY) < *(f32 *)(arg0 + 0xD0)) {
                 break;
