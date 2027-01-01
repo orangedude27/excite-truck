@@ -30,7 +30,10 @@ extern void fn_8000D838(void *record);
    belong to other units and must stay extern. */
 void initPiQuarterDefault55F7A0(void) {
     registerStaticDtorRecord(&sStaticDtorRecord55F798);
-    s_piQuarter = sPiQuarterConst;
+    {
+        float piQuarter = sPiQuarterConst; /* load after the call, like the target */
+        s_piQuarter = piQuarter;
+    }
 }
 __declspec(section ".ctors") void (* const _ctor_fn_80297D30_0)(void) = initPiQuarterDefault55F7A0;
 #pragma force_active reset
