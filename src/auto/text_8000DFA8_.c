@@ -1389,9 +1389,8 @@ void drawPictureAt(f32 x, f32 y, f32 scaleX, f32 scaleY, s32 artSet, s32 picture
     }
 }
 #pragma scheduling off
-/* Clear the HUD display list at gHudList0: zero its entry count at +0x288 and its active flag at +0x4. */ void resetHudList0(void) {
-    /* Clear the HUD display list at gHudList0: zero its entry count at
-     * +0x288 and its active flag at +0x4. */
+/* Clear the HUD display list at gHudList0: zero its entry count at +0x288 and its active flag at +0x4. */
+void resetHudList0(void) {
     s8 *hudList;
     s32 *entryCount;
     hudList = (s8 *)&gHudList0;
