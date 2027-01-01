@@ -2972,6 +2972,8 @@ extern "C" f32 lbl_80561A14;
 extern "C" f32 lbl_80561A18;
 extern "C" f32 lbl_80561A1C;
 #pragma cplusplus on
+#pragma dont_inline on
+extern "C" __declspec(section ".data") f32 s_floatEpsilon;
 extern "C" void fn_80170414(void *arg0) {
     void *p;
     s32 * __repair_hoisted;
