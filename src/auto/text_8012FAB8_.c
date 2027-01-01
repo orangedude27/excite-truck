@@ -138,6 +138,7 @@ static int sMsgDataPad2[5] = {1};
 static Str10 sMsgName3 = {"a"};
 static Str0C sMsgName4 = {"b"};
 static Str10 sMsgName6 = {"c"};
+#pragma cplusplus reset
 #pragma pop
 void refreshMessageCache(void *arg0)
 {
