@@ -2856,6 +2856,8 @@ extern void pushOutPointPair(void*, s32, s32, s32, f32);
 extern "C" void dispatchShapeHit(void *shape, s32 mergeKey, s32 direction, s32 contact, s32 tag, s32 contactOverride, s32 owner) {
     s32 obj = *(s32 *)((u8 *)shape + 4);
     if (obj != 0) {
+        /* Eight arguments although the declaration above lists seven: the extra `owner` rides in
+           r10, so the call has to go through a cast to compile - keep it that way. */
         ((void (*)(s32, s32, s32, s32, s32, s32, s32, s32))applyExternalImpulse)(obj, (s32)shape, mergeKey, direction, contact, tag, contactOverride, owner);
     } else if ((obj = *(s32 *)((u8 *)shape + 8)) != 0) {
         hitSoeventTrigger(obj, contact, owner, direction);
