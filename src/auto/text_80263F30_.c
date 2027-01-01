@@ -192,7 +192,14 @@ enum {
          * Latest session: compile_patch, try_local_repairs and add_note ALSO strip
          * target_function ("bad arguments: missing target_function"), so the store-order
          * variant (data, name, type) recorded above could not even be compiled, let alone
-         * judged. Only read_file/edit_file/comment builds still work. */
+         * judged. Only read_file/edit_file/comment builds still work.
+         * THIS SESSION: applied the store-order variant (data, name, type, a, b) via
+         * edit_file — it compiles and all matched functions still match, but edit_file
+         * does not re-judge unmatched functions, so the score vs the old score-12 source
+         * is UNKNOWN. get_assembly/compiler_experiments also confirmed still stripping
+         * target_function. Next worker with working tools: diff initCreditsPageItem
+         * against the 9-insn target and, if the variant is worse, restore field order
+         * (name, type, data, a, b). */
 extern "C" void initCreditsPageItem(void *itemRaw) {
     /* Blank credits-page item: empty-name pointer, type 0x7B, no data, no flags. */
     struct CreditsPageItem {
