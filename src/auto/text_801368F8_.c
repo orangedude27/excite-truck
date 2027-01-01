@@ -784,7 +784,6 @@ void shutdownProxer(void) {
 /* Rebuild the pairwise proximity links in the current Proxer object. */
 void relinkCurrentProxer(void) {
 #define gProxerCurrent currentProxer
-    /* Re-link all pairwise proximity records for the current Proxer table. */
     linkProxerRows((void *)gProxerCurrent);
 #undef gProxerCurrent
 }
