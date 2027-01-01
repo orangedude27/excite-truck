@@ -1015,8 +1015,8 @@ extern s32 dashFont;
   extern s32 sPercentSFormatString;
   extern void drawFormattedTextLine(f32, s32, f32, s32, f32, f32, s32, f32, const char *, ...);
 typedef void (*RegisterTextEntry)(s32 name, s32 id);
-/* Register an impaired-driver text line under HUD list id 0xD. */ void registerImpairedText(s32 text) {
-    /* Register a text entry under the fixed id 0xD (13). */
+/* Register an impaired-driver text line under HUD list id 0xD. */
+void registerImpairedText(s32 text) {
     ((RegisterTextEntry)addTextToHudList2)(text, 0xD);
 }
 
