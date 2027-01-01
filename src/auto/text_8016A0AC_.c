@@ -77,7 +77,7 @@ extern char sModelRecordTable[];
 extern char keyRing[];
 extern char lbl_8055A1D8[];
 extern char keyName2[];
-extern char lbl_8055A1E8[];
+extern char keyFrame64[];
 extern char lbl_8055A1F0[];
 extern char lbl_8055A1F8[];
 extern char lbl_8055A200[];
@@ -730,7 +730,7 @@ s32 buildCoursePathGraph(void) {
     extern char keyRing[5];
     extern char lbl_8055A1D8[5];
     extern char keyName2[5];
-    extern char lbl_8055A1E8[5];
+    extern char keyFrame64[5];
     extern char lbl_8055A1F0[5];
     extern char lbl_8055A1F8[5];
     extern char lbl_8055A200[5];
@@ -818,7 +818,7 @@ s32 buildCoursePathGraph(void) {
                                     if (((s32 (*)(void *, void *))(*(void ***)sub)[3])(sub, lbl_8055A1F8) != 0) {
                                         Xform_Local xf;
                                         aEnt->id = ((s32 (*)(void *, void *))(*(void ***)sub)[7])(sub, lbl_8055A1F0);
-                                        ((void (*)(Xform_Local *, void *, void *))(*(void ***)sub)[17])(&xf, sub, lbl_8055A1E8);
+                                        ((void (*)(Xform_Local *, void *, void *))(*(void ***)sub)[17])(&xf, sub, keyFrame64);
                                         aEnt->rot = xf.rot;
                                         aEnt->pos = xf.pos;
                                         {
