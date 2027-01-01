@@ -7378,10 +7378,10 @@ void decodeInputReport3f(s32 chan, u8* report)
     }
     pStatus = (WPADStatusEx*)pStatusBuf;
     pStatus->button = ((u16)report[1] | ((u16)report[2] << 8)) & WPAD_BUTTON_CORE_ALL;
-    if (pInfo->dataFormat == WPAD_FMT_CORE_BTN || pInfo->dataFormat == WPAD_FMT_CORE_BTN_ACC ||
-        pInfo->dataFormat == WPAD_FMT_BTN_ACC_DPD_EXTENDED) {
-        pStatus->err = pInfo->status;
-    } else if (pInfo->status == WPAD_ERR_OK) {
+    if (pCb->readFormat == WPAD_FMT_CORE_BTN || pCb->readFormat == WPAD_FMT_CORE_BTN_ACC ||
+        pCb->readFormat == WPAD_FMT_BTN_ACC_DPD_EXTENDED) {
+        pStatus->err = pCb->readStatus;
+    } else if (pCb->readStatus == WPAD_ERR_OK) {
         pStatus->err = WPAD_ERR_INVALID;
     }
     pStatus->dev = pInfo->extType;
