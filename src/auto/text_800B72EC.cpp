@@ -7929,7 +7929,7 @@ static inline void fn_800C0E7C_rotate(s32 *p, s32 *out, s32 *rotation = lbl_8031
 }
 #pragma push
 #pragma use_lmw_stmw on
-extern "C" u32 fn_800C0E7C(TransformState800C *self, s32 (*a90)[36], s32 (*a48)[18], s32 *a4, s32 *flags, s32 *base) {
+extern "C" FN_800C0E7C_RET fn_800C0E7C(TransformState800C *self, s32 (*a90)[36], s32 (*a48)[18], s32 *a4, s32 *flags, s32 *base) {
     s32 *a4b = a4 + 0x440;
     s32 m2[12], m1[12], m0[12];
     s16 ch;
