@@ -77,7 +77,7 @@ extern s32 isTileClearAtPosition(void *);
 extern s32 getMenuHoldsGamePrevFrame(void);
 extern void notifyArenaMasterOfTruck(s32);
 extern u8 lbl_8055E522;
-extern f32 s_floatEpsilon;
+__declspec(section ".data") extern f32 s_floatEpsilon;
 extern char lbl_80332EC4[];
 extern double fabs(double);
 extern double __fabs(double);
