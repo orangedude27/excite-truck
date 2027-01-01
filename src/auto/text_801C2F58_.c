@@ -3815,9 +3815,12 @@ typedef struct DebugTimelineEntry {
     u8 unknown1[0xE4];
 } DebugTimelineEntry;
 #pragma push
+#pragma ppc_psq_save off
 void fn_801CA67C(void)
 {
     f32 color[3];
+    f32 vecA[3];
+    f32 vecB[3];
     f32 quat[4];
     f32 angle;
     f32 sinAngle;
@@ -3843,16 +3846,44 @@ void fn_801CA67C(void)
     u8 *item;
     const char *strBase;
     int temp;
+    f32 *rot;
+    f32 trace;
+    f32 root;
+    f32 halfRoot;
     strBase = lbl_80336B00;
     lineHeight = getTextLineHeight();
     temp = 0x1b2 / lineHeight;
     y = temp;
     prod = y * lineHeight;
     rowHeight = lineHeight + 6;
-    mtx_to_quat((float (*)[3]) sCurrentDebugMatrix, quat);
+    rot = (f32 *) sCurrentDebugMatrix;
+    trace = rot[0] + rot[4];
+    trace = rot[8] + trace;
+    if (trace > lbl_80562970) {
+        root = (f32) mslSqrt(sOneFloat + trace);
+        quat[3] = lbl_80562974 * root;
+        quat[0] = (halfRoot = lbl_80562974 / root) * (rot[5] - rot[7]);
+        quat[1] = halfRoot * (rot[6] - rot[2]);
+        quat[2] = halfRoot * (rot[1] - rot[3]);
+    } else {
+        f32 (*m)[3] = (f32 (*)[3]) rot;
+        f32 *q = quat;
+        s32 ii = 0;
+        s32 jj, kk;
+        if (m[1][1] > m[0][0]) ii = 1;
+        if (m[2][2] > m[ii][ii]) ii = 2;
+        jj = (ii + 1) % 3;
+        kk = (jj + 1) % 3;
+        root = (f32) mslSqrt(sOneFloat + (m[ii][ii] - (m[jj][jj] + m[kk][kk])));
+        q[ii] = lbl_80562974 * root;
+        halfRoot = lbl_80562974 / root;
+        q[3] = halfRoot * (m[jj][kk] - m[kk][jj]);
+        q[jj] = halfRoot * (m[ii][jj] + m[jj][ii]);
+        q[kk] = halfRoot * (m[ii][kk] + m[kk][ii]);
+    }
     angle = (f32) acosThunk(quat[3]);
-    sinAngle = (f32) sin(angle);
-    if ((f32) __fabs(sinAngle) > s_floatEpsilon[0]) {
+    sinAngle = (f32) ((f64 (*)(f64)) sin)(angle);
+    if ((f32) __fabs((f64) sinAngle) > s_floatEpsilon[0]) {
         scale = lbl_805629BC * angle / sinAngle;
         color[0] = quat[0] * scale;
         color[1] = quat[1] * scale;
@@ -3868,10 +3899,15 @@ void fn_801CA67C(void)
         drawOverlayTextUp3(0xa, 0xa, (char *) (strBase + 0xe50), -1);
         endOverlayTextPass();
     } else {
+        const char *modeStr;
         bgColor = lbl_8055E7DC;
         drawScreenRect(5, 5, 0x109, 0x6e, bgColor);
         drawOverlayTextUp3(0xa, 0xa, (char *) (strBase + 0xe60), -0x100);
-        drawOverlayTextUp3(0x6e, 0xa, (char *) (isDebugModeEnabled() != 0 ? strBase + 0xe6c : strBase + 0xe78), -1);
+        modeStr = strBase + 0xe78;
+        if (isDebugModeEnabled() != 0) {
+            modeStr = strBase + 0xe6c;
+        }
+        drawOverlayTextUp3(0x6e, 0xa, (char *) modeStr, -1);
         timeNow = getEventElapsed();
         sprintf(buffer, strBase + 0xe84, timeNow, sEventTimeBase);
         drawOverlayTextUp3(0xa, 0x19, buffer, -1);
@@ -3887,17 +3923,20 @@ void fn_801CA67C(void)
         sprintf(buffer, strBase + 0xed4, sCurrentFov / lbl_8056299C);
         drawOverlayTextUp3(0xc8, 0x41, buffer, -0x100);
         if (sTimelineEntryCount != 0) {
+            f32 half;
             drawScreenRect(0xa, 0x5a, 0x104, 0x69, 0x40000000);
             spanEnd = lbl_8055A958 > lbl_805629D0 ? lbl_8055A958 : lbl_805629D0;
+            half = lbl_80562974;
             scale = lbl_805629D8 / spanEnd;
             for (i = 0; i < sTimelineEntryCount; i++) {
                 u8 *table = (u8 *) (s32) sTimelineEntryTable;
-                colorCode = floatsNearlyEqual(*(f32 *) (table + i * 0x30c),
-                                              *(f32 *) (table + lbl_8055E828 * 0x30c)) == 0 ? 0xff000000 : -1;
-                x = (s32) (lbl_80562974 + *(f32 *) (table + i * 0x30c) * scale) + 0xa;
-                if (x > 0x104) {
-                    x = 0x104;
+                colorCode = 0xff000000;
+                if (floatsNearlyEqual(*(f32 *) (table + i * 0x30c),
+                                      *(f32 *) (table + lbl_8055E828 * 0x30c)) != 0) {
+                    colorCode = -1;
                 }
+                x = (s32) (half + *(f32 *) (table + i * 0x30c) * scale) + 0xa;
+                x = x > 0x104 ? 0x104 : x;
                 drawScreenRect(x, 0x5a, x + 1, 0x69, colorCode);
             }
             x = ((s32) (lbl_80562974 + timeNow * scale) + 0xa) > 0x104 ? 0x104 : ((s32) (lbl_80562974 + timeNow * scale) + 0xa);
@@ -3960,15 +3999,18 @@ void fn_801CA67C(void)
             ((void (*)(s32, s32, char *, s32)) drawOverlayTextUp3Alias)(0x10e, y, buffer, -1);
         }
         if ((u8) gTimelineEntryListShown != 0) {
+            s32 twoLines = lineHeight * 2;
+            char *typeNames;
             ((void (*)(s32, s32, s32, s32, s32)) drawScreenRectThunk)(0xa, 0x7d, 0x104, lineHeight * 10 + lineHeight * 4 + 0x7d, bgColor);
             ((void (*)(s32, s32, char *, s32)) drawOverlayTextUp3Alias)(0xa, 0x7d, (char *) (strBase + 0xf78), 0xe6969696);
-            y = lineHeight * 2 + 0x7d;
+            y = twoLines + 0x7d;
             base = lbl_8055E82C * 0xa;
+            typeNames = (char *) lbl_80562950;
             for (i = 0; i < 0xa && (index = base + i) < sTimelineEntryCount; i++) {
                 sprintf(buffer, strBase + 0xf88,
                         *(f32 *) ((char *)(s32) sTimelineEntryTable + index * 0x30c),
                         *(s32 *) ((char *)(s32) sTimelineEntryTable + index * 0x30c + 4),
-                        nthPackedString((char *) lbl_80562950, *(s32 *) ((char *)(s32) sTimelineEntryTable + index * 0x30c + 8)));
+                        nthPackedString(typeNames, *(s32 *) ((char *)(s32) sTimelineEntryTable + index * 0x30c + 8)));
                 ((void (*)(s32, s32, char *, s32)) drawOverlayTextUp3Alias)(0xa, y, buffer, index == lbl_8055E828 ? -0x100 : -1);
                 y += lineHeight;
             }
@@ -3985,28 +4027,26 @@ void fn_801CA67C(void)
         DrawList_loadMatrix(getPlayerDrawListSlot(0));
         updateCameraProjectionFromProgress(0);
         copy = *(DebugTimelineEntry *) ((char *)(s32) sTimelineEntryTable + lbl_8055E828 * 0x30c);
-        switch (copy.mode) {
+        switch (copy.type) {
         case 6:
-            drawSphereAt(&copy.field218, 0xffffff00, lbl_805629BC);
+            drawSphereAt(&copy.field214, 0xffffff00, lbl_805629BC);
             break;
         case 4:
-            if (copy.field214 == 0) {
-                f32 vecA[3];
+            if (copy.submode == 0) {
                 invalidateIndex(&groundIndex0);
-                vecA[0] = copy.field21C;
+                vecA[0] = copy.field218;
                 vecA[1] = lbl_80562970;
-                vecA[2] = copy.field220;
+                vecA[2] = copy.field21C;
                 vecA[1] = getGroundHeightAt(&groundIndex0, vecA[0], vecA[2]);
                 drawSphereAt(vecA, 0xff0000ff, lbl_805629BC);
             }
             break;
         case 5:
-            if (copy.field214 == 2) {
-                f32 vecB[3];
+            if (copy.submode == 2) {
                 invalidateIndex(&groundIndex1);
-                vecB[0] = copy.field220;
+                vecB[0] = copy.field21C;
                 vecB[1] = lbl_80562970;
-                vecB[2] = copy.field224;
+                vecB[2] = copy.field220;
                 vecB[1] = getGroundHeightAt(&groundIndex1, vecB[0], vecB[2]);
                 drawSphereAt(vecB, 0xff00ff00, lbl_805629BC);
             }
