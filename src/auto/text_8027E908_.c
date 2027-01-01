@@ -416,7 +416,7 @@ extern "C" void *getCareerManager(void);
 #pragma push
 #pragma use_lmw_stmw off
 #pragma opt_propagation off
-extern "C" void fn_8027EEE4(int arg0) {
+extern "C" void showCareerDifficultyUnlockPopup(int arg0) {
     extern void boundedSprintf(char *, int, const char *, ...);
     extern int getLocalizedText(int);
     extern int lbl_802FA85C[];
@@ -2906,7 +2906,7 @@ void initCareerManagerThunk(void) {
 extern "C" unsigned char lbl_8055F67C;
 extern "C" int fn_8027F958(int *, void *);
 extern "C" int fn_802812B4(int *, void *, int *, void *);
-extern "C" void fn_8027EEE4(int);
+extern "C" void showCareerDifficultyUnlockPopup(int);
 extern "C" void *constructChassisList(int);
 extern "C" int getCareerCompletedChassisCount(void);
 extern "C" int showCareerCompletedCarUnlock(void);
@@ -3025,7 +3025,7 @@ extern "C" int selectMenuItemValue(int *selectedValue, void *itemList, const int
         adjusted = fn_802812B4(&selChild, curNode, options.fields, itemList);
         stateBytes = (unsigned char *)&options.fields[4];
         if (stateBytes[1] != 0) {
-            fn_8027EEE4(curNode->state() + 1);
+            showCareerDifficultyUnlockPopup(curNode->state() + 1);
         }
         if (stateBytes[2] != 0) {
             sequence = (Sequence *)constructChassisList(1);
