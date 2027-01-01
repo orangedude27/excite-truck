@@ -1179,8 +1179,8 @@ void restoreNormalRenderMode(void) {
     DrawList_RestoreNormalMode();
 }
 
-/* Buffer a colored quad entry (left, top, width, height, color) if the queue has space. */
-/* Buffer a colored quad entry (left, top, width, height, color on both corners) in the HUD quad queue if there is space; flushQueuedQuads replays it later. */ void queueColoredQuad(s32 color, float left, float top, float width, float height) {
+/* Buffer a colored quad entry (left, top, width, height, color on both corners) in the HUD quad queue if there is space; flushQueuedQuads replays it later. */
+void queueColoredQuad(s32 color, float left, float top, float width, float height) {
     volatile s32 spill_color_a;
     volatile s32 spill_color_b;
     volatile float spill_height;
