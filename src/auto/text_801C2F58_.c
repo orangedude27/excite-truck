@@ -2139,16 +2139,16 @@ static inline void sndvec_copy(Vec *dst, Vec *src) {
  * resetDebugPosition (id 0x12), which resets the slot and clears the flag. */
 funcptr_t setDebugPositionToReference(void) {
     static char pad_238[0x4D4 - 0x238];
-    static Vec sSavedDebugPos;
+    static Vec savedPosSlot;
     static struct {
-        Vec v;
+        Vec pos;
         char pad[0x6F8 - 0x4E0 - 12];
-    } sDebugRefPos;
-    static Vec sItemPosSlot;
+    } debugRefSlot;
+    static Vec menuPosSlot;
 
-    sndvec_copy(&sItemPosSlot, &sDebugRefPos.v);
+    sndvec_copy(&menuPosSlot, &debugRefSlot.pos);
     sDebugPosFlag = 1;
-    sndvec_copy(&sSavedDebugPos, &sDebugRefPos.v);
+    sndvec_copy(&savedPosSlot, &debugRefSlot.pos);
     sMenuAction = saveDebugReferencePosition;
     return saveDebugReferencePosition;
 }
@@ -3444,15 +3444,18 @@ extern void fn_801C855C(void);
 
 #pragma push
 #pragma processor 750
-s32 fn_801C9920(s32 arg0, s32 arg1) {
-    #pragma use_lmw_stmw off
+#pragma ppc_psq_save off
+#pragma use_lmw_stmw off
+#pragma scheduling 603
+#pragma cplusplus on
+extern "C" s32 fn_801C9920(s32 arg0, s32 arg1) {
     char *base = lbl_80336B00;
-    char *record = (char *)arg0;
-    s32 handle = arg1;
     f32 vec[3];
     f32 quatBuf[4];
     f32 *quat;
     f32 *rot;
+    s32 handle = arg1;
+    char *record = (char *)arg0;
     f32 trace;
     f32 root;
     f32 halfRoot;
@@ -3460,11 +3463,9 @@ s32 fn_801C9920(s32 arg0, s32 arg1) {
     f32 sv;
     f32 scale;
     s32 i, j, k;
-    s32 mode;
     File_writef(handle, base + 0x9b0);
     File_writef(handle, base + 0x9c0, *(f32 *)record);
-    mode = *(u32 *)(record + 8);
-    switch (mode) {
+    switch (*(u32 *)(record + 8)) {
     case 0:
         File_writef(handle, base + 0x9cc);
         File_writef(handle, base + 0x9dc, record + 0xC);
@@ -3490,7 +3491,7 @@ s32 fn_801C9920(s32 arg0, s32 arg1) {
             if (m[2][2] > m[i][i]) i = 2;
             j = (i + 1) % 3;
             k = (j + 1) % 3;
-            root = (f32)mslSqrt(sOneFloat + (m[i][i] - (m[j][k] + m[k][j])));
+            root = (f32)mslSqrt(sOneFloat + (m[i][i] - (m[j][j] + m[k][k])));
             quat[i] = lbl_80562974 * root;
             halfRoot = lbl_80562974 / root;
             quat[3] = halfRoot * (m[j][k] - m[k][j]);
@@ -3498,7 +3499,7 @@ s32 fn_801C9920(s32 arg0, s32 arg1) {
             quat[k] = halfRoot * (m[i][k] + m[k][i]);
         }
         angle = (f32)acosThunk(quatBuf[3]);
-        sv = (f32)sin(angle);
+        sv = (f32)((f64 (*)(f64))sin)(angle);
         if ((f32)__fabs((f64)sv) > s_floatEpsilon[0]) {
             scale = (lbl_805629BC * angle) / sv;
             vec[0] = quatBuf[0] * scale;
@@ -3531,8 +3532,7 @@ s32 fn_801C9920(s32 arg0, s32 arg1) {
         File_writef(handle, base + 0xb24, record + 0x10);
         File_writef(handle, base + 0xb30, record + 0x110);
         File_writef(handle, base + 0xb40, nthPackedString((char *)lbl_80562954, *(s32 *)(record + 0x210)));
-        mode = *(s32 *)(record + 0x210);
-        switch (mode) {
+        switch (*(s32 *)(record + 0x210)) {
         case 1:
             File_writef(handle, base + 0xb50, *(f32 *)(record + 0x218));
             File_writef(handle, base + 0xb60, *(f32 *)(record + 0x21C));
@@ -3548,7 +3548,7 @@ s32 fn_801C9920(s32 arg0, s32 arg1) {
             File_writef(handle, base + 0xb98, *(f32 *)(record + 0x218), *(f32 *)(record + 0x21C));
             break;
         default:
-            fn_802E317C(base + 0xbb0);
+            Abend_Panic(base + 0xbb0);
             break;
         }
         break;
@@ -3569,13 +3569,12 @@ s32 fn_801C9920(s32 arg0, s32 arg1) {
         File_writef(handle, base + 0xc44, nthPackedString((char *)lbl_8056295C, *(s32 *)(record + 0xC)));
         File_writef(handle, base + 0xb24, record + 0x14);
         File_writef(handle, base + 0xb30, record + 0x114);
-        mode = *(s32 *)(record + 0xC);
-        switch (mode) {
+        switch (*(s32 *)(record + 0xC)) {
         case 0:
             File_writef(handle, base + 0xc50, *(f32 *)(record + 0x214), *(f32 *)(record + 0x218), *(f32 *)(record + 0x21C));
             break;
         default:
-            fn_802E317C(base + 0xc68);
+            Abend_Panic(base + 0xc68);
             break;
         }
         break;
@@ -3585,11 +3584,12 @@ s32 fn_801C9920(s32 arg0, s32 arg1) {
         File_writef(handle, base + 0xca4, record + 0xC);
         break;
     default:
-        fn_802E317C(base + 0xcb4);
+        Abend_Panic(base + 0xcb4);
         File_writef(handle, lbl_8055AAF8);
         break;
     }
 }
+#pragma cplusplus reset
 #pragma pop
 /* saveInterludeTableFile writes the debug interlude timeline out as a text "table" file.
  * The strings it prints live in the format pool at lbl_80336B00, so they are
