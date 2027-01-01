@@ -754,7 +754,6 @@ void recomputeProxPairDistSq(void *pairArg) {
     int base;
     float *proxRow = (float *)(*(int *)(defaultProxer + 0x10) + rowOffset);
     meetingData = *(float **)car;
-    /* Predict a car's future X from its proximity row: row.x + meetingTime * row.speed. */
     return proxRow[0] + ((meetingTime = meetingData[1]) * proxRow[2]);
 }
 
