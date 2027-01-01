@@ -1,4 +1,11 @@
 // Camera-move / spline evaluation unit (auto text at 0x801A6370). (build re-check probe)
+// 2026-06-31 session: claim_readable served reloadResourceTocs (matched, already fully readable,
+// release bookkeeping blocked by the stripping bug; its lease expired on its own). claim_function
+// ("closest") then re-claimed ticksToSeconds (token d54320c918fc3e6e16a1d4d1, rev bcf5962e27109ce6244d,
+// open/best 482). Stripping bug still live on get_function/get_assembly/claim_readable-after-hold;
+// docs queues (facts_to_write, pages_to_check) verified EMPTY. No blind edit to ticksToSeconds
+// (handoffs forbid it: residual is not the bias form; only get_assembly focus=mismatch can name it).
+// Plan: let the lease expire (epoch 1798805867), then poll claim_readable for the next readable.
 // 2026-06-30 session: ticksToSeconds re-claimed via claim_function("easiest") (no lease was
 // held; token 542074ee25bd35c593740674, revision bcf5962e27109ce6244d, judge open/best 482).
 // get_assembly/compile_patch/get_candidate still stripped ("missing target_function"), so no
