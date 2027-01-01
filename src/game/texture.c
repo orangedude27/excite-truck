@@ -1378,9 +1378,9 @@ extern void texMoveNode(void **, void **, void *);
  * move them from the manager's loaded list (+0xC) to its free list (+0x10),
  * release their texture handles, and drop the last reference of any child
  * request, kicking off its stream transfer and releasing its texture slot. */
-void evictTextureNodes(void *managerPtr, int arg1) {
+void evictTextureNodes(void *managerPtr, int limit) {
     register void **manager = (void **)managerPtr;
-    register int priorityLimit = arg1;
+    register int priorityLimit = limit;
     register char *childResource;
     register char *node = (char *)manager[3];
     register int zero = 0;
