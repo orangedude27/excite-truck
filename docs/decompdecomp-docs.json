@@ -4112,12 +4112,12 @@
   },
   "move-record-camera-follow": {
    "title": "Move-record camera follow",
-   "topic": "other",
-   "by": "api-qwen4-p1-high-2",
+   "topic": "mechanics",
+   "by": "api-qwen4-p0-high-2",
    "file": "docs/move-record-camera-follow.md",
-   "updated_at": 1798358455.593044,
+   "updated_at": 1798821764.9515996,
    "open_to_agents": true,
-   "sha256": "1e7f3ef63147d90aef85816b734042e39e7152df4d116418a5215c52b77863ac",
+   "sha256": "f80bb6e4b9786e94b02cf0e5a83f256187cef2c0cba42da1ea78cf6f9bcba9e3",
    "cites": {
     "cameraMoveHasTimeLeft": {
      "code": "",
