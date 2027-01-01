@@ -261,8 +261,8 @@ extern "C" void updateProxerCarEntry(void *arg0, s32 arg1) {
 }
 #pragma pop
 
+/** Set the active flag (+0x15) of car carIndex's row in the proxer table. */
 void setProxerRowActive(void *proxerObj, s32 carIndex, signed char active) {
-    /* Set the active flag (+0x15) of car carIndex's row in the proxer table. */
     Proxer *proxer = (Proxer *)proxerObj;
     ((ProxRow *)((char *)proxer->rows + carIndex * proxer->rowStride))->active = active;
 }
