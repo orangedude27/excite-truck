@@ -105,7 +105,7 @@ extern f32 getGameTimeSeconds(void);
 extern void DrawList_setAlpha(f32);
 extern void DrawList_resetAlpha(void);
 extern void MRModel_SubmitInstanceAt(s32, f32*, s32, s32);
-extern f32 lbl_80561960;
+extern f32 gFOne;
 extern f32 gFZero;
 extern f32 floatQuarter;
 extern f32 lbl_80561978;
@@ -228,7 +228,7 @@ extern f32 PSVECSquareDistance(void *, void *);
 extern s32 getRegisteredObject(void);
 extern u8 gRadiusScoreMode;
 extern f64 lbl_80561968;
-extern f32 lbl_80561960;
+extern f32 gFOne;
 #pragma push
 #pragma use_lmw_stmw off
 #pragma processor 750
@@ -251,7 +251,7 @@ extern f32 lbl_80561960;
   radiusBonusPtr = &radiusBonus;
   if (player)
   {
-    radiusBonus = lbl_80561960;
+    radiusBonus = gFOne;
     activatedCount = 0;
     index = 0;
     offset = 0;
@@ -300,7 +300,7 @@ void drawFadingRecordEntries(void)
   register s32 offset;
   register s32 index;
   f32 c70 = gFZero;
-  f32 c60 = lbl_80561960;
+  f32 c60 = gFOne;
   f32 c74 = floatQuarter;
   f32 t;
   f32 scale;
