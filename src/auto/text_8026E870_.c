@@ -351,23 +351,26 @@ void fn_8026ED64(s32 *arg0, Vec *arg1, Vec *arg2, f32 farg0) {
     volatile Vec delta;
     f32 temp;
     f32 temp2;
+    f32 one, zero;
     curve = entry[3];
     if (curve < -1.0f) curve = -1.0f;
     else if (curve > floatOneConst) curve = floatOneConst;
     else if (curve > floatZeroConst) {
         a = lbl_80563E70 * curve; b = lbl_80563E74 * curve;
-        a *= curve; b *= curve; a *= curve; curve = a + b;
+        a *= curve; b *= curve; curve = curve * a + b;
     } else {
         a = lbl_80563E70 * curve; b = lbl_80563E74 * curve;
-        a *= curve; b *= curve; a *= curve; curve = a - b;
+        a *= curve; b *= curve; curve = curve * a - b;
     }
     t = (entry[1] - floatZeroConst) / lbl_80563E7C;
     if (floatOneConst < t) t = floatOneConst;
     else t = t;
     if (t > floatZeroConst) t = t;
     else t = floatZeroConst;
-    temp = t * floatOneConst;
-    factor = temp + floatZeroConst;
+    one = floatOneConst;
+    zero = floatZeroConst;
+    temp = t * one;
+    factor = zero + temp;
     factor = factor * curve;
     factor = lbl_80563E80 * factor;
     factor = farg0 * factor;
@@ -375,13 +378,13 @@ void fn_8026ED64(s32 *arg0, Vec *arg1, Vec *arg2, f32 farg0) {
     delta.x = (arg2->x - arg1->x); delta.y = (arg2->y - arg1->y); delta.z = (arg2->z - arg1->z);
     curve2 = entry[3];
     if (curve2 < -1.0f) curve2 = -1.0f;
-    else if (curve2 > floatOneConst) curve2 = floatOneConst;
-    else if (curve2 > floatZeroConst) {
+    else if (curve2 > one) curve2 = one;
+    else if (curve2 > zero) {
         a = lbl_80563E70 * curve2; b = lbl_80563E74 * curve2;
-        a *= curve2; b *= curve2; a *= curve2; temp2 = a + b; curve2 = temp2;
+        a *= curve2; b *= curve2; curve2 = curve2 * a + b;
     } else {
         a = lbl_80563E70 * curve2; b = lbl_80563E74 * curve2;
-        a *= curve2; b *= curve2; a *= curve2; curve2 = a - b;
+        a *= curve2; b *= curve2; curve2 = curve2 * a - b;
     }
     blend = floatNegOneConst - floatHalfConst * curve2;
     arg1->x = arg2->x + delta.x * blend;
@@ -534,258 +537,252 @@ void fn_8026EF48(void *arg0, void *arg1, void *arg2, f32 farg0) {
 #pragma use_lmw_stmw off
 #pragma cplusplus on
 extern "C" void fn_8026F420(s32 arg0, s32 arg1, void *arg2) {
-f32 temp;
-#pragma scheduling invalid_target
-#pragma dont_inline on
-#pragma opt_common_subs off
-#pragma opt_loop_invariants off
+    struct Cam {
+        u8 pad00[0x08];
+        f32 unk08;
+        f32 unk0C;
+        u8 pad10[0x08];
+        s32 unk18;
+        u8 pad1C[0x3C];
+        Transform xf58;
+        u8 pad88[0x34];
+        f32 unkBC;
+        Mat3x3 mC0;
+        Vec vE4;
+        union {
+            Transform xf;
+            struct {
+                Mat3x3 m;
+                Vec pos;
+            } s;
+        } xfF0;
+        Vec v120;
+        u8 pad12C[0x0C];
+        u8 unk138;
+        u8 unk139;
+        u8 pad13A[0x02];
+        f32 unk13C;
+        char *sub;
+        u8 pad144[0x48];
+        f32 unk18C;
+        f32 unk190;
+    };
+    struct Cam *cam = (struct Cam *)arg2;
     int cond;
     Vec sp48;
     Vec sp3C;
-    f32 f1;
-    register Vec sp30;
-    register f32 f31;
+    Vec sp30;
     Vec sp24;
-    f32 scale;
-    f32 f30;
     Vec sp18;
+    Vec spC;
+    f32 sp8;
+    f32 f1;
+    f32 f31;
+    f32 f30;
+    f32 f29;
     f32 f28;
     f32 f27;
-    int cond24;
-    f32 f1_poly;
     f32 f0;
-    f32 f6;
-    register f32 f5;
     f32 f2;
-    register Vec spC;
-    f32 f29;
-    register f32 sign;
+    f32 f5;
+    f32 f6;
+    f32 scale;
+    f32 sign;
     f32 inv_mag;
-    register f32 limit;
-    f32 f0_poly;
+    f32 limit;
+    int cond24;
     int is_seven;
-    f32 sp8;
     s32 flag;
+
     cond = getActiveRacerCount() > 1;
     switch (arg0) {
     case 8:
-        f1 = cond ? lbl_80563EB8 : lbl_80563EBC;
+        f1 = cond ? 6.0f : 1.75f;
         break;
     default:
-        f1 = cond ? lbl_80563EC0 : floatZeroConst;
+        f1 = cond ? 4.0f : 0.0f;
         break;
     }
     is_seven = (arg0 == 7);
-    temp = f1 + *(f32 *)(*(char **)((char *)arg2 + 0x140) + 0x5B4);
-    sp8 = temp;
-    f1 = *(f32 *)(*(char **)((char *)arg2 + 0x140) + 0x2688);
-    f31 = *(f32 *)(*(char **)((char *)arg2 + 0x140) + 0x5B8);
-    cond24 = f1 > floatZeroConst;
-    if (*(u8 *)((char *)arg2 + 0x138) != 0 || cond24) {
-        *(f32 *)((char *)arg2 + 0xC) = floatZeroConst;
+    sp8 = *(f32 *)(cam->sub + 0x5B4) + f1;
+    f1 = *(f32 *)(cam->sub + 0x2688);
+    f31 = *(f32 *)(cam->sub + 0x5B8);
+    cond24 = f1 > 0.0f;
+    if (cam->unk138 != 0 || cond24) {
+        cam->unk0C = 0.0f;
         if (isSupportedCameraMode(arg1) == 0 && arg0 != 0x17) {
-            *(s32 *)((char *)arg2 + 0x18) = 4;
-            *(f32 *)((char *)arg2 + 0x8) = floatZeroConst;
+            cam->unk18 = 4;
+            cam->unk08 = 0.0f;
         } else {
-            *(s32 *)((char *)arg2 + 0x18) = arg1;
+            cam->unk18 = arg1;
         }
-        if ((*(s32 *)((char *)arg2 + 0x18) != 0x17 && arg0 != 0x17) || *(u8 *)((char *)arg2 + 0x139) != 0) {
-            *(f32 *)((char *)arg2 + 0x8) = floatZeroConst;
+        if ((cam->unk18 != 0x17 && arg0 != 0x17) || cam->unk139 != 0) {
+            cam->unk08 = 0.0f;
         }
-        if (isSupportedCameraMode(arg1) == 0 || *(u8 *)((char *)arg2 + 0x139) != 0 || cond24) {
-            *(s32 *)((char *)arg2 + 0x114) = *(s32 *)((char *)arg2 + 0xE4);
-            f5 = lbl_80563EC4;
-            *(f32 *)((char *)arg2 + 0x114) += *(f32 *)((char *)arg2 + 0xD8) * f5;
-            *(s32 *)((char *)arg2 + 0x118) = *(s32 *)((char *)arg2 + 0xE8);
-            *(s32 *)((char *)arg2 + 0x11C) = *(s32 *)((char *)arg2 + 0xEC);
-            *(f32 *)((char *)arg2 + 0x118) += *(f32 *)((char *)arg2 + 0xDC) * f5;
-            *(f32 *)((char *)arg2 + 0x11C) += *(f32 *)((char *)arg2 + 0xE0) * f5;
-            *(s32 *)((char *)arg2 + 0xF0) = *(s32 *)((char *)arg2 + 0xC0);
-            *(s32 *)((char *)arg2 + 0xF4) = *(s32 *)((char *)arg2 + 0xC4);
-            *(s32 *)((char *)arg2 + 0xF8) = *(s32 *)((char *)arg2 + 0xC8);
-            *(s32 *)((char *)arg2 + 0xFC) = *(s32 *)((char *)arg2 + 0xCC);
-            *(s32 *)((char *)arg2 + 0x100) = *(s32 *)((char *)arg2 + 0xD0);
-            *(s32 *)((char *)arg2 + 0x104) = *(s32 *)((char *)arg2 + 0xD4);
-            *(s32 *)((char *)arg2 + 0x108) = *(s32 *)((char *)arg2 + 0xD8);
-            *(s32 *)((char *)arg2 + 0x10C) = *(s32 *)((char *)arg2 + 0xDC);
-            *(s32 *)((char *)arg2 + 0x110) = *(s32 *)((char *)arg2 + 0xE0);
-            if (is_seven) {
-                *(f32 *)((char *)arg2 + 0x118) -= lbl_80563E84;
+        if (isSupportedCameraMode(arg1) == 0 || cam->unk139 != 0 || cond24) {
+            f32 x, y, z;
+            cam->xfF0.s.pos = cam->vE4;
+            x = cam->xfF0.s.pos.x + cam->mC0.c.x * -20.0f;
+            y = cam->xfF0.s.pos.y + cam->mC0.c.y * -20.0f;
+            z = cam->xfF0.s.pos.z + cam->mC0.c.z * -20.0f;
+            cam->xfF0.s.m = cam->mC0;
+            cam->xfF0.s.pos.x = x;
+            cam->xfF0.s.pos.y = y;
+            cam->xfF0.s.pos.z = z;
+            if (!is_seven) {
+                cam->xfF0.s.pos.y += 10.0f;
             } else {
-                *(f32 *)((char *)arg2 + 0x118) += lbl_80563E84;
+                cam->xfF0.s.pos.y -= 10.0f;
             }
-            *(f32 *)((char *)arg2 + 0x8) = floatZeroConst;
+            cam->unk08 = 0.0f;
         }
     }
-    f2 = floatOneConst;
-    f0 = lbl_80563EC8 * *(f32 *)((char *)arg2 + 0xC);
-    f2 = (f2 >= f0) ? f0 : f2;
-    f2 = (floatZeroConst >= f2) ? floatZeroConst : f2;
-    f30 = floatNegOneConst;
-    if (f2 >= floatNegOneConst) {
-        f30 = floatOneConst;
-        if (f2 <= floatOneConst) {
-            f1_poly = lbl_80563E70 * f2;
-            f0_poly = lbl_80563E74 * f2;
-            f1_poly *= f2;
-            f0_poly *= f2;
-            f1_poly = f2 * f1_poly;
-            if (floatZeroConst < f2) {
-                f30 = f1_poly + f0_poly;
-            } else {
-                f30 = f1_poly - (unsigned)f0_poly;
-            }
-        }
+    f0 = 1.6f * cam->unk0C;
+    f2 = 1.0f;
+    f2 = (f2 < f0) ? f2 : f0;
+    f2 = (f2 > 0.0f) ? f2 : 0.0f;
+    if (f2 < -1.0f) {
+        f30 = -1.0f;
+    } else if (f2 > 1.0f) {
+        f30 = 1.0f;
+    } else if (f2 > 0.0f) {
+        f30 = (f2 * (-2.0f * f2 * f2)) + (3.0f * f2 * f2);
+    } else {
+        f30 = (f2 * (-2.0f * f2 * f2)) - (3.0f * f2 * f2);
     }
     if (arg0 == 0x17) {
         if (isPhysicsReady() == 0) {
-            *(f32 *)((char *)arg2 + 0x8) += lbl_80563E88;
+            cam->unk08 += lbl_80563E88;
         }
-        f30 = floatOneConst;
+        f30 = 1.0f;
     }
-    sp48.x = *(f32 *)((char *)arg2 + 0xE4);
-    sp48.y = *(f32 *)((char *)arg2 + 0xE8);
-    sp48.z = *(f32 *)((char *)arg2 + 0xEC);
-    *(f32 *)((char *)arg2 + 0xBC) = scaleScalarByCameraPitch(arg2, &sp8);
+    sp48.x = cam->vE4.x;
+    sp48.y = cam->vE4.y;
+    sp48.z = cam->vE4.z;
+    cam->unkBC = scaleScalarByCameraPitch(cam, &sp8);
     f29 = getCameraScaleForMode(arg0);
-    f1 = getCameraScaleForMode(*(s32 *)((char *)arg2 + 0x18));
+    f1 = getCameraScaleForMode(cam->unk18);
     f0 = f29 - f1;
-    sp48.y += *(f32 *)(*(char **)((char *)arg2 + 0x140) + 0x5E4) * (f31 + (f1 + f30 * f0));
-    *(s32 *)((char *)arg2 + 0x58) = *(s32 *)((char *)arg2 + 0xF0);
-    *(s32 *)((char *)arg2 + 0x5C) = *(s32 *)((char *)arg2 + 0xF4);
-    *(s32 *)((char *)arg2 + 0x60) = *(s32 *)((char *)arg2 + 0xF8);
-    *(s32 *)((char *)arg2 + 0x64) = *(s32 *)((char *)arg2 + 0xFC);
-    *(s32 *)((char *)arg2 + 0x68) = *(s32 *)((char *)arg2 + 0x100);
-    *(s32 *)((char *)arg2 + 0x6C) = *(s32 *)((char *)arg2 + 0x104);
-    *(s32 *)((char *)arg2 + 0x70) = *(s32 *)((char *)arg2 + 0x108);
-    *(s32 *)((char *)arg2 + 0x74) = *(s32 *)((char *)arg2 + 0x10C);
-    *(s32 *)((char *)arg2 + 0x78) = *(s32 *)((char *)arg2 + 0x110);
-    *(s32 *)((char *)arg2 + 0x7C) = *(s32 *)((char *)arg2 + 0x114);
-    *(s32 *)((char *)arg2 + 0x80) = *(s32 *)((char *)arg2 + 0x118);
-    *(s32 *)((char *)arg2 + 0x84) = *(s32 *)((char *)arg2 + 0x11C);
-    sp30.x = floatZeroConst;
-    sp30.y = floatOneConst;
-    sp30.z = floatZeroConst;
-    fn_8026E870((Vec *)((char *)arg2 + 0x7C), &sp48, arg2, &sp30);
+    sp48.y += *(f32 *)(cam->sub + 0x5E4) * (f31 + (f1 + f30 * f0));
+    cam->xf58 = cam->xfF0.xf;
+    sp30.x = 0.0f;
+    sp30.y = 1.0f;
+    sp30.z = 0.0f;
+    fn_8026E870(&cam->xf58.d, &sp48, cam, &sp30);
     flag = 0;
-    sp3C.x = floatZeroConst;
-    sp3C.y = floatZeroConst;
-    sp3C.z = floatZeroConst;
-    if (PSVECDotProduct((Vec *)((char *)arg2 + 0x120), (Vec *)((char *)arg2 + 0x120)) < floatOneConst) {
+    sp3C.x = 0.0f;
+    sp3C.y = 0.0f;
+    sp3C.z = 0.0f;
+    if (PSVECDotProduct(&cam->v120, &cam->v120) < 1.0f) {
         flag = 1;
-        sp3C.x = ((Vec *)((char *)arg2 + 0x120))->x;
-        sp3C.y = ((Vec *)((char *)arg2 + 0x120))->y;
-        sp3C.z = ((Vec *)((char *)arg2 + 0x120))->z;
+        sp3C.x = cam->v120.x;
+        sp3C.y = cam->v120.y;
+        sp3C.z = cam->v120.z;
     } else {
-        inv_mag = floatOneConst / PSVECMag((Vec *)((char *)arg2 + 0x120));
-        sp3C.x = ((Vec *)((char *)arg2 + 0x120))->x * inv_mag;
-        sp3C.y = ((Vec *)((char *)arg2 + 0x120))->y * inv_mag;
-        sp3C.z = ((Vec *)((char *)arg2 + 0x120))->z * inv_mag;
+        inv_mag = 1.0f / PSVECMag(&cam->v120);
+        sp3C.x = cam->v120.x * inv_mag;
+        sp3C.y = cam->v120.y * inv_mag;
+        sp3C.z = cam->v120.z * inv_mag;
     }
     if (isPhysicsReady() == 0) {
-        if (flag != 0 || PSVECDotProduct(&sp3C, (Vec *)((char *)arg2 + 0x70)) >= floatZeroConst) {
-            scale = (s32)lbl_80563ECC * PSVECDotProduct(&sp3C, (Vec *)((char *)arg2 + 0x58));
-            *(f32 *)((char *)arg2 + 0x7C) += *(f32 *)((char *)arg2 + 0x58) * scale;
-            *(f32 *)((char *)arg2 + 0x80) += *(f32 *)((char *)arg2 + 0x5C) * scale;
-            *(f32 *)((char *)arg2 + 0x84) += *(f32 *)((char *)arg2 + 0x60) * scale;
+        if (flag != 0 || PSVECDotProduct(&sp3C, &cam->xf58.c) >= 0.0f) {
+            scale = lbl_80563ECC * PSVECDotProduct(&sp3C, &cam->xf58.a);
+            cam->xf58.d.x += cam->xf58.a.x * scale;
+            cam->xf58.d.y += cam->xf58.a.y * scale;
+            cam->xf58.d.z += cam->xf58.a.z * scale;
         } else {
-            sign = PSVECDotProduct(&sp3C, (Vec *)((char *)arg2 + 0x58)) > floatZeroConst ? floatOneConst : floatNegOneConst;
+            sign = PSVECDotProduct(&sp3C, &cam->xf58.a) > 0.0f ? 1.0f : -1.0f;
             scale = lbl_80563ECC * sign;
-            *(f32 *)((char *)arg2 + 0x7C) += *(f32 *)((char *)arg2 + 0x58) * scale;
-            *(f32 *)((char *)arg2 + 0x80) += *(f32 *)((char *)arg2 + 0x5C) * scale;
-            *(f32 *)((char *)arg2 + 0x84) += *(f32 *)((char *)arg2 + 0x60) * scale;
+            cam->xf58.d.x += cam->xf58.a.x * scale;
+            cam->xf58.d.y += cam->xf58.a.y * scale;
+            cam->xf58.d.z += cam->xf58.a.z * scale;
         }
     }
-    sp24.x = floatZeroConst;
-    sp24.y = floatOneConst;
-    sp24.z = floatZeroConst;
-    fn_8026E870((Vec *)((char *)arg2 + 0x7C), &sp48, arg2, &sp24);
-    if (arg0 == 8) {
-        f28 = floatOneConst - pitchCosScaleQuarter * *(f32 *)((char *)arg2 + 0x13C);
-    } else {
-        f28 = floatOneConst - lbl_80563ED0 * *(f32 *)((char *)arg2 + 0x13C);
+    sp24.x = 0.0f;
+    sp24.y = 1.0f;
+    sp24.z = 0.0f;
+    fn_8026E870(&cam->xf58.d, &sp48, cam, &sp24);
+    {
+        f32 c = cam->unk13C;
+        switch (arg0) {
+        case 8:
+            f28 = 1.0f - 0.25f * c;
+            break;
+        default:
+            f28 = 1.0f - 0.35f * c;
+            break;
+        }
     }
-    f27 = *(f32 *)(*(char **)((char *)arg2 + 0x140) + 0x5E4);
-    f29 = getCameraPitchForMode(arg0, *(void **)((char *)arg2 + 0x140), *(f32 *)((char *)arg2 + 0x8));
-    f1 = getCameraPitchForMode(*(s32 *)((char *)arg2 + 0x18), *(void **)((char *)arg2 + 0x140), *(f32 *)((char *)arg2 + 0x8));
+    f27 = *(f32 *)(cam->sub + 0x5E4);
+    f29 = ((f32 (*)(s32, f32))getCameraPitchForMode)(arg0, cam->unk08);
+    f1 = ((f32 (*)(s32, f32))getCameraPitchForMode)(cam->unk18, cam->unk08);
     f0 = f29 - f1;
     f6 = ((f1 + f30 * f0) * (f28 * f27)) - sp8;
-    *(f32 *)((char *)arg2 + 0x7C) = sp48.x + *(f32 *)((char *)arg2 + 0x70) * f6;
-    f1 = sp48.y + *(f32 *)((char *)arg2 + 0x74) * f6;
-    *(f32 *)((char *)arg2 + 0x80) = f1;
-    *(f32 *)((char *)arg2 + 0x84) = sp48.z + *(f32 *)((char *)arg2 + 0x78) * f6;
-    *(s32 *)((char *)arg2 + 0xF0) = *(s32 *)((char *)arg2 + 0x58);
-    *(s32 *)((char *)arg2 + 0xF4) = *(s32 *)((char *)arg2 + 0x5C);
-    *(s32 *)((char *)arg2 + 0xF8) = *(s32 *)((char *)arg2 + 0x60);
-    *(s32 *)((char *)arg2 + 0xFC) = *(s32 *)((char *)arg2 + 0x64);
-    *(s32 *)((char *)arg2 + 0x100) = *(s32 *)((char *)arg2 + 0x68);
-    *(s32 *)((char *)arg2 + 0x104) = *(s32 *)((char *)arg2 + 0x6C);
-    *(s32 *)((char *)arg2 + 0x108) = *(s32 *)((char *)arg2 + 0x70);
-    *(s32 *)((char *)arg2 + 0x10C) = *(s32 *)((char *)arg2 + 0x74);
-    *(s32 *)((char *)arg2 + 0x110) = *(s32 *)((char *)arg2 + 0x78);
-    *(s32 *)((char *)arg2 + 0x114) = *(s32 *)((char *)arg2 + 0x7C);
-    *(s32 *)((char *)arg2 + 0x118) = *(s32 *)((char *)arg2 + 0x80);
-    *(s32 *)((char *)arg2 + 0x11C) = *(s32 *)((char *)arg2 + 0x84);
-    *(f32 *)((char *)arg2 + 0x80) = f1 - lbl_80563EA8;
-    if (is_seven != 0 || *(u8 *)(*(char **)((char *)arg2 + 0x140) + 0x260C) != 0) {
-        f5 = sCameraPitch23Slope;
-        *(f32 *)((char *)arg2 + 0x7C) = *(f32 *)((char *)arg2 + 0xE4) * floatTwoConst - *(f32 *)((char *)arg2 + 0x114);
-        *(f32 *)((char *)arg2 + 0x80) = *(f32 *)((char *)arg2 + 0xE8) * floatTwoConst - *(f32 *)((char *)arg2 + 0x118);
-        *(f32 *)((char *)arg2 + 0x84) = *(f32 *)((char *)arg2 + 0xEC) * floatTwoConst - *(f32 *)((char *)arg2 + 0x11C);
+    cam->xf58.d.x = sp48.x + cam->xf58.c.x * f6;
+    f1 = sp48.y + cam->xf58.c.y * f6;
+    cam->xf58.d.y = f1;
+    cam->xf58.d.z = sp48.z + cam->xf58.c.z * f6;
+    cam->xfF0.xf = cam->xf58;
+    cam->xf58.d.y = f1 - 0.1f;
+    if (is_seven != 0 || *(u8 *)(cam->sub + 0x260C) != 0) {
+        f32 vx = cam->vE4.x;
+        f32 vy = cam->vE4.y;
+        f32 vz = cam->vE4.z;
+        f5 = 5.0f;
+        vx *= 2.0f;
+        vy *= 2.0f;
+        vz *= 2.0f;
+        cam->xf58.d.x = vx - cam->xfF0.s.pos.x;
+        cam->xf58.d.y = vy - cam->xfF0.s.pos.y;
+        cam->xf58.d.z = vz - cam->xfF0.s.pos.z;
         switch (arg0) {
         case 4:
-            f5 = lbl_80563ED4;
+            f5 = 4.3f;
             break;
         case 6:
-            f5 = lbl_80563ED8;
+            f5 = 8.0f;
             break;
         }
-        limit = *(f32 *)((char *)arg2 + 0xE8) + floatOneConst;
-        f1 = *(f32 *)((char *)arg2 + 0x80) + (f5 + floatTwoConst * f31) * *(f32 *)(*(char **)((char *)arg2 + 0x140) + 0x5E4);
-        *(f32 *)((char *)arg2 + 0x80) = f1;
-        if (f1 > limit) {
-            *(f32 *)((char *)arg2 + 0x80) = limit;
-        }
-        sp18.x = floatZeroConst;
-        sp18.y = floatOneConst;
-        sp18.z = floatZeroConst;
-        fn_8026E870((Vec *)((char *)arg2 + 0x7C), &sp48, arg2, &sp18);
+        f1 = cam->xf58.d.y + (f5 + 2.0f * f31) * *(f32 *)(cam->sub + 0x5E4);
+        cam->xf58.d.y = f1;
+        limit = 1.0f + cam->vE4.y;
+        f1 = (f1 > limit) ? f1 : limit;
+        cam->xf58.d.y = f1;
+        sp18.x = 0.0f;
+        sp18.y = 1.0f;
+        sp18.z = 0.0f;
+        fn_8026E870(&cam->xf58.d, &sp48, cam, &sp18);
     }
-    f27 = is_seven ? lbl_80563EDC : floatHalfConst;
-    *(f32 *)((char *)arg2 + 0x190) = sCurrentGameTime;
-    f28 = *(f32 *)((char *)arg2 + 0x80);
-    if (fn_801EA03C(*(char **)((char *)arg2 + 0x140) + 0x6C, (Vec *)((char *)arg2 + 0x7C)) == 0) {
-        *(f32 *)((char *)arg2 + 0x18C) = lbl_80563EE0 - lbl_80563EE4 * (lbl_80563EE0 - *(f32 *)((char *)arg2 + 0x18C));
-        *(f32 *)((char *)arg2 + 0x80) = f28;
+    f27 = is_seven ? 2.2f : 0.5f;
+    cam->unk190 = sCurrentGameTime;
+    f28 = cam->xf58.d.y;
+    if (fn_801EA03C(cam->sub + 0x6C, &cam->xf58.d) == 0) {
+        cam->unk18C = lbl_80563EE0 - 0.97f * (lbl_80563EE0 - cam->unk18C);
+        cam->xf58.d.y = f28;
     } else {
-        f0 = *(f32 *)((char *)arg2 + 0x80) + f27;
-        *(f32 *)((char *)arg2 + 0x80) = f0;
+        f0 = cam->xf58.d.y + f27;
+        cam->xf58.d.y = f0;
         if (f0 < f28) {
-            *(f32 *)((char *)arg2 + 0x80) = f28;
+            cam->xf58.d.y = f28;
         }
-        *(f32 *)((char *)arg2 + 0x18C) = *(f32 *)((char *)arg2 + 0x18C) * lbl_80563EE4;
+        cam->unk18C *= 0.97f;
     }
-    f2 = *(f32 *)((char *)arg2 + 0x18C);
-    if (f2 > lbl_80563EE0) {
-        f2 = lbl_80563EE0;
-    }
-    if (floatZeroConst > f2) {
-        f2 = floatZeroConst;
-    }
-    f1 = *(f32 *)((char *)arg2 + 0x80);
-    *(f32 *)((char *)arg2 + 0x18C) = f2;
-    *(f32 *)((char *)arg2 + 0x80) = f1 + f2;
-    fn_8026EF48(arg2, (Vec *)((char *)arg2 + 0x7C), &sp48, f1);
-    spC.x = floatZeroConst;
-    spC.y = floatOneConst;
-    spC.z = floatZeroConst;
-    fn_8026E870((Vec *)((char *)arg2 + 0x7C), &sp48, arg2, &spC);
+    f0 = cam->unk18C;
+    f2 = lbl_80563EE0;
+    f2 = (f2 < f0) ? f2 : f0;
+    f2 = (f2 > 0.0f) ? f2 : 0.0f;
+    f1 = cam->xf58.d.y;
+    cam->unk18C = f2;
+    cam->xf58.d.y = f1 + cam->unk18C;
+    fn_8026EF48(cam, &cam->xf58.d, &sp48, f1);
+    spC.x = 0.0f;
+    spC.y = 1.0f;
+    spC.z = 0.0f;
+    fn_8026E870(&cam->xf58.d, &sp48, cam, &spC);
     if (isPhysicsReady() == 0) {
-        f1 = *(f32 *)((char *)arg2 + 0xC) + lbl_80563E88;
-        if (f1 > lbl_80563EE8) {
-            f1 = lbl_80563EE8;
-        }
-        *(f32 *)((char *)arg2 + 0xC) = f1;
+        f1 = lbl_80563E88 + cam->unk0C;
+        f1 = (f1 < 100.0f) ? f1 : 100.0f;
+        cam->unk0C = f1;
     }
 }
 #pragma cplusplus reset
@@ -1046,8 +1043,8 @@ extern f32 sCameraPitchType6;
 extern f32 sCameraPitch23Slope;
 extern f32 sCameraScaleType6;
 extern f32 sCameraScaleTypeDefault;
-extern f32 sCameraScaleType6;
-extern f32 sCameraScaleType6;
+                             
+                             
 extern s32 gCameraShakeProfile[];
 /* Initialize the global 4-float response/shake profile to (8, 0, 0, 80): two Y amplitudes and a range. */
 /* Reset the global camera shake profile to (8, 0, 0, 80): two amplitudes and a range. */ void initCameraShakeProfile(void) {
@@ -1128,6 +1125,7 @@ void fn_802704E4(Car *car) {
     f32 f6;
     f32 f31;
     f32 f2;
+    f32 temp;
     cond = getActiveRacerCount() > 1;
     {
         f32 c = car->unk13C;
@@ -1137,7 +1135,8 @@ void fn_802704E4(Car *car) {
     f2 = cond ? 8.0f : 4.0f;
     f1 = f2 + f1 * f0;
     sp8 = f1;
-    f29 = 2.1f + (*(f32 *)((char *)car->sub + 0x5B8));
+    temp = *(f32 *)((char *)car->sub + 0x5B8);
+    f29 = 2.1f + temp;
     if (car->state != 9) {
         f32 s = -10.0f;
         car->v114 = car->vE4;
@@ -1211,8 +1210,10 @@ void fn_802704E4(Car *car) {
         car->v108.y = f1;
         car->v108.z = f2;
     } else {
-        f0 = car->v108.x * -1.0f;
-        f1 = car->v108.y * -1.0f;
+        f0 = car->v108.x;
+        f0 *= -1.0f;
+        f1 = car->v108.y;
+        f1 = f1 * (-1.0f);
         f2 = car->v108.z * -1.0f;
         car->v108.y = f1;
         car->v108.x = f0;
@@ -1222,14 +1223,14 @@ void fn_802704E4(Car *car) {
     car->v114.x = sp48.x + car->v108.x * f2;
     car->v114.y = sp48.y + car->v108.y * f2;
     car->v114.z = sp48.z + car->v108.z * f2;
-    f1 = -sp8 * *(f32 *)((char *)car->sub + 0x5E4);
+    f1 = *(f32 *)((char *)car->sub + 0x5E4) * -sp8;
     car->v7C.x = car->vE4.x + car->v108.x * f1;
     car->v7C.y = car->vE4.y + car->v108.y * f1;
     car->v7C.z = car->vE4.z + car->v108.z * f1;
     car->v7C.y += f29 * *(f32 *)((char *)car->sub + 0x5E4);
     sp24 = car->v7C;
     if (fn_801EA03C((char *)car->sub + 0x6C, &sp24) != 0) {
-        f0 = (0.5f + sp24.y) * *(f32 *)((char *)car->sub + 0x5E4);
+        f0 = *(f32 *)((char *)car->sub + 0x5E4) * (0.5f + sp24.y);
         f2 = car->v7C.y;
         f2 = f2 > f0 ? f2 : f0;
         sp24.y = f2;
