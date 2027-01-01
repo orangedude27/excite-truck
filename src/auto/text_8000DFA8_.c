@@ -417,8 +417,8 @@ extern "C" void drawRaceCountdown(void)
       countNum = (copyCount = (s32) ((f32) ceil(raceTime)));
       if (countNum != sCountdownLastNumber)
       {
-        u8 *snd = (u8 *) gCountdownLowSound;
-        snd[0x49] = 1;
+                  u8 *snd = (u8 *) gCountdownLowSound; /* digit changed: retrigger the low step sound (play flag on, state bytes cleared) */
+          snd[0x49] = 1;
         snd[0x4B] = 0;
         snd[0x4A] = 0;
       }
