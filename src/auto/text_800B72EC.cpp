@@ -11928,49 +11928,49 @@ extern "C" void setPaneManagerDrawInfo(void *paneManager, void *drawInfo) {
 extern "C" void parseHomeButtonConfig(u8 *homeButton)
 {
     char *start = *(char **)(*(u8 **)(homeButton + 4) + 0xC);
-    s32 len1 = 0;
-    s32 len2;
-    s32 i;
-    s32 count;
-    void *nameBuf;
+    s32 layoutLen = 0;
+    s32 animeLen;
+    s32 j;
+    s32 flagCount;
+    void *name;
 
-    while (start[len1] != 0) {
-        if (start[len1] == ',') break;
-        len1++;
+    while (start[layoutLen] != 0) {
+        if (start[layoutLen] == ',') break;
+        layoutLen++;
     }
-    nameBuf = MEMAllocFromAllocator(gHomeButtonAllocatorPtr, len1 + 1);
-    *(void **)(homeButton + 0xA4) = nameBuf;
-    if (nameBuf == 0) Panic__Q26nw4hbm2dbFPCciPCce(s_hbmbase_file, 0x318, s_hbmbase_layout_msg);
-    strncpy(*(char **)(homeButton + 0xA4), start, len1);
-    (*(char **)(homeButton + 0xA4))[len1] = 0;
-    start = start + (len1 + 1);
+    name = MEMAllocFromAllocator(gHomeButtonAllocatorPtr, layoutLen + 1);
+    *(void **)(homeButton + 0xA4) = name;
+    if (name == 0) Panic__Q26nw4hbm2dbFPCciPCce(s_hbmbase_file, 0x318, s_hbmbase_layout_msg);
+    strncpy(*(char **)(homeButton + 0xA4), start, layoutLen);
+    (*(char **)(homeButton + 0xA4))[layoutLen] = 0;
+    start = start + (layoutLen + 1);
 
-    len2 = 0;
-    while (start[len2] != 0) {
-        if (start[len2] == ',') break;
-        len2++;
+    animeLen = 0;
+    while (start[animeLen] != 0) {
+        if (start[animeLen] == ',') break;
+        animeLen++;
     }
-    nameBuf = MEMAllocFromAllocator(gHomeButtonAllocatorPtr, len2 + 1);
-    *(void **)(homeButton + 0xA8) = nameBuf;
-    if (nameBuf == 0) Panic__Q26nw4hbm2dbFPCciPCce(s_hbmbase_file, 0x322, s_hbmbase_anime_msg);
-    strncpy(*(char **)(homeButton + 0xA8), start, len2);
-    (*(char **)(homeButton + 0xA8))[len2] = 0;
-    start += len2;
+    name = MEMAllocFromAllocator(gHomeButtonAllocatorPtr, animeLen + 1);
+    *(void **)(homeButton + 0xA8) = name;
+    if (name == 0) Panic__Q26nw4hbm2dbFPCciPCce(s_hbmbase_file, 0x322, s_hbmbase_anime_msg);
+    strncpy(*(char **)(homeButton + 0xA8), start, animeLen);
+    (*(char **)(homeButton + 0xA8))[animeLen] = 0;
+    start += animeLen;
 
-    i = 0;
-    count = 0;
-    for (; start[i] != 0; i++) {
-        if (start[i] == ',') {
-            if (start[i + 1] == '1') {
-                *(s32 *)(homeButton + count * 4 + 0x94) = 1;
+    j = 0;
+    flagCount = 0;
+    for (; start[j] != 0; j++) {
+        if (start[j] == ',') {
+            if (start[j + 1] == '1') {
+                *(s32 *)(homeButton + flagCount * 4 + 0x94) = 1;
             } else {
-                *(s32 *)(homeButton + count * 4 + 0x94) = 0;
+                *(s32 *)(homeButton + flagCount * 4 + 0x94) = 0;
             }
-            count++;
+            flagCount++;
         }
     }
-    *(s32 *)(homeButton + 8) = count;
-    *(s32 *)(homeButton + 0xC) = count * 3;
+    *(s32 *)(homeButton + 8) = flagCount;
+    *(s32 *)(homeButton + 0xC) = flagCount * 3;
 }
 #pragma pop
 extern "C" void parseQuotedFieldTable(void *obj) {
