@@ -8,6 +8,9 @@ extern s32 lbl_8055D520;
 extern s32 lbl_8055D528;
 extern s32 lbl_8055D52C;
 
+/* Static-init helper: registers the lbl_8055D520 record on the static-destructor chain
+   (fn_8000D838) and seeds a few constants of the 15-word table at lbl_803577A0
+   (words 0, 3, 5) plus the two words at lbl_8055D528/lbl_8055D52C. */
 void fn_8001629C(void)
 {
   fn_8000D838(&lbl_8055D520);
