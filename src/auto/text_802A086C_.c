@@ -25,9 +25,9 @@ __declspec(section ".sdata") extern int sTrackEffectInitDtorRecord;
 #pragma opt_propagation off
 #pragma opt_common_subs off
 /* .ctors initializer for the track-effect module: chains this unit's static-dtor record,
-   constructs the 64-entry gTrackEffectTable (0x78-byte entries, per-entry reset is a
-   no-op), points sTrackEffectBuffer at its own inline 0x100-byte buffer, and registers
-   that buffer as a global object so shutdown resets/frees it. */
+   constructs the first 0x40 of the 0x160 gTrackEffectTable records (0x78 bytes each; the
+   per-entry reset hook is a no-op), points sTrackEffectBuffer at its own inline 0x100-byte
+   storage, and registers that buffer as a global object so shutdown resets and frees it. */
 void initTrackEffectGlobals(void) {
     registerStaticDtor(&sTrackEffectInitDtorRecord);
     __construct_array(gTrackEffectTable, &noopTrackEffectTableReset, 0, 0x78, 0x40);
