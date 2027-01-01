@@ -1209,9 +1209,8 @@ void queueColoredQuad(s32 color, float left, float top, float width, float heigh
 
 #pragma dont_inline on
 #pragma scheduling invalid_target
-/* Replays the buffered gradient quads and resets the queue count. */ void *flushQueuedQuads(void *unused) {
-    /* Flush queued quad entries: replay each buffered entry through drawGradientQuad
-     * and reset the entry count. */
+/* Replays the buffered gradient quads and resets the queue count. */
+void *flushQueuedQuads(void *unused) {
     Unk0x18 *quad;
     s32 quadIndex;
 
