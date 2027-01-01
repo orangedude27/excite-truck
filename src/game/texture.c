@@ -196,18 +196,22 @@ int getTextureResourceSize(int textureName) {
 }
 
 #pragma use_lmw_stmw off
-int buildTexRequest(void *arg0, int arg1, int arg2, int arg3, int arg4) {
-    register unsigned char *src = (unsigned char *)arg1;
-    register int value = arg2;
-    register int mode1 = arg3;
-    register int mode2 = arg4;
-    register int *dst = (int *)arg0;
+/* Pack a texture descriptor into the 0x34-byte request drCreateTexture consumes:
+   word 0 carries the packed format/size bytes, word 1 the value, words 9-10 the
+   descriptor's halves, and word 2 the wrap/filter flags derived from the second
+   mode argument. */
+int buildTexRequest(void *requestOut, int desc, int srcWord, int flags, int param4) {
+    register unsigned char *src = (unsigned char *)desc;
+    register int value = srcWord;
+    register int mode1 = flags;
+    register int mode2 = param4;
+    register int *dst = (int *)requestOut;
     unsigned char c5, c12, c4, c7, c6, c10;
     unsigned short h12, h0, h2;
     
     
-
-    memset(arg0, 0, 0x34);
+  
+    memset(requestOut, 0, 0x34);
     c5 = src[5];
     c12 = src[0xB];
     c4 = src[4];
@@ -217,30 +221,30 @@ int buildTexRequest(void *arg0, int arg1, int arg2, int arg3, int arg4) {
     c10 = src[0xA];
     h0 = *(unsigned short *)src;
     h2 = *(unsigned short *)(src + 2);
-    arg2 = *(int *)(src + 0x14);
-    arg3 = c12 & 1;
-    dst[2] = arg3;
+    srcWord = *(int *)(src + 0x14);
+    flags = c12 & 1;
+    dst[2] = flags;
     dst[0] = c5 & 0x7F;
     dst[3] = h12;
     dst[4] = c6;
     dst[5] = c7;
     __repair_rows: { dst[6] = c12;
-    *(unsigned char *)((char *)arg0 + 0x1C) = c10;
+    *(unsigned char *)((char *)requestOut + 0x1C) = c10;
     dst[1] = value;
-    dst[11] = arg2;
+    dst[11] = srcWord;
     dst[9] = h0;
     dst[10] = h2;
     dst[8] = (signed char)c4;
     dst[12] = mode1;
     if (mode2 == 2) {
-        arg3 |= 1;
-        dst[2] = arg3;
+        flags |= 1;
+        dst[2] = flags;
     } else if (mode2 == 6) {
-        arg3 |= 2;
-        dst[2] = arg3;
+        flags |= 2;
+        dst[2] = flags;
     } else if (mode2 == 5) {
-        arg3 |= 4;
-        dst[2] = arg3;
+        flags |= 4;
+        dst[2] = flags;
     } }
 if (0) goto __repair_rows;
 }
