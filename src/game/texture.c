@@ -3,7 +3,7 @@
 // Static-init thunk fn_802CCB84 (+ .ctors slot 0x802ED5AC) remains in
 // auto/text_802CCB84_.c pending a promotion pass.
 #include <macros.h>
-extern char lbl_8034BA98[];
+extern char sDiscardingName[];
 extern void Abend_Panic(const char *, ...);
 extern char textureStrings[];
 extern char texMsgBadExtractionName[];
@@ -1679,7 +1679,7 @@ char *__repair_phase_joined;
     while (merged != 0);
     *((int *) (table + 0x44)) = 0;
     result = 1;
-    ((void (*)(void *, void *)) textureNoopCallback)(table + 4, &lbl_8034BA98);
+    ((void (*)(void *, void *)) textureNoopCallback)(table + 4, &sDiscardingName);
   }
   return result;
 }
@@ -2137,7 +2137,7 @@ void evictUnusedTextures(void)
             }
             *((int *) (entry2 + 0x44)) = 0;
             flag = 1;
-            ((void (*)(void *, void *)) textureNoopCallback)(entry2 + 4, &lbl_8034BA98);
+            ((void (*)(void *, void *)) textureNoopCallback)(entry2 + 4, &sDiscardingName);
           }
         }
         if (flag != 0)
