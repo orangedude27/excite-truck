@@ -1553,7 +1553,7 @@ append_2:
                         suffixCh = *suffix2Src++; *suffix2Dst++ = suffixCh; if ((s8)suffixCh != 0) goto limit_2;
 suffix_done_2:
                         mapStringCharTable(name);
-                        toc = (u8 *)getResourceData((s32)name, 0x45544F43, (s32)&tocSize, 0, 0, (s32)&tocFound);
+                        toc = (u8 *)getResourceData((s32)name, RES_TOC_FOURCC, (s32)&tocSize, 0, 0, (s32)&tocFound);
                         if (toc != 0 && tocFound != 0) {
                             u8 tmpByte; u32 entryCount; u8 *entryPtr;
                             tmpByte=toc[0]; toc[0]=toc[3]; toc[3]=tmpByte; tmpByte=toc[1]; toc[1]=toc[2]; toc[2]=tmpByte;
