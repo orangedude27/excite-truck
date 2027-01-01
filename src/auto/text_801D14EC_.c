@@ -266,7 +266,7 @@ void updateCarGearState(int state, int idx)
   }
   else if (cur == p->target)
   {
-    Rec801D *r;
+    CarSoundGearRow *r;
     float lo;
     float v;
     float m;
