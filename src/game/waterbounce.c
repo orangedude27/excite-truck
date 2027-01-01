@@ -271,37 +271,37 @@ void *CarSound_create(void *car) {
 
 extern "C" __declspec(section ".data") float s_floatEpsilon;
 extern "C" float sCurrentGameTime;
-extern "C" float lbl_80563374;
-extern "C" float lbl_80563378;
-extern "C" float lbl_8056337C;
-extern "C" float lbl_80563380;
-extern "C" float lbl_80563384;
-extern "C" float lbl_80563388;
-extern "C" float lbl_8056338C;
-extern "C" float lbl_80563390;
-extern "C" float lbl_80563394;
-extern "C" float lbl_80563398;
-extern "C" float lbl_8056339C;
-extern "C" float lbl_805633A0;
-extern "C" float lbl_805633A4;
-extern "C" float lbl_805633A8;
-extern "C" float lbl_805633AC;
-extern "C" float lbl_805633B0;
-extern "C" float lbl_805633B4;
-extern "C" float lbl_805633B8;
-extern "C" float lbl_805633BC;
-extern "C" float lbl_805633C0;
-extern "C" float lbl_805633C4;
-extern "C" float lbl_805633C8;
-extern "C" float lbl_805633CC;
-extern "C" float lbl_805633D0;
-extern "C" float lbl_805633D4;
-extern "C" float lbl_805633D8;
-extern "C" float lbl_805633E0;
-extern "C" float lbl_805633E4;
-extern "C" float lbl_805633E8;
-extern "C" float lbl_805633EC;
-extern "C" float lbl_805633F0;
+extern "C" const float lbl_80563374;
+extern "C" const float lbl_80563378;
+extern "C" const float lbl_8056337C;
+extern "C" const float lbl_80563380;
+extern "C" const float lbl_80563384;
+extern "C" const float lbl_80563388;
+extern "C" const float lbl_8056338C;
+extern "C" const float lbl_80563390;
+extern "C" const float lbl_80563394;
+extern "C" const float lbl_80563398;
+extern "C" const float lbl_8056339C;
+extern "C" const float lbl_805633A0;
+extern "C" const float lbl_805633A4;
+extern "C" const float lbl_805633A8;
+extern "C" const float lbl_805633AC;
+extern "C" const float lbl_805633B0;
+extern "C" const float lbl_805633B4;
+extern "C" const float lbl_805633B8;
+extern "C" const float lbl_805633BC;
+extern "C" const float lbl_805633C0;
+extern "C" const float lbl_805633C4;
+extern "C" const float lbl_805633C8;
+extern "C" const float lbl_805633CC;
+extern "C" const float lbl_805633D0;
+extern "C" const float lbl_805633D4;
+extern "C" const float lbl_805633D8;
+extern "C" const float lbl_805633E0;
+extern "C" const float lbl_805633E4;
+extern "C" const float lbl_805633E8;
+extern "C" const float lbl_805633EC;
+extern "C" const float lbl_805633F0;
 extern "C" int randomInt(int);
 extern "C" float QueryGroundHeightAtXZ(void *, float, float);
 extern "C" int getActiveRacerCount(void);
@@ -320,28 +320,28 @@ typedef struct Vec3_wb {
     float z;
 } Vec3_wb;
 
+typedef struct Vec3W_wb {
+    u32 x;
+    u32 y;
+    u32 z;
+} Vec3W_wb;
+
 static inline void Mtx3MultVec_wb(void *argOut, void *argIn, void *argMtx) {
     Vec3_wb *out = (Vec3_wb *)argOut;
     float *in = (float *)argIn;
     const float *m = (const float *)argMtx;
 
     if (out == (Vec3_wb *)argIn) {
-        float x, y, z;
-        float m00, m10, m20, m01, m11, m21, m02, m12, m22;
-        m10 = m[3]; m11 = m[4]; m12 = m[5]; m00 = m[0]; m01 = m[1]; m02 = m[2]; m20 = m[6]; m21 = m[7]; m22 = m[8];
-        x = in[0]; y = in[1]; z = in[2];
-        out->x = z * m20 + (x * m00 + y * m10);
-        out->y = z * m21 + (x * m01 + y * m11);
-        out->z = z * m22 + (x * m02 + y * m12);
+        float x = in[0];
+        float y = in[1];
+        float z = in[2];
+        out->x = z * m[6] + (x * m[0] + y * m[3]);
+        out->y = z * m[7] + (x * m[1] + y * m[4]);
+        out->z = z * m[8] + (x * m[2] + y * m[5]);
     } else {
-        float m00, m10, m20, m01, m11, m21, m02, m12, m22;
-        float y;
-        m10 = m[3]; m00 = m[0]; m20 = m[6]; m11 = m[4]; m01 = m[1]; m21 = m[7]; m12 = m[5]; m02 = m[2]; m22 = m[8];
-        out->x = in[2] * m20 + (in[0] * m00 + in[1] * m10);
-        y = in[1];
-        out->y = in[2] * m21 + (in[0] * m01 + y * m11);
-        y = in[1];
-        out->z = in[2] * m22 + (in[0] * m02 + y * m12);
+        out->x = in[2] * m[6] + (in[0] * m[0] + in[1] * m[3]);
+        out->y = in[2] * m[7] + (in[0] * m[1] + in[1] * m[4]);
+        out->z = in[2] * m[8] + (in[0] * m[2] + in[1] * m[5]);
     }
 }
 
