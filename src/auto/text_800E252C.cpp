@@ -600,7 +600,7 @@ void *__ct__Q46nw4hbm3snd6detail9AxManagerFv(void *manager)
   *((int *) (mgr + 4)) = 0;
   *((int *) (mgr + 8)) = 0;
   ((LinkList *) (mgr + 8))->a = 0;
-  ((LLTmp *) (mgr + 8))->next = &((LLTmp *) (mgr + 8))->next;
+  ((LinkList *) (mgr + 8))->next = &((LinkList *) (mgr + 8))->next;
   ((LLTmp *) (mgr + 8))->prev = &((LLTmp *) (mgr + 8))->next;
   ((LLTmp *) (mgr + 0x14))->a = 0;
   ((LLTmp *) (mgr + 0x14))->next = &((LLTmp *) (mgr + 0x14))->next;
