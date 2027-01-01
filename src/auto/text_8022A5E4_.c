@@ -69,7 +69,6 @@ struct XmlObj2 { XmlVTab2 *vt; };
 
 __declspec(section ".sdata") extern char sImgExtension[];
 extern char gUIStyleRecords[];
-#define Record74 UIStyleRecord
 struct UIStyleRecord {
     unsigned char b0;
     unsigned char pad[3];
