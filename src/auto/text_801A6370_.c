@@ -57,6 +57,12 @@
 //   the stuck lease; facts_to_write and pages_to_check both empty). No source
 //   changes to any function body. Same required user actions: clear lease token
 //   3653fdbd440e086b45a4989c and fix the argument-stripping bug.
+// - Session K: bug re-verified (get_candidate/get_assembly/compile_patch/
+//   release_function all strip target_function; claim_readable refuses). NOTE:
+//   claim_function("ticksToSeconds") succeeded and RENEWED the lease — do not
+//   expect it to expire on its own. Docs/mod queues empty. Required user
+//   actions unchanged: clear lease token 3653fdbd440e086b45a4989c, fix the
+//   argument-stripping bug.
 
 extern void constructCarBase(void);
 extern void *constructSplinePoint(void *);
