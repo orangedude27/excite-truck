@@ -1,4 +1,4 @@
-# RNG: seven subtract-with-borrow state blocks
+# x
 
 # RNG system
 
@@ -25,12 +25,22 @@ and d <- (53d+1) mod mD) and adds weight 0.5^(k+1) to the slot's total when the 
 `acc = 362436/2^24`, `lag = 7654321/2^24`, `wrap = (2^24-3)/2^24`, cursors `index0 = 96`,
 `index1 = 32`, and marks the block initialized.
 
+## Menu-startup reseed of slot 6
+
+At the end of `InitGameMenuSubsystems` (game_menu_init), [seedRngFromStartupCalendar](../src/game/game_menu_init.c "[[seedRngFromStartupCalendar]]") reads
+the console startup clock with `KERNEL_ReadStartupCalendar` and re-seeds RNG slot 6 from four
+16-bit date/time halfwords: two are scaled (×43200, ×3600, ×60 — day/minute-style time units)
+and combined with XORs and the other halfwords shifted left 8 into the two integer seeds passed
+to [seedRngSlot](../src/auto/text_80129C24_.c "[[seedRngSlot]]"). Menu randomness therefore varies with the system clock. The function then
+draws `randomInt(6, 10)` and probes size-texture names from a table (the `resourceExists`
+checks after the first are stubs whose result is unused).
+
 ## Drawing
 
 [nextRngFloat](../src/auto/text_80129C24_.c "[[nextRngFloat]]") is the subtract-with-borrow step: delta = table[index0] - table[index1],
 wrapped into [0,1) if negative; both cursors decrement and wrap back to 96; then
-`acc -= lag` (wrapped with `wrap` if negative); the result is `delta - acc` wrapped into
-[0,1). The two cursors start 64 apart (96 and 32) with table size 97, so this is a classic
+`acc -= lag` (wrapped with `wrap` if negative); the result is `delta - acc` wrapped into [0,1).
+The two cursors start 64 apart (96 and 32) with table size 97, so this is a classic
 subtract-with-borrow generator over floats.
 
 Convenience wrappers over slot `slot`:
