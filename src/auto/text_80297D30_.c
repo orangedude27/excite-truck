@@ -38,7 +38,13 @@ extern void fn_8000D838(void *record);
     touching the pointer. All target_function tools still fail this session
     with 'bad arguments: missing target_function' (claim/readable/compile/
     release/get_assembly/get_function), so nothing was measured or changed
-    beyond these notes. */
+    beyond these notes.
+    Session re-confirm (next session): same argument-stripping bug on every
+    target_function tool; file_status re-checked — unit still 0/1, .ctors
+    0x802ED508-0x802ED50C still "> _ctor_fn_80297D30_0" (only ours), read_data
+    still refuses raw address 0x802ED508 ("no data symbol"). Nothing compiled
+    or changed. Next step unchanged: compile_and_diff baseline, then the
+    original .ctors section view around 0x802ED508 before touching the pointer. */
 void initPiQuarterDefault55F7A0(void) {
     registerStaticDtorRecord(&sStaticDtorRecord55F798);
     s_piQuarter = sPiQuarterConst;
