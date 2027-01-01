@@ -366,7 +366,7 @@ extern s32 parseObjectPropertyInt();
 }
 
 #pragma scheduling on
-void fn_802B5EE8(void)
+void advanceDebugViewMode(void)
 {
   register s32 v = gDebugViewMode + 1;
   gDebugTextureRefreshTimer = kInvalidRefSeconds;
