@@ -1452,7 +1452,7 @@ extern "C" u8 packCurrentDateAndTime(void *dateOut, void *timeOut, s32 unused);
 extern "C" s32 VFiPFENT_ITER_seek(void *iter, s32 grow);
 
 
-__declspec(section ".sdata") extern const char lbl_805591F0[], lbl_805591F4[];
+__declspec(section ".sdata") extern const char sPathParentDir[], lbl_805591F4[];
 #pragma push
 #pragma use_lmw_stmw off
 

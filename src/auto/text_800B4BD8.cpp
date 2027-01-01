@@ -4641,7 +4641,7 @@ extern "C" s32 VFiPFENT_ITER_seek(void *iter, s32 grow) {
     return 0;
 }
 
-__declspec(section ".sdata") extern const char lbl_805591F0[], lbl_805591F4[];
+__declspec(section ".sdata") extern const char sPathParentDir[], lbl_805591F4[];
 #pragma push
 #pragma use_lmw_stmw off
 extern "C" s32 fn_800AB528(void *arg0, void *arg1, s32 arg2, u8 arg3, u8 arg4, s32 *arg5) {
@@ -4658,7 +4658,7 @@ extern "C" s32 fn_800AB528(void *arg0, void *arg1, s32 arg2, u8 arg3, u8 arg4, s
     extern s32 vfPathMatchFileNameWithPattern(s32, s32 *, s32);
     extern s32 fn_800B5070(s32, s32 *);
     extern s32 fn_800B5324(void *, u8 *, u32, u32, u32, u32 *, s32);
-    extern const char lbl_805591F0[];
+    extern const char sPathParentDir[];
     extern const char lbl_805591F4[];
     u8 nameBuf[16];
     s32 sp14;
@@ -4678,7 +4678,7 @@ extern "C" s32 fn_800AB528(void *arg0, void *arg1, s32 arg2, u8 arg3, u8 arg4, s
     var_r27 = arg3;
     var_r28 = (u8)arg4;
     var_r23 = 0;
-    if ((VFiPFSTR_StrCmp((void *)arg2, (s32)lbl_805591F0) == 0) && (((u8 *)arg1)[0x21C] & 0x10) && (*(u32 *)((u8 *)arg1 + 0x234) == 1)) {
+    if ((VFiPFSTR_StrCmp((void *)arg2, (s32)sPathParentDir) == 0) && (((u8 *)arg1)[0x21C] & 0x10) && (*(u32 *)((u8 *)arg1 + 0x234) == 1)) {
         return 2;
     }
     if (VFiPFSTR_StrCmp((void *)arg2, (s32)lbl_805591F4) == 0) {
