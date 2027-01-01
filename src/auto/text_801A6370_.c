@@ -1,6 +1,24 @@
 // Camera-move / spline evaluation unit (auto text at 0x801A6370).
 // === CURRENT STATE (latest session; supersede all dated notes below) ===
 // 2026-07 session: stripping bug STILL live (get_candidate/get_function/
+// get_assembly/release_function all "bad arguments: missing target_function";
+// release_function with claim token also fails). ticksToSeconds lease (token
+// e15be58b..., rev bcf5962e27109ce6244d, best 482) still blocks claim_readable
+// and cannot be released — let it expire and poll claim_readable. Readability
+// polish done via guarded edit_file path (each edit re-judged "still matches"):
+// drawTipsOverlay params overlayAlpha/slideT + comment (text_8001FD7C_.c),
+// startupGameSession param sessionConfig + comment (text_8000AC98_.c),
+// handleSettingCommand param slot (text_8000AC98_.c), registerVehicleFromNode
+// param node + comment (text_80016354_.c), fillEveRecord params record/eventId/
+// srcNode/panicStr + comment (text_800126CC_.c), initEveValueFields params
+// rootHandle/panicContext + comment (text_800126CC_.c), findRaceEventIndex and
+// fn_8000D838 prototype arg renames. Remaining argN candidate if more polish is
+// wanted: drawScreenSpaceQuads (text_8000DFA8_.c:1678, block comment already
+// explains arg0=colour id, arg1=quad count, arg2=layer, farg0-7/sp8/spC roles).
+// For ticksToSeconds (if ever re-claimed): run get_assembly(focus=mismatch) on
+// rev bcf5962e27109ce6244d BEFORE any body edit; do not retry unchanged
+// local-repair families. Docs pages for Eve value-file loading already exist.
+// 2026-07 session: stripping bug STILL live (get_candidate/get_function/
 // release_function all "missing target_function"); ticksToSeconds lease (token
 // e15be58b..., rev bcf5962e27109ce6244d) still blocks claim_readable — let it
 // expire and poll claim_readable. Docs/mod queues EMPTY. Readability work done
