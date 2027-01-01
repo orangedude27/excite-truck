@@ -461,18 +461,18 @@ void updateProxPairPredictions(Proxer *proxer) {
                 hitLimit = limitScale * leagueRadius;
                 if (valuesShareSign(((ProxRow *)rowA)->velocity, ((ProxRow *)rowB)->velocity)) {
                     sign = ((ProxRow *)rowA)->velocity > zero ? sProxOne : sNegativeOne;
-                    if (sign * F(__repair_phase_pair, 0x20) > zero) {
-                        B(__repair_phase_pair, 0x10) = 0;
-                        if (sign * F(__repair_phase_pair, 0x28) < velocityFloor) {
-                            hitTime = -((sign * F(__repair_phase_pair, 0x20) - leagueRadius) / (sign * F(__repair_phase_pair, 0x28)));
-                            if (hitTime < maxTime || sign * F(__repair_phase_pair, 0x20) <= hitLimit) {
-                                B(__repair_phase_pair, 8) = 1;
-                                F(__repair_phase_pair, 4) = hitTime;
-                            } else B(__repair_phase_pair, 8) = 0;
-                        } else if (sign * F(__repair_phase_pair, 0x20) <= hitLimit) {
-                            F(__repair_phase_pair, 4) = maxTime;
-                            B(__repair_phase_pair, 8) = 1;
-                        } else B(__repair_phase_pair, 8) = 0;
+                    if (sign * ((ProxPair *)__repair_phase_pair)->dz > zero) {
+                        ((ProxPair *)__repair_phase_pair)->hitB = 0;
+                        if (sign * ((ProxPair *)__repair_phase_pair)->dVelocity < velocityFloor) {
+                            hitTime = -((sign * ((ProxPair *)__repair_phase_pair)->dz - leagueRadius) / (sign * ((ProxPair *)__repair_phase_pair)->dVelocity));
+                            if (hitTime < maxTime || sign * ((ProxPair *)__repair_phase_pair)->dz <= hitLimit) {
+                                ((ProxPair *)__repair_phase_pair)->hitA = 1;
+                                ((ProxPair *)__repair_phase_pair)->time = hitTime;
+                            } else ((ProxPair *)__repair_phase_pair)->hitA = 0;
+                        } else if (sign * ((ProxPair *)__repair_phase_pair)->dz <= hitLimit) {
+                            ((ProxPair *)__repair_phase_pair)->time = maxTime;
+                            ((ProxPair *)__repair_phase_pair)->hitA = 1;
+                        } else ((ProxPair *)__repair_phase_pair)->hitA = 0;
                     } else {
                         B(__repair_phase_pair, 8) = 0;
                         velocity = F(__repair_phase_pair, 0x28);
