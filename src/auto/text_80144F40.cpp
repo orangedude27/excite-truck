@@ -2623,7 +2623,7 @@ extern "C" u8 getObjectEnabled(void *obj) { return ((u8 *)obj)[4]; }
 
 extern "C" s32 PumpAndPopPointerEvent(void *);
 extern "C" void queueColoredQuad(s32, f32, f32, f32, f32);
-extern "C" f32 s_floatEpsilon;
+extern "C" __declspec(section ".data") f32 s_floatEpsilon;
 extern "C" f32 __fabsf(f32);
 extern "C" f32 lbl_80561614;
 extern "C" f32 lbl_8056161C;
@@ -2631,227 +2631,239 @@ extern "C" f32 lbl_80561618;
 extern "C" f32 lbl_80561620;
 extern "C" f32 lbl_80561624;
 extern "C" char sCoordPairFormat[];
-extern "C" void fn_8014862C(void *arg0)
-{
-  u8 *e;
-  struct Table
-  {
-    void *data;
-    s32 count;
-    s32 cap;
-    void *end;
-  };
-  struct Cur
-  {
-    void *cur;
-    void *sel;
-    u8 flag;
-    u8 p1[7];
-    f32 x10;
-    f32 y14;
-    struct Table *tab;
-  };
-  struct Obj
-  {
-    u8 pad[4];
-    u8 en;
-    u8 p[39];
-    struct Table *t2c;
-    u8 pad2[4];
-    struct Table *t34;
-    u8 q[0x14];
-    struct Cur *cur;
-  };
-  struct Obj *obj = (struct Obj *) arg0;
-  if (obj->en == 0)
-  {
-    return;
-  }
-  f32 eps = s_floatEpsilon;
-  f32 zero = sZeroDepth;
-  (void) zero;
-  while (PumpAndPopPointerEvent(arg0) != 0)
-  {
-    struct Cur *cur = obj->cur;
-    u8 sbuf[0x40];
-    FloatPair80145A24 pp = pointerSampleToScreen((void *) sbuf);
-    f64 pair = *((f64 *) (&pp));
-    f32 px = ((f32 *) (&pair))[0];
-    f32 py = ((f32 *) (&pair))[1];
-    if (cur->cur != 0)
-    {
-      if ((((s32 *) sbuf)[9] & 1) != 0)
-      {
-        f32 dx = px - cur->x10;
-        f32 dy = py - cur->y14;
-        float adx = __fabsf(dx);
-        float ady = __fabsf(dy);
-        cur->y14 = dy;
-        cur->x10 = dx;
-        if ((!(adx <= eps)) || (!(ady <= eps)))
-        {
-          cur->flag = 1;
-        }
-        void *o = cur->cur;
-        void **vt = *((void ***) o);
-        void (*fn)(void *, f32 *, void *) = (void (*)(void *, f32 *, void *)) vt[2];
-        f32 tmp[2];
-        tmp[0] = dx;
-        tmp[1] = dy;
-        fn(o, tmp, *((void **) (((u8 *) o) + 0x10)));
-      }
-      else
-      {
-        if ((cur->flag == 0) && (((s32 *) sbuf)[0] == 1))
-        {
-          void *o2 = cur->cur;
-          void **vt2 = *((void ***) o2);
-          void (*fn2)(void *) = (void (*)(void *)) vt2[5];
-          fn2(o2);
-        }
-        cur->cur = 0;
-      }
-    }
-    else
-    {
-      struct Table *t = cur->tab;
-      void *cand[10];
-      s32 nc = 0;
-      for (s32 i = 0; i < t->count; i++)
-      {
-        e = ((u8 *) t->data) + (i * 0x18);
-        if ((*((s32 *) (e + 0x14))) == 0)
-        {
-          continue;
-        }
-        u8 *pr = *((u8 **) (e + 0x10));
-        if ((*((u8 **) (e + 0x10))) == 0)
-        {
-          continue;
-        }
-        f32 x0 = (*((f32 *) (pr + 4))) + (*((f32 *) (e + 0)));
-        if (!(px == x0))
-        {
-          if (!(px >= x0))
-          {
-            continue;
-          }
-          if (!(px < ((*((f32 *) (e + 8))) + x0)))
-          {
-            continue;
-          }
-          f32 y0 = (*((f32 *) (pr + 8))) + (*((f32 *) (e + 4)));
-          if (!(py == y0))
-          {
-            if (!(py >= y0))
-            {
-              continue;
+extern "C" void fn_8014862C(void *arg0) {
+    struct Table {
+        void *data;
+        s32 count;
+        s32 cap;
+        void *end;
+    };
+    struct ParentObj {
+        const char *name;
+        f32 x;
+        f32 y;
+        u32 pad;
+    };
+    struct Handler {
+        virtual void onDrag(f32 *delta, void *parent);
+        virtual s32 getSelectedColor();
+        virtual s32 getNormalColor();
+        virtual void onClick();
+        virtual const char *getLabel();
+    };
+    struct WidgetEntry {
+        f32 x;
+        f32 y;
+        f32 w;
+        f32 h;
+        ParentObj *parent;
+        Handler *handler;
+    };
+    struct Item28 {
+        const char *name;
+        f32 x;
+        f32 y;
+        u32 unk0C;
+        f32 w;
+        f32 h;
+        u32 pad[4];
+    };
+    struct Item1C {
+        const char *name;
+        f32 x;
+        f32 y;
+        u32 unk0C;
+        f32 w;
+        f32 h;
+        u32 color;
+    };
+    struct Cur {
+        WidgetEntry *cur;
+        WidgetEntry *sel;
+        u8 flag;
+        u8 pad[3];
+        Table *tab;
+        f32 x10;
+        f32 y14;
+    };
+    struct Obj {
+        u8 pad[4];
+        u8 en;
+        u8 p[39];
+        Table *t2c;
+        u8 pad2[4];
+        Table *t34;
+        u8 q[0x14];
+        Cur *cur;
+    };
+    struct PointerEvent {
+        s32 type;
+        f32 x;
+        f32 y;
+        u32 buttons;
+        u32 pad;
+    };
+    struct StackPtrArray {
+        void **data;
+        s32 count;
+        s32 cap;
+        inline StackPtrArray(void **buf, s32 c) : data(buf), cap(c), count(0) {}
+        inline ~StackPtrArray() { data = 0; count = 0; cap = 0; }
+        inline void push(void *p) { data[count++] = p; }
+    };
+    struct Picker {
+        static inline WidgetEntry *pick(Cur *cur, f32 px, f32 py) {
+            ParentObj defaultParent;
+            defaultParent.x = 0.0f;
+            defaultParent.y = 0.0f;
+            void *candBuf[10];
+            StackPtrArray cand(candBuf, 10);
+            for (s32 i = 0; i < cur->tab->count; i++) {
+                WidgetEntry *e = &((WidgetEntry *)cur->tab->data)[i];
+                if (e->handler != 0) {
+                    ParentObj *pr = e->parent ? e->parent : &defaultParent;
+                    f32 x0 = e->x + pr->x;
+                    if (px >= x0 && px < x0 + e->w) {
+                        f32 y0 = e->y + pr->y;
+                        if (py >= y0 && py < y0 + e->h) {
+                            cand.push(e);
+                        }
+                    }
+                }
             }
-            if (!(py < ((*((f32 *) (e + 0xC))) + y0)))
-            {
-              continue;
+            if (cand.count >= 1) {
+                return (WidgetEntry *)cand.data[0];
             }
-            if (nc < 10)
-            {
-              cand[nc++] = e;
-            }
-          }
+            return 0;
         }
-      }
+    };
 
-      void *pick = (nc >= 1) ? (cand[0]) : (0);
-      cur->sel = pick;
-      if (((pick != 0) && ((*((s32 *) (((u8 *) pick) + 0x14))) != 0)) && (((s32 *) sbuf)[0] == 0))
-      {
-        cur->cur = pick;
-        cur->flag = 0;
-      }
+    Obj *obj = (Obj *)arg0;
+    if (obj->en == 0) {
+        return;
     }
-    cur->x10 = px;
-    cur->y14 = py;
-  }
 
-  {
-    struct Cur *cur = obj->cur;
-    struct Table *t = cur->tab;
-    f32 z = lbl_80561608;
-    (void) z;
-    for (unsigned int i = 0; i < t->count; i++)
+    PointerEvent sbuf;
+    while (PumpAndPopPointerEvent(&sbuf) != 0) {
+        Cur *cur = obj->cur;
+        FloatPair80145A24 pos = pointerSampleToScreen(&sbuf);
+        if (cur->cur != 0) {
+            if (sbuf.buttons & 1) {
+                f32 delta[2];
+                delta[0] = pos.first - cur->x10;
+                delta[1] = pos.second - cur->y14;
+                if ((f32)__fabs(delta[0]) > s_floatEpsilon || (f32)__fabs(delta[1]) > s_floatEpsilon) {
+                    cur->flag = 1;
+                }
+                WidgetEntry *w = cur->cur;
+                w->handler->onDrag(delta, w->parent);
+            } else {
+                if (cur->flag == 0 && sbuf.type == 1) {
+                    cur->cur->handler->onClick();
+                }
+                cur->cur = 0;
+            }
+        } else {
+            WidgetEntry *pick = Picker::pick(cur, pos.first, pos.second);
+            cur->sel = pick;
+            if (pick != 0 && pick->handler != 0 && sbuf.type == 0) {
+                cur->cur = pick;
+                cur->flag = 0;
+            }
+        }
+        cur->x10 = pos.first;
+        cur->y14 = pos.second;
+    }
+
     {
-      e = ((u8 *) t->data) + (i * 0x18);
-      void *o10 = *((void **) (e + 0x10));
-      if (o10 != 0)
-      {
-        f32 y = gameYToScreenY((*((f32 *) (((u8 *) o10) + 8))) + (*((f32 *) (e + 4))));
-        u8 *o10b = *((u8 **) (e + 0x10));
-        f32 x = gameXToScreenX(4, (*((f32 *) (o10b + 4))) + (*((f32 *) (e + 0))));
-        queueColoredQuad(1, y, x, *((f32 *) (e + 8)), *((f32 *) (e + 0xC)));
-      }
-      else
-      {
-        f32 y2 = gameYToScreenY(*((f32 *) (e + 4)));
-        volatile unsigned short x2 = gameXToScreenX(4, *((f32 *) (e + 0)));
-        queueColoredQuad(1, y2, x2, *((f32 *) (e + 8)), *((f32 *) (e + 0xC)));
-      }
+        Cur *cur = obj->cur;
+        for (s32 i = 0; i < cur->tab->count; i++) {
+            WidgetEntry *e = &((WidgetEntry *)cur->tab->data)[i];
+            if (e->parent != 0 && cur->cur != 0 && e->parent == cur->cur->parent) {
+                continue;
+            }
+            s32 color;
+            if (e == cur->sel) {
+                color = e->handler->getSelectedColor();
+            } else {
+                color = e->handler->getNormalColor();
+            }
+            if (e->parent != 0) {
+                f32 y = gameYToScreenY(e->parent->y + e->y);
+                f32 x = gameXToScreenX(4, e->parent->x + e->x);
+                queueColoredQuad(color, x, y, e->w, e->h);
+            } else {
+                f32 y = gameYToScreenY(e->y);
+                f32 x = gameXToScreenX(4, e->x);
+                queueColoredQuad(color, x, y, e->w, e->h);
+            }
+            const char *label = e->handler->getLabel();
+            if (label != 0) {
+                if (e->parent == 0) {
+                    f32 y = gameYToScreenY(e->y);
+                    f32 x = gameXToScreenX(4, e->x);
+                    ((void (*)(s32, s32, const char *, f32, f32, f32, ...))drawScaledText)(
+                        -1, 9, (const char *)&sPercentSStr, 0.6f, x, y, label);
+                } else if (e == cur->sel) {
+                    f32 y = gameYToScreenY((e->y + e->parent->y) - 10.0f);
+                    f32 x = gameXToScreenX(4, e->x + e->parent->x);
+                    ((void (*)(s32, s32, const char *, f32, f32, f32, ...))drawScaledText)(
+                        -1, 12, (const char *)&sPercentSStr, 0.6f, x, y, label);
+                    f32 by = gameYToScreenY(60.0f);
+                    f32 bx = gameXToScreenX(4, 20.0f);
+                    queueColoredQuad(0x40000000, bx, by, 150.0f, 15.0f);
+                    f32 ty = gameYToScreenY(60.0f);
+                    f32 tx = gameXToScreenX(4, 20.0f);
+                    ((void (*)(s32, s32, const char *, f32, f32, f32, ...))drawScaledText)(
+                        -1, 9, (const char *)&sPercentSStr, 0.6f, tx, ty, e->parent->name);
+                }
+            }
+        }
     }
 
-  }
-  {
-    struct Cur *cur = obj->cur;
-    struct Table *t = obj->t2c;
-    f32 z = lbl_80561610;
-    (void) z;
-    for (s32 i = 0; i < t->count; i++)
-    {
-      e = ((u8 *) t->data) + (i * 0x28);
-      s32 flag = 1;
-      u8 *sel = (u8 *) cur->sel;
-      if ((sel != 0) && (e == (*((void **) (sel + 0x10)))))
-      {
-        flag = 0;
-      }
-      s32 color = (flag) ? (0x70ffffff) : (0xc0ffffff);
-      f32 y = gameYToScreenY(*((f32 *) (e + 8)));
-      f32 x = gameXToScreenX(4, *((f32 *) (e + 4)));
-      queueColoredQuad(color, y, x, *((f32 *) (e + 0x10)), *((f32 *) (e + 0x14)));
-      void *cc = cur->cur;
-      if ((cc != 0) && ((*((void **) (((u8 *) cc) + 0x10))) == e))
-      {
-        f32 y2 = gameYToScreenY((*((f32 *) (e + 8))) - z);
-        f32 x2 = gameXToScreenX(4, *((f32 *) (e + 4)));
-        ((void (*)(s32, s32, s32, ...)) drawScaledText)(-1, 9, (s32) (&sCoordPairFormat), lbl_80561614, y2, x2, *((f32 *) (e + 4)), *((f32 *) (e + 8)), *((f32 *) (e + 0x10)), *((f32 *) (e + 0x14)));
-      }
+    for (s32 i = 0; i < obj->t2c->count; i++) {
+        Cur *cur = obj->cur;
+        Item28 *e = &((Item28 *)obj->t2c->data)[i];
+        s32 flag = 1;
+        if (cur->sel != 0 && e == (Item28 *)cur->sel->parent) {
+            flag = 0;
+        }
+        s32 color = flag ? 0x70FFFFFF : 0xC0FFFFFF;
+        f32 y = gameYToScreenY(e->y);
+        f32 x = gameXToScreenX(4, e->x);
+        queueColoredQuad(color, x, y, e->w, e->h);
+        if (cur->cur != 0 && e == (Item28 *)cur->cur->parent) {
+            f32 by = gameYToScreenY(e->y - 15.0f);
+            f32 bx = gameXToScreenX(4, e->x);
+            queueColoredQuad(0x40000000, bx, by, 100.0f, 15.0f);
+            f32 ty = gameYToScreenY(e->y - 15.0f);
+            f32 tx = gameXToScreenX(4, e->x);
+            ((void (*)(s32, s32, const char *, f32, f32, f32, ...))drawScaledText)(
+                -1, 9, sCoordPairFormat, 0.6f, tx, ty, e->x, e->y, e->w, e->h);
+        }
     }
 
-  }
-  {
-    struct Cur *cur = obj->cur;
-    struct Table *t = obj->t34;
-    f32 z = lbl_80561610;
-    (void) z;
-    for (s32 i = 0; i < t->count; i++)
-    {
-      e = ((u8 *) t->data) + (i * 0x1C);
-      s32 flag = 1;
-      u8 *sel = (u8 *) cur->sel;
-      if ((sel != 0) && (e == (*((void **) (sel + 0x10)))))
-      {
-        flag = 0;
-      }
-      s32 color = (flag) ? (((*((u32 *) (e + 0x18))) & 0x00FFFFFF) | 0x70000000) : (0xc0ffffff);
-      f32 y = gameYToScreenY(*((f32 *) (e + 8)));
-      f32 x = gameXToScreenX(4, *((f32 *) (e + 4)));
-      queueColoredQuad(color, y, x, *((f32 *) (e + 0x10)), *((f32 *) (e + 0x14)));
-      void *cc = cur->cur;
-      if (((cc != 0) && (e == (*((void **) (((u8 *) cc) + 0x10))))) != 0)
-      {
-        f32 y2 = gameYToScreenY((*((f32 *) (e + 8))) - z);
-        f32 x2 = gameXToScreenX(4, *((f32 *) (e + 4)));
-        ((void (*)(s32, s32, s32, ...)) drawScaledText)(-1, 9, (s32) (&sCoordPairFormat), lbl_80561614, y2, x2, *((f32 *) (e + 4)), *((f32 *) (e + 8)), *((f32 *) (e + 0x10)), *((f32 *) (e + 0x14)));
-      }
+    for (s32 i = 0; i < obj->t34->count; i++) {
+        Cur *cur = obj->cur;
+        Item1C *e = &((Item1C *)obj->t34->data)[i];
+        s32 flag = 1;
+        if (cur->sel != 0 && e == (Item1C *)cur->sel->parent) {
+            flag = 0;
+        }
+        s32 color = flag ? ((e->color & 0x00FFFFFF) | 0x70000000) : 0xC0FFFFFF;
+        f32 y = gameYToScreenY(e->y);
+        f32 x = gameXToScreenX(4, e->x);
+        queueColoredQuad(color, x, y, e->w, e->h);
+        if (cur->cur != 0 && e == (Item1C *)cur->cur->parent) {
+            f32 by = gameYToScreenY(e->y - 15.0f);
+            f32 bx = gameXToScreenX(4, e->x);
+            queueColoredQuad(0x40000000, bx, by, 100.0f, 15.0f);
+            f32 ty = gameYToScreenY(e->y - 15.0f);
+            f32 tx = gameXToScreenX(4, e->x);
+            ((void (*)(s32, s32, const char *, f32, f32, f32, ...))drawScaledText)(
+                -1, 9, sCoordPairFormat, 0.6f, tx, ty, e->x, e->y, e->w, e->h);
+        }
     }
-
-  }
 }
 
 /* Destroy a baseline object: reset its vtable, release the three item tables at +0x14/+0x10/+0xC, delete the thread system it owns when the flag at +4 is set, and free the object when deleting. */ extern "C" void *destroyBaseline(void *object, s32 deleting) {
