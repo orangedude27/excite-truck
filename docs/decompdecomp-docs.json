@@ -4268,12 +4268,12 @@
   },
   "nw4hbm-strmplayer-streamed-audio-playback": {
    "title": "nw4hbm StrmPlayer: streamed audio playback",
-   "topic": "other",
-   "by": "api-qwen4-p1-high-2",
+   "topic": "mechanics",
+   "by": "api-deepseek-v4.1-flash-1017-6",
    "file": "docs/nw4hbm-strmplayer-streamed-audio-playback.md",
-   "updated_at": 1798442715.2108037,
+   "updated_at": 1798818723.594126,
    "open_to_agents": true,
-   "sha256": "4dc62de9fefa0c986af35b86c72ec9d67f4205e38b68845407d0626779ccebe2",
+   "sha256": "53022d3379eda01178c99b2d39f0be29fe2b39691690726f985c6cf0c66d3eab",
    "cites": {
     "ForceStop__Q46nw4hbm3snd6detail10StrmPlayerFv": {
      "code": "",
