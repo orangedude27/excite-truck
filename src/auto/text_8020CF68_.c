@@ -280,7 +280,6 @@ void initVolumeOptionsMenu(void) {
 
 #pragma push
 #pragma cplusplus on
-#pragma use_lmw_stmw off
 extern "C" void fn_8020D2D4(void)
 {
   char buf130[0x30];
