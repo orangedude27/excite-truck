@@ -59,7 +59,9 @@ typedef struct AIVehicle {
     unsigned char pad002C[0x0028];
     float dir[3];          /* +0x0054 */
     float pos[3];          /* +0x0060 */
-    unsigned char pad006C[0x0068];
+    unsigned char pad006C[0x001C]; /* +0x006C */
+    float pushAxis[3];          /* +0x0088 axis a stuck truck gets pushed along */
+    unsigned char pad0094[0x0040]; /* +0x0094 force point and padding */
     float massScaleD4;     /* +0x00D4 */
     unsigned char pad00D8[0x0040];
     float vel[3];          /* +0x0118 */
