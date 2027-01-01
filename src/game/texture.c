@@ -1180,11 +1180,16 @@ DECL_SECTION(".sdata") extern char gTextureManager[];
 #pragma push
 #pragma scheduling invalid_target
 DECL_SECTION(".data") extern char sQuickUnloadName;
-void releaseTextureSlotResource(int arg0)
+/* Free the resource backing one texture slot and clear its state field (the
+ * manager's 0x14-byte slot record at +0x40): state 2 frees the slot's GPU texture
+ * record and returns its pool block, coalescing neighbours and notifying the slot
+ * with the "quick-unload" callback; state 1 cancels a pending async request, closes
+ * the resource handle, frees the request node and returns its pool block likewise. */
+void releaseTextureSlotResource(int slotIndex)
 {
-  char *temp_r31;
-  char *temp_r29;
-  char *temp_r30;
+  char *slotRecord;
+  char *textureManager;
+  char *entry;
   char *node;
   char **scanLink;
   char *pool;
@@ -1194,17 +1199,17 @@ void releaseTextureSlotResource(int arg0)
   int merged;
   int pageSize;
   char *other;
-  temp_r29 = *((char **) gTextureManager);
-  temp_r31 = temp_r29 + (arg0 * 0x14);
-  merged = *((int *) (temp_r31 + 0x40));
+  textureManager = *((char **) gTextureManager);
+  slotRecord = textureManager + (slotIndex * 0x14);
+  merged = *((int *) (slotRecord + 0x40));
   if (merged == 2)
   {
-    temp_r30 = ((char *) gTextureSlotTable) + (arg0 * 0x4C);
-    ((void (*)(int)) freeTextureRecord)(*((int *) (temp_r30 + 0x40)));
-    *((int *) (temp_r30 + 0x40)) = 0;
-    pool = *((char **) ((*((char **) (temp_r29 + 0x38))) + 4));
+    entry = ((char *) gTextureSlotTable) + (slotIndex * 0x4C);
+    ((void (*)(int)) freeTextureRecord)(*((int *) (entry + 0x40)));
+    *((int *) (entry + 0x40)) = 0;
+    pool = *((char **) ((*((char **) (textureManager + 0x38))) + 4));
     link = (char **) (pool + 0xC);
-    node = (char *) ((*((int *) (temp_r30 + 0x44))) - ((*((int *) (pool + 4))) + 1));
+    node = (char *) ((*((int *) (entry + 0x44))) - ((*((int *) (pool + 4))) + 1));
     while ((other = *link) != 0)
     {
       if (other == node)
@@ -1249,38 +1254,38 @@ void releaseTextureSlotResource(int arg0)
 
     }
     while (merged != 0);
-    *((int *) (temp_r30 + 0x44)) = 0;
-    ((void (*)(void *, void *)) textureNoopCallback)(temp_r30 + 4, &sQuickUnloadName);
+    *((int *) (entry + 0x44)) = 0;
+    ((void (*)(void *, void *)) textureNoopCallback)(entry + 4, &sQuickUnloadName);
   }
   else
     if (merged == 1)
   {
-    temp_r30 = *((char **) temp_r29);
-    while (temp_r30 != 0)
+    entry = *((char **) textureManager);
+    while (entry != 0)
     {
-      if ((*((int *) (temp_r30 + 4))) == arg0)
+      if ((*((int *) (entry + 4))) == slotIndex)
       {
-        other = *((char **) (temp_r29 + 0xC));
+        other = *((char **) (textureManager + 0xC));
         while (other != 0)
         {
-          if ((*((char **) (other + 0xC))) == temp_r30)
+          if ((*((char **) (other + 0xC))) == entry)
           {
             *((char **) (other + 0xC)) = 0;
           }
           other = *((char **) (other + 0x10));
         }
 
-        if ((*((int *) (temp_r30 + 0x10))) == (-1))
+        if ((*((int *) (entry + 0x10))) == (-1))
         {
-          cancelAsyncRequestStream(*((int *) temp_r30));
+          cancelAsyncRequestStream(*((int *) entry));
         }
-        loadPoolReleaseObject(*((int *) temp_r30));
-        *((int *) temp_r30) = 0;
-        drTexRecordFreeThunk(*((void **) (temp_r30 + 0xC)));
-        *((int *) (temp_r30 + 0xC)) = 0;
-        pool = *((char **) ((*((char **) (temp_r29 + 0x38))) + 4));
+        loadPoolReleaseObject(*((int *) entry));
+        *((int *) entry) = 0;
+        drTexRecordFreeThunk(*((void **) (entry + 0xC)));
+        *((int *) (entry + 0xC)) = 0;
+        pool = *((char **) ((*((char **) (textureManager + 0x38))) + 4));
         link = (char **) (pool + 0xC);
-        node = (char *) ((*((int *) (temp_r30 + 8))) - ((*((int *) (pool + 4))) + 1));
+        node = (char *) ((*((int *) (entry + 8))) - ((*((int *) (pool + 4))) + 1));
         while (other = *link)
         {
           if (other == node)
@@ -1325,15 +1330,15 @@ void releaseTextureSlotResource(int arg0)
 
         }
         while (merged != 0);
-        *((int *) (temp_r30 + 8)) = 0;
-        TexRequestMoveToFront((int **) (temp_r29 + 4), (int) temp_r29, (int *) temp_r30);
+        *((int *) (entry + 8)) = 0;
+        TexRequestMoveToFront((int **) (textureManager + 4), (int) textureManager, (int *) entry);
         break;
       }
-      temp_r30 = *((char **) (temp_r30 + 0x14));
+      entry = *((char **) (entry + 0x14));
     }
 
   }
-  *((int *) ((temp_r29 + (arg0 * 0x14)) + 0x40)) = 0;
+  *((int *) ((textureManager + (slotIndex * 0x14)) + 0x40)) = 0;
 }
 #pragma pop
  void TexRequestUnlink();
