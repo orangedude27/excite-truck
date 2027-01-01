@@ -1,5 +1,16 @@
 // Camera-move / spline evaluation unit (auto text at 0x801A6370).
 // === CURRENT STATE (latest session; supersede all dated notes below) ===
+// 2026-07 session D: ticksToSeconds lease EXPIRED on its own; claim_readable then served
+// updateJumpComboTracker (0x8015AE18, src/auto/text_80157278.cpp:2599, token
+// a13a088be5b2026a39d16b7f). Its saved C is ALREADY fully readable (name, block comment,
+// BonusTrackerObj-typed struct, named locals; only the shared virtuals v23/v32/v34/v37/v39
+// stay generic - they are used by 5+ classes at ~40 sites, not renameable in one guarded
+// edit). Stripping bug STILL live (polish_function probed: "missing target_function"), so
+// the readable flag cannot flip; no source edits made. Docs/mod queues EMPTY. Next agent:
+// poll claim_readable; if updateJumpComboTracker comes back, it needs no edits - the flag
+// only flips via make_readable/polish_function once the harness bug is fixed. For
+// ticksToSeconds: run get_assembly(focus=mismatch) on rev bcf5962e27109ce6244d BEFORE any
+// body edit; do not retry unchanged local-repair families.
 // 2026-07 session C: target_function-stripping bug STILL live (probed get_candidate,
 // release_function; claim_readable refuses while a lease is held). The ticksToSeconds
 // lease (token 87860cde6db51808c4b6c9d4, rev bcf5962e27109ce6244d, open/best 482)
