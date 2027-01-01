@@ -428,7 +428,7 @@ extern float sProxHalfScale, sProxOne, sProxTouchScale, sProxDefaultTime, sProxL
  *  - both cars moving the same way: when sign * dz > 0 the time is
  *    -((sign * dz - leagueRadius) / (sign * dVelocity)) and the hitA flag is used, otherwise the
  *    time is -((leagueRadius + sign * dz) / (sign * dVelocity)) and the hitB flag is used, with
- *    sign being the sign of the pair's velocity.  Either way the close-rate is compared against
+ *    sign being the sign of car A's row velocity.  Either way the close-rate is compared against
  *    sProxVelocityFloor first, so a pair that is not actually closing in only gets an immediate
  *    hit (time = maxTime) when it is already within the limit distance;
  *  - moving toward each other (dVelocity and dz of opposite sign): the time is
