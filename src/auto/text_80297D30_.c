@@ -6,7 +6,7 @@ extern float s_piQuarter;
 extern float sPiQuarterConst; /* .sdata2 float pi/4 = 0.785398 */
 extern void fn_8000D838(void *record);
 #define registerStaticDtorRecord fn_8000D838 /* tag the record 0x31 and push it on gStaticDtorListHead */
-#pragma optimization_level 2
+#pragma optimization_level 3
 #pragma scheduling gekko
 /* Startup constructor of this auto unit (entry _ctor_fn_80297D30_0 in .ctors):
    pushes the 4-byte block at sStaticDtorRecord55F798 onto a static registration list
