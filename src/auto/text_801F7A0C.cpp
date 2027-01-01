@@ -421,47 +421,47 @@ extern "C" s32 loadFrameFromRecord(void *frame, void *source, s32 recordKey)
 {
   u8 *dst = (u8 *) frame;
   s32 i;
-  F7B10Obj *obj = (F7B10Obj *) source;
+  AttrObject *obj = (AttrObject *) source;
   if (decodeEncodedRecord(obj, recordKey, dst, 0x30) != 0)
   {
-    u8 t;
-    u8 *p = dst;
+    u8 tmp;
+    u8 *row = dst;
     for (i = 0; i < 2; i++)
     {
-      t = p[0]; p[0] = p[3]; p[3] = t;
-      t = p[1]; p[1] = p[2]; p[2] = t;
-      t = p[4]; p[4] = p[7]; p[7] = t;
-      t = p[5]; p[5] = p[6]; p[6] = t;
-      t = p[8]; p[8] = p[0xB]; p[0xB] = t;
-      t = p[9]; p[9] = p[0xA]; p[0xA] = t;
-      t = p[0xC]; p[0xC] = p[0xF]; p[0xF] = t;
-      t = p[0xD]; p[0xD] = p[0xE]; p[0xE] = t;
-      t = p[0x10]; p[0x10] = p[0x13]; p[0x13] = t;
-      t = p[0x11]; p[0x11] = p[0x12]; p[0x12] = t;
-      t = p[0x14]; p[0x14] = p[0x17]; p[0x17] = t;
-      t = p[0x15]; p[0x15] = p[0x16]; p[0x16] = t;
-      p += 0x18;
+      tmp = row[0]; row[0] = row[3]; row[3] = tmp;
+      tmp = row[1]; row[1] = row[2]; row[2] = tmp;
+      tmp = row[4]; row[4] = row[7]; row[7] = tmp;
+      tmp = row[5]; row[5] = row[6]; row[6] = tmp;
+      tmp = row[8]; row[8] = row[0xB]; row[0xB] = tmp;
+      tmp = row[9]; row[9] = row[0xA]; row[0xA] = tmp;
+      tmp = row[0xC]; row[0xC] = row[0xF]; row[0xF] = tmp;
+      tmp = row[0xD]; row[0xD] = row[0xE]; row[0xE] = tmp;
+      tmp = row[0x10]; row[0x10] = row[0x13]; row[0x13] = tmp;
+      tmp = row[0x11]; row[0x11] = row[0x12]; row[0x12] = tmp;
+      tmp = row[0x14]; row[0x14] = row[0x17]; row[0x17] = tmp;
+      tmp = row[0x15]; row[0x15] = row[0x16]; row[0x16] = tmp;
+      row += 0x18;
     }
   }
   else
   {
-    f32 *o = (f32 *) frame;
-    const F7B10Vec &bx = obj->getVec(gBasisXKey);
-    o[0] = bx.x;
-    o[1] = bx.y;
-    o[2] = bx.z;
-    const F7B10Vec &by = obj->getVec(gBasisYKey);
-    o[3] = by.x;
-    o[4] = by.y;
-    o[5] = by.z;
-    const F7B10Vec &bz = obj->getVec(gBasisZKey);
-    o[6] = bz.x;
-    o[7] = bz.y;
-    o[8] = bz.z;
-    const F7B10Vec &org = obj->getVec(gOriginKey);
-    o[9] = org.x;
-    o[10] = org.y;
-    o[11] = org.z;
+    f32 *out = (f32 *) frame;
+    const AttrVec &bx = obj->getVec(gBasisXKey);
+    out[0] = bx.x;
+    out[1] = bx.y;
+    out[2] = bx.z;
+    const AttrVec &by = obj->getVec(gBasisYKey);
+    out[3] = by.x;
+    out[4] = by.y;
+    out[5] = by.z;
+    const AttrVec &bz = obj->getVec(gBasisZKey);
+    out[6] = bz.x;
+    out[7] = bz.y;
+    out[8] = bz.z;
+    const AttrVec &org = obj->getVec(gOriginKey);
+    out[9] = org.x;
+    out[10] = org.y;
+    out[11] = org.z;
   }
   fixBasisHandedness(frame);
 }
