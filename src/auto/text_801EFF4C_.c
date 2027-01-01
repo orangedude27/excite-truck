@@ -1050,8 +1050,8 @@ extern char sWheelModInvalidStatePanic[];
 #pragma scheduling invalid_target
 /* RealName: WheelMod_StateToModelMask. Convert a wheel's draw state into the mask
    passed to the model manager: strip the 0x10 fast-remap flag, then map states
-   0/1/2 to 0x101/0x102/0x200; an unknown state is reported and yields -1. */
-/* Convert a wheel's draw state into the model manager mask: strip the 0x10 fast-remap flag, then map states 0/1/2 to 0x101/0x102/0x200; an unknown state panics and yields -1. */ int wheelStateToModelMask(int wheelState) {
+       0/1/2 to 0x101/0x102/0x200; an unknown state is reported and yields -1. */
+int wheelStateToModelMask(int wheelState) {
     int modelMask = -1;
     int state = wheelState & ~0x10;
     switch (state) {
