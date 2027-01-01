@@ -125,6 +125,11 @@
 //   left unnamed — their owning state block is unidentified), fn_8019B3C/fn_8019B54
 //   (unknown/archived, unresolvable). Same required user actions: clear lease token
 //   3653fdbd440e086b45a4989c and fix the argument-stripping bug.
+// - Session T: blockage re-verified (get_function still strips target_function;
+//   claim_readable refused 2x, expires_at 1798823625 unchanged; facts_to_write,
+//   pages_to_check, claim_mod all empty; no fn_* names left in any src .c/.cpp/.h).
+//   No source changes to any function body. Same required user actions: clear
+//   lease token 3653fdbd440e086b45a4989c and fix the argument-stripping bug.
 
 extern void constructCarBase(void);
 extern void *constructSplinePoint(void *);
