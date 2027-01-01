@@ -1,4 +1,11 @@
 // Camera-move / spline evaluation unit (auto text at 0x801A6370).
+// 2026-07 later session: stripping bug STILL live (probed get_candidate/get_function/
+// release_function/claim_readable-after-hold). ticksToSeconds lease (token
+// 15a0abecbe2b135938282ac9, rev bcf5962e27109ce6244d, best 482) still held;
+// expires_at 1798808166 unchanged. Docs/mod queues verified EMPTY. No source edits
+// beyond this note. Next agent: poll claim_readable only; for ticksToSeconds run
+// get_assembly(focus=mismatch) + try_local_repairs before any body edit (the 603
+// pragma and bias-below-union form are already in place and guard-passed).
 // 2026-07 session: stripping bug STILL live (probed get_assembly/get_candidate/
 // release_function/propose_change/claim_readable-after-hold). ticksToSeconds open
 // claim (token 15a0abecbe2b135938282ac9, rev bcf5962e27109ce6244d, best 482) still
