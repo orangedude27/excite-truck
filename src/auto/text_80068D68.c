@@ -3825,8 +3825,8 @@ s32 GetNextGkiBuffer(s32 *buf) {
 }
 
 /* Return 1 if the HCI command queue has no buffers pending (its count field is zero), else 0. */
-u8 btuHcifBufferQueueEmpty(void *arg0) {
-    BUFFER_Q *p_q = (BUFFER_Q *)arg0;
+u8 btuHcifBufferQueueEmpty(void *queue) {
+    BUFFER_Q *p_q = (BUFFER_Q *)queue;
     u16 count = p_q->count;
     u32 leadingZeros = __cntlzw(count);
     return leadingZeros >> 5;
