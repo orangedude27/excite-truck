@@ -538,7 +538,7 @@ extern "C" void buildModelEntryPool(void* unused) {
     }
 }
 #pragma cplusplus off
-/* Per-element constructor callback for the model entry pool's constructNewArray: clears a new 0x28-byte Entry28's live flag byte at +0. */
+/* Per-element constructor callback for the model entry pool's constructNewArray: clears a new 0x28-byte ModelEntry's live flag byte at +0. */
 void initModelEntryElement(u8 *entry) {
     *entry = 0;
 }
