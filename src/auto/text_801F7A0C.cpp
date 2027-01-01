@@ -34,13 +34,15 @@ void fn_801A324C(void*, s32, void*, f32, f32);
 struct FAAVec { f32 x; f32 y; f32 z; };
 struct StageM33 { f32 m[3][3]; };
 struct StageV3 { f32 v[3]; };
-struct F7B10Vec { f32 x; f32 y; f32 z; };
-struct F7B10Obj {
+struct AttrVec { f32 x; f32 y; f32 z; };
+struct AttrObject {
     virtual void s8(); virtual void sC(); virtual void s10(); virtual void s14(); virtual void s18();
     virtual void s1C(); virtual void s20(); virtual void s24(); virtual void s28(); virtual void s2C();
     virtual void s30();
-    virtual F7B10Vec getVec(const char *);
+    virtual AttrVec getVec(const char *);
 };
+typedef AttrVec F7B10Vec;
+typedef AttrObject F7B10Obj;
 struct FAANames { char *n[24]; };
 struct FAANames2 { u32 w[24]; };
 struct FAADest { u8 b[0x80]; };
@@ -2831,174 +2833,284 @@ extern "C" void drawObstacleInstance(void *__restrict model, void *matrix) {
     ignoreNotifySink(code, *(s32 *)((u8 *)target + 0x34), *(s32 *)((u8 *)sender + 0x19C), sender);
 }
 
-extern "C" void fn_801FB420(void *arg0, void *arg1) {
+#pragma push
+#pragma processor 750
+extern "C" void fn_801FB420(const void *arg0, const void *arg1) {
     typedef void *(*FnPtr)(void *);
-    u8 *self = (u8 *)arg0;
-    u8 *par = (u8 *)arg1;
-    s32 flags = *(s32 *)(self + 0x190);
-    s32 need = 0, cnt, i, count;
+    typedef void (*RingFireFn)(void *, f32);
+    struct ShadowPt {
+        f32 x, y, z;
+        u32 bit;
+    };
+    class ParVObj {
+    public:
+        virtual void v8();
+        virtual int vC(const char *);
+        virtual void v10();
+        virtual void v14();
+        virtual void v18();
+        virtual void v1C();
+        virtual s32 v20(const char *, s32);
+    };
+    class ShapeVObj {
+    public:
+        virtual void v8(); virtual void vC();
+        virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C();
+        virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C();
+        virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C();
+        virtual void v40(void *);
+    };
+    struct SelfObj {
+        u8 pad00[0x61];
+        char modelPath[0x17];
+        void *shadowModel;     // +0x78
+        f32 shadowFade;        // +0x7C
+        f32 shadowCull;        // +0x80
+        ShadowPt pts[8];       // +0x84
+        s32 numPts;            // +0x104
+        u8 pad108[4];          // +0x108
+        u8 shapeCfg[0x18];     // +0x10C
+        u32 worldMtx[12];      // +0x124
+        void *shapeParam;      // +0x154
+        u8 pad158[4];          // +0x158
+        s32 shapeType;         // +0x15C
+        u32 extraFlags;        // +0x160
+        f32 ringFireScale;     // +0x164
+        u8 pad168[0x20];       // +0x168
+        s32 field188;          // +0x188
+        void *o34Copy;         // +0x18C
+        u32 flags;             // +0x190
+        void *fabricParam;     // +0x194
+        s32 staticObjParam;    // +0x198
+    };
+    struct ParObj {
+        u32 mtx[12];           // +0x00
+        u32 flags30;           // +0x30
+        ParVObj *vobj;         // +0x34
+    };
+
+    SelfObj *self = (SelfObj *)arg0;
+    ParObj *par = (ParObj *)arg1;
     char *base = lbl_8033AF80;
-    void *r24, *r29, *fp, *vec;
-    u8 *obj;
-    u32 mask;
-    *(s32 *)(self + 0x188) = -1;
-    if ((flags & 4) == 0) goto branchB;
-    {
-        void *o34 = *(void **)(par + 0x34);
-        if (o34 != 0) {
-            VT_C *vt = *(VT_C **)o34;
-            (void)vt->fC(o34, lbl_8055B398);
+    s32 id = -1;
+    self->field188 = id;
+    if ((self->flags & 4) != 0) {
+        s32 isStatic;
+        ParVObj *o34 = par->vobj;
+        if (o34 != 0 && o34->vC(lbl_8055B398) != 0) {
+            isStatic = 0;
+        } else {
+            s32 t = self->shapeType - 6;
+            isStatic = 0;
+            if ((u32)t <= 0x10 && (((1u << t) & 0x12319u) != 0)) {
+                isStatic = 1;
+            }
         }
-        s32 t = *(s32 *)(self + 0x15c) - 6;
-        if ((u32)t <= 0x10 && (((1u << t) & 0x12319u) != 0)) need = 1;
-    }
-    if (need == 0) goto needZero;
-    cnt = nextStaticObjectId;
-    nextStaticObjectId = cnt + 1;
-    r29 = 0;
-    {
-        s32 vv = *(s32 *)(self + 0x15c) - 6;
-        switch (vv) {
-        case 0: case 9: r24 = createBoxShape(self + 0x10c); break;
-        case 8: r24 = ((FnPtr)fn_801FC048)(self + 0x10c); break;
-        case 4: r24 = ((FnPtr)spawnPolyvolEffect)(self + 0x10c); break;
-        case 3: r24 = ((FnPtr)createRingShape)(self + 0x10c); break;
-        case 16: r24 = ((FnPtr)createTubeShape)(self + 0x10c); break;
-        default: Abend_Panic(base + 0x510); r24 = 0; break;
-        }
-    }
-    if (r24 != 0) {
-        void **vt = *(void ***)r24;
-        void (*fn)(void *, void *) = (void (*)(void *, void *))vt[0x10];
-        fn(r24, *(void **)(self + 0x154));
-        r29 = createStaticObject((void **)staticObjectListHead, cnt, *(s32 *)(self + 0x198), (s32)r24, (s32)par, *(void **)(par + 0x34));
-    }
-    obj = (u8 *)operatorNew(0x48, (void *)(base + 0x540));
-    if (obj == 0) goto tails;
-    fp = (flags & 0x20) != 0 ? (void *)getFacingDrawMaskXAxis : (((flags & 1) != 0) ? (void *)getFacingDrawMask : (void *)getDefaultFacingDrawMask);
-    *(void **)obj = (void *)mrModelCreateFromPath(self + 0x61, 0, 0);
-    for (i = 0; i < 12; i++) ((s32 *)(obj + 4))[i] = ((s32 *)par)[i];
-    obj[0x41] = (u8)((flags >> 9) & 1);
-    *(void **)(obj + 0x34) = r29;
-    *(void **)(obj + 0x38) = fp;
-    *(s32 *)(obj + 0x3c) = cnt;
-    if (*(s32 *)(self + 0x78) != 0) {
-        vec = DrawList_getGlobalDrawDirection();
-        count = *(s32 *)(self + 0x104);
-        mask = 0xFFFFFFFFu;
-        if (count > 0) {
-            f32 lim = gZero;
-            f32 *pts = (f32 *)(self + 0x84);
-            f32 *m = (f32 *)(obj + 4);
-            for (i = 0; i < count; i++) {
-                f32 tmp[3];
-                f32 *dst = tmp;
-                f32 *src = pts + i * 4;
-                if (dst == src) {
-                    f32 x = src[0], y = src[1], z = src[2];
-                    dst[0] = (y * m[3] + x * m[0]) + z * m[6];
-                    dst[1] = (y * m[4] + x * m[1]) + z * m[7];
-                    dst[2] = (y * m[5] + x * m[2]) + z * m[8];
+        if (isStatic != 0) {
+            s32 cnt = nextStaticObjectId++;
+            void *staticObj = 0;
+            ShapeVObj *shape;
+            switch (self->shapeType) {
+            case 6:
+            case 15:
+                shape = (ShapeVObj *)createBoxShape(self->shapeCfg);
+                break;
+            case 14:
+            case 19:
+                shape = (ShapeVObj *)((FnPtr)fn_801FC048)(self->shapeCfg);
+                break;
+            case 10:
+                shape = (ShapeVObj *)((FnPtr)spawnPolyvolEffect)(self->shapeCfg);
+                break;
+            case 9:
+                shape = (ShapeVObj *)((FnPtr)createRingShape)(self->shapeCfg);
+                break;
+            case 22:
+                shape = (ShapeVObj *)((FnPtr)createTubeShape)(self->shapeCfg);
+                break;
+            default:
+                Abend_Panic(base + 0x510);
+                shape = 0;
+                break;
+            }
+            if (shape != 0) {
+                shape->v40(self->shapeParam);
+                staticObj = createStaticObject((void **)staticObjectListHead, cnt, self->staticObjParam, (s32)shape, (s32)par, par->vobj);
+            }
+            u8 *obj = (u8 *)operatorNew(0x48, (void *)(base + 0x540));
+            if (obj != 0) {
+                u32 f = self->flags;
+                void *fp;
+                if ((f & 0x20) != 0) {
+                    fp = (void *)getFacingDrawMaskXAxis;
                 } else {
-                    dst[0] = (src[1] * m[3] + src[0] * m[0]) + src[2] * m[6];
-                    dst[1] = (src[1] * m[4] + src[0] * m[1]) + src[2] * m[7];
-                    dst[2] = (src[1] * m[5] + src[0] * m[2]) + src[2] * m[8];
+                    fp = (void *)getDefaultFacingDrawMask;
+                    if ((f & 1) != 0) fp = (void *)getFacingDrawMask;
                 }
-                if (PSVECDotProduct((const f32 *)vec, tmp) < lim) {
-                    mask &= ~(1u << *(u32 *)(src + 3));
-                }
-            }
-        }
-        addStaticShadowRecord((void *)(self + 0x78), (void *)(obj + 4), mask, *(f32 *)(self + 0x7c), *(f32 *)(self + 0x80));
-    }
-    goto tails;
-needZero:
-    {
-        void *o34 = *(void **)(par + 0x34);
-        r24 = 0;
-        if (o34 != 0) {
-            VT_20 *vt = *(VT_20 **)o34;
-            r24 = (void *)(s32)vt->f20(o34, lbl_8055B3A0, -1);
-        }
-    }
-    obj = (u8 *)operatorNew(0x48, (void *)(base + 0x540));
-    if (obj == 0) goto tails;
-    fp = (flags & 0x20) != 0 ? (void *)getFacingDrawMaskXAxis : (((flags & 1) != 0) ? (void *)getFacingDrawMask : (void *)getDefaultFacingDrawMask);
-    *(void **)obj = (void *)mrModelCreateFromPath(self + 0x61, 0, 0);
-    for (i = 0; i < 12; i++) ((s32 *)(obj + 4))[i] = ((s32 *)par)[i];
-    obj[0x41] = (u8)((flags >> 9) & 1);
-    *(s32 *)(obj + 0x34) = 0;
-    *(void **)(obj + 0x38) = fp;
-    *(void **)(obj + 0x3c) = r24;
-    if (*(s32 *)(self + 0x78) != 0) {
-        vec = DrawList_getGlobalDrawDirection();
-        count = *(s32 *)(self + 0x104);
-        mask = 0xFFFFFFFFu;
-        if (count > 0) {
-            f32 lim = gZero;
-            f32 *pts = (f32 *)(self + 0x84);
-            f32 *m = (f32 *)(obj + 4);
-            for (i = 0; i < count; i++) {
-                f32 tmp[3];
-                f32 *dst = tmp;
-                f32 *src = pts + i * 4;
-                if (dst == src) {
-                    f32 x = src[0], y = src[1], z = src[2];
-                    dst[0] = (y * m[3] + x * m[0]) + z * m[6];
-                    dst[1] = (y * m[4] + x * m[1]) + z * m[7];
-                    dst[2] = (y * m[5] + x * m[2]) + z * m[8];
-                } else {
-                    dst[0] = (src[1] * m[3] + src[0] * m[0]) + src[2] * m[6];
-                    dst[1] = (src[1] * m[4] + src[0] * m[1]) + src[2] * m[7];
-                    dst[2] = (src[1] * m[5] + src[0] * m[2]) + src[2] * m[8];
-                }
-                if (PSVECDotProduct((const f32 *)vec, tmp) < lim) {
-                    mask &= ~(1u << *(u32 *)(src + 3));
+                *(void **)obj = mrModelCreateFromPath(self->modelPath, 0, 0);
+                for (s32 k = 0; k < 12; k++) ((u32 *)(obj + 4))[k] = par->mtx[k];
+                obj[0x41] = (u8)((f >> 9) & 1);
+                *(void **)(obj + 0x34) = staticObj;
+                *(void **)(obj + 0x38) = fp;
+                *(s32 *)(obj + 0x3c) = cnt;
+                if (self->shadowModel != 0) {
+                    void *vec = DrawList_getGlobalDrawDirection();
+                    u32 mask = 0xFFFFFFFFu;
+                    f32 *m = (f32 *)(obj + 4);
+                    for (s32 i = 0; i < self->numPts; i++) {
+                        f32 tmp[3];
+                        f32 *dst = tmp;
+                        f32 *src = &self->pts[i].x;
+                        if (dst == src) {
+                            f32 x = self->pts[i].x;
+                            f32 y = self->pts[i].y;
+                            f32 z = self->pts[i].z;
+                            f32 rx = z * m[6] + (x * m[0] + y * m[3]);
+                            f32 ry = z * m[7] + (x * m[1] + y * m[4]);
+                            f32 rz = z * m[8] + (x * m[2] + y * m[5]);
+                            dst[0] = rx;
+                            dst[1] = ry;
+                            dst[2] = rz;
+                        } else {
+                            dst[0] = self->pts[i].z * m[6] + (self->pts[i].x * m[0] + self->pts[i].y * m[3]);
+                            dst[1] = self->pts[i].z * m[7] + (self->pts[i].x * m[1] + self->pts[i].y * m[4]);
+                            dst[2] = self->pts[i].z * m[8] + (self->pts[i].x * m[2] + self->pts[i].y * m[5]);
+                        }
+                        if (PSVECDotProduct((const f32 *)vec, tmp) < gZero) {
+                            mask &= ~(1u << self->pts[i].bit);
+                        }
+                    }
+                    addStaticShadowRecord(self->shadowModel, (void *)(obj + 4), mask, self->shadowFade, self->shadowCull);
                 }
             }
-        }
-        addStaticShadowRecord((void *)(self + 0x78), (void *)(obj + 4), mask, *(f32 *)(self + 0x7c), *(f32 *)(self + 0x80));
-    }
-tails:
-    if ((flags & 0x80) != 0) prependNodeToList((void **)staticGobListDrawLast, obj);
-    else prependNodeToList((void **)staticGobList, obj);
-    if ((flags & 2) != 0) addGlobalRingFire(par);
-    if ((flags & 0x40) != 0) addManualFabricEntry(*(void **)(self + 0x194), par);
-    return;
-branchB:
-    {
-        u32 v30 = *(u32 *)(par + 0x30);
-        for (i = 0; i < 12; i++) ((s32 *)(self + 0x124))[i] = ((s32 *)par)[i];
-        *(void **)(self + 0x18c) = *(void **)(par + 0x34);
-        if ((v30 & 1) != 0) *(u32 *)(self + 0x160) = v30;
-        cnt = (flags >> 22) & 1;
-        obj = (u8 *)operatorNew(0x58, (void *)(base + 0x54c));
-        if (obj != 0) {
-            seqHeapInit(obj, self + 0x10c, self + 0x61);
-            *(void **)obj = gBatchedGobVtable;
-            *(s32 *)(obj + 0x44) = -1;
-            *(f32 *)(obj + 0x48) = gZero;
-            *(f32 *)(obj + 0x4c) = gZero;
-            fp = (flags & 0x20) != 0 ? (void *)getFacingDrawMaskXAxis : (((flags & 1) != 0) ? (void *)getFacingDrawMask : (void *)getDefaultFacingDrawMask);
-            *(void **)(obj + 0x40) = fp;
-            if (*(s32 *)(self + 0x78) != 0) {
-                *(void **)(obj + 0x44) = (void *)mrModelCreateFromPath((void *)0, 0, 0);
-                *(f32 *)(obj + 0x48) = *(f32 *)(self + 0x7c);
-                *(f32 *)(obj + 0x4c) = *(f32 *)(self + 0x80);
-            }
-            if (*(s32 *)(self + 0x78) != 0) registerShadowListener(obj);
-            obj[0x50] = (u8)cnt;
-            if (cnt != 0) {
-                *(void **)(obj + 0x54) = (void *)(u32)gBatchedGobList;
-                gBatchedGobList = (s32)obj;
+            if ((self->flags & 0x80) != 0) {
+                prependNodeToList(&staticGobListDrawLast, obj);
             } else {
-                *(s32 *)(obj + 0x54) = 0;
+                prependNodeToList(&staticGobList, obj);
+            }
+            if ((self->flags & 2) != 0) {
+                ((RingFireFn)addGlobalRingFire)(par, self->ringFireScale);
+            }
+            if ((self->flags & 0x40) != 0) {
+                addManualFabricEntry(self->fabricParam, par);
+            }
+        } else {
+            u32 v30 = par->flags30;
+            u32 m0 = par->mtx[0], m1 = par->mtx[1], m2 = par->mtx[2], m3 = par->mtx[3];
+            u32 m4 = par->mtx[4], m5 = par->mtx[5], m6 = par->mtx[6], m7 = par->mtx[7];
+            u32 m8 = par->mtx[8], m9 = par->mtx[9], m10 = par->mtx[10], m11 = par->mtx[11];
+            void *v = par->vobj;
+            self->worldMtx[0] = m0; self->worldMtx[1] = m1; self->worldMtx[2] = m2; self->worldMtx[3] = m3;
+            self->worldMtx[4] = m4; self->worldMtx[5] = m5; self->worldMtx[6] = m6; self->worldMtx[7] = m7;
+            self->worldMtx[8] = m8; self->worldMtx[9] = m9; self->worldMtx[10] = m10; self->worldMtx[11] = m11;
+            self->o34Copy = v;
+            if ((v30 & 1) != 0) {
+                self->extraFlags = v30;
+            }
+            u32 batchFlag = (self->flags >> 9) & 1;
+            u8 *obj = (u8 *)operatorNew(0x58, (void *)(base + 0x54c));
+            if (obj != 0) {
+                u32 f = self->flags;
+                void *fp;
+                if ((f & 0x20) != 0) {
+                    fp = (void *)getFacingDrawMaskXAxis;
+                } else {
+                    fp = (void *)getDefaultFacingDrawMask;
+                    if ((f & 1) != 0) fp = (void *)getFacingDrawMask;
+                }
+                seqHeapInit(obj, self->shapeCfg, self->modelPath);
+                *(void **)obj = gBatchedGobVtable;
+                *(s32 *)(obj + 0x44) = -1;
+                *(f32 *)(obj + 0x48) = gZero;
+                *(f32 *)(obj + 0x4c) = gZero;
+                *(void **)(obj + 0x40) = fp;
+                s32 hasShadow;
+                if (self->shadowModel != 0) {
+                    *(void **)(obj + 0x44) = mrModelCreateFromPath(self->shadowModel, 0, 0);
+                    *(f32 *)(obj + 0x48) = self->shadowFade;
+                    *(f32 *)(obj + 0x4c) = self->shadowCull;
+                    hasShadow = 1;
+                } else {
+                    hasShadow = 0;
+                }
+                if (hasShadow != 0) {
+                    registerShadowListener(obj);
+                }
+                obj[0x50] = (u8)batchFlag;
+                if (batchFlag != 0) {
+                    *(void **)(obj + 0x54) = (void *)gBatchedGobList;
+                    gBatchedGobList = (s32)obj;
+                } else {
+                    *(s32 *)(obj + 0x54) = 0;
+                }
             }
             registerWorldObject(obj);
         }
+    } else {
+        ParVObj *o34 = par->vobj;
+        if (o34 != 0) {
+            id = o34->v20(lbl_8055B3A0, -1);
+        }
+        u8 *obj = (u8 *)operatorNew(0x48, (void *)(base + 0x540));
+        if (obj != 0) {
+            u32 f = self->flags;
+            void *fp;
+            if ((f & 0x20) != 0) {
+                fp = (void *)getFacingDrawMaskXAxis;
+            } else {
+                fp = (void *)getDefaultFacingDrawMask;
+                if ((f & 1) != 0) fp = (void *)getFacingDrawMask;
+            }
+            *(void **)obj = mrModelCreateFromPath(self->modelPath, 0, 0);
+            for (s32 k = 0; k < 12; k++) ((u32 *)(obj + 4))[k] = par->mtx[k];
+            obj[0x41] = (u8)((f >> 9) & 1);
+            *(s32 *)(obj + 0x34) = 0;
+            *(void **)(obj + 0x38) = fp;
+            *(s32 *)(obj + 0x3c) = id;
+            if (self->shadowModel != 0) {
+                void *vec = DrawList_getGlobalDrawDirection();
+                u32 mask = 0xFFFFFFFFu;
+                f32 *m = (f32 *)(obj + 4);
+                for (s32 i = 0; i < self->numPts; i++) {
+                    f32 tmp[3];
+                    f32 *dst = tmp;
+                    f32 *src = &self->pts[i].x;
+                    if (dst == src) {
+                        f32 x = self->pts[i].x;
+                        f32 y = self->pts[i].y;
+                        f32 z = self->pts[i].z;
+                        f32 rx = z * m[6] + (x * m[0] + y * m[3]);
+                        f32 ry = z * m[7] + (x * m[1] + y * m[4]);
+                        f32 rz = z * m[8] + (x * m[2] + y * m[5]);
+                        dst[0] = rx;
+                        dst[1] = ry;
+                        dst[2] = rz;
+                    } else {
+                        dst[0] = self->pts[i].z * m[6] + (self->pts[i].x * m[0] + self->pts[i].y * m[3]);
+                        dst[1] = self->pts[i].z * m[7] + (self->pts[i].x * m[1] + self->pts[i].y * m[4]);
+                        dst[2] = self->pts[i].z * m[8] + (self->pts[i].x * m[2] + self->pts[i].y * m[5]);
+                    }
+                    if (PSVECDotProduct((const f32 *)vec, tmp) < gZero) {
+                        mask &= ~(1u << self->pts[i].bit);
+                    }
+                }
+                addStaticShadowRecord(self->shadowModel, (void *)(obj + 4), mask, self->shadowFade, self->shadowCull);
+            }
+        }
+        if ((self->flags & 0x80) != 0) {
+            prependNodeToList(&staticGobListDrawLast, obj);
+        } else {
+            prependNodeToList(&staticGobList, obj);
+        }
+        if ((self->flags & 2) != 0) {
+            ((RingFireFn)addGlobalRingFire)(par, self->ringFireScale);
+        }
+        if ((self->flags & 0x40) != 0) {
+            addManualFabricEntry(self->fabricParam, par);
+        }
     }
 }
-
+#pragma pop
 /* Prepend node to the linked list: store the old head at offset 0x44 of node, then make node the head. */ extern "C" void prependNodeToList(void **headPtr, void *node) {
     /* Prepend node to the linked list: store the old head at offset 0x44 of node, then make node the head. */
     *(void **)((u8 *)node + 0x44) = *headPtr;
