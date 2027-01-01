@@ -264,8 +264,8 @@ extern int __rlwimi(int, int, int, int, int);
 void UIStyle_release(int styleIndex) {
     unsigned long byteOffset;
     unsigned char *record;
-    struct Record74 *dst;
-    const struct Record74 *src;
+    struct UIStyleRecord *dst;
+    const struct UIStyleRecord *src;
 
     byteOffset = styleIndex * 0x74;
     record = (unsigned char *)gUIStyleRecords + byteOffset;
