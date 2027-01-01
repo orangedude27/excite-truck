@@ -21,10 +21,15 @@ extern void fn_8000D838(void *record);
    call/store/both, plain float copy, post-call pointer, volatile store,
    opt level 2/3/none. Data note: the unit's .sdata/.sdata2/.sbss are empty
    in the original (only .ctors), so record/global/constant stay extern.
-   Blocked on: argument-stripping bug (all target_function tools fail), so
-   blind edit_file variants cannot be judged and release_function cannot
-   run; the lease self-expires. Next step when unblocked: compile_and_diff
-   to confirm the 9/11 baseline, then attack the stfs sink. */
+       Blocked on: argument-stripping bug (all target_function tools fail), so
+    blind edit_file variants cannot be judged and release_function cannot
+    run; the lease self-expires. Next step when unblocked: compile_and_diff
+    to confirm the 9/11 baseline, then attack the stfs sink.
+    New lead (file_status, unverified): the unit's .ctors 0x802ED508-0x802ED50C
+    differs with the _ctor_fn_80297D30_0 pointer marked "only yours" — the
+    original may not register a ctor entry here (function possibly called
+    directly). Check the original's .ctors before keeping the __declspec
+    pointer; a missing/extra ctor entry could also explain layout residuals. */
 void initPiQuarterDefault55F7A0(void) {
     registerStaticDtorRecord(&sStaticDtorRecord55F798);
     s_piQuarter = sPiQuarterConst;
