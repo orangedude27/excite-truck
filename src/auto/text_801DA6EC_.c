@@ -377,7 +377,7 @@ void *pathmanDestroy(void *instance, int freeFlag) {
     }
 }
 
-extern float lbl_80562B58, lbl_80562B5C;
+extern float sPathTimeStep, lbl_80562B5C;
 extern unsigned char lbl_8055E980;
 extern char sSscanfFormatOneString;
 extern char lbl_80339318[];
@@ -403,7 +403,7 @@ extern int isAtPathStart(int);
 
     extent = lbl_80562B5C;
     base = space;
-    step = lbl_80562B58;
+    step = sPathTimeStep;
     slot = (unsigned char *)base + 8;
     limit = f32Zero2;
     i = 0;
