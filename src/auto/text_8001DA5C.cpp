@@ -737,24 +737,26 @@ static inline f32 maxFloat(f32 a, f32 b) { return a > b ? a : b; }
 #pragma dont_inline off
 /* Draws the laptitle.val lap banner: records the player's current lap and the time it was
    reached, then, while that lap's elapsed time is still under the last fade threshold,
-   interpolates the fade value between the two thresholds around it and draws the widget's
-   left and right name/time panes. */
-extern "C" void drawLapTitle(s32 lapRecords, s32 player) {
+   crossfades the widget's left and right name/time panes between the two thresholds that
+   surround the elapsed time. */
+extern "C" void drawLapTitle(s32 lapRecordTable, s32 player) {
+    /* The per-player lap log (indexed by player): which lap was reached and when it began. */
     struct LapRecord {
         s32 pad0;
         struct Entry {
-            s32 lap;
-            f32 time;
+            s32 lap;   /* the lap number the player has reached */
+            f32 time;  /* game time in seconds at which that lap began */
         } entries[8];
     };
+    /* The banner widget: pane lookup by name (behind one virtual slot). */
     struct LapWidget {
         virtual void v0();
-        virtual s32 findPane(const char*);
+        virtual s32 findPane(const char* name);  /* id of the named pane, -1 if absent */
     };
     char* msgTable = hudOverlayStrings;
     void* carRecord = getCarRecord(player);
     f32 nowSeconds = getGameTimeSeconds();
-    LapRecord* lapRecord = (LapRecord*)lapRecords;
+    LapRecord* lapRecord = (LapRecord*)lapRecordTable;
     if (*(s32*)((u8*)carRecord + 0x1C) > lapRecord->entries[player].lap) {
         lapRecord->entries[player].time = nowSeconds;
         lapRecord->entries[player].lap = *(s32*)((u8*)carRecord + 0x1C);
