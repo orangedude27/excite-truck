@@ -396,7 +396,7 @@ extern "C" void drawRaceCountdown(void)
     char *dstPtr;
     HudTextStyle *styleARec;
     HudTextStyle *styleBRec;
-  strPool = (char *) gGlyphIndexTable;
+      strPool = (char *) gGlyphIndexTable; /* the countdown's key strings sit past the 0x88-byte glyph table in .data */
   DrawList_saveViewport(viewport, 0, 0, sScreenWidth, sScreenHeight);
   raceTime = *((f32 *) (((u8 *) getGameStateSub()) + 0x10));
   countNum = -1;
