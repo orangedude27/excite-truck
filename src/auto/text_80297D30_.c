@@ -68,7 +68,20 @@ void initPiQuarterDefault55F7A0(void) {
     registerStaticDtorRecord(&sStaticDtorRecord55F798);
     s_piQuarter = sPiQuarterConst;
 }
-/* EXPERIMENT session 7: pointer removed to test whether the original registers
-   no .ctors entry at 0x802ED508 (file_status shows "> only ours"). Revert if
-   the .text at 0x80297D30 gets dropped by the linker. */
+/* Session 7 resolved the .ctors question (file_status A/B with the pointer
+   removed, edit_file keeps every other match):
+   - With our __declspec .ctors pointer: .ctors 0x802ED508-0x802ED50C showed
+     "> _ctor_fn_80297D30_0 (only ours)".
+   - Without it: ".ctors: yours has none of it yet (1 items in the original)"
+     and .text 0x80297D30-0x80297D5C is STILL present — the function is not
+     dropped by the linker.
+   Conclusion: the original registers a DIFFERENT function's ctor at 0x802ED508
+   (value not ours; resolve_addresses says the address is unknown, read_data
+   refuses it), and fn_80297D30 itself has NO ctor entry in the original — it
+   is called directly from a binary-only unit. Our pointer was extraneous; the
+   remaining .ctors diff (1 original item we lack) is a split_file placement
+   issue for that unknown function X, not fixable from this unit. Do NOT add
+   the __declspec pointer back.
+   Remaining text diff: only the stfs f0,s_piQuarter sink (best 9/11); needs
+   compile tools (target_function arg-stripping bug) to attack. */
 #pragma force_active reset
