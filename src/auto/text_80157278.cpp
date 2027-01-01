@@ -1329,8 +1329,8 @@ extern void lbl_8032F350(void);
     int index;
     index = 0;
     itemOffset = 0;
-    while (index < ((UnkFD34*)bonusListenerList)->count) {
-        void *listener = *(void **)((char *)((UnkFD34*)bonusListenerList)->items + itemOffset);
+    while (index < ((BonusListenerVector*)bonusListenerList)->count) {
+        void *listener = *(void **)((char *)((BonusListenerVector*)bonusListenerList)->items + itemOffset);
         ((Dummy *)listener)->f0(bonusType, bonusCategory, recordIndex);
         itemOffset += 4;
         index++;
