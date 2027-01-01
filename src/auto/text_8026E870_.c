@@ -200,9 +200,10 @@ done:
 }
 
 extern f32 sCameraPitchDefault, sCameraPitchType5, sCameraPitchType6, sCameraPitch23Slope;
-/* Camera pitch angle per camera mode: -10 for modes 5/7, -18 for mode 6,
- * -5.5 for modes 4/8 and any other mode; mode 23 blends from -18 upward
- * (speedValue * 5) but never below the -5.5 default. context is unused here. */
+/* Camera pitch angle per camera mode: -10 for modes 5/7, -18 for mode 6 and
+ * -5.5 for modes 4/8 and any other mode. Mode 23 raises the -18 pitch by
+ * 5 * speedValue but clamps at the -5.5 default (the reported pitch is never
+ * shallower than that). context is unused here. */
 f32 getCameraPitchForMode(s32 cameraMode, void *context, f32 speedValue) {
     f32 value;
     switch (cameraMode) {
@@ -537,6 +538,8 @@ void fn_8026EF48(void *arg0, void *arg1, void *arg2, f32 farg0) {
 #pragma use_lmw_stmw off
 #pragma cplusplus on
 extern "C" void fn_8026F420(s32 arg0, s32 arg1, void *arg2) {
+    f32 c;
+f32 __repair_phase_c;
     struct Cam {
         u8 pad00[0x08];
         f32 unk08;
@@ -577,11 +580,15 @@ extern "C" void fn_8026F420(s32 arg0, s32 arg1, void *arg2) {
     Vec spC;
     f32 sp8;
     f32 f1;
+f32 __repair_phase_f1;
     f32 f31;
     f32 f30;
     f32 f29;
+f32 __repair_phase_f29;
     f32 f28;
+f32 __repair_phase_f28;
     f32 f27;
+f32 __repair_phase_f27;
     f32 f0;
     f32 f2;
     f32 f5;
@@ -589,10 +596,11 @@ extern "C" void fn_8026F420(s32 arg0, s32 arg1, void *arg2) {
     f32 scale;
     f32 sign;
     f32 inv_mag;
-    f32 limit;
-    int cond24;
+    
     int is_seven;
     s32 flag;
+s32 __repair_phase_flag;
+f32 temp2;
 
     cond = getActiveRacerCount() > 1;
     switch (arg0) {
@@ -604,11 +612,12 @@ extern "C" void fn_8026F420(s32 arg0, s32 arg1, void *arg2) {
         break;
     }
     is_seven = (arg0 == 7);
-    sp8 = *(f32 *)(cam->sub + 0x5B4) + f1;
+    temp2 = *(f32 *)(cam->sub + 0x5B4);
+    sp8 = (temp2) + ((f1));
     f1 = *(f32 *)(cam->sub + 0x2688);
     f31 = *(f32 *)(cam->sub + 0x5B8);
-    cond24 = f1 > 0.0f;
-    if (cam->unk138 != 0 || cond24) {
+    cond = f1 > 0.0f;
+    if (cam->unk138 != 0 || cond) {
         cam->unk0C = 0.0f;
         if (isSupportedCameraMode(arg1) == 0 && arg0 != 0x17) {
             cam->unk18 = 4;
@@ -619,10 +628,14 @@ extern "C" void fn_8026F420(s32 arg0, s32 arg1, void *arg2) {
         if ((cam->unk18 != 0x17 && arg0 != 0x17) || cam->unk139 != 0) {
             cam->unk08 = 0.0f;
         }
-        if (isSupportedCameraMode(arg1) == 0 || cam->unk139 != 0 || cond24) {
-            f32 x, y, z;
+        if (isSupportedCameraMode(arg1) == 0 || cam->unk139 != 0 || cond) {
+            f32 x;
+            f32 y;
+            f32 z;
+            f32 temp;
             cam->xfF0.s.pos = cam->vE4;
-            x = cam->xfF0.s.pos.x + cam->mC0.c.x * -20.0f;
+            temp = cam->mC0.c.x;
+            x = cam->xfF0.s.pos.x + temp * -20.0f;
             y = cam->xfF0.s.pos.y + cam->mC0.c.y * -20.0f;
             z = cam->xfF0.s.pos.z + cam->mC0.c.z * -20.0f;
             cam->xfF0.s.m = cam->mC0;
@@ -650,7 +663,8 @@ extern "C" void fn_8026F420(s32 arg0, s32 arg1, void *arg2) {
     } else {
         f30 = (f2 * (-2.0f * f2 * f2)) - (3.0f * f2 * f2);
     }
-    if (arg0 == 0x17) {
+    __repair_phase_flag = 0x17;
+    if (arg0 == __repair_phase_flag) {
         if (isPhysicsReady() == 0) {
             cam->unk08 += lbl_80563E88;
         }
@@ -703,7 +717,7 @@ extern "C" void fn_8026F420(s32 arg0, s32 arg1, void *arg2) {
     sp24.z = 0.0f;
     fn_8026E870(&cam->xf58.d, &sp48, cam, &sp24);
     {
-        f32 c = cam->unk13C;
+        c = cam->unk13C;
         switch (arg0) {
         case 8:
             f28 = 1.0f - 0.25f * c;
@@ -714,9 +728,9 @@ extern "C" void fn_8026F420(s32 arg0, s32 arg1, void *arg2) {
         }
     }
     f27 = *(f32 *)(cam->sub + 0x5E4);
-    f29 = ((f32 (*)(s32, f32))getCameraPitchForMode)(arg0, cam->unk08);
+    __repair_phase_f29 = ((f32 (*)(s32, f32))getCameraPitchForMode)(arg0, cam->unk08);
     f1 = ((f32 (*)(s32, f32))getCameraPitchForMode)(cam->unk18, cam->unk08);
-    f0 = f29 - f1;
+    f0 = __repair_phase_f29 - f1;
     f6 = ((f1 + f30 * f0) * (f28 * f27)) - sp8;
     cam->xf58.d.x = sp48.x + cam->xf58.c.x * f6;
     f1 = sp48.y + cam->xf58.c.y * f6;
@@ -725,16 +739,13 @@ extern "C" void fn_8026F420(s32 arg0, s32 arg1, void *arg2) {
     cam->xfF0.xf = cam->xf58;
     cam->xf58.d.y = f1 - 0.1f;
     if (is_seven != 0 || *(u8 *)(cam->sub + 0x260C) != 0) {
-        f32 vx = cam->vE4.x;
-        f32 vy = cam->vE4.y;
-        f32 vz = cam->vE4.z;
-        f5 = 5.0f;
-        vx *= 2.0f;
-        vy *= 2.0f;
-        vz *= 2.0f;
+        f32 vx = 2.0f * cam->vE4.x;
+        f32 vy = 2.0f * cam->vE4.y;
+        f32 vz = 2.0f * cam->vE4.z;
         cam->xf58.d.x = vx - cam->xfF0.s.pos.x;
         cam->xf58.d.y = vy - cam->xfF0.s.pos.y;
         cam->xf58.d.z = vz - cam->xfF0.s.pos.z;
+        f5 = 5.0f;
         switch (arg0) {
         case 4:
             f5 = 4.3f;
@@ -745,25 +756,24 @@ extern "C" void fn_8026F420(s32 arg0, s32 arg1, void *arg2) {
         }
         f1 = cam->xf58.d.y + (f5 + 2.0f * f31) * *(f32 *)(cam->sub + 0x5E4);
         cam->xf58.d.y = f1;
-        limit = 1.0f + cam->vE4.y;
-        f1 = (f1 > limit) ? f1 : limit;
+        f1 = (f1 > ((f32)(1.0f + cam->vE4.y))) ? f1 : ((f32)(1.0f + cam->vE4.y));
         cam->xf58.d.y = f1;
         sp18.x = 0.0f;
         sp18.y = 1.0f;
         sp18.z = 0.0f;
         fn_8026E870(&cam->xf58.d, &sp48, cam, &sp18);
     }
-    f27 = is_seven ? 2.2f : 0.5f;
+    __repair_phase_f27 = is_seven ? 2.2f : 0.5f;
     cam->unk190 = sCurrentGameTime;
-    f28 = cam->xf58.d.y;
+    __repair_phase_f28 = cam->xf58.d.y;
     if (fn_801EA03C(cam->sub + 0x6C, &cam->xf58.d) == 0) {
         cam->unk18C = lbl_80563EE0 - 0.97f * (lbl_80563EE0 - cam->unk18C);
-        cam->xf58.d.y = f28;
+        cam->xf58.d.y = __repair_phase_f28;
     } else {
-        f0 = cam->xf58.d.y + f27;
+        f0 = cam->xf58.d.y + __repair_phase_f27;
         cam->xf58.d.y = f0;
-        if (f0 < f28) {
-            cam->xf58.d.y = f28;
+        if (f0 < __repair_phase_f28) {
+            cam->xf58.d.y = __repair_phase_f28;
         }
         cam->unk18C *= 0.97f;
     }
@@ -771,10 +781,10 @@ extern "C" void fn_8026F420(s32 arg0, s32 arg1, void *arg2) {
     f2 = lbl_80563EE0;
     f2 = (f2 < f0) ? f2 : f0;
     f2 = (f2 > 0.0f) ? f2 : 0.0f;
-    f1 = cam->xf58.d.y;
+    __repair_phase_f1 = cam->xf58.d.y;
     cam->unk18C = f2;
-    cam->xf58.d.y = f1 + cam->unk18C;
-    fn_8026EF48(cam, &cam->xf58.d, &sp48, f1);
+    cam->xf58.d.y = __repair_phase_f1 + cam->unk18C;
+    fn_8026EF48(cam, &cam->xf58.d, &sp48, __repair_phase_f1);
     spC.x = 0.0f;
     spC.y = 1.0f;
     spC.z = 0.0f;
