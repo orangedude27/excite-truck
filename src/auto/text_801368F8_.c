@@ -295,7 +295,6 @@ extern void *getDeitySlotThunk(int);
 extern void recomputeProxPairDistSq(void*);
 #pragma push
 #pragma cplusplus on
-#pragma scheduling invalid_target
 extern "C" void *getDeitySlotThunk(int);
 extern "C" void recomputeProxPairDistSq(void*);
 extern "C" void refreshProxerTable(Proxer *proxer) {
