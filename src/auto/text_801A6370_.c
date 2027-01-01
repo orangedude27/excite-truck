@@ -1,5 +1,20 @@
 // Camera-move / spline evaluation unit (auto text at 0x801A6370).
 // === CURRENT STATE (latest session; supersede all dated notes below) ===
+// 2026-07 session: stripping bug STILL live (get_candidate/get_function/
+// release_function all "missing target_function"); ticksToSeconds lease (token
+// e15be58b..., rev bcf5962e27109ce6244d) still blocks claim_readable — let it
+// expire and poll claim_readable. Docs/mod queues EMPTY. Readability work done
+// via the guarded edit_file/rename_symbol path on 8 matched functions (all
+// re-judged "still matches"): mat33Mul params (text_80013BD0_.c), fn_80015770
+// renamed drawRotatedScreenQuad + params (text_80013BD0_.c), buildAlternateVehicleList
+// params (text_8001786C_.c), parseBootOptions param (text_80019898_.c),
+// drawTrackMarkerPath params (text_80019BBC_.c), mergeAchievementStats params
+// (text_8001EF38_.c), allocSmallBlock params (text_80022188_.c), buildTipsViewMatrix
+// params (text_8001FD7C_.c). Next agent: poll claim_readable only; for
+// ticksToSeconds run get_assembly(focus=mismatch) on rev bcf5962e27109ce6244d
+// BEFORE any body edit. Remaining argN candidates if more polish is wanted:
+// drawTipsOverlay (text_8001FD7C_.c:654, arg0=brightness idx, arg1=anim t),
+// startupGameSession/drawUiFrameAt (text_8000AC98_.c:212, text_8000DFA8_.c:1584).
 // 2026-07 session: stripping bug STILL live (probed get_function/release_function:
 // "missing target_function"). My ticksToSeconds lease (token e15be58b..., rev
 // bcf5962e27109ce6244d) blocks claim_readable; release impossible, so let it
