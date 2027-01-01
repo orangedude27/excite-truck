@@ -1605,33 +1605,38 @@ int drAllocHandleTexSlot(void);
 
 #pragma optimization_level 2
 #pragma opt_common_subs off
-int evictLoadedTextureRecord(void *arg0, int arg1, int arg2, int arg3)
+/* Evict the texture record loaded in slotIndex: move its GPU record handle into a
+ * spare manager node on the loaded list with the given priority and request, clear
+ * the slot's record handle, return the slot's pool block to the pool with
+ * coalescing, and notify the slot via the "DISCARDING" callback; returns 1 when a
+ * spare node was available, 0 otherwise. */
+int evictLoadedTextureRecord(void *textureManager, int slotIndex, int priority, int request)
 {
   int result = 0;
 char *__repair_phase_joined;
-  char *other;
-  char **link;
-  char **scanLink;
-  char *table;
-  int merged;
-  int mergeCandidate;
-  char *joined;
-  int pageSize;
-  char *pool;
-  char **mergeLink;
-  joined = *((char **) (((char *) arg0) + 0x10));
-  if (joined != 0)
-  {
-    table = (char *) (gTextureSlotTable + (arg1 * 0x4C));
-    *((int *) (joined + 4)) = *((int *) (table + 0x40));
-    *((int *) (joined + 8)) = arg2;
-    *((int *) (joined + 0xC)) = arg3;
-    *((char **) joined) = table + 4;
-    ((void (*)(void **, void **, void *)) texMoveNode)((void **) (((char *) arg0) + 0xC), (void **) (((char *) arg0) + 0x10), joined);
-    *((int *) (table + 0x40)) = 0;
-    pool = *((char **) ((*((char **) (((char *) arg0) + 0x38))) + 4));
-    link = (char **) (pool + 0xC);
-    joined = (char *) ((long long) ((*((int *) (table + 0x44))) - ((*((int *) (pool + 4))) + 1)));
+char *other;
+char **link;
+char **scanLink;
+char *table;
+int merged;
+int mergeCandidate;
+char *joined;
+int pageSize;
+char *pool;
+char **mergeLink;
+joined = *((char **) (((char *) textureManager) + 0x10));
+if (joined != 0)
+{
+  table = (char *) (gTextureSlotTable + (slotIndex * 0x4C));
+  *((int *) (joined + 4)) = *((int *) (table + 0x40));
+  *((int *) (joined + 8)) = priority;
+  *((int *) (joined + 0xC)) = request;
+  *((char **) joined) = table + 4;
+  ((void (*)(void **, void **, void *)) texMoveNode)((void **) (((char *) textureManager) + 0xC), (void **) (((char *) textureManager) + 0x10), joined);
+  *((int *) (table + 0x40)) = 0;
+  pool = *((char **) ((*((char **) (((char *) textureManager) + 0x38))) + 4));
+  link = (char **) (pool + 0xC);
+  joined = (char *) ((long long) ((*((int *) (table + 0x44))) - ((*((int *) (pool + 4))) + 1)));
     while ((other = *link) != 0)
     {
       if (other == joined)
