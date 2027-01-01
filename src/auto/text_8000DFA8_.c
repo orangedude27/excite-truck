@@ -669,7 +669,7 @@ void drawContinuePromptBacking(f32 xPos, f32 yPos, f32 scale) {
        (art index 4) followed by a full-width body bar (art index 5). */
     extern f32 getPictureHeight(s32, s32);
     extern s32 gHudIconArtSet;
-    extern f32 gFloatFive, lbl_805602F8, lbl_805602FC;
+    extern f32 gFloatFive, gFloatTen, lbl_805602FC;
     extern void drawPictureAt(f32, f32, f32, f32, s32, s32);
     f32 thickness;
     f32 drawX;
@@ -681,7 +681,7 @@ void drawContinuePromptBacking(f32 xPos, f32 yPos, f32 scale) {
     scaledHeight = getPictureHeight(gHudIconArtSet, 4);
     scaledHeight = scaledHeight * scale;
     midY = yPos + (scaledHeight * gFloatHalf);
-    thickness = lbl_805602F8 + scaledHeight;
+    thickness = gFloatTen + scaledHeight;
     drawY = gFloatFive + midY;
     drawX = xPos - gFloatFive;
     ((void (*)(s32, s32, f32, f32, f32, f32))drawPictureAt)(gContinuePromptArtSet, 4, drawX, drawY, thickness, thickness);
@@ -959,7 +959,7 @@ void drawUiLabel(s32 message, s32 regionId, s32 unused) {
     extern f32 gFloatHalf;
     extern f32 gFloatOne;
     extern f32 sRowHeightTwentyThree;
-    extern f32 lbl_805602F8;
+    extern f32 gFloatTen;
     extern f32 lbl_80560314;
     extern f32 lbl_80560318;
     s32 entryCount;
@@ -984,7 +984,7 @@ void drawUiLabel(s32 message, s32 regionId, s32 unused) {
         textScale = gFloatOne;
     else
         textScale = lbl_80560318;
-    boxWidth = lbl_805602F8 + scaledTextWidth(textScale, message);
+    boxWidth = gFloatTen + scaledTextWidth(textScale, message);
     if (isHighlighted != 0)
         boxHeight = sRowHeightTwentyThree;
     else
@@ -1010,7 +1010,7 @@ extern f32 getPictureHeight(s32, s32);
 extern f32 gFloatHalf;
 extern f32 gFloatOne;
 extern f32 gFloatFive;
-extern f32 lbl_805602F8;
+extern f32 gFloatTen;
 extern f32 lbl_805602FC;
 extern s32 gUiTextScaleDivisor;
 extern s32 dashFont;
