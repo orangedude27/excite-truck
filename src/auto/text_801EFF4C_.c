@@ -622,7 +622,6 @@ int freeWheelMods(int unused) {
     wheelModCount = 0;
 }
 #pragma pop
-int getOrCreateWheelMod(const char *);
 void registerWheelEntry(void *);
 #pragma dont_inline on
 int constructWheelInstance(int arg0, int arg1, int arg2, int arg3) {
