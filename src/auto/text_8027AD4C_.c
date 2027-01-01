@@ -334,20 +334,20 @@ extern "C" long loadBracketRecord(void *recordPtr, void *valueItem, void *bracke
                                 register char *dst = *(char **)(record + BRACKET_OFF_GOAL_LIST);
                                 char *src = dst + lastIndex * GOAL_ENTRY_SIZE;
                                 dst = dst + dropIndex * GOAL_ENTRY_SIZE;
-                                dst[4] = src[4];
-                                *(long *)(dst + 8) = *(long *)(src + 8);
-                                *(long *)(dst + 0xC) = *(long *)(src + 0xC);
-                                dst[0x10] = src[0x10];
-                                dst[0x11] = src[0x11];
-                                dst[0x12] = src[0x12];
-                                *(EntryWordPair *)(dst + 0x14) = *(EntryWordPair *)(src + 0x14);
-                                *(EntryWordPair *)(dst + 0x1C) = *(EntryWordPair *)(src + 0x1C);
-                                *(long *)(dst + 0x24) = *(long *)(src + 0x24);
-                                *(long *)(dst + 0x28) = *(long *)(src + 0x28);
-                                *(long *)(dst + 0x2C) = *(long *)(src + 0x2C);
-                                *(long *)(dst + 0x30) = *(long *)(src + 0x30);
-                                *(long *)(dst + 0x34) = *(long *)(src + 0x34);
-                                dst[0x38] = src[0x38];
+                                dst[GOAL_OFF_VALID] = src[GOAL_OFF_VALID];
+                                *(long *)(dst + GOAL_OFF_SCENE) = *(long *)(src + GOAL_OFF_SCENE);
+                                *(long *)(dst + GOAL_OFF_CONTEST_ID) = *(long *)(src + GOAL_OFF_CONTEST_ID);
+                                dst[GOAL_OFF_GRADE_MET] = src[GOAL_OFF_GRADE_MET];
+                                dst[GOAL_OFF_DISPATCHED] = src[GOAL_OFF_DISPATCHED];
+                                dst[GOAL_OFF_RECORDED] = src[GOAL_OFF_RECORDED];
+                                *(EntryWordPair *)(dst + GOAL_OFF_GRADE_BLOCK0) = *(EntryWordPair *)(src + GOAL_OFF_GRADE_BLOCK0);
+                                *(EntryWordPair *)(dst + GOAL_OFF_GRADE_BLOCK1) = *(EntryWordPair *)(src + GOAL_OFF_GRADE_BLOCK1);
+                                *(long *)(dst + GOAL_OFF_GRADE_BLOCK2) = *(long *)(src + GOAL_OFF_GRADE_BLOCK2);
+                                *(long *)(dst + GOAL_OFF_GRADE_BLOCK3) = *(long *)(src + GOAL_OFF_GRADE_BLOCK3);
+                                *(long *)(dst + GOAL_OFF_GRADE) = *(long *)(src + GOAL_OFF_GRADE);
+                                *(long *)(dst + GOAL_OFF_CONTEXT) = *(long *)(src + GOAL_OFF_CONTEXT);
+                                *(long *)(dst + GOAL_OFF_SAVED_RECORD) = *(long *)(src + GOAL_OFF_SAVED_RECORD);
+                                dst[GOAL_OFF_RECORD_PRESENT] = src[GOAL_OFF_RECORD_PRESENT];
                             }
                             *(volatile long *)(record + BRACKET_OFF_GOAL_COUNT) =
                                 *(volatile long *)(record + BRACKET_OFF_GOAL_COUNT) - 1;
