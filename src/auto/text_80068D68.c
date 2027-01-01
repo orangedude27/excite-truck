@@ -6816,8 +6816,8 @@ done:
     }
 }
 
-void bta_dm_pm_btm_status(void *arg0) {
-    register u8 *p = (u8 *)arg0;
+void bta_dm_pm_btm_status(void *statusRec) {
+    register u8 *p = (u8 *)statusRec;
     u8 *entry;
     u8 *timer;
     s32 offset;
