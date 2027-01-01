@@ -3792,7 +3792,7 @@ extern s32 lbl_8055E82C;
 extern f32 lbl_8056299C;
 extern f32 lbl_805629D0;
 extern f32 lbl_805629D8;
-extern char lbl_8055AB18[], lbl_8055AB20[], lbl_8055AB24[], lbl_8055AB28[], lbl_8055AB2C[];
+extern char lbl_8055AB18[8], lbl_8055AB20[2], lbl_8055AB24[3], lbl_8055AB28[4], lbl_8055AB2C[4];
 extern char lbl_8055A964[], lbl_8055A968[], lbl_8055A974[], lbl_8055A984[], lbl_8055A98C[];
 extern void *getPlayerDrawListSlot(s32);
 extern void DrawList_loadMatrix(void *);
