@@ -14,7 +14,8 @@
 //   instruction and relocation matching except 2 rows — the target schedules
 //   `subf r0, r4, r3` (the tick subtraction) BEFORE `stwu r1, -0x10(r1)`, the
 //   candidate emits it after. The union/bias variant notes below the function
-//   are OBSOLETE, and the file body (temp form) is NOT the saved best.
+//   are OBSOLETE. This session synced the file body (was a stale temp form) to
+//   the saved best plain form; the guarded build passed.
 //   Untested next step (needs a working judge): the temp form under scheduling
 //   603, or forcing the subtraction one statement earlier, to fix the
 //   subf/stwu order.
