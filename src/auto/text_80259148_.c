@@ -1389,7 +1389,7 @@ void approachVector3(void *unused, float *out, float *a, float *b, float t)
   scaledDeltaX = step * deltaX;
   deltaZ = targetZ - baseZ;
   scaledDeltaY = step * deltaY;
-  resultX = (baseX) + (scaledDeltaX);
+  resultX = baseX + scaledDeltaX;
   scaledDeltaZ = step * deltaZ;
   resultY = baseY + scaledDeltaY;
   out[0] = resultX;
