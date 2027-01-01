@@ -1522,10 +1522,10 @@ extern float lbl_80564850, lbl_8056485C, lbl_80564860, lbl_80564890, lbl_805648B
 #pragma push
 #pragma optimization_level 4
 #pragma processor 750
-/** Set a rain object's camera-derived depth/scale fields: +0x14 = tan(fov/2)
- *  lateral spread, +0x18 = near plane + 1 (nearest drop depth), +0x1C = the far
- *  drop depth (larger root of a quadratic built from the near/far planes, the
- *  viewport right edge and tan(fov/2)), so generated drops stay in the frustum. */
+/** Fill a rain drop's camera-derived depth fields: +0x14 spread = tan(fov/2),
+ *  +0x18 depthMin = near plane + 1 (nearest drop), +0x1C depthMax = the larger
+ *  root of a quadratic in the per-player near/far planes, viewport right edge and
+ *  fov, so the drops generated around the player stay inside the frustum. */
 void updateRainDepthRange(void *rain) {
     f32 viewLeft;
     f32 viewTop;
@@ -1534,13 +1534,13 @@ void updateRainDepthRange(void *rain) {
     f32 halfFov;
     f32 nearPlane;
     f32 farPlane;
-    f32 sum;
+    f32 nearFarSum;
     f32 tanHalfFov;
-    f32 b;
-    f32 c;
-    f32 disc;
-    RainDepthObj *r = (RainDepthObj *)rain;
-    s32 *playerId = &r->playerId;
+    f32 quadB;
+    f32 quadC;
+    f32 discriminant;
+    RainDepthObj *drop = (RainDepthObj *)rain;
+    s32 *playerId = &drop->playerId;
     f32 bSquared;
 
     halfFov = getPlayerProgress(*playerId) * 0.5f;
@@ -1549,16 +1549,17 @@ void updateRainDepthRange(void *rain) {
     getPlayerViewportRect(&viewLeft, &viewTop, &viewRight, &viewBottom, *playerId);
 
     tanHalfFov = (f32)__ieee754_tan(halfFov);
-    r->tanHalfFov = tanHalfFov;
+    drop->tanHalfFov = tanHalfFov;
 
-    b = (-0.5f * (sum = farPlane + nearPlane)) - ((2.0f * farPlane) * nearPlane);
-    c = (nearPlane * (farPlane / 8.0f)) -
+    /* quadratic a*x^2 + b*x + c whose larger root is the far drop depth */
+    quadB = (-0.5f * (nearFarSum = farPlane + nearPlane)) - ((2.0f * farPlane) * nearPlane);
+    quadC = (nearPlane * (farPlane / 8.0f)) -
         ((0.015f * ((f32)viewRight * (4.0f * nearPlane))) * (farPlane - nearPlane) / (2.0f * tanHalfFov));
-    r->dropNear = 1.0f + nearPlane;
-    bSquared = b * b;
-    disc = bSquared - ((4.0f * sum) * c);
-    r->dropFar =
-        (f32)(((-b) + (f32)mslSqrt(disc)) / (2.0f * sum));
+    drop->dropNear = 1.0f + nearPlane;
+    bSquared = quadB * quadB;
+    discriminant = bSquared - ((4.0f * nearFarSum) * quadC);
+    drop->dropFar =
+        (f32)(((-quadB) + (f32)mslSqrt(discriminant)) / (2.0f * nearFarSum));
 }
 #pragma pop
 extern f32 getWeatherDeltaTime(void);
