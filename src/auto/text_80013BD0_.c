@@ -1050,9 +1050,9 @@ extern void drawPictureAt(void *, s32, f32, f32, f32, f32);
 #pragma optimize_for_size on
 #pragma use_lmw_stmw off
 /* Place a car's progress-marker image along the HUD progress bar: interpolate its x by progress between barLeft and barLeft+barWidth with half-width centering, and put it above or below barY depending on whether the car has a result index. */ void placeCarProgressMarker(void *hud, u32 resultIndex, f32 progress, f32 barLeft, f32 barY, f32 barWidth, f32 markerOffset) {
-    /* Position a UI element (arg0+0x38) horizontally by interpolating a between
-     * b and b+d with half-width centering, and place it above or below c based on
-     * arg1's sign bit, then apply the transform via drawPictureAt. */
+    /* Position a UI element (hud+0x38) horizontally by interpolating progress between
+     * barLeft and barLeft+barWidth with half-width centering, and place it above or
+     * below barY based on resultIndex's sign bit, then apply the transform via drawPictureAt. */
     f32 width, height, half, left, y, bottom, x;
     s32 noResult;
     s32 hasResult = (resultIndex >> 31) ^ 1;
