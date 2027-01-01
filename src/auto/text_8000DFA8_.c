@@ -367,12 +367,12 @@ extern s32 sCountdownLastNumber;
 extern s32 sScreenWidth, sScreenHeight;
 extern f32 gFloatThree, gFloatZeroPointZeroOne, gFloatZeroPointSeven;
 #pragma cplusplus on
-/** Draw the pre-race "3, 2, 1, GO!" countdown HUD. During the final three
- *  seconds of the race-start timer it shows the scaled elapsed-digit
- *  (retriggering the low step sound when the digit changes); in the last
- *  1.5 seconds it shows the "GO!" message, fading its alpha out. The text
- *  is drawn through two style templates fetched from the save-data object,
- *  at the saved full-screen viewport. */
+  /** Draw the pre-race "3, 2, 1, GO!" countdown HUD at the saved full-screen
+   *  viewport. During the final three seconds of the race-start timer it shows
+   *  the scaled elapsed digit (retriggering the low step sound when the digit
+   *  changes); in the last 1.5 seconds it shows the "GO!" message, fading its
+   *  alpha out. The text is drawn through two style templates fetched from the
+   *  save-data object. */
 #pragma processor 750
 extern "C" void drawRaceCountdown(void)
 {
