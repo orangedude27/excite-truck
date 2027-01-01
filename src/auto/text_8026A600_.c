@@ -91,24 +91,22 @@ typedef struct Transform_8026A698 {
 
 static inline void Mtx3MultVec_8026A698(const float *m, const float *v, float *out) {
     if (out == v) {
-        float x = v[0], y = v[1], z = v[2];
-        float t0 = z * m[6] + (x * m[0] + y * m[3]);
-        float t1 = z * m[7] + (x * m[1] + y * m[4]);
-        float t2 = z * m[8] + (x * m[2] + y * m[5]);
-        out[0] = t0;
-        out[1] = t1;
-        out[2] = t2;
+        float x, y, z;
+        float m00, m10, m20, m01, m11, m21, m02, m12, m22;
+        m10 = m[3]; m11 = m[4]; m12 = m[5]; m00 = m[0]; m01 = m[1]; m02 = m[2]; m20 = m[6]; m21 = m[7]; m22 = m[8];
+        x = v[0]; y = v[1]; z = v[2];
+        out[0] = z * m20 + (x * m00 + y * m10);
+        out[1] = z * m21 + (x * m01 + y * m11);
+        out[2] = z * m22 + (x * m02 + y * m12);
     } else {
-        float m10 = m[3], m00 = m[0], m20 = m[6];
+        float m00, m10, m20, m01, m11, m21, m02, m12, m22;
+        float y;
+        m10 = m[3]; m00 = m[0]; m20 = m[6]; m11 = m[4]; m01 = m[1]; m21 = m[7]; m12 = m[5]; m02 = m[2]; m22 = m[8];
         out[0] = v[2] * m20 + (v[0] * m00 + v[1] * m10);
-        {
-            float m11 = m[4], m01 = m[1], m21 = m[7];
-            out[1] = v[2] * m21 + (v[0] * m01 + v[1] * m11);
-        }
-        {
-            float m12 = m[5], m02 = m[2], m22 = m[8];
-            out[2] = v[2] * m22 + (v[0] * m02 + v[1] * m12);
-        }
+        y = v[1];
+        out[1] = v[2] * m21 + (v[0] * m01 + y * m11);
+        y = v[1];
+        out[2] = v[2] * m22 + (v[0] * m02 + y * m12);
     }
 }
 #pragma push
@@ -211,7 +209,10 @@ int fn_8026A698(void *arg0, int arg1) {
         *(Mat33_8026A698 *)(e + 4) = *(Mat33_8026A698 *)(p + 0x88);
         *(Vec3_8026A698 *)(e + 0x28) = *(Vec3_8026A698 *)(p + 0xAC);
         *(float *)(e + 0x34) = *(float *)(p + 0x194);
-        *(float *)(e + 0x38) = (float)atan2Thunk(*(float *)(e + 0x1C), *(float *)(e + 0x24));
+        {
+            float a = *(float *)(e + 0x24);
+            *(float *)(e + 0x38) = (float)atan2Thunk(*(float *)(e + 0x1C), a);
+        }
 
         f29 = lbl_80563D2C;
         f29 = (PSVECDotProduct((char *)(*(void **)(p + 0x140)) + 0x118, p + 0xC0) > lbl_80563D18) ? f29 : -f29;
@@ -239,7 +240,7 @@ int fn_8026A698(void *arg0, int arg1) {
 
         *(float *)(e + 0x64) *= lbl_80563D34;
         {
-            float px, py, pz;
+            float pz, py, px;
             px = *(float *)(p + 0xE4);
             *(float *)(e + 0x3C) = px;
             py = *(float *)(p + 0xE8);
@@ -283,11 +284,10 @@ int fn_8026A698(void *arg0, int arg1) {
             targetPos.z += *(float *)(p + 0xD4) * lbl_80563D3C;
 
             *(float *)(e + 0x3C) = targetPos.x;
-            *(float *)(e + 0x40) = targetPos.y;
-            *(float *)(e + 0x44) = targetPos.z;
-
             delta.x = targetPos.x - *(float *)(e + 0x48);
+            *(float *)(e + 0x40) = targetPos.y;
             delta.y = targetPos.y - *(float *)(e + 0x4C);
+            *(float *)(e + 0x44) = targetPos.z;
             delta.z = targetPos.z - *(float *)(e + 0x50);
 
             vel.x = *(float *)(e + 0x54) + lbl_80563D40 * (delta.x - *(float *)(e + 0x54));
