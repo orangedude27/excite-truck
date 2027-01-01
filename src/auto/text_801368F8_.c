@@ -54,7 +54,7 @@ typedef struct Proxer {
 #define B(p,o) (*(unsigned char *)((char *)(p)+(o)))
 extern s32 currentProxer;
 extern s32 defaultProxer;
-extern s32 sProxerAllocTag;
+extern s32 sProxerAllocTag;     /* the "Proxer" allocation tag passed to operatorNew */
 extern void linkProxerRows(void*);
 extern s32 destroyProxerTable(s32, s32);
 extern s32 operatorNew(s32, s32*);
