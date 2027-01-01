@@ -70,6 +70,7 @@ Written in decompdecomp from the decompiled code. Written pages can be edited he
 - [RNG: seven subtract-with-borrow state blocks](rng-seven-subtract-with-borrow-state-blocks.md)
 - [Role entry table: the race role slots, their lon windows and start times](role-entry-table-the-race-role-slots-their-lon-windows-and-s.md)
 - [Scene node transforms and rotation interpolation](scene-node-transforms-and-rotation-interpolation.md)
+- [Selection-mode-2 career unlock popups](selection-mode-2-career-unlock-popups.md)
 - [Shape contact probes and the push-out solver](shape-contact-probes-and-the-push-out-solver.md)
 - [Spring-wall contacts (truck wall-bounce impulses)](spring-wall-contacts-truck-wall-bounce-impulses.md)
 - [Stat memory-card section: buffer layout, keyed records and pointer relocation](stat-memory-card-section-buffer-layout-keyed-records-and-poi.md)

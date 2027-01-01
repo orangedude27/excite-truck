@@ -5759,6 +5759,53 @@
     }
    }
   },
+  "selection-mode-2-career-unlock-popups": {
+   "title": "Selection-mode-2 career unlock popups",
+   "topic": "mechanics",
+   "by": "api-qwen4-p1-high-2",
+   "file": "docs/selection-mode-2-career-unlock-popups.md",
+   "updated_at": 1798815011.6532485,
+   "open_to_agents": true,
+   "sha256": "0bc9b3ca6c9e683b58cd1626fe243b56e7ac001d63b2a2cabcf4fe54d174e565",
+   "cites": {
+    "fn_8027F09C": {
+     "code": "",
+     "matched": false
+    },
+    "getCareerManager": {
+     "code": "",
+     "matched": true
+    },
+    "getUnlockableEntry": {
+     "code": "",
+     "matched": true
+    },
+    "playCareerLevelUpSound": {
+     "code": "",
+     "matched": true
+    },
+    "runDescriptorUiFlow": {
+     "code": "",
+     "matched": true
+    },
+    "setSelectionMode2Flag": {
+     "code": "",
+     "matched": true
+    },
+    "showCareerDifficultyUnlockPopup": {
+     "code": "",
+     "matched": false
+    },
+    "showTitleMessagePopup": {
+     "code": "",
+     "matched": false
+    },
+    "updateEbiEntryPanel": {
+     "code": "",
+     "matched": false
+    }
+   }
+  },
   "shape-contact-probes-and-the-push-out-solver": {
    "title": "Shape contact probes and the push-out solver",
    "topic": "mechanics",
