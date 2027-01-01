@@ -25,7 +25,7 @@ Its 5-word header is assembled from the `lbl_802FA85C` template table (word 0 pi
 `arr[index]`, index = arg0-1), the row pointer, and `lbl_802FA898` whose +8 slot holds
 [playCareerLevelUpSound](../src/auto/text_8027E908_.c "[[playCareerLevelUpSound]]") as the header callback. Before running the flow it clears
 `selectionMode2Flag` and `careerLevelUpSoundPlayed` so the one-shot sound can fire again.
-[fn\_8027F09C](../src/auto/text_8027E908_.c "[[fn_8027F09C]]") is a sibling popup with the same row shape built from a different string
+[showUnlockMessagePopup](../src/auto/text_8027E908_.c "[[showUnlockMessagePopup]]") is a sibling popup with the same row shape built from a different string
 block (guess: same purpose for another career event).
 
 ## Selection-mode-2 flag and level-up sound

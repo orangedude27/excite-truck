@@ -6206,9 +6206,9 @@
    "file": "docs/selection-mode-2-career-unlock-popups.md",
    "updated_at": 1798815011.6532485,
    "open_to_agents": true,
-   "sha256": "0bc9b3ca6c9e683b58cd1626fe243b56e7ac001d63b2a2cabcf4fe54d174e565",
+   "sha256": "6c24e11569e779a40e2aa367f8b6f0869991b80438c48216935678ec636ea111",
    "cites": {
-    "fn_8027F09C": {
+    "showUnlockMessagePopup": {
      "code": "",
      "matched": false
     },
@@ -9037,6 +9037,24 @@
    "evidence": "Identical `struct RampScaleState` definitions (grep 's16 tab[33];') and identical applyRampScalePair bodies appear in ~15 overlay units: src/auto/text_800A485C.cpp, text_800B36CC.cpp, text_800B72EC.cpp, text_800C7C68.cpp, text_800CEB30.cpp, text_800D4F98.cpp and their siblings.",
    "cites": {
     "applyRampScalePair": {
+     "code": "",
+     "matched": true
+    }
+   }
+  },
+  "baed5877ee4d428cb38beb5d3cd92004": {
+   "basis": "assembly",
+   "page": "unit-ctors-initializers-and-the-static-destructor-chain",
+   "status": "proposed",
+   "created_at": 1798830662.2436278,
+   "updated_at": 1798830662.2436278,
+   "written": false,
+   "aside": "",
+   "by": "api-deepseek-v4.1-flash-1017-6",
+   "text": "The shared array-construction helper fn_8002F53C (unit main/runtime/array) is the Metrowerks runtime __construct_array: (ptr, ctor, dtor, size, n), declared in include/rvl_sdk/Runtime/NMWException.h; [[initTrackEffectGlobals]] passes dtor 0 because its table rows need no destruction.",
+   "evidence": "[[initTrackEffectGlobals]] calls fn_8002F53C(table, ctor, 0, 0x78, 0x40) = (ptr, ctor, dtor, size, n); include/rvl_sdk/Runtime/NMWException.h declares `void __construct_array(void*, ctor_dtor_ptr, ctor_dtor_ptr, size_t, size_t);` with the same five-parameter shape.",
+   "cites": {
+    "initTrackEffectGlobals": {
      "code": "",
      "matched": true
     }
