@@ -106,7 +106,7 @@ extern void DrawList_setAlpha(f32);
 extern void DrawList_resetAlpha(void);
 extern void MRModel_SubmitInstanceAt(s32, f32*, s32, s32);
 extern f32 lbl_80561960;
-extern f32 lbl_80561970;
+extern f32 gFZero;
 extern f32 floatQuarter;
 extern f32 lbl_80561978;
 extern f32 lbl_8056197C;
@@ -299,7 +299,7 @@ void drawFadingRecordEntries(void)
   register char *rec;
   register s32 offset;
   register s32 index;
-  f32 c70 = lbl_80561970;
+  f32 c70 = gFZero;
   f32 c60 = lbl_80561960;
   f32 c74 = floatQuarter;
   f32 t;
@@ -374,7 +374,7 @@ void shutdownModelSubsystem(void* unused) {
     destroyModelEntryPool(destroyModelManagers(unused));
 }
 
-extern f32 lbl_80561970;
+extern f32 gFZero;
 typedef struct { f32 first; f32 second; } FloatPair8016A6B0;
 /* Find the map marker position for the ring-set marker named markerName: scan the model entry table (0x2C-byte entries, name at +1, case-insensitive) and compare the paired record's type field (+4) with ringSetType; on a match return the record's two marker floats (+0x30 first, +0x38 second), otherwise (0, 0). */
 FloatPair8016A6B0 findMapMarkerPosition(const char *markerName, s32 ringSetType) {
@@ -400,8 +400,8 @@ FloatPair8016A6B0 findMapMarkerPosition(const char *markerName, s32 ringSetType)
     }
     {
         FloatPair8016A6B0 result;
-        result.first = lbl_80561970;
-        result.second = lbl_80561970;
+        result.first = gFZero;
+        result.second = gFZero;
         return result;
     }
 }
@@ -411,7 +411,7 @@ FloatPair8016A6B0 findMapMarkerPosition(const char *markerName, s32 ringSetType)
 #pragma processor 750
 /* Count the records of the named model group that the object has passed: an
  * entry counts when (record position - object position) dot the record's local
- * Z axis is below the zero threshold lbl_80561970. */
+ * Z axis is below the zero threshold gFZero. */
 s32 countGroupEntriesPassed(const char *groupName, s32 objectIndex) {
     register void *object;
     register s32 groupNameOffset;
@@ -424,7 +424,7 @@ s32 countGroupEntriesPassed(const char *groupName, s32 objectIndex) {
     passedCount = 0;
     object = ((void*(*)(s32))getRegisteredObject)(objectIndex);
     if (object != 0) {
-        planeThreshold = lbl_80561970;
+        planeThreshold = gFZero;
         groupIndex = 0;
         groupNameOffset = 0;
         recordOffset = 0;
@@ -783,7 +783,7 @@ s32 buildCoursePathGraph(void) {
     if (((s32 (*)(void *, void *))(*(void ***)obj)[3])(obj, cfg) != 0) {
         iter = ((void *(*)(void *))getQuietValueFile)(((void *(*)(void *, void *))(*(void ***)obj)[5])(obj, cfg));
         if (iter != 0) {
-            limit = lbl_80561970;
+            limit = gFZero;
             base = lbl_8056195C;
             for (j = 0; (item = ((void *(*)(void *, s32))(*(void ***)iter)[3])(iter, j)) != 0; j++) {
                 if (strcmp(((char *(*)(void *))(*(void ***)item)[2])(item), sRadiusScoreModeKey + 0x24) == 0) {
