@@ -1086,8 +1086,6 @@ extern s32 gCameraShakeProfile[];
     p[14] = zeroValue;
 }
 
-/* Tail-call thunk: forwards its arguments unchanged to updateCarChaseCamera, the car
- * camera/physics update, giving callers a separate entry point to that routine. */
 /* Tail-call thunk: forwards its arguments unchanged to updateCarChaseCamera, giving camera-mode setup a separate entry point to the car chase-camera update. */ void updateCarChaseCameraThunk(void) { updateCarChaseCamera(); }
 
 void setupCameraForMode(void *mode, void *camera) {
