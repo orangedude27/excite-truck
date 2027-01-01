@@ -14,7 +14,7 @@ extern "C" const char sKeyDropHeight[];
 extern "C" const f32 sOneInchInMeters;
 extern "C" {
 __declspec(section ".sdata") extern const char sKeyEWSound[];
-__declspec(section ".sdata") extern const char lbl_8055B3C0[];
+__declspec(section ".sdata") extern const char sKeyVolume[];
 extern const char lbl_8033B578[];
 extern const char lbl_80488898[];
 extern u8 sStageSoundList;
@@ -3553,8 +3553,8 @@ extern "C" void fn_801FC4E8(void *self, void *arg1) {
         data->c = c;
         s32 first = ((ManagerLookup *)soundPropertyManager)->lookup(name, data->b);
         s32 key = resource->get(name, first);
-        ((ManagerFinish *)soundPropertyManager)->finish(lbl_8055B3C0);
-        f32 value = ((ResourceValue *)resource)->value(lbl_8055B3C0);
+        ((ManagerFinish *)soundPropertyManager)->finish(sKeyVolume);
+        f32 value = ((ResourceValue *)resource)->value(sKeyVolume);
         data->item = createSound3D(key, 8, (void *)lbl_80488898, data);
         if (data->item != 0) {
             void *item = data->item;
