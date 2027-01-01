@@ -2683,7 +2683,7 @@ extern "C" int initRecordValueInPlace(void *, int, int, int, int);
 extern "C" int getStatCurrentValue(void *);
 extern "C" int formatTime(void *, int, int);
 extern "C" int getLocalizedText(int);
-extern "C" int fn_80283B58(void) {
+extern "C" int selectNextEbiRecord(void) {
     class Child {
     public:
         virtual void d0();
