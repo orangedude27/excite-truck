@@ -3908,14 +3908,14 @@ void drawHiScoreTargetEntry(void *entry, s32 color) {
     Vec3_local lightPos;
     Vec3_local instancePos;
     s32 lightSlot;
-    void *entryBytes = entry;
-    s32 mode = *(s32 *)((u8 *)entryBytes + 0x38);
+    void *entryBase = entry;
+    s32 mode = *(s32 *)((u8 *)entryBase + 0x38);
     if (mode == 3) {
         lightSlot = color;
         noopGXLightInit(&lightSlot);
         orientTargetModelInstances(setLightAttenuation(&lightPos,
-            *(f32 *)entryBytes, *(f32 *)((u8 *)entryBytes + 4), *(f32 *)((u8 *)entryBytes + 8)),
-            *(f32 **)((u8 *)entryBytes + 0xB8));
+            *(f32 *)entryBase, *(f32 *)((u8 *)entryBase + 4), *(f32 *)((u8 *)entryBase + 8)),
+            *(f32 **)((u8 *)entryBase + 0xB8));
         return;
     }
     if (mode == 4) {
@@ -3924,9 +3924,9 @@ void drawHiScoreTargetEntry(void *entry, s32 color) {
         f32 *matrix;
         savedContext = setDrawListColor(color);
         savedState = setLightAmbientColor(0);
-        scratchPos.z = *(f32 *)((u8 *)entryBytes + 8);
-        raisedY = sOnePointTwoFive + *(f32 *)((u8 *)entryBytes + 4);
-        scratchPos.x = *(f32 *)entryBytes;
+        scratchPos.z = *(f32 *)((u8 *)entryBase + 8);
+        raisedY = sOnePointTwoFive + *(f32 *)((u8 *)entryBase + 4);
+        scratchPos.x = *(f32 *)entryBase;
         scratchPos.y = raisedY;
         pos.x = scratchPos.x;
         pos.y = scratchPos.y;
@@ -3957,8 +3957,8 @@ void drawHiScoreTargetEntry(void *entry, s32 color) {
         s32 savedState, savedContext;
         savedContext = setDrawListColor(color);
         savedState = setLightAmbientColor(0);
-        drawTargetModelInstances(setLightAttenuation(&instancePos, *(f32 *)entryBytes,
-            sOnePointTwoFive + *(f32 *)((u8 *)entryBytes + 4), *(f32 *)((u8 *)entryBytes + 8)), 0, 0);
+        drawTargetModelInstances(setLightAttenuation(&instancePos, *(f32 *)entryBase,
+            sOnePointTwoFive + *(f32 *)((u8 *)entryBase + 4), *(f32 *)((u8 *)entryBase + 8)), 0, 0);
         setLightAmbientColor(savedState);
         setDrawListColor(savedContext);
     }
