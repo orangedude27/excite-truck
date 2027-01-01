@@ -765,23 +765,24 @@ extern "C" void drawLapTitle(s32 lapRecordTable, s32 player) {
     /* Stack frame: the eight pane ids looked up by name, the fade thresholds, and the
      * scratch strings the panes get drawn with. */
     struct PaneState {
-        s32 rightPaneIds[4];
-        s32 leftPaneIds[4];
-        LapTitleThresholds thresholds;
-        char lapText[30];
+        s32 rightPaneIds[4];            /* right-hand pane id for each fade band */
+        s32 leftPaneIds[4];             /* left-hand pane id for each fade band */
+        LapTitleThresholds thresholds;  /* the four fade times, copied from sLapTitleFadeSeconds */
+        char lapText[30];               /* the lap number, formatted for the right pane */
         u16 pad;
-        char rightLabel[32];
-        char leftLabel[32];
-        char text[32];
+        char rightLabel[32];            /* localized text drawn in the right pane */
+        char leftLabel[32];             /* localized text drawn in the left pane */
+        char paneName[32];              /* "Left01".."Right04": the name a pane is looked up by */
     } paneState;
     LapWidget* widget = (LapWidget*)laptitleLayout;
     paneState.thresholds = *(LapTitleThresholds*)sLapTitleFadeSeconds;
     if (widget != 0 && elapsed < paneState.thresholds.time[3]) {
-        for (s32 row = 0; row < 2; row++) {
-            s32* paneIds = (row == 0) ? paneState.leftPaneIds : paneState.rightPaneIds;
-            for (s32 col = 0; col < 4; col++) {
-                boundedSprintf(paneState.text, 0x20, sPaneNameFormat, (row == 0) ? sPaneSideLeft : sPaneSideRight, col);
-                paneIds[col] = widget->findPane(paneState.text);
+        /* Resolve the four panes of the left side, then the four of the right side. */
+        for (s32 side = 0; side < 2; side++) {
+            s32* paneIds = (side == 0) ? paneState.leftPaneIds : paneState.rightPaneIds;
+            for (s32 slot = 0; slot < 4; slot++) {
+                boundedSprintf(paneState.paneName, 0x20, sPaneNameFormat, (side == 0) ? sPaneSideLeft : sPaneSideRight, slot);
+                paneIds[slot] = widget->findPane(paneState.paneName);
             }
         }
         void* raceState = getGameStateSub();
