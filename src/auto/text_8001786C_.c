@@ -470,7 +470,7 @@ extern "C" void applyForceChassisOverride(void *outList, s32 contextId) {
         virtual char *get(const char *, void *);
     };
     struct DavMapHolder { char pad[0x80]; DavMapInterface *iface; };
-    extern char lbl_80558C18;
+    extern char sCarOverrideNoneName;
     extern char lbl_80558C1C;
     extern void boundedSprintf(void *, s32, const char *, ...);
     extern int stricmp(const char *, const char *);
@@ -498,7 +498,7 @@ extern "C" void applyForceChassisOverride(void *outList, s32 contextId) {
             }
         }
         if (mappedName != 0 && found != 0) {
-            if (stricmp(mappedName, &lbl_80558C18) != 0) {
+            if (stricmp(mappedName, &sCarOverrideNoneName) != 0) {
                 entry[10] = *(s32 *)((char *)findRecordByName(mappedName, 0) + 4);
             }
         } else {
@@ -506,7 +506,7 @@ extern "C" void applyForceChassisOverride(void *outList, s32 contextId) {
             char *resultName;
             boundedSprintf(carKey, 0x20, &lbl_80558C1C, i + 1);
             resultName = nameIface->get(carKey, carTypeName);
-            if (stricmp(resultName, &lbl_80558C18) != 0) {
+            if (stricmp(resultName, &sCarOverrideNoneName) != 0) {
                 entry[10] = *(s32 *)((char *)findRecordByName(resultName, 0) + 4);
             }
         }
