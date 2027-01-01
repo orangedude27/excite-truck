@@ -1352,20 +1352,20 @@ void updateAchievementBannerOrientation(void *banner, float frameDt) {
 void vec3DotProduct(void) { PSVECDotProduct(); }
 
 /* Rate-limited lerp of one 3D vector toward another: step = min(1, 4.1 * t),
- * out = a + step * (b - a), per component. The first parameter is unused (an
- * artifact of the original call site). */
-void approachVector3(void *unused, float *out, float *a, float *b, float t)
+ * out = from + step * (to - from), per component. The first parameter is unused
+ * (an artifact of the original call site). */
+void approachVector3(void *unused, float *out, float *from, float *to, float t)
 {
-  float targetX;
-  float targetY;
+  float toX;
+  float toY;
   float deltaX;
   float deltaY;
   float deltaZ;
   float scaledDeltaX;
-  float baseX;
-  float baseY;
-  float baseZ;
-  float targetZ;
+  float fromX;
+  float fromY;
+  float fromZ;
+  float toZ;
   float scaledDeltaY;
   float resultX;
   float scaledDeltaZ;
@@ -1378,24 +1378,24 @@ void approachVector3(void *unused, float *out, float *a, float *b, float t)
   rate = sVectorApproachRate * t;
   step = (step < rate) ? (step) : (rate);
   } while (0);
-  targetX = b[0];
-  baseX = a[0];
-  targetY = b[1];
-  deltaX = targetX - baseX;
-  baseY = a[1];
-  targetZ = b[2];
-  deltaY = targetY - baseY;
-  baseZ = a[2];
+  toX = to[0];
+  fromX = from[0];
+  toY = to[1];
+  deltaX = toX - fromX;
+  fromY = from[1];
+  toZ = to[2];
+  deltaY = toY - fromY;
+  fromZ = from[2];
   scaledDeltaX = step * deltaX;
-  deltaZ = targetZ - baseZ;
+  deltaZ = toZ - fromZ;
   scaledDeltaY = step * deltaY;
-  resultX = baseX + scaledDeltaX;
+  resultX = fromX + scaledDeltaX;
   scaledDeltaZ = step * deltaZ;
-  resultY = baseY + scaledDeltaY;
+  resultY = fromY + scaledDeltaY;
   out[0] = resultX;
   ;
   out[1] = resultY;
-  out[2] = baseZ + scaledDeltaZ;
+  out[2] = fromZ + scaledDeltaZ;
 }
 /* Single-precision square root: delegates to the double sqrt wrapper and rounds back to float. */
 float floatSqrt(float x) {
