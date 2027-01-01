@@ -288,7 +288,9 @@ void computeEngineSoundCurve(void *arg0, const float *arg1)
 /* Build the 6-float input bundle for computeEngineSoundCurve from one car's tuning
  * fields (the gCarTable entry's +0x32c block): two RPM-style values scaled by
  * "fieldScale" and normalized by the 746.0 / 1.35725 constants, two values scaled
- * by factorA/factorB and two raw values, then fit the engine-sound curve into dst. */
+ * by factorA/factorB and two raw values, then fit the engine-sound curve into dst.
+ * `source` is the car object the tuning fields point into; this helper never reads it
+ * directly (the caller, fillCarEntry, passes it only for the field pointers it derived). */
 void buildCarEngineSoundCurve(void *dst, float * __restrict fields, void *source, float fieldScale, float factorA, float factorB) {
     float values[6];
     values[0] = (fields[0x54 / 4] * fieldScale) / engineSoundRpmDivisor;
