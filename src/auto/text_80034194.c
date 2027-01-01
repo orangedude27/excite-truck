@@ -609,8 +609,8 @@ extern char lbl_80301E30[];
 #pragma readonly_strings off
 /* Boot a DSP task: wait for the DSP's mail, send it the task's IRAM/ARAM
  * region and start vector, then dump the task fields on the debug console. */
-void __DSP_boot_task(void *arg0) {
-    DSPTask *task = (DSPTask *)arg0;
+void __DSP_boot_task(void *taskParam) {
+    DSPTask *task = (DSPTask *)taskParam;
     volatile u32 mail;
     while (DSPCheckMailFromDSP() == 0) {}
     mail = DSPReadMailFromDSP();
