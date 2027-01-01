@@ -236,6 +236,10 @@ void resetEffectEntry(void *entry) { ((unsigned char *)entry)[4] = 0; }
  * is dropped by copying the last goal over it), then derive the bracket cleared/reached,
  * all-goals-met and unlock-grade flags and the status text.  Returns the record's valid flag;
  * loadValueFileIntoTable drops the record when it is 0.
+ *
+ * The goal list runs from 0x18 to the status text at 0x18C, so a record has room for at most
+ * six 0x3C-byte goal entries.  bracketBase is the base of the caller's 0x1F4-stride record
+ * array: loadValueFileIntoTable uses it to place the record, this routine does not touch it.
  */
 extern "C" long loadBracketRecord(void *self, void *item, void *bracketBase) {
 #pragma scheduling 603
@@ -1333,19 +1337,14 @@ void *initEventPathRegistry(void *registry, long context) {
 }
 
 #pragma push
-#pragma scheduling 750
+#pragma scheduling generic
 long destroyEventPathOracle(long arg0, long arg1) {
-    unsigned long offset;
     long i;
     if (arg0 != 0) {
         *(long *)(arg0 + 4) = 0;
-        i = 0;
         *(long *)(arg0 + 0xAF10) = 0;
-        offset = 0;
-        while (i < *(long *)(arg0 + 0xB00C)) {
-            releaseValueFile(*(long *)(*(long *)(arg0 + 0xB008) + offset));
-            offset += 4;
-            i++;
+        for (i = 0; i < *(long *)(arg0 + 0xB00C); i++) {
+            releaseValueFile((*(long **)(arg0 + 0xB008))[i]);
         }
         *(long *)(arg0 + 0xB00C) = 0;
         if ((void *)(arg0 + 0xB008) != 0) {
@@ -1373,7 +1372,6 @@ long destroyEventPathOracle(long arg0, long arg1) {
     }
     return arg0;
 }
-#pragma pop
 /* Acquire the shared EventPathOracle (the career/challenge event path table):
  * build and initialize it on first use, otherwise just add a user. */
 void acquireEventPathOracle(long contestContext) {
