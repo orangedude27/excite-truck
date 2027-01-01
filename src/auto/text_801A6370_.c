@@ -39,6 +39,10 @@
 //   (1798821587) — the ticksToSeconds lease did NOT expire on its own; the
 //   app-side clear (suggested in session E) is now the ONLY unblock. Do not
 //   poll further; ask the user to clear token 3653fdbd440e086b45a4989c.
+// - Session G: blockage re-verified (release_function/get_candidate/get_function
+//   still strip target_function; claim_readable still refuses on the stuck lease;
+//   docs/mod queues empty). No other claimable work existed. The app-side lease
+//   clear + tool fix remain the required next actions.
 
 extern void constructCarBase(void);
 extern void *constructSplinePoint(void *);
