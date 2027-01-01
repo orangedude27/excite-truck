@@ -1103,10 +1103,12 @@ extern f32 lbl_8056489C;
 extern f32 lbl_805648A0;
 extern double lbl_80564848;
 #pragma optimization_level 4
-/* Weather particle emitter frustum setup: from the player camera config, store tan(FOV/2) at +0x20,
- * near plane + 0.3 at +0x24, and the near root of the depth quadratic (near/far planes and viewport
- * width) at +0x28, the spawn depth range generateParticlePoints later samples. cameraZ is unused
- * (kept for the caller's call shape). */
+/** Weather particle emitter frustum setup. From this player's camera config (index at +0x1C) it
+ *  stores the spawn-depth range that generateParticlePoints samples: +0x20 = tan(FOV/2), the
+ *  lateral spread per unit depth (SnowEmitter::spread), +0x24 = near plane + 0.3
+ *  (SnowEmitter::depthMin) and +0x28 = near root of the depth quadratic built from both planes
+ *  and the viewport width (SnowEmitter::depthMax). cameraZ is unused and kept only for the
+ *  caller's call shape. */
 void setupWeatherParticleFrustum(void *emitter, s32 cameraZ) {
     f32 viewportLeft;
     f32 viewportTop;
