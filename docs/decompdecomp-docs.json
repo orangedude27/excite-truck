@@ -8007,6 +8007,28 @@
   "docs/sdk.md"
  ],
  "facts": {
+  "063687a04c27409c8102782d790c2a82": {
+   "basis": "matched",
+   "page": "nw4hbm-snd-voices-channel-axvoice-waveplayer-and-the-task-qu",
+   "status": "proposed",
+   "created_at": 1798804154.2726197,
+   "updated_at": 1798804154.2726197,
+   "written": false,
+   "aside": "",
+   "by": "api-qwen4-p0-high-2",
+   "text": "AxManager is a singleton at lbl_80407F6C, constructed once by GetInstance (byte lbl_8055DE18, global dtor deleteEmissionManager). Its ctor builds the fixed voice pool of 0x40 AxVoices of 0x1B0 bytes at +0x2C via the runtime array helper fn_8002F53C, initializes three embedded link lists (+0x08/+0x14/+0x20, head +0x24) plus three 0xC-byte nodes at +0x6CCC, and sets emission state at +0x6C30 to unit (1.0) volume/mix defaults.",
+   "evidence": "[[__ct__Q46nw4hbm3snd6detail9AxManagerFv]] (0x800E279C) and [[GetInstance__Q46nw4hbm3snd6detail9AxManagerFv]] read this session; ctor body shows the voice pool, link lists and emission defaults; GetInstance shows the singleton byte lbl_8055DE18 and dtor registration.",
+   "cites": {
+    "GetInstance__Q46nw4hbm3snd6detail9AxManagerFv": {
+     "code": "",
+     "matched": true
+    },
+    "__ct__Q46nw4hbm3snd6detail9AxManagerFv": {
+     "code": "",
+     "matched": true
+    }
+   }
+  },
   "136cf2d230d942e29fdeacd5fcc3b5f3": {
    "basis": "matched",
    "page": "unit-ctors-initializers-and-the-static-destructor-chain",
