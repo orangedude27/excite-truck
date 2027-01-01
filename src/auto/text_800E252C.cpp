@@ -1,8 +1,6 @@
 typedef int s32;
 struct LinkList { int a; /* count of entries linked */ void* next; void* prev; };
 struct MixEntry { float volume; float mix; int pad0; int pad1; };
-typedef LinkList LLTmp;
-typedef MixEntry ElemTmp;
 extern float lbl_80560F20;
 extern float kOneScalar;
 extern double lbl_80560F28;
