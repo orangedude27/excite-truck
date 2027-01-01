@@ -1170,9 +1170,10 @@ extern "C" void dispatchObstacleEventForVehicle(void *obstacle, const float *hit
   float forceFactor;
   float thresholdSpeed;
   float thresholdSquared;
-  if ((eventCode >= 100) && ((*(((unsigned char *) obstacle) + 0x220)) == 0))
+  /* Hit codes are >= 100; an obstacle that is already reacting (+0x220) ignores the event. */
+  if ((eventCode >= 100) && (*(unsigned char *)((char *)obstacle + 0x220) == 0))
   {
-    forceFactor = *((float *) (((char *) obstacle) + 0xD4));
+    forceFactor = *(float *)((char *)obstacle + 0xD4);
     thresholdSpeed = sImpactSpeedThresholdScale * forceFactor;
     thresholdSquared = thresholdSpeed * thresholdSpeed;
     if (PSVECDotProduct((Vec *) hitVelocity, (Vec *) hitVelocity) > thresholdSquared)
