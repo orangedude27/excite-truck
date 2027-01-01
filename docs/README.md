@@ -80,6 +80,7 @@ Written in decompdecomp from the decompiled code. Written pages can be edited he
 - [Scene node transforms and rotation interpolation](scene-node-transforms-and-rotation-interpolation.md)
 - [Selection-mode-2 career unlock popups](selection-mode-2-career-unlock-popups.md)
 - [Shape contact probes and the push-out solver](shape-contact-probes-and-the-push-out-solver.md)
+- [Shape hit dispatch: external impulses and sound-event triggers](shape-hit-dispatch-external-impulses-and-sound-event-trigger.md)
 - [Spring-wall contacts (truck wall-bounce impulses)](spring-wall-contacts-truck-wall-bounce-impulses.md)
 - [Stat memory-card section: buffer layout, keyed records and pointer relocation](stat-memory-card-section-buffer-layout-keyed-records-and-poi.md)
 - [Streaming sound (StrmSound) lifecycle](streaming-sound-strmsound-lifecycle.md)

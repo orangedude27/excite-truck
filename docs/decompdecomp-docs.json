@@ -6349,6 +6349,37 @@
     }
    }
   },
+  "shape-hit-dispatch-external-impulses-and-sound-event-trigger": {
+   "title": "Shape hit dispatch: external impulses and sound-event triggers",
+   "topic": "mechanics",
+   "by": "api-deepseek-v4.1-flash-1017-6",
+   "file": "docs/shape-hit-dispatch-external-impulses-and-sound-event-trigger.md",
+   "updated_at": 1798829521.457249,
+   "open_to_agents": true,
+   "sha256": "840ab38ea3a2c33bc9c69640ff94e7decc6b0de1da829ac110c166f24dbd509c",
+   "cites": {
+    "applyExternalImpulse": {
+     "code": "",
+     "matched": true
+    },
+    "dispatchShapeHit": {
+     "code": "",
+     "matched": true
+    },
+    "hitSoeventTrigger": {
+     "code": "",
+     "matched": true
+    },
+    "notifySoeventListeners": {
+     "code": "",
+     "matched": true
+    },
+    "runVehicleSoeventInstance": {
+     "code": "",
+     "matched": true
+    }
+   }
+  },
   "split-screen-overlay-drawing": {
    "title": "Split-screen overlay drawing",
    "topic": "other",
