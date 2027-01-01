@@ -130,6 +130,13 @@
 //   pages_to_check, claim_mod all empty; no fn_* names left in any src .c/.cpp/.h).
 //   No source changes to any function body. Same required user actions: clear
 //   lease token 3653fdbd440e086b45a4989c and fix the argument-stripping bug.
+// - Session U: bug re-verified (release_function with claim token/next_experiment,
+//   get_candidate, get_function all strip target_function; claim_readable refused;
+//   facts_to_write, pages_to_check, claim_mod all empty). Held lease is now token
+//   9691587dac74ed8fd96f5fe8, expires_at 1798831366 — a THIRD expiry (after
+//   1798823179 and 1798823625), so something renews it between sessions; polling
+//   does not. No source changes to any function body. Same required user actions:
+//   clear the ticksToSeconds lease and fix the target_function argument bug.
 
 extern void constructCarBase(void);
 extern void *constructSplinePoint(void *);
