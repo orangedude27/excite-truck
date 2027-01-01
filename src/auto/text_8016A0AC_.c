@@ -999,9 +999,9 @@ int destroyModelManagers(void) {
         offset += 0x28;
         count++;
     }
-    if (gModelEntryPool.ptr10 != 0) {
-        freeArrayWithCallback(gModelEntryPool.ptr10, destroyModelInstanceElement);
-        gModelEntryPool.ptr10 = 0;
+    if (gModelEntryPool.mechaHeader != 0) {
+        freeArrayWithCallback(gModelEntryPool.mechaHeader, destroyModelInstanceElement);
+        gModelEntryPool.mechaHeader = 0;
         gModelEntryPool.cap = 0;
         gModelEntryPool.data = 0;
         gModelEntryPool.count = 0;
