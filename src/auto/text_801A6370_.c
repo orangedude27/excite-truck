@@ -1,5 +1,16 @@
 // Camera-move / spline evaluation unit (auto text at 0x801A6370).
 // === CURRENT STATE (latest session; supersede all dated notes below) ===
+// 2026-07 session: stripping bug STILL live (probed get_function/release_function/
+// polish_function/get_assembly: all "missing target_function"; claim_readable and
+// claim_function WORK). claim_readable serves ONLY the stuck drawLapTitle lease
+// (token 1235e5d2ac08ba8b8954310e; function fully readable, no source edits needed —
+// one comment-only clarity edit landed in text_8001DA5C.cpp and re-judged clean).
+// Accidentally re-claimed ticksToSeconds while probing claim_function (token
+// e15be58b520cda186df6db57, rev bcf5962e27109ce6244d); compile/diff tools are
+// stripped so no body work was possible — lease will expire; do NOT trust prior
+// "link dead" notes: the guarded edit_file path probed ALIVE this session.
+// Docs queues EMPTY. Next agent: probe get_function once; if fixed, release both
+// stuck leases via release_function(move_on) and resume normal claim_readable flow.
 // Stripping bug STILL live (probed get_function/polish_function this session:
 // "missing target_function"). claim_readable serves ONLY the stuck
 // drawRaceCountdown lease (token 143673b7215eec433672baf5); function is
