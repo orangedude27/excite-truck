@@ -478,6 +478,9 @@ static inline s32 fn_8001931C_find_inl(char *base, const char *name) {
 #pragma use_lmw_stmw off
 #pragma cplusplus on
 #pragma opt_lifetimes off
+/* Show the status message for a named unlockable record: "past the end" when its
+   stat total is over the upper bound, "in range" when at/past the lower bound,
+   otherwise the default message; unknown names fall through to the default. */
 extern "C" void fn_8001931C(s32 name) {
     char *p;
     char *strings;
