@@ -74,7 +74,7 @@ extern char sPercentSFormat;
 extern void formatTenthsTime(void *, s32, f32);
 extern void hudDrawWidgetPair(void *, const char *, const char *, s32);
 extern void setUiTextRaw(void *, const char *, const char *, ...);
-extern void fn_8016A438(void);
+extern void drawFadingRecordEntries(void);
 extern char sObjectFileName[];
 extern char sObjectFileNumberedName[];
 extern f32 sZeroScale;
@@ -2669,7 +2669,7 @@ outer_check:
 
 #pragma cplusplus reset
 void updateModelEntriesIfNoneActive(void *container) {
-    /* If none of the container's items has its in-use flag (byte at +8) set, run the model-entry update fn_8016A438. */
+    /* If none of the container's items has its in-use flag (byte at +8) set, run the model-entry update drawFadingRecordEntries. */
     s32 itemOffset;
     s32 foundActiveItem;
     s32 itemCount = *(s32 *)((u8 *)container + 8);
@@ -2685,7 +2685,7 @@ void updateModelEntriesIfNoneActive(void *container) {
         }
     }
     if (foundActiveItem == 0) {
-        fn_8016A438();
+        drawFadingRecordEntries();
     }
 }
 

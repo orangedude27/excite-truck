@@ -291,7 +291,7 @@ extern f32 lbl_80561960;
 }
 #pragma push
 #pragma processor 750
-void fn_8016A438(void)
+void drawFadingRecordEntries(void)
 {
   Blk8016A438 blk;
   register s32 j;

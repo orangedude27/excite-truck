@@ -3808,7 +3808,7 @@ extern void drawHiScoreTargetEntry(void *, s32); /* draw one hi-score target ent
 extern s32 fn_801537CC(s32, s32, f32); /* blend two packed RGBA colors by factor t */
 extern void *getEntryColorRecord(void *); /* address an entry's 0x14-byte colour record */
 extern void noopLightUpdateHook(void);
-extern void fn_8016A438(void);
+extern void drawFadingRecordEntries(void);
 extern s32 getCurrentPlayerIndex(void);
 #pragma push
 #pragma use_lmw_stmw off
@@ -3877,7 +3877,7 @@ extern "C" void updatePlayerLightColors(void *managerArg) {
  }
 done:
  noopLightUpdateHook();
- fn_8016A438();
+ drawFadingRecordEntries();
 }
 
 #pragma cplusplus off
