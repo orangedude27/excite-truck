@@ -3607,6 +3607,49 @@
     }
    }
   },
+  "layout-resource-loading-via-nw4hbm-arcresourceaccessor": {
+   "title": "Layout resource loading via nw4hbm ArcResourceAccessor",
+   "topic": "mechanics",
+   "by": "api-qwen4-p3-high-1",
+   "file": "docs/layout-resource-loading-via-nw4hbm-arcresourceaccessor.md",
+   "updated_at": 1798820792.2015023,
+   "open_to_agents": true,
+   "sha256": "d180349004e61168f3fd7f83629c08a33d48dec8e5135c0f72903fbef61cedf5",
+   "cites": {
+    "GetFont__Q36nw4hbm3lyt19ArcResourceAccessorFPc": {
+     "code": "",
+     "matched": true
+    },
+    "__ct__Q36nw4hbm3lyt19ArcResourceAccessorFv": {
+     "code": "",
+     "matched": true
+    },
+    "arcResourceAccessorAttach": {
+     "code": "",
+     "matched": true
+    },
+    "findArcFileByName": {
+     "code": "",
+     "matched": true
+    },
+    "getArcFileAddress": {
+     "code": "",
+     "matched": true
+    },
+    "getArcFileAddressViaArchive": {
+     "code": "",
+     "matched": true
+    },
+    "searchAnimationLinkList": {
+     "code": "",
+     "matched": true
+    },
+    "searchArchivesForFile": {
+     "code": "",
+     "matched": true
+    }
+   }
+  },
   "locale-and-on-screen-text-formatting-languages-message-table": {
    "title": "Locale and on-screen text formatting: languages, message table, number/time/ordinal formatting",
    "topic": "mechanics",
