@@ -422,7 +422,7 @@ extern "C" void fn_8027EEE4(int arg0) {
     extern int lbl_802FA85C[];
     extern int lbl_802FA898[];
     extern char sCareerDifficultyUnlockedEventPath[];
-    extern char lbl_803481F8[];
+    extern char sEventPathCongratulationsText[];
     extern char lbl_804B3018[];
     extern int sMessageFieldName;
     extern int sTitleFieldName;
@@ -451,7 +451,7 @@ extern "C" void fn_8027EEE4(int arg0) {
     index = arg0 - 1;
     objects[0][3] = zero;
     objects[0][4] = zero;
-    arg0 = ((int (*)(int, int))getLocalizedText)((int)lbl_803481F8, (int)lbl_804B3018);
+    arg0 = ((int (*)(int, int))getLocalizedText)((int)sEventPathCongratulationsText, (int)lbl_804B3018);
     three = 3;
     objects[1][3] = 0;
     objects[1][0] = (int)&sTitleFieldName;
