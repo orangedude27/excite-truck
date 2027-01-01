@@ -277,8 +277,8 @@ void UIStyle_release(int styleIndex) {
     if (*(void **)(record + 0x70) != 0) releaseArtSet(*(void **)(record + 0x70));
 
     record[0] = gUIStyleDefaultRecord[0];
-    dst = (struct Record74 *)(gUIStyleRecords + styleIndex * 0x74);
-    src = (const struct Record74 *)gUIStyleDefaultRecord;
+    dst = (struct UIStyleRecord *)(gUIStyleRecords + styleIndex * 0x74);
+    src = (const struct UIStyleRecord *)gUIStyleDefaultRecord;
     dst->w4 = src->w4;
     dst->w8 = src->w8;
     dst->wC = src->wC;
