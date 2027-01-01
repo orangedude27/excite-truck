@@ -108,7 +108,7 @@ extern int lbl_80498E98[5];
 extern int lbl_802FA63C[5];
 extern char dbgEmptyLabel[];
 extern char sEmptyItemLabel[];
-extern char lbl_8055C260[];
+extern char sDecimalFormat[];
 extern char lbl_8055C264[];
 extern char lbl_8055C26C[];
 extern char lbl_8055C274[];
@@ -119,7 +119,7 @@ extern char lbl_8055C28C[];
 #pragma scheduling invalid_target
 __declspec(section ".sdata") extern char dbgEmptyLabel[];
 __declspec(section ".sdata") extern char sEmptyItemLabel[];
-__declspec(section ".sdata") extern char lbl_8055C260[];
+__declspec(section ".sdata") extern char sDecimalFormat[];
 __declspec(section ".sdata") extern char lbl_8055C264[];
 __declspec(section ".sdata") extern char lbl_8055C26C[];
 __declspec(section ".sdata") extern char lbl_8055C274[];
@@ -281,7 +281,7 @@ extern "C" int runAchievementLevelDialog(void **arg0) {
     }
     dialog.flag4A = 1;
     for (i = 1; i <= 5; ++i) {
-        ((int (*)(char *, int, const char *, ...))boundedSprintf)(levelBuf[i - 1], 0x20, lbl_8055C260,
+        ((int (*)(char *, int, const char *, ...))boundedSprintf)(levelBuf[i - 1], 0x20, sDecimalFormat,
                     getAchievementLevelValue(*(int *)((char *)arg0 + 0x18), i));
     }
 
