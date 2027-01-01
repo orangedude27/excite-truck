@@ -51,6 +51,7 @@ extern void fn_8000D838(void *record);
      when unblocked: compile_and_diff to confirm the baseline, then try (1)/(2). */
 void initPiQuarterDefault55F7A0(void) {
     registerStaticDtorRecord(&sStaticDtorRecord55F798);
+    s_piQuarter = sPiQuarterConst;
 }
 __declspec(section ".ctors") void (* const _ctor_fn_80297D30_0)(void) = initPiQuarterDefault55F7A0;
 #pragma force_active reset
