@@ -4305,6 +4305,9 @@ extern float getFrameDeltaTime(void);
 extern void requestFade(int);
 extern char sRankCategoryNameUpper[];
 static inline void fn_80286A34_select(int idx) {
+    /* Selects entry `idx` of the EBI list: sets selectedEbiEntry and fills the
+     * detail fields (name at +0x100, value string at +0x120, stat time or the
+     * localized "none" text at +0x140, id into lbl_8055C7E0). */
     char *base = (char *)&gUiMenuState;
     struct Fn80283E28Obj **items = *(struct Fn80283E28Obj ***)(base + 0xE0);
     struct Fn80283E28Obj *obj;
