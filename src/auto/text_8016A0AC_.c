@@ -72,7 +72,7 @@ extern char sRingCreatedLogMsg[];
 extern char strDashLine[];
 extern char fmtRingsOutOfOrder[];
 extern char strDashLineLong[];
-extern char lbl_803305D8[];
+extern char fmtRingSetNameMissing[];
 extern char sModelRecordTable[];
 extern char keyRing[];
 extern char keyName1[];
@@ -898,7 +898,7 @@ s32 buildCoursePathGraph(void) {
                         bEnt->last = 0;
                         bEnt->flag = 1;
                     } else {
-                        Abend_Log(&lbl_803305D8);
+                        Abend_Log(&fmtRingSetNameMissing);
                     }
                     if (bEnt->flag == 0) {
                         volatile ModelEntryArray *vb = bMgr;
