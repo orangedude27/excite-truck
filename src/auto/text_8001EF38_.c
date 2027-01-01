@@ -261,11 +261,11 @@ struct ValueNode_8001EFF0 {
 #pragma scheduling 603
 #pragma cplusplus on
 extern "C" void buildAchievementCounterValues(void) {
+    s32 j;
     struct L {
         s32 *res;
         s32 idx;
         char *base;
-        s32 j;
         ValueNode_8001EFF0 *obj;
         s32 i;
         SrcCoef *p;
@@ -275,10 +275,12 @@ extern "C" void buildAchievementCounterValues(void) {
 
     l.base = lbl_802FDE68;
     l.p = (SrcCoef*)(l.base + 0xC8);
-    for (l.n = 0; l.n < 8; l.n++) {
+    l.n = 0;
+    do {
         l.p->unk8 = getLocalizedText(l.p->unk4);
+        l.n++;
         l.p++;
-    }
+    } while (l.n < 8);
     sAchvValueFile = getQuietValueFile(l.base + 0x148);
     if (sAchvValueFile != 0) {
         l.p = (SrcCoef*)(l.base + 0xC8);
@@ -291,7 +293,7 @@ extern "C" void buildAchievementCounterValues(void) {
                         if (l.res != 0) {
                             l.res[0] = 0;
                             l.res[1] = 0;
-                            for (l.j = 0; (l.child = l.obj->getChild(l.j)) != 0; l.j++) {
+                            for (j = 0; (l.child = l.obj->getChild(j)) != 0; j++) {
                                 if (stricmp(l.child->getName(), lbl_80558D6C) == 0) {
                                     l.res[1]++;
                                 }
@@ -301,7 +303,7 @@ extern "C" void buildAchievementCounterValues(void) {
                             }
                             l.res[0] = (s32)operatorNewArray(l.res[1] * 8, lbl_802FE0EC);
                             l.res[1] = 0;
-                            for (l.j = 0; (l.child = l.obj->getChild(l.j)) != 0; l.j++) {
+                            for (j = 0; (l.child = l.obj->getChild(j)) != 0; j++) {
                                 if (stricmp(l.child->getName(), lbl_80558D64) == 0) {
                                     *(s32*)(l.res[0] + l.res[1] * 8) = l.child->getAttr2(lbl_802FE0E0);
                                     ((s32*)(l.res[0] + l.res[1] * 8))[1] = l.child->getAttr(lbl_802FE0D4);
@@ -312,8 +314,7 @@ extern "C" void buildAchievementCounterValues(void) {
                         l.p[l.idx].unkC = l.res;
                     }
                 } else {
-                    s32 name = l.obj->getAttr(lbl_80558D5C);
-                    Abend_Log(l.base + 0x188, l.obj->getName(), name);
+                    Abend_Log(l.base + 0x188, l.obj->getName(), l.obj->getAttr(lbl_80558D5C));
                 }
             }
         }
@@ -448,12 +449,16 @@ void clearAchievementsBlocks(void) {
 #pragma scheduling on
 extern void *memcpy(void *, const void *, unsigned long);
 #pragma opt_propagation off
-void mergeAchievementStats(const void *arg0, const void *arg1, int arg2)
+/* Add the source achievement block `srcBlock` into the destination block
+ * `dstBlock`: sum the first 8 words, then for each of the 0x32 40-byte entries
+ * at +0x50 merge name-matching entries (adding the words at +0x20/+0x24) or copy
+ * the entry into the first free slot. `arg2` is unused. */
+void mergeAchievementStats(const void *dstBlock, const void *srcBlock, int arg2)
 {
-  int *a = (int *) arg0;
-  int *b = (int *) arg1;
-  char *input = ((char *) arg1) + 0x50;
-  char *output = (char *) arg0;
+  int *a = (int *) dstBlock;
+  int *b = (int *) srcBlock;
+  char *input = ((char *) srcBlock) + 0x50;
+  char *output = (char *) dstBlock;
   char *entry;
   int found;
   int empty;
