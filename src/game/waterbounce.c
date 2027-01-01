@@ -50,9 +50,9 @@ typedef struct CarSound {
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern float lbl_80563368;
-extern float lbl_80563370;
-extern float lbl_805633DC;
+extern const float lbl_80563368;
+extern const float lbl_80563370;
+extern const float lbl_805633DC;
 extern float lbl_805633F4;
 extern float lbl_805633F8;
 extern float lbl_805633FC;
