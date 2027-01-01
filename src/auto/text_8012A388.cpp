@@ -1484,6 +1484,7 @@ extern "C" const char sReloadNoEthMsg[];
 extern "C" const char sReloadNotASetMsg[];
 extern "C" const char sReloadOpenFailMsg[];
 extern "C" u8 sTocExtSuffixA;
+#define RES_TOC_FOURCC 0x45544F43  // 'ETOC': fourcc of a resource set's external TOC block
 #pragma push
 #pragma scheduling on
 /* Dev-time TOC reload (no-op until the TOC library object gTocLibObject exists): for each wildcard in gResSetFilePatterns (*.res/*.trk/*.car) find the files on disk, strip the extension, append the ".toc" suffix constant (sTocExtSuffixA/B are both the literal ".toc"), and refresh the set's loaded 'ETOC' resource from that external TOC file — byte-swapping the fresh table, panicking unless its version word is 0/0x14, and re-reading the entry array when the entry counts match. */
