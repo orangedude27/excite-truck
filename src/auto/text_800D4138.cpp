@@ -27,7 +27,7 @@
 static void hbmStartLeftEvent_quarantine(const char *name) { (void)name; }
 #define startLeftEvent__Q210homebutton10HomeButtonFPCc hbmStartLeftEvent_quarantine
 extern "C" {
-__declspec(section ".sdata") extern u8 lbl_805591F8[];
+__declspec(section ".sdata") extern u8 sPathColon[];
 /* 12.20 fixed-point multiply. */
  static inline s32 fn_800C0E7C_fxmul(s32 a, s32 b) {
      return (s32)(((s64)a * b) >> 20);

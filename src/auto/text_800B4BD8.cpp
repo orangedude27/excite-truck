@@ -1,7 +1,7 @@
   #include <types.h>
 #include "revolution/OS/OSFastCast.h"
 extern "C" {
-__declspec(section ".sdata") extern u8 lbl_805591F8[];
+__declspec(section ".sdata") extern u8 sPathColon[];
 /* 12.20 fixed-point multiply. */
  static inline s32 fn_800C0E7C_fxmul(s32 a, s32 b) {
      return (s32)(((s64)a * b) >> 20);
@@ -4971,7 +4971,7 @@ extern "C" s32 resolvePathToEntry(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 ar
     void *p5 = (void *)arg5;
     void *p3 = (void *)arg3;
     s32 temp_r21;
-    if (VFiPFSTR_StrNCmp(arg3, &lbl_805591F8, 1, 1, 1) == 0) {
+    if (VFiPFSTR_StrNCmp(arg3, &sPathColon, 1, 1, 1) == 0) {
         ((void (*)(void *, s32))VFiPFSTR_MoveStrPos)(p3, 2);
     }
     if ((VFiPFSTR_StrNCmp(arg3, &sPathBackslash, 1, 0, 1) == 0) || (VFiPFSTR_StrNCmp(arg3, &sPathSlash, 1, 0, 1) == 0)) {

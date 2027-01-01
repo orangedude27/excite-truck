@@ -1,7 +1,7 @@
   #include <types.h>
 #include "revolution/OS/OSFastCast.h"
 extern "C" {
-__declspec(section ".sdata") extern u8 lbl_805591F8[];
+__declspec(section ".sdata") extern u8 sPathColon[];
 /* 12.20 fixed-point multiply. */
  static inline s32 fn_800C0E7C_fxmul(s32 a, s32 b) {
      return (s32)(((s64)a * b) >> 20);
