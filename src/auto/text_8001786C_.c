@@ -454,7 +454,7 @@ extern "C" void applyForceChassisOverride(void *outList, s32 contextId) {
 
 #pragma cplusplus on
 #pragma scheduling invalid_target
-/* Patch each entry's linked id from a per-entry car name resolved through the DAV map data interface. */ extern "C" void applyCarNameOverrides(void *arg0, s32 arg1) {
+/* Patch each entry's linked id from a per-entry car name resolved through the DAV map data interface. */ extern "C" void applyCarNameOverrides(void *outList, s32 contextId) {
     /* Resolve per-entry car name overrides from a DAV map data interface and patch each entry's linked id. */
     struct DavMapInterface {
         virtual void m0(); virtual void m1(); virtual void m2(); virtual void m3();
@@ -483,13 +483,13 @@ extern "C" void applyForceChassisOverride(void *outList, s32 contextId) {
     register s32 found;
     register s32 j;
     strings = lbl_802FD088;
-    nameIface = (DavMapNameInterface *)((DavMapHolder *)getEveRecord(arg1))->iface->get(strings + 0x74);
+    nameIface = (DavMapNameInterface *)((DavMapHolder *)getEveRecord(contextId))->iface->get(strings + 0x74);
     if (nameIface == 0) return;
     Abend_Log(strings + 0x80);
     carTypeName = nameIface->get(strings + 0xB0, 0);
     mappedName = nameIface->get(strings + 0xC0, 0);
-    entry = (s32 *)arg0;
-    for (i = 0; i < *(s32 *)((char *)arg0 + 0x24); entry++, i++) {
+    entry = (s32 *)outList;
+    for (i = 0; i < *(s32 *)((char *)outList + 0x24); entry++, i++) {
         found = 0;
         for (j = 0; j < getRecordEntryCount(); j++) {
             if (*(s32 *)((char *)getBaseDriver(j) + 4) == entry[1]) {
