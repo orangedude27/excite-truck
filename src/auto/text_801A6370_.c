@@ -43,6 +43,10 @@
 //   still strip target_function; claim_readable still refuses on the stuck lease;
 //   docs/mod queues empty). No other claimable work existed. The app-side lease
 //   clear + tool fix remain the required next actions.
+// - Session H: blockage re-verified once more (get_candidate/release_function
+//   still strip target_function; claim_readable refused 2x; facts/mod queues
+//   empty). No source changes to any function body. Same required user actions:
+//   clear lease token 3653fdbd440e086b45a4989c and fix the argument bug.
 
 extern void constructCarBase(void);
 extern void *constructSplinePoint(void *);
