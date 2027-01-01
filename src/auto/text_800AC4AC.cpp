@@ -1211,6 +1211,8 @@ extern "C" s32 vfClaimCachePage(s32 volume, void **sector, s32 *outPage, s32 cac
 extern "C" void VFiPFCACHE_FreeFATPage(void *cache, void *pagePtr);
 
 
+/* The SDK's VFiPFCACHE_FreeDataPage (see pf_cache.h): frees a data cache page.
+   Named with the address suffix here because the SDK header already takes the plain name. */
 extern "C" void VFiPFCACHE_FreeFATPage_800A8E10(void *cache, void *pagePtr);
 
 
