@@ -60,7 +60,10 @@ extern void fn_8000D838(void *record);
     remains blocked the same way. Nothing compiled or changed. Next step when
     function tools work: compile_and_diff baseline (9/11, stfs sink), then get
     a section view of the ORIGINAL .ctors table to find where the original
-    registers this ctor (or a direct caller) before touching the pointer. */
+          registers this ctor (or a direct caller) before touching the pointer.
+      Session 6: same bug (get_candidate/get_assembly/release all strip
+      target_function); read_data also refuses raw addresses and '.ctors'.
+      Lease left to expire; nothing compiled or changed. Next step unchanged. */
 void initPiQuarterDefault55F7A0(void) {
     registerStaticDtorRecord(&sStaticDtorRecord55F798);
     s_piQuarter = sPiQuarterConst;
