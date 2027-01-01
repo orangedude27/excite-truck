@@ -857,11 +857,13 @@ extern "C" void drawLapTitle(s32 lapRecordTable, s32 player) {
             }
             s32 nextFadeBand = fadeBand + 1;
             f32 fadeEnd = paneState.thresholds.time[nextFadeBand];
+            /* Fade position inside the band, clamped to 0..1. */
             f32 fadeFrac = (elapsed - paneState.thresholds.time[fadeBand]) / (fadeEnd - paneState.thresholds.time[fadeBand]);
             f32 one = overlayOne;
             f32 fadeT = (one < fadeFrac) ? one : fadeFrac;
             fadeT = (fadeT > overlayZero) ? fadeT : overlayZero;
             f32 fade = overlayZero + fadeT * overlayOne;
+            /* Invert the font template while both panes draw their faded text. */
             setFontTemplateWord(-1);
             hudDrawFormatted(paneState.leftPaneIds[fadeBand], paneState.leftPaneIds[nextFadeBand], sHudPercentSFormat, fade, paneState.leftLabel);
             hudDrawFormatted(paneState.rightPaneIds[fadeBand], paneState.rightPaneIds[nextFadeBand], sHudPercentSFormat, fade, paneState.rightLabel);
