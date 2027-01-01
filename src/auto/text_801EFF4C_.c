@@ -1016,7 +1016,6 @@ int getWheelEntry(int carId, int wheelId) {
 }
 #pragma pop
 /* Register a wheel entry in the (car, wheel) slot table gWheelEntryTable, panicking if the slot is already occupied. */ void registerWheelEntry(void *entry) {
-    /* Register a wheel entry in the (car, wheel) slot table, warning if the slot is already occupied. */
     int slotIndex = wheelSlotOffset(*(int *)((char *)entry + 8), *(int *)((char *)entry + 0xC));
 
     if (gWheelEntryTable[slotIndex] != 0) {
