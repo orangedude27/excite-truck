@@ -727,8 +727,8 @@ s32 buildCoursePathGraph(void) {
     extern char lbl_8055A200[5];
 
     ModelGlobalState *gs = (ModelGlobalState *)sModelGlobalState;
-    Ctr804302F0 *aMgr;
-    Ctr804302F0 *bMgr;
+    ModelEntryArray *aMgr;
+    ModelEntryArray *bMgr;
     void *obj;
     void *cfg;
     void *iter;
