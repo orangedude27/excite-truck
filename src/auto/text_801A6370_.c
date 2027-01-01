@@ -8,6 +8,10 @@
 // No blind edit made; claim expires on its own. Next agent with working tools: get_assembly
 // (focus=mismatch) on the 482 residual, then get_candidate to see whether the saved candidate
 // is the union variant above or the m2c lbl_8056241C draft.
+// 2026-07 re-check: the same stripping bug is still live (probed polish_function/get_candidate/
+// get_assembly) and the tick is unchanged — BOTH the locally-pooled-bias m2c draft and the saved
+// extern-bias union form score 482, so the bias form is NOT the residual. Only get_assembly
+// (focus=mismatch) on the saved candidate can name it; do not edit the body blind.
 // Session note (after 2026-06-29): claimed fn_800D0E68 via claim_readable; it is the
 // homebutton::Controller constructor. rename_symbol fn_800D0E68 -> homeButtonControllerConstructor
 // applied in all 4 files. Readable bodies + purpose comments landed via edit_file in
