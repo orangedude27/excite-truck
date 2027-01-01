@@ -1,5 +1,10 @@
 // Camera-move / spline evaluation unit (auto text at 0x801A6370).
-// === CURRENT STATE (2026-07 session Y; supersedes all dated logs) ===
+// === STATE (session Z; supersedes all dated logs) ===
+// - Tool bug STILL live (get_candidate, release_function fail "missing
+//   target_function"). Held ticksToSeconds lease (token 96a1b9ff80f0d9f8c09bc100,
+//   rev 0a8b7468d39e762c9fef, best score 200 plain form) blocks claim_readable;
+//   release is broken so it must be cleared app-side. Docs queues empty.
+// === PRIOR STATE (session Y) ===
 // - Tool bug STILL live (re-verified this session: get_candidate, get_assembly,
 //   polish_function, make_readable, release_function all fail "bad arguments:
 //   missing target_function"). Working: get_claims, claim_readable,
