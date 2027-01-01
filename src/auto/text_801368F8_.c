@@ -459,8 +459,8 @@ void updateProxPairPredictions(Proxer *proxer) {
             __repair_phase_pair = (char *)proxer->pairs + pairOffset;
             if (!B(__repair_phase_pair, 0)) {
                 hitLimit = limitScale * leagueRadius;
-                if (valuesShareSign(F(rowA, 0xc), F(rowB, 0xc))) {
-                    sign = F(rowA, 0xc) > zero ? sProxOne : sNegativeOne;
+                if (valuesShareSign(((ProxRow *)rowA)->velocity, ((ProxRow *)rowB)->velocity)) {
+                    sign = ((ProxRow *)rowA)->velocity > zero ? sProxOne : sNegativeOne;
                     if (sign * F(__repair_phase_pair, 0x20) > zero) {
                         B(__repair_phase_pair, 0x10) = 0;
                         if (sign * F(__repair_phase_pair, 0x28) < velocityFloor) {
