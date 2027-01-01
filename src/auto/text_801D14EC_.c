@@ -15,7 +15,8 @@ typedef struct { float ratio, upshiftSpeed, downshiftLo, downshiftHi; } CarSound
  * shift hold timers, div/mul the rpm scale factors and rec the gear table. */
 typedef struct {
     float out;
-    float f4;
+    float shiftBlip;
+#define f4 shiftBlip /* bridge while p->f4 uses are renamed */
     int in;
     int cur;
     int prev;
