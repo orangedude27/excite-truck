@@ -8536,6 +8536,24 @@
     }
    }
   },
+  "a12952faf50f48c9b373851447654917": {
+   "basis": "matched",
+   "page": "audio-effect-gain-ramps-threshold-envelopes-ramp-steps-and-t",
+   "status": "proposed",
+   "created_at": 1798816468.2275593,
+   "updated_at": 1798816468.2275593,
+   "written": false,
+   "aside": "",
+   "by": "api-deepseek-v4.1-flash-1017-6",
+   "text": "[[applyRampScalePair]] exists in three matched copies: src/auto/text_800B72EC.cpp carries the four gain ramps as function-local constants, while the copies in src/auto/text_800B36CC.cpp and the linked src/auto/text_800B4BD8.cpp index the shared read-only table lbl_802F3238 directly (fade-in at +0x0, fade-out at +0x20, shallow at +0x40, steep at +0xE8) \u2014 reading the shared table keeps the relocations the overlay's original object had.",
+   "evidence": "In src/auto/text_800B36CC.cpp and the linked src/auto/text_800B4BD8.cpp the copy of [[applyRampScalePair]] uses lbl_802F3238 words 0..7 as fade-in, +0x20 as fade-out, +0x40 as the shallow ramp and +0xE8 as the steep one (cast to s32 and truncated into the effect's +0xA6E s16 table); src/auto/text_800B72EC.cpp instead holds the same four ramps as function-local constants.",
+   "cites": {
+    "applyRampScalePair": {
+     "code": "",
+     "matched": true
+    }
+   }
+  },
   "aa231d9713114cd581c29f8c173ac1e0": {
    "basis": "matched",
    "page": "tagged-debug-heap-free-thunks-rings-and-the-memstream-cursor",
