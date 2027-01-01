@@ -935,14 +935,14 @@ void updateBoostSlotGlow(void *boost) {
         }
         if (SLOT_AREA_ID(slot) != -1) {
             void *truck = getRegisteredObject(SLOT_AREA_ID(slot));
-            f32 speed = *(f32 *)((u8 *)truck + 0x258C);
+            f32 speed = TRUCK_SPEED(truck);
             int dirty = 0;
             int speedRaised = speed > 0.001f;
             f32 currentSpeed;
-            if (speedRaised && *(u8 *)((u8 *)truck + 0x259D) != 0) {
+            if (speedRaised && TRUCK_DIRTY(truck) != 0) {
                 dirty = 1;
             }
-            currentSpeed = *(f32 *)((u8 *)truck + 0x258C);
+            currentSpeed = TRUCK_SPEED(truck);
             if (dirty && currentSpeed > SLOT_PREV_SPEED(slot)) {
                 SLOT_GLOW_TIMER(slot) = 1.0f;
             } else {
