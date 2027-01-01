@@ -1224,7 +1224,7 @@ void drawCountsHud(void *overlay) {
 void buildEulerRotationMatrix();
 #pragma push
 #pragma scheduling 603
-void fn_80015770(void *arg0, f32 x, f32 y, f32 a, f32 b, f32 c)
+void drawRotatedScreenQuad(void *arg0, f32 x, f32 y, f32 a, f32 b, f32 c)
 {
     f32 vec[4];
     f32 mtx[12];
@@ -1491,7 +1491,7 @@ extern "C" void fn_80015F30(void* arg0) {
   f32 dx = desc->x;
   f32 dy = desc->y;
   gameToScreenPosition(&x,&y,desc->d,dx,dy);
-  fn_80015770(arg0,x,y,desc->w,desc->h,high);
+  drawRotatedScreenQuad(arg0,x,y,desc->w,desc->h,high);
  }
  obj=*(void**)((u8*)arg0+0x50);
  Copy* src=(Copy*)((Obj*)obj)->get(base+0x258);
