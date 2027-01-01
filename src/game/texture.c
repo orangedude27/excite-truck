@@ -1171,7 +1171,7 @@ extern char sFreeListHeader;
             *(void **)((char *)mgr + 0x24) = 0;
             *(int *)((char *)mgr + 0x28) = 0;
         }
-        fn_80128668(mgr);
+        freeCppObject(mgr);
     }
     *(void **)gTextureManager = 0;
 }
