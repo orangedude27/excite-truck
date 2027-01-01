@@ -548,10 +548,6 @@ extern "C" void initWheelMod(int wheel, const char *className) {
 #pragma pop
 
 #pragma pop
-extern float inchesToMeters;
-extern float diameterToRadius;
-extern float sUnitF;
-extern int sKeyWidth;
 extern int wheelModTable;
 extern int wheelModCount;
 int stricmp(const char *, const char *);
