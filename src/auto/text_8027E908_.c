@@ -3266,6 +3266,10 @@ extern unsigned char lbl_804B3068[];
 #pragma paired off
 #pragma paired_single off
 extern "C" void updateCareerEntryList(void *arg0) {
+    /* Per-frame update of the career entry-list widget: refreshes the active/n
+     * counter, the selected entry's name/value via the career manager, and the
+     * per-entry star fill fades; handles the pending unlock entry handoff.
+     * See docs page "career-menu-the-entry-list-widget-and-its-star-ring". */
     typedef void (*BE4)(int, int, int, int, int);
     class Item { public:
         virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
