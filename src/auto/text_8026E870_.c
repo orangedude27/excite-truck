@@ -1065,8 +1065,9 @@ extern s32 gCameraShakeProfile[];
     ((f32 *)&gCameraShakeProfile)[3] = lbl_80563F1C;
 }
 
-/* Reset the 16-float cameraPitchCurveTable array (4 entries x 4 floats) to zero (floatZeroConst). */
-/* Clears the 16-float cameraPitchCurveTable to zero (Camera_ResetSlots calls it); stores are paired so MWCC keeps the target's schedule. */ void zeroCameraPitchCurveTable(void) {
+/* Clears the 16-float cameraPitchCurveTable (4 entries x 4 floats) to floatZeroConst;
+ * Camera_ResetSlots calls it. The stores are issued in pairs so MWCC keeps the target's schedule. */
+void zeroCameraPitchCurveTable(void) {
     f32 zeroValue = floatZeroConst;
     f32 *p = cameraPitchCurveTable - 1;
     *++p = zeroValue;
