@@ -1179,6 +1179,8 @@ extern "C" void dispatchObstacleEventForVehicle(void *obstacle, const float *hit
     if (PSVECDotProduct((Vec *) hitVelocity, (Vec *) hitVelocity) > thresholdSquared)
     {
       ImpactEvent event(hitVelocity, contactPoint, eventCode, vehicleId);
+      /* Called through a function pointer on purpose: a direct call to activateObstacleWithEvent
+         is compiled differently (it gets inlined) and stops matching. */
       ((void (*)(void *, void *)) activateObstacleWithEvent)(obstacle, &event);
     }
   }
