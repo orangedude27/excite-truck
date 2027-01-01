@@ -1671,11 +1671,18 @@ static inline void transform_801ACB30(const float *m, const float *src, float *d
     dst[0] += m[9]; dst[1] += m[10]; dst[2] += m[11];
 }
 __declspec(section ".data") extern float s_floatEpsilon;
-void blendNodePose(void *arg0, int arg1) {
+/* Blend a node's current keyframe pose (+0x70: 3x3 basis + translation) with its previous one
+   (+0xA0) by the global animation fraction animLerpFraction and write the 12 floats into the
+   node's slot of the caller's instance buffer (instanceBase + node->+0x8); when the fraction
+   is 1 the current pose is copied verbatim. The node's short at +0x6C is written after the
+   pose. When the node has a notifier (+0x23C), the notifier's and the node's rope points
+   (+0x244 in the +0x3C frame) are transformed into temporaries. This is the same helper as
+   fn_801AFF64 in text_801AFC28_. */
+void blendNodePose(void *node, int instanceBase) {
     struct Mat33 { float m[9]; };
     struct Vec3 { float v[3]; };
-    char *p = (char *)arg0;
-    float *out = (float *)(arg1 + *(int *)(p + 8));
+    char *p = (char *)node;
+    float *out = (float *)(instanceBase + *(int *)(p + 8));
     float one = lbl_805624AC;
     float tmp[12];
     float st[3];
