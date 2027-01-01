@@ -251,7 +251,7 @@ void *buildInlineLayout(const LayoutDesc *desc) {
         operatorNewArray(0x13400, "autoitem");
     memset(*(void **)(layout + 0x64), 0, 0x13400);
     /* Entry 0: the background image, one screen-sized quad at the origin. */
-    slot = 0;
+    slot = 0; /* first table slot */
     entry = (LaytEntry *)(*(unsigned char **)(layout + 0x64)) + slot;
     entry->type = 0x21;              /* image */
     entry->mode = 6;
