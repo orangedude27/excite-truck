@@ -928,7 +928,7 @@ s32 buildCoursePathGraph(void) {
     /* Clear the object and, when requested, release its storage. */
     if (ptr) {
         *ptr = 0;
-        if (shouldFree > 0) fn_80128668(ptr);
+        if (shouldFree > 0) freeCppObject(ptr);
     }
     return ptr;
 }
