@@ -435,9 +435,6 @@ extern "C" double __fabs(double);
         ((WheelMod *)arg0)->modelScale = ((WheelMod *)arg0)->width / (bbox[1] - bbox[0]);
     }
 }
-
-extern void boundedSprintf(void *, int, const char *, ...);
-extern "C" void boundedSprintf(void *, int, const char *, ...);
 #pragma push
 #pragma dont_inline on
 #pragma scheduling invalid_target
