@@ -1,4 +1,5 @@
 // Camera-move / spline evaluation unit (auto text at 0x801A6370).
+// (probe: comment-only edit to test whether the build is currently linkable)
 // === STATE (session Z; supersedes all dated logs) ===
 // - Tool bug STILL live (get_candidate, release_function fail "missing
 //   target_function"). Held ticksToSeconds lease (token 96a1b9ff80f0d9f8c09bc100,
