@@ -7380,8 +7380,8 @@ void decodeInputReport3f(s32 chan, u8* report)
     } else if (pCb->readStatus == WPAD_ERR_OK) {
         pStatus->err = WPAD_ERR_INVALID;
     }
-    pStatus->dev = pInfo->extType;
-    pInfo->extDisconnected = 0;
+    pStatus->dev = pCb->UNK_0x801;
+    pCb->info.nearempty = 0;
     /* Report 0x3E carried accX; this one carries accY and the high accZ bits, which are
      * ORed into the accZ the first report decoded. Bit 7 of +1 and bits 4-5 of +2 hold
      * the low bits of the three accelerometer axes. */
