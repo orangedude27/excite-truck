@@ -248,6 +248,9 @@ typedef struct BoostDrawColors {
 #define SLOT_ARROW_COLOR(sp) (*(s32 *)((sp) + 0x1C))  /* slot->arrowColor */
 #define SLOT_LINE_COLOR(sp)  (*(s32 *)((sp) + 0x20))  /* slot->lineColor */
 #define BOOSTMAN_AREA_ID(sp) (*(s32 *)((sp) + 0x6C))  /* slotArea[slot] */
+/* Truck fields the glow check reads (see sDirtyTruckParams users in text_8018185C_.c). */
+#define TRUCK_SPEED(truck)   (*(f32 *)((u8 *)(truck) + 0x258C))
+#define TRUCK_DIRTY(truck)   (*(u8 *)((u8 *)(truck) + 0x259D))
 
 /* BoostMan (boostMan, allocated 0xB78 bytes under the name "BoostMan"):
  * subdivides every boost area into a grid of cells and redraws the grids into
