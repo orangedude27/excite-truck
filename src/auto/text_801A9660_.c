@@ -174,12 +174,14 @@ extern f32 lbl_80562478, sZeroF32;
 }
 #pragma pop
 /* Shared in-place obstacle constructor (fence posts and dynamic obstacles): initialize the
-   Phob body from the mode config, clear/set the obstacle state block (+0x220 active, +0x221,
-   +0x222, +0x223 propagate, +0x224 peer ring, +0x228..+0x230 and +0x234..+0x238), copy the
-   config's node matrix (+0x18) and world position (+0x3C) into the object (+0x3C, +0x60), and
-   then build the collision shape chosen by the config's kind (+0x50: sphere 0/17, box, tube,
-   mesh 11/12/15, poly) plus its optional render model. Adds the new object to the shared
-   obstacle list; `self` is the freshly allocated object, `cfg` the mode's configuration block. */
+   Phob body from the mode config, reset the obstacle state block (+0x220 active, +0x221,
+   +0x222, +0x223 propagation, +0x224 peer ring, +0x228..+0x230, +0x234..+0x238), copy the
+   config's node matrix (+0x18) and world position (+0x3C) into the object (+0x3C, +0x60),
+   then build the collision shapes and render model for this game mode - the switch is on the
+   config's mode id at +0x50, the field createModeObstacle dispatches on. Finally it links the
+   object into the sObstacleListHead peer ring and, when the config carries an interface
+   (+0x80), creates the path-manager group and starts the object's sub-entries.
+   `self` is the freshly allocated object, `cfg` the mode's configuration block. */
 void initObstacleBody(void *self, void *cfg) {
     extern void initPhobBody(void *, void *);
     extern void updateNodeTransform(void *);
