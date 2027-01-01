@@ -167,39 +167,25 @@ enum {
  * type 0x7B = "nothing yet", no data and no flags), so a page slot that no .val entry filled in
  * still has a valid item type.  The real constructors (initCreditsEffectItem, ...) overwrite it.
  *
- * NEXT STEP (blocked: target_function tools stripped, lease stuck, no compile possible):
- * target asm (.decomp/diagnostics/m2c-screen/functions/2149990560/comparison.json), 9 insns:
+ * STATUS: open, best historical score 12 (old field-order source: name, type, data, a, b).
+ * The assignments below were reordered to data, name, type, a, b via edit_file so r0 holds the
+ * zero and r5 the &creditsEmptyName pointer, matching the 9-insn target schedule
+ * (.decomp/diagnostics/m2c-screen/functions/2149990560/comparison.json):
  *   li r0, 0 / li r5, lbl_8055C458@sda21 / li r4, 0x7b / stw r0, 0x8(r3) / stw r4, 0x4(r3) /
  *   stw r5, 0x0(r3) / stw r0, 0xc(r3) / stw r0, 0x10(r3) / blr
- * i.e. zero in r0, &creditsEmptyName in r5, 0x7b in r4; store order +8, +4, +0, +0xc, +0x10.
- * Current C stores in field order (+0,+4,+8,+0xc,+0x10) with zero/pointer registers swapped
- * (best score 12).  UNTESTED variant to try with a working compiler: assign data, name, type, a, b
- * (data=0 first so r0 holds the zero; &creditsEmptyName second so r5 holds the pointer; type last).
-    * Do not blind-edit: unmatched-function edits are not re-judged (proposal #4294968152).
-        * Lease note: claim_readable/get_claims/claim_function REFRESH the stuck lease (expires_at
-     * moved +767s, then +1477s between polls), so poll NOTHING; only a working release_function
-     * or un-probed expiry clears it. release_function and propose_change are now also broken by
-     * the target_function-stripping bug ("bad arguments: missing target_function"); get_candidate
-            * too. file_status/read_file/edit_file/search_code/docs/list_functions still work.
-       * Update (later session): expires_at 1798813876.23 stayed byte-identical across ~12
-                * claim_readable refusals and several get_claims calls spanning many minutes — the
-         * timestamp is evidently in the past yet the server keeps honoring the lease. Polling
-         * cannot clear it; the user must release/clear the lease or fix target_function stripping.
-         * Re-confirmed in a later session: expires_at still 1798813876.235414 (not renewed),
-         * release_function/get_candidate/get_function/propose_change all still strip
-         * target_function; facts_to_write, pages_to_check, claim_mod empty. No work possible
-         * until the user clears the lease and fixes the stripping bug.
-         * Latest session: compile_patch, try_local_repairs and add_note ALSO strip
-         * target_function ("bad arguments: missing target_function"), so the store-order
-         * variant (data, name, type) recorded above could not even be compiled, let alone
-         * judged. Only read_file/edit_file/comment builds still work.
-         * THIS SESSION: applied the store-order variant (data, name, type, a, b) via
-         * edit_file — it compiles and all matched functions still match, but edit_file
-         * does not re-judge unmatched functions, so the score vs the old score-12 source
-         * is UNKNOWN. get_assembly/compiler_experiments also confirmed still stripping
-         * target_function. Next worker with working tools: diff initCreditsPageItem
-         * against the 9-insn target and, if the variant is worse, restore field order
-         * (name, type, data, a, b). */
+ * The build stays green, but edit_file does not re-judge unmatched functions, so this variant's
+ * score is UNKNOWN.  Next worker with working tools: diff against the target; if worse, restore
+ * field order (name, type, data, a, b) and run try_local_repairs on revision 302b84a6498b41838c4d
+ * (4 proposals left: signedness=3, declaration_order=1).
+ *
+ * BLOCKER (re-confirmed this session): the initCreditsPageItem lease (token e0c1a32e...) is stuck
+ * server-side — expires_at is in the past yet the server keeps honoring it, polling never clears
+ * it, and every function-scoped tool strips target_function ("bad arguments: missing
+ * target_function"): claim_readable, claim_function, release_function, get_candidate,
+ * get_assembly, get_function, compile_patch, try_local_repairs, compiler_experiments, add_note,
+ * propose_change. Only file-level tools work (read_file, edit_file, search_code, file_status,
+ * docs, list_functions). The user must clear the lease and fix the stripping bug before any
+ * progress on this function is possible. */
 extern "C" void initCreditsPageItem(void *itemRaw) {
     /* Blank credits-page item: empty-name pointer, type 0x7B, no data, no flags. */
     struct CreditsPageItem {
