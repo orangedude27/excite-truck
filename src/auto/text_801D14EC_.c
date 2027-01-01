@@ -237,7 +237,7 @@ void resetCarEngineSoundState(int record, int carIndex) {
 #pragma scheduling invalid_target
 void updateCarGearState(int state, int idx)
 {
-  Obj801D *p = (Obj801D *) state;
+  CarEngineSoundStateRec *p = (CarEngineSoundStateRec *) state;
   unsigned char *cfg = gCarTable[idx];
   float g = *((float *) (cfg + 0x25F4));
   int in = p->in;
