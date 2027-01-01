@@ -5,7 +5,7 @@
 #define __construct_array fn_8002F53C /* MSL runtime (see include/rvl_sdk/Runtime/NMWException.h): construct `count` elements of `elemSize` bytes at `base`, calling initFn for each element */
 
 extern void registerStaticDtor(void *);
-extern void constructObjectArray(void *, void *, void *, unsigned int, unsigned int);
+extern void __construct_array(void *, void *, void *, unsigned int, unsigned int);
 extern void __register_global_object(void *, void *, void *);
 struct TrackEffectBuffer {
     unsigned char *data;
