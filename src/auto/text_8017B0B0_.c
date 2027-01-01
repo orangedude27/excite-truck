@@ -994,6 +994,7 @@ void fn_8017C7C8(void *arg0, void *arg1, void *arg2) {
 #pragma scheduling on
 #pragma use_lmw_stmw reset
 #pragma pop
+#pragma ppc_psq_save reset
 
 typedef unsigned int u32;
 typedef float f32;
