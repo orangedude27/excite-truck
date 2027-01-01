@@ -112,7 +112,6 @@ typedef struct Words12 { u32 w[12]; } Words12;
 #pragma dont_inline off
 
 #pragma push
-#pragma processor 750
 void fn_8026B8A0(void) {
 #pragma opt_common_subs off
     s32 a, b, c;
@@ -228,11 +227,18 @@ void fn_8026B8A0(void) {
                 f5 = (f32)(b - lim) / lbl_80563DCC;
             }
         }
-        q = dt * (f4 * p);
-        p = dt * (-f5 * p);
-        ((f32 *)sCurrentDebugMatrix)[9] = ((f32 *)sCurrentDebugMatrix)[9] + right.x * q + fwd.x * p;
-        ((f32 *)sCurrentDebugMatrix)[10] = ((f32 *)sCurrentDebugMatrix)[10] + right.y * q + fwd.y * p;
-        ((f32 *)sCurrentDebugMatrix)[11] = ((f32 *)sCurrentDebugMatrix)[11] + right.z * q + fwd.z * p;
+        {
+            f32 *m = (f32 *)sCurrentDebugMatrix;
+            f32 rx, ry, rz;
+            q = dt * (f4 * p);
+            rx = m[9] + right.x * q;
+            ry = m[10] + right.y * q;
+            rz = m[11] + right.z * q;
+            p = dt * (-f5 * p);
+            m[9] = rx + fwd.x * p;
+            m[10] = ry + fwd.y * p;
+            m[11] = rz + fwd.z * p;
+        }
     }
     {
         f32 dh = temp2 - (((f32 *)sCurrentDebugMatrix)[10] - queryGroundHeight(((f32 *)sCurrentDebugMatrix)[9], ((f32 *)sCurrentDebugMatrix)[11]));
