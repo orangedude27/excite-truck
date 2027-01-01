@@ -7370,7 +7370,7 @@ void decodeInputReport3f(s32 chan, u8* report)
     pInfo = (CBView*)pCb;
     /* Decode into the buffer the application is not reading; the first report of a
      * sample has already cleared it. */
-    pStatusBuf = (volatile u8*)pCb->rxBufs[pInfo->rxBufIndex];
+    pStatusBuf = (volatile u8*)pCb->rxBufs[pCb->rxBufSel];
     if (sReport3eReceived[chan] == 0 && sReport3fReceived[chan] == 0) {
         for (i = 0; i < RX_BUFFER_SIZE; i++) {
             pStatusBuf[i] = 0;
