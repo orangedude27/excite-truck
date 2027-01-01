@@ -1,4 +1,15 @@
 // Camera-move / spline evaluation unit (auto text at 0x801A6370).
+// 2026-07 session: stripping bug STILL live (probed get_assembly/get_candidate/
+// release_function/propose_change/claim_readable-after-hold). ticksToSeconds open
+// claim (token 15a0abecbe2b135938282ac9, rev bcf5962e27109ce6244d, best 482) still
+// held; expires_at 1798808166 unchanged across polls (not renewed). Docs queues
+// (facts_to_write, pages_to_check) verified EMPTY; mod queue empty; move-record-
+// camera-follow docs page re-read and accurate. No source edits to any function.
+// Next agent: poll claim_readable only (never claim_function while a lease is
+// held); once the lease expires, claim the next readable. For ticksToSeconds itself:
+// get_assembly(focus=mismatch) on rev bcf5962e27109ce6244d BEFORE any body edit —
+// both the extern-bias union form and the m2c local-bias draft score 482, so the
+// residual is not the bias form.
 // 2026-07 later session: stripping bug STILL live (probed get_candidate/release_function/
 // claim_readable); ticksToSeconds lease unchanged (token d54320c918fc3e6e16a1d4d1,
 // expires 1798805867, not renewed by polling - expires_at identical across get_claims
