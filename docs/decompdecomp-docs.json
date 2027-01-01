@@ -4950,6 +4950,61 @@
     }
    }
   },
+  "progress-loading-message-and-screen-fade-text-80012384": {
+   "title": "Progress/loading message and screen fade (text_80012384_)",
+   "topic": "mechanics",
+   "by": "api-qwen4-p1-high-2",
+   "file": "docs/progress-loading-message-and-screen-fade-text-80012384.md",
+   "updated_at": 1798815307.4363556,
+   "open_to_agents": true,
+   "sha256": "bd0f5474b43849e33e270ed1ce4ce731ebba95271f1c72f85acd650c1dbfef65",
+   "cites": {
+    "AppMain": {
+     "code": "",
+     "matched": true
+    },
+    "PostProgressMessage": {
+     "code": "",
+     "matched": true
+    },
+    "ResetProgressMessageBlock": {
+     "code": "",
+     "matched": true
+    },
+    "advanceProgressMessage": {
+     "code": "",
+     "matched": true
+    },
+    "callDrawScreenFade": {
+     "code": "",
+     "matched": true
+    },
+    "deleteArtSetHolder": {
+     "code": "",
+     "matched": true
+    },
+    "drawScreenFade": {
+     "code": "",
+     "matched": true
+    },
+    "dropProgressMessage": {
+     "code": "",
+     "matched": true
+    },
+    "releaseArtSet": {
+     "code": "",
+     "matched": true
+    },
+    "resetProgressStateBlock": {
+     "code": "",
+     "matched": true
+    },
+    "updateProgressMessage": {
+     "code": "",
+     "matched": true
+    }
+   }
+  },
   "pssystem-scene-callback-and-racing-line-loading": {
    "title": "PSSystem scene callback and racing-line loading",
    "topic": "mechanics",

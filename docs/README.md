@@ -58,6 +58,7 @@ Written in decompdecomp from the decompiled code. Written pages can be edited he
 - [Player driver interface: Di718 control values and steering assist](player-driver-interface-di718-control-values-and-steering-as.md)
 - [Popup queue, queued popups and the tutorial results banner](popup-queue-queued-popups-and-the-tutorial-results-banner.md)
 - [Popups: the nine-row popup table, the queued popup and the pushPopup queue](popups-the-nine-row-popup-table-the-queued-popup-and-the-pus.md)
+- [Progress/loading message and screen fade (text\_80012384\_)](progress-loading-message-and-screen-fade-text-80012384.md)
 - [PSSystem scene callback and racing-line loading](pssystem-scene-callback-and-racing-line-loading.md)
 - [Race countdown timer HUD](race-countdown-timer-hud.md)
 - [Race effect subsystems (engine fire, backfire, torch fire, boost fire, vehicle shadow)](race-effect-subsystems-engine-fire-backfire-torch-fire-boost.md)
