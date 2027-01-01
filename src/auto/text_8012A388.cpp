@@ -1486,7 +1486,7 @@ extern "C" const char sReloadOpenFailMsg[];
 extern "C" u8 sTocExtSuffixA;
 #pragma push
 #pragma scheduling on
-/* Dev-time TOC reload: for each wildcard in gResSetFilePatterns (*.res/*.trk/*.car) find the files on disk, rebuild the "<name>.toc" path, and refresh the set's loaded 'ETOC' resource from that external TOC file (validating version/size and re-reading the entry array when the entry counts match). */
+/* Dev-time TOC reload (no-op until the TOC library object gTocLibObject exists): for each wildcard in gResSetFilePatterns (*.res/*.trk/*.car) find the files on disk, strip the extension, append the ".toc" suffix constant (sTocExtSuffixA/B are both the literal ".toc"), and refresh the set's loaded 'ETOC' resource from that external TOC file — byte-swapping the fresh table, panicking unless its version word is 0/0x14, and re-reading the entry array when the entry counts match. */
 extern "C" void reloadResourceTocs(void) {
     s32 wildcards[3], tocFileHeader[5], tocHandle, tocSize;
     s32 searchHandle;
