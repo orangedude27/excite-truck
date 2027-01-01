@@ -566,7 +566,7 @@ struct Xform_Path { Mat9_Path rot; Vec3_Path pos; };
 struct PathAEntry {
     u8 flag;
     s32 id;
-    Entry28 *model;
+    ModelEntry *model;
     f32 xf[12];
     u8 b3c;
     u8 b3d;
