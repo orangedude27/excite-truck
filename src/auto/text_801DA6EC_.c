@@ -69,7 +69,7 @@ extern float sPlaybackSpeedOne;
 void pathmanCreateGroup(int self, unsigned char *pathName, int tableResource) {
     register unsigned char *name = pathName;
     register int object = self;
-    register int category = tableResource;
+    register int tableRes = tableResource;
     register char *group;
     register unsigned char *srcName;
     unsigned char ch;
@@ -110,7 +110,7 @@ copied:
     if (cursor != 0)
         cursor = initPathCursor();
     *(int *)(group + 0x28) = (int)cursor;
-    *(int *)(group + 0x24) = loadPathTableResource(category);
+    *(int *)(group + 0x24) = loadPathTableResource(tableRes);
     initTableCatalog(*(int *)(group + 0x28), *(int *)(group + 0x24));
 
     group[0x19] = 0;
