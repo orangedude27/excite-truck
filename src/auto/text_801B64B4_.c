@@ -16,7 +16,6 @@ extern float lbl_805626C0;
 extern float lbl_805626C4;
 extern char lbl_80335F40[];
 extern int strlen(const char *);
-#pragma push
 #pragma scheduling 603
 #pragma opt_propagation on
 int handleWorldEventDraw(const void *p) {
