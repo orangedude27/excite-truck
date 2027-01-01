@@ -384,7 +384,7 @@ typedef signed char s8;
 typedef int (*fn9c8_t)(int, void *, void *, void *, void *, void *, void *, void *);
 #define EF9C8 ((fn9c8_t)getAchievementSrcCoefId)
 #define D8 ((int (*)(char *, int, const char *, ...))boundedSprintf)
-int fn_8025978C(void **arg0)
+int runAchievementLevelSelector(void **arg0)
 {
   unsigned int frame[0x190];
   int size;
@@ -854,7 +854,7 @@ extern int getAchievementLevel(int, int);
 extern int getAchievementLevelValue(int, int);
 extern void fillAchievementCounterValuesThunk(void *);
 extern void writeTextNumber(void *, int, int);
-extern int fn_8025978C(void **);
+extern int runAchievementLevelSelector(void **);
 /* Deleting-destructor helper: free the object with the mode-3 ring allocator when deleting, then return it. */ int safeDeleteObject10(int object, int deleteFlag) {
     /* CodeWarrior deleting-destructor helper: free the object with MemFree when deleting, then return it. */
     if (object != 0 && deleteFlag > 0) {
@@ -967,7 +967,7 @@ extern "C" void fn_8025A204(void) {
         state.dialog = 1;
         if (n != s) {
             ((AchievementBanner *)achievementBanner)->show(lbl_80344DE0);
-            fn_8025978C((void **)&text);
+            runAchievementLevelSelector((void **)&text);
         }
         index++;
         entry += 2;
@@ -990,7 +990,7 @@ extern int getAchievementLevelValue(int, int);
 extern void fillAchievementCounterValuesThunk(void *);
 extern void writeTextNumber(void *, int, int);
 extern int runAchievementLevelDialog(void **);
-extern int fn_8025978C(void **);
+extern int runAchievementLevelSelector(void **);
 extern void Abend_Panic(const char *, int);
 #pragma push
 #pragma processor 750
@@ -1072,7 +1072,7 @@ extern void Abend_Panic(const char *, int);
             }
         }
         state.dialog = (unsigned char)zero;
-        result = fn_8025978C((void **)&text);
+        result = runAchievementLevelSelector((void **)&text);
         switch (result) {
         case 1: index = (index + 6) % 7; break;
         case 2: index = (index + 1) % 7; break;
