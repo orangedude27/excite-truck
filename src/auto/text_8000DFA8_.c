@@ -2537,7 +2537,7 @@ extern f32 getLayoutRegionWidth(s32);
 extern f32 getScreenLayoutLeft(void);
 extern f32 getRegionAnchorTop(s32);
 extern s32 sScreenWidth, sHudColorGray;
-extern f32 gFloatFiftySix, gFloatFive, lbl_805602A0, lbl_805602A4, lbl_805602A8, lbl_805602AC, gFloatTwo, gFloatTwenty;
+extern f32 gFloatFiftySix, gFloatFive, gFloatOneTenth, lbl_805602A4, lbl_805602A8, lbl_805602AC, gFloatTwo, gFloatTwenty;
 extern f64 gBlinkPeriodD;
 extern char lbl_80558AAC, lbl_80558AB8, lbl_80558ABC, lbl_80558AC4;
 #pragma push
