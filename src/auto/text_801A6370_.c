@@ -34,6 +34,11 @@
 //     persist, so they are live, not stale - most likely pooled by the unmatched
 //     attempts, not by initCameraFields. Resolve when those functions match.
 // - Docs queues (facts_to_write, pages_to_check) and the mod queue verified EMPTY.
+// - Session F: tool bug unchanged (get_candidate/release_function still strip
+//   target_function). Polled claim_readable 4x past the lease's expires_at
+//   (1798821587) — the ticksToSeconds lease did NOT expire on its own; the
+//   app-side clear (suggested in session E) is now the ONLY unblock. Do not
+//   poll further; ask the user to clear token 3653fdbd440e086b45a4989c.
 
 extern void constructCarBase(void);
 extern void *constructSplinePoint(void *);
