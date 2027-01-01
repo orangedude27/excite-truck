@@ -444,8 +444,8 @@ void updateProxerPairPredictions(Proxer *proxer) {
     float dz;
     float hitTime;
     float __repair_phase_t;
-    float zA;
-    float zB;
+    float zCarA;                /* car A's row z */
+    float zCarB;                /* car B's row z */
     register void *rowA, *rowB;
     register int pairOffset, pairIndex, pairCount;
     int nearFlag;
@@ -473,9 +473,9 @@ void updateProxerPairPredictions(Proxer *proxer) {
         pair2 = (char *)proxer->pairs + pairOffset;
         ((ProxPair *)pair2)->dx = ((ProxRow *)rowB)->x - ((ProxRow *)rowA)->x;
         ((ProxPair *)pair2)->dz = ((ProxRow *)rowB)->z - ((ProxRow *)rowA)->z;
-        zA = ((ProxRow *)rowA)->z;
-        zB = ((ProxRow *)rowB)->z;
-        dz = zB - zA;
+        zCarA = ((ProxRow *)rowA)->z;
+        zCarB = ((ProxRow *)rowB)->z;
+        dz = zCarB - zCarA;
         if ((float)__fabs(dz) > proxer->time * halfScale && !((((ProxRow *)rowA)->state | ((ProxRow *)rowB)->state) & 8)) {
             sign = dz > zero ? sProxOne : sNegativeOne;
             dz += proxer->time * -sign;
