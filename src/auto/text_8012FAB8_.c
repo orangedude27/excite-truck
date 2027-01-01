@@ -93,6 +93,52 @@ extern int currentLanguageIndex;
 extern char *gLocaleInfo;
 extern int releaseResourceSetStub(void *);
 extern int stricmp(const char *, const char *);
+#pragma push
+#pragma cplusplus on
+#pragma pool_data on
+struct CacheEntryCpp {
+    char *key;
+    char *value;
+    unsigned int tick;
+    inline char *get() {
+        if (tick != (unsigned int)cacheGeneration) {
+            resolveLocalizedMessage((int *)this);
+        }
+        return value;
+    }
+};
+struct DestEntry {
+    char *text;
+    int pad[3];
+};
+struct DestGroup {
+    DestEntry e[6];
+};
+struct Str10 { char s[0x10]; };
+struct Str0C { char s[0x0C]; };
+static char sMsgBssPad[0xC3E8] = {0};
+static CacheEntryCpp sMsgEntry0 = {0};
+static CacheEntryCpp sMsgEntry1 = {0};
+static CacheEntryCpp sMsgEntry2 = {0};
+static CacheEntryCpp sMsgEntry3 = {0};
+static CacheEntryCpp sMsgEntry4 = {0};
+static CacheEntryCpp sMsgEntry5 = {0};
+static CacheEntryCpp sMsgEntry6 = {0};
+static CacheEntryCpp sMsgEntry7 = {0};
+static CacheEntryCpp sMsgEntry8 = {0};
+static CacheEntryCpp sMsgEntry9 = {0};
+static CacheEntryCpp sMsgEntry10 = {0};
+static CacheEntryCpp sMsgEntry11 = {0};
+static Rec10 sMsgRecords[7] = {0};
+static int sMsgDataPad0[0x28] = {1};
+static DestGroup sMsgGroupA = {{{(char *)1, {0, 0, 0}}}};
+static int sMsgDataPad1[9] = {1};
+static DestGroup sMsgGroupB = {{{(char *)1, {0, 0, 0}}}};
+static int sMsgDataPad2[5] = {1};
+static Str10 sMsgName3 = {"a"};
+static Str0C sMsgName4 = {"b"};
+static Str10 sMsgName6 = {"c"};
+#pragma pop
 void refreshMessageCache(void *arg0)
 {
   char *srcBase;
