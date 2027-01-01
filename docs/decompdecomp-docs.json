@@ -4627,11 +4627,11 @@
   "pathman-path-groups-and-path-followers": {
    "title": "PathMan: path groups and path followers",
    "topic": "mechanics",
-   "by": "api-qwen4-p0-high-2",
+   "by": "api-qwen4-p2-high-1",
    "file": "docs/pathman-path-groups-and-path-followers.md",
-   "updated_at": 1798544328.4131348,
+   "updated_at": 1798814842.2964208,
    "open_to_agents": true,
-   "sha256": "1bad11587bba7de353447f3a327a8f3d27a31889f2101a6d3edc9a9a2614f1bd",
+   "sha256": "cb8b310eba0770eb52684cad3c140218143af87b41ea613e286dcac5b7b422d8",
    "cites": {
     "advancePathCursor": {
      "code": "",
@@ -4664,6 +4664,10 @@
     "loadPathTableResource": {
      "code": "",
      "matched": false
+    },
+    "pathCommandCallback": {
+     "code": "",
+     "matched": true
     },
     "pathmanActivateClient": {
      "code": "",
@@ -4704,6 +4708,14 @@
     "queryGroundHeight": {
      "code": "",
      "matched": true
+    },
+    "runPathConsoleCommand": {
+     "code": "",
+     "matched": false
+    },
+    "samplePathNodeTransform": {
+     "code": "",
+     "matched": false
     },
     "updatePathmanSlots": {
      "code": "",

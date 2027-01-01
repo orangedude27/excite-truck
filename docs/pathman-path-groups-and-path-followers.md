@@ -47,10 +47,11 @@ items[] = matching group slots).
 
 [updatePathmanSlots](../src/auto/text_801DA6EC_.c "[[updatePathmanSlots]]") walks all slots: for active ones it advances the cursor by
 `step * slot[+0x1C]` ([advancePathCursor](../src/auto/text_801D9CC4_.c "[[advancePathCursor]]") steps the cursor time and re-resolves the
-segment index against the curve keyframes), samples the curve transform, scales it,
-optionally adds ground height ([queryGroundHeight](../src/auto/text_801E9C80_.c "[[queryGroundHeight]]")) when the ground-snap flag is set,
-and writes the node transform. Slots whose cursor reaches the path end retire: loop
-groups seek back to 0, others just clear the active flag.
+segment index against the curve keyframes), samples the curve transform with
+[samplePathNodeTransform](../src/auto/text_801D9CC4_.c "[[samplePathNodeTransform]]"), scales it, optionally adds ground height ([queryGroundHeight](../src/auto/text_801E9C80_.c "[[queryGroundHeight]]"))
+when the ground-snap flag is set, and writes the node transform. Slots whose cursor
+reaches the path end retire: loop groups seek back to 0, others just clear the active
+flag.
 
 ## Activation and teardown
 
@@ -60,5 +61,6 @@ pending flag (+0x19) onto the active flag (+0x18) and resets its cursor;
 [pathmanResetCursors](../src/auto/text_801DA6EC_.c "[[pathmanResetCursors]]") rewinds all cursors to 0. [pathmanGetMaxPathEndTime](../src/auto/text_801DA6EC_.c "[[pathmanGetMaxPathEndTime]]") /
 [pathmanGetMaxCursorTime](../src/auto/text_801DA6EC_.c "[[pathmanGetMaxCursorTime]]") report how far a client's paths have run. [pathmanDestroy](../src/auto/text_801DA6EC_.c "[[pathmanDestroy]]")
 releases every slot's cursor and resource, unregisters the manager and optionally frees
-the instance. A debug console handler (`sscanf "key text"`) can select and activate
-groups by name.
+the instance. The debug console handler [runPathConsoleCommand](../src/auto/text_801DA6EC_.c "[[runPathConsoleCommand]]") (via
+[pathCommandCallback](../src/auto/text_801DB340_.c "[[pathCommandCallback]]")) `sscanf`s `"key text"` and selects/activates groups by name,
+printing found/not-found messages.
