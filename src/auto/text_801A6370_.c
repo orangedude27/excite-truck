@@ -34,6 +34,11 @@
 //     persist, so they are live, not stale - most likely pooled by the unmatched
 //     attempts, not by initCameraFields. Resolve when those functions match.
 // - Docs queues (facts_to_write, pages_to_check) and the mod queue verified EMPTY.
+  //   Session X: blockage re-verified (get_claims works; release_function/
+  //   get_candidate/get_function/get_assembly all fail "missing target_function";
+  //   claim_readable refuses on the renewed lease, token 9691587dac74ed8fd96f5fe8,
+  //   expires_at 1798831366). facts_to_write, pages_to_check and claim_mod all
+  //   report empty. No changes outside this comment.
   // - Sessions F-W (compressed): the same blockage re-verified every session —
  //   the argument-stripping bug hits release_function/get_candidate/get_function/
  //   get_assembly/polish_function/make_readable ("missing target_function"), and
