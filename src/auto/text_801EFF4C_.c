@@ -808,8 +808,6 @@ void updateWheelEffectTransform(const void *wheel, const void *source, const voi
   }
 }
 #pragma pop
-/* Draw one detached wheel instance: pick its LOD (nearest by default, or LOD 0
- * when forced) and submit it to the model manager, unless its draw state is 3. */
 /* Draw one wheel instance unless its draw state hides it (3): pick its LOD (nearest by speed-scaled distance, or LOD 0 when forced) and submit it via drawWheelInstance. */ void drawWheelInstanceIfVisible(int instance, int forceNearestLod) {
     if (*(unsigned int *)(instance + 4) != 3) {
         int lodIndex;
