@@ -454,7 +454,13 @@ void tipsHideOverlay(void) {
 #pragma push
 #pragma processor 750
 #pragma scheduling on
-void buildTipsViewMatrix(void* arg0, float* arg1) {
+/* Build the tips/results overlay camera view: start from identity, place the
+ * camera at the decal-track crossing (findDecalTrackCrossing), bob it along its
+ * axis with a 50-second cosine, snap to the ground, then (while a tips camera is
+ * active) cross-fade between sTipsCameras entries with a smoothstep; ortho-normalize
+ * the basis. Writes the 3x3 basis + translation to viewMatrix and the interpolated
+ * FOV-like scalar to *outFov. */
+void buildTipsViewMatrix(void* viewMatrix, float* outFov) {
     float out1[2], out2[2];
     float mat[12];
     float var_f1;
@@ -535,10 +541,10 @@ void buildTipsViewMatrix(void* arg0, float* arg1) {
     {
         typedef struct { float m[9]; } Mat33;
         typedef struct { float v[3]; } Vec3;
-        *(Mat33*)arg0 = *(Mat33*)mat;
-        *(Vec3*)((char*)arg0 + 0x24) = *(Vec3*)&mat[9];
+        *(Mat33*)viewMatrix = *(Mat33*)mat;
+        *(Vec3*)((char*)viewMatrix + 0x24) = *(Vec3*)&mat[9];
     }
-    *arg1 = var_f1;
+    *outFov = var_f1;
 }
 #pragma pop
 extern int Camera_SetViewMatrix(void*, int, float);
@@ -653,13 +659,13 @@ extern int lbl_80558DA0;
 #pragma ppc_psq_save off
 void drawTipsOverlay(int arg0, float arg1)
 {
+  int notNonExcite;
+  char *base = s_tipsConfig;
   int color2;
   int textId;
   int color;
   int colorTable[3];
   float f5;
-  float t0;
-  float t1;
   float f25;
   float f26;
   float f27;
@@ -669,17 +675,13 @@ void drawTipsOverlay(int arg0, float arg1)
   float outB;
   float outC;
   float outD;
-  int notNonExcite;
-  char *base = s_tipsConfig;
 
-  f5 = (isWidescreenMode() != 0) ? lbl_80560500 : lbl_805604B4;
-  t0 = (f32)sScreenWidth;
-  t1 = (f32)sScreenHeight;
-  f27 = lbl_805604FC * t1;
-  f25 = (lbl_805604F8 * t0) + f5;
-  f28 = f27 - lbl_80560504;
-  f26 = lbl_80560504 + f25;
-  f29 = f28 - lbl_80560504;
+  f5 = (isWidescreenMode() != 0) ? -107.0f : 0.0f;
+  f25 = (-0.5f * (f32)sScreenWidth) + f5;
+  f27 = 0.5f * (f32)sScreenHeight;
+  f28 = f27 - 256.0f;
+  f26 = 256.0f + f25;
+  f29 = f28 - 256.0f;
   color = (arg0 << 24) | 0xFFFFFF;
   colorTable[0] = 0xff259327;
   colorTable[1] = 0xffb71b00;
@@ -689,14 +691,14 @@ void drawTipsOverlay(int arg0, float arg1)
   {
     color2 = 0;
   }
-  drawTexturedQuad(sTipsTex2, color2, f25, f27, f26 - f25, f27 - f28, lbl_805604B4, lbl_805604B4, lbl_805604B8, lbl_805604B8);
-  drawTexturedQuad(sTipsTex3, color2, f25, f28, f26 - f25, f28 - f29, lbl_805604B4, lbl_805604B4, lbl_805604B8, lbl_805604B8);
-  drawTexturedQuad(sTipsTex0, color, f25, f27, f26 - f25, f27 - f28, lbl_805604B4, lbl_805604B4, lbl_805604B8, lbl_805604B8);
-  drawTexturedQuad(sTipsTex1, color, f25, f28, f26 - f25, f28 - f29, lbl_805604B4, lbl_805604B4, lbl_805604B8, lbl_805604B8);
-  gameToScreenPosition(lbl_80560508, lbl_8056050C, &outA, &outB, 2);
-  gameToScreenPosition(lbl_80560508, lbl_80560510, &outC, &outD, 2);
-  drawTextLine(s_eventNameText, sTipsFontMain, color, 9, outA, outB, lbl_80560514, lbl_805604B4, lbl_805604B8);
-  drawTextLine(s_eventSubtextId, sTipsFontMain, color, 9, outC, outD, lbl_80560518, lbl_805604B4, lbl_805604B8);
+  drawTexturedQuad(sTipsTex2, color2, f25, f27, f26 - f25, f27 - f28, 0.0f, 0.0f, 1.0f, 1.0f);
+  drawTexturedQuad(sTipsTex3, color2, f25, f28, f26 - f25, f28 - f29, 0.0f, 0.0f, 1.0f, 1.0f);
+  drawTexturedQuad(sTipsTex0, color, f25, f27, f26 - f25, f27 - f28, 0.0f, 0.0f, 1.0f, 1.0f);
+  drawTexturedQuad(sTipsTex1, color, f25, f28, f26 - f25, f28 - f29, 0.0f, 0.0f, 1.0f, 1.0f);
+  gameToScreenPosition(65.0f, 40.0f, &outA, &outB, 2);
+  gameToScreenPosition(65.0f, 84.0f, &outC, &outD, 2);
+  drawTextLine(s_eventNameText, sTipsFontMain, color, 9, outA, outB, lbl_80560514, 0.0f, 1.0f);
+  drawTextLine(s_eventSubtextId, sTipsFontMain, color, 9, outC, outD, lbl_80560518, 0.0f, 1.0f);
 
   notNonExcite = (s_isNonExciteEvent == 0);
   if (s_eventIsTutorial == 0 && s_isNonExciteEvent != 0)
@@ -704,28 +706,26 @@ void drawTipsOverlay(int arg0, float arg1)
     float g;
     float f25b;
     float f26b;
-    int alpha;
 
-    if (arg1 < lbl_805604D8)
+    if (arg1 < -1.0f)
     {
-      g = lbl_805604D8;
+      g = -1.0f;
     }
-    else if (arg1 > lbl_805604B8)
+    else if (arg1 > 1.0f)
     {
-      g = lbl_805604B8;
+      g = 1.0f;
     }
-    else if (arg1 > lbl_805604B4)
+    else if (arg1 > 0.0f)
     {
-      g = (arg1 * ((lbl_805604DC * arg1) * arg1)) + ((lbl_805604E0 * arg1) * arg1);
+      g = (arg1 * ((-2.0f * arg1) * arg1)) + ((3.0f * arg1) * arg1);
     }
     else
     {
-      g = (arg1 * ((lbl_805604DC * arg1) * arg1)) - ((lbl_805604E0 * arg1) * arg1);
+      g = (arg1 * ((-2.0f * arg1) * arg1)) - ((3.0f * arg1) * arg1);
     }
-    alpha = (((arg0 * 0xC0) / 255) << 24) | 0xFFFFFF;
-    f25b = (lbl_805604FC * lbl_80560520) - lbl_80560524;
-    f26b = (((f32)sScreenWidth) * (lbl_8056051C * g)) - lbl_80560528;
-    drawUiFrameAt(alpha, sTipsArtSetAlt, f26b, f25b, lbl_8056052C);
+    f26b = (((f32)sScreenWidth) * (4.0f * g)) - 225.0f;
+    f25b = (0.5f * lbl_80560520) - 80.0f;
+    drawUiFrameAt((((arg0 * 0xC0) / 255) << 24) | 0xFFFFFF, sTipsArtSetAlt, f26b, f25b, 450.0f);
     if (lbl_8055D671 == 0)
     {
       initLocalizedMessage(&lbl_8035BAF0, &base[0x1a8]);
@@ -735,178 +735,176 @@ void drawTipsOverlay(int arg0, float arg1)
     {
       resolveLocalizedMessage(&lbl_8035BAF0);
     }
-    getTextWidth(sTipsFontMain, lbl_8035BAF0.f4, lbl_805604B8);
-    Text_drawWordWrapped(s_tipTextId, sTipsFontMain, -1, 0x11, 0, lbl_805604C8 + f26b, f25b - lbl_80560530, lbl_80560534, lbl_80560538, lbl_805604B4, lbl_805604B8);
+    getTextWidth(sTipsFontMain, lbl_8035BAF0.f4, 1.0f);
+    Text_drawWordWrapped(s_tipTextId, sTipsFontMain, -1, 0x11, 0, 20.0f + f26b, f25b - 50.0f, 410.0f, lbl_80560538, 0.0f, 1.0f);
   }
 
   if (s_eventIsTutorial == 0 && notNonExcite && getRecordEntryCount() == 1)
   {
     float g;
     float f24;
-    int alpha;
-    int svals[3];
-    unsigned int i;
 
-    if (arg1 < lbl_805604D8)
+    if (arg1 < -1.0f)
     {
-      g = lbl_805604D8;
+      g = -1.0f;
     }
-    else if (arg1 > lbl_805604B8)
+    else if (arg1 > 1.0f)
     {
-      g = lbl_805604B8;
+      g = 1.0f;
     }
-    else if (arg1 > lbl_805604B4)
+    else if (arg1 > 0.0f)
     {
-      g = (arg1 * ((lbl_805604DC * arg1) * arg1)) + ((lbl_805604E0 * arg1) * arg1);
+      g = (arg1 * ((-2.0f * arg1) * arg1)) + ((3.0f * arg1) * arg1);
     }
     else
     {
-      g = (arg1 * ((lbl_805604DC * arg1) * arg1)) - ((lbl_805604E0 * arg1) * arg1);
+      g = (arg1 * ((-2.0f * arg1) * arg1)) - ((3.0f * arg1) * arg1);
     }
-    f24 = (((f32)sScreenWidth) * (lbl_8056051C * g)) - lbl_8056053C;
-    alpha = (((arg0 * 0xC0) / 255) << 24) | 0xFFFFFF;
-    drawUiFrameAt(alpha, sTipsArtSetAlt, f24, lbl_8056050C, lbl_80560540);
-    svals[0] = lbl_802ED850[0];
-    svals[1] = lbl_802ED850[1];
-    svals[2] = lbl_802ED850[2];
-    for (i = 0; i < 3; i++)
+    f24 = (((f32)sScreenWidth) * (4.0f * g)) - 160.0f;
+    drawUiFrameAt((((arg0 * 0xC0) / 255) << 24) | 0xFFFFFF, sTipsArtSetAlt, f24, 40.0f, 320.0f);
     {
-      char buf[0x40] = {0};
-      textId = (int)(&lbl_80558DA0);
-      switch (svals[i])
+      int svals[3] = { 10, 8, 9 };
+      unsigned int i;
+      for (i = 0; i < 3; i++)
       {
-        case 0:
-          textId = getStatTypeName(0x22205);
-          getStatValueText(0x22205, (unsigned char *)buf, 0x40);
-          break;
+        char buf[0x40] = {0};
+        int statType = svals[i];
+        textId = (int)(&lbl_80558DA0);
+        switch (statType)
+        {
+          case 0:
+            textId = getStatTypeName(0x22205);
+            getStatValueText(0x22205, (unsigned char *)buf, 0x40);
+            break;
 
-        case 1:
-          textId = getStatTypeName(0x40901);
-          getStatValueText(0x40901, (unsigned char *)buf, 0x40);
-          break;
+          case 1:
+            textId = getStatTypeName(0x40901);
+            getStatValueText(0x40901, (unsigned char *)buf, 0x40);
+            break;
 
-        case 2:
-          textId = getStatTypeName(0x40902);
-          getStatValueText(0x40902, (unsigned char *)buf, 0x40);
-          break;
+          case 2:
+            textId = getStatTypeName(0x40902);
+            getStatValueText(0x40902, (unsigned char *)buf, 0x40);
+            break;
 
-        case 3:
-          textId = getStatTypeName(0x41206);
-          getStatValueText(0x41206, (unsigned char *)buf, 0x40);
-          break;
+          case 3:
+            textId = getStatTypeName(0x41206);
+            getStatValueText(0x41206, (unsigned char *)buf, 0x40);
+            break;
 
-        case 4:
-          textId = getStatTypeName(0x20507);
-          getStatValueText(0x20507, (unsigned char *)buf, 0x40);
-          break;
+          case 4:
+            textId = getStatTypeName(0x20507);
+            getStatValueText(0x20507, (unsigned char *)buf, 0x40);
+            break;
 
-        case 5:
-          buf[0] = 0;
-          textId = (int)(&lbl_80558DA0);
-          break;
-
-        case 6:
-          textId = getLocalizedText(&base[0x1b4]);
-          writeTextNumber(buf, 0x40, s_overlayStats.f8);
-          break;
-
-        case 7:
-          if (getRecordEntryCount() == 1)
-          {
-            textId = getLocalizedText(&base[0x1c4]);
-            writeTextNumber(buf, 0x40, s_overlayStats.f4);
-          }
-          else
-          {
+          case 5:
             buf[0] = 0;
             textId = (int)(&lbl_80558DA0);
-          }
-          break;
+            break;
 
-        case 8:
-          if (getRecordEntryCount() == 1)
+          case 6:
+            textId = getLocalizedText(&base[0x1b4]);
+            writeTextNumber(buf, 0x40, s_overlayStats.f8);
+            break;
+
+          case 7:
+            if (getRecordEntryCount() == 1)
+            {
+              textId = getLocalizedText(&base[0x1c4]);
+              writeTextNumber(buf, 0x40, s_overlayStats.f4);
+            }
+            else
+            {
+              buf[0] = 0;
+              textId = (int)(&lbl_80558DA0);
+            }
+            break;
+
+          case 8:
+            if (getRecordEntryCount() == 1)
+            {
+              textId = getLocalizedText(&base[0x1d4]);
+              formatTime(buf, 0x40, 2, s_overlayStats.f0);
+            }
+            else
+            {
+              buf[0] = 0;
+              textId = (int)(&lbl_80558DA0);
+            }
+            break;
+
+          case 9:
           {
-            textId = getLocalizedText(&base[0x1d4]);
-            formatTime(buf, 0x40, 2, s_overlayStats.f0);
+            void *res = getContestRecordEntry(getCurrentIdentSlot(), s_stageIndex, s_difficultyType, 0);
+            if (res != 0 && *(int *)((char *)res + 8) >= 0)
+            {
+              char *s = __AXGetStackHead(*(int *)((char *)res + 8));
+              int n = 0x40;
+              char *d = buf;
+              while ((*d++ = *s++) != 0)
+              {
+                if (--n <= 0)
+                {
+                  d[-1] = 0;
+                  break;
+                }
+              }
+            }
+            else
+            {
+              char *s = gStatFallbackText;
+              int n = 0x40;
+              char *d = buf;
+              while ((*d++ = *s++) != 0)
+              {
+                if (--n <= 0)
+                {
+                  d[-1] = 0;
+                  break;
+                }
+              }
+            }
+            textId = getLocalizedText(&base[0x1e8]);
+            break;
+          }
+
+          case 10:
+          {
+            void *res = getContestRecordEntry(getCurrentIdentSlot(), s_stageIndex, s_difficultyType, 0);
+            if (res != 0 && *(int *)((char *)res + 4) >= 0)
+            {
+              writeTextNumber(buf, 0x40, *(int *)((char *)res + 4));
+            }
+            else
+            {
+              char *s = gStatFallbackText;
+              int n = 0x40;
+              char *d = buf;
+              while ((*d++ = *s++) != 0)
+              {
+                if (--n <= 0)
+                {
+                  d[-1] = 0;
+                  break;
+                }
+              }
+            }
+            textId = getLocalizedText(&base[0x1fc]);
+            break;
+          }
+        }
+
+        {
+          float f23 = -5.0f - (36.0f * (f32)(int)i);
+          drawTextLine(textId, sTipsFontMain, color, 0x11, 20.0f + f24, f23, lbl_8056054C, 0.0f, 1.0f);
+          if (statType != 8)
+          {
+            drawTextLine((int)buf, sTipsFontMain, color, 0x12, (320.0f + f24) - 20.0f, f23, lbl_8056054C, 0.0f, 1.0f);
           }
           else
           {
-            buf[0] = 0;
-            textId = (int)(&lbl_80558DA0);
+            drawTextLine((int)buf, sTipsFontAlt, color, 0x12, 5.0f + ((320.0f + f24) - 20.0f), 1.0f + f23, lbl_80560550, 0.0f, 1.0f);
           }
-          break;
-
-        case 9:
-        {
-          void *res = getContestRecordEntry(getCurrentIdentSlot(), s_stageIndex, s_difficultyType, 0);
-          if (res != 0 && *(int *)((char *)res + 8) >= 0)
-          {
-            char *s = __AXGetStackHead(*(int *)((char *)res + 8));
-            char *d = buf;
-            int n = 0x40;
-            while ((*d++ = *s++) != 0)
-            {
-              if (--n <= 0)
-              {
-                d[-1] = 0;
-                break;
-              }
-            }
-          }
-          else
-          {
-            char *s = gStatFallbackText;
-            char *d = buf;
-            int n = 0x40;
-            while ((*d++ = *s++) != 0)
-            {
-              if (--n <= 0)
-              {
-                d[-1] = 0;
-                break;
-              }
-            }
-          }
-          textId = getLocalizedText(&base[0x1e8]);
-          break;
-        }
-
-        case 10:
-        {
-          void *res = getContestRecordEntry(getCurrentIdentSlot(), s_stageIndex, s_difficultyType, 0);
-          if (res != 0 && *(int *)((char *)res + 4) >= 0)
-          {
-            writeTextNumber(buf, 0x40, *(int *)((char *)res + 4));
-          }
-          else
-          {
-            char *s = gStatFallbackText;
-            char *d = buf;
-            int n = 0x40;
-            while ((*d++ = *s++) != 0)
-            {
-              if (--n <= 0)
-              {
-                d[-1] = 0;
-                break;
-              }
-            }
-          }
-          textId = getLocalizedText(&base[0x1fc]);
-          break;
-        }
-      }
-
-      {
-        float f23 = lbl_80560544 - (lbl_80560548 * (f32)(int)i);
-        drawTextLine(textId, sTipsFontMain, color, 0x11, lbl_805604C8 + f24, f23, lbl_8056054C, lbl_805604B4, lbl_805604B8);
-        if (svals[i] != 8)
-        {
-          drawTextLine((int)buf, sTipsFontMain, color, 0x12, (lbl_80560540 + f24) - lbl_805604C8, f23, lbl_8056054C, lbl_805604B4, lbl_805604B8);
-        }
-        else
-        {
-          drawTextLine((int)buf, sTipsFontAlt, color, 0x12, lbl_805604C4 + ((lbl_80560540 + f24) - lbl_805604C8), lbl_805604B8 + f23, lbl_80560550, lbl_805604B4, lbl_805604B8);
         }
       }
     }
