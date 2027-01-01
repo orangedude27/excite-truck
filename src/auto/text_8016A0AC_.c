@@ -70,7 +70,7 @@ extern char lbl_8033062C[];
 extern char lbl_80330604[];
 extern char sRingCreatedLogMsg[];
 extern char lbl_80330540[];
-extern char lbl_80330578[];
+extern char fmtRingsOutOfOrder[];
 extern char lbl_803305A0[];
 extern char lbl_803305D8[];
 extern char sModelRecordTable[];
@@ -889,7 +889,7 @@ s32 buildCoursePathGraph(void) {
                                 v2[2] = cur->pos.z - prev->pos.z;
                                 if (((f32 (*)(f32 *, f32 *))PSVECDotProduct)(v2, v1) < limit) {
                                     Abend_Log(&lbl_803305A0);
-                                    Abend_Log(&lbl_80330578, bEnt->name);
+                                    Abend_Log(&fmtRingsOutOfOrder, bEnt->name);
                                     Abend_Log(&lbl_80330540);
                                     break;
                                 }
