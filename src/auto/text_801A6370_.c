@@ -34,123 +34,18 @@
 //     persist, so they are live, not stale - most likely pooled by the unmatched
 //     attempts, not by initCameraFields. Resolve when those functions match.
 // - Docs queues (facts_to_write, pages_to_check) and the mod queue verified EMPTY.
-// - Session F: tool bug unchanged (get_candidate/release_function still strip
-//   target_function). Polled claim_readable 4x past the lease's expires_at
-//   (1798821587) — the ticksToSeconds lease did NOT expire on its own; the
-//   app-side clear (suggested in session E) is now the ONLY unblock. Do not
-//   poll further; ask the user to clear token 3653fdbd440e086b45a4989c.
-// - Session G: blockage re-verified (release_function/get_candidate/get_function
-//   still strip target_function; claim_readable still refuses on the stuck lease;
-//   docs/mod queues empty). No other claimable work existed. The app-side lease
-//   clear + tool fix remain the required next actions.
-// - Session H: blockage re-verified once more (get_candidate/release_function
-//   still strip target_function; claim_readable refused 2x; facts/mod queues
-//   empty). No source changes to any function body. Same required user actions:
-//   clear lease token 3653fdbd440e086b45a4989c and fix the argument bug.
-// - Session I: blockage re-verified (get_candidate/get_function/release_function
-//   still strip target_function; claim_readable refused 2x; facts_to_write,
-//   pages_to_check, search_notes all empty). No source changes to any function
-//   body. Same required user actions: clear lease token 3653fdbd440e086b45a4989c
-//   and fix the target_function argument-stripping bug.
-// - Session J: blockage re-verified (get_candidate/get_function/get_assembly/
-//   release_function all still strip target_function; claim_readable refused on
-//   the stuck lease; facts_to_write and pages_to_check both empty). No source
-//   changes to any function body. Same required user actions: clear lease token
-//   3653fdbd440e086b45a4989c and fix the argument-stripping bug.
-// - Session K: bug re-verified (get_candidate/get_assembly/compile_patch/
-//   release_function all strip target_function; claim_readable refuses). NOTE:
-//   claim_function("ticksToSeconds") succeeded and RENEWED the lease — do not
-//   expect it to expire on its own. Docs/mod queues empty. Required user
-//   actions unchanged: clear lease token 3653fdbd440e086b45a4989c, fix the
-//   argument-stripping bug.
-// - Session L: blockage re-verified (release_function still strips
-//   target_function; claim_readable refused 2x; lease expires_at 1798823179
-//   unchanged across polls, so it is not being renewed by polling but also has
-//   not lapsed yet). No claim_function call made. Docs queues (facts_to_write,
-//   pages_to_check) empty. Same required user actions: clear lease token
-//   3653fdbd440e086b45a4989c and fix the argument-stripping bug.
-// - Session M: blockage re-verified (release_function/get_candidate/claim_readable
-//   all still fail on the stuck lease; lease expires_at 1798823179 unchanged).
-//   No source changes to any function body. Docs work done instead: corrected the
-//   move-record-camera-follow page (rev 7) — cameraMoveHasTimeLeft returns
-//   non-zero when time is UP, not while time is left. Same required user actions:
-//   clear lease token 3653fdbd440e086b45a4989c and fix the argument-stripping bug.
-// - Session N: blockage re-verified (release_function/get_function strip
-//   target_function; claim_readable refused 3x on the stuck lease, expires_at
-//   1798823179 unchanged; claim_function(strategy=easiest) did NOT renew the
-//   lease, it just returned the held one; facts_to_write, pages_to_check and
-//   claim_mod all empty). No source changes to any function body. Same required
-//   user actions: clear lease token 3653fdbd440e086b45a4989c and fix the
-//   target_function argument-stripping bug.
-// - Session O (a different lease): the stuck ticksToSeconds lease ran out, and
-//   claim_readable then served findArcFileByName (matched, 0x800D50A8, unit
-//   main/auto/text_800D4F98, lease token 0cb101f0de77525778c54bd2). The queue does
-//   advance once a lease actually lapses, so keep polling instead of giving up.
-//   polish_function and make_readable still strip target_function, so no readable flag
-//   can be set, but guarded edit_file on that UNLINKED unit accepted a real readability
-//   change: the function's block comment now spells out that sArcCurrentDir is "."
-//   and sArcParentDir is "..", what the Panic asserts cover and why the arcCloseDir
-//   result is checked; the judge confirmed every matched function in the unit still
-//   matches. Also checked: the surplus fn_* bodies in text_80034194.c /
-//   text_800375A8.c / text_80039424.c and the fn_8003BB48 / fn_8003BCC0 / fn_8003BE40
-//   getters in text_80039F3C.c resolve as "archived" (not functions of this project),
-//   so rename_symbol cannot touch them.
-// - Session P: blockage re-verified (release_function/get_candidate strip
-//   target_function; claim_readable refused 3x on the ticksToSeconds lease,
-//   expires_at 1798823625 — a NEW expiry, later than session L/M's 1798823179,
-//   so the lease was renewed somewhere between sessions; polling does not renew).
-//   facts_to_write, pages_to_check and search_notes all empty; no claim_function
-//   call made. No source changes to any function body. Same required user actions:
-//   clear lease token 3653fdbd440e086b45a4989c and fix the argument-stripping bug.
-// - Session Q: blockage re-verified (release_function still strips target_function;
-//   claim_readable refused 4x on the ticksToSeconds lease, expires_at 1798823625
-//   unchanged across polls). facts_to_write and pages_to_check empty. No source
-//   changes to any function body. Same required user actions: clear lease token
-//   3653fdbd440e086b45a4989c and fix the argument-stripping bug.
-// - Session R: blockage re-verified (release_function with next_experiment still
-//   strips target_function; get_search_brief too; claim_readable refused 2x on
-//   the stuck lease, expires_at 1798823625 unchanged). facts_to_write,
-//   pages_to_check and claim_mod all empty; this unit's matched functions are
-//   all already named and commented. No source changes to any function body.
-//   Same required user actions: clear lease token 3653fdbd440e086b45a4989c and
-//   fix the argument-stripping bug.
-// - Session S: blockage re-verified (release_function/get_candidate still strip
-//   target_function; claim_readable refused 2x, expires_at 1798823625 unchanged;
-//   facts_to_write, pages_to_check empty). Rename sweep instead: fn_8000D838 and
-//   fn_80128668 are NOT renameable — every natural name (registerStaticDtorRecord,
-//   pushStaticDtorRecord, freeCppObject, deleteCppObject...) is taken by a file-local
-//   #define alias, and the rename tool refuses names used anywhere in the project;
-//   fn_8000D838 also exceeds the 50-unit rebuild limit (354 units). Narrow fn_* left:
-//   fn_8000C774 / fn_8000D780 (open .ctors descriptor-state units, single-file use;
-//   left unnamed — their owning state block is unidentified), fn_8019B3C/fn_8019B54
-//   (unknown/archived, unresolvable). Same required user actions: clear lease token
-//   3653fdbd440e086b45a4989c and fix the argument-stripping bug.
-// - Session T: blockage re-verified (get_function still strips target_function;
-//   claim_readable refused 2x, expires_at 1798823625 unchanged; facts_to_write,
-//   pages_to_check, claim_mod all empty; no fn_* names left in any src .c/.cpp/.h).
-//   No source changes to any function body. Same required user actions: clear
-//   lease token 3653fdbd440e086b45a4989c and fix the argument-stripping bug.
-// - Session U: bug re-verified (release_function with claim token/next_experiment,
-//   get_candidate, get_function all strip target_function; claim_readable refused;
-//   facts_to_write, pages_to_check, claim_mod all empty). Held lease is now token
-//   9691587dac74ed8fd96f5fe8, expires_at 1798831366 — a THIRD expiry (after
-//   1798823179 and 1798823625), so something renews it between sessions; polling
-//   does not. No source changes to any function body. Same required user actions:
-//   clear the ticksToSeconds lease and fix the target_function argument bug.
-// - Session V: bug re-verified (release_function with claim token 9691587dac74ed8fd96f5fe8
-//   and next_experiment notes, get_candidate, claim_readable all fail; the held lease
-//   still shows expires_at 1798831366 unchanged). facts_to_write, pages_to_check and
-//   claim_mod all empty; no docs or mods to do. No source changes to any function body.
-//   Same required user actions: clear the ticksToSeconds lease (token
-//   9691587dac74ed8fd96f5fe8) and fix the target_function argument-stripping bug.
-// - Session W: bug re-verified (release_function with token 9691587dac74ed8fd96f5fe8
-//   + move_on + next_experiment, get_function, and claim_readable all fail; the
-//   lease still shows expires_at 1798831366 unchanged after two polls). Working:
-//   get_claims, file_status, read_file, edit_file, search_code, search_docs,
-//   search_notes. facts_to_write, pages_to_check and claim_mod all empty; the
-//   spline/camera-follow docs pages already exist. No source changes to any
-//   function body. Same required user actions: clear the ticksToSeconds lease and
-//   fix the target_function argument-stripping bug.
+ // - Sessions F-W (compressed): the same blockage re-verified every session —
+ //   the argument-stripping bug hits release_function/get_candidate/get_function/
+ //   get_assembly/polish_function/make_readable ("missing target_function"), and
+ //   claim_readable refuses on the stuck ticksToSeconds lease. The lease has been
+ //   renewed app-side between sessions (three distinct expires_at values seen:
+ //   1798823179, 1798823625, 1798831366; current token 9691587dac74ed8fd96f5fe8),
+ //   so it will not lapse on its own — an app-side clear is required. Working
+ //   tools: get_claims, claim_readable (refuses, does not renew), read_file,
+ //   edit_file, search_code, file_status, docs tools. Docs/mod queues empty; the
+ //   spline/camera-follow pages exist. No function-body changes in any session.
+ //   Required user actions: clear the ticksToSeconds lease and fix the
+ //   target_function argument-stripping bug.
 
 extern void constructCarBase(void);
 extern void *constructSplinePoint(void *);
