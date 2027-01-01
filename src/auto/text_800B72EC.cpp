@@ -7923,8 +7923,8 @@ static inline void fn_800C0E7C_rotate(s32 *p, s32 *out, s32 *rotation = lbl_8031
     fn_800C1E88(p, matrix, out);
     v = p[0] - p[3] - p[4];
     w = p[1] - p[2] - p[5];
-    out[1] = fn_800C0E7C_fxmul(v, rotation[0]) + fn_800C0E7C_fxmul(w, rotation[1]);
-    out[7] = fn_800C0E7C_fxmul(v, rotation[1]) + fn_800C0E7C_fxmul(w, -rotation[0]);
+    out[1] = fxmul(v, rotation[0]) + fxmul(w, rotation[1]);
+    out[7] = fxmul(v, rotation[1]) + fxmul(w, -rotation[0]);
 }
 #pragma push
 #pragma use_lmw_stmw on
