@@ -413,7 +413,7 @@ extern float sProxHalfScale, sProxOne, sProxTouchScale, sProxDefaultTime, sProxL
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
-/* Proximity prediction pass over the AI league's proxer table: for every unordered pair of cars,
+/** Proximity prediction pass over the AI league's proxer table: for every unordered pair of cars,
  * refresh the pair's dSpeed/dVelocity/dx/dz from the two car rows, detect a near touch (within the
  * touch radius and with touching collision shapes), and predict the earliest time the pair would
  * meet, storing it in the pair's time field and flagging which car (hitA/hitB) would be hit.
