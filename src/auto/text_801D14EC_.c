@@ -345,7 +345,7 @@ void updateCarGearState(int state, int idx)
       }
       else if ((cur > 1) && (tgt > cur))
       {
-        p->f4 = upshiftBlipAmount;
+        p->shiftBlip = upshiftBlipAmount;
       }
       else if ((tgt < cur) && (tgt != 0))
       {
