@@ -1047,6 +1047,7 @@ static inline void xf_mtx_1ED718(float *out, float *in, const float *m) {
         }
     }
 }
+#pragma always_inline reset
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
