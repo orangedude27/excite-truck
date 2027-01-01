@@ -1427,7 +1427,7 @@ extern "C" s32 VFiPFPATH_parseShortNameNumeric(char *, u32);
 extern "C" s32 VFiPFENT_ITER_seek(void *iter, s32 grow);
 
 
-__declspec(section ".sdata") extern const char sPathParentDir[], lbl_805591F4[];
+__declspec(section ".sdata") extern const char sPathParentDir[], sPathDot[];
 #pragma push
 #pragma use_lmw_stmw off
 
