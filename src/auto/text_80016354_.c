@@ -617,7 +617,11 @@ extern int parseColorString(const char *);
 extern int findChassisClassType(char *);
 extern "C" void Abend_Panic(const char *, ...);
 extern "C" void boundedSprintf(char *, int, const char *, ...);
-extern "C" void registerVehicleFromNode(void *arg0) {
+/** Registers one vehicle into gVehicleInfoList from a node interface object: copies
+ * the chassis/class name, display name and colors read through the interface's
+ * virtuals into the next 0xA8-byte slot, resolves the class id and stores the
+ * entry number at +4/+8, and sets the per-vehicle flag bits at +0xA0/+0xA4. */
+extern "C" void registerVehicleFromNode(void *node) {
 #pragma dont_inline on
     struct Interface {
         virtual void m0();
@@ -647,7 +651,7 @@ extern "C" void registerVehicleFromNode(void *arg0) {
     *(int *)entry = count;
     *(int *)(entry + 4) = (int)gVehicleInfoCount | 0x40000000;
     {
-        char *s = ((Interface *)arg0)->m3(STR_CHASSIS, count);
+        char *s = ((Interface *)node)->m3(STR_CHASSIS, count);
         int n = 0x20;
         char *dst = entry + 0x2C;
         while (*dst++ = *s++) {
@@ -663,9 +667,9 @@ extern "C" void registerVehicleFromNode(void *arg0) {
         break;
     }
     *(unsigned char *)(entry + 0x2C) = c;
-    v29 = ((Interface *)arg0)->m10(base + 0x74, 0);
-    v30 = ((Interface *)arg0)->m10(base + 0x84, 0);
-    v31 = ((Interface *)arg0)->m10(STR_NO_AI, 0);
+    v29 = ((Interface *)node)->m10(base + 0x74, 0);
+    v30 = ((Interface *)node)->m10(base + 0x84, 0);
+    v31 = ((Interface *)node)->m10(STR_NO_AI, 0);
     r26 = (char *)0;
     if (v29 != 0) {
         *(int *)(entry + 8) = 0;
@@ -703,7 +707,7 @@ extern "C" void registerVehicleFromNode(void *arg0) {
         *(int *)(entry + 8) = *(int *)(entry + 4);
     }
     {
-        char *s = ((Interface *)arg0)->m4(base + 0xFC, r26 ? r26 : entry + 0x2C);
+        char *s = ((Interface *)node)->m4(base + 0xFC, r26 ? r26 : entry + 0x2C);
         int n = 0x20;
         char *dst = entry + 0xC;
         while (*dst++ = *s++) {
@@ -736,7 +740,7 @@ extern "C" void registerVehicleFromNode(void *arg0) {
         char sp28[32];
         char *s;
         boundedSprintf(sp28, 0x20, base + 0x124, *(int *)(entry + 0x98) + 1);
-        s = ((Interface *)arg0)->m4(sp28, 0);
+        s = ((Interface *)node)->m4(sp28, 0);
         if (s != (char *)0) {
             *(int *)(entry + 0x64 + *(int *)(entry + 0x98) * 4) = parseColorString(s);
         } else {
@@ -748,10 +752,10 @@ extern "C" void registerVehicleFromNode(void *arg0) {
         }
         *(int *)(entry + 0x98) = *(int *)(entry + 0x98) + 1;
     }
-    *(int *)(entry + 0x94) = ((Interface *)arg0)->m6(base + 0x134, 0) - 1;
+    *(int *)(entry + 0x94) = ((Interface *)node)->m6(base + 0x134, 0) - 1;
     *(int *)(entry + 0x9C) = findChassisClassType(entry + 0x2C);
     *(int *)(entry + 0xA0) = 0;
-    if (((Interface *)arg0)->m10(base + 0x14C, 0) != 0) *(int *)(entry + 0xA0) |= 1;
+    if (((Interface *)node)->m10(base + 0x14C, 0) != 0) *(int *)(entry + 0xA0) |= 1;
     if (v29 != 0) *(int *)(entry + 0xA0) |= 2;
     if (v30 != 0) *(int *)(entry + 0xA0) |= 4;
     if (v31 != 0) *(int *)(entry + 0xA0) |= 8;
@@ -761,7 +765,7 @@ extern "C" void registerVehicleFromNode(void *arg0) {
         char sp8[32];
         int count2;
         boundedSprintf(sp8, 0x20, base + 0x158, eidx + 1);
-        count2 = ((Interface *)arg0)->m6(sp8, 0);
+        count2 = ((Interface *)node)->m6(sp8, 0);
         if (count2 == 0) break;
         if (count2 >= 0) *(int *)(entry + 0xA4) |= (1 << count2);
         else *(int *)(entry + 0xA4) &= ~(1 << -count2);
