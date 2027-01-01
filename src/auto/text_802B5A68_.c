@@ -939,7 +939,7 @@ __declspec(section ".sdata") extern const char lbl_8055CE98[];
 #pragma scheduling invalid_target
 #pragma small_data off
 #pragma use_lmw_stmw off
-void fn_802B6AC0(void) {
+void rescanBrushFolder(void) {
     struct Texture { u32 width; u32 height; u32 *pixels; };
     struct Entry { char name[0x20]; u32 width; u32 height; u8 pixels[1]; };
     struct Scratch { char path[0x20]; char formatBuffer[0x40]; char imageBuffer[0x40]; } scratch;
@@ -1495,10 +1495,10 @@ extern "C" void setupBrushColumn(void) {
      *                  formatDebugTextEntry()/hudSetEntryText() write each line into
      *   kBrushDropdown - the drop-down whose caption is set to "Brushes"
      * gBrushList is the brush list { entries; count; capacity }; every entry is
-     * 0x128 bytes and starts with the file name fn_802B6AC0() read off disk.
+     * 0x128 bytes and starts with the file name rescanBrushFolder() read off disk.
      * gBrushRefreshWindow is a pair of seconds: [1] a base stamp and [0] the reference
      * time restartBrushRefreshTimer() stores.  While (now - [1]) is still under [0] the panel
-     * rescans with fn_802B6AC0() and lists every brush of the current folder
+     * rescans with rescanBrushFolder() and lists every brush of the current folder
      * ("kRowFormat" plus the entry name), each pushed down one more row step --
      * or the "none" text when the folder has none.  Past that window only the
      * brush the drop-down selected (gSelectedBrush) is shown. */
@@ -1575,7 +1575,7 @@ extern "C" void setupBrushColumn(void) {
     withinRefreshWindow = elapsedSeconds < kRefSeconds;
     if (withinRefreshWindow != 0) {
         /* Still inside the window: rescan, then list every brush of the folder. */
-        fn_802B6AC0();
+        rescanBrushFolder();
         loadedBrushCount = ((s32 *)&kBrushList)[1];
         if (loadedBrushCount > 0) {
             brushIndex = 0;
