@@ -642,7 +642,7 @@ void __DSP_boot_task(void *taskParam) {
     DBPrintf_800343C8("__DSP_boot_task()  : Start Vector  : 0x%08X\n", task->startVector);
 }
 #pragma pop
-void __DSP_insert_task(void *arg0) {
+void __DSP_insert_task(void *task) {
     /* Insert a DSP task into the global priority-sorted task list
      * (__DSP_first_task/__DSP_last_task/__DSP_curr_task). Priority is at +4;
      * prev at +0x3C, next at +0x38. */
@@ -652,27 +652,27 @@ void __DSP_insert_task(void *arg0) {
     void *temp_r4;
     void *var_r5 = lbl_8055D820;
     if (var_r5 == 0) {
-        lbl_8055D824 = arg0; lbl_8055D81C = arg0; lbl_8055D820 = arg0;
-        *(void **)((u8 *)arg0 + 0x3C) = 0; *(void **)((u8 *)arg0 + 0x38) = 0;
+        lbl_8055D824 = task; lbl_8055D81C = task; lbl_8055D820 = task;
+        *(void **)((u8 *)task + 0x3C) = 0; *(void **)((u8 *)task + 0x38) = 0;
         return;
     }
     while (var_r5 != 0) {
-        if (*(u32 *)((u8 *)arg0 + 4) < *(u32 *)((u8 *)var_r5 + 4)) {
-            *(void **)((u8 *)arg0 + 0x3C) = *(void **)((u8 *)var_r5 + 0x3C);
-            *(void **)((u8 *)var_r5 + 0x3C) = arg0;
-            temp_r4 = *(void **)((u8 *)arg0 + 0x3C);
-            *(void **)((u8 *)arg0 + 0x38) = var_r5;
-            if (temp_r4 == 0) lbl_8055D820 = arg0;
-            else *(void **)((u8 *)temp_r4 + 0x38) = arg0;
+        if (*(u32 *)((u8 *)task + 4) < *(u32 *)((u8 *)var_r5 + 4)) {
+            *(void **)((u8 *)task + 0x3C) = *(void **)((u8 *)var_r5 + 0x3C);
+            *(void **)((u8 *)var_r5 + 0x3C) = task;
+            temp_r4 = *(void **)((u8 *)task + 0x3C);
+            *(void **)((u8 *)task + 0x38) = var_r5;
+            if (temp_r4 == 0) lbl_8055D820 = task;
+            else *(void **)((u8 *)temp_r4 + 0x38) = task;
             break;
         }
         var_r5 = *(void **)((u8 *)var_r5 + 0x38);
     }
     if (var_r5 == 0) {
-        *(void **)((u8 *)lbl_8055D81C + 0x38) = arg0;
-        *(void **)((u8 *)arg0 + 0x38) = 0;
-        *(void **)((u8 *)arg0 + 0x3C) = lbl_8055D81C;
-        lbl_8055D81C = arg0;
+        *(void **)((u8 *)lbl_8055D81C + 0x38) = task;
+        *(void **)((u8 *)task + 0x38) = 0;
+        *(void **)((u8 *)task + 0x3C) = lbl_8055D81C;
+        lbl_8055D81C = task;
     }
 }
 
