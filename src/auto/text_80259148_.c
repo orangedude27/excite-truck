@@ -867,7 +867,7 @@ extern int runAchievementLevelSelector(void **);
 #pragma processor 750
 #pragma use_lmw_stmw off
 #pragma cplusplus on
-extern "C" void fn_8025A204(void) {
+extern "C" void buildAchievementBannerRows(void) {
     class AchievementBanner {
     public:
         virtual void m0();

@@ -863,7 +863,7 @@ extern int isCarUnlockPending(void);
 extern int displayCarUnlockStatusMessage(void);
 extern void fillAchievementCounterValuesThunk(int *arg0);
 extern void buildAndPlaySequenceBuffer(int arg0, int arg1, void *arg2, int *arg3);
-extern void fn_8025A204(void);
+extern void buildAchievementBannerRows(void);
 extern void finalizeAchievementsThunk(void);
 extern void saveGameNow(void);
 #pragma cplusplus on
@@ -1078,7 +1078,7 @@ extern "C" void fn_8027E0C8(void *arg0, int arg1)
         {
           obj29->release(1);
         }
-        fn_8025A204();
+        buildAchievementBannerRows();
         finalizeAchievementsThunk();
         if (list->vfunc_14() != 0)
         {
