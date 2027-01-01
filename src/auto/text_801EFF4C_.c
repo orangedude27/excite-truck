@@ -850,8 +850,6 @@ void updateWheelEffectTransform(const void *wheel, const void *source, const voi
 }
 #pragma pop
 /* If the dereferenced object handle has active entries (count at +0x12C > 0), draw its model (+0xEC) via mrModelDrawIfVisible with the given param and a -1 mask. */ void drawPartModelIfVisible(int *objectHandle, void *param) {
-    /* If the object has active entries (count at +0x12C > 0), apply its model transform:
-       call mrModelDrawIfVisible with the model handle at +0xEC, the given param and a -1 mask. */
     int object = *objectHandle;
     if (*(int *)(object + 0x12C) <= 0) return;
     mrModelDrawIfVisible(*(int *)(object + 0xEC), param, -1);
