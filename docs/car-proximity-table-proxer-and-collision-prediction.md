@@ -5,7 +5,7 @@ The game tracks how the racing cars relate to each other in a global pairwise ta
 ## Data layout
 
 - [buildProxerTable](../src/auto/text_801368F8_.c "[[buildProxerTable]]") allocates one `ProxPair` record per unordered car pair (`carCount * (carCount - 1) / 2`, each 0x2C bytes) plus one `ProxRow` per car, then [linkProxerRows](../src/auto/text_801368F8_.c "[[linkProxerRows]]") stores each pair's two car indices (`indexA` < `indexB`) and points all three relation planes of both cars' rows at the record (a car's own entries stay 0), so a car can look up its relation to any other car by index.
-- A `ProxPair` holds: `near` (the cars are within the touch radius), `time` (seconds until they would meet), `hitA`/`hitB` (which car is about to be hit), the two car indices, and the deltas `distSq`, `dx`, `dz`, `dSpeed`, `dVelocity` (B minus A).
+- A `ProxPair` holds: `near` (the cars are within the touch radius), `time` (seconds until they would meet, 123.0 meaning "never"), `hitA`/`hitB` (which car is about to be hit), the two car indices, and the deltas `distSq`, `dx`, `dz`, `dSpeed`, `dVelocity` (B minus A).
 - A `ProxRow` holds the car's `x`, `z`, `speed`, `velocity`, an `active` flag and its state bits.
 
 ## Refreshing
@@ -17,11 +17,15 @@ The game tracks how the racing cars relate to each other in a global pairwise ta
 [updateProxPairPredictions](../src/auto/text_801368F8_.c "[[updateProxPairPredictions]]") walks all pairs and, for each:
 
 1. Refreshes the pair's deltas from the two rows.
-2. Computes `dz` (B's z minus A's), shrinking it by the touch radius when the gap exceeds the radius and neither car carries a state bit — this wraps the measured gap to the surface separation.
+2. Computes `dz` (B's z minus A's). When the gap exceeds half the current time value's worth of travel (`|dz| > time * 0.5`) and neither row carries state bit 8, it is shrunk by one full `time` step in the direction of the gap — a wrap-around correction so the measured gap becomes the surface separation.
 3. Marks the pair `near` when `|dz|` is under the touch radius and the two cars' collision shapes actually touch ([carsCollisionTouch](../src/auto/text_801368F8_.c "[[carsCollisionTouch]]"), which runs [separatingAxisTest](../src/auto/text_801368F8_.c "[[separatingAxisTest]]") in both directions using each car's model instance-group scale).
-4. When both cars carry the predictive state bit and the pair is not already `near`, predicts the earliest meeting time along the dz axis: if the two cars' z-velocities share a sign ([valuesShareSign](../src/auto/text_801368F8_.c "[[valuesShareSign]]")), the closing speed is `sign * dVelocity`; the pair meets at `time = -(gap - radius) / closingSpeed` when that is below the maximum time or the gap is already inside the limit radius, and the flags `hitA`/`hitB` say which car the other is heading for. Otherwise (velocities diverging, or gap and velocity disagreeing in sign) the pair is flagged as meeting immediately with `time` from the average speed.
+4. Only when the two rows share at least one state bit (`stateA & stateB != 0`) is a meeting predicted; every other pair gets `hitA = hitB = 0` and keeps `time = 123`. When both cars' velocities share a sign ([valuesShareSign](../src/auto/text_801368F8_.c "[[valuesShareSign]]")) the pair is closing head-to-tail and the close rate is compared with the velocity floor:
+   - `sign * dz > 0` (B ahead along the pair's direction): `time = -((sign * dz - leagueRadius) / (sign * dVelocity))`, stored with `hitA = 1` when it is under the maximum time or the gap is already inside the limit radius.
+   - otherwise: `time = -((leagueRadius + sign * dz) / (sign * dVelocity))`, stored with `hitB = 1` under the same conditions.
+   - a pair that is not closing fast enough is only flagged (`time = maxTime`) when it is already within the limit radius.
+   When the velocities do *not* share a sign and `dVelocity` and `dz` disagree in sign, the cars are moving toward each other: `time = (|dz| - leagueRadius) / |dVelocity|` and both cars are flagged. Otherwise nobody is hit.
 
-The league constants (touch scale, limit scale, max time, velocity floor, league radius from [getLeagueData](../src/auto/text_80137950_.c "[[getLeagueData]]")) come from the AI-league data block.
+The league constants are f32 values in `.sdata2`: the touch radius is `2 * leagueRadius` (from [getLeagueData](../src/auto/text_80137950_.c "[[getLeagueData]]")), the limit radius `5 * leagueRadius`, the maximum predicted time is 8 s, the closing-speed floor `-8/9`, the half step 0.5 and the "never" time 123.
 
 ## Consumers
 

@@ -1110,11 +1110,11 @@
   "car-proximity-table-proxer-and-collision-prediction": {
    "title": "Car proximity table (proxer) and collision prediction",
    "topic": "mechanics",
-   "by": "api-qwen4-p2-high-1",
+   "by": "api-deepseek-v4.1-flash-1017-6",
    "file": "docs/car-proximity-table-proxer-and-collision-prediction.md",
-   "updated_at": 1798541937.647532,
+   "updated_at": 1798807601.933436,
    "open_to_agents": true,
-   "sha256": "5207f4235d1ca40669a8107d441956eaf470b1c3060689303480e4dbd2cc85fa",
+   "sha256": "f1c1ce55111e04f2c5a4ca2ef274c80c330ef99b27d9f795cbbfe1fb6555cbea",
    "cites": {
     "buildProxerTable": {
      "code": "",
