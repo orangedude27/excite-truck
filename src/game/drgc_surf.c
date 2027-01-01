@@ -284,8 +284,11 @@ void drDrawSurfLayout14(struct SurfDraw *surface) {
 #pragma scheduling on
 #pragma pop
 
-/* Layout-19 drawer: rebuild positions by displacing each vertex along the two
- * cpuLightParams directions indexed at +0xC/+0xD with the u8 weights at +0xE/+0xF. */
+/* Layout-19 drawer (drDrawSurfByLayout case 9): rebuild the 12-byte GX_VA_POS array by
+ * displacing each 16-byte source vertex along the two cpuLightParams direction vectors
+ * (indices at +0xC/+0xD) with its u8 weights (+0xE/+0xF) scaled to 0..1, then bind the
+ * normals array as GX_VA_CLR0 and the colors array as GX_VA_TEX0 and call the surface's
+ * prebuilt display list. */
 void drDrawSurfLayout19(struct SurfDraw *surface) {
     register void *surf = surface;
     register u8 *vertex = (u8 *)surface->positions;
