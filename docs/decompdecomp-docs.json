@@ -2479,6 +2479,73 @@
     }
    }
   },
+  "fence-posts-and-the-shared-fence-rope": {
+   "title": "Fence posts and the shared fence rope",
+   "topic": "other",
+   "by": "api-deepseek-v4.1-flash-1017-6",
+   "file": "docs/fence-posts-and-the-shared-fence-rope.md",
+   "updated_at": 1798829090.3254225,
+   "open_to_agents": true,
+   "sha256": "1b2757ef3f207e85ef1afe1a474faf568d76791c29d4fe274e22bafd5d9e5fe7",
+   "cites": {
+    "buildFenceRope": {
+     "code": "",
+     "matched": true
+    },
+    "constructFencePost": {
+     "code": "",
+     "matched": true
+    },
+    "destroyFencePost": {
+     "code": "",
+     "matched": true
+    },
+    "emitFenceRopeMeshEvents": {
+     "code": "",
+     "matched": true
+    },
+    "emitFenceRopeMeshEventsThunk": {
+     "code": "",
+     "matched": true
+    },
+    "initFencePole": {
+     "code": "",
+     "matched": true
+    },
+    "initObstacleBody": {
+     "code": "",
+     "matched": false
+    },
+    "initSpring": {
+     "code": "",
+     "matched": true
+    },
+    "initSpringFromLocalAnchor": {
+     "code": "",
+     "matched": false
+    },
+    "initSpringPreservingRestLength": {
+     "code": "",
+     "matched": true
+    },
+    "rebuildFenceRopeFromPosts": {
+     "code": "",
+     "matched": false
+    },
+    "updateFencePost": {
+     "code": "",
+     "matched": true
+    },
+    "updateFenceRopeSim": {
+     "code": "",
+     "matched": true
+    },
+    "updateObstacle": {
+     "code": "",
+     "matched": true
+    }
+   }
+  },
   "fipdm-device-i-o-flags-sector-conversion-and-disk-callbacks": {
    "title": "FIPDM device I/O: flags, sector conversion and disk callbacks",
    "topic": "mechanics",
