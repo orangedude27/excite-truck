@@ -677,7 +677,7 @@ void *__ct__Q46nw4hbm3snd6detail9AxManagerFv(void *manager)
   return manager;
 }
 #pragma pop
-/* Initialize an embedded link list as empty (clear count, sentinel points to itself). */ extern "C" void initLinkList(void *listHead) {
+extern "C" void initLinkList(void *listHead) {
     /* Initialize an embedded nw4r::ut::LinkListImpl: clear the node count, then
      * make the sentinel link at +4 point to itself so the list starts empty. */
     int *sentinel = (int *)((char *)listHead + 4);
