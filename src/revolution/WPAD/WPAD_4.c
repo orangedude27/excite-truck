@@ -6570,28 +6570,8 @@ extern f32 lbl_80560CD8;
 #define decodeCoreAccDpdReport fn_800660E8
 void decodeCoreAccDpdReport(s32 chan, u8* data)
 {
-    /* View of the control-block fields this decoder touches. */
-    typedef struct {
-        u8 _head[0xA0];
-        u8 rxBufs[2][RX_BUFFER_SIZE]; /* 0xA0 decoded reports, double buffered */
-        u8 _gap160[0x788 - 0x160];
-        u32 extDisconnected; /* 0x788 bit 7 of the last report's status byte */
-        u8 _gap78C[0x7B4 - 0x78C];
-        s16 accX0g; /* 0x7B4 accelerometer zero-g point, subtracted below */
-        s16 accY0g; /* 0x7B6 */
-        s16 accZ0g; /* 0x7B8 */
-        u8 _gap7BA[0x7F8 - 0x7BA];
-        u32 dataFormat; /* 0x7F8 WPADDataFormat the remote is set to */
-        s32 status;     /* 0x7FC WPADResult of the last read */
-        u8 _gap800;
-        u8 extType;     /* 0x801 WPADDeviceType of the attached extension */
-        u8 _gap802[0x806 - 0x802];
-        u8 rxBufIndex;  /* 0x806 which rxBufs[] holds the last report */
-    } CBView;
-
     WPADCB* pCB;
     volatile u8* pBuf;
-    CBView* cb;
     WPADStatus* pStatus;
     u32 i;
     BOOL irqState;
@@ -6603,24 +6583,23 @@ void decodeCoreAccDpdReport(s32 chan, u8* data)
     u8* report = data;
 
     pCB = gWPADCBs[(u8)chan];
-    cb = (CBView*)pCB;
     /* Decode into the buffer the application is not reading, then publish it. */
-    pBuf = (volatile u8*)pCB->rxBufs[cb->rxBufIndex];
+    pBuf = (volatile u8*)pCB->rxBufs[pCB->rxBufSel];
     for (i = 0; i < RX_BUFFER_SIZE; i++) {
         pBuf[i] = 0;
     }
     pStatus = (WPADStatus*)pBuf;
     pStatus->button = ((u16)report[1] | ((u16)report[2] << 8)) & WPAD_BUTTON_CORE_ALL;
-    if (cb->dataFormat <= (u32)WPAD_FMT_CORE_BTN_ACC_DPD) {
-        pStatus->err = cb->status;
-    } else if (cb->status == WPAD_ERR_OK) {
+    if (pCB->readFormat <= (u32)WPAD_FMT_CORE_BTN_ACC_DPD) {
+        pStatus->err = pCB->readStatus;
+    } else if (pCB->readStatus == WPAD_ERR_OK) {
         pStatus->err = WPAD_ERR_INVALID;
     }
-    pStatus->dev = cb->extType;
-    cb->extDisconnected = (s32)(report[1] & 0x80) >> 7;
-    pStatus->accX = (s16)((s16)((s16)(report[3] << 2) & ~3) | ((s16)(report[1] >> 5) & 3)) - cb->accX0g;
-    pStatus->accY = (s16)((s16)((s16)(report[4] << 2) & ~3) | (s16)((s16)(report[2] >> 4) & 2)) - cb->accY0g;
-    pStatus->accZ = (s16)((s16)((s16)(report[5] << 2) & ~3) | (s16)((s16)(report[2] >> 5) & 2)) - cb->accZ0g;
+    pStatus->dev = pCB->UNK_0x801;
+    pCB->info.nearempty = (s32)(report[1] & 0x80) >> 7;
+    pStatus->accX = (s16)((s16)((s16)(report[3] << 2) & ~3) | ((s16)(report[1] >> 5) & 3)) - pCB->accX0g;
+    pStatus->accY = (s16)((s16)((s16)(report[4] << 2) & ~3) | (s16)((s16)(report[2] >> 4) & 2)) - pCB->accY0g;
+    pStatus->accZ = (s16)((s16)((s16)(report[5] << 2) & ~3) | (s16)((s16)(report[2] >> 5) & 2)) - pCB->accZ0g;
 
     /* A size of 0, or a position on the edge of the sensor's 1024x768 field,
      * means the camera saw nothing there.  The size byte is a radius; the
@@ -6671,7 +6650,7 @@ void decodeCoreAccDpdReport(s32 chan, u8* data)
 
     /* Swapping the buffer index with interrupts off publishes the new report. */
     irqState = OSDisableInterrupts();
-    cb->rxBufIndex = (u8)((u32)__cntlzw(cb->rxBufIndex) >> 5);
+    pCB->rxBufSel = (u8)((u32)__cntlzw(pCB->rxBufSel) >> 5);
     OSRestoreInterrupts(irqState);
 }
 
