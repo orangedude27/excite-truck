@@ -441,7 +441,7 @@ extern int isAtPathStart(int);
 
 extern int sscanf(const char *, const char *, ...);
 extern void DBPrintf_8013B490(const char *, ...);
-extern char lbl_8055ADB8;
+extern char sSscanfFormatTwoStrings;
 #pragma opt_lifetimes off
 int runPathConsoleCommand(void *arg0, const char *arg1) {
     char key[64];
@@ -449,7 +449,7 @@ int runPathConsoleCommand(void *arg0, const char *arg1) {
     char *messageBase;
 
     messageBase = sPathmanDebugStrings;
-    if (sscanf(arg1, &lbl_8055ADB8, key, text) == 2) {
+    if (sscanf(arg1, &sSscanfFormatTwoStrings, key, text) == 2) {
         int i;
         int found;
         int matchAll;
