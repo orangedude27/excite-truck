@@ -557,6 +557,19 @@ static BOOL IsControllerDataChanged(WPADCB* p, void* pLhs, void* pRhs) {
 #undef WPAD_ANALOG_CHANGED
 }
 #pragma pop
+/**
+ * Per-channel activity check that wpadManageHandler runs for every controller on
+ * every sampling tick.
+ *
+ * It compares the report that just arrived with the copy kept in rxBufMain and,
+ * when they differ, refreshes rxBufMain and stamps lastRxTime; a report carrying
+ * an error clears the copy. Separately it counts consecutive frames in which the
+ * controller's payload is neither of the two "real input" signatures and, after
+ * 600 of them, clears the channel's per-connection flag at 0x851. When the report
+ * did not change and the auto-sleep time (lbl_8055DC1A minutes) has elapsed since
+ * lastRxTime, it closes the Bluetooth link, i.e. drops a controller that stopped
+ * sending. A change also clears the global idle flag.
+ */
 void trackControllerActivity(s32 port)
 {
   WPADCB *p2;
