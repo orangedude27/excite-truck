@@ -1360,10 +1360,10 @@ static inline int findBonusListenerIndex(void *obj) {
 
 /* Remove the listener at index: swap in the last item, then decrement count. */
 static inline void removeBonusListenerAt(int index) {
-    UnkFD34 *l;
+    BonusListenerVector *l;
     int last;
     if (index < 0) return;
-    l = (UnkFD34 *)bonusListenerList;
+    l = (BonusListenerVector *)bonusListenerList;
     if (index >= l->count) return;
     last = l->count - 1;
     if (index != last) {
