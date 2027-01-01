@@ -287,39 +287,39 @@ void drDrawSurfLayout14(struct SurfDraw *surface) {
 /* Layout-19 drawer: rebuild positions by displacing each vertex along the two
  * cpuLightParams directions indexed at +0xC/+0xD with the u8 weights at +0xE/+0xF. */
 void drDrawSurfLayout19(struct SurfDraw *surface) {
-    register void *surfaceRaw = surface;
-    register u8 *src = (u8 *)surface->positions;
+    register void *surf = surface;
+    register u8 *vertex = (u8 *)surface->positions;
     register s32 count = surface->vertexCount;
-    f32 *base = (f32 *)gxAllocDisplayListBuffer(count * 12);
-    s32 vertex;
-    if (base == 0) {
+    f32 *posBuffer = (f32 *)gxAllocDisplayListBuffer(count * 12);
+    s32 i;
+    if (posBuffer == 0) {
         return;
     }
     {
-        register f32 *out = base;
-        for (vertex = 0; vertex < count; vertex++) {
+        register f32 *dstVertex = posBuffer;
+        for (i = 0; i < count; i++) {
             u8 weightA, dirAIndex, dirBIndex, weightB;
-            f32 weight2, weight1;
+            f32 normWeightB, normWeightA;
             f32 *dirA, *dirB;
-            weightA = src[0xE];
-            dirAIndex = src[0xC];
+            weightA = vertex[0xE];
+            dirAIndex = vertex[0xC];
             dirA = (f32 *)((u8 *)cpuLightParams + dirAIndex * 12);
-            dirBIndex = src[0xD];
-            weightB = src[0xF];
+            dirBIndex = vertex[0xD];
+            weightB = vertex[0xF];
             dirB = (f32 *)((u8 *)cpuLightParams + dirBIndex * 12);
-            weight1 = (1.0f / 255.0f) * (f32)weightA;
-            weight2 = (1.0f / 255.0f) * (f32)weightB;
-            out[0] = *(f32 *)((u8 *)src + 0x0) + dirA[0] * weight1;
-            out[1] = *(f32 *)((u8 *)src + 0x4) + dirA[1] * weight1;
-            out[2] = *(f32 *)((u8 *)src + 0x8) + dirA[2] * weight1;
-            src += 0x10;
-            out[0] += dirB[0] * weight2;
-            out[1] += dirB[1] * weight2;
-            out[2] += dirB[2] * weight2;
-            out += 3;
+            normWeightA = (1.0f / 255.0f) * (f32)weightA;
+            normWeightB = (1.0f / 255.0f) * (f32)weightB;
+            dstVertex[0] = *(f32 *)((u8 *)vertex + 0x0) + dirA[0] * normWeightA;
+            dstVertex[1] = *(f32 *)((u8 *)vertex + 0x4) + dirA[1] * normWeightA;
+            dstVertex[2] = *(f32 *)((u8 *)vertex + 0x8) + dirA[2] * normWeightA;
+            vertex += 0x10;
+            dstVertex[0] += dirB[0] * normWeightB;
+            dstVertex[1] += dirB[1] * normWeightB;
+            dstVertex[2] += dirB[2] * normWeightB;
+            dstVertex += 3;
         }
     }
-    GXSetArray(GX_VA_POS, base, 12);
+    GXSetArray(GX_VA_POS, posBuffer, 12);
     GXSetArray(GX_VA_CLR0, surface->normals, 2);
     GXSetArray(GX_VA_TEX0, surface->colors, 4);
     GXCallDisplayList(surface->displayList, surface->listSize);
@@ -589,22 +589,25 @@ void drDrawSurfLayout25(struct SurfDraw *surface) {
             f32 weight1, weight2;
             f32 *dirA, *dirB;
             f32 dispA, dispB;
+            f32 scaleA, scaleB;
             weightA = src[0xE];
             weightB = src[0xF];
             dirAIndex = src[0xC];
-            dirBIndex = src[0xD];
             dirA = (f32 *)((u8 *)cpuLightParams + dirAIndex * 12);
+            dirBIndex = src[0xD];
             dirB = (f32 *)((u8 *)cpuLightParams + dirBIndex * 12);
             weight1 = (1.0f / 255.0f) * (f32)weightA;
             weight2 = (1.0f / 255.0f) * (f32)weightB;
-            pos.y = *(f32 *)(src + 0x4) + dirA[1] * weight1;
             pos.x = *(f32 *)(src + 0x0) + dirA[0] * weight1;
+            pos.y = *(f32 *)(src + 0x4) + dirA[1] * weight1;
             pos.z = *(f32 *)(src + 0x8) + dirA[2] * weight1;
-            pos.y += dirB[1] * weight2;
+            scaleA = (1.0f / 255.0f) * (f32)*(s16 *)(src + 0x10);
+            scaleB = (1.0f / 255.0f) * (f32)*(s16 *)(src + 0x12);
             pos.x += dirB[0] * weight2;
+            pos.y += dirB[1] * weight2;
             pos.z += dirB[2] * weight2;
-            dispA = (1.0f / 255.0f) * (f32)*(s16 *)(src + 0x10) * gSurfAngleTable[src[0x14]];
-            dispB = (1.0f / 255.0f) * (f32)*(s16 *)(src + 0x12) * gSurfAngleTable[src[0x15]];
+            dispA = scaleA * gSurfAngleTable[src[0x14]];
+            dispB = scaleB * gSurfAngleTable[src[0x15]];
             out[0] = pos.x;
             out[1] = pos.y + dispA + dispB;
             out[2] = pos.z;
@@ -683,9 +686,12 @@ void drDrawSurfLayout27(void *surf) {
 void drDrawSurfLayout15(struct SurfDraw *surface) {
     extern f32 gBoneMatrixTable[];
     register u8 *src;
-    s32 count = surface->vertexCount;
+    struct SurfDraw *surf;
+    register s32 count;
     f32 *dst;
-    src = (u8 *)surface->positions;
+    surf = surface;
+    count = surf->vertexCount;
+    src = (u8 *)surf->positions;
     dst = (f32 *)gxAllocDisplayListBuffer(count * 12);
     if (dst != 0) {
         u8 *posPtr = src;
@@ -774,9 +780,9 @@ void drDrawSurfLayout15(struct SurfDraw *surface) {
             out += 3;
         }
         GXSetArray(9, dst, 12);
-        GXSetArray(10, surface->normals, 3);
-        GXSetArray(13, surface->colors, 4);
-        GXCallDisplayList(surface->displayList, surface->listSize);
+        GXSetArray(10, surf->normals, 3);
+        GXSetArray(13, surf->colors, 4);
+        GXCallDisplayList(surf->displayList, surf->listSize);
     }
 }
 /* Static draw of a surface with 16-byte position records and 3-byte s8 normals but no color array: bind both arrays and run the surface's prebuilt display list. Unlike drDrawSurfPosNormalsMorph, which y-morphs positions into a scratch buffer when getBoneHandleAllocStatus() reports the bone-handle status byte clear, this draws the raw stored positions. */ void drDrawSurfPosNormals(struct SurfDraw *surface) {
