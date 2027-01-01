@@ -754,37 +754,37 @@ s32 buildCoursePathGraph(void) {
     f32 limit;
     f32 base;
 
-    if (((ModelGlobalState *)sModelGlobalState)->aMgr.ptr10 != 0) {
-        freeArrayWithCallback(((ModelGlobalState *)sModelGlobalState)->aMgr.ptr10, releaseModelRecordElement);
-        ((ModelGlobalState *)sModelGlobalState)->aMgr.ptr10 = 0;
+    if (((ModelGlobalState *)sModelGlobalState)->aMgr.mechaHeader != 0) {
+        freeArrayWithCallback(((ModelGlobalState *)sModelGlobalState)->aMgr.mechaHeader, releaseModelRecordElement);
+        ((ModelGlobalState *)sModelGlobalState)->aMgr.mechaHeader = 0;
         ((ModelGlobalState *)sModelGlobalState)->aMgr.cap = 0;
         ((ModelGlobalState *)sModelGlobalState)->aMgr.data = 0;
         ((ModelGlobalState *)sModelGlobalState)->aMgr.count = 0;
         ((ModelGlobalState *)sModelGlobalState)->aMgr.limit = 0;
     }
     ((ModelGlobalState *)sModelGlobalState)->aMgr.cap = 0xb4;
-    ((ModelGlobalState *)sModelGlobalState)->aMgr.ptr10 = (ModelEntry *)constructNewArray(
+    ((ModelGlobalState *)sModelGlobalState)->aMgr.mechaHeader = (ModelEntry *)constructNewArray(
         (void *)operatorNewArray(((ModelGlobalState *)sModelGlobalState)->aMgr.cap * 0x48 + 0x10, &strMechaSimpleArrayTab),
         initModelRecordElement, releaseModelRecordElement, 0x48, ((ModelGlobalState *)sModelGlobalState)->aMgr.cap);
-    ((ModelGlobalState *)sModelGlobalState)->aMgr.data = ((ModelGlobalState *)sModelGlobalState)->aMgr.ptr10;
+    ((ModelGlobalState *)sModelGlobalState)->aMgr.data = ((ModelGlobalState *)sModelGlobalState)->aMgr.mechaHeader;
     ((ModelGlobalState *)sModelGlobalState)->aMgr.limit = ((ModelGlobalState *)sModelGlobalState)->aMgr.cap;
     ((ModelGlobalState *)sModelGlobalState)->aMgr.count = 0;
     aMgr = &gs->aMgr;
 
     bMgr = &gs->bMgr;
-    if (bMgr->ptr10 != 0) {
-        freeArrayWithCallback(bMgr->ptr10, (void *(*)(void *, s32))releaseModelEntryElement);
-        bMgr->ptr10 = 0;
+    if (bMgr->mechaHeader != 0) {
+        freeArrayWithCallback(bMgr->mechaHeader, (void *(*)(void *, s32))releaseModelEntryElement);
+        bMgr->mechaHeader = 0;
         bMgr->cap = 0;
         gs->bMgr.data = 0;
         bMgr->count = 0;
         bMgr->limit = 0;
     }
     bMgr->cap = 0x24;
-    bMgr->ptr10 = (ModelEntry *)constructNewArray(
+    bMgr->mechaHeader = (ModelEntry *)constructNewArray(
         (void *)operatorNewArray(bMgr->cap * 0x2c + 0x10, &strMechaSimpleArray),
         initModelBEntryElement, (void *)releaseModelEntryElement, 0x2c, bMgr->cap);
-    gs->bMgr.data = bMgr->ptr10;
+    gs->bMgr.data = bMgr->mechaHeader;
     bMgr->limit = bMgr->cap;
     bMgr->count = 0;
 
