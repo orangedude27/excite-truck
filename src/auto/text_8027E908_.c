@@ -328,6 +328,7 @@ static inline void CareerMenuItemSet(CareerMenuItem *item, void *name, int type,
 }
 #pragma use_lmw_stmw off
 #pragma opt_propagation off
+/* Title message popup; shows a popup with the given name/text pair. */
 void showTitleMessagePopup(int arg0, int arg1, int arg2) {
     CareerMenu menu;
     CareerMenuItem items[4];
