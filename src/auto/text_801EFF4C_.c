@@ -669,7 +669,6 @@ int constructWheelInstance(int arg0, int arg1, int arg2, int arg3) {
     }
     return arg0;
 }
-extern float sNullF;
 #pragma dont_inline on
 int initDetachedWheelInstance(int arg0, int arg1) {
     /* Fill in a wheel that belongs to no car slot (the front/rear wheel buffers):
