@@ -1,29 +1,37 @@
 // Camera-move / spline evaluation unit (auto text at 0x801A6370).
-// === CURRENT STATE (latest session; supersede all dated notes below) ===
-// 2026-07 session D: ticksToSeconds lease EXPIRED on its own; claim_readable then served
-// updateJumpComboTracker (0x8015AE18, src/auto/text_80157278.cpp:2599, token
-// a13a088be5b2026a39d16b7f). Its saved C is ALREADY fully readable (name, block comment,
-// BonusTrackerObj-typed struct, named locals; only the shared virtuals v23/v32/v34/v37/v39
-// stay generic - they are used by 5+ classes at ~40 sites, not renameable in one guarded
-// edit). Stripping bug STILL live (polish_function probed: "missing target_function"), so
-// the readable flag cannot flip; no source edits made. Docs/mod queues EMPTY. Next agent:
-// poll claim_readable; if updateJumpComboTracker comes back, it needs no edits - the flag
-// only flips via make_readable/polish_function once the harness bug is fixed. For
-// ticksToSeconds: run get_assembly(focus=mismatch) on rev bcf5962e27109ce6244d BEFORE any
-// body edit; do not retry unchanged local-repair families.
-// 2026-07 session C: target_function-stripping bug STILL live (probed get_candidate,
-// release_function; claim_readable refuses while a lease is held). The ticksToSeconds
-// lease (token 87860cde6db51808c4b6c9d4, rev bcf5962e27109ce6244d, open/best 482)
-// blocks claim_readable and cannot be released - let it expire, then poll
-// claim_readable; never call claim_function while a lease is held.
-// For ticksToSeconds itself: run get_assembly(focus=mismatch) on rev
-// bcf5962e27109ce6244d BEFORE any body edit; the bias-below-union form and the
-// extern intToDoubleMagic are load-bearing, and both variants score 482, so the
-// residual is elsewhere; do not retry unchanged local-repair families.
-// Remaining unmatched in this unit: cameraMoveHasTimeLeft (35),
-// evaluateMovePathPosition (136), slerpCameraMoveRotation (179),
-// startNextCameraMove (310 insns). All matched functions here already carry
-// names/purpose comments. Docs queues (facts, pages) and mod queue verified EMPTY.
+// === CURRENT STATE (2026-07 session E; supersedes all dated logs) ===
+// - Harness bug still live (re-verified this session: get_function, get_assembly,
+//   polish_function, release_function all fail "bad arguments: missing
+//   target_function"). Working: get_claims, claim_readable, read_file, edit_file
+//   (this unit is unlinked, so guarded edits pass), rename_symbol, resolve_addresses,
+//   search_code, file_status, docs tools, claim_mod. Never call claim_function
+//   while a lease is held (it RENEWS the lease); poll claim_readable (refusals do
+//   not renew) and let leases expire on their own.
+// - ticksToSeconds (0x801A6370): open, best 482, 0 local repairs left. Do NOT edit
+//   the body blind: first run get_assembly(focus=mismatch) on rev
+//   bcf5962e27109ce6244d. Both the extern-bias union form and the m2c locally-
+//   pooled draft score 482, so the bias form is NOT the residual. The matching
+//   notes in the function's comment are load-bearing: keep the extern
+//   intToDoubleMagic (0x80562420@sda21), the address-taken union, the float-first
+//   form, and `double bias` declared AFTER the union writes in its own block scope.
+// - Remaining unmatched in this unit: cameraMoveHasTimeLeft (35),
+//   evaluateMovePathPosition (136), slerpCameraMoveRotation (179),
+//   startNextCameraMove (310 insns). All matched functions here already carry
+//   names and purpose comments.
+// - OPEN ITEMS (once function tools work):
+//   * getDriverSteeringValue (0x80181498), updateCatchupStatus (0x8013B950),
+//     checkTruckWallContact (0x801A5C4C): source already readable via guarded
+//     edits, matches kept; only the readable flags were never recorded. When
+//     tools work: make_readable(name, <file source byte-for-byte>), then release.
+//   * startNextCameraMove: its sOneConst/sZeroConst extern form (removing this
+//     unit's pooled 1.0f/0.0f) is untested for score; file_status .sdata2 still
+//     shows "> @86 = 1.0f, @87 = 0x0" (only yours) though no such literal remains
+//     here except initCameraFields' matched stores (extern replacement there was
+//     guard-rejected - its literals are required). Re-checked via a guarded
+//     comment-only rebuild of this unlinked unit: the two extra .sdata2 entries
+//     persist, so they are live, not stale - most likely pooled by the unmatched
+//     attempts, not by initCameraFields. Resolve when those functions match.
+// - Docs queues (facts_to_write, pages_to_check) and the mod queue verified EMPTY.
 // Everything below is a historical session log.
 // 2026-07 session B: ticksToSeconds re-held (token 87860cde..., rev bcf5962e27109ce6244d,
 // open/best 482). Stripping bug still live (get_candidate/get_assembly/release_function all
