@@ -6358,67 +6358,48 @@ void WPADiDecodeStatus(s32 chan, WPADStatus* pReport)
  * and WPADiDecodeExtStatus with an extension's data. */
 void WPADiDecodeAccStatus(s32 chan, WPADStatusEx* pReport)
 {
-    /* View of the control-block fields this decoder touches. */
-    typedef struct {
-        u8 _head[0x788];
-        u32 extDisconnected; /* 0x788 bit 7 of the last report's status byte */
-        u8 _gap78C[0x7B4 - 0x78C];
-        s16 accX0g;          /* 0x7B4 accelerometer zero-g calibration */
-        s16 accY0g;          /* 0x7B6 */
-        s16 accZ0g;          /* 0x7B8 */
-        u8 _gap7BA[0x7F8 - 0x7BA];
-        u32 dataFormat;      /* 0x7F8 WPADDataFormat the remote is set to */
-        s32 status;          /* 0x7FC WPADResult of the last read */
-        u8 _gap800;
-        u8 extType;          /* 0x801 WPADDeviceType of the attached extension */
-        u8 _gap802[0x806 - 0x802];
-        u8 rxBufIndex;       /* 0x806 which rxBufs[] holds the last report */
-    } CBView;
-
     WPADCB* pCB;
     volatile u8* pBuf;
     u32 i;
     BOOL enabled;
     u8* report = (u8*)pReport;
-    CBView* cb;
     WPADStatusEx* pStatus;
 
     pCB = gWPADCBs[(u8)chan];
-    cb = (CBView*)pCB;
     /* Decode into the buffer the application is not reading, then publish it. */
-    pBuf = (volatile u8*)pCB->rxBufs[cb->rxBufIndex];
+    pBuf = (volatile u8*)pCB->rxBufs[pCB->rxBufSel];
     for (i = 0; i < RX_BUFFER_SIZE; i++) {
         pBuf[i] = 0;
     }
     pStatus = (WPADStatusEx*)pBuf;
     pStatus->button = ((u16)report[2] << 8) | report[1];
     pStatus->button &= WPAD_BUTTON_CORE_ALL;
-    if (cb->dataFormat <= (u32)WPAD_FMT_CORE_BTN_ACC) {
-        pStatus->err = cb->status;
-    } else if (cb->status == WPAD_ERR_OK) {
+    if (pCB->readFormat <= (u32)WPAD_FMT_CORE_BTN_ACC) {
+        pStatus->err = pCB->readStatus;
+    } else if (pCB->readStatus == WPAD_ERR_OK) {
         pStatus->err = WPAD_ERR_INVALID;
     }
-    pStatus->dev = cb->extType;
-    cb->extDisconnected = (report[1] >> 7) & 1;
+    pStatus->dev = pCB->UNK_0x801;
+    pCB->info.nearempty = (report[1] >> 7) & 1;
     {
         /* 10-bit accelerometer: high 8 bits from report[3..5], low 2 from
          * status/button bytes; subtract the remote's zero-g calibration. */
         s16 accX = report[3] << 2;
         accX &= ~3;
-        pStatus->accX = (s16)(accX | ((report[1] >> 5) & 3)) - cb->accX0g;
+        pStatus->accX = (s16)(accX | ((report[1] >> 5) & 3)) - pCB->accX0g;
     }
     {
         s16 accY = report[4] << 2;
         accY &= ~3;
-        pStatus->accY = (s16)(accY | (s16)((report[2] >> 4) & 2)) - cb->accY0g;
+        pStatus->accY = (s16)(accY | (s16)((report[2] >> 4) & 2)) - pCB->accY0g;
     }
     {
         s16 accZ = report[5] << 2;
         accZ &= ~3;
-        pStatus->accZ = (s16)(accZ | (s16)((report[2] >> 5) & 2)) - cb->accZ0g;
+        pStatus->accZ = (s16)(accZ | (s16)((report[2] >> 5) & 2)) - pCB->accZ0g;
     }
     enabled = OSDisableInterrupts();
-    cb->rxBufIndex = !cb->rxBufIndex;
+    pCB->rxBufSel = !pCB->rxBufSel;
     OSRestoreInterrupts(enabled);
 }
 
