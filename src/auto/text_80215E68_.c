@@ -574,6 +574,7 @@ f32 __repair_phase_f28;
     s32 old = sUiFrameState;
     sUiFrameState = old + 1;
     if (getModeExitRequest() != 0) return -1;
+    /* 0xDE4: group's sound-only flag - when set, play the UI start sound instead of resuming the game timer (and later skip pauseTimer). */
     if (*(u8 *)((u8 *)menuGroup + 0xDE4) != 0) playUiSound(5);
     else resumeTimer();
     gxResetFrameCopyState(0);
