@@ -413,7 +413,7 @@ extern "C" void exportSceneCallbackEntries(s32 collection) {
 #pragma pop
 #pragma push
 #pragma use_lmw_stmw off
-void fn_802B5F98(void) {
+void exportGroundSurfaceFile(void) {
     register char *base = lbl_8034A598;
     s32 index, i, j;
     s32 handle;
