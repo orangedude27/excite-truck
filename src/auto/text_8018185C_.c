@@ -814,7 +814,7 @@ extern "C" void buildVehicleCollisionGroup(void *arg0) {
     float mass = lbl_80561D68;
     float f30 = lbl_80561CB8;
     float f29 = lbl_80561D6C;
-    float f28 = lbl_80561CDC / f29;
+    float f28 = 0.5f / f29;
     void *handle;
     float *v;
     PushNode *node;
@@ -829,34 +829,27 @@ extern "C" void buildVehicleCollisionGroup(void *arg0) {
         v = getModelHandlePosition(handle);
         nodeA.z = v[2];
         nodeA.x = v[0];
-        nodeA.y = lbl_80561D70 + (maxY + self->pos.y);
+        nodeA.y = 0.1016f + (maxY + self->pos.y);
         node = (PushNode *)fn_801AE180();
         node->values[0] = nodeA.x;
-        m = lbl_80561CD8 * mass;
         node->values[1] = nodeA.y;
-        half = lbl_80561CDC;
         node->values[2] = nodeA.z;
-        zero = lbl_80561CAC;
-        node->values[3] = m;
-        off = lbl_80561D70;
-        node->values[4] = half;
-        node->values[6] = zero; node->values[7] = zero; node->values[8] = zero;
-        node->values[5] = zero;
+        node->values[3] = 2.0f * mass;
+        node->values[4] = 0.5f;
+        node->values[6] = 0.0f; node->values[7] = 0.0f; node->values[8] = 0.0f;
+        node->values[5] = 0.0f;
         node->next = self->pushNodes; self->pushNodes = node;
         nodeB.z = v[2];
-        nodeB.y = off + (maxY + self->pos.y);
+        nodeB.y = 0.1016f + (maxY + self->pos.y);
         nodeB.x = -v[0];
         node = (PushNode *)fn_801AE180();
         node->values[0] = nodeB.x;
-        m = lbl_80561CD8 * mass;
         node->values[1] = nodeB.y;
-        half = lbl_80561CDC;
         node->values[2] = nodeB.z;
-        zero = lbl_80561CAC;
-        node->values[3] = m;
-        node->values[4] = half;
-        node->values[6] = zero; node->values[7] = zero; node->values[8] = zero;
-        node->values[5] = zero;
+        node->values[3] = 2.0f * mass;
+        node->values[4] = 0.5f;
+        node->values[6] = 0.0f; node->values[7] = 0.0f; node->values[8] = 0.0f;
+        node->values[5] = 0.0f;
         node->next = self->pushNodes; self->pushNodes = node;
         destroyModelHandle(handle);
     }
@@ -878,44 +871,44 @@ extern "C" void buildVehicleCollisionGroup(void *arg0) {
     }
     self->group = (CollisionGroupObj *)obj;
 
-    sizeB.x = lbl_80561D84; sizeB.y = lbl_80561D00; sizeB.z = lbl_80561CD0;
-    sizeA.x = lbl_80561D84; sizeA.y = lbl_80561D00; sizeA.z = lbl_80561CD0;
-    sizeC.x = lbl_80561D84; sizeC.y = lbl_80561D00; sizeC.z = lbl_80561CD0;
+    sizeB.x = 0.7f; sizeB.y = 0.1f; sizeB.z = 1.0f;
+    sizeA.x = 0.7f; sizeA.y = 0.1f; sizeA.z = 1.0f;
+    sizeC.x = 0.7f; sizeC.y = 0.1f; sizeC.z = 1.0f;
 
-    x25 = maxX - lbl_80561D78;
-    y26 = lbl_80561D78 + minY;
-    z27 = maxZ - lbl_80561D78;
-    x24 = lbl_80561D7C * x25;
-    y23 = lbl_80561D80 + minY;
-    hy = lbl_80561CDC * (maxY - minY);
-    hz = lbl_80561CDC * (minZ + maxZ);
+    x25 = maxX - 0.45f;
+    y26 = 0.45f + minY;
+    z27 = maxZ - 0.45f;
+    hy = 0.5f * (maxY - minY);
+    x24 = 0.8f * x25;
+    y23 = 0.36f + minY;
+    hz = 0.5f * (minZ + maxZ);
+    z20 = 0.5f * (z27 + hz);
     x18 = maxX - hy;
     y19 = minY + hy;
-    z20 = lbl_80561CDC * (z27 + hz);
     x15 = maxX - lbl_80561D88;
     y16 = lbl_80561D88 + minY;
     z17 = lbl_80561D88 + minZ;
-    z14 = lbl_80561CDC * (z17 + hz);
+    z14 = 0.5f * (z17 + hz);
 
     q0.x = -x24; q0.y = lbl_80561D8C + y23; q0.z = z27;
-    d0.x = q0.x - self->pos.x; d0.y = q0.y - self->pos.y; d0.z = q0.z - self->pos.z;
-    fn_801A0258(self->group, &d0, &sizeA, lbl_80561D80, mass, f30, f29, f28);
+    { __typeof__(self->pos.x) __load_first = self->pos.x; d0.x = q0.x - __load_first; } d0.y = q0.y - self->pos.y; d0.z = q0.z - self->pos.z;
+    fn_801A0258(self->group, &d0, &sizeA, 0.36f, mass, f30, f29, f28);
     q1.x = 0.0f; q1.y = lbl_80561D8C + y23; q1.z = z27;
     d1.x = q1.x - self->pos.x; d1.y = q1.y - self->pos.y; d1.z = q1.z - self->pos.z;
-    fn_801A0258(self->group, &d1, &sizeA, lbl_80561D80, mass, f30, f29, f28);
+    fn_801A0258(self->group, &d1, &sizeA, 0.36f, mass, f30, f29, f28);
     q2.x = x24; q2.y = lbl_80561D8C + y23; q2.z = z27;
     d2.x = q2.x - self->pos.x; d2.y = q2.y - self->pos.y; d2.z = q2.z - self->pos.z;
-    fn_801A0258(self->group, &d2, &sizeA, lbl_80561D80, mass, f30, f29, f28);
+    fn_801A0258(self->group, &d2, &sizeA, 0.36f, mass, f30, f29, f28);
     q3.x = -x25; q3.y = lbl_80561D8C + y26; q3.z = z20;
     d3.x = q3.x - self->pos.x; d3.y = q3.y - self->pos.y; d3.z = q3.z - self->pos.z;
-    fn_801A0258(self->group, &d3, &sizeA, lbl_80561D78, mass, f30, f29, f28);
+    fn_801A0258(self->group, &d3, &sizeA, 0.45f, mass, f30, f29, f28);
     q4.x = x25; q4.y = lbl_80561D8C + y26; q4.z = z20;
     d4.x = q4.x - self->pos.x; d4.y = q4.y - self->pos.y; d4.z = q4.z - self->pos.z;
-    fn_801A0258(self->group, &d4, &sizeA, lbl_80561D78, mass, f30, f29, f28);
-    q5.x = lbl_80561D7C * -x18; q5.y = lbl_80561D8C + y19; q5.z = hz;
+    fn_801A0258(self->group, &d4, &sizeA, 0.45f, mass, f30, f29, f28);
+    q5.x = 0.8f * -x18; q5.y = lbl_80561D8C + y19; q5.z = hz;
     d5.x = q5.x - self->pos.x; d5.y = q5.y - self->pos.y; d5.z = q5.z - self->pos.z;
     fn_801A0258(self->group, &d5, &sizeB, hy, mass, f30, f29, f28);
-    q6.x = lbl_80561D7C * x18; q6.y = lbl_80561D8C + y19; q6.z = hz;
+    q6.x = 0.8f * x18; q6.y = lbl_80561D8C + y19; q6.z = hz;
     d6.x = q6.x - self->pos.x; d6.y = q6.y - self->pos.y; d6.z = q6.z - self->pos.z;
     fn_801A0258(self->group, &d6, &sizeB, hy, mass, f30, f29, f28);
     q7.x = -x15; q7.y = lbl_80561D8C + y16; q7.z = z14;
@@ -934,14 +927,14 @@ extern "C" void buildVehicleCollisionGroup(void *arg0) {
     d11.x = q11.x - self->pos.x; d11.y = q11.y - self->pos.y; d11.z = q11.z - self->pos.z;
     fn_801A0258(self->group, &d11, &sizeC, lbl_80561D88, mass, f30, f29, f28);
 
-    center.z = lbl_80561CDC * (maxZ + minZ);
-    center.y = lbl_80561CDC * (maxY + minY);
-    center.x = lbl_80561CDC * (maxX + minX);
+    center.z = 0.5f * (maxZ + minZ);
+    center.y = 0.5f * (maxY + minY);
+    center.x = 0.5f * (maxX + minX);
     obj2 = operatorNew(0x74, lbl_8055A3F0);
     if (obj2 != 0) {
         obj2 = initBoxShapeFromBounds(obj2, self->frame, &center, self, lbl_80561CF8 * mass, f30,
-                           lbl_80561CDC * (maxX - minX), lbl_80561CDC * (maxY - minY),
-                           lbl_80561CDC * (maxZ - minZ));
+                           0.5f * (maxX - minX), 0.5f * (maxY - minY),
+                           0.5f * (maxZ - minZ));
     }
     setGroupPrimaryShape(self->group, obj2);
     appendMeasuredChild(self, self->group);
@@ -1869,44 +1862,34 @@ extern "C" void fn_80188E2C(void *arg0, void *arg1)
   struct Xform {
     M9 rot;
     V3 pos;
+    static void lerp(unsigned char *dst, const float *s1, const float *s2, float t) {
+      if (((float) __fabs((double) (t - 1.0f))) <= s_floatEpsilon) {
+        *((M9 *) dst) = *((M9 *) s1);
+        *((V3 *) (dst + 0x24)) = *((V3 *) (s1 + 9));
+      } else {
+        float tmp[12];
+        int i;
+        for (i = 0; i < 12; i++) {
+          float va = s1[i];
+          float vb = s2[i];
+          tmp[i] = vb + (t * (va - vb));
+        }
+        *((M9 *) dst) = *((M9 *) tmp);
+        *((V3 *) (dst + 0x24)) = *((V3 *) (tmp + 9));
+      }
+    }
   };
   unsigned char *a0 = (unsigned char *) arg0;
   unsigned char *a1 = (unsigned char *) arg1;
   unsigned char *dst;
   unsigned char *base;
-  float t;
   unsigned short flags;
   Obj270 *obj;
   float v;
-  Xform stack;
   dst = a1 + (*((int *) (a0 + 8)));
   memset(dst, 0, 0xFA8u);
   base = a1 + (*((int *) (a0 + 8)));
-  t = animLerpFraction;
-  if (((float) __fabs((double) (t - 1.0f))) <= s_floatEpsilon)
-  {
-    *((M9 *) base) = *((M9 *) (a0 + 0x70));
-    *((V3 *) (base + 0x24)) = *((V3 *) (a0 + 0x94));
-  }
-  else
-  {
-    int i;
-    float *s1 = (float *) (a0 + 0x70);
-    float *s2 = (float *) (a0 + 0xA0);
-    float *d = (float *) &stack;
-    for (i = 0; i < 2; i++)
-    {
-      d[0] = s2[0] + (t * (s1[0] - s2[0]));
-      d[1] = s2[1] + (t * (s1[1] - s2[1]));
-      d[2] = s2[2] + (t * (s1[2] - s2[2]));
-      d[3] = s2[3] + (t * (s1[3] - s2[3]));
-      d[4] = s2[4] + (t * (s1[4] - s2[4]));
-      d[5] = s2[5] + (t * (s1[5] - s2[5]));
-      s1 += 6; s2 += 6; d += 6;
-    }
-    *((M9 *) base) = stack.rot;
-    *((V3 *) (base + 0x24)) = stack.pos;
-  }
+  Xform::lerp(base, (float *) (a0 + 0x70), (float *) (a0 + 0xA0), animLerpFraction);
   flags = 0;
   *((short *) (base + 0x30)) = *((short *) (a0 + 0x6C));
   obj = *((Obj270 **) (a0 + 0x270));
@@ -2087,17 +2070,18 @@ void fn_8018956C(void *arg0, float *arg1, float *arg2, int mode, void *obj, int 
 #pragma use_lmw_stmw off
     float *o = (float *)arg0;
     char *ob = (char *)obj;
-    float mag, f28, f30, scale;
+    float mag, f28, f30;
     int flag, r30;
-    float dir[3];
-    float d[3];
-    int dir2[3];
-    float dd[3];
-    int v[3];
-    V3 m[3];
-    float pos[3];
+    V3 v;
+    V3 dd;
+    V3 dir2;
+    V3 d;
+    V3 dir;
+    struct {
+        V3 m[3];
+        V3 pos;
+    } xf;
     V3 *msrc;
-    int *src = (int *)arg1;
 
     clearTrailerCarPendingFlag(arg0);
     mag = PSVECMag(arg1);
@@ -2111,15 +2095,13 @@ void fn_8018956C(void *arg0, float *arg1, float *arg2, int mode, void *obj, int 
         int t = *(int *)(ob + 0x10);
         if (t == 0x43415220 || t == 0x50434152 || t == 0x41434152 || t == 0x4e434152 || t == 0x54524c52) {
             float b, diff;
-            int s0, s1, s2;
             r30 = *(int *)(ob + 0x1ec);
-            s0 = src[0]; s1 = src[1]; s2 = src[2];
-            v[0] = s0; v[1] = s1; v[2] = s2;
+            v = *(V3 *)arg1;
             if (mag > lbl_80561D00) {
-                PSVECNormalize(v, v);
+                PSVECNormalize(&v, &v);
             }
-            f28 = (float)__fabs(PSVECDotProduct(v, o + 70));
-            b = (float)__fabs(PSVECDotProduct(v, ob + 0x118));
+            f28 = (float)__fabs(PSVECDotProduct(&v, o + 70));
+            b = (float)__fabs(PSVECDotProduct(&v, ob + 0x118));
             diff = b - f28;
             if (diff > lbl_80561E00 && b > lbl_80561CF0 * f28) {
                 f28 = f28 > lbl_80561DC0 ? f28 : lbl_80561DC0;
@@ -2133,25 +2115,23 @@ void fn_8018956C(void *arg0, float *arg1, float *arg2, int mode, void *obj, int 
                     float x = arg2[0] - o[37];
                     float y = arg2[1] - o[38];
                     float z = arg2[2] - o[39];
-                    dd[2] = z * o[36] + (x * o[34] + y * o[35]);
-                    dd[0] = z * o[30] + (x * o[28] + y * o[29]);
-                    dd[1] = z * o[33] + (x * o[31] + y * o[32]);
+                    dd.z = z * o[36] + (x * o[34] + y * o[35]);
+                    dd.x = z * o[30] + (x * o[28] + y * o[29]);
+                    dd.y = z * o[33] + (x * o[31] + y * o[32]);
                 }
-                if (dd[2] < lbl_80561F00 && PSVECDotProduct(arg1, o + 34) > lbl_80561CAC) {
+                if (dd.z < lbl_80561F00 && PSVECDotProduct(arg1, o + 34) > lbl_80561CAC) {
                     f30 = lbl_80561CAC;
                 }
             }
         }
+    } else if (mode == 0x6e && obj == 0) {
     } else if (mode == 0x70 && obj != 0) {
         int t = *(int *)(ob + 0x10);
         if (t == 0x43415220 || t == 0x50434152 || t == 0x41434152 || t == 0x4e434152) {
             r30 = *(int *)(ob + 0x1ec);
         }
     }
-    {
-        int s0 = src[0], s1 = src[1], s2 = src[2];
-        dir2[0] = s0; dir2[1] = s1; dir2[2] = s2;
-    }
+    dir2 = *(V3 *)arg1;
     f28 = o[381];
     if (flag != 0) {
         f28 = f28 * f30;
@@ -2163,25 +2143,46 @@ void fn_8018956C(void *arg0, float *arg1, float *arg2, int mode, void *obj, int 
     if (!(*(int *)((char *)getRaceStateBlock() + 4) & 0x4000)) {
         f28 = f28 * lbl_80561D34;
     }
-    ((float *)dir2)[0] = ((float *)dir2)[0] * f28;
-    ((float *)dir2)[1] = ((float *)dir2)[1] * f28;
-    ((float *)dir2)[2] = ((float *)dir2)[2] * f28;
+    dir2.x *= f28;
+    dir2.y *= f28;
+    dir2.z *= f28;
     if (mag * f28 > lbl_80561F08) {
-        msrc = (V3 *)(o + 15);
-        m[0] = msrc[0]; m[1] = msrc[1]; m[2] = msrc[2];
-        MultVecSR_inl(o + 15, o + 12, pos);
-        pos[0] = pos[0] + o[24];
-        pos[1] = pos[1] + o[25];
-        pos[2] = pos[2] + o[26];
-        {
-            float t[3];
-            t[0] = arg2[0] - pos[0];
-            t[1] = arg2[1] - pos[1];
-            t[2] = arg2[2] - pos[2];
-            MultVecT_inl((float *)m, t, d);
+        const float *m0 = o + 15;
+        const float *s0 = o + 12;
+        xf.m[0] = (msrc = (V3 *)(o + 15))[0]; xf.m[1] = msrc[1]; xf.m[2] = msrc[2];
+        if ((const float *)&xf.pos == s0) {
+            float x = s0[2] * m0[6] + (s0[0] * m0[0] + s0[1] * m0[3]);
+            float y = s0[2] * m0[7] + (s0[0] * m0[1] + s0[1] * m0[4]);
+            float z = s0[2] * m0[8] + (s0[0] * m0[2] + s0[1] * m0[5]);
+            xf.pos.x = x; xf.pos.y = y; xf.pos.z = z;
+        } else {
+            xf.pos.x = m0[6] * s0[2] + (m0[0] * s0[0] + m0[3] * s0[1]);
+            xf.pos.y = m0[7] * s0[2] + (m0[1] * s0[0] + m0[4] * s0[1]);
+            xf.pos.z = m0[8] * s0[2] + (m0[2] * s0[0] + m0[5] * s0[1]);
         }
-        MultVecT_inl((float *)m, (float *)dir2, dir);
-        fn_8018E3EC(arg0, dir, d, 0, r30, mode, obj, arg5);
+        xf.pos.x += o[24];
+        xf.pos.y += o[25];
+        xf.pos.z += o[26];
+        {
+            float x = arg2[0] - xf.pos.x;
+            float y = arg2[1] - xf.pos.y;
+            float z = arg2[2] - xf.pos.z;
+            d.x = z * xf.m[0].z + (x * xf.m[0].x + y * xf.m[0].y);
+            d.y = z * xf.m[1].z + (x * xf.m[1].x + y * xf.m[1].y);
+            d.z = z * xf.m[2].z + (x * xf.m[2].x + y * xf.m[2].y);
+        }
+        if (&dir == &dir2) {
+            float x = dir2.z * xf.m[0].z + (dir2.x * xf.m[0].x + dir2.y * xf.m[0].y);
+            float y = dir2.z * xf.m[1].z + (dir2.x * xf.m[1].x + dir2.y * xf.m[1].y);
+            float z = dir2.z * xf.m[2].z + (dir2.x * xf.m[2].x + dir2.y * xf.m[2].y);
+            dir.x = x; dir.y = y; dir.z = z;
+        } else {
+            float x = dir2.z * xf.m[0].z + (dir2.x * xf.m[0].x + dir2.y * xf.m[0].y);
+            float y = dir2.z * xf.m[1].z + (dir2.x * xf.m[1].x + dir2.y * xf.m[1].y);
+            float z = dir2.z * xf.m[2].z + (dir2.x * xf.m[2].x + dir2.y * xf.m[2].y);
+            dir.x = x; dir.y = y; dir.z = z;
+        }
+        fn_8018E3EC(arg0, (float *)&dir, (float *)&d, 0, r30, mode, obj, arg5);
     }
 }
 
@@ -2784,13 +2785,13 @@ void applyWaveAnimationOffsets(void *object) {
         centered = phase - sWaveCenterX;
         waveOffset[2] = zWave;
         waveOffset[0] = sWaveAmplitudeX * centered;
-        offsetResourceVertices(*(void **)((char *)object + 0x26C4), fallVector, upVector, waveOffset, zeroVector);
+        applyWaveKick(*(void **)((char *)object + 0x26C4), fallVector, upVector, waveOffset, zeroVector);
     }
     if (*(int *)((char *)object + 0x26C8) != 0) {
         positionOffset[0] = *(float *)((char *)object + 0x118) * sPositionWaveScale;
         positionOffset[1] = *(float *)((char *)object + 0x11C) * sPositionWaveScale;
         positionOffset[2] = *(float *)((char *)object + 0x120) * sPositionWaveScale;
-        offsetResourceVertices(*(void **)((char *)object + 0x26C8), fallVector, upVector, positionOffset, zeroVector);
+        applyWaveKick(*(void **)((char *)object + 0x26C8), fallVector, upVector, positionOffset, zeroVector);
     }
 #undef WAVE_CENTER_Z
 }
@@ -3427,8 +3428,8 @@ extern float lbl_80561E60, lbl_80561EE4;
 
 extern "C" int fn_8018BA54(void *arg0, void *arg1)
 {
-  float second_offset;
   float temp_f0;
+  float second_offset;
   float temp_f0_2;
   float temp_f0_3;
   float temp_f0_4;
@@ -3468,11 +3469,11 @@ extern "C" int fn_8018BA54(void *arg0, void *arg1)
   var_f2 = (var_f2 < temp_f0) ? (var_f2) : (temp_f0);
   var_f2 = (var_f2 > lbl_80561CAC) ? (var_f2) : (lbl_80561CAC);
   var_f4 = lbl_80561CD0;
-  second_scale = lbl_80561E60;
   scaled1 = var_f2 * lbl_80561F54;
-  second_offset = lbl_80561F64;
   middle1 = scaled1 + lbl_80561CAC;
   output1 = lbl_80561CDC + middle1;
+  second_scale = lbl_80561E60;
+  second_offset = lbl_80561F64;
   *((short *) (((char *) arg1) + 0x20)) = (short) output1;
   temp_f0_2 = ((*((float *) (((char *) arg0) + 0x25F0))) - second_offset) / second_scale;
   var_f4 = (var_f4 < temp_f0_2) ? (var_f4) : (temp_f0_2);

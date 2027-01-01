@@ -204,24 +204,11 @@ void solveParticleConstraints(int arg0)
   float diffB[3];
   float d1[3];
   float d2[3];
-  float *m;
   float *out;
+  float *m;
   int offset;
   int i;
   char *e;
-  float y;
-  float x0;
-  float z;
-  float x1;
-  float x2_1;
-  float x2_2;
-  float x;
-  float y0;
-  float y1;
-  float y2;
-  float z0;
-  float z1;
-  float z2;
   for (iter = 0; iter < 2; iter++)
   {
     for (i = 0, offset = 0; i < (*((int *) (base + 0x1C))); offset += 0x18, i++)
@@ -233,27 +220,29 @@ void solveParticleConstraints(int arg0)
         out = (float *) (((char *) (*((float **) (base + 0x24)))) + ((*((int *) e)) * 12));
         if (((char *) out) == (e + 8))
         {
+          float x, y, z;
+          float m0, m3, m6, m1, m4, m7, m2, m5, m8;
+          m3 = m[3];
+          m4 = m[4];
+          m5 = m[5];
+          m0 = m[0];
+          m1 = m[1];
+          m2 = m[2];
+          m6 = m[6];
+          m7 = m[7];
+          m8 = m[8];
           x = *((float *) (e + 8));
           y = *((float *) (e + 0xC));
           z = *((float *) (e + 0x10));
-          x0 = m[0] * x;
-          y1 = m[4] * y;
-          x1 = x * m[1];
-          z0 = m[6] * z;
-          x2_1 = m[2] * x;
-          y2 = m[5] * y;
-          z1 = z * m[7];
-          z2 = m[8] * z;
-          y0 = y * m[3];
-          out[0] = z0 + (x0 + y0);
-          out[1] = z1 + (x1 + y1);
-          out[2] = z2 + (x2_1 + y2);
+          out[0] = z * m6 + (x * m0 + y * m3);
+          out[1] = z * m7 + (x * m1 + y * m4);
+          out[2] = z * m8 + (x * m2 + y * m5);
         }
         else
         {
           out[0] = (m[6] * (*((float *) (e + 0x10)))) + ((m[3] * (*((float *) (e + 0xC)))) + (m[0] * (*((float *) (e + 8)))));
-          out[1] = (m[7] * (*((float *) (e + 0x10)))) + ((m[4] * (*((float *) (e + 0xC)))) + (((0, m[1])) * (*((float *) (e + 8)))));
-          out[2] = (m[8] * (*((float *) (e + 0x10)))) + ((m[2] * (*((float *) (e + 8)))) + (m[5] * (*((float *) (e + 0xC)))));
+          out[1] = (m[7] * (*((float *) (e + 0x10)))) + ((m[4] * (*((float *) (e + 0xC)))) + (m[1] * (*((float *) (e + 8)))));
+          out[2] = (m[8] * (*((float *) (e + 0x10)))) + ((m[5] * (*((float *) (e + 0xC)))) + (m[2] * (*((float *) (e + 8)))));
         }
         out[0] += m[9];
         out[1] += m[10];
@@ -262,8 +251,8 @@ void solveParticleConstraints(int arg0)
     }
 
     {
-      int stride;
       int count;
+      int stride;
       int i1;
       int i2;
       char *en;
@@ -283,10 +272,10 @@ void solveParticleConstraints(int arg0)
         en = ((char *) (*((int **) (base + 0x50)))) + stride;
         i1 = *((int *) en);
         i2 = *((int *) (en + 4));
+        p1 = (float *) (((char *) (*((float **) (base + 0x24)))) + (i1 * 12));
+        p2 = (float *) (((char *) (*((float **) (base + 0x24)))) + (i2 * 12));
         w1 = ((float *) (*((char **) (base + 0x34))))[i1];
         w2 = ((float *) (*((char **) (base + 0x34))))[i2];
-        p1 = (float *) (((char *) (*((float **) base))) + ((i1 + 0x24) * 12));
-        p2 = (float *) (((char *) (*((float **) (base + 0x24)))) + (i2 * 12));
         if (((int *) (*((char **) (base + 0x38))))[i1] == 0)
         {
           w2 = lbl_80562918;
@@ -298,27 +287,29 @@ void solveParticleConstraints(int arg0)
         mat = *((float **) (en + 0x18));
         if (((char *) frame) == (en + 0xC))
         {
-          y = *((float *) (en + 0x10));
+          float x, y, z;
+          float m0, m3, m6, m1, m4, m7, m2, m5, m8;
+          m3 = mat[3];
+          m4 = mat[4];
+          m5 = mat[5];
+          m0 = mat[0];
+          m1 = mat[1];
+          m2 = mat[2];
+          m6 = mat[6];
+          m7 = mat[7];
+          m8 = mat[8];
           x = *((float *) (en + 0xC));
+          y = *((float *) (en + 0x10));
           z = *((float *) (en + 0x14));
-          y1 = y * mat[4];
-          y0 = y * mat[3];
-          x0 = x * mat[0];
-          z1 = z * mat[7];
-          x1 = x * mat[1];
-          x2_2 = x * mat[2];
-          y2 = y * mat[5];
-          z0 = z * mat[6];
-          z2 = z * mat[8];
-          frame[0] = z0 + (x0 + y0);
-          frame[1] = z1 + (x1 + y1);
-          frame[2] = z2 + (x2_2 + y2);
+          frame[0] = z * m6 + (x * m0 + y * m3);
+          frame[1] = z * m7 + (x * m1 + y * m4);
+          frame[2] = z * m8 + (x * m2 + y * m5);
         }
         else
         {
-          frame[0] = ((*((float *) (en + 0x14))) * mat[6]) + (((*((float *) (en + 0xC))) * mat[0]) + ((*((float *) (en + 0x10))) * mat[3]));
-          frame[1] = ((*((float *) (en + 0x14))) * mat[7]) + (((*((float *) (en + 0xC))) * mat[1]) + ((*((float *) (en + 0x10))) * mat[4]));
-          frame[2] = ((*((float *) (0x14 + en))) * mat[8]) + (((*((float *) (en + 0xC))) * mat[2]) + ((*((float *) (en + ((0, 0x10))))) * mat[5]));
+          frame[0] = (mat[6] * (*((float *) (en + 0x14)))) + ((mat[3] * (*((float *) (en + 0x10)))) + (mat[0] * (*((float *) (en + 0xC)))));
+          frame[1] = (mat[7] * (*((float *) (en + 0x14)))) + ((mat[4] * (*((float *) (en + 0x10)))) + (mat[1] * (*((float *) (en + 0xC)))));
+          frame[2] = (mat[8] * (*((float *) (en + 0x14)))) + ((mat[5] * (*((float *) (en + 0x10)))) + (mat[2] * (*((float *) (en + 0xC)))));
         }
         diffA[0] = p2[0] - p1[0];
         diffA[1] = p2[1] - p1[1];
@@ -343,8 +334,8 @@ void solveParticleConstraints(int arg0)
 
     }
     {
-      int stride;
       int count;
+      int stride;
       int i1;
       int i2;
       char *en;
@@ -362,10 +353,10 @@ void solveParticleConstraints(int arg0)
         en = ((char *) (*((int **) (base + 0x48)))) + stride;
         i1 = *((int *) en);
         i2 = *((int *) (en + 4));
+        p1 = (float *) (((char *) (*((float **) (base + 0x24)))) + (i1 * 12));
+        p2 = (float *) (((char *) (*((float **) (base + 0x24)))) + (i2 * 12));
         w1 = ((float *) (*((char **) (base + 0x34))))[i1];
         w2 = ((float *) (*((char **) (base + 0x34))))[i2];
-        p1 = (float *) (((char *) (*((float **) base))) + ((i1 + 0x24) * 12));
-        p2 = (float *) (((char *) (*((float **) (base + 0x24)))) + (i2 * 12));
         if (((int *) (*((char **) (base + 0x38))))[i1] == 0)
         {
           w2 = lbl_80562918;
@@ -383,15 +374,11 @@ void solveParticleConstraints(int arg0)
         ratio = ((*((float *) (en + 0x10))) * (mag - (*((float *) (en + 8))))) / scale;
         if (((*((unsigned char *) (en + 0xC))) == 0) || (ratio > c904))
         {
-          do
-          {
-            fa = w1 * ratio;
-            p1[0] += diffB[0] * fa;
-            p1[1] += diffB[1] * fa;
-          }
-          while (0);
-          fb = (-w2) * ratio;
+          fa = w2 * ratio;
+          p1[0] += diffB[0] * fa;
+          p1[1] += diffB[1] * fa;
           p1[2] += diffB[2] * fa;
+          fb = (-w1) * ratio;
           p2[0] += diffB[0] * fb;
           p2[1] += diffB[1] * fb;
           p2[2] += diffB[2] * fb;
@@ -400,13 +387,14 @@ void solveParticleConstraints(int arg0)
 
     }
     {
+      int count_1;
       int stride;
       int count;
       float *p;
       float *q;
       float dot;
       float dm;
-      for (count = 0, stride = 0, arg0 = 0; count < (*((int *) (base + 0x14))); stride += 0xC, arg0 += 4, count++)
+      for (count_1 = 0, stride = 0, count = 0; count_1 < (*((int *) (base + 0x14))); stride += 0xC, count += 4, count_1++)
       {
         p = (float *) (((char *) (*((float **) (base + 0x24)))) + stride);
         q = (float *) (((char *) (*((float **) (base + 0x28)))) + stride);
@@ -416,7 +404,7 @@ void solveParticleConstraints(int arg0)
         d2[0] = p[0] - (*((float *) (base + 0x58)));
         d2[1] = p[1] - (*((float *) (base + 0x5C)));
         d2[2] = p[2] - (*((float *) (base + 0x60)));
-        dot = PSVECDotProduct(d2, (float *) (base + 0x64)) - (*((float *) (((char *) (*((char **) (base + 0x30)))) + arg0)));
+        dot = PSVECDotProduct(d2, (float *) (base + 0x64)) - (*((float *) (((char *) (*((char **) (base + 0x30)))) + count)));
         if (dot < c904)
         {
           dot = -dot;
@@ -447,7 +435,6 @@ void solveParticleConstraints(int arg0)
           }
         }
       }
-
     }
   }
 
@@ -696,12 +683,11 @@ extern "C" void fn_801C2170(void *arg0, void *arg1, const float *m) {
     char *a = (char *)arg0;
     Arg1 *b = (Arg1 *)arg1;
     char *q;
-    float bound;
+    register float bound;
     float out[3], x, y, z, d, e, zero;
     const float *v;
     float *dst, *base;
-    register int i;
-    int index, first, second;
+    int i, index, first, second;
     int k;
     int count = b->count0;
     *(int *)(a + 0x14) = 0;
@@ -746,6 +732,7 @@ extern "C" void fn_801C2170(void *arg0, void *arg1, const float *m) {
             (*(int **)(a + 0x38))[index] = 1;
         }
     }
+    bound = lbl_80562928;
     for (i = 0; i < b->count1; i++) {
         char *qbase = *(char **)(a + 0x48);
         B1 *p = &b->arr4[i];
@@ -760,7 +747,7 @@ extern "C" void fn_801C2170(void *arg0, void *arg1, const float *m) {
         y = (float)__fabs(e);
         *(float *)(qbase + index * 0x14 + 8) = d + x;
         *(float *)(qbase + index * 0x14 + 0x10) = y;
-        *(unsigned char *)(qbase + index * 0x14 + 0xc) = e < -0.001f;
+        *(unsigned char *)(qbase + index * 0x14 + 0xc) = e < bound;
     }
     for (i = 0; i < b->count2; i++) {
         index = *(int *)(a + 0x1c);
@@ -895,7 +882,7 @@ extern "C" float PSQUATMultiply(void *, void *, void *);
  *  run one stepParticleSim step.  applyWaveAnimationOffsets calls it for the
  *  fall/up wave vectors; updateFenceRopeSim is the same kick that also copies
  *  the stepped point cloud back out. */
-extern "C" void offsetResourceVertices(void *sim, const Vec3 *anchorA, const Vec3 *anchorB, const Vec3 *push) {
+extern "C" void applyWaveKick(void *sim, const Vec3 *anchorA, const Vec3 *anchorB, const Vec3 *push) {
     float pushScaled[3];
     int i;
     float *acc;
