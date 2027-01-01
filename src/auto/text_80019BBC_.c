@@ -344,7 +344,7 @@ extern void PSVECNormalize(f32 *, f32 *);
 extern void PSVECCrossProduct(f32 *, f32 *, f32 *);
 extern void fillVertex(void *, s32, f32, f32, f32, f32, f32);
 #pragma scheduling invalid_target
-void fn_8001A1F4(void *obj, f32 x, f32 y, f32 width, f32 height) {
+void drawTrackMapFrame(void *obj, f32 x, f32 y, f32 width, f32 height) {
     struct Frame {
         u8 prefix[0x78];
         f32 vectors[4];

@@ -806,7 +806,7 @@ extern void addHudListMarker(void *, s32, s32, s32, f32);
 extern void addHudListMarker3D(void *, s32, s32, s32, s32, f32);
 extern void updateSpeedAndBoostGauges(void *);
 extern void drawCarProgressBars(void *);
-extern void fn_8001A1F4(s32, f32, f32, f32, f32);
+extern void drawTrackMapFrame(s32, f32, f32, f32, f32);
 extern void applyOverheatHudOverlay(s32);
 extern s32 getOrdinalText(s32);
 extern s32 countsHudEnabled(void);
@@ -991,7 +991,7 @@ extern s32 isAlternateModeEnabled(void *, f32, f32);
                         f32 elemX = *(f32 *)((u8 *)obj + 4);
                         f32 elemY = *(f32 *)((u8 *)obj + 8);
                         gameToScreenPosition(pOutX, pOutY, mode, elemX, elemY);
-                        fn_8001A1F4(overlay->mapFrame, mapX, mapY,
+                        drawTrackMapFrame(overlay->mapFrame, mapX, mapY,
                                     *(f32 *)((u8 *)obj + 0x10), *(f32 *)((u8 *)obj + 0x14));
                     }
                 } else if (gSession->playerIndex == 0) {
