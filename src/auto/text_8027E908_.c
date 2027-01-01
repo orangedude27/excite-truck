@@ -4127,6 +4127,11 @@ int handleTallyPanelControl(void *tally, int request) {
 #pragma cplusplus on
 static int fn_80286A34_size(struct Fn80283E28List *l) { return l->count; }
 extern "C" void updateEbiEntryPanel(void *arg0) {
+    /* Per-frame update of the EBI entry panel: watches the scroll span, refreshes
+     * the selected entry's detail fields (name/value/time readouts in
+     * gUiMenuState), posts trail messages when a trail finishes, and raises the
+     * record/unlock popup requests (+0x2B/+0x34) when the scroll crosses an
+     * unlockable entry's threshold. */
     class Child {
     public:
         virtual void d0();
