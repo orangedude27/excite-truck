@@ -34,25 +34,23 @@ typedef struct {
 } Unk8016A0AC;
 extern Unk8016A0AC sModelEntryTable;
 
+/* Model entry element (0x28 bytes): live flag, model name, MRModel handle, ring index. */
 typedef struct {
     u8 flag;
     char name[30];
     s32 handle;
     s32 id;
-} Entry28;
-/* Readable names for the model-entry element and its dynamic-array header. */
-typedef Entry28 ModelEntry;
+} ModelEntry;
+/* Dynamic array of model entries: element data, count/limit, MechaSimpleArray
+ * header pointer at +0x10, capacity. */
 typedef struct {
-    Entry28* data;
+    ModelEntry* data;
     s32 count;
     s32 limit;
     s32 pad0c;
-    Entry28* ptr10;
+    ModelEntry* ptr10;
     s32 cap;
-} Ctr804302F0;
-typedef Ctr804302F0 ModelEntryArray;
-/* Readable alias: dynamic array of model entries (flag, name, handle, model at +0x20). */
-typedef Ctr804302F0 ModelEntryPool;
+} ModelEntryArray;
 extern void* getTrackRootObject(void);
 extern s32 constructNewArray(void*, void*, void*, s32, s32);
 extern s32 operatorNewArray(s32, void*);
