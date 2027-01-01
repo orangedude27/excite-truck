@@ -406,7 +406,7 @@ extern float sProxHalfScale, sProxOne, sProxTouchScale, sProxDefaultTime, sProxL
 /* Proximity prediction pass over the AI league's proxer table: for every unordered pair of cars,
  * refresh the pair's dSpeed/dVelocity/dx/dz from the two car rows, detect a near touch (within the
  * touch radius and with touching collision shapes), and predict the earliest time the pair would
- * meet, flagging which car would be hit. */
+ * meet, storing it in the pair's time field and flagging which car (hitA/hitB) would be hit. */
 void updateProxPairPredictions(Proxer *proxer) {
     register float maxTime, velocityFloor, zero, limitScale, defaultTime, touchThreshold, halfScale, leagueRadius, hitLimit;
     register float distance, velocity, sign;
