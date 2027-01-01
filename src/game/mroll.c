@@ -92,7 +92,7 @@ void MRoll_getPlayerInfo(s32 playerIndex, s32 *outField2, s32 *outField3, s32 *o
 #pragma cplusplus on
 #pragma use_lmw_stmw off
 extern "C" {
-void fn_8001880C(void);
+void loadCarStatsTable(void);
 void loadCarClassObjects(void);
 void CarUIModel_construct(void *, s32);
 void *MRollCarIcon_init(void *, s32, s32 *, s32);
@@ -294,7 +294,7 @@ extern "C" s32 MRoll_SelectTrucks(s32 arg0) {
     s32 ret;
     s32 running;
 
-    fn_8001880C();
+    loadCarStatsTable();
     loadCarClassObjects();
     MRollTwoPlayers players(arg0);
 

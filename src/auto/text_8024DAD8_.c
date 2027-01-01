@@ -108,7 +108,7 @@ extern "C" unsigned int fn_8024DAE0(s32 *out, s32 arg1, s32 idx, void **obj, s32
     extern char lbl_8055C0B8;
     extern char sEmptyItemLabel;
     extern void loadCarClassObjects(void);
-    extern void fn_8001880C(void);
+    extern void loadCarStatsTable(void);
     extern void CarUIModel_construct(void *, s32);
     extern s32 getInputNibble(void);
     extern void fn_8002F53C(void *, void *, void *, s32, s32);
@@ -175,7 +175,7 @@ extern "C" unsigned int fn_8024DAE0(s32 *out, s32 arg1, s32 idx, void **obj, s32
     }
     *(bool *)(g + 0x1c) = ((ObjV *)obj)->v5() == 1;
     loadCarClassObjects();
-    fn_8001880C();
+    loadCarStatsTable();
     result = -1;
     CarUIModel_construct(m.work, 0);
     *(s32 *)(m.work + 0xd8) = getInputNibble();
@@ -1130,7 +1130,7 @@ extern "C" void playCrossedCarSequence(void *arg0, s32 arg1) {
         virtual void configure(void *, float);
     };
     extern void loadCarClassObjects(void);
-    extern void fn_8001880C(void);
+    extern void loadCarStatsTable(void);
     extern void CarUIModel_construct(void *, s32);
     extern s32 getInputNibble(void);
     extern void fn_8002F53C(void *, void *, void *, s32, s32);
@@ -1157,7 +1157,7 @@ extern "C" void playCrossedCarSequence(void *arg0, s32 arg1) {
     s32 i, count;
     void *object;
     loadCarClassObjects();
-    fn_8001880C();
+    loadCarStatsTable();
     CarUIModel_construct(stack+0x320, 1);
     *(s32 *)(stack+0x3f8) = getInputNibble();
     fn_8002F53C(stack+0x470, MRollStatLabel_init, MRollStatLabel_deletingDestructor, 0x28, 5);

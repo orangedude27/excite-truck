@@ -47,12 +47,12 @@ extern const char sCarStatsNotFoundMsg[];
 #pragma push
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
-extern "C" void fn_8001880C(void)
+extern "C" void loadCarStatsTable(void)
 {
   char buf1[0x14];
   char buf2[0x14];
-  unsigned int off;
-  char *base = lbl_802FD1B0;
+  int off;
+  struct Tbl8001880C *base = (struct Tbl8001880C *) lbl_802FD1B0;
   int *p;
   int count;
   Item_8001880C *item1;
@@ -60,26 +60,25 @@ extern "C" void fn_8001880C(void)
   int idx;
   int *rec;
   u32 n;
-  const int zero = 0;
   sCarStatsInUse = 1;
-  sCarStatDir = (s32) getValueFile(base + zero);
+  sCarStatDir = (s32) getValueFile(base->f0);
   sCarStatsCount = 0;
   idx = 0;
   while ((item1 = ((Dir_8001880C *) sCarStatDir)->getAt(idx)) != 0)
   {
-    if ((stricmp(item1->getName(), base + 0x10) == 0) && (item1->hasKey(lbl_80558C28) != 0))
+    if ((stricmp(item1->getName(), base->f10) == 0) && (item1->hasKey(lbl_80558C28) != 0))
     {
       sCarStatsCount++;
     }
     idx++;
   }
 
-  sCarStatsRecords = (s32) operatorNewArray(sCarStatsCount * 0x2C, base + 0x1C);
+  sCarStatsRecords = (s32) operatorNewArray(sCarStatsCount * 0x2C, base->f1C);
   off = 0;
   count = 0;
   while ((item2 = ((Dir_8001880C *) sCarStatDir)->getAt(count)) != 0)
   {
-    if ((stricmp(item2->getName(), base + 0x10) == 0) && (item2->hasKey(lbl_80558C28) != 0))
+    if ((stricmp(item2->getName(), base->f10) == 0) && (item2->hasKey(lbl_80558C28) != 0))
     {
       rec = (int *)(sCarStatsRecords + off);
       off += 0x2C;
@@ -89,15 +88,15 @@ extern "C" void fn_8001880C(void)
       n = 0;
       while (1)
       {
-        boundedSprintf(buf1, 0x14, base + 0x28, n + 1);
-        boundedSprintf(buf2, 0x14, base + 0x38, n + 1);
+        boundedSprintf(buf1, 0x14, base->f28, n + 1);
+        boundedSprintf(buf2, 0x14, base->f38, n + 1);
         if ((item2->hasKey(buf1) == 0) || (item2->hasKey(buf2) == 0))
         {
           break;
         }
         if (n >= 5)
         {
-          Abend_Panic(base + 0x48, rec[0], 5);
+          Abend_Panic(base->f48, rec[0], 5);
         }
         p[1] = item2->getA(buf1);
         *(p += 2) = item2->getB(buf2);
@@ -106,7 +105,7 @@ extern "C" void fn_8001880C(void)
 
       if (n == 0)
       {
-        Abend_Panic(base + 0x7C, rec[0]);
+        Abend_Panic(base->f7C, rec[0]);
       }
     }
     count++;
