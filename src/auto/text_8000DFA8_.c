@@ -480,7 +480,7 @@ extern "C" void drawRaceCountdown(void)
   if (saveDataObject)
   {
     styleARec = ((SaveDataObj *)saveDataObject)->lookup(strPool + 0x1B8); /* main style key */
-      styleBRec = ((SaveDataObj *)saveDataObject)->lookup(strPool + 0x1C4); /* second style key */
+    styleBRec = ((SaveDataObj *)saveDataObject)->lookup(strPool + 0x1C4); /* second style key */
     if (styleARec && styleBRec)
     {
       struct Arr2 { s32 v[2]; };
