@@ -86,11 +86,13 @@ void initCarEngineSound(CarEngineSoundState *state, int carIndex)
   float rpmLow;
   float rpmBlend;
   float rpmHigh;
-  do { rpmGain = *((float *) (tuning + 0x35c));
-  state->mul = rpmGain;
-  rpmHigh = *((float *) (tuning + 0x2544));
-  rpmLow = *((float *) (tuning + 0x23e8));
-  rpmBlend = *((float *) (tuning + 0x358)); } while (0);
+  do {
+    rpmGain = *((float *) (tuning + 0x35c));
+    state->mul = rpmGain;
+    rpmHigh = *((float *) (tuning + 0x2544));
+    rpmLow = *((float *) (tuning + 0x23e8));
+    rpmBlend = *((float *) (tuning + 0x358));
+  } while (0);
   state->div = (.10472f * (rpmLow + (rpmBlend * (rpmHigh - rpmLow)))) / rpmGain;
   speedLimit = curve[12];
   memset(state->rec, 0, 0x70);
