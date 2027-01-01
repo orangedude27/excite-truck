@@ -49,8 +49,18 @@ extern void fn_8000D838(void *record);
       get_function/compile_and_diff all fail). search_code finds NO callers of
       initPiQuarterDefault55F7A0 / fn_80297D30 in any source — only this unit's
       ctor pointer; resolve_addresses shows 0x802ED508 unknown. So the original
-      must call it from a binary-only unit or a .ctors entry elsewhere; the
-      section-view check remains the one untried lead. */
+          must call it from a binary-only unit or a .ctors entry elsewhere; the
+    section-view check remains the one untried lead.
+    Session 5 re-confirm: same argument-stripping bug on every target_function
+    tool (claim/get_function/get_candidate/get_assembly/release all fail);
+    file_status, resolve_addresses and read_data DO work. file_status still
+    shows .ctors 0x802ED508-0x802ED50C "> only ours"; resolve_addresses says
+    0x802ED508 is unknown in the original image (no symbol, no candidates),
+    and read_data still refuses the raw address, so the section-view check
+    remains blocked the same way. Nothing compiled or changed. Next step when
+    function tools work: compile_and_diff baseline (9/11, stfs sink), then get
+    a section view of the ORIGINAL .ctors table to find where the original
+    registers this ctor (or a direct caller) before touching the pointer. */
 void initPiQuarterDefault55F7A0(void) {
     registerStaticDtorRecord(&sStaticDtorRecord55F798);
     s_piQuarter = sPiQuarterConst;
