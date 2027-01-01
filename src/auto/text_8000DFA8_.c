@@ -422,7 +422,7 @@ extern "C" void drawRaceCountdown(void)
         snd[0x4A] = 0;
       }
       glyphScale = ((f32) countNum) - raceTime;
-              boundedSprintf(numBuf, 20, strPool + 0x190, countNum); /* digit format string */
+      boundedSprintf(numBuf, 20, strPool + 0x190, countNum); /* digit format string */
       srcText = getLocalizedTextThunk(numBuf);
       dstPtr = msg;
       copyCount = 32;
