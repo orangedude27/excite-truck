@@ -1,18 +1,19 @@
 // Camera-move / spline evaluation unit (auto text at 0x801A6370).
 // === CURRENT STATE (latest session; supersede all dated notes below) ===
 // Stripping bug STILL live (release_function probed again: "bad arguments ...
-// missing target_function"). The runUiGroupScreen lease is gone (claim_readable
-// now serves drawRaceCountdown, token 143673b7215eec433672baf5, 0x8000F4F0,
-// src/auto/text_8000DFA8_.c). drawRaceCountdown was polished this session:
-// HudTextStyle typedef documented, SaveDataObj/strPool comments, sound/GO!/
-// alpha-fade/style-lookup comments, indentation normalized; every edit_file
-// re-judged, still byte-identical. strPool kept: a partial local rename was
-// REJECTED (uses still read the old name -> uninitialized read breaks match),
-// so decl+all-uses must change in ONE edit. Next agent: poll claim_readable
-// only (never claim_function while a lease is held) until this lease expires;
-// release_function stays blocked. Docs queues (facts_to_write, pages_to_check)
-// and mod queue verified EMPTY. For ticksToSeconds (if ever re-claimed):
-// get_assembly(focus=mismatch) on rev bcf5962e27109ce6244d BEFORE any body edit.
+// missing target_function"). claim_readable still serves ONLY the stuck
+// drawRaceCountdown lease (token 143673b7215eec433672baf5, 0x8000F4F0,
+// src/auto/text_8000DFA8_.c) — polled twice this session, same token. That
+// function is FULLY readable already (block comment at text_8000DFA8_.c:370,
+// HudTextStyle/SaveDataObj/strPool documented, byte-identical); no source
+// edits made this session. Docs queues (facts_to_write, pages_to_check) and
+// mod queue verified EMPTY again; race-countdown-timer-hud docs page exists.
+// strPool kept: a partial local rename was REJECTED (uses still read the old
+// name -> uninitialized read breaks match), so decl+all-uses must change in
+// ONE edit. Next agent: poll claim_readable only (never claim_function while
+// a lease is held) until this lease expires; release_function stays blocked.
+// For ticksToSeconds (if ever re-claimed): get_assembly(focus=mismatch) on
+// rev bcf5962e27109ce6244d BEFORE any body edit.
 // OPEN ITEMS below remain the only follow-ups.
 // 2026-07 session: stripping bug STILL live (probed get_candidate/release_function/
 // claim_readable). ticksToSeconds lease (token 15a0abecbe2b135938282ac9, rev
