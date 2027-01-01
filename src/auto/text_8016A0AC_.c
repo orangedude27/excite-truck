@@ -109,7 +109,7 @@ extern f32 gFOne;
 extern f32 gFZero;
 extern f32 floatQuarter;
 extern f32 lbl_80561978;
-extern f32 lbl_8056197C;
+extern f32 gFHalf;
 
 /* Empty stub. */
 /* Empty element constructor for the 8 gObjectPrevPositions entries (each 0x10 bytes: frame plus last x/y/z); initSpinMatrixTables runs it over the table via __construct_array, and it has nothing to initialize in this build. */ void noopPrevPositionElementInit(void) {
@@ -304,7 +304,7 @@ void drawFadingRecordEntries(void)
   f32 c74 = floatQuarter;
   f32 t;
   f32 scale;
-  f32 c7c = lbl_8056197C;
+  f32 c7c = gFHalf;
   f32 now;
   index = 0;
   offset = 0;
