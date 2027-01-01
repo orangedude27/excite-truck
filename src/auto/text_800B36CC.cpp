@@ -15114,7 +15114,7 @@ extern "C" { DECL_SECTION(".rodata") extern Fn800BC538Tbl sShortEnvelopeTables[6
 extern "C" u8 sMixThrBands8;
 extern "C" u8 sMixValBands8;
 extern "C" u8 sMixThrBands6;
-extern "C" u8 lbl_80559268;
+extern "C" u8 sMixValBands6;
 static inline void fn_800BC538_setShort(Fn800BC538Obj *obj, s16 *thr, u8 *val) {
     s32 k;
     for (k = 0; k < 12; k++) {
@@ -15235,7 +15235,7 @@ extern "C" void fn_800BC538(u8 *arg0, u8 *arg1, u8 *arg2, s32 arg3, u8 *arg4, s1
             s16 sub = obj->sub;
             for (k = 0; k < 6; k++) {
                 obj->mixThr[k] = (&sMixThrBands6)[k];
-                obj->mixVal[k] = (&lbl_80559268)[k];
+                obj->mixVal[k] = (&sMixValBands6)[k];
             }
             if (sub == 0) {
                 fn_800BC538_setShort(obj, sShortEnvelopeTables[3].thr, sShortEnvelopeTables[3].val);
