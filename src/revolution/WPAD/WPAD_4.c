@@ -7385,7 +7385,7 @@ void decodeInputReport3f(s32 chan, u8* report)
     /* Report 0x3E carried accX; this one carries accY and the high accZ bits, which are
      * ORed into the accZ the first report decoded. Bit 7 of +1 and bits 4-5 of +2 hold
      * the low bits of the three accelerometer axes. */
-    pStatus->accY = (s16)((s16)((s16)((s16)((s16)report[3] << 2) & (s16)0xFFFC) | (s16)((s16)(u16)(report[1] >> 6) & (s16)0x0002)) - pInfo->accY0g);
+    pStatus->accY = (s16)((s16)((s16)((s16)((s16)report[3] << 2) & (s16)0xFFFC) | (s16)((s16)(u16)(report[1] >> 6) & (s16)0x0002)) - pCb->accY0g);
     pStatus->accZ |= (s16)((s16)((s16)((s16)report[2] >> 1) & (s16)0x0030) | (s16)((s16)(u16)(report[1] >> 3) & (s16)0x000C));
 
     /* First IR object of this report (DPD object 2). A radius of 0 or a position on the
