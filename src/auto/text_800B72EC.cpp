@@ -15,7 +15,7 @@ static inline s32 rampMul(s32 v, s32 *tbl, s32 idx) {
 
 __declspec(section ".sdata") extern u8 sPathBackslash[];
 __declspec(section ".sdata") extern u8 sPathSlash[];
-__declspec(section ".sdata") extern u8 lbl_80559204[];
+__declspec(section ".sdata") extern u8 sPathEmptyName[];
 }
 extern "C" s32 getTaskCachedEntry(void *, void *);
 extern "C" void VFiPFPATH_InitStrPos(void *, s32, s32);

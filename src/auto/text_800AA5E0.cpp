@@ -14,7 +14,7 @@ static inline s32 fn_800BD710_scale(s32 v, s32 *tbl, s32 idx) {
 
 __declspec(section ".sdata") extern u8 sPathBackslash[];
 __declspec(section ".sdata") extern u8 sPathSlash[];
-__declspec(section ".sdata") extern u8 lbl_80559204[];
+__declspec(section ".sdata") extern u8 sPathEmptyName[];
 }
 extern "C" s32 getTaskCachedEntry(void *, void *);
 extern "C" void VFiPFPATH_InitStrPos(void *, s32, s32);
@@ -2322,7 +2322,7 @@ extern "C" s32 resolvePathToEntry(VFResolveIter *p0, VFResolveEntry *p1, s32 arg
         if (temp_r3_5 != 0) {
             return temp_r3_5;
         }
-        if ((VFiPFSTR_StrNumChar(arg3, 1) == 1) && (VFiPFSTR_StrNCmp(arg3, &lbl_80559204, 2, 0, 1) == 0)) {
+        if ((VFiPFSTR_StrNumChar(arg3, 1) == 1) && (VFiPFSTR_StrNCmp(arg3, &sPathEmptyName, 2, 0, 1) == 0)) {
             return 0;
         }
     } else {
@@ -2340,7 +2340,7 @@ extern "C" s32 resolvePathToEntry(VFResolveIter *p0, VFResolveEntry *p1, s32 arg
         if (var_r3 != 0) {
             return var_r3;
         }
-        if ((arg5 != 0) && (VFiPFSTR_StrNCmp((s32)&sp20, &lbl_80559204, 2, 0, 1) == 0)) {
+        if ((arg5 != 0) && (VFiPFSTR_StrNCmp((s32)&sp20, &sPathEmptyName, 2, 0, 1) == 0)) {
             break;
         }
         if (!(p1->attr & 0x10)) {
@@ -2442,7 +2442,7 @@ extern "C" s32 resolvePathToEntry(VFResolveIter *p0, VFResolveEntry *p1, s32 arg
                 p1->unk230 -= 1;
             } else if ((temp_r3_8 == 0) || ((s32)p1->shortname[0] != 0x2E)) {
                 p1->unk230 = VFiPFSTR_StrNumChar((s32)&sp20, 1) + p1->unk230 + 1;
-                if (VFiPFSTR_StrNCmp((s32)&sp20, &lbl_80559204, 2, 0, 1) != 0) {
+                if (VFiPFSTR_StrNCmp((s32)&sp20, &sPathEmptyName, 2, 0, 1) != 0) {
                     p1->unk230 -= VFiPFSTR_StrNumChar((s32)&sp20, 2);
                 }
             }
