@@ -63,7 +63,7 @@ extern void Abend_Log(void*, ...);
 extern void buildModelEntryPool(void*);
 extern void initModelEntryElement(u8*);
 s32 buildCoursePathGraph(void);
-extern char lbl_80330510[];
+extern char strMechaSimpleArrayTab[];
 extern char strMechaSimpleArray[];
 extern char lbl_80330654[];
 extern char lbl_8033062C[];
@@ -763,7 +763,7 @@ s32 buildCoursePathGraph(void) {
     }
     ((ModelGlobalState *)sModelGlobalState)->aMgr.cap = 0xb4;
     ((ModelGlobalState *)sModelGlobalState)->aMgr.ptr10 = (ModelEntry *)constructNewArray(
-        (void *)operatorNewArray(((ModelGlobalState *)sModelGlobalState)->aMgr.cap * 0x48 + 0x10, &lbl_80330510),
+        (void *)operatorNewArray(((ModelGlobalState *)sModelGlobalState)->aMgr.cap * 0x48 + 0x10, &strMechaSimpleArrayTab),
         initModelRecordElement, releaseModelRecordElement, 0x48, ((ModelGlobalState *)sModelGlobalState)->aMgr.cap);
     ((ModelGlobalState *)sModelGlobalState)->aMgr.data = ((ModelGlobalState *)sModelGlobalState)->aMgr.ptr10;
     ((ModelGlobalState *)sModelGlobalState)->aMgr.limit = ((ModelGlobalState *)sModelGlobalState)->aMgr.cap;
