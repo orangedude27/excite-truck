@@ -16,7 +16,6 @@ typedef struct { float ratio, upshiftSpeed, downshiftLo, downshiftHi; } CarSound
 typedef struct {
     float out;
     float shiftBlip;
-#define f4 shiftBlip /* bridge while p->f4 uses are renamed */
     int in;
     int cur;
     int prev;
