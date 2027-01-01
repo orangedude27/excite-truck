@@ -269,58 +269,8 @@ void *CarSound_create(void *car) {
     return snd;
 }
 
-extern float s_floatEpsilon;
-extern float sCurrentGameTime;
-extern float lbl_80563374;
-extern float lbl_80563378;
-extern float lbl_8056337C;
-extern float lbl_80563380;
-extern float lbl_80563384;
-extern float lbl_80563388;
-extern float lbl_8056338C;
-extern float lbl_80563390;
-extern float lbl_80563394;
-extern float lbl_80563398;
-extern float lbl_8056339C;
-extern float lbl_805633A0;
-extern float lbl_805633A4;
-extern float lbl_805633A8;
-extern float lbl_805633AC;
-extern float lbl_805633B0;
-extern float lbl_805633B4;
-extern float lbl_805633B8;
-extern float lbl_805633BC;
-extern float lbl_805633C0;
-extern float lbl_805633C4;
-extern float lbl_805633C8;
-extern float lbl_805633CC;
-extern float lbl_805633D0;
-extern float lbl_805633D4;
-extern float lbl_805633D8;
-extern float lbl_805633E0;
-extern float lbl_805633E4;
-extern float lbl_805633E8;
-extern float lbl_805633EC;
-extern float lbl_805633F0;
-extern int randomInt(int);
-extern float QueryGroundHeightAtXZ(void *, float, float);
-extern int getActiveRacerCount(void);
-extern int getMenuHoldsGamePrevFrame(void);
-extern int hasSelectedTrackMusicSong(void);
-extern int hasNoSelectedTrackMusicSong(void);
-extern void setMusicFadeTarget(float);
-extern int isSplashSystemActive(void);
-extern float getWaterSurfaceY(float, float);
-extern float PSVECMag(void *);
-extern float PSVECDotProduct(void *, void *);
-extern double fabs(double);
-#pragma push
-#pragma small_data off
-extern "C" float s_floatEpsilon;
-#pragma pop
+extern "C" __declspec(section ".data") float s_floatEpsilon;
 extern "C" float sCurrentGameTime;
-extern "C" float lbl_80563368;
-extern "C" float lbl_80563370;
 extern "C" float lbl_80563374;
 extern "C" float lbl_80563378;
 extern "C" float lbl_8056337C;
@@ -347,7 +297,6 @@ extern "C" float lbl_805633CC;
 extern "C" float lbl_805633D0;
 extern "C" float lbl_805633D4;
 extern "C" float lbl_805633D8;
-extern "C" float lbl_805633DC;
 extern "C" float lbl_805633E0;
 extern "C" float lbl_805633E4;
 extern "C" float lbl_805633E8;
@@ -365,7 +314,40 @@ extern "C" float getWaterSurfaceY(float, float);
 extern "C" float PSVECMag(void *);
 extern "C" float PSVECDotProduct(void *, void *);
 extern "C" double fabs(double);
+
+typedef struct Vec3_wb {
+    float x;
+    float y;
+    float z;
+} Vec3_wb;
+
+static inline void Mtx3MultVec_wb(void *argOut, void *argIn, void *argMtx) {
+    Vec3_wb *out = (Vec3_wb *)argOut;
+    float *in = (float *)argIn;
+    const float *m = (const float *)argMtx;
+
+    if (out == (Vec3_wb *)argIn) {
+        float x, y, z;
+        float m00, m10, m20, m01, m11, m21, m02, m12, m22;
+        m10 = m[3]; m11 = m[4]; m12 = m[5]; m00 = m[0]; m01 = m[1]; m02 = m[2]; m20 = m[6]; m21 = m[7]; m22 = m[8];
+        x = in[0]; y = in[1]; z = in[2];
+        out->x = z * m20 + (x * m00 + y * m10);
+        out->y = z * m21 + (x * m01 + y * m11);
+        out->z = z * m22 + (x * m02 + y * m12);
+    } else {
+        float m00, m10, m20, m01, m11, m21, m02, m12, m22;
+        float y;
+        m10 = m[3]; m00 = m[0]; m20 = m[6]; m11 = m[4]; m01 = m[1]; m21 = m[7]; m12 = m[5]; m02 = m[2]; m22 = m[8];
+        out->x = in[2] * m20 + (in[0] * m00 + in[1] * m10);
+        y = in[1];
+        out->y = in[2] * m21 + (in[0] * m01 + y * m11);
+        y = in[1];
+        out->z = in[2] * m22 + (in[0] * m02 + y * m12);
+    }
+}
+
 #pragma processor 750
+#pragma use_lmw_stmw off
 extern "C" void fn_8020E598(void *arg0) {
     void *truck;
 void *__repair_phase_truck;
