@@ -62,7 +62,7 @@ extern s32 operatorNew(s32, s32*);
 extern f32 f_zero;
 extern f32 sNegativeOne;
 extern f32 lbl_80561370;
-extern f32 lbl_80561374;
+extern f32 sVelocitySmoothing;
 extern s32 lbl_8032BEB4[];
 extern void proxerSortIndexArray(s32, s32 *, s32, s32, s32 *);
 extern void updateProxerCarEntry(void *, s32);
@@ -240,7 +240,7 @@ extern "C" void updateProxerCarEntry(void *arg0, s32 arg1) {
         f0 = *(float*)((char*)entry + 0xC);
         f1 = (f0 - f2) / lbl_80561370;
         f3 = *(float*)((char*)entry + 0x10);
-        f0 = (f1 - f3) * lbl_80561374 + f3;
+        f0 = (f1 - f3) * sVelocitySmoothing + f3;
         *(float*)((char*)entry + 0x10) = f0;
         unsigned char flag = *(unsigned char*)((char*)*(void**)((char*)obj + 4) + 0x35);
         *(unsigned char*)((char*)entry + 0x16) = flag;
