@@ -76,7 +76,7 @@ void pathmanCreateGroup(int self, unsigned char *pathName, int tableResource) {
     int copyCount;
     register unsigned char *dstName;
     char *pathMan;
-    unsigned int zero[3];
+    unsigned int zeroBits[3];
     int i;
     int slot;
     char *entryName;
@@ -131,11 +131,11 @@ copied:
     }
     group[0x10] = 0;
     if ((unsigned char)group[0x10] != 0) {
-        zero[0] = 0;
-        zero[2] = 0;
-        zero[1] = 0;
+        zeroBits[0] = 0;
+        zeroBits[2] = 0;
+        zeroBits[1] = 0;
         groundHeight = ((float (*)(void))sampleBaseGroundHeight)();
-        *(float *)(group + 0x14) = (*(float *)&zero[1]) - groundHeight;
+        *(float *)(group + 0x14) = (*(float *)&zeroBits[1]) - groundHeight;
     } else {
         *(float *)(group + 0x14) = 0.0f;
     }
