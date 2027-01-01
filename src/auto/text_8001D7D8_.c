@@ -108,8 +108,8 @@ int findIndexWithinLimit(int *entries, int limit) {
     return -1;
 }
 
-/* Return the element at `index` of the int array `values`. */ int getArrayElement(int *values, int index) {
-    /* Return the element at index of an int array (e.g. the 5-entry effect data block). */
+/* Return the element at `index` of the int array `values` (e.g. the 5-entry effect data block). */
+int getArrayElement(int *values, int index) {
     return values[index];
 }
 
