@@ -3713,7 +3713,7 @@ static inline void fn_80285CB8_post(void *entry, const char *name) {
 
 #pragma cplusplus off
 #pragma auto_inline off
-void fn_80285CB8(void *arg0) {
+void updateEbiEntry(void *arg0) {
     extern unsigned int ebiEntryList[];
     extern float lbl_8056420C, lbl_80564210, lbl_80564214, lbl_80564218,
                  lbl_8056422C, lbl_80564244;
