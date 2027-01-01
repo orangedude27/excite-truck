@@ -2158,36 +2158,37 @@ extern "C" void PSVECCrossProduct(const Vec *, const Vec *, Vec *);
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
-/* Solve p0 + t*v0 = p1 + s*v1 for two moving points: normal = v0 x v1; if |normal|^2
-   is non-negligible, Cramer's rule gives t (*out0) and s (*out1); returns 0 if the
-   directions are (near-)parallel. Used by intersectRayCapsule. */
-extern "C" s32 intersectMovingLines(const Vec *p0, const Vec *v0, const Vec *p1, const Vec *v1, f32 *out0, f32 *out1) {
+/* Solve rayStart + t*rayDir = axisStart + s*axisDir for two moving points:
+   normal = rayDir x axisDir; if |normal|^2 is non-negligible, Cramer's rule gives
+   t (*outRayT) and s (*outAxisS); returns 0 if the directions are (near-)parallel.
+   Used by intersectRayCapsule. */
+extern "C" s32 intersectMovingLines(const Vec *rayStart, const Vec *rayDir, const Vec *axisStart, const Vec *axisDir, f32 *outRayT, f32 *outAxisS) {
     Vec delta;
     Vec normal;
     f32 denom;
-    delta.x = p1->x - p0->x;
-    delta.y = p1->y - p0->y;
-    delta.z = p1->z - p0->z;
-    PSVECCrossProduct(v0, v1, &normal);
+    delta.x = axisStart->x - rayStart->x;
+    delta.y = axisStart->y - rayStart->y;
+    delta.z = axisStart->z - rayStart->z;
+    PSVECCrossProduct(rayDir, axisDir, &normal);
     denom = PSVECDotProduct(&normal, &normal);
     if (denom > 1e-6f) {
         f32 detMat[3][3];
         f32 tRay;
         f32 tAxis;
-        detMat[0][0] = delta.x; detMat[0][1] = v1->x; detMat[0][2] = normal.x;
-        detMat[1][0] = delta.y; detMat[1][1] = v1->y; detMat[1][2] = normal.y;
-        detMat[2][0] = delta.z; detMat[2][1] = v1->z; detMat[2][2] = normal.z;
+        detMat[0][0] = delta.x; detMat[0][1] = axisDir->x; detMat[0][2] = normal.x;
+        detMat[1][0] = delta.y; detMat[1][1] = axisDir->y; detMat[1][2] = normal.y;
+        detMat[2][0] = delta.z; detMat[2][1] = axisDir->z; detMat[2][2] = normal.z;
         tRay = detMat[0][0] * (detMat[1][1] * detMat[2][2] - detMat[1][2] * detMat[2][1]) +
                detMat[0][1] * (detMat[1][2] * detMat[2][0] - detMat[1][0] * detMat[2][2]) +
                detMat[0][2] * (detMat[1][0] * detMat[2][1] - detMat[1][1] * detMat[2][0]);
-        *out0 = tRay / denom;
-        detMat[0][1] = v0->x;
-        detMat[1][1] = v0->y;
-        detMat[2][1] = v0->z;
+        *outRayT = tRay / denom;
+        detMat[0][1] = rayDir->x;
+        detMat[1][1] = rayDir->y;
+        detMat[2][1] = rayDir->z;
         tAxis = detMat[0][0] * (detMat[1][1] * detMat[2][2] - detMat[1][2] * detMat[2][1]) +
                 detMat[0][1] * (detMat[1][2] * detMat[2][0] - detMat[1][0] * detMat[2][2]) +
                 detMat[0][2] * (detMat[1][0] * detMat[2][1] - detMat[1][1] * detMat[2][0]);
-        *out1 = tAxis / denom;
+        *outAxisS = tAxis / denom;
         return 1;
     }
     return 0;
