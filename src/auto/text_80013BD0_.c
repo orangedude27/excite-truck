@@ -1081,7 +1081,7 @@ extern f64 lbl_80560390;
 #pragma dont_inline on
 #pragma use_lmw_stmw off
 /* Draws per-participant progress bars in the results/progress UI. */
-/* Draw per-car progress bars in the race HUD: for each car record compute its normalized progress (delta per frame scaled by frame count) and place a bar via placeCarProgressMarker. */ void drawCarProgressBars(void *arg0) {
+/* Draw per-car progress bars in the race HUD: for each car record compute its normalized progress (delta per frame scaled by frame count) and place a bar via placeCarProgressMarker. */ void drawCarProgressBars(void *hud) {
     f32 selected;
     f32 delta;
     f32 total;
@@ -1121,7 +1121,7 @@ extern f64 lbl_80560390;
         } else {
             resultIndex = -1;
         }
-        placeCarProgressMarker(arg0, (u32)resultIndex, progress, lbl_805603C4,
+        placeCarProgressMarker(hud, (u32)resultIndex, progress, lbl_805603C4,
                     selected, lbl_805603C8, lbl_805603B4);
         index++;
     }
