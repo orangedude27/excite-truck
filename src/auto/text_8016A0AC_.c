@@ -476,8 +476,8 @@ s32 countGroupEntriesPassed(const char *groupName, s32 objectIndex) {
 extern "C" void buildModelEntryPool(void* unused) {
     s32 removedSlot;
     void* scoreModeObj;
-    Entry28* entry;
-    volatile Ctr804302F0* pool;
+    ModelEntry* entry;
+    volatile ModelEntryArray* pool;
     u8* d;
     u8* s;
     s32 poolCount;
