@@ -2369,6 +2369,49 @@
     }
    }
   },
+  "ebi-record-entry-widgets-setup-per-frame-update-and-unlock-m": {
+   "title": "EBI record entry widgets: setup, per-frame update and unlock messages",
+   "topic": "mechanics",
+   "by": "api-qwen4-p1-high-2",
+   "file": "docs/ebi-record-entry-widgets-setup-per-frame-update-and-unlock-m.md",
+   "updated_at": 1798830736.513228,
+   "open_to_agents": true,
+   "sha256": "7deedcc201f41e2103d0576d4f6cd8d1e9c7f92e4bacb51f7db6002f96609e13",
+   "cites": {
+    "activateTrailByName": {
+     "code": "",
+     "matched": true
+    },
+    "addAnimToWaitFor": {
+     "code": "",
+     "matched": true
+    },
+    "runDescriptorUiFlow": {
+     "code": "",
+     "matched": true
+    },
+    "setupEbiEntry": {
+     "code": "",
+     "matched": false
+    },
+    "showCareerRecordPopup": {
+     "code": "",
+     "matched": false
+    },
+    "showTitleMessagePopup": {
+     "code": "",
+     "matched": false
+    },
+    "showUnlockMessagePopup": {
+     "code": "",
+     "matched": false
+    },
+    "updateEbiEntry": {
+     "code": "",
+     "matched": false
+    }
+   }
+  },
   "eve-event-and-contest-value-file-loading": {
    "title": "Eve (event) and contest value-file loading",
    "topic": "formats",

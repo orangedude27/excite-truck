@@ -33,6 +33,7 @@ Written in decompdecomp from the decompiled code. Written pages can be edited he
 - [Driver and vehicle tables: the driver/vehicle subsystem in main/auto/text\_80016354\_](driver-and-vehicle-tables-the-driver-vehicle-subsystem-in-ma.md)
 - [DVD drive error handling: the \_\_ErrorInfo ring, DI status dispatch and the retry/motor/cover paths](dvd-drive-error-handling-the-errorinfo-ring-di-status-dispat.md)
 - [DVD drive monitor and power-button shutdown](dvd-drive-monitor-and-power-button-shutdown.md)
+- [EBI record entry widgets: setup, per-frame update and unlock messages](ebi-record-entry-widgets-setup-per-frame-update-and-unlock-m.md)
 - [FIPDM device I/O: flags, sector conversion and disk callbacks](fipdm-device-i-o-flags-sector-conversion-and-disk-callbacks.md)
 - [Game USB device library (IUSB)](game-usb-device-library-iusb.md)
 - [Game-menu boot: AppMain and the init/shutdown sequence](game-menu-boot-appmain-and-the-init-shutdown-sequence.md)
