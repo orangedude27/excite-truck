@@ -399,6 +399,14 @@ s32 carsCollisionTouch(s32 indexA, s32 indexB) {
 }
 
 extern void *getLeagueData(int);
+/* Proximity prediction tuning, all f32 constants in .sdata2.  Two cars count as
+ * touching when they are closer than sProxTouchScale (2) league radii, and a
+ * predicted meeting is only kept while it happens before sProxMaxTime (8)
+ * seconds; a pair whose closing speed is below sProxVelocityFloor (-8/9) is
+ * treated as not closing in, and sProxLimitScale (5) league radii is the
+ * distance at which a pair already counts as overlapping at t = 0.
+ * sProxDefaultTime (123) is the "they will never meet" sentinel,
+ * sProxHalfScale is 0.5 and sProxOne is 1.0. */
 extern float sProxHalfScale, sProxOne, sProxTouchScale, sProxDefaultTime, sProxLimitScale, sProxVelocityFloor, sProxMaxTime;
 #pragma push
 #pragma processor 750
@@ -406,7 +414,21 @@ extern float sProxHalfScale, sProxOne, sProxTouchScale, sProxDefaultTime, sProxL
 /* Proximity prediction pass over the AI league's proxer table: for every unordered pair of cars,
  * refresh the pair's dSpeed/dVelocity/dx/dz from the two car rows, detect a near touch (within the
  * touch radius and with touching collision shapes), and predict the earliest time the pair would
- * meet, storing it in the pair's time field and flagging which car (hitA/hitB) would be hit. */
+ * meet, storing it in the pair's time field and flagging which car (hitA/hitB) would be hit.
+ *
+ * Only pairs in which both cars carry a common state bit (both racing, both under AI control, ...)
+ * are predicted at all; every other pair is marked as neither hit.  The prediction assumes the
+ * pair keeps its current velocity difference:
+ *  - both cars moving the same way and closing in: the faster car runs into the other, so the
+ *    time until the gap shrinks to one league radius is stored with hitA = 1 (or hitB = 1 when
+ *    the gap is opening and the other car catches up instead);
+ *  - moving in opposite directions (dz and dVelocity of opposite sign): they meet at the point
+ *    where their paths cross, so the time is |dz / dVelocity| and both are flagged;
+ *  - otherwise nobody is hit.
+ * A pair that already overlaps is hit immediately, and a meeting predicted beyond maxTime falls
+ * back to maxTime when the pair is within the limit distance, else to "no hit".
+ * The extra getLeagueData(-1) call and the __repair_* locals are there for the match: the
+ * original reloads the league pointer and reuses those temporaries. */
 void updateProxPairPredictions(Proxer *proxer) {
     register float maxTime, velocityFloor, zero, limitScale, defaultTime, touchThreshold, halfScale, leagueRadius, hitLimit;
     register float distance, velocity, sign;
