@@ -1,10 +1,20 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-typedef struct Item8020D2D4Head {
-    int a;
+typedef struct Vec2_8020D2D4 {
     float b;
     float c;
+} Vec2_8020D2D4;
+
+typedef struct Item8020D2D4Head {
+    int a;
+    union {
+        Vec2_8020D2D4 pos;
+        struct {
+            float b;
+            float c;
+        };
+    };
     int d;
 } Item8020D2D4Head;
 
