@@ -3554,6 +3554,7 @@ extern "C" void drawCareerIconRing(void *widget) {
 #pragma cplusplus off
 extern char lbl_8055C86C;
 static inline void fn_802857A8_post(void *entry, const char *name) {
+    /* Formats a message naming `name` and this entry's 1-based slot in the entry list, then posts it. */
     char text[0x64];
     boundedSprintf(text, 0x64, &lbl_8055C86C, name,
                 fn_80283814_find((void **)ebiEntryList[0], entry, ebiEntryList[1]) + 1);
