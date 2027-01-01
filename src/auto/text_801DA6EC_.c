@@ -380,7 +380,7 @@ void *pathmanDestroy(void *instance, int freeFlag) {
 extern float sPathTimeStep, sPathBoundsScale;
 extern unsigned char sPathmanUninitWarned;
 extern char sSscanfFormatOneString;
-extern char lbl_80339318[];
+extern char sPathmanUninitMessage[];
 extern void advancePathCursor(int, float);
 extern int samplePathNodeTransform(int, void *, float *, float *);
 extern void setNodeTransformAndVectors(int, void *, float *, float *);
@@ -424,7 +424,7 @@ extern int isAtPathStart(int);
             setNodeTransformAndVectors(*(int *)(slot + 0x20), transform, &first.x, &second.x);
         } else if (sPathmanUninitWarned == 0) {
             sPathmanUninitWarned = 1;
-            ((void (*)(char *, ...))Abend_Log)(&sSscanfFormatOneString, lbl_80339318);
+            ((void (*)(char *, ...))Abend_Log)(&sSscanfFormatOneString, sPathmanUninitMessage);
         }
         if (*(float *)(slot + 0x1C) >= limit) {
             if (hasReachedPathEnd(*(int *)(slot + 0x28)) != 0) {
