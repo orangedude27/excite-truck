@@ -892,7 +892,7 @@ s32 buildCoursePathGraph(void) {
                         Abend_Log(&lbl_803305D8);
                     }
                     if (bEnt->flag == 0) {
-                        volatile Ctr804302F0 *vb = bMgr;
+                        volatile ModelEntryArray *vb = bMgr;
                         s32 idx = vb->count - 1;
                         if (idx >= 0) {
                             s32 cnt = vb->count;
