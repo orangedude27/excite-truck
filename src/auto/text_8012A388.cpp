@@ -1488,9 +1488,9 @@ extern "C" u8 sTocExtSuffixA;
 #pragma scheduling on
 /* Dev-time TOC reload: for each wildcard in gResSetFilePatterns (*.res/*.trk/*.car) find the files on disk, rebuild the "<name>.toc" path, and refresh the set's loaded 'ETOC' resource from that external TOC file (validating version/size and re-reading the entry array when the entry counts match). */
 extern "C" void reloadResourceTocs(void) {
-    s32 patterns[3], tocFileHeader[5], tocHandle, tocSize;
+    s32 wildcards[3], tocFileHeader[5], tocHandle, tocSize;
     s32 searchHandle;
-    s32 *patternTable;
+    s32 *wildcardSrc;
     u32 i;
     char filename[128], name[128];
     char *suffixSrc;
@@ -1507,9 +1507,9 @@ extern "C" void reloadResourceTocs(void) {
     u8 *toc;
     s32 *pattern;
     if (gTocLibObject == 0) return;
-    patternTable = gResSetFilePatterns;
-    patterns[0] = *patternTable++; patterns[1] = *patternTable++; patterns[2] = *patternTable;
-    pattern = patterns; i = 0;
+    wildcardSrc = gResSetFilePatterns;
+    wildcards[0] = *wildcardSrc++; wildcards[1] = *wildcardSrc++; wildcards[2] = *wildcardSrc;
+    pattern = wildcards; i = 0;
     do {
         searchHandle = FileFindFirst(*pattern, filename, 0x80);
         if ((u32)(searchHandle + 0x10000) != 0xFFFF) {
