@@ -52,6 +52,11 @@
 //   pages_to_check, search_notes all empty). No source changes to any function
 //   body. Same required user actions: clear lease token 3653fdbd440e086b45a4989c
 //   and fix the target_function argument-stripping bug.
+// - Session J: blockage re-verified (get_candidate/get_function/get_assembly/
+//   release_function all still strip target_function; claim_readable refused on
+//   the stuck lease; facts_to_write and pages_to_check both empty). No source
+//   changes to any function body. Same required user actions: clear lease token
+//   3653fdbd440e086b45a4989c and fix the argument-stripping bug.
 
 extern void constructCarBase(void);
 extern void *constructSplinePoint(void *);
