@@ -23,7 +23,7 @@ extern unsigned short gGroundTileIndex[];
 extern float terrainWeights[];
 extern double lbl_80562B78;
 extern int sampleFlatHeightmap();
-extern float fn_801DB398(float grid[4][4], float, float);
+extern float interpolateGridHeight(float grid[4][4], float, float);
 extern void *memset(void *, int, unsigned int);
 extern char sGroundGridLogMsg[];
 extern char sGroundOutOfRangeMsg[];
@@ -176,7 +176,7 @@ extern float lbl_80562B68;
 extern float lbl_80562B6C;
 #pragma processor 750
 #pragma scheduling 603
-float fn_801DB398(float grid[4][4], float t, float u) {
+float interpolateGridHeight(float grid[4][4], float t, float u) {
     float t3;
     float values[4];
     float *src = (float *)grid;
@@ -313,7 +313,7 @@ int interpolateGroundCells(int arg0, int arg1, float *arg2, int *arg3, void *arg
     if (arg5 != 0) {
         *arg2 = fn_801DB514(grid, arg5, farg0, farg1);
     } else {
-        *arg2 = fn_801DB398(grid, farg0, farg1);
+        *arg2 = interpolateGridHeight(grid, farg0, farg1);
     }
     return 1;
 }
