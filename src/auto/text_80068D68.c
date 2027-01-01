@@ -11990,14 +11990,14 @@ extern tBTM_APPL_INFO lbl_802EEA20;
 extern void bta_dm_compress_cback(s32, u8, u8, s32);
 extern void registerL2capCompressCallback(void);
 /* Initializes BTA device manager state, sets device/security parameters and registers DM callbacks. */
-void bta_dm_enable(void *arg0) {
+void bta_dm_enable(void *p_data) {
     u8 dev_class[3];
 
     memset(sBtaDmSearch, 0, 0x7C);
     memset(btaDmBondedDevList, 0, 0x2E);
     memcpy(dev_class, lbl_802EE8F0, 3);
     BTM_SetDeviceClass(dev_class);
-    *(u32 *)(btaDmControlBlock + 0x50) = *(u32 *)((u8 *)arg0 + 8);
+    *(u32 *)(btaDmControlBlock + 0x50) = *(u32 *)((u8 *)p_data + 8);
     BTM_SecRegister((tBTM_APPL_INFO *)&lbl_802EEA20);
     ((void (*)(u16))btmSetDefaultLinkSuperTout)(*(u16 *)(lbl_802EE8F0 + 8));
     BTM_WritePageTimeout(*(u16 *)(lbl_802EE8F0 + 6));
