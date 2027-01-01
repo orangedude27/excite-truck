@@ -163,19 +163,17 @@ void *registerValueFileStaticObject(void)
 {
   if (lbl_8055E060 == 0)
   {
-    void *tmp = (void *) lbl_8032B64C;
-    ((void * volatile *) lbl_8042F53C)[0] = tmp;
-    tmp = (void *) lbl_8032B574;
-    ((void * volatile *) lbl_8042F53C)[5] = 0; ((void * volatile *) lbl_8042F53C)[0] = tmp;
-    tmp = (void *) (&lbl_80559B0C);
-    ((void * volatile *) lbl_8042F53C)[1] = tmp;
-    ((void * volatile *) lbl_8042F53C)[2] = &lbl_80559B08;
-    ((void * volatile *) lbl_8042F53C)[3] = 0;
-    ((void * volatile *) lbl_8042F53C)[4] = 0;
-    ((void * volatile *) lbl_8042F53C)[5] = 0;
-    ((void * volatile *) lbl_8042F53C)[6] = 0;
-    tmp = (void *) freeRing3CppObjectOnDelete;
-    __register_global_object(lbl_8042F53C, (void (*)(void *)) ((0, tmp)), lbl_8042F530);
+    void **obj = lbl_8042F53C;
+    ((void * volatile *)obj)[0] = (void *)lbl_8032B64C;
+    obj[0] = (void *)lbl_8032B574;
+    ((void * volatile *)obj)[5] = 0;
+    obj[1] = &lbl_80559B0C;
+    obj[2] = &lbl_80559B08;
+    obj[3] = 0;
+    obj[4] = 0;
+    obj[5] = 0;
+    obj[6] = 0;
+    __register_global_object(obj, (void (*)(void *))freeRing3CppObjectOnDelete, lbl_8042F530);
     lbl_8055E060 = 1;
   }
   return lbl_8042F53C;
@@ -709,11 +707,11 @@ extern "C" Vec2 parseVec2Value(void *node, s32 index) {
 #pragma cplusplus on
 #pragma push
 #pragma opt_lifetimes off
-/** Load a value node's 12-float basis transform into dst: its base64 text
- *  (getBase64Text(key)) decodes 48 big-endian bytes when valid, byte-swapped in
- *  4-byte groups; otherwise dst is filled from the node's named vectors
+/** Load a value node's 12-float basis transform into transform: its base64 text
+ *  (getBase64Text(propName)) decodes 48 big-endian bytes when valid, byte-swapped in
+ *  4-byte groups; otherwise transform is filled from the node's named vectors
  *  basis_x/basis_y/basis_z/origin (getVector) in that order. */
-extern "C" void parseBasisTransformFromNode(void *dst, void *node, const char *key)
+extern "C" void parseBasisTransformFromNode(void *transform, void *valueNode, const char *propName)
 {
   typedef struct
   {
@@ -730,56 +728,56 @@ extern "C" void parseBasisTransformFromNode(void *dst, void *node, const char *k
   const char *base64Text;
   float *out;
 
-  base64Text = ((ValueNode *)node)->getBase64Text(key);
-  if (decodeBase64(dst, 0x30, base64Text) != 0)
+  base64Text = ((ValueNode *)valueNode)->getBase64Text(propName);
+  if (decodeBase64(transform, 0x30, base64Text) != 0)
   {
           /* Two 24-byte groups (two 3x3 matrices of floats): byte-swap every
          4-byte group from big-endian file order to host order. */
-      u8 swap;
-      u8 *bytes = (u8 *) dst;
-      int block;
-      for (block = 0; block < 2; block++, bytes += 0x18)
-      {
-        swap = bytes[0]; bytes[0] = bytes[3]; bytes[3] = swap;
-        swap = bytes[1]; bytes[1] = bytes[2]; bytes[2] = swap;
-        swap = bytes[4]; bytes[4] = bytes[7]; bytes[7] = swap;
-        swap = bytes[5]; bytes[5] = bytes[6]; bytes[6] = swap;
-        swap = bytes[8]; bytes[8] = bytes[0xB]; bytes[0xB] = swap;
-        swap = bytes[9]; bytes[9] = bytes[0xA]; bytes[0xA] = swap;
-        swap = bytes[0xC]; bytes[0xC] = bytes[0xF]; bytes[0xF] = swap;
-        swap = bytes[0xD]; bytes[0xD] = bytes[0xE]; bytes[0xE] = swap;
-        swap = bytes[0x10]; bytes[0x10] = bytes[0x13]; bytes[0x13] = swap;
-        swap = bytes[0x11]; bytes[0x11] = bytes[0x12]; bytes[0x12] = swap;
-        swap = bytes[0x14]; bytes[0x14] = bytes[0x17]; bytes[0x17] = swap;
-        swap = bytes[0x15]; bytes[0x15] = bytes[0x16]; bytes[0x16] = swap;
-      }
-    return;
-  }
-  out = (float *) dst;
-  {
-  const Vec3 &basisX = ((ValueNode *)node)->getVector(strBasisX);
-  out[0] = basisX.x;
-  out[1] = basisX.y;
-  out[2] = basisX.z;
-  }
-  {
-  const Vec3 &basisY = ((ValueNode *)node)->getVector(strBasisY);
-  out[3] = basisY.x;
-  out[4] = basisY.y;
-  out[5] = basisY.z;
-  }
-  {
-  const Vec3 &basisZ = ((ValueNode *)node)->getVector(strBasisZ);
-  out[6] = basisZ.x;
-  out[7] = basisZ.y;
-  out[8] = basisZ.z;
-  }
-  {
-  const Vec3 &origin = ((ValueNode *)node)->getVector(strOrigin);
-  out[9] = origin.x;
-  out[10] = origin.y;
-  out[11] = origin.z;
-  }
+        u8 swap;
+        u8 *bytes = (u8 *) transform;
+        int block;
+        for (block = 0; block < 2; block++, bytes += 0x18)
+        {
+          swap = bytes[0]; bytes[0] = bytes[3]; bytes[3] = swap;
+          swap = bytes[1]; bytes[1] = bytes[2]; bytes[2] = swap;
+          swap = bytes[4]; bytes[4] = bytes[7]; bytes[7] = swap;
+          swap = bytes[5]; bytes[5] = bytes[6]; bytes[6] = swap;
+          swap = bytes[8]; bytes[8] = bytes[0xB]; bytes[0xB] = swap;
+          swap = bytes[9]; bytes[9] = bytes[0xA]; bytes[0xA] = swap;
+          swap = bytes[0xC]; bytes[0xC] = bytes[0xF]; bytes[0xF] = swap;
+          swap = bytes[0xD]; bytes[0xD] = bytes[0xE]; bytes[0xE] = swap;
+          swap = bytes[0x10]; bytes[0x10] = bytes[0x13]; bytes[0x13] = swap;
+          swap = bytes[0x11]; bytes[0x11] = bytes[0x12]; bytes[0x12] = swap;
+          swap = bytes[0x14]; bytes[0x14] = bytes[0x17]; bytes[0x17] = swap;
+          swap = bytes[0x15]; bytes[0x15] = bytes[0x16]; bytes[0x16] = swap;
+        }
+      return;
+    }
+    out = (float *) transform;
+    {
+    const Vec3 &basisX = ((ValueNode *)valueNode)->getVector(strBasisX);
+    out[0] = basisX.x;
+    out[1] = basisX.y;
+    out[2] = basisX.z;
+    }
+    {
+    const Vec3 &basisY = ((ValueNode *)valueNode)->getVector(strBasisY);
+    out[3] = basisY.x;
+    out[4] = basisY.y;
+    out[5] = basisY.z;
+    }
+    {
+    const Vec3 &basisZ = ((ValueNode *)valueNode)->getVector(strBasisZ);
+    out[6] = basisZ.x;
+    out[7] = basisZ.y;
+    out[8] = basisZ.z;
+    }
+    {
+    const Vec3 &origin = ((ValueNode *)valueNode)->getVector(strOrigin);
+    out[9] = origin.x;
+    out[10] = origin.y;
+    out[11] = origin.z;
+    }
 }
 #pragma pop
 extern "C" float getFloatProperty(void *node, s32 index) {
