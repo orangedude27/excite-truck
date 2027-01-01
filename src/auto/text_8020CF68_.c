@@ -15,6 +15,14 @@ typedef struct Item8020D2D4 {
     unsigned int color;
 } Item8020D2D4;
 
+typedef struct ItemText8020D2D4 {
+    Item8020D2D4Head h;
+    float e;
+    int f;
+    unsigned int color;
+    int g;
+} ItemText8020D2D4;
+
 typedef struct Names8020D2D4 {
     char *s[3];
 } Names8020D2D4;
@@ -23,7 +31,7 @@ typedef struct Names8020D2D4 {
 class Dummy_8020D2D4 {
 public:
     virtual void m0(const char *);
-    virtual Item8020D2D4 *m1(const char *);
+    virtual ItemText8020D2D4 *m1(const char *);
     virtual void m2(const char *);
     virtual Item8020D2D4 *m3(const char *);
 };
@@ -43,7 +51,7 @@ extern void boundedSprintf(char *, int, const char *, ...);
 extern char *getMenuStateLabel(void);
 extern void computeHighlightPulse(unsigned char *, float *, unsigned int *, int);
 extern void hudDrawWidgetArt(int, Item8020D2D4 *, const char *, int, ...);
-extern void hudSetEntryText(Item8020D2D4 *, const char *, const char *);
+extern void hudSetEntryText(void *, const char *, const char *, ...);
 extern void drawEntryText(void);
 extern void flushQueuedDrawing(void);
 extern void DrawList_resetAlpha(void);
@@ -171,7 +179,8 @@ call_four:
 
 /* Options-menu stepper: advance the menu selection index (wrapped mod 3). */
 void fn_8020D0CC(int arg0) {
-    sVolMenuSelection = (sVolMenuSelection + arg0 + 3) % 3;
+    int tmp = sVolMenuSelection + arg0;
+    sVolMenuSelection = (tmp + 3) % 3;
     if (sVolMenuSelection == 2 && menuHasTrackMusicSongs() == 0) {
         sVolMenuSelection = (arg0 + sVolMenuSelection + 3) % 3;
     }
