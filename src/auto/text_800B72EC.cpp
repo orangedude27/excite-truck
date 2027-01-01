@@ -5791,7 +5791,7 @@ extern "C" void fn_800BC538(u8 *arg0, u8 *arg1, u8 *arg2, s32 arg3, u8 *arg4, s1
  * (fadeOutRamp/fadeInRamp) are multiplied into the pair instead and both slots are
  * written.  The mixer loops call this for every slot pair of a row block.
  *
-    * Every "scaled value" below is a 12.20 fixed-point multiply: fxmul(a, b)
+ * Every "scaled value" below is a 12.20 fixed-point multiply: fxmul(a, b)
  * is the 64-bit (a * b) >> 20 helper, so a factor of 0x100000 means 1.0.
  *
  * The four ramps are duplicated here as function-local constants, in the same order as
