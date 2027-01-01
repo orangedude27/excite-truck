@@ -964,7 +964,7 @@ void fn_802B6AC0(void) {
     char c2;
 
     val = KERNEL_GetTimeMs();
-    seconds = (float)val / 1000.0f;
+    seconds = (float)val / gMsPerSecond;
     below = seconds - *(float *)((u8 *)&gDebugTextureRefreshTimer + 4) < gDebugTextureRefreshTimer;
     if (below)
         return;
@@ -977,11 +977,14 @@ void fn_802B6AC0(void) {
     ((s32 (*)(char *, s32, const char *, ...))boundedSprintf)(scratch.imageBuffer, 0x40, lbl_8055CE88, folder);
     result = FileFindFirst(scratch.imageBuffer, scratch.path, 0x20);
     if ((u32)result + 0x10000U != 0xFFFFU) {
-        const char *suffix = lbl_8055CE98;
+        register const char *suffix = lbl_8055CE98;
         do {
-            index = ((s32 *)&gBrushList)[1];
-            entry = (struct Entry *)(*(u32 *)&gBrushList + index * 0x128);
-            ((s32 *)&gBrushList)[1] = index + 1;
+            {
+                s8 *__run_lbl_804BE7D8 = (s8 *) &gBrushList;
+                index = ((s32 *)__run_lbl_804BE7D8)[1];
+                entry = (struct Entry *)(*(u32 *)__run_lbl_804BE7D8 + index * 0x128);
+                ((s32 *)__run_lbl_804BE7D8)[1] = index + 1;
+            }
             {
                 s32 remaining = 0x20;
                 char *dst = entry->name;
@@ -1424,7 +1427,7 @@ __declspec(section ".sdata") extern float gTerrainRebuildTimer[];
  * with drawTerrainMarkerCallback. */
 void updateTerrainBrush(void) {
     f32 cursorPos[3];
-    s32 previous = gBrushActivePrevFrame;
+    s32 applyHeldPrevFrame = gBrushActivePrevFrame;
 
     gBrushActivePrevFrame = 0;
     if (((DebugViewerInputState *)&gDebugInputState)->str2[0] != 0)
@@ -1438,7 +1441,7 @@ void updateTerrainBrush(void) {
                     ((DebugViewerInputState *)&gDebugInputState)->unk0[2]) == 0)
         return;
 
-    if ((((DebugViewerInputState *)&gDebugInputState)->unk0[3] & 1) && (gDebugInputState[0] == 0 || previous != 0)) {
+    if ((((DebugViewerInputState *)&gDebugInputState)->unk0[3] & 1) && (gDebugInputState[0] == 0 || applyHeldPrevFrame != 0)) {
         gBrushActivePrevFrame = 1;
         if (((s32 (*)(void *))terrainRebuildTimerExpired)(cursorPos) == 0)
             return;
