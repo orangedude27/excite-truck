@@ -1934,72 +1934,69 @@ void setupSplitScreenLayouts(s32 numPlayers)
     sSplitLayoutReady = 1;
 }
 
-/* Returns the stored top Y of the first column of HUD layout region regionId from gLayoutRegionTops. */ f32 getLayoutRegionTop(s32 regionId) {
-    /* First stored top of layout region regionId (the [region][0] column of gLayoutRegionTops). */
+/* Returns the stored top Y of the first column of HUD layout region regionId from gLayoutRegionTops. */
+f32 getLayoutRegionTop(s32 regionId) {
     return gLayoutRegionTops[regionId][0];
 }
 
-/* Left edge of layout region regionId (the [region][1] column of gLayoutRegionTops). */ f32 getLayoutRegionLeft(s32 regionId) {
-    /* Left edge of layout region regionId (the [region][1] column of gLayoutRegionTops). */
+/* Left edge of layout region regionId (the [region][1] column of gLayoutRegionTops). */
+f32 getLayoutRegionLeft(s32 regionId) {
     return gLayoutRegionTops[regionId][1];
 }
 
-/* Width of layout region regionId (the [region][2] column of gLayoutRegionTops). */ f32 getLayoutRegionWidth(s32 regionId) {
-    /* Width of layout region regionId (the [region][2] column of gLayoutRegionTops). */
+/* Width of layout region regionId (the [region][2] column of gLayoutRegionTops). */
+f32 getLayoutRegionWidth(s32 regionId) {
     return gLayoutRegionTops[regionId][2];
 }
 
-/* Base X anchor of layout region regionId: gLayoutRegionTops[regionId][4]. */ f32 getLayoutRegionBaseX(s32 regionId) {
-    /* Base X position of layout region regionId (the [region][4] column of
-     * gLayoutRegionTops), used as the anchor for region-local text. */
+/* Base X anchor of layout region regionId: gLayoutRegionTops[regionId][4]. */
+f32 getLayoutRegionBaseX(s32 regionId) {
     return gLayoutRegionTops[regionId][4];
 }
 
-/* Second stored top of layout region regionId (the [region][5] column of gLayoutRegionTops), used to blend split-screen layout vertically. */ f32 getLayoutRegionSplitTop(s32 regionId) {
-    /* Second stored top of layout region regionId (the [region][5] column of gLayoutRegionTops), used to blend split-screen layout vertically. */
+/* Second stored top of layout region regionId (the [region][5] column of gLayoutRegionTops), used to blend split-screen layout vertically. */
+f32 getLayoutRegionSplitTop(s32 regionId) {
     return gLayoutRegionTops[regionId][5];
 }
 
-/* Left edge of the whole-screen layout box gScreenLayoutBox ({top, left, right, bottom}). */ f32 getScreenLayoutLeft(void) {
-    /* Left edge of the whole-screen layout box gScreenLayoutBox, stored as {top, left, right, bottom}. */
+/* Left edge of the whole-screen layout box gScreenLayoutBox ({top, left, right, bottom}). */
+f32 getScreenLayoutLeft(void) {
     return gScreenLayoutBox[1];
 }
 
-/* Return the right edge of the whole-screen layout box gScreenLayoutBox (top, left, right, bottom). */ f32 getScreenLayoutBoxRight(void) {
-    /* Right edge of the whole-screen layout box gScreenLayoutBox, stored as {top, left, right, bottom}. */
+/* Return the right edge of the whole-screen layout box gScreenLayoutBox (top, left, right, bottom). */
+f32 getScreenLayoutBoxRight(void) {
     return gScreenLayoutBox[2];
 }
 
-/* Returns the top edge of the full-screen layout box gScreenLayoutBox, stored {top, left, right, bottom}. */ f32 getScreenLayoutTop(void) {
-    /* Top edge of the whole-screen layout box gScreenLayoutBox, stored as {top, left, right, bottom}. */
+/* Returns the top edge of the full-screen layout box gScreenLayoutBox, stored {top, left, right, bottom}. */
+f32 getScreenLayoutTop(void) {
     return gScreenLayoutBox[0];
 }
 
-/* Bottom edge of the whole-screen layout box gScreenLayoutBox, stored as {top, left, right, bottom}. */
-/* Bottom edge of the whole-screen layout box gScreenLayoutBox ({top, left, right, bottom}). */ f32 getScreenLayoutBottom(void) {
+/* Bottom edge of the whole-screen layout box gScreenLayoutBox ({top, left, right, bottom}). */
+f32 getScreenLayoutBottom(void) {
     return gScreenLayoutBox[3];
 }
 
-/* Horizontal centre of the HUD layout box: (gScreenLayoutBox left + right) * 0.5. */ f32 getHudScreenCenterX(void) {
+/* Horizontal centre of the HUD layout box: (gScreenLayoutBox left + right) * 0.5. */
+f32 getHudScreenCenterX(void) {
     f32 centerX;
-    /* Horizontal centre of the whole-screen layout box gScreenLayoutBox, stored as
-     * {top, left, right, bottom}: (left + right) * 0.5 (gFloatHalf). */
     centerX = gScreenLayoutBox[1] + gScreenLayoutBox[2];
     return centerX * gFloatHalf;
 }
 
-/* Vertical centre of the whole-screen layout box gScreenLayoutBox, stored as
- * {top, left, right, bottom}: (top + bottom) * 0.5 (gFloatHalf). */
-/* Vertical centre of the whole-screen layout box gScreenLayoutBox ({top,left,right,bottom}): (top + bottom) * 0.5. */ f32 getScreenLayoutVerticalCentre(void) {
+/* Vertical centre of the whole-screen layout box gScreenLayoutBox ({top,left,right,bottom}): (top + bottom) * 0.5. */
+f32 getScreenLayoutVerticalCentre(void) {
     f32 verticalCenter;
     verticalCenter = gScreenLayoutBox[0] + gScreenLayoutBox[3];
     return verticalCenter * gFloatHalf;
 }
 
-/* Horizontal anchor for layout region regionId: the [2] float of its 5-float record in regionAnchorRecords. */ f32 getRegionAnchorX(s32 regionId) {
-    /* Horizontal anchor for layout region regionId: the [2] column of its
-     * 5-float record in regionAnchorRecords, used as a target when easing a box's
-     * centre toward the region. */
+/* Horizontal anchor for layout region regionId: the [2] column of its
+   5-float record in regionAnchorRecords, used as a target when easing a box's
+   centre toward the region. */
+f32 getRegionAnchorX(s32 regionId) {
     return regionAnchorRecords[regionId * 5 + 2];
 }
 
