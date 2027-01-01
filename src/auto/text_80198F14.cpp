@@ -5974,10 +5974,11 @@ extern int resolveShapeContact(void *, int, void *, void *, int, int, float, flo
     }
 extern f32 sShapeBeamWidth;
 extern "C" void drawSolidBeam(void*, void*, s32, f32);
-  /* Draw the POLY shape's debug beams: for each 16-byte vertex entry (entries at +0x3C,
-   * count at +0xBC), scale x/y/z by the entry's 4th float, transform by the matrix at +0xC,
-   * and draw a red (gShapeBeamColor) beam of width sShapeBeamWidth from the matrix
-   * translation (the shape's world origin) to the transformed point. */
+      /* Draw the POLY shape's debug beams: for each 16-byte vertex entry (entries at +0x3C,
+     * count at +0xBC), scale x/y/z by the entry's 4th float, transform by the matrix at +0xC,
+     * and draw a red (gShapeBeamColor) beam of width sShapeBeamWidth from the matrix
+     * translation (the shape's world origin) to the transformed point.
+     * `drawContext` is unused by the original code (the beams are drawn through globals). */
   extern "C" void debugDrawPolyBeams(void *polyShape, void *drawContext)
   {
     struct VecWords { u32 w[3]; };
