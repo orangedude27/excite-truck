@@ -34,7 +34,7 @@
 //     persist, so they are live, not stale - most likely pooled by the unmatched
 //     attempts, not by initCameraFields. Resolve when those functions match.
 // - Docs queues (facts_to_write, pages_to_check) and the mod queue verified EMPTY.
- // - Sessions F-W (compressed): the same blockage re-verified every session —
+  // - Sessions F-W (compressed): the same blockage re-verified every session —
  //   the argument-stripping bug hits release_function/get_candidate/get_function/
  //   get_assembly/polish_function/make_readable ("missing target_function"), and
  //   claim_readable refuses on the stuck ticksToSeconds lease. The lease has been
