@@ -303,238 +303,184 @@ extern "C" f64 __fabs(f64);
 #pragma paired_single off
 #pragma processor 750
 #pragma use_lmw_stmw off
+#pragma dont_inline off
+#pragma opt_unroll_count 2
 extern "C" int fn_80198F64(void *arg0, int arg1, void *arg2, float *arg3, void *arg4, float *arg5, float farg0)
 {
-  f32 *pt = (f32 *) arg0;
-  u8 *obj = (u8 *) arg1;
-  f32 *outPos = (f32 *) arg2;
-  f32 *outDepth = arg3;
-  f32 *outDir = (f32 *) arg4;
-  f32 *inVec = (f32 *) arg5;
-  f32 radius = farg0;
-  f32 *m = *((f32 **) (obj + 0xC));
-  f32 sp5C[3];
-  f32 sp50[3];
-  f32 sp48[3];
-  f32 sp44[3];
-  f32 sp38[3];
-  f32 sp2C[3];
-  s32 sp20[3];
-  f32 sp14[3];
-  f32 sp8[3];
-  f32 sp68[8][4];
-  f32 y = pt[1] - m[10];
-  f32 x = pt[0] - m[9];
-  f32 z = pt[2] - m[11];
-  f32 nx = (z * m[2]) + ((x * m[0]) + (y * m[1]));
-  f32 nz = (z * m[8]) + ((x * m[6]) + (y * m[7]));
-  f32 ny = (z * m[5]) + ((x * m[3]) + (y * m[4]));
-  f32 temp;
-  f32 temp2;
-  sp5C[0] = x;
-  sp5C[1] = y;
-  sp5C[2] = z;
-  sp5C[0] = nx;
-  sp5C[1] = ny;
-  sp5C[2] = nz;
-  temp = *((f32 *) (obj + 0x30));
-  sp44[0] = temp;
-  temp2 = *((f32 *) (obj + 0x24));
-  sp50[0] = temp2;
-  sp50[1] = *((f32 *) (obj + 0x28));
-  sp50[2] = *((f32 *) (obj + 0x2C));
-  sp48[0] = *((f32 *) (obj + 0x34));
-  sp48[1] = *((f32 *) (obj + 0x38));
-  if (nx > (sp44[0] + radius))
-  {
-    return 0;
-  }
-  if (ny > (sp48[0] + radius))
-  {
-    return 0;
-  }
-  if (nz > (sp48[1] + radius))
-  {
-    return 0;
-  }
-  if (nx < (sp50[0] - radius))
-  {
-    return 0;
-  }
-  if (ny < (sp50[1] - radius))
-  {
-    return 0;
-  }
-  if (nz < (sp50[2] - radius))
-  {
-    return 0;
-  }
-  if (((f32 *) sp38) == inVec)
-  {
-    sp38[1] = (inVec[2] * m[5]) + ((inVec[0] * m[3]) + (inVec[1] * m[4]));
-    sp38[0] = (inVec[2] * m[2]) + ((inVec[0] * m[0]) + (inVec[1] * m[1]));
-    sp38[2] = (inVec[2] * m[8]) + ((inVec[0] * m[6]) + (inVec[1] * m[7]));
-  }
-  else
-  {
-    sp38[0] = (inVec[2] * m[2]) + ((inVec[0] * m[0]) + (inVec[1] * m[1]));
-    sp38[1] = (inVec[2] * m[5]) + ((inVec[0] * m[3]) + (inVec[1] * m[4]));
-    sp38[2] = (inVec[2] * m[8]) + ((inVec[0] * m[6]) + (inVec[1] * m[7]));
-  }
-  {
-    f32 var_f31 = s_floatZero;
-    u8 *var_r24 = obj + 0x3C;
-    s32 var_r31 = 0;
-    unsigned char var_r25 = 0;
-    s32 var_r23 = 0;
-    while (var_r23 < (*((s32 *) (obj + 0xBC))))
+    struct ContactPlane {
+        Vec n;
+        f32 d;
+    };
+    struct EdgeCyl {
+        Vec pos;
+        Vec axis;
+        f32 radius;
+    };
+
+    const Vec *pt = (const Vec *)arg0;
+    u8 *obj = (u8 *)arg1;
+    Vec *outPos = (Vec *)arg2;
+    f32 *outDepth = arg3;
+    Vec *outDir = (Vec *)arg4;
+    const Vec *inVec = (const Vec *)arg5;
+    f32 radius = farg0;
+
+    ContactPlane contacts[9];
+    Vec localPt;
+    Vec boxMin;
+    Vec boxMax;
+    Vec localVec;
+
+    const f32 *m = *(const f32 **)(obj + 0xC);
+    localPt.x = pt->x - m[9];
+    localPt.y = pt->y - m[10];
+    localPt.z = pt->z - m[11];
     {
-      f32 temp_f28 = (f32) __fabs((f64) PSVECDotProduct((Vec *) sp38, (Vec *) var_r24));
-      f32 temp_f2 = (PSVECDotProduct((Vec *) sp5C, (Vec *) var_r24) - (*((f32 *) (var_r24 + 0xC)))) + temp_f28;
-      if (temp_f2 >= lbl_805622D4)
-      {
-        f32 *dst = (f32 *) (((u8 *) sp68) + var_r25);
-        dst[0] = *((f32 *) (var_r24 + 0));
-        var_r31 += 1;
-        dst[1] = *((f32 *) (var_r24 + 4));
-        var_r25 += 0x10;
-        var_f31 += temp_f2 * temp_f2;
-        dst[2] = *((f32 *) (var_r24 + 8));
-        dst[3] = temp_f2;
-      }
-      var_r24 += 0x10;
-      var_r23 += 1;
+        f32 m01 = m[1], m11 = m[4], m21 = m[7];
+        f32 m00 = m[0], m10 = m[3], m20 = m[6];
+        f32 m02 = m[2], m12 = m[5], m22 = m[8];
+        f32 x = localPt.x;
+        f32 y = localPt.y;
+        f32 z = localPt.z;
+        localPt.x = z * m02 + (x * m00 + y * m01);
+        localPt.y = z * m12 + (x * m10 + y * m11);
+        localPt.z = z * m22 + (x * m20 + y * m21);
+    }
+
+    CornerV3Copy((CornerV3 *)&boxMin, (const CornerV3 *)(obj + 0x24));
+    CornerV3Copy((CornerV3 *)&boxMax, (const CornerV3 *)(obj + 0x30));
+
+    if (localPt.x > boxMax.x + radius ||
+        localPt.y > boxMax.y + radius ||
+        localPt.z > boxMax.z + radius ||
+        localPt.x < boxMin.x - radius ||
+        localPt.y < boxMin.y - radius ||
+        localPt.z < boxMin.z - radius) {
+        return 0;
+    }
+
+    m = *(const f32 **)(obj + 0xC);
+    if (&localVec == inVec) {
+        f32 m01 = m[1], m11 = m[4], m21 = m[7];
+        f32 m00 = m[0], m10 = m[3], m20 = m[6];
+        f32 m02 = m[2], m12 = m[5], m22 = m[8];
+        f32 x = inVec->x;
+        f32 y = inVec->y;
+        f32 z = inVec->z;
+        localVec.x = z * m02 + (x * m00 + y * m01);
+        localVec.y = z * m12 + (x * m10 + y * m11);
+        localVec.z = z * m22 + (x * m20 + y * m21);
+    } else {
+        localVec.x = inVec->z * m[2] + (inVec->x * m[0] + inVec->y * m[1]);
+        localVec.y = inVec->z * m[5] + (inVec->x * m[3] + inVec->y * m[4]);
+        localVec.z = inVec->z * m[8] + (inVec->x * m[6] + inVec->y * m[7]);
+    }
+
+    f32 sumSq = 0.0f;
+    s32 count = 0;
+
+    {
+        ContactPlane *plane = (ContactPlane *)(obj + 0x3C);
+        for (s32 i = 0; i < *(s32 *)(obj + 0xBC); i++, plane++) {
+            f32 ext = (f32)__fabs((f64)PSVECDotProduct(&localVec, &plane->n));
+            f32 dist = (PSVECDotProduct(&localPt, &plane->n) - plane->d) + ext;
+            if (dist >= 0.001f) {
+                contacts[count].n.x = plane->n.x;
+                contacts[count].n.y = plane->n.y;
+                contacts[count].n.z = plane->n.z;
+                contacts[count].d = dist;
+                count++;
+                sumSq += dist * dist;
+            }
+        }
     }
 
     {
-      u8 *var_r24_2 = obj + 0xC0;
-      s32 var_r25_2 = var_r31 * 0x10;
-      s32 var_r23_2 = 0;
-      while (var_r23_2 < (*((s32 *) (obj + 0xDC))))
-      {
-        f32 t;
-        f32 mag;
-        sp2C[0] = sp5C[0] - (*((f32 *) (var_r24_2 + 0)));
-        sp2C[1] = sp5C[1] - (*((f32 *) (var_r24_2 + 4)));
-        sp2C[2] = sp5C[2] - (*((f32 *) (var_r24_2 + 8)));
-        t = -PSVECDotProduct((Vec *) sp2C, (Vec *) (var_r24_2 + 0xC));
-        sp2C[0] += (*((f32 *) (var_r24_2 + 0xC))) * t;
-        sp2C[1] += (*((f32 *) (var_r24_2 + 0x10))) * t;
-        sp2C[2] += (*((f32 *) (var_r24_2 + 0x14))) * t;
-        mag = PSVECMag((Vec *) sp2C);
-        {
-          f32 sep = (*((f32 *) (var_r24_2 + 0x18))) - mag;
-          if ((mag > lbl_805622D8) && (sep > lbl_805622D4))
-          {
-            f32 inv = sNegOne / mag;
-            f32 *dst = (f32 *) (((u8 *) sp68) + var_r25_2);
-            var_r31 += 1;
-            dst[0] = sp2C[0] * inv;
-            var_r25_2 += 0x10;
-            dst[1] = sp2C[1] * inv;
-            var_f31 += sep * sep;
-            dst[2] = sp2C[2] * inv;
-            dst[3] = sep;
-          }
+        Vec sp2C;
+        EdgeCyl *cyl = (EdgeCyl *)(obj + 0xC0);
+        for (s32 i = 0; i < *(s32 *)(obj + 0xDC); i++, cyl++) {
+            sp2C.x = localPt.x - cyl->pos.x;
+            sp2C.y = localPt.y - cyl->pos.y;
+            sp2C.z = localPt.z - cyl->pos.z;
+            f32 t = -PSVECDotProduct(&sp2C, &cyl->axis);
+            sp2C.x += cyl->axis.x * t;
+            sp2C.y += cyl->axis.y * t;
+            sp2C.z += cyl->axis.z * t;
+            f32 mag = PSVECMag(&sp2C);
+            f32 sep = cyl->radius - mag;
+            if (mag > 0.01f && sep > 0.001f) {
+                f32 inv = -1.0f / mag;
+                contacts[count].n.x = sp2C.x * inv;
+                contacts[count].n.y = sp2C.y * inv;
+                contacts[count].n.z = sp2C.z * inv;
+                contacts[count].d = sep;
+                count++;
+                sumSq += sep * sep;
+            }
         }
-        var_r24_2 += 0x1C;
-        var_r23_2 += 1;
-      }
-
     }
-    if (var_r31 == 0)
-    {
-      return 0;
-    }
-    {
-      f32 invsum = s_floatOne / var_f31;
-      f32 *p = (f32 *) sp68;
-      s32 i = var_r31;
-      u32 r;
-      sp20[0] = *((s32 *) (&sp5C[0]));
-      sp20[1] = *((s32 *) (&sp5C[1]));
-      sp20[2] = *((s32 *) (&sp5C[2]));
-      if (i > 0)
-      {
-        r = ((u32) i) >> 1;
-        if (r != 0)
-        {
-          do
-          {
-            f32 w0 = p[3];
-            f32 w1 = p[7];
-            f32 s1 = (-w1) * (invsum * (w1 * w1));
-            f32 s0 = (-w0) * (invsum * (w0 * w0));
-            *((f32 *) (&sp20[0])) = (*((f32 *) (&sp20[0]))) + (p[0] * s0);
-            *((f32 *) (&sp20[1])) = (*((f32 *) (&sp20[1]))) + (p[1] * s0);
-            *((f32 *) (&sp20[2])) = (*((f32 *) (&sp20[2]))) + (p[2] * s0);
-            *((f32 *) (&sp20[0])) = (*((f32 *) (&sp20[0]))) + (p[4] * s1);
-            *((f32 *) (&sp20[1])) = (*((f32 *) (&sp20[1]))) + (p[5] * s1);
-            *((f32 *) (&sp20[2])) = (*((f32 *) (&sp20[2]))) + (p[6] * s1);
-            p += 8;
-            r--;
-          }
-          while (r != 0);
-          i = var_r31 & 1;
-          if (i == 0)
-          {
-            goto done_acc;
-          }
-        }
-        do
-        {
-          f32 w = p[3];
-          r = invsum * (w * w);
-          f32 s = (-w) * r;
-          *((f32 *) (&sp20[0])) += p[0] * s;
-          *((f32 *) (&sp20[1])) += p[1] * s;
-          *((f32 *) (&sp20[2])) += p[2] * s;
-          p += 4;
-          i--;
-        }
-        while (i != 0);
-      }
-      done_acc:
-      if (((f32 *) sp14) != ((f32 *) sp20))
-      {
-        sp14[2] = ((*((f32 *) (&sp20[2]))) * m[8]) + (((*((f32 *) (&sp20[0]))) * m[2]) + ((*((f32 *) (&sp20[1]))) * m[5]));
-        sp14[0] = ((*((f32 *) (&sp20[2]))) * m[6]) + (((*((f32 *) (&sp20[0]))) * m[0]) + ((*((f32 *) (&sp20[1]))) * m[3]));
-        sp14[1] = ((*((f32 *) (&sp20[2]))) * m[7]) + (((*((f32 *) (&sp20[0]))) * m[1]) + ((*((f32 *) (&sp20[1]))) * m[4]));
-      }
-      else
-      {
-        sp14[2] = ((*((f32 *) (&sp20[2]))) * m[8]) + (((*((f32 *) (&sp20[0]))) * m[2]) + ((*((f32 *) (&sp20[1]))) * m[5]));
-        sp14[0] = ((*((f32 *) (&sp20[2]))) * m[6]) + (((*((f32 *) (&sp20[0]))) * m[0]) + ((*((f32 *) (&sp20[1]))) * m[3]));
-        r = ((*((f32 *) (&sp20[2]))) * m[7]); sp14[1] = r + (((*((f32 *) (&sp20[0]))) * m[1]) + ((*((f32 *) (&sp20[1]))) * m[4]));
-      }
 
-      sp14[0] += m[9];
-      sp14[1] += m[10];
-      sp14[2] += m[11];
-      sp8[0] = sp14[0] - pt[0];
-      sp8[1] = sp14[1] - pt[1];
-      sp8[2] = sp14[2] - pt[2];
-      {
-        f32 mag = PSVECMag((Vec *) sp8);
+    if (count == 0) {
+        return 0;
+    }
+
+    {
+        Vec sp20;
+        Vec sp14;
+        Vec sp8;
+        f32 invSum = 1.0f / sumSq;
+        CornerV3Copy((CornerV3 *)&sp20, (const CornerV3 *)&localPt);
+        ContactPlane *p = contacts;
+        while (count > 0) {
+            f32 w = p->d;
+            f32 s = -w * (invSum * (w * w));
+            sp20.x += p->n.x * s;
+            sp20.y += p->n.y * s;
+            sp20.z += p->n.z * s;
+            p++;
+            count--;
+        }
+
+        m = *(const f32 **)(obj + 0xC);
+        if (&sp14 == &sp20) {
+            f32 m10 = m[3], m11 = m[4], m12 = m[5];
+            f32 m00 = m[0], m01 = m[1], m02 = m[2];
+            f32 m20 = m[6], m21 = m[7], m22 = m[8];
+            f32 x = sp20.x, y = sp20.y, z = sp20.z;
+            sp14.x = z * m20 + (x * m00 + y * m10);
+            sp14.y = z * m21 + (x * m01 + y * m11);
+            sp14.z = z * m22 + (x * m02 + y * m12);
+        } else {
+            sp14.x = sp20.z * m[6] + (sp20.x * m[0] + sp20.y * m[3]);
+            sp14.y = sp20.z * m[7] + (sp20.x * m[1] + sp20.y * m[4]);
+            sp14.z = sp20.z * m[8] + (sp20.x * m[2] + sp20.y * m[5]);
+        }
+
+        sp14.x += m[9];
+        sp14.y += m[10];
+        sp14.z += m[11];
+
+        sp8.x = sp14.x - pt->x;
+        sp8.y = sp14.y - pt->y;
+        sp8.z = sp14.z - pt->z;
+
+        f32 mag = PSVECMag(&sp8);
         f32 depth = radius - mag;
         *outDepth = depth;
-        if (depth > s_floatZero)
-        {
-          f32 inv = sNegOne / mag;
-          outPos[0] = sp14[0];
-          outPos[1] = sp14[1];
-          outPos[2] = sp14[2];
-          outDir[0] = sp8[0] * inv;
-          outDir[1] = sp8[1] * inv;
-          outDir[2] = sp8[2] * inv;
-          return 1;
+        if (depth > 0.0f) {
+            f32 inv = -1.0f / mag;
+            outPos->x = sp14.x;
+            outPos->y = sp14.y;
+            outPos->z = sp14.z;
+            outDir->x = sp8.x * inv;
+            outDir->y = sp8.y * inv;
+            outDir->z = sp8.z * inv;
+            return 1;
         }
-      }
     }
-  }
-  return 0;
+
+    return 0;
 }
-#pragma pop
 
 #pragma push
 #pragma processor 750
@@ -2346,7 +2292,6 @@ s32 resolveCapsulePairContact(void* shapeA, void* shapeB, s32 clamp, void* conta
     {
         f32 dist = PSVECMag(&delta);
         f32 depth;
-        f32 scale;
         if ((f32)__fabs((f64)dist) <= s_floatEpsilon) {
             return 0;
         }
@@ -3440,83 +3385,137 @@ extern f64 lbl_80562390;
 #pragma processor 750
 #pragma use_lmw_stmw off
 extern "C" void fn_8019F780(void *arg0) {
-    u8 *self = (u8 *)arg0;
-    u8 *body = *(u8 **)(self + 4);
-    Vec q, hit, nrm, c[8], w, g, delta, sp84, sp60, sp54, v48, v3c, v30;
+    struct Self {
+        virtual void v0();
+        virtual void v1();
+        virtual void v2();
+        virtual void v3();
+        virtual void v4();
+        virtual void v5(Vec *, Vec *, s32, s32);
+        virtual void v6(s32, Vec *, Vec *, s32, s32, s32, f32);
+        u8 *body;
+        u8 pad08[4];
+        f32 *mtx;
+        f32 stiffness;
+        u8 pad14[0x10];
+        f32 radius;
+        u8 pad28[0x0c];
+        Vec pos;
+        u8 pad40[0x0c];
+        u8 inWater;
+        u8 pad4d[3];
+        f32 waterY;
+        f32 friction;
+        Vec halfExtents;
+        Vec slip[8];
+    };
+    Self *self = (Self *)arg0;
+    u8 *body = self->body;
+    Vec q;
+    Vec hit;
+    Vec nrm;
     s32 sp8;
-    q.x = *(f32 *)(self + 0x34);
-    q.y = *(f32 *)(self + 0x38);
-    q.z = *(f32 *)(self + 0x3c);
-    if (probeContactTwice(body + 0x6c, &q, &hit, (s32)&nrm, (s32)&sp8, lbl_80562380 + *(f32 *)(self + 0x24)) != 0) {
+    q.x = self->pos.x;
+    q.y = self->pos.y;
+    q.z = self->pos.z;
+    if (probeContactTwice(body + 0x6c, &q, &hit, (s32)&nrm, (s32)&sp8, 1.5f + self->radius) != 0) {
         if (sp8 == 7) {
-            if (self[0x4c] == 0) {
+            if (self->inWater == 0) {
+                Vec sp84;
                 velocityAtPoint((s32)body, &sp84, (s32)&hit);
                 noopCollisionContactHook(arg0, &hit, &sp84);
-                self[0x4c] = 1;
+                { int repair_store_value = 1; self->inWater = repair_store_value; }
             }
-            *(f32 *)(self + 0x50) = hit.y;
+            self->waterY = hit.y;
         } else {
-            f32 *pc = (f32 *)c;
-            f32 *ps = (f32 *)c;
-            f32 *p64 = (f32 *)(self + 0x64);
-            f32 *pz = (f32 *)self;
+            Vec c[8];
+            Vec *pc = c;
+            Vec *ps = c;
             s32 i;
-            f32 hx = *(f32 *)(self + 0x58), hy = *(f32 *)(self + 0x5c), hz = *(f32 *)(self + 0x60);
-            f32 k27 = lbl_8056231C, k28 = lbl_80562320, k29 = s_floatZero, k30 = lbl_80562384, k31 = lbl_80562388, k24 = lbl_805622D4;
-            self[0x4c] = 0;
-            c[0].x = -hx; c[0].y = -hy; c[0].z = -hz;
-            c[1].x = hx;  c[1].y = -hy; c[1].z = -hz;
-            c[2].x = -hx; c[2].y = hy;  c[2].z = -hz;
-            c[3].x = hx;  c[3].y = hy;  c[3].z = -hz;
-            c[4].x = -hx; c[4].y = -hy; c[4].z = hz;
-            c[5].x = hx;  c[5].y = -hy; c[5].z = hz;
-            c[6].x = -hx; c[6].y = hy;  c[6].z = hz;
-            c[7].x = hx;  c[7].y = hy;  c[7].z = hz;
-            for (i = 0; i < 8; i++) {
-                f32 *m = *(f32 **)(self + 0xc);
+            self->inWater = 0;
+            { f32 z = -self->halfExtents.z, y = -self->halfExtents.y, x = -self->halfExtents.x; c[0].y = y; c[0].x = x; c[0].z = z; }
+            { f32 z = -self->halfExtents.z, y = -self->halfExtents.y, x =  self->halfExtents.x; c[1].x = x; c[1].y = y; c[1].z = z; }
+            { f32 z = -self->halfExtents.z, x = -self->halfExtents.x, y =  self->halfExtents.y; c[2].y = y; c[2].x = x; c[2].z = z; }
+            { f32 z = -self->halfExtents.z, y =  self->halfExtents.y, x =  self->halfExtents.x; c[3].x = x; c[3].y = y; c[3].z = z; }
+            { f32 y = -self->halfExtents.y, x = -self->halfExtents.x, z =  self->halfExtents.z; c[4].z = z; c[4].x = x; c[4].y = y; }
+            { f32 y = -self->halfExtents.y, z =  self->halfExtents.z, x =  self->halfExtents.x; c[5].x = x; c[5].y = y; c[5].z = z; }
+            { f32 x = -self->halfExtents.x, z =  self->halfExtents.z, y =  self->halfExtents.y; c[6].y = y; c[6].x = x; c[6].z = z; }
+            { f32 x =  self->halfExtents.x, y =  self->halfExtents.y, z =  self->halfExtents.z; c[7].x = x; c[7].y = y; c[7].z = z; }
+            for (i = 0; i < 8; i++, pc++, ps++) {
+                Vec w;
+                Vec delta;
+                f32 *m = self->mtx;
                 f32 dist;
-                fn801A1F98Transform((volatile f32 *)&w, (volatile f32 *)pc, (volatile f32 *)ps, m);
+                Vec *dst = &w;
+                if (dst == pc) {
+                    f32 cx, cy, cz;
+                    f32 m0, m3, m6, m1, m4, m7, m2, m5, m8;
+                    m3 = m[3]; m4 = m[4]; m5 = m[5];
+                    m0 = m[0]; m1 = m[1]; m2 = m[2];
+                    m6 = m[6]; m7 = m[7]; m8 = m[8];
+                    cx = ps->x; cy = ps->y; cz = ps->z;
+                    f32 tx = cz * m6 + (cx * m0 + cy * m3);
+                    f32 ty = cz * m7 + (cx * m1 + cy * m4);
+                    f32 tz = cz * m8 + (cx * m2 + cy * m5);
+                    dst->x = tx;
+                    dst->y = ty;
+                    dst->z = tz;
+                } else {
+                    f32 m3 = m[3], m0 = m[0], cx = ps->x, cy = ps->y, m6 = m[6], cz = ps->z;
+                    dst->x = cz * m6 + (cx * m0 + cy * m3);
+                    f32 m4 = m[4], m1 = m[1], m7 = m[7];
+                    dst->y = cz * m7 + (cx * m1 + cy * m4);
+                    f32 m5 = m[5], m2 = m[2], m8 = m[8];
+                    dst->z = cz * m8 + (cx * m2 + cy * m5);
+                }
                 w.x += m[9];
                 w.y += m[10];
                 w.z += m[11];
-                g.x = w.x;
-                g.z = w.z;
-                g.y = (f32)getGroundHeightAt(body + 0x6c, w.x, w.z);
-                delta.x = g.x - w.x;
-                delta.y = g.y - w.y;
-                delta.z = g.z - w.z;
+                hit.x = w.x;
+                hit.z = w.z;
+                f64 gh = getGroundHeightAt(body + 0x6c, w.x, w.z);
+                delta.x = hit.x - w.x;
+                delta.y = (f32)gh - w.y;
+                delta.z = hit.z - w.z;
+                hit.y = gh;
                 dist = PSVECDotProduct(&delta, &nrm);
-                if (dist > k29) {
-                    f32 d2, fac, push, lim, mag;
+                if (dist > 0.0f) {
+                    Vec sp60;
+                    Vec sp54;
+                    Vec v48;
+                    Vec v3c;
+                    f32 d2, fac, push, lim, mag, k;
+                    Vec *slip = &self->slip[i];
                     velocityAtPoint((s32)body, &sp60, (s32)&w);
                     d2 = PSVECDotProduct(&sp60, &nrm);
                     fac = -d2;
                     sp54.x = sp60.x + nrm.x * fac;
                     sp54.y = sp60.y + nrm.y * fac;
                     sp54.z = sp60.z + nrm.z * fac;
-                    p64[0] += sp54.x * k27;
-                    p64[1] += sp54.y * k27;
-                    p64[2] += sp54.z * k27;
-                    mag = PSVECMag((Vec *)p64);
-                    if (mag > k28) {
-                        f32 s = k28 / mag;
-                        p64[0] *= s;
-                        p64[1] *= s;
-                        p64[2] *= s;
+                    slip->x += 0.01668335f * sp54.x;
+                    slip->y += 0.01668335f * sp54.y;
+                    slip->z += 0.01668335f * sp54.z;
+                    mag = PSVECMag(slip);
+                    if (mag > 0.02f) {
+                        f32 s = 0.02f / mag;
+                        slip->x *= s;
+                        slip->y *= s;
+                        slip->z *= s;
                     }
-                    push = dist * *(f32 *)(self + 0x10) * (d2 < k29 ? s_floatOne : lbl_80562300);
+                    push = dist * self->stiffness * (d2 < 0.0f ? 1.0f : 0.2f);
                     v48.x = nrm.x * push;
                     v48.y = nrm.y * push;
                     v48.z = nrm.z * push;
-                    v3c.x = sp54.x * (k30 * *(f32 *)(body + 0xd4));
-                    v3c.y = sp54.y * (k30 * *(f32 *)(body + 0xd4));
-                    v3c.z = sp54.z * (k30 * *(f32 *)(body + 0xd4));
-                    lim = k31 * *(f32 *)(body + 0xd4);
-                    v3c.x += p64[0] * lim;
-                    v3c.y += p64[1] * lim;
-                    v3c.z += p64[2] * lim;
+                    k = -3.0f * *(f32 *)(body + 0xd4);
+                    v3c.x = sp54.x * k;
+                    v3c.y = sp54.y * k;
+                    v3c.z = sp54.z * k;
+                    lim = -30.0f * *(f32 *)(body + 0xd4);
+                    v3c.x += slip->x * lim;
+                    v3c.y += slip->y * lim;
+                    v3c.z += slip->z * lim;
                     mag = PSVECMag(&v3c);
-                    lim = push * *(f32 *)(self + 0x54);
+                    lim = push * self->friction;
                     if (mag > lim) {
                         f32 s = lim / mag;
                         v3c.x *= s;
@@ -3526,59 +3525,60 @@ extern "C" void fn_8019F780(void *arg0) {
                     v48.x += v3c.x;
                     v48.y += v3c.y;
                     v48.z += v3c.z;
-                    ((void (*)(void *, Vec *, Vec *, s32, s32))(*(void ***)arg0)[7])(arg0, &v48, &w, sp8, 0);
-                    mag = computeContactImpulse(body + 0x60, (f32 *)&sp60, body + 0x148, (f32 *)&w, (f32 *)&nrm, *(f32 *)(body + 0xd4), s_floatZero);
-                    if (mag > k29) {
+                    self->v5(&v48, &w, sp8, 0);
+                    mag = computeContactImpulse(body + 0x60, (f32 *)&sp60, body + 0x148, (f32 *)&w, (f32 *)&nrm, *(f32 *)(body + 0xd4), 0.0f);
+                    if (mag > 0.0f) {
+                        Vec v30;
                         v30.x = nrm.x * mag;
                         v30.y = nrm.y * mag;
                         v30.z = nrm.z * mag;
-                        if (k24 > dist) dist = k24;
-                        ((void (*)(void *, s32, Vec *, Vec *, s32, s32, s32, f32))(*(void ***)arg0)[8])(arg0, 0, &v30, &w, sp8, 0, 0, dist);
+                        if (0.001f > dist) dist = 0.001f;
+                        self->v6(0, &v30, &w, sp8, 0, 0, dist);
                     }
                 } else {
-                    pz[0x19] = k29;
-                    pz[0x1a] = k29;
-                    pz[0x1b] = k29;
+                    self->slip[i].x = 0.0f;
+                    self->slip[i].y = 0.0f;
+                    self->slip[i].z = 0.0f;
                 }
-                pc += 3;
-                ps += 3;
-                p64 += 3;
-                pz += 3;
             }
         }
     } else {
-        f32 *p = (f32 *)(self + 0x64);
         s32 i;
-        for (i = 0; i < 24; i++) p[i] = s_floatZero;
+        for (i = 0; i < 8; i++) {
+            self->slip[i].x = 0.0f;
+            self->slip[i].y = 0.0f;
+            self->slip[i].z = 0.0f;
+        }
     }
-    if (self[0x4c] != 0) {
-        f32 y, k3, k26, k24, f2, s, t;
-        Vec a, b;
-        y = (*(f32 *)(self + 0x50) - *(f32 *)(self + 0x38)) + *(f32 *)(self + 0x24);
-        velocityAtPoint((s32)body, &a, (s32)(self + 0x34));
-        t = lbl_8056238C * sCurrentGameTime;
-        s = (f32)sin((f64)(f32)fmodThunk(*(f32 *)(self + 0x34) + t * fltHalf, lbl_80562390));
-        y += lbl_80562398 * (s_floatOne + s);
-        if (y > s_floatZero) {
-            f32 r = *(f32 *)(self + 0x24);
+    if (self->inWater != 0) {
+        Vec a;
+        f32 y = self->radius + (self->waterY - self->pos.y);
+        velocityAtPoint((s32)body, &a, (s32)&self->pos);
+        f32 t = sCurrentGameTime * 6.2831855f;
+        f32 s = (f32)sin((f64)(f32)fmodThunk(self->pos.x + 0.5f * t, (f64)6.2831855f));
+        y += 0.0254f * (1.0f + s);
+        if (y > 0.0f) {
+            Vec b1;
+            Vec b2;
+            f32 r = self->radius;
             f32 r2 = r * r;
-            k24 = lbl_8056239C * r2;
-            k26 = lbl_805623A0 * (lbl_805623A4 * r * r2);
-            k3 = -k24 * (lbl_805623A8 + lbl_805623AC * PSVECMag(&a));
-            b.x = a.x * k3;
-            b.y = a.y * k3;
-            b.z = a.z * k3;
-            applyForceAtPoint((s32)body, &b, (s32)(self + 0x34));
-            f2 = fltTwo * *(f32 *)(self + 0x24);
-            k3 = lbl_805623B0 + sParallelAxisEpsilon * y;
-            if (!(y < f2)) y = f2;
-            b.x = s_floatZero;
-            b.z = s_floatZero;
-            b.y = lbl_805623B4 * (k3 * (k26 * y));
-            applyForceAtPoint((s32)body, &b, (s32)(self + 0x34));
+            f32 area = 3.1415927f * r2;
+            f32 vol = 0.4f * (4.1887903f * r * r2);
+            f32 k3 = (500.0f + 10.0f * PSVECMag(&a)) * -area;
+            b1.x = a.x * k3;
+            b1.y = a.y * k3;
+            b1.z = a.z * k3;
+            applyForceAtPoint((s32)body, &b1, (s32)&self->pos);
+            f32 f2 = self->radius * 2.0f;
+            k3 = 1000.0f + 0.1f * y;
+            y = (y < f2) ? y : f2;
+            b2.y = 9.81f * (k3 * (vol * y));
+            b2.x = 0.0f;
+            b2.z = 0.0f;
+            applyForceAtPoint((s32)body, &b2, (s32)&self->pos);
             return;
         }
-        self[0x4c] = 0;
+        self->inWater = 0;
     }
 }
 #pragma pop
