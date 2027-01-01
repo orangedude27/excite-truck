@@ -74,6 +74,40 @@ static inline void mtx33_mult_vec(const float *m, const float *v, float *d) {
     }
 }
 
+extern float dotProduct3(float, float, float, float, float, float);
+static inline void mtx33_mult(f32 *dst, const f32 *left, const f32 *right) {
+    if (dst == right || dst == left) {
+        f32 t0 = dotProduct3(left[0], right[0], left[3], right[1], left[6], right[2]);
+        f32 t3 = dotProduct3(left[0], right[3], left[3], right[4], left[6], right[5]);
+        f32 t6 = dotProduct3(left[0], right[6], left[3], right[7], left[6], right[8]);
+        f32 t1 = dotProduct3(left[1], right[0], left[4], right[1], left[7], right[2]);
+        f32 t4 = dotProduct3(left[1], right[3], left[4], right[4], left[7], right[5]);
+        f32 t7 = dotProduct3(left[1], right[6], left[4], right[7], left[7], right[8]);
+        f32 t2 = dotProduct3(left[2], right[0], left[5], right[1], left[8], right[2]);
+        f32 t5 = dotProduct3(left[2], right[3], left[5], right[4], left[8], right[5]);
+        f32 t8 = dotProduct3(left[2], right[6], left[5], right[7], left[8], right[8]);
+        dst[0] = t0;
+        dst[3] = t3;
+        dst[6] = t6;
+        dst[1] = t1;
+        dst[4] = t4;
+        dst[7] = t7;
+        dst[2] = t2;
+        dst[5] = t5;
+        dst[8] = t8;
+    } else {
+        dst[0] = dotProduct3(left[0], right[0], left[3], right[1], left[6], right[2]);
+        dst[3] = dotProduct3(left[0], right[3], left[3], right[4], left[6], right[5]);
+        dst[6] = dotProduct3(left[0], right[6], left[3], right[7], left[6], right[8]);
+        dst[1] = dotProduct3(left[1], right[0], left[4], right[1], left[7], right[2]);
+        dst[4] = dotProduct3(left[1], right[3], left[4], right[4], left[7], right[5]);
+        dst[7] = dotProduct3(left[1], right[6], left[4], right[7], left[7], right[8]);
+        dst[2] = dotProduct3(left[2], right[0], left[5], right[1], left[8], right[2]);
+        dst[5] = dotProduct3(left[2], right[3], left[5], right[4], left[8], right[5]);
+        dst[8] = dotProduct3(left[2], right[6], left[5], right[7], left[8], right[8]);
+    }
+}
+
 #define AO(T, o) (*(T *)((char *)arg0 + (o)))
 /* No-op element-constructor callback for fn_8002F53C: initUiCameraTable passes it
  * when constructing the two 0x78-byte objects of the array at gUiCameraTable,
@@ -444,9 +478,9 @@ void fn_80253890(void *arg0, void *arg1) {
         virtual void v34();
         virtual Vec3 getVec(const char *, const Vec3 &);
     };
-    char *labels;
     char cfgPath[0x100];
     Res *manager;
+    const char *labels;
     Res *res;
     labels = gStringPool;
     if (*(int *)((char *)arg0 + 0x28) != -1) return;
@@ -470,7 +504,8 @@ void fn_80253890(void *arg0, void *arg1) {
         *(int *)((char *)arg0 + 0x30) = res->getInt(labels + 0x84);
         *(int *)((char *)arg0 + 0x34) = res->getInt(labels + 0x90);
         if (res->has(labels + 0x9C)) {
-            *(int *)((char *)arg0 + 0x38) = ((int (*)(const char *))parseHexString)(res->getString(labels + 0x9C));
+            res->getString(labels + 0x9C);
+            *(int *)((char *)arg0 + 0x38) = parseHexString();
         } else {
             *(int *)((char *)arg0 + 0x38) = -1;
         }
@@ -739,7 +774,7 @@ void fn_802543FC(void *arg0)
   void *p;
   s32 index;
   struct Vec3 *point;
-  register float difference;
+  float difference;
   u8 *temp;
   if ((*((s32 *) (base + 0x28))) != (-1))
   {
@@ -750,36 +785,37 @@ void fn_802543FC(void *arg0)
     point->y = v.y;
     point->z = v.z;
     point = (struct Vec3 *) (base + ((*((s32 *) (base + 0x30))) * 12) + 0x3C);
-    point->x = v.x * -1.0f;
-    point->y = v.y * -1.0f;
-    point->z = v.z * -1.0f;
+    point->x = -1.0f * v.x;
+    point->y = -1.0f * v.y;
+    point->z = -1.0f * v.z;
     p = *((void **) (base + 0x3FC));
     if (p != 0)
     {
+      float zero = 0.0f;
       index = *((s32 *) (((u8 *) p) + 0xCC));
       difference = *((float *) (base + 0x5C8)) - *((float *) (base + 0x424));
       point = (struct Vec3 *) (base + (index * 12) + 0x3C);
-      point->x = 0.0f;
+      point->x = zero;
       point->y = difference;
-      point->z = 0.0f;
+      point->z = zero;
       index = *((s32 *) (((u8 *) p) + 0xD0));
       difference = *((float *) (base + 0x5CC)) - *((float *) (base + 0x424));
       point = (struct Vec3 *) (base + (index * 12) + 0x3C);
-      point->x = 0.0f;
+      point->x = zero;
       point->y = difference;
-      point->z = 0.0f;
+      point->z = zero;
       index = *((s32 *) (((u8 *) p) + 0xD4));
       difference = *((float *) (base + 0x5D0)) - *((float *) (base + 0x424));
       point = (struct Vec3 *) (base + (index * 12) + 0x3C);
-      point->x = 0.0f;
+      point->x = zero;
       point->y = difference;
-      point->z = 0.0f;
+      point->z = zero;
       index = *((s32 *) (((u8 *) p) + 0xD8));
       difference = *((float *) (base + 0x5D4)) - *((float *) (base + 0x424));
       point = (struct Vec3 *) (base + (index * 12) + 0x3C);
-      point->x = 0.0f;
+      point->x = zero;
       point->y = difference;
-      point->z = 0.0f;
+      point->z = zero;
     }
     index = queueVec3Thunk(1, base + 0x48, *((s32 *) (base + 0x34)));
     MRModel_SubmitInstanceAt(*((s32 *) (base + 0x28)), vertices, index, *((s32 *) (base + 0x38)));
@@ -934,6 +970,9 @@ void buildUiViewFromVehicle(void *arg0, s32 arg1, s32 arg2)
   }
 }
 
+#pragma push
+#pragma processor 750
+#pragma dont_inline off
 void fn_80254938(void *arg0v, s32 arg1, s32 arg2, s32 arg3, s32 arg4, f32 farg0, f32 farg1) {
     extern double atan(double), ceil(double), cos(double), sin(double);
     extern float dotProduct3(float, float, float, float, float, float);
@@ -941,208 +980,173 @@ void fn_80254938(void *arg0v, s32 arg1, s32 arg2, s32 arg3, s32 arg4, f32 farg0,
     extern void getUiCameraView(s32, void *);
     extern void buildUiViewFromVehicle(void *, int, int);
     extern void DrawList_getViewParams(void *, void *, void *, void *);
-    extern float getDisplayAspectScale();
-    extern float lbl_80563A04, lbl_80563A14, lbl_80563A18, lbl_80563A28, lbl_80563A40, lbl_80563A44, lbl_80563A48, lbl_80563A4C;
-    u8 *arg0 = (u8 *)arg0v;
-    u8 sp98[0x78];
-    f32 sp90, sp8C, sp88, sp84, sp80, sp7C, sp78, sp74, sp70;
-    f32 sp4C[9], sp28[9];
-    f32 sp24, sp20, sp1C, sp18, sp14, sp10, spC;
-    f32 sp8;
-    f32 temp_f0, temp_f1, temp_f2, temp_f3, temp_f5, temp_f6, temp_f7, temp_f9;
-    f32 temp_f15, temp_f16, temp_f17, temp_f18, temp_f19, temp_f20;
-    f32 temp_f21, temp_f23, temp_f24, temp_f25, temp_f26, temp_f27, temp_f28, temp_f29;
-    f32 temp_f15_2, temp_f15_3, temp_f15_4, temp_f15_5;
-    f32 temp_f1_2, temp_f1_3, temp_f1_4, temp_f1_5, temp_f1_6, temp_f1_7, temp_f1_8, temp_f1_9, temp_f1_10;
-    f32 temp_f22_2, temp_f23_2, temp_f23_3, temp_f24_2, temp_f24_3, temp_f25_2, temp_f26_2, temp_f27_2, temp_f28_2, temp_f29_2;
-    f32 temp_f3_2, temp_f6_2, temp_f7_2;
-    f32 var_f0, var_f1, var_f3, var_f21, var_f25, var_f26, var_f29, var_f31;
-    u8 *temp_r27;
-    s32 temp_r6;
-    s32 var_r26;
+    extern float getDisplayAspectScale(void);
 
-    var_f31 = farg1;
-    if (((s32)sCurrentUiView != 0) || ((s32)M2C_FIELD(arg0, s32 *, 0x120) == 0)) {
-        var_f29 = lbl_80563A04;
-        var_f26 = M2C_FIELD(arg0, f32 *, 0xEC);
-        var_f25 = var_f29;
-        temp_r6 = (s32)(f32)ceil((f32)arg3 / getDisplayAspectScale());
-        temp_f28 = lbl_80563A18 * (f32)arg4;
-        temp_f3 = (f32)(arg1 - (((s32)(((unsigned int)(temp_r6 - arg3) >> 0x1FU) + (temp_r6 - arg3))) >> 1));
-        temp_f23 = (f32)arg2 + temp_f28;
-        temp_f27 = lbl_80563A18 * (f32)temp_r6;
-        temp_f24 = temp_f3 + temp_f27;
-        ((void (*)(void *, void *, void *, void *, float, float))DrawList_getViewParams)(&spC, &sp8, &sp8, &sp8, lbl_80563A18, temp_f3);
-        temp_f3 = (spC * temp_f28) / temp_f27;
-        if (temp_f3 > spC) {
-            var_f31 *= lbl_80563A28;
+    u8 *arg0 = (u8 *)arg0v;
+    u8 uiView[0x78];
+    f32 matX[9];
+    f32 rotY[9];
+    f32 rotX[9];
+    f32 eulerY[3];
+    f32 eulerX[3];
+    f32 fovTan;
+    f32 dummy;
+    f32 pitch = farg1;
+
+    if (sCurrentUiView != 0 || *(s32 *)(arg0 + 0x120) == 0) {
+        f32 offX = 0.0f;
+        f32 dist = *(f32 *)(arg0 + 0xEC);
+        f32 offY = 0.0f;
+        s32 scaledW = (s32)(f32)ceil((f32)arg3 / getDisplayAspectScale());
+        f32 halfH;
+        f32 centerY;
+        f32 halfW;
+        f32 centerX;
+        f32 fovY;
+        f32 *m;
+        s32 iter;
+
+        arg1 -= (scaledW - arg3) / 2;
+        halfH = 0.5f * (f32)arg4;
+        centerY = (f32)arg2 + halfH;
+        halfW = 0.5f * (f32)scaledW;
+        centerX = (f32)arg1 + halfW;
+
+        DrawList_getViewParams(&fovTan, &dummy, &dummy, &dummy);
+        fovY = (fovTan * halfH) / halfW;
+        if (fovY > fovTan) {
+            pitch *= 3.0f;
         }
-        if ((s32)M2C_FIELD(arg0, u8 *, 0x114) != 0) {
-            temp_f24_2 = (f32)M2C_FIELD(arg0, s32 *, 0x100) - temp_f24;
-            var_f3 = lbl_80563A40;
-            temp_f23_2 = (f32)M2C_FIELD(arg0, s32 *, 0x104) - temp_f23;
-            temp_f26 = temp_f23_2 + (f32)M2C_FIELD(arg0, s32 *, 0x10C);
-            temp_f25 = temp_f24_2 + (f32)M2C_FIELD(arg0, s32 *, 0x108);
-            if (var_f3 > spC) {
-            } else {
-                var_f3 = spC;
-            }
-            temp_f29 = temp_f27 / var_f3;
-            temp_f15 = (f32)__fabs((f32)atan(temp_f24_2 / temp_f29));
-            temp_f1 = (f32)__fabs((f32)atan(temp_f25 / temp_f29));
-            if ((temp_f24_2 < lbl_80563A04) && (temp_f25 > lbl_80563A04)) {
-                var_f21 = temp_f15 + temp_f1;
-            } else {
-                var_f21 = (f32)__fabs(temp_f1 - temp_f15);
-            }
-            temp_f15_2 = (f32)__fabs((f32)atan(temp_f23_2 / temp_f29));
-            temp_f1_2 = (f32)__fabs((f32)atan(temp_f26 / temp_f29));
-            if ((temp_f23_2 < lbl_80563A04) && (temp_f26 > lbl_80563A04)) {
-                var_f0 = temp_f15_2 + temp_f1_2;
-            } else {
-                var_f0 = (f32)__fabs(temp_f1_2 - temp_f15_2);
-            }
-            if (var_f21 < var_f0) {
-            } else {
-                var_f21 = var_f0;
-            }
-            temp_f0 = (f32)sin(lbl_80563A18 * var_f21);
-            var_f1 = lbl_80563A40;
-            if (var_f1 > temp_f0) {
-            } else {
-                var_f1 = temp_f0;
-            }
-            var_f26 = lbl_80563A44 / var_f1;
-            var_f25 = (lbl_80563A18 * (temp_f23_2 + temp_f26) * (-temp_f3 * var_f26)) / temp_f28;
-            var_f29 = (lbl_80563A18 * (temp_f24_2 + temp_f25) * (spC * var_f26)) / temp_f27;
+        if (*(u8 *)(arg0 + 0x114) != 0) {
+            f32 left = (f32)*(s32 *)(arg0 + 0x100) - centerX;
+            f32 top = (f32)*(s32 *)(arg0 + 0x104) - centerY;
+            f32 right = left + (f32)*(s32 *)(arg0 + 0x108);
+            f32 bottom = top + (f32)*(s32 *)(arg0 + 0x10C);
+            f32 denom = 0.01f > fovTan ? 0.01f : fovTan;
+            f32 focal = halfW / denom;
+            f32 a0 = (f32)__fabs((f32)atan(left / focal));
+            f32 a1 = (f32)__fabs((f32)atan(right / focal));
+            f32 angX = (left < 0.0f && right > 0.0f) ? (a0 + a1) : (f32)__fabs(a1 - a0);
+            f32 b0 = (f32)__fabs((f32)atan(top / focal));
+            f32 b1 = (f32)__fabs((f32)atan(bottom / focal));
+            f32 angY = (top < 0.0f && bottom > 0.0f) ? (b0 + b1) : (f32)__fabs(b1 - b0);
+            f32 minAng = angX < angY ? angX : angY;
+            f32 s = (f32)sin(0.5f * minAng);
+            f32 clampedSin = 0.01f > s ? 0.01f : s;
+            dist = 3.1902959f / clampedSin;
+            offX = (0.5f * (left + right) * (fovTan * dist)) / halfW;
+            offY = (0.5f * (top + bottom) * (-fovY * dist)) / halfH;
         }
-        if ((s32)sCurrentUiView != 0) {
-            getUiCameraView(M2C_FIELD(arg0, s32 *, 4), &sp98);
+        if (sCurrentUiView != 0) {
+            getUiCameraView(*(s32 *)(arg0 + 4), uiView);
         } else {
-            buildUiViewFromVehicle(&sp98, M2C_FIELD(arg0, s32 *, 0xE4), (int)M2C_FIELD(arg0, void **, 8));
+            buildUiViewFromVehicle(uiView, *(s32 *)(arg0 + 0xE4), (int)*(void **)(arg0 + 8));
         }
-        temp_f29_2 = -var_f29;
-        temp_f21 = lbl_80563A48 * temp_f3;
-        temp_f28_2 = -var_f26;
-        temp_f23_3 = -var_f25;
-        temp_f27_2 = lbl_80563A04;
-        temp_f26_2 = lbl_80563A14;
-        temp_f22_2 = lbl_80563A4C;
-        temp_r27 = arg0 + 0xA8;
-        var_r26 = 0;
-loop_27:
-        temp_f15_3 = (f32)cos(var_f31);
-        temp_f2 = (f32)sin(var_f31);
-        sp70 = temp_f26_2;
-        sp74 = temp_f27_2;
-        sp78 = temp_f27_2;
-        sp7C = temp_f27_2;
-        sp80 = temp_f15_3;
-        sp84 = temp_f2;
-        sp88 = temp_f27_2;
-        sp8C = -temp_f2;
-        sp90 = temp_f15_3;
-        temp_f15_4 = (f32)cos(farg0);
-        temp_f5 = (f32)sin(farg0);
-        M2C_FIELD(arg0, f32 *, 0xAC) = temp_f27_2;
-        M2C_FIELD(arg0, f32 *, 0xA8) = temp_f15_4;
-        M2C_FIELD(arg0, f32 *, 0xB4) = temp_f27_2;
-        M2C_FIELD(arg0, f32 *, 0xB0) = (f32)-temp_f5;
-        M2C_FIELD(arg0, f32 *, 0xB8) = temp_f26_2;
-        M2C_FIELD(arg0, f32 *, 0xBC) = temp_f27_2;
-        M2C_FIELD(arg0, f32 *, 0xC0) = temp_f5;
-        M2C_FIELD(arg0, f32 *, 0xC4) = temp_f27_2;
-        M2C_FIELD(arg0, f32 *, 0xC8) = temp_f15_4;
-        if (temp_r27 != (u8 *)&sp70) {
-            temp_f15_5 = dotProduct3(M2C_FIELD(arg0, f32 *, 0xA8), sp70, M2C_FIELD(temp_r27, f32 *, 0xC), sp74, M2C_FIELD(temp_r27, f32 *, 0x18), sp78);
-            temp_f16 = dotProduct3(M2C_FIELD(arg0, f32 *, 0xA8), sp7C, M2C_FIELD(temp_r27, f32 *, 0xC), sp80, M2C_FIELD(temp_r27, f32 *, 0x18), sp84);
-            temp_f17 = dotProduct3(M2C_FIELD(arg0, f32 *, 0xA8), sp88, M2C_FIELD(temp_r27, f32 *, 0xC), sp8C, M2C_FIELD(temp_r27, f32 *, 0x18), sp90);
-            temp_f18 = dotProduct3(M2C_FIELD(temp_r27, f32 *, 4), sp70, M2C_FIELD(temp_r27, f32 *, 0x10), sp74, M2C_FIELD(temp_r27, f32 *, 0x1C), sp78);
-            temp_f19 = dotProduct3(M2C_FIELD(temp_r27, f32 *, 4), sp7C, M2C_FIELD(temp_r27, f32 *, 0x10), sp80, M2C_FIELD(temp_r27, f32 *, 0x1C), sp84);
-            temp_f20 = dotProduct3(M2C_FIELD(temp_r27, f32 *, 4), sp88, M2C_FIELD(temp_r27, f32 *, 0x10), sp8C, M2C_FIELD(temp_r27, f32 *, 0x1C), sp90);
-            temp_f25_2 = dotProduct3(M2C_FIELD(temp_r27, f32 *, 8), sp70, M2C_FIELD(temp_r27, f32 *, 0x14), sp74, M2C_FIELD(temp_r27, f32 *, 0x20), sp78);
-            temp_f24_3 = dotProduct3(M2C_FIELD(temp_r27, f32 *, 8), sp7C, M2C_FIELD(temp_r27, f32 *, 0x14), sp80, M2C_FIELD(temp_r27, f32 *, 0x20), sp84);
-            temp_f1_3 = dotProduct3(M2C_FIELD(temp_r27, f32 *, 8), sp88, M2C_FIELD(temp_r27, f32 *, 0x14), sp8C, M2C_FIELD(temp_r27, f32 *, 0x20), sp90);
-            M2C_FIELD(arg0, f32 *, 0xA8) = temp_f15_5;
-            M2C_FIELD(temp_r27, f32 *, 0xC) = temp_f16;
-            M2C_FIELD(temp_r27, f32 *, 0x18) = temp_f17;
-            M2C_FIELD(temp_r27, f32 *, 4) = temp_f18;
-            M2C_FIELD(temp_r27, f32 *, 0x10) = temp_f19;
-            M2C_FIELD(temp_r27, f32 *, 0x1C) = temp_f20;
-            M2C_FIELD(temp_r27, f32 *, 8) = temp_f25_2;
-            M2C_FIELD(temp_r27, f32 *, 0x14) = temp_f24_3;
-            M2C_FIELD(temp_r27, f32 *, 0x20) = temp_f1_3;
-        } else {
-            temp_f1_4 = dotProduct3(temp_f15_4, sp70, temp_f27_2, sp74, temp_f27_2, sp78);
-            M2C_FIELD(arg0, f32 *, 0xA8) = temp_f1_4;
-            temp_f1_5 = dotProduct3((f32)temp_f1_4, sp7C, M2C_FIELD(temp_r27, f32 *, 0xC), sp80, M2C_FIELD(temp_r27, f32 *, 0x18), sp84);
-            M2C_FIELD(temp_r27, f32 *, 0xC) = temp_f1_5;
-            M2C_FIELD(temp_r27, f32 *, 0x18) = dotProduct3(M2C_FIELD(arg0, f32 *, 0xA8), sp88, (f32)temp_f1_5, sp8C, M2C_FIELD(temp_r27, f32 *, 0x18), sp90);
-            temp_f1_6 = dotProduct3(M2C_FIELD(temp_r27, f32 *, 4), sp70, M2C_FIELD(temp_r27, f32 *, 0x10), sp74, M2C_FIELD(temp_r27, f32 *, 0x1C), sp78);
-            M2C_FIELD(temp_r27, f32 *, 4) = temp_f1_6;
-            temp_f1_7 = dotProduct3((f32)temp_f1_6, sp7C, M2C_FIELD(temp_r27, f32 *, 0x10), sp80, M2C_FIELD(temp_r27, f32 *, 0x1C), sp84);
-            M2C_FIELD(temp_r27, f32 *, 0x10) = temp_f1_7;
-            M2C_FIELD(temp_r27, f32 *, 0x1C) = dotProduct3(M2C_FIELD(temp_r27, f32 *, 4), sp88, (f32)temp_f1_7, sp8C, M2C_FIELD(temp_r27, f32 *, 0x1C), sp90);
-            temp_f1_8 = dotProduct3(M2C_FIELD(temp_r27, f32 *, 8), sp70, M2C_FIELD(temp_r27, f32 *, 0x14), sp74, M2C_FIELD(temp_r27, f32 *, 0x20), sp78);
-            M2C_FIELD(temp_r27, f32 *, 8) = temp_f1_8;
-            temp_f1_9 = dotProduct3((f32)temp_f1_8, sp7C, M2C_FIELD(temp_r27, f32 *, 0x14), sp80, M2C_FIELD(temp_r27, f32 *, 0x20), sp84);
-            M2C_FIELD(temp_r27, f32 *, 0x14) = temp_f1_9;
-            M2C_FIELD(temp_r27, f32 *, 0x20) = dotProduct3(M2C_FIELD(temp_r27, f32 *, 8), sp88, (f32)temp_f1_9, sp8C, M2C_FIELD(temp_r27, f32 *, 0x20), sp90);
-        }
-        temp_f9 = M2C_FIELD(&lbl_80498E18, f32 *, 0) + (M2C_FIELD(arg0, f32 *, 0xC0) * temp_f28_2);
-        M2C_FIELD(arg0, f32 *, 0xCC) = temp_f9;
-        temp_f7 = M2C_FIELD(&lbl_80498E18, f32 *, 4) + (M2C_FIELD(arg0, f32 *, 0xC4) * temp_f28_2);
-        M2C_FIELD(arg0, f32 *, 0xD0) = temp_f7;
-        M2C_FIELD(arg0, f32 *, 0xCC) = (f32)(temp_f9 + (M2C_FIELD(arg0, f32 *, 0xA8) * temp_f29_2) + (M2C_FIELD(arg0, f32 *, 0xB4) * temp_f23_3));
-        M2C_FIELD(arg0, f32 *, 0xD0) = (f32)(temp_f7 + (M2C_FIELD(arg0, f32 *, 0xAC) * temp_f29_2) + (M2C_FIELD(arg0, f32 *, 0xB8) * temp_f23_3));
-        M2C_FIELD(arg0, f32 *, 0xD4) = (f32)(M2C_FIELD(&lbl_80498E18, f32 *, 8) + (M2C_FIELD(arg0, f32 *, 0xC8) * temp_f28_2) + (M2C_FIELD(arg0, f32 *, 0xB0) * temp_f29_2) + (M2C_FIELD(arg0, f32 *, 0xBC) * temp_f23_3));
-        if (((s32)sCurrentUiView != 0) && !((getGroundHeightAndNormal(0) + temp_f21) < M2C_FIELD(arg0, f32 *, 0xD0))) {
-            var_r26 += 1;
-            var_f31 += temp_f22_2;
-            if (var_r26 >= 0x190) {
-                return;
+
+        m = (f32 *)(arg0 + 0xA8);
+        for (iter = 0; iter < 400; iter++) {
+            f32 cx = (f32)cos(pitch);
+            f32 sx = (f32)sin(pitch);
+            f32 cy, sy;
+
+            matX[0] = 1.0f;
+            matX[1] = 0.0f;
+            matX[2] = 0.0f;
+            matX[3] = 0.0f;
+            matX[4] = cx;
+            matX[5] = sx;
+            matX[6] = 0.0f;
+            matX[7] = -sx;
+            matX[8] = cx;
+
+            cy = (f32)cos(farg0);
+            sy = (f32)sin(farg0);
+            m[0] = cy;
+            m[1] = 0.0f;
+            m[2] = -sy;
+            m[3] = 0.0f;
+            m[4] = 1.0f;
+            m[5] = 0.0f;
+            m[6] = sy;
+            m[7] = 0.0f;
+            m[8] = cy;
+
+            if (m == matX || m == m) {
+                f32 t0 = dotProduct3(m[0], matX[0], m[3], matX[1], m[6], matX[2]);
+                f32 t3 = dotProduct3(m[0], matX[3], m[3], matX[4], m[6], matX[5]);
+                f32 t6 = dotProduct3(m[0], matX[6], m[3], matX[7], m[6], matX[8]);
+                f32 t1 = dotProduct3(m[1], matX[0], m[4], matX[1], m[7], matX[2]);
+                f32 t4 = dotProduct3(m[1], matX[3], m[4], matX[4], m[7], matX[5]);
+                f32 t7 = dotProduct3(m[1], matX[6], m[4], matX[7], m[7], matX[8]);
+                f32 t2 = dotProduct3(m[2], matX[0], m[5], matX[1], m[8], matX[2]);
+                f32 t5 = dotProduct3(m[2], matX[3], m[5], matX[4], m[8], matX[5]);
+                f32 t8 = dotProduct3(m[2], matX[6], m[5], matX[7], m[8], matX[8]);
+                m[0] = t0;
+                m[3] = t3;
+                m[6] = t6;
+                m[1] = t1;
+                m[4] = t4;
+                m[7] = t7;
+                m[2] = t2;
+                m[5] = t5;
+                m[8] = t8;
+            } else {
+                m[0] = dotProduct3(m[0], matX[0], m[3], matX[1], m[6], matX[2]);
+                m[3] = dotProduct3(m[0], matX[3], m[3], matX[4], m[6], matX[5]);
+                m[6] = dotProduct3(m[0], matX[6], m[3], matX[7], m[6], matX[8]);
+                m[1] = dotProduct3(m[1], matX[0], m[4], matX[1], m[7], matX[2]);
+                m[4] = dotProduct3(m[1], matX[3], m[4], matX[4], m[7], matX[5]);
+                m[7] = dotProduct3(m[1], matX[6], m[4], matX[7], m[7], matX[8]);
+                m[2] = dotProduct3(m[2], matX[0], m[5], matX[1], m[8], matX[2]);
+                m[5] = dotProduct3(m[2], matX[3], m[5], matX[4], m[8], matX[5]);
+                m[8] = dotProduct3(m[2], matX[6], m[5], matX[7], m[8], matX[8]);
             }
-            goto loop_27;
+
+            *(f32 *)(arg0 + 0xCC) = lbl_80498E18[0] + *(f32 *)(arg0 + 0xC0) * -dist;
+            *(f32 *)(arg0 + 0xD0) = lbl_80498E18[1] + *(f32 *)(arg0 + 0xC4) * -dist;
+            *(f32 *)(arg0 + 0xD4) = lbl_80498E18[2] + *(f32 *)(arg0 + 0xC8) * -dist;
+            *(f32 *)(arg0 + 0xCC) += *(f32 *)(arg0 + 0xA8) * -offX + *(f32 *)(arg0 + 0xB4) * -offY;
+            *(f32 *)(arg0 + 0xD0) += *(f32 *)(arg0 + 0xAC) * -offX + *(f32 *)(arg0 + 0xB8) * -offY;
+            *(f32 *)(arg0 + 0xD4) += *(f32 *)(arg0 + 0xB0) * -offX + *(f32 *)(arg0 + 0xBC) * -offY;
+
+            if (sCurrentUiView == 0 || (getGroundHeightAndNormal(0) + 2.0f * fovY) < *(f32 *)(arg0 + 0xD0)) {
+                break;
+            }
+            pitch += 0.0019634955f;
         }
     } else {
-        M2C_FIELD(arg0, f32 *, 0xAC) = (f32)lbl_80563A04;
-        M2C_FIELD(arg0, f32 *, 0xA8) = (f32)lbl_80563A14;
-        M2C_FIELD(arg0, f32 *, 0xB0) = (f32)lbl_80563A04;
-        M2C_FIELD(arg0, f32 *, 0xB4) = (f32)lbl_80563A04;
-        M2C_FIELD(arg0, f32 *, 0xB8) = (f32)lbl_80563A14;
-        M2C_FIELD(arg0, f32 *, 0xBC) = (f32)lbl_80563A04;
-        M2C_FIELD(arg0, f32 *, 0xC0) = (f32)lbl_80563A04;
-        M2C_FIELD(arg0, f32 *, 0xC4) = (f32)lbl_80563A04;
-        M2C_FIELD(arg0, f32 *, 0xC8) = (f32)lbl_80563A14;
-        M2C_FIELD(arg0, f32 *, 0xCC) = (f32)lbl_80563A04;
-        M2C_FIELD(arg0, f32 *, 0xD0) = (f32)lbl_80563A04;
-        M2C_FIELD(arg0, f32 *, 0xD4) = (f32)lbl_80563A04;
-        sp1C = lbl_80563A04;
-        sp20 = farg0;
-        sp24 = lbl_80563A04;
-        buildEulerRotationMatrix(&sp4C, &sp1C);
-        mat33Mul(arg0 + 0xA8, &sp4C, arg0 + 0xA8);
-        sp10 = var_f31;
-        sp14 = lbl_80563A04;
-        sp18 = lbl_80563A04;
-        buildEulerRotationMatrix(&sp28, &sp10);
-        mat33Mul(arg0 + 0xA8, &sp28, arg0 + 0xA8);
-        temp_f6 = (M2C_FIELD(arg0, f32 *, 0xD0) - M2C_FIELD(M2C_FIELD(arg0, void **, 8), f32 *, 0x594)) + M2C_FIELD(arg0, f32 *, 0xF4);
-        temp_f7_2 = (M2C_FIELD(arg0, f32 *, 0xD4) - M2C_FIELD(arg0, f32 *, 0xEC)) + M2C_FIELD(arg0, f32 *, 0xF8);
-        temp_f1_10 = M2C_FIELD(arg0, f32 *, 0xF0) + M2C_FIELD(arg0, f32 *, 0xCC);
-        M2C_FIELD(arg0, f32 *, 0xD0) = temp_f6;
-        M2C_FIELD(arg0, f32 *, 0xD4) = temp_f7_2;
-        M2C_FIELD(arg0, f32 *, 0xCC) = temp_f1_10;
-        temp_f6_2 = (temp_f7_2 * M2C_FIELD(arg0, f32 *, 0xC0)) + ((temp_f1_10 * M2C_FIELD(arg0, f32 *, 0xA8)) + (temp_f6 * M2C_FIELD(arg0, f32 *, 0xB4)));
-        M2C_FIELD(arg0, f32 *, 0xCC) = temp_f6_2;
-        temp_f3_2 = (temp_f7_2 * M2C_FIELD(arg0, f32 *, 0xC4)) + ((temp_f6_2 * M2C_FIELD(arg0, f32 *, 0xAC)) + (temp_f6 * M2C_FIELD(arg0, f32 *, 0xB8)));
-        M2C_FIELD(arg0, f32 *, 0xD0) = temp_f3_2;
-        M2C_FIELD(arg0, f32 *, 0xD4) = (f32)((temp_f7_2 * M2C_FIELD(arg0, f32 *, 0xC8)) + ((temp_f6_2 * M2C_FIELD(arg0, f32 *, 0xB0)) + (temp_f3_2 * M2C_FIELD(arg0, f32 *, 0xBC))));
+        *(f32 *)(arg0 + 0xAC) = 0.0f;
+        *(f32 *)(arg0 + 0xA8) = 1.0f;
+        *(f32 *)(arg0 + 0xB0) = 0.0f;
+        *(f32 *)(arg0 + 0xB4) = 0.0f;
+        *(f32 *)(arg0 + 0xB8) = 1.0f;
+        *(f32 *)(arg0 + 0xBC) = 0.0f;
+        *(f32 *)(arg0 + 0xC0) = 0.0f;
+        *(f32 *)(arg0 + 0xC4) = 0.0f;
+        *(f32 *)(arg0 + 0xC8) = 1.0f;
+        *(f32 *)(arg0 + 0xCC) = 0.0f;
+        *(f32 *)(arg0 + 0xD0) = 0.0f;
+        *(f32 *)(arg0 + 0xD4) = 0.0f;
+
+        eulerY[0] = 0.0f;
+        eulerY[1] = farg0;
+        eulerY[2] = 0.0f;
+        buildEulerRotationMatrix(rotY, eulerY);
+        mat33Mul(arg0 + 0xA8, rotY, arg0 + 0xA8);
+
+        eulerX[0] = pitch;
+        eulerX[1] = 0.0f;
+        eulerX[2] = 0.0f;
+        buildEulerRotationMatrix(rotX, eulerX);
+        mat33Mul(arg0 + 0xA8, rotX, arg0 + 0xA8);
+
+        *(f32 *)(arg0 + 0xD0) = (*(f32 *)(arg0 + 0xD0) - *(f32 *)(*(u8 **)(arg0 + 8) + 0x594)) + *(f32 *)(arg0 + 0xF4);
+        *(f32 *)(arg0 + 0xD4) = (*(f32 *)(arg0 + 0xD4) - *(f32 *)(arg0 + 0xEC)) + *(f32 *)(arg0 + 0xF8);
+        *(f32 *)(arg0 + 0xCC) = *(f32 *)(arg0 + 0xCC) + *(f32 *)(arg0 + 0xF0);
+        mtx33_mult_vec((f32 *)(arg0 + 0xA8), (f32 *)(arg0 + 0xCC), (f32 *)(arg0 + 0xCC));
     }
 }
-
-#pragma push
-#pragma scheduling invalid_target
+#pragma pop
 /* Second-stage setup of a UI car object (its constructor CarUIModel_construct calls it
  * with reloadParams 0).  Clears the object's state and installs its defaults:
  * opaque black at +0xC, the 1.5 wheel scale at +0x98, an identity rotation
@@ -1386,6 +1390,7 @@ void *fn_80255758(void *arg0, s32 arg1, s32 arg2) {
     extern int __cntlzw(unsigned int);
     extern void *memmove(void *, const void *, unsigned long);
     extern void Abend_Panic(const char *, ...);
+    s32 index2;
     (void)arg2;
     if (arg0 != 0) {
         *(void **)arg0 = lbl_80344B98;
@@ -1421,14 +1426,13 @@ void *fn_80255758(void *arg0, s32 arg1, s32 arg2) {
         {
             s32 index2;
             void **cursor2;
-            void *obj2;
-            void **slot2;
-            index2 = 0;
             cursor2 = gCarStreamRecords;
+            index2 = 0;
             while (index2 < gCarStreamRecordCount) {
                 if (((unsigned int)__cntlzw((unsigned int)getLoadState(*(s32 *)((u8 *)*cursor2 + 0x20))) >> 5)) {
-                    obj2 = gCarStreamRecords[index2];
-                    slot2 = &gCarStreamRecords[index2];
+                    void *obj2;
+                    void **slot2 = &gCarStreamRecords[index2];
+                    obj2 = *slot2;
                     if (obj2) {
                         destroyResourceHandle(*(s32 *)((u8 *)obj2 + 0x20));
                         ((s32 (*)(void *))fn_80128668)(obj2);
@@ -1641,9 +1645,8 @@ void fn_80255B5C(void *arg0) {
     extern void releaseLastUiCameraSlot(void);
     extern int stricmp(const char *, const char *);
     Obj58 *obj58 = (Obj58 *)arg0;
-    char *dst;
-    register s32 i;
     register StringEntry **entries;
+    register long i;
 
     destroyUiCarObject(*(void **)((char *)arg0 + 8));
     if (obj78->name78[0] != 0) {
@@ -1735,12 +1738,372 @@ scan58_test:
             shutdownUiResources();
     }
 }
-#pragma scheduling on
-void fn_80255D3C(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, float farg0) { typedef struct { char name[0x20]; s32 id; s32 refCount; } StringEntry; typedef struct { float x, y, z; } Vec3; typedef struct { char pad0[0x10]; char n10[0x20]; u8 f30; char pad31[7]; char n38[0x20]; char n58[0x20]; char n78[0x20]; } Obj; extern void *gCarStreamRecords[]; extern s32 gCarStreamRecordCount; extern u8 lbl_8055F330; extern float lbl_8055F334, lbl_8055F338; extern float lbl_80563A04, lbl_80563A10, lbl_80563A14, lbl_80563A20, lbl_80563A24, lbl_80563A28; extern float lbl_80563A48, lbl_80563A74, lbl_80563A78, lbl_80563A88, lbl_80563A8C; extern double lbl_80563A80; extern char gStringPool[]; extern s32 isTileCaptureActive(void); extern float getActiveTimeSeconds(void); extern void stepVehicleSimulation(float); extern void boundedSprintf(void *, int, const char *, ...); extern s32 getLoadState(s32); extern s32 advanceResourceSetLoadThunk(s32, void *); extern void releaseStreamObject(s32); extern int stricmp(const char *, const char *); extern void Abend_Log(void *, ...); extern void fn_80253510(void *, unsigned char *); extern void *findRecordByName(void *, int); extern void fn_80253104(s32, void *); extern s32 lerpPackedColor(s32, s32, float); extern void MRModel_GetBoundingBoxArray(s32, float *); extern void getModelInstanceTolerance(s32); extern void mslSqrt(); extern void setParticleFrameTimeAndAllowAddsThunk(float); extern void endParticleUpdatePassAlias(void); extern void emitStunParticleInBox(void *, float *, float, float, float); extern void getUiCameraView(s32, void *); extern void buildUiViewFromVehicle(void *, int, int); extern void DrawList_getViewParams(void *, void *, void *, void *); extern void fn_80254938(void *, s32, s32, s32, s32, float, float); char *msg = gStringPool; Obj *o = (Obj *)arg0; char *src; char *dst; char ch; s32 count; s32 i; s32 cond; s32 found; s32 freeIdx; StringEntry **entries; StringEntry *entry; unsigned char *obj; float dt; Vec3 spA0; float sp40[28]; float sp28[6]; Vec3 sp18; s32 sp14, sp10, spC, sp8; float temp_f0, temp_f2, var_f1; register float var_f4; s32 isLive; unsigned int target; float a0, a9c; dt = farg0; lbl_8055F334 = dt; if (isTileCaptureActive() != 0) { dt = lbl_80563A04; lbl_8055F334 = dt; } if (*(s32 *)((u8 *)arg0 + 4) == 0) { lbl_8055F338 = lbl_8055F338 + dt; } if (sCurrentUiView != 0 && *(s32 *)((u8 *)arg0 + 4) == 0) { stepVehicleSimulation(dt); } cond = 0; if (o->f30 != 0 && getActiveTimeSeconds() - *(float *)((u8 *)arg0 + 0x34) > lbl_80563A74) { cond = 1; } if (cond != 0 && (s8)o->n58[0] == 0) { o->f30 = 0; boundedSprintf(o->n58, 0x20, lbl_8055C128, o->n10); src = o->n10; dst = o->n38; count = 0x20; goto copyA; checkA: if (--count > 0) goto copyA; dst[-1] = 0; goto endA; copyA: ch = *src++; *dst++ = ch; if ((s8)ch != 0) goto checkA; endA: entries = (StringEntry **)gCarStreamRecords; freeIdx = -1; i = 0; goto scanTest; scanBody: if (((unsigned int)__cntlzw((unsigned int)getLoadState((*entries)->id)) >> 5)) { freeIdx = i; goto scanNext; } if (stricmp((*entries)->name, o->n58) == 0) { entry = ((StringEntry **)gCarStreamRecords)[i]; entry->refCount = entry->refCount + 1; found = 1; goto scanDone; } scanNext: entries++; i++; scanTest: if (i < gCarStreamRecordCount) goto scanBody; entry = ((StringEntry **)gCarStreamRecords)[freeIdx]; src = o->n58; count = 0x20; dst = entry->name; goto copyB; checkB: if (--count > 0) goto copyB; dst[-1] = 0; goto endB; copyB: ch = *src++; *dst++ = ch; if ((s8)ch != 0) goto checkB; endB: if (advanceResourceSetLoadThunk(entry->id, entry) != 0) { entry->refCount = 1; found = 1; } else { Abend_Log(msg + 0x294, entry); dst = entry->name; src = sEmptyString; count = 0x20; goto copyC; checkC: if (--count > 0) goto copyC; dst[-1] = 0; goto endC; copyC: ch = *src++; *dst++ = ch; if ((s8)ch != 0) goto checkC; endC: entry->refCount = 0; found = 0; } scanDone: if (found == 0) { Abend_Log(msg + 0x2BC, o->n58); o->n58[0] = 0; } } else if ((s8)o->n58[0] != 0) { if ((s8)o->n58[0] == 0) { Abend_Log(msg + 0x2D8); isLive = 0; } else { entries = (StringEntry **)gCarStreamRecords; i = 0; goto liveTest; liveBody: if (stricmp((*entries)->name, o->n58) == 0) { isLive = (getLoadState(((StringEntry **)gCarStreamRecords)[i]->id) - 2) == 0; goto liveDone; } entries++; i++; liveTest: if (i < gCarStreamRecordCount) goto liveBody; isLive = 0; } liveDone: if (isLive != 0) { if ((s8)o->n78[0] != 0) { destroyUiCarObject(*(void **)((u8 *)arg0 + 8)); entries = (StringEntry **)gCarStreamRecords; i = 0; goto relTest; relBody: if (stricmp((*entries)->name, o->n78) == 0) { entry = ((StringEntry **)gCarStreamRecords)[i]; if (--entry->refCount == 0) { releaseStreamObject(entry->id); src = sEmptyString; count = 0x20; dst = entry->name; goto copyD; checkD: if (--count > 0) goto copyD; dst[-1] = 0; goto endD; copyD: ch = *src++; *dst++ = ch; if ((s8)ch != 0) goto checkD; endD: ; } goto relDone; } entries++; i++; relTest: if (i < gCarStreamRecordCount) goto relBody; } relDone: fn_80253510(*(void **)((u8 *)arg0 + 8), (unsigned char *)o->n38); ((void (*)(void *, int))setUiCarModelTinted)(arg0, (*(unsigned int *)((char *)findRecordByName(o->n38, 0) + 0xA0) >> 2) & 1); if (sCurrentUiView != 0) { fn_80253104(*(s32 *)((u8 *)arg0 + 4), (char *)*(void **)((u8 *)arg0 + 8) + 0x45C); } src = o->n58; dst = o->n78; count = 0x20; goto copyE; checkE: if (--count > 0) goto copyE; dst[-1] = 0; goto endE; copyE: ch = *src++; *dst++ = ch; if ((s8)ch != 0) goto checkE; endE: obj = *(unsigned char **)((u8 *)arg0 + 8); o->n58[0] = 0; target = *(unsigned int *)((u8 *)arg0 + 0xC); o->n38[0] = 0; *(unsigned int *)(obj + 8) = target; *(unsigned int *)(obj + 0xC) = target; *(u8 *)((u8 *)arg0 + 0xDC) = *(u8 *)((u8 *)arg0 + 0xDD); } } if ((s8)o->n58[0] == 0) { obj = *(unsigned char **)((u8 *)arg0 + 8); if (obj[0] != 0 && o->f30 == 0) { target = *(unsigned int *)((u8 *)arg0 + 0xC); if (*(unsigned int *)(obj + 8) != target) { if (*(s32 *)(obj + 8) != 0) { temp_f0 = getActiveTimeSeconds(); var_f4 = lbl_80563A14; temp_f0 = ((temp_f0 - *(float *)(obj + 4)) - lbl_80563A04) / lbl_80563A20; if (var_f4 < temp_f0) {} else var_f4 = temp_f0; if (var_f4 > lbl_80563A04) {} else var_f4 = lbl_80563A04; var_f1 = lbl_80563A10; temp_f2 = lbl_80563A04 + (var_f4 * lbl_80563A14); if (temp_f2 < var_f1) { } else if (temp_f2 > lbl_80563A14) var_f1 = lbl_80563A14; else if (temp_f2 > lbl_80563A04) { var_f1 = lbl_80563A24 * temp_f2; temp_f0 = lbl_80563A28 * temp_f2; var_f1 = var_f1 * temp_f2; temp_f0 = temp_f0 * temp_f2; var_f1 = temp_f2 * var_f1; var_f1 = var_f1 + temp_f0; } else { var_f1 = lbl_80563A24 * temp_f2; temp_f0 = lbl_80563A28 * temp_f2; var_f1 = var_f1 * temp_f2; temp_f0 = temp_f0 * temp_f2; var_f1 = temp_f2 * var_f1; var_f1 = var_f1 - temp_f0; } *(s32 *)(obj + 0xC) = lerpPackedColor(*(s32 *)(obj + 0xC), *(s32 *)(obj + 8), var_f1); } else { *(unsigned int *)(obj + 0xC) = target; } *(unsigned int *)(obj + 8) = target; *(float *)(obj + 4) = getActiveTimeSeconds(); } } } obj = *(unsigned char **)((u8 *)arg0 + 8); temp_f0 = *(float *)((u8 *)arg0 + 0x98) + dt; *(float *)((u8 *)arg0 + 0x98) = temp_f0; if (obj[0] == 0) { if (temp_f0 > lbl_80563A48) { float t = *(float *)((u8 *)arg0 + 0x9C); a0 = *(float *)((u8 *)arg0 + 0xA0) + lbl_80563A78 * dt; a9c = t + kUiSmoothFactor * (lbl_80563A68 - t); *(float *)((u8 *)arg0 + 0xA0) = a0; *(float *)((u8 *)arg0 + 0x9C) = a9c; } fn_80254938(arg0, arg1, arg2, arg3, arg4, *(float *)((u8 *)arg0 + 0xA0), *(float *)((u8 *)arg0 + 0x9C)); return; } MRModel_GetBoundingBoxArray(*(s32 *)(obj + 0x10), sp28); getModelInstanceTolerance(*(s32 *)((char *)*(void **)((u8 *)arg0 + 8) + 0x10)); { float dy = sp28[3] - sp28[2]; float dx = sp28[1] - sp28[0]; float dz = sp28[5] - sp28[4]; mslSqrt(dz * dz + (dx * dx + dy * dy)); } mslSqrt(lbl_80563A80); if (*(s32 *)((u8 *)arg0 + 4) == 0) { void **list; float k = lbl_80563A88; float zero = lbl_80563A04; setParticleFrameTimeAndAllowAddsThunk(lbl_8055F338); list = gActiveModelTable; i = 0; while (i < gActiveModelCount) { if (*(u8 *)((char *)*list + 0x118) != 0) { sp18.x = zero; sp18.y = zero; sp18.z = zero; if (*(s32 *)((u8 *)arg0 + 0x120) == 0) { if (sCurrentUiView != 0) { getUiCameraView(i, sp40); } else { buildUiViewFromVehicle(sp40, *(s32 *)((u8 *)arg0 + 0xE4), (int)*(void **)((u8 *)arg0 + 8)); spA0.x = sp40[6] * k; spA0.y = sp40[7] * k; spA0.z = sp40[8] * k; sp18 = spA0; } } emitStunParticleInBox((char *)*(void **)((char *)*list + 8) + 0x598, &sp18.x, lbl_80563A14, lbl_80563A8C, lbl_80563A14); } list++; i++; } endParticleUpdatePassAlias(); } DrawList_getViewParams(&spC, &sp14, &sp10, &sp8); if (*(float *)((u8 *)arg0 + 0x98) > lbl_80563A48) { float t = *(float *)((u8 *)arg0 + 0x9C); a0 = *(float *)((u8 *)arg0 + 0xA0) + lbl_80563A78 * dt; a9c = t + kUiSmoothFactor * (lbl_80563A68 - t); *(float *)((u8 *)arg0 + 0xA0) = a0; *(float *)((u8 *)arg0 + 0x9C) = a9c; } fn_80254938(arg0, arg1, arg2, arg3, arg4, *(float *)((u8 *)arg0 + 0xA0), *(float *)((u8 *)arg0 + 0x9C)); }
-#pragma pop
+#pragma push
+#pragma processor 750
+#pragma use_lmw_stmw off
+void fn_80255D3C(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, float farg0) {
+    typedef struct {
+        char name[0x20];
+        s32 id;
+        s32 refCount;
+    } StringEntry;
+    typedef struct {
+        float x, y, z;
+    } Vec3;
+    typedef struct {
+        char pad0[0x10];
+        char n10[0x20];
+        u8 f30;
+        char pad31[7];
+        char n38[0x20];
+        char n58[0x20];
+        char n78[0x20];
+    } Obj;
+    extern void *gCarStreamRecords[];
+    extern s32 gCarStreamRecordCount;
+    extern float lbl_8055F334, lbl_8055F338;
+    extern float lbl_80563A04, lbl_80563A10, lbl_80563A14, lbl_80563A20, lbl_80563A24, lbl_80563A28;
+    extern float lbl_80563A48, lbl_80563A74, lbl_80563A78, lbl_80563A88, lbl_80563A8C;
+    extern double lbl_80563A80;
+    extern char gStringPool[];
+    extern s32 isTileCaptureActive(void);
+    extern float getActiveTimeSeconds(void);
+    extern void stepVehicleSimulation(float);
+    extern void boundedSprintf(void *, int, const char *, ...);
+    extern s32 getLoadState(s32);
+    extern s32 advanceResourceSetLoadThunk(s32, void *);
+    extern void releaseStreamObject(s32);
+    extern int stricmp(const char *, const char *);
+    extern void Abend_Log(void *, ...);
+    extern void fn_80253510(void *, unsigned char *);
+    extern void *findRecordByName(void *, int);
+    extern void fn_80253104(s32, void *);
+    extern s32 lerpPackedColor(s32, s32, float);
+    extern void MRModel_GetBoundingBoxArray(s32, float *);
+    extern void getModelInstanceTolerance(s32);
+    extern void mslSqrt();
+    extern void setParticleFrameTimeAndAllowAddsThunk(float);
+    extern void endParticleUpdatePassAlias(void);
+    extern void emitStunParticleInBox(void *, float *, float, float, float);
+    extern void getUiCameraView(s32, void *);
+    extern void buildUiViewFromVehicle(void *, int, int);
+    extern void DrawList_getViewParams(void *, void *, void *, void *);
+    extern void fn_80254938(void *, s32, s32, s32, s32, float, float);
 
-#pragma scheduling on
-#pragma use_lmw_stmw on
+    char *msg = gStringPool;
+    Obj *o = (Obj *)arg0;
+    s32 cond;
+    unsigned char *obj;
+    float dt;
+    float sp40[30];
+    float sp28[6];
+    Vec3 sp18;
+    s32 sp14, sp10, spC, sp8;
+    float temp_f0, temp_f2, var_f1, var_f4;
+    unsigned int target;
+    float a0, a9c;
+
+    dt = farg0;
+    lbl_8055F334 = dt;
+    if (isTileCaptureActive() != 0) {
+        dt = lbl_80563A04;
+        lbl_8055F334 = dt;
+    }
+    if (*(s32 *)((u8 *)arg0 + 4) == 0) {
+        lbl_8055F338 = lbl_8055F338 + dt;
+    }
+    if (sCurrentUiView != 0 && *(s32 *)((u8 *)arg0 + 4) == 0) {
+        stepVehicleSimulation(dt);
+    }
+    cond = 0;
+    if (o->f30 != 0 && getActiveTimeSeconds() - *(float *)((u8 *)arg0 + 0x34) > lbl_80563A74) {
+        cond = 1;
+    }
+    if (cond != 0 && (s8)o->n58[0] == 0) {
+        char *src;
+        char *dst;
+        char ch;
+        s32 count;
+        s32 i;
+        s32 found;
+        s32 freeIdx;
+        StringEntry **entries;
+        StringEntry *entry;
+
+        o->f30 = 0;
+        boundedSprintf(o->n58, 0x20, lbl_8055C128, o->n10);
+        src = o->n10;
+        dst = o->n38;
+        count = 0x20;
+        goto copyA;
+    checkA:
+        if (--count > 0) goto copyA;
+        dst[-1] = 0;
+        goto endA;
+    copyA:
+        ch = *src++;
+        *dst++ = ch;
+        if ((s8)ch != 0) goto checkA;
+    endA:
+        entries = (StringEntry **)gCarStreamRecords;
+        freeIdx = -1;
+        i = 0;
+        goto scanTest;
+    scanBody:
+        if (((unsigned int)__cntlzw((unsigned int)getLoadState((*entries)->id)) >> 5)) {
+            freeIdx = i;
+            goto scanNext;
+        }
+        if (stricmp((*entries)->name, o->n58) == 0) {
+            entry = ((StringEntry **)gCarStreamRecords)[i];
+            entry->refCount = entry->refCount + 1;
+            found = 1;
+            goto scanDone;
+        }
+    scanNext:
+        entries++;
+        i++;
+    scanTest:
+        if (i < gCarStreamRecordCount) goto scanBody;
+        entry = ((StringEntry **)gCarStreamRecords)[freeIdx];
+        src = o->n58;
+        count = 0x20;
+        dst = entry->name;
+        goto copyB;
+    checkB:
+        if (--count > 0) goto copyB;
+        dst[-1] = 0;
+        goto endB;
+    copyB:
+        ch = *src++;
+        *dst++ = ch;
+        if ((s8)ch != 0) goto checkB;
+    endB:
+        if (advanceResourceSetLoadThunk(entry->id, entry) != 0) {
+            entry->refCount = 1;
+            found = 1;
+        } else {
+            Abend_Log(msg + 0x294, entry);
+            dst = entry->name;
+            src = sEmptyString;
+            count = 0x20;
+            goto copyC;
+        checkC:
+            if (--count > 0) goto copyC;
+            dst[-1] = 0;
+            goto endC;
+        copyC:
+            ch = *src++;
+            *dst++ = ch;
+            if ((s8)ch != 0) goto checkC;
+        endC:
+            entry->refCount = 0;
+            found = 0;
+        }
+    scanDone:
+        if (found == 0) {
+            Abend_Log(msg + 0x2BC, o->n58);
+            o->n58[0] = 0;
+        }
+    } else if ((s8)o->n58[0] != 0) {
+        s32 isLive;
+        if ((s8)o->n58[0] == 0) {
+            Abend_Log(msg + 0x2D8);
+            isLive = 0;
+        } else {
+            StringEntry **entries = (StringEntry **)gCarStreamRecords;
+            s32 i = 0;
+            goto liveTest;
+        liveBody:
+            if (stricmp((*entries)->name, o->n58) == 0) {
+                isLive = (getLoadState(((StringEntry **)gCarStreamRecords)[i]->id) - 2) == 0;
+                goto liveDone;
+            }
+            entries++;
+            i++;
+        liveTest:
+            if (i < gCarStreamRecordCount) goto liveBody;
+            isLive = 0;
+        }
+    liveDone:
+        if (isLive != 0) {
+            char *src;
+            char *dst;
+            char ch;
+            s32 count;
+            if ((s8)o->n78[0] != 0) {
+                StringEntry **entries;
+                s32 i;
+                destroyUiCarObject(*(void **)((u8 *)arg0 + 8));
+                entries = (StringEntry **)gCarStreamRecords;
+                i = 0;
+                goto relTest;
+            relBody:
+                if (stricmp((*entries)->name, o->n78) == 0) {
+                    StringEntry *entry = ((StringEntry **)gCarStreamRecords)[i];
+                    if (--entry->refCount == 0) {
+                        releaseStreamObject(entry->id);
+                        src = sEmptyString;
+                        count = 0x20;
+                        dst = entry->name;
+                        goto copyD;
+                    checkD:
+                        if (--count > 0) goto copyD;
+                        dst[-1] = 0;
+                        goto endD;
+                    copyD:
+                        ch = *src++;
+                        *dst++ = ch;
+                        if ((s8)ch == 0) goto relDone;
+                        goto checkD;
+                    endD:
+                        ;
+                    }
+                    goto relDone;
+                }
+                entries++;
+                i++;
+            relTest:
+                if (i < gCarStreamRecordCount) goto relBody;
+            }
+        relDone:
+            fn_80253510(*(void **)((u8 *)arg0 + 8), (unsigned char *)o->n38);
+            ((void (*)(void *, int))setUiCarModelTinted)(arg0, (*(unsigned int *)((char *)findRecordByName(o->n38, 0) + 0xA0) >> 2) & 1);
+            if (sCurrentUiView != 0) {
+                fn_80253104(*(s32 *)((u8 *)arg0 + 4), (char *)*(void **)((u8 *)arg0 + 8) + 0x45C);
+            }
+            src = o->n58;
+            dst = o->n78;
+            count = 0x20;
+            goto copyE;
+        checkE:
+            if (--count > 0) goto copyE;
+            dst[-1] = 0;
+            goto endE;
+        copyE:
+            ch = *src++;
+            *dst++ = ch;
+            if ((s8)ch != 0) goto checkE;
+        endE:
+            obj = *(unsigned char **)((u8 *)arg0 + 8);
+            o->n58[0] = 0;
+            target = *(unsigned int *)((u8 *)arg0 + 0xC);
+            o->n38[0] = 0;
+            *(unsigned int *)(obj + 8) = target;
+            *(unsigned int *)(obj + 0xC) = target;
+            *(u8 *)((u8 *)arg0 + 0xDC) = *(u8 *)((u8 *)arg0 + 0xDD);
+        }
+    }
+    if ((s8)o->n58[0] == 0) {
+        obj = *(unsigned char **)((u8 *)arg0 + 8);
+        if (obj[0] != 0 && o->f30 == 0) {
+            target = *(unsigned int *)((u8 *)arg0 + 0xC);
+            if (*(unsigned int *)(obj + 8) != target) {
+                if (*(s32 *)(obj + 8) != 0) {
+                    temp_f0 = getActiveTimeSeconds();
+                    var_f4 = lbl_80563A14;
+                    temp_f0 = ((temp_f0 - *(float *)(obj + 4)) - lbl_80563A04) / lbl_80563A20;
+                    var_f4 = (var_f4 < temp_f0) ? var_f4 : temp_f0;
+                    var_f4 = (var_f4 > lbl_80563A04) ? var_f4 : lbl_80563A04;
+                    var_f1 = lbl_80563A10;
+                    temp_f2 = lbl_80563A04 + (var_f4 * lbl_80563A14);
+                    if (temp_f2 < var_f1) {
+                        var_f1 = lbl_80563A10;
+                    } else if (temp_f2 > lbl_80563A14) {
+                        var_f1 = lbl_80563A14;
+                    } else if (temp_f2 > lbl_80563A04) {
+                        var_f1 = lbl_80563A24 * temp_f2;
+                        temp_f0 = lbl_80563A28 * temp_f2;
+                        var_f1 = var_f1 * temp_f2;
+                        temp_f0 = temp_f0 * temp_f2;
+                        var_f1 = temp_f2 * var_f1;
+                        var_f1 = var_f1 + temp_f0;
+                    } else {
+                        var_f1 = lbl_80563A24 * temp_f2;
+                        temp_f0 = lbl_80563A28 * temp_f2;
+                        var_f1 = var_f1 * temp_f2;
+                        temp_f0 = temp_f0 * temp_f2;
+                        var_f1 = temp_f2 * var_f1;
+                        var_f1 = var_f1 - temp_f0;
+                    }
+                    *(s32 *)(obj + 0xC) = lerpPackedColor(*(s32 *)(obj + 0xC), *(s32 *)(obj + 8), var_f1);
+                } else {
+                    *(unsigned int *)(obj + 0xC) = target;
+                }
+                *(unsigned int *)(obj + 8) = target;
+                *(float *)(obj + 4) = getActiveTimeSeconds();
+            }
+        }
+    }
+    obj = *(unsigned char **)((u8 *)arg0 + 8);
+    temp_f0 = *(float *)((u8 *)arg0 + 0x98) + dt;
+    *(float *)((u8 *)arg0 + 0x98) = temp_f0;
+    if (obj[0] == 0) {
+        if (temp_f0 > lbl_80563A48) {
+            float t = *(float *)((u8 *)arg0 + 0x9C);
+            a0 = *(float *)((u8 *)arg0 + 0xA0) + lbl_80563A78 * dt;
+            a9c = t + kUiSmoothFactor * (lbl_80563A68 - t);
+            *(float *)((u8 *)arg0 + 0xA0) = a0;
+            *(float *)((u8 *)arg0 + 0x9C) = a9c;
+        }
+        fn_80254938(arg0, arg1, arg2, arg3, arg4, *(float *)((u8 *)arg0 + 0xA0), *(float *)((u8 *)arg0 + 0x9C));
+        return;
+    }
+    MRModel_GetBoundingBoxArray(*(s32 *)(obj + 0x10), sp28);
+    getModelInstanceTolerance(*(s32 *)((char *)*(void **)((u8 *)arg0 + 8) + 0x10));
+    {
+        float dx = sp28[1] - sp28[0];
+        float dy = sp28[3] - sp28[2];
+        float dz = sp28[5] - sp28[4];
+        mslSqrt(dz * dz + (dx * dx + dy * dy));
+    }
+    mslSqrt(lbl_80563A80);
+    if (*(s32 *)((u8 *)arg0 + 4) == 0) {
+        void **list;
+        float k;
+        float zero;
+        s32 i;
+        setParticleFrameTimeAndAllowAddsThunk(lbl_8055F338);
+        k = lbl_80563A88;
+        zero = lbl_80563A04;
+        list = gActiveModelTable;
+        i = 0;
+        while (i < gActiveModelCount) {
+            if (*(u8 *)((char *)*list + 0x118) != 0) {
+                sp18.x = zero;
+                sp18.y = zero;
+                sp18.z = zero;
+                if (*(s32 *)((u8 *)arg0 + 0x120) == 0) {
+                    if (sCurrentUiView != 0) {
+                        getUiCameraView(i, sp40);
+                    } else {
+                        buildUiViewFromVehicle(sp40, *(s32 *)((u8 *)arg0 + 0xE4), (int)*(void **)((u8 *)arg0 + 8));
+                        sp40[24] = sp40[6] * k;
+                        sp40[25] = sp40[7] * k;
+                        sp40[26] = sp40[8] * k;
+                    }
+                    sp18.x = sp40[24];
+                    sp18.y = sp40[25];
+                    sp18.z = sp40[26];
+                }
+                emitStunParticleInBox((char *)*(void **)((char *)*list + 8) + 0x598, &sp18.x, lbl_80563A14, lbl_80563A8C, lbl_80563A14);
+            }
+            list++;
+            i++;
+        }
+        endParticleUpdatePassAlias();
+    }
+    DrawList_getViewParams(&spC, &sp14, &sp10, &sp8);
+    if (*(float *)((u8 *)arg0 + 0x98) > lbl_80563A48) {
+        float t = *(float *)((u8 *)arg0 + 0x9C);
+        a0 = *(float *)((u8 *)arg0 + 0xA0) + lbl_80563A78 * dt;
+        a9c = t + kUiSmoothFactor * (lbl_80563A68 - t);
+        *(float *)((u8 *)arg0 + 0xA0) = a0;
+        *(float *)((u8 *)arg0 + 0x9C) = a9c;
+    }
+    fn_80254938(arg0, arg1, arg2, arg3, arg4, *(float *)((u8 *)arg0 + 0xA0), *(float *)((u8 *)arg0 + 0x9C));
+}
+#pragma pop
 
 #pragma dont_inline reset
 
