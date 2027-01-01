@@ -1328,6 +1328,7 @@ void gxSetDefaultLightDirection(float *p, float v) {
     extern char gPendingTevState[0x60];
     float z, y, x;
     float *out;
+    do {
     x = p[0];
     out = (float *)gPendingTevState;
     y = p[1];
@@ -1337,6 +1338,7 @@ void gxSetDefaultLightDirection(float *p, float v) {
     out[5] = z;
     out[6] = v;
     gPendingTevState[0x5C] = 1;
+    } while (0);
 }
 void gxApplyPendingClear(void);
 #pragma push
@@ -2032,24 +2034,11 @@ void gxSyncRenderState(void) {
     extern void GXSetChanCtrl(int, int, int, int, unsigned int, int, int);
 
     float lightPos[3];
-    volatile unsigned char whiteColor[4];
-    volatile unsigned char blackColor[4];
-    int tevWord;
-    volatile unsigned char tevColor[4];
-    volatile unsigned char fogColor[4];
-    int lightColorWord;
-    int matColor0;
-    volatile unsigned char matColor2[4];
-    volatile unsigned char ambColor0[4];
-    int ambient2Color;
-    volatile unsigned char lightColor[4];
+    GXColor whiteColor;
+    GXColor blackColor;
     unsigned int diff;
-    register GXState802D0EEC *s = (GXState802D0EEC *)lbl_804C5650;
-    unsigned char *pB0;
     int lo, hi;
-    int fogType;
     float scale;
-    unsigned int packed;
 
     if ((unsigned char)sSkipRenderStateSync != 0)
         return;
@@ -2070,8 +2059,7 @@ void gxSyncRenderState(void) {
         if (diff & 0x10)
             GXSetAlphaUpdate((unsigned char)(((unsigned int)gxRenderStateFlags >> 4) & 1));
         if (diff & 0x20) {
-            tevWord = (int)gTevColor2;
-            ((void (*)(int, void *))GXSetTevColor)(2, &tevWord);
+            ((void (*)(int, GXColor))GXSetTevColor)(2, *(GXColor *)&gTevColor2);
         }
         if (diff & 0x40) {
             if ((unsigned int)gxRenderStateFlags & 0x40) {
@@ -2081,7 +2069,7 @@ void gxSyncRenderState(void) {
                 GXSetDstAlpha(1, lbl_8055FD60);
                 gxResetAlphaCompare();
             }
-            s->raw[0xB0] = 1;
+            sBssGap_B0_802CF850[0] = 1;
         }
         if (diff & 0x80) {
             if (gRequestedBlendMode == gNoBlendMode) {
@@ -2092,10 +2080,10 @@ void gxSyncRenderState(void) {
                 GXSetBlendMode(1, gxRemapBlendFactor(hi), lo, 5);
             }
             gAppliedBlendMode = gRequestedBlendMode;
-            s->raw[0xB0] = 1;
+            sBssGap_B0_802CF850[0] = 1;
         }
         if (diff & 0x100)
-            s->raw[0xB0] = 1;
+            sBssGap_B0_802CF850[0] = 1;
         lbl_8055FD74 = (unsigned int)gxRenderStateFlags;
     }
 
@@ -2109,90 +2097,68 @@ void gxSyncRenderState(void) {
             GXSetBlendMode(0, 0, 0, 5);
         } else {
             int hi2 = (int)gRequestedBlendMode >> 8;
-            diff = gxRemapBlendFactor((int)gRequestedBlendMode & 0xFF);
-            GXSetBlendMode(1, gxRemapBlendFactor(hi2), diff, 5);
+            int lo2 = gxRemapBlendFactor((int)gRequestedBlendMode & 0xFF);
+            GXSetBlendMode(1, gxRemapBlendFactor(hi2), lo2, 5);
         }
         gAppliedBlendMode = gRequestedBlendMode;
-        s->raw[0xB0] = 1;
+        sBssGap_B0_802CF850[0] = 1;
     }
 
     if (gGxIntParamsPending != 0) {
-        packed = ((unsigned int (*)(unsigned int))gxArgbToRgba)(gGxIntParams[1]);
-        tevColor[3] = packed;
-        tevColor[0] = packed >> 24;
-        tevColor[2] = packed >> 8;
-        tevColor[1] = packed >> 16;
-        ((void (*)(int, void *))GXSetTevColor)(3, (void *)tevColor);
+        ((void (*)(int, GXColor))GXSetTevColor)(
+            3, ((GXColor (*)(unsigned int))gxArgbToRgba)(gGxIntParams[1]));
         gGxIntParamsPending = 0;
     }
 
-    if (s->fog.enabled != 0) {
-        fogType = 0;
-        s->fog.enabled = 0;
-        fogColor[2] = s->fog.c3;
-        fogColor[0] = s->fog.c1;
-        fogColor[1] = s->fog.c2;
-        fogColor[3] = s->fog.c4;
-        if (s->raw[0x4160] != 0)
-            fogType = 2;
-        ((void (*)(int, unsigned char *, void *, float, float, float, float))GXSetFog)(
-            fogType, (unsigned char *)fogColor, &s->fog, s->fog.p0, s->fog.p1,
-            s->fog.p2, s->fog.p3);
+    if (((FogRec802D0EEC *)sFogState_802D2218)->enabled != 0) {
+        ((FogRec802D0EEC *)sFogState_802D2218)->enabled = 0;
+        ((void (*)(int, GXColor, float, float, float, float))GXSetFog)(
+            ((FogRec802D0EEC *)sFogState_802D2218)->c0 ? 2 : 0,
+            *(GXColor *)&((FogRec802D0EEC *)sFogState_802D2218)->c1,
+            ((FogRec802D0EEC *)sFogState_802D2218)->p0,
+            ((FogRec802D0EEC *)sFogState_802D2218)->p1,
+            ((FogRec802D0EEC *)sFogState_802D2218)->p2,
+            ((FogRec802D0EEC *)sFogState_802D2218)->p3);
     }
 
-    if (s->light.enabled != 0) {
-        s->light.enabled = 0;
-        packed = gxPackRGBA(0xFF, 0xFF, 0xFF, 0xFF);
-        whiteColor[3] = packed;
-        whiteColor[0] = packed >> 24;
-        whiteColor[2] = packed >> 8;
-        whiteColor[1] = packed >> 16;
-        packed = gxPackRGBA(0, 0, 0, 0xFF);
-        lightPos[0] = s->light.p0 * lbl_80564FC4;
-        lightPos[2] = s->light.p2 * lbl_80564FC4;
-        lightPos[1] = s->light.p1 * lbl_80564FC4;
-        blackColor[0] = packed >> 24;
-        blackColor[3] = packed;
-        blackColor[2] = packed >> 8;
-        blackColor[1] = packed >> 16;
-        GXInitLightPos(s->light.obj, lightPos[0], lightPos[1], -lightPos[2]);
-        scale = s->light.scale;
-        __repair_narrow_0 = (unsigned char) (int)(scale * (float)s->light.c0);
-        __repair_narrow_1 = (unsigned char) (int)(scale * (float)s->light.c1);
-        __repair_narrow_2 = (unsigned char) (int)(scale * (float)s->light.c2);
-        lightColor[3] = s->light.c3;
-        lightColor[0] = __repair_narrow_0;
-        lightColor[1] = __repair_narrow_1;
-        lightColor[2] = __repair_narrow_2;
-        lightColorWord = *(int *)lightColor;
-        GXInitLightColor(s->light.obj, (unsigned char *)&lightColorWord);
+    if (((LightRec802D0EEC *)&sDefaultLight_802D18E8)->enabled != 0) {
+        GXColor lightColor;
+        ((LightRec802D0EEC *)&sDefaultLight_802D18E8)->enabled = 0;
+        whiteColor = ((GXColor (*)(int, int, int, int))gxPackRGBA)(0xFF, 0xFF, 0xFF, 0xFF);
+        blackColor = ((GXColor (*)(int, int, int, int))gxPackRGBA)(0, 0, 0, 0xFF);
+        lightPos[0] = ((LightRec802D0EEC *)&sDefaultLight_802D18E8)->p0 * lbl_80564FC4;
+        lightPos[1] = ((LightRec802D0EEC *)&sDefaultLight_802D18E8)->p1 * lbl_80564FC4;
+        lightPos[2] = ((LightRec802D0EEC *)&sDefaultLight_802D18E8)->p2 * lbl_80564FC4;
+        GXInitLightPos(((LightRec802D0EEC *)&sDefaultLight_802D18E8)->obj,
+            lightPos[0], lightPos[1], -lightPos[2]);
+        scale = ((LightRec802D0EEC *)&sDefaultLight_802D18E8)->scale;
+        __repair_narrow_0 = (unsigned char)(int)(scale * (float)((LightRec802D0EEC *)&sDefaultLight_802D18E8)->c0);
+        __repair_narrow_1 = (unsigned char)(int)(scale * (float)((LightRec802D0EEC *)&sDefaultLight_802D18E8)->c1);
+        __repair_narrow_2 = (unsigned char)(int)(scale * (float)((LightRec802D0EEC *)&sDefaultLight_802D18E8)->c2);
+        lightColor.a = ((LightRec802D0EEC *)&sDefaultLight_802D18E8)->c3;
+        lightColor.r = __repair_narrow_0;
+        lightColor.g = __repair_narrow_1;
+        lightColor.b = __repair_narrow_2;
+        ((void (*)(void *, GXColor))GXInitLightColor)(
+            ((LightRec802D0EEC *)&sDefaultLight_802D18E8)->obj, lightColor);
         ((void (*)(void *, float, float, int))GXInitLightDistAttn_Internal)(
-            s->light.obj, lbl_80564F8C, lbl_80564F8C, 0);
-        GXLoadLightObjImm(s->light.obj, 1);
-        matColor0 = *(int *)whiteColor;
-        GXSetChanMatColor_Internal(0, &matColor0);
-        packed = gxPackRGBA(0, 0, 0, s->light.c8);
-        matColor2[3] = packed;
-        matColor2[0] = packed >> 24;
-        matColor2[2] = packed >> 8;
-        matColor2[1] = packed >> 16;
-        GXSetChanMatColor_Internal(2, (void *)matColor2);
-        ambColor0[0] = s->light.c4;
-        ambColor0[1] = s->light.c5;
-        ambColor0[2] = s->light.c6;
-        ambColor0[3] = s->light.c7;
-        GXSetChanAmbColor_Internal(0, (void *)ambColor0);
-        ambient2Color = *(int *)blackColor;
-        GXSetChanAmbColor_Internal(2, &ambient2Color);
+            ((LightRec802D0EEC *)&sDefaultLight_802D18E8)->obj, lbl_80564F8C, lbl_80564F8C, 0);
+        GXLoadLightObjImm(((LightRec802D0EEC *)&sDefaultLight_802D18E8)->obj, 1);
+        ((void (*)(int, GXColor))GXSetChanMatColor_Internal)(0, whiteColor);
+        ((void (*)(int, GXColor))GXSetChanMatColor_Internal)(
+            2, ((GXColor (*)(int, int, int, int))gxPackRGBA)(
+                   0, 0, 0, ((LightRec802D0EEC *)&sDefaultLight_802D18E8)->c8));
+        ((void (*)(int, GXColor))GXSetChanAmbColor_Internal)(
+            0, *(GXColor *)&((LightRec802D0EEC *)&sDefaultLight_802D18E8)->c4);
+        ((void (*)(int, GXColor))GXSetChanAmbColor_Internal)(2, blackColor);
     }
 
     if ((unsigned int)(unsigned char)gLightingEnabled != (unsigned int)lbl_8055FD85 ||
         lbl_8055FD84 != 0) {
         lbl_8055FD84 = 0;
-        pB0 = s->raw + 0xB0;
         lbl_8055FD85 = gLightingEnabled;
-        if (*(int *)(pB0 + 4) == 0)
-            *pB0 = 1;
+        if (*(int *)(sBssGap_B0_802CF850 + 4) == 0)
+            sBssGap_B0_802CF850[0] = 1;
         GXSetNumChans(1);
         if ((unsigned char)gLightingEnabled != 0) {
             GXSetChanCtrl(0, 1, 0, 0, 1, 2, 2);
@@ -2288,20 +2254,27 @@ void gxInitPointLight(void *light, const float *viewDir, const float *pos, const
     unsigned char rgba[4];
     float dir[3];
     float x, y, z, mag, invMag;
-    rgba[0]=color[0]; rgba[1]=color[1]; rgba[2]=color[2]; rgba[3]=color[3];
+    rgba[0] = color[0];
+    rgba[1] = color[1];
+    rgba[2] = color[2];
+    rgba[3] = color[3];
     GXInitLightColor(light, rgba);
-    x=viewDir[0]+pos[0];
-    y=viewDir[1]+pos[1];
-    z=viewDir[2]+pos[2];
-    dir[0]=x; dir[1]=y; dir[2]=z;
-    mag=PSVECMag(dir);
+    x = viewDir[0] + pos[0];
+    y = viewDir[1] + pos[1];
+    z = viewDir[2] + pos[2];
+    dir[0] = x;
+    dir[1] = y;
+    dir[2] = z;
+    mag = PSVECMag(dir);
     mag = mag > gxLightMagMin ? mag : gxLightMagMin; /* clamp length to 0.001f */
-    invMag=gxNegOne/mag; /* -1.0f / length */
-    dir[0]*=invMag; dir[1]*=invMag; dir[2]*=invMag;
-    GXGetLightDir_Internal(light,pos[0],pos[1],-pos[2],dir[0],dir[1],-dir[2]);
+    invMag = gxNegOne / mag; /* -1.0f / length */
+    dir[0] *= invMag;
+    dir[1] *= invMag;
+    dir[2] *= invMag;
+    GXGetLightDir_Internal(light, pos[0], pos[1], -pos[2], dir[0], dir[1], -dir[2]);
     {
-        float v=scale*gxHalf; /* scale * 0.5f */
-        GXInitLightAttn(light,gxAttenZero,gxAttenZero,gxAttenOne,v,gxAttenZero,gxAttenOne-v); /* 0, 0, 1, v, 0, 1-v */
+        float v = scale * gxHalf; /* scale * 0.5f */
+        GXInitLightAttn(light, gxAttenZero, gxAttenZero, gxAttenOne, v, gxAttenZero, gxAttenOne - v); /* 0, 0, 1, v, 0, 1-v */
     }
 }
 #undef gxLightMagMin
