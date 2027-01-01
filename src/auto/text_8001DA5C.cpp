@@ -757,11 +757,13 @@ extern "C" void drawLapTitle(s32 lapRecordTable, s32 player) {
     void* carRecord = getCarRecord(player);
     f32 nowSeconds = getGameTimeSeconds();
     LapRecord* lapRecord = (LapRecord*)lapRecordTable;
+    /* The car record's lap counter (offset 0x1C) above the logged one means a new lap just
+     * began: restart this player's lap clock at the current game time. */
     if (*(s32*)((u8*)carRecord + 0x1C) > lapRecord->entries[player].lap) {
         lapRecord->entries[player].time = nowSeconds;
         lapRecord->entries[player].lap = *(s32*)((u8*)carRecord + 0x1C);
     }
-    f32 elapsed = nowSeconds - lapRecord->entries[player].time;
+    f32 elapsed = nowSeconds - lapRecord->entries[player].time;  /* how long this lap has run */
     /* Stack frame: the eight pane ids looked up by name, the fade thresholds, and the
      * scratch strings the panes get drawn with. */
     struct PaneState {
