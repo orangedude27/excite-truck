@@ -5512,6 +5512,45 @@
     }
    }
   },
+  "ray-vs-capsule-contact-intersectmovinglines-and-intersectray": {
+   "title": "Ray-vs-capsule contact: intersectMovingLines and intersectRayCapsule",
+   "topic": "mechanics",
+   "by": "api-qwen4-p1-high-2",
+   "file": "docs/ray-vs-capsule-contact-intersectmovinglines-and-intersectray.md",
+   "updated_at": 1798819457.5291257,
+   "open_to_agents": true,
+   "sha256": "535295f4198c65919a43002de9b66e959bb944099eaf62ea5d3ae7d54f666938",
+   "cites": {
+    "PSVECCrossProduct": {
+     "code": "",
+     "matched": true
+    },
+    "PSVECDotProduct": {
+     "code": "",
+     "matched": true
+    },
+    "PSVECSquareDistance": {
+     "code": "",
+     "matched": true
+    },
+    "debugDrawCapsule": {
+     "code": "",
+     "matched": true
+    },
+    "initCapsuleShape": {
+     "code": "",
+     "matched": true
+    },
+    "intersectMovingLines": {
+     "code": "",
+     "matched": true
+    },
+    "intersectRayCapsule": {
+     "code": "",
+     "matched": true
+    }
+   }
+  },
   "render-subsystem-shutdown": {
    "title": "Render subsystem shutdown",
    "topic": "mechanics",
