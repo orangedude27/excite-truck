@@ -15,7 +15,7 @@ extern "C" const f32 sOneInchInMeters;
 extern "C" {
 __declspec(section ".sdata") extern const char sKeyEWSound[];
 __declspec(section ".sdata") extern const char sKeyVolume[];
-extern const char lbl_8033B578[];
+extern const char sKeyNearDistance[];
 extern const char lbl_80488898[];
 extern u8 sStageSoundList;
 extern u8 lbl_8055EC40;
@@ -3563,7 +3563,7 @@ extern "C" void fn_801FC4E8(void *self, void *arg1) {
                 *(f32 *)((u8 *)item + 8) = value;
             }
             *(f32 *)((u8 *)data->item + 0x6C) =
-                ((ResourceUpdate *)resource)->update(lbl_8033B578, data->item, *(f32 *)((u8 *)data->item + 0x6C));
+                ((ResourceUpdate *)resource)->update(sKeyNearDistance, data->item, *(f32 *)((u8 *)data->item + 0x6C));
         }
         data->d = lbl_8055EC40;
     }
