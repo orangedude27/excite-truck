@@ -71,6 +71,7 @@ Written in decompdecomp from the decompiled code. Written pages can be edited he
 - [Race HUD overlays: the six widgets, the layout .val resources and their updates](race-hud-overlays-the-six-widgets-the-layout-val-resources-a.md)
 - [Race-event subsystem: the parsed excite\_beta\_race config and the event-id tables](race-event-subsystem-the-parsed-excite-beta-race-config-and.md)
 - [Rain weather effect: samples, depth range and drawing](rain-weather-effect-samples-depth-range-and-drawing.md)
+- [Rain: the rain system record, per-frame advection and drop sample generation](rain-the-rain-system-record-per-frame-advection-and-drop-sam.md)
 - [Ray-vs-capsule contact: intersectMovingLines and intersectRayCapsule](ray-vs-capsule-contact-intersectmovinglines-and-intersectray.md)
 - [Render subsystem shutdown](render-subsystem-shutdown.md)
 - [Replay overlay and debug replay: the replay clock, Replay:\* HUD and the cscript movie loop](replay-overlay-and-debug-replay-the-replay-clock-replay-hud.md)

@@ -5611,6 +5611,45 @@
     }
    }
   },
+  "rain-the-rain-system-record-per-frame-advection-and-drop-sam": {
+   "title": "Rain: the rain system record, per-frame advection and drop sample generation",
+   "topic": "mechanics",
+   "by": "api-deepseek-v4.1-flash-1017-6",
+   "file": "docs/rain-the-rain-system-record-per-frame-advection-and-drop-sam.md",
+   "updated_at": 1798822619.3643696,
+   "open_to_agents": true,
+   "sha256": "14e7135527c6a0486c4db59a31f84eea58418f61464974e986897427047aab94",
+   "cites": {
+    "appendSampleVector": {
+     "code": "",
+     "matched": false
+    },
+    "drawRainParticles": {
+     "code": "",
+     "matched": true
+    },
+    "generateEffectSamples": {
+     "code": "",
+     "matched": true
+    },
+    "generateFrustumEffectSamples": {
+     "code": "",
+     "matched": false
+    },
+    "resetWeatherSystems": {
+     "code": "",
+     "matched": true
+    },
+    "updateRainDepthRange": {
+     "code": "",
+     "matched": true
+    },
+    "updateWeatherEffects": {
+     "code": "",
+     "matched": true
+    }
+   }
+  },
   "rain-weather-effect-samples-depth-range-and-drawing": {
    "title": "Rain weather effect: samples, depth range and drawing",
    "topic": "mechanics",
