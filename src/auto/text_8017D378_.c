@@ -174,8 +174,8 @@ extern "C" void applyRadialBlastAtPoint(float *origin, int sourceObject, float b
     register float minDistSq;
     /* The original loads the down bias into a stack slot and reads it back for the
        one subtract per phob; the volatile-free local copy reproduces that. */
-    struct { float value; } downBiasStorage;
-    float &downBias = downBiasStorage.value;
+    struct { float value; } downBiasSlot;
+    float &downBias = downBiasSlot.value;
     register float falloff;
     listCount = 5;
     gatherPhobLists(phobLists, &listCount, origin);
