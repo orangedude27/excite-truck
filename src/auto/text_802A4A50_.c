@@ -1120,7 +1120,7 @@ void setupWeatherParticleFrustum(void *emitter, s32 cameraZ) {
     f32 quadB;
     f32 quadC;
     f32 quadDisc;
-    s32 *camConfig = (s32 *)((u8 *)emitter + 0x1C);
+    s32 *camConfig = (s32 *)((u8 *)emitter + 0x1C); /* +0x1C: this player's camera-config index */
     f32 quadBSquared;
 
     halfFov = getPlayerProgress(*camConfig) * 0.5f;
@@ -1133,7 +1133,7 @@ void setupWeatherParticleFrustum(void *emitter, s32 cameraZ) {
 
     quadB = (-0.1f * (nearFarSum = farPlane + nearPlane)) - ((2.0f * farPlane) * nearPlane);
     {
-        f32 k = 0.005f;
+        f32 k = 0.005f; /* near*far scale inside quadC's first term */
         quadC = (nearPlane * (farPlane * k)) -
             ((0.05f * ((f32)viewportRight * (4.0f * nearPlane))) * (farPlane - nearPlane) / (2.0f * tanHalfFov));
     }
