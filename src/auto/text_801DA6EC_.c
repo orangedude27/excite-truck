@@ -379,7 +379,7 @@ void *pathmanDestroy(void *instance, int freeFlag) {
 
 extern float lbl_80562B58, lbl_80562B5C;
 extern unsigned char lbl_8055E980;
-extern char lbl_8055ADB4;
+extern char sSscanfFormatOneString;
 extern char lbl_80339318[];
 extern void advancePathCursor(int, float);
 extern int samplePathNodeTransform(int, void *, float *, float *);
@@ -424,7 +424,7 @@ extern int isAtPathStart(int);
             setNodeTransformAndVectors(*(int *)(slot + 0x20), transform, &first.x, &second.x);
         } else if (lbl_8055E980 == 0) {
             lbl_8055E980 = 1;
-            ((void (*)(char *, ...))Abend_Log)(&lbl_8055ADB4, lbl_80339318);
+            ((void (*)(char *, ...))Abend_Log)(&sSscanfFormatOneString, lbl_80339318);
         }
         if (*(float *)(slot + 0x1C) >= limit) {
             if (hasReachedPathEnd(*(int *)(slot + 0x28)) != 0) {
@@ -477,7 +477,7 @@ int runPathConsoleCommand(void *arg0, const char *arg1) {
             DBPrintf_8013B490(messageBase + 0x110, key, text);
         else
             DBPrintf_8013B490(messageBase + 0x12C, key, text);
-    } else if (sscanf(arg1, &lbl_8055ADB4, text) == 1) {
+    } else if (sscanf(arg1, &sSscanfFormatOneString, text) == 1) {
         int matchAll;
         const char *empty;
         int i;
