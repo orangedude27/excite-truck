@@ -1010,6 +1010,42 @@ struct DPair_1ED718 {
     DPair_1ED718() { a = 0; b = 0; }
 };
 #pragma cplusplus reset
+struct PartPoseSplit_1ED718 {
+    PartPoseRot rot;
+    PartPosePos pos;
+};
+static inline void xf_mtx_1ED718(float *out, float *in, const float *m) {
+    if (out == in) {
+        float m8, m5, m2, m7, m4, m1, m6, m3, m0;
+        float z, y, x;
+        m3 = m[3]; m4 = m[4]; m5 = m[5];
+        m0 = m[0]; m1 = m[1]; m2 = m[2];
+        m6 = m[6]; m7 = m[7]; m8 = m[8];
+        x = in[0]; y = in[1]; z = in[2];
+        out[0] = z * m6 + (x * m0 + y * m3);
+        out[1] = z * m7 + (x * m1 + y * m4);
+        out[2] = z * m8 + (x * m2 + y * m5);
+    } else {
+        {
+            float m3 = m[3];
+            float m0 = m[0];
+            float m6 = m[6];
+            out[0] = in[2] * m6 + (in[0] * m0 + in[1] * m3);
+        }
+        {
+            float m4 = m[4];
+            float m1 = m[1];
+            float m7 = m[7];
+            out[1] = in[2] * m7 + (in[0] * m1 + in[1] * m4);
+        }
+        {
+            float m5 = m[5];
+            float m2 = m[2];
+            float m8 = m[8];
+            out[2] = in[2] * m8 + (in[0] * m2 + in[1] * m5);
+        }
+    }
+}
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
@@ -1018,61 +1054,57 @@ void drawVehicleInteriorView(void *arg0)
   char *o = (char *) arg0;
   struct Vec3_1ED718 big[23];
   double dv[12];
-  float m[12];
-  float v[24];
-  unsigned short idx[6];
+  PartPose m;
+  struct { float x, y, z; int col; float u, v; } v0, v1, v2, v3;
+  struct Idx6_1ED718 { unsigned short v[6]; } idx;
   struct Vec3_1ED718 dir2;
-  float dir[3];
-  float t[3];
+  struct Vec3_1ED718 dir;
+  struct Vec3_1ED718 t;
   int i;
+  int slot;
   int res;
   setCameraProjection(lbl_80562E9C, lbl_80562EA0, getPlayerProgress(-1));
   HomeMenu_applySavedFade(2);
-  if (getNoSlotSentinel() != (-1))
+  slot = getNoSlotSentinel();
+  if (slot != -1)
   {
-    v[1] = lbl_80562EA8; v[2] = sZeroPointZero; v[0] = lbl_80562EA4;
-    *((int *) (&v[3])) = -1;
-    v[4] = sZeroPointZero; v[5] = lbl_80562EAC;
-    v[6] = lbl_80562EB0; v[7] = lbl_80562EA8; v[8] = sZeroPointZero;
-    *((int *) (&v[9])) = -1;
-    v[10] = sUnitFloatOne; v[11] = lbl_80562EAC;
-    v[12] = lbl_80562EB0; v[13] = lbl_80562EB4; v[14] = sZeroPointZero;
-    *((int *) (&v[15])) = -1;
-    v[16] = sUnitFloatOne; v[17] = sZeroPointZero;
-    v[18] = lbl_80562EA4; v[19] = lbl_80562EB4; v[20] = sZeroPointZero;
-    *((int *) (&v[21])) = -1;
-    v[22] = sZeroPointZero; v[23] = sZeroPointZero;
     for (i = 0; i < 12; i++)
     {
-      ((double *) dv)[i] = *((double *) (&v[i * 2]));
+      ((int *)&dv[i])[0] = 0;
+      ((int *)&dv[i])[1] = 0;
     }
+    v0.x = lbl_80562EA4; v0.y = lbl_80562EA8; v0.z = sZeroPointZero; v0.col = -1; v0.u = sZeroPointZero; v0.v = lbl_80562EAC;
+    v1.x = lbl_80562EB0; v1.y = lbl_80562EA8; v1.z = sZeroPointZero; v1.col = -1; v1.u = sUnitFloatOne; v1.v = lbl_80562EAC;
+    v2.x = lbl_80562EB0; v2.y = lbl_80562EB4; v2.z = sZeroPointZero; v2.col = -1; v2.u = sUnitFloatOne; v2.v = sZeroPointZero;
+    v3.x = lbl_80562EA4; v3.y = lbl_80562EB4; v3.z = sZeroPointZero; v3.col = -1; v3.u = sZeroPointZero; v3.v = sZeroPointZero;
+    dv[0] = ((double *)&v0)[0]; dv[1] = ((double *)&v0)[1]; dv[2] = ((double *)&v0)[2];
+    dv[3] = ((double *)&v1)[0]; dv[4] = ((double *)&v1)[1]; dv[5] = ((double *)&v1)[2];
+    dv[6] = ((double *)&v2)[0]; dv[7] = ((double *)&v2)[1]; dv[8] = ((double *)&v2)[2];
+    dv[9] = ((double *)&v3)[0]; dv[10] = ((double *)&v3)[1]; dv[11] = ((double *)&v3)[2];
 
-    for (i = 0; i < 6; i++)
+    idx = *(struct Idx6_1ED718 *)lbl_802F9AD0;
+    m = *(PartPose *)(o + 4);
+
+    dir.x = lbl_80562EB8; dir.y = lbl_80562EBC; dir.z = lbl_80562EC0;
     {
-      idx[i] = lbl_802F9AD0[i];
+      struct Vec3_1ED718 *pOut = &t;
+      struct Vec3_1ED718 *pIn = &dir;
+      if (pOut == pIn) {
+        t.x = ((dir.x * m.values[0]) + (dir.y * m.values[3])) + (dir.z * m.values[6]);
+        t.y = ((dir.x * m.values[1]) + (dir.y * m.values[4])) + (dir.z * m.values[7]);
+        t.z = ((dir.x * m.values[2]) + (dir.y * m.values[5])) + (dir.z * m.values[8]);
+      } else {
+        t.x = ((dir.x * m.values[0]) + (dir.y * m.values[3])) + (dir.z * m.values[6]);
+        t.y = ((dir.x * m.values[1]) + (dir.y * m.values[4])) + (dir.z * m.values[7]);
+        t.z = ((dir.x * m.values[2]) + (dir.y * m.values[5])) + (dir.z * m.values[8]);
+      }
     }
-
-    for (i = 0; i < 12; i++)
-    {
-      ((unsigned int *) m)[i] = ((unsigned int *) (o + 4))[i];
-    }
-
-    dir[0] = lbl_80562EB8; dir[1] = lbl_80562EBC; dir[2] = lbl_80562EC0;
-    if (t != dir) {
-      t[0] = ((dir[0] * m[0]) + (dir[1] * m[3])) + (dir[2] * m[6]);
-      t[1] = ((dir[0] * m[1]) + (dir[1] * m[4])) + (dir[2] * m[7]);
-      t[2] = ((dir[2] * m[8]) + (m[5] * dir[1])) + (dir[0] * m[2]);
-    } else {
-      t[0] = ((dir[0] * m[0]) + (dir[1] * m[3])) + (dir[2] * m[6]);
-      t[1] = ((dir[0] * m[1]) + (dir[1] * m[4])) + (dir[2] * m[7]);
-      t[2] = ((dir[2] * m[8]) + (m[5] * dir[1])) + (dir[0] * m[2]);
-    }
-    m[9] += t[0]; m[10] += t[1]; m[11] += t[2];
-    DrawList_beginMode2Draw(m, 0, 0, 0, 0);
-    DrawList_SubmitTriangles(dv, 4, idx, 6);
+    m.values[9] += t.x; m.values[10] += t.y; m.values[11] += t.z;
+    ((void (*)(int, void *))DrawList_beginMode2Draw)(slot, &m);
+    DrawList_SubmitTriangles(dv, 4, idx.v, 6);
     DrawList_RestoreNormalMode();
   }
-  if (((char) lbl_8055AFC8) == 0)
+  if (lbl_8055AFC8 == 0)
   {
     MRModel_SubmitInstanceAt(*((int *) (o + 0x178)), o + 4, 0, 5);
   }
@@ -1108,6 +1140,12 @@ void drawVehicleInteriorView(void *arg0)
     big[20].x = big[1].x;
     big[20].y = big[1].y;
     big[20].z = big[1].z;
+    big[21].x = big[21].x;
+    big[21].y = big[21].y;
+    big[21].z = big[21].z;
+    big[22].x = big[22].x;
+    big[22].y = big[22].y;
+    big[22].z = big[22].z;
     evalLinearCurve2D(o + 0x3D8, &big[4].x, &big[5].x);
     res = ((int (*)(int, void *, int))queueVec3Thunk)(1, &big[1], 0x16);
     MRModel_SubmitInstanceAt(*((int *) (o + 0x178)), o + 4, res, -1);
