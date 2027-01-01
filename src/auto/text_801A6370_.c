@@ -1,5 +1,19 @@
 // Camera-move / spline evaluation unit (auto text at 0x801A6370).
 // === CURRENT STATE (latest session; supersede all dated notes below) ===
+// 2026-07 session C: target_function-stripping bug STILL live (probed get_candidate,
+// release_function; claim_readable refuses while a lease is held). The ticksToSeconds
+// lease (token 87860cde6db51808c4b6c9d4, rev bcf5962e27109ce6244d, open/best 482)
+// blocks claim_readable and cannot be released - let it expire, then poll
+// claim_readable; never call claim_function while a lease is held.
+// For ticksToSeconds itself: run get_assembly(focus=mismatch) on rev
+// bcf5962e27109ce6244d BEFORE any body edit; the bias-below-union form and the
+// extern intToDoubleMagic are load-bearing, and both variants score 482, so the
+// residual is elsewhere; do not retry unchanged local-repair families.
+// Remaining unmatched in this unit: cameraMoveHasTimeLeft (35),
+// evaluateMovePathPosition (136), slerpCameraMoveRotation (179),
+// startNextCameraMove (310 insns). All matched functions here already carry
+// names/purpose comments. Docs queues (facts, pages) and mod queue verified EMPTY.
+// Everything below is a historical session log.
 // 2026-07 session B: ticksToSeconds re-held (token 87860cde..., rev bcf5962e27109ce6244d,
 // open/best 482). Stripping bug still live (get_candidate/get_assembly/release_function all
 // "missing target_function"); 0 local repairs left; no assembly visibility => no blind edit.
