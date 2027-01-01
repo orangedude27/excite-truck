@@ -5978,24 +5978,24 @@ extern "C" void drawSolidBeam(void*, void*, s32, f32);
    * count at +0xBC), scale x/y/z by the entry's 4th float, transform by the matrix at +0xC,
    * and draw a red (gShapeBeamColor) beam of width sShapeBeamWidth from the matrix
    * translation (the shape's world origin) to the transformed point. */
-  extern "C" void debugDrawPolyBeams(void *shape, void *drawContext)
+  extern "C" void debugDrawPolyBeams(void *polyShape, void *drawContext)
   {
     struct VecWords { u32 w[3]; };
     VecWords origin;
     f32 scaled[3];
     f32 worldPoint[3];
-    f32 *vertex = (f32 *) (((u8 *) shape) + 0x3C);
-    const f32 *matrix = *((const f32 **) (((u8 *) shape) + 0xC));
+    f32 *vertex = (f32 *) (((u8 *) polyShape) + 0x3C);
+    const f32 *matrix = *((const f32 **) (((u8 *) polyShape) + 0xC));
     s32 color = gShapeBeamColor;
     s32 vertexIndex = 0;
     origin = *((const VecWords *) (matrix + 9));
-    for (; vertexIndex < *((s32 *) (((u8 *) shape) + 0xBC)); vertex += 4, vertexIndex++)
+    for (; vertexIndex < *((s32 *) (((u8 *) polyShape) + 0xBC)); vertex += 4, vertexIndex++)
     {
       f32 vertexScale = vertex[3];
       scaled[0] = vertex[0] * vertexScale;
       scaled[1] = vertex[1] * vertexScale;
       scaled[2] = vertex[2] * vertexScale;
-      const f32 *mat = *((const f32 **) (((u8 *) shape) + 0xC));
+      const f32 *mat = *((const f32 **) (((u8 *) polyShape) + 0xC));
       /* worldPoint == scaled is never true (distinct arrays); the two branches
          mirror the target's duplicated transform code and must both stay. */
       if (worldPoint == scaled)
