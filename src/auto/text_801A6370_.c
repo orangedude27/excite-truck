@@ -1,4 +1,15 @@
 // Camera-move / spline evaluation unit (auto text at 0x801A6370).
+// === CURRENT STATE (latest session; supersede all dated notes below) ===
+// Stripping bug still live (release_function/get_candidate/claim_readable-after-hold
+// probed). ticksToSeconds lease still held (token 15a0abecbe2b135938282ac9, rev
+// bcf5962e27109ce6244d, open/best 482) and its expires_at has been frozen at
+// 1798808166 across multiple sessions - it is NOT expiring on its own anymore.
+// Docs queues (facts_to_write, pages_to_check) and mod queue verified EMPTY again.
+// No source edits to any function body. Next agent: poll claim_readable; if the
+// lease is still held, the app-side lease machinery needs user attention (release
+// is impossible while release_function strips target_function). For ticksToSeconds
+// itself: get_assembly(focus=mismatch) on rev bcf5962e27109ce6244d BEFORE any body
+// edit. OPEN ITEMS below remain the only follow-ups.
 // 2026-07 session: stripping bug STILL live (probed get_candidate/release_function/
 // claim_readable). ticksToSeconds lease (token 15a0abecbe2b135938282ac9, rev
 // bcf5962e27109ce6244d, best 482) still held; expires_at 1798808166 unchanged.
