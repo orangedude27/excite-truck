@@ -576,10 +576,16 @@ extern "C" void initLinkList(void *);
 #pragma push
 #pragma processor 750
 #pragma opt_propagation off
-/* AxManager constructor: zeroes the manager, initializes its voice/fill arrays and embedded link lists, and returns it. */
-void *__ct__Q46nw4hbm3snd6detail9AxManagerFv(void *self)
+/** nw4hbm::snd::detail::AxManager constructor (the sound axis manager singleton
+ * behind GetInstance). Zeroes its counters and initializes the three embedded
+ * link lists (sentinels at 0x08/0x14/0x20, head at 0x24), constructs the voice
+ * pool at 0x2C (0x40 AxVoices of 0x1B0 bytes each), zeroes the emission state
+ * at 0x6C30 (flags, mix ramps, fill entries), builds three small link lists
+ * (0xC-byte nodes) at 0x6CCC, then sets the emission volume/mix fields to unit
+ * defaults (1.0). Returns the manager. */
+void *__ct__Q46nw4hbm3snd6detail9AxManagerFv(void *manager)
 {
-  u8 *mgr = (u8 *) self;
+  u8 *mgr = (u8 *) manager;
   *((volatile int *) (mgr + 0xC)) = 0;
   *((volatile int *) (mgr + 0x10)) = 0;
   *((volatile int *) (mgr + 0x18)) = 0;
@@ -667,7 +673,7 @@ void *__ct__Q46nw4hbm3snd6detail9AxManagerFv(void *self)
     *((int *) (mgr + 0x6CF8)) = 0;
     *((int *) (mgr + 0x6D04)) = 0;
   }
-  return self;
+  return manager;
 }
 #pragma pop
 /* Initialize an embedded link list as empty (clear count, sentinel points to itself). */ extern "C" void initLinkList(void *listHead) {
