@@ -181,7 +181,14 @@ typedef struct WPADCB {
               u8 UNK_0x5F8[0x180];    // at 0x5F8 extCmdQueue.buffer: 8 commands
               WPADInfo info;          // at 0x778 fields of the last status report
               WPADInfo infoNext;      // at 0x790 report waiting to be applied to info
-              u8 UNK_0x7A8[0x1A];     // at 0x7A8
+                              u8 UNK_0x7A8[0xC];      // at 0x7A8
+                // Accelerometer zero-g point: reset to 0x212 by getDevConfig and
+                // updated from the device config response; every accelerometer
+                // report decode subtracts it.
+                s16 accX0g;                  // at 0x7B4
+                s16 accY0g;                  // at 0x7B6
+                s16 accZ0g;                  // at 0x7B8
+                u8 UNK_0x7BA[0x7C2 - 0x7BA]; // at 0x7BA
               // Extension calibration read out of WM_REG_EXTENSION_CONFIG,
               // same layout as extConfig below, filled in by the read callback.
               WPADExtConfig extCalib; // at 0x7C2
