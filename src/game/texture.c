@@ -1766,7 +1766,7 @@ int getTextureHeap(void *context) {
 
 extern int completeStreamRead(void *, int *);
 #pragma dont_inline on
-extern char lbl_8055D090;
+extern char sLoadedName;
 #pragma scheduling invalid_target
 #pragma dont_inline on
 #pragma use_lmw_stmw off
@@ -1804,7 +1804,7 @@ outer:
                 request[2] = nullValue;
                 TexRequestMoveToFront((int **)(manager + 4), (int)manager, request);
                 ((void (*)(void *, const char *))textureNoopCallback)(
-                    (void *)(entry + 4), &lbl_8055D090);
+                    (void *)(entry + 4), &sLoadedName);
                 *(int *)(manager + 0x18) += *(int *)(entry + 0x3C);
                 entry = request[1];
                 break;
