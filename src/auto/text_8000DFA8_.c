@@ -250,9 +250,9 @@ void loadHudArtSets(s32 artName0, s32 artName1) {
     gHudList1 = ArtSetGet(artName1);
 }
 
-/* Release the art set of each HUD display list (word 0 of gHudList0 and gHudList1,
- * loaded by loadHudArtSets); a null word 0 means that list's art was never loaded. */
-/* Release the art set of each HUD display list (word 0 of gHudList0/gHudList1) when loaded. */ void releaseHudArtSets(void) {
+/* Release the art set of each HUD display list (word 0 of gHudList0/gHudList1)
+   when loaded; a null word 0 means that list's art was never loaded. */
+void releaseHudArtSets(void) {
     if (gHudList0 != 0) releaseArtSet(gHudList0);
     if (gHudList1 != 0) releaseArtSet(gHudList1);
 }
