@@ -188,7 +188,11 @@ enum {
          * Re-confirmed in a later session: expires_at still 1798813876.235414 (not renewed),
          * release_function/get_candidate/get_function/propose_change all still strip
          * target_function; facts_to_write, pages_to_check, claim_mod empty. No work possible
-         * until the user clears the lease and fixes the stripping bug. */
+         * until the user clears the lease and fixes the stripping bug.
+         * Latest session: compile_patch, try_local_repairs and add_note ALSO strip
+         * target_function ("bad arguments: missing target_function"), so the store-order
+         * variant (data, name, type) recorded above could not even be compiled, let alone
+         * judged. Only read_file/edit_file/comment builds still work. */
 extern "C" void initCreditsPageItem(void *itemRaw) {
     /* Blank credits-page item: empty-name pointer, type 0x7B, no data, no flags. */
     struct CreditsPageItem {
