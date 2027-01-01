@@ -67,7 +67,7 @@ extern char strMechaSimpleArrayTab[];
 extern char strMechaSimpleArray[];
 extern char lbl_80330654[];
 extern char lbl_8033062C[];
-extern char lbl_80330604[];
+extern char fmtRingRadiusMissing[];
 extern char sRingCreatedLogMsg[];
 extern char strDashLine[];
 extern char fmtRingsOutOfOrder[];
@@ -846,7 +846,7 @@ s32 buildCoursePathGraph(void) {
                                         Abend_Log(&lbl_8033062C);
                                     }
                                 } else {
-                                    Abend_Log(&lbl_80330604);
+                                    Abend_Log(&fmtRingRadiusMissing);
                                 }
                                 if (aEnt->flag != 0) {
                                     bEnt->count++;
