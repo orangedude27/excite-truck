@@ -5,7 +5,7 @@
 #include <revolution/GX/GXTypes.h>  // GXCullMode, for the draw passes below
 struct VT_C { void *v0; void *v4; void *v8; int (*fC)(void *, void *); };
 struct VT_20 { void *v0; void *v4; void *v8; void *vc; void *v10; void *v14; void *v18; void *v1c; int (*f20)(void *, void *, int); };
-__declspec(section ".sdata") extern const char sKeyModel[], sKeyGroup[], sKeyNormal[], lbl_8055B2C0[];
+__declspec(section ".sdata") extern const char sKeyModel[], sKeyGroup[], sKeyNormal[], sKeyId[];
 extern s32 gBatchedGobList;
 extern "C" s32 MRModel_LoadModel(void *);
 extern "C" s32 MRModel_ReleaseResource(f32);
@@ -680,7 +680,7 @@ done:
             *(f32 *)(recordPtr + 0x0C) = values.x;
             *(f32 *)(recordPtr + 0x10) = values.y;
             *(f32 *)(recordPtr + 0x14) = values.z;
-            *(s32 *)(recordPtr + 0x18) = child->value(lbl_8055B2C0);
+            *(s32 *)(recordPtr + 0x18) = child->value(sKeyId);
             recordPtr += 0x10;
             offsetCount++;
         }
@@ -837,7 +837,7 @@ copyNameLoop:
     return obj;
 }
 
-__declspec(section ".sdata") extern const char sKeyModel[], sKeyGroup[], sKeyNormal[], lbl_8055B2C0[], lbl_8055B2E4[], lbl_8055B2EC[];
+__declspec(section ".sdata") extern const char sKeyModel[], sKeyGroup[], sKeyNormal[], sKeyId[], lbl_8055B2E4[], lbl_8055B2EC[];
 extern "C" int sprintf(char *, const char *, ...);
 // Allocates and initializes a 0x168-byte object: sets vtables/default fields, resolves
 // named resources and flags from the manager, and returns the initialized object.
