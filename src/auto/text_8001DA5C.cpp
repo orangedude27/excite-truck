@@ -712,7 +712,7 @@ extern "C" f32 getGameTimeSeconds(void);
 extern "C" void* getGameStateSub(void);
 extern "C" void boundedSprintf(char*, s32, const char*, ...);
 extern "C" s32 hudDrawFormatted(s32, s32, const char*, f64, ...);
-extern "C" f32 sLapTitleFadeSeconds[]; /* the four fade thresholds are float seconds */
+extern "C" f32 sLapTitleFadeSeconds[]; /* the four fade thresholds in seconds: 0, 0.15, 0.65, 0.8 */
 __declspec(section ".sdata") extern char sPaneNameFormat[];
 __declspec(section ".sdata") extern char sPaneSideLeft[];
 __declspec(section ".sdata") extern char sPaneSideRight[];
