@@ -3063,7 +3063,7 @@ extern "C" s32 sdRegisterIntrCallback(s32 *arg0, s32 arg1, s32 *arg2);
 
 extern "C" void applyRampScalePair(void *, s16, s16, void *, void *);
 extern "C" { DECL_SECTION(".rodata") extern Fn800BC538Tbl sShortEnvelopeTables[6]; }
-extern "C" u8 lbl_80559250;
+extern "C" u8 sMixThrBands8;
 extern "C" u8 lbl_80559258;
 extern "C" u8 lbl_80559260;
 extern "C" u8 lbl_80559268;
