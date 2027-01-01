@@ -652,26 +652,26 @@ void __DSP_insert_task(void *task) {
     extern void *lbl_8055D81C;
     extern void *lbl_8055D820;
     extern void *lbl_8055D824;
-    void *temp_r4;
-    void *var_r5 = lbl_8055D820;
-    if (var_r5 == 0) {
+    void *prevTask;
+    void *cursor = lbl_8055D820;
+    if (cursor == 0) {
         lbl_8055D824 = task; lbl_8055D81C = task; lbl_8055D820 = task;
         *(void **)((u8 *)task + 0x3C) = 0; *(void **)((u8 *)task + 0x38) = 0;
         return;
     }
-    while (var_r5 != 0) {
-        if (*(u32 *)((u8 *)task + 4) < *(u32 *)((u8 *)var_r5 + 4)) {
-            *(void **)((u8 *)task + 0x3C) = *(void **)((u8 *)var_r5 + 0x3C);
-            *(void **)((u8 *)var_r5 + 0x3C) = task;
-            temp_r4 = *(void **)((u8 *)task + 0x3C);
-            *(void **)((u8 *)task + 0x38) = var_r5;
-            if (temp_r4 == 0) lbl_8055D820 = task;
-            else *(void **)((u8 *)temp_r4 + 0x38) = task;
+    while (cursor != 0) {
+        if (*(u32 *)((u8 *)task + 4) < *(u32 *)((u8 *)cursor + 4)) {
+            *(void **)((u8 *)task + 0x3C) = *(void **)((u8 *)cursor + 0x3C);
+            *(void **)((u8 *)cursor + 0x3C) = task;
+            prevTask = *(void **)((u8 *)task + 0x3C);
+            *(void **)((u8 *)task + 0x38) = cursor;
+            if (prevTask == 0) lbl_8055D820 = task;
+            else *(void **)((u8 *)prevTask + 0x38) = task;
             break;
         }
-        var_r5 = *(void **)((u8 *)var_r5 + 0x38);
+        cursor = *(void **)((u8 *)cursor + 0x38);
     }
-    if (var_r5 == 0) {
+    if (cursor == 0) {
         *(void **)((u8 *)lbl_8055D81C + 0x38) = task;
         *(void **)((u8 *)task + 0x38) = 0;
         *(void **)((u8 *)task + 0x3C) = lbl_8055D81C;
