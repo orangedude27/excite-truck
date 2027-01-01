@@ -1687,7 +1687,10 @@ char *__repair_phase_joined;
 #pragma optimization_level reset
 
 extern char sSimpleHeapOOMMsg[];
-void *texHeapAlloc(void *arg0, int arg1)
+/* Best-fit allocation from a SimpleHeap: pick the smallest free block that fits the
+ * aligned size, split off the remainder when it is large enough, and return the
+ * block's payload pointer, or 0 if nothing fits (panicking when the heap says so). */
+void *texHeapAlloc(void *heapPtr, int sizeBytes)
 {
     typedef struct SimpleHeapNode {
         unsigned int magic;
@@ -1703,7 +1706,7 @@ void *texHeapAlloc(void *arg0, int arg1)
         SimpleHeapNode *usedList;
     } SimpleHeap;
 
-    SimpleHeap *heap = (SimpleHeap *)arg0;
+    SimpleHeap *heap = (SimpleHeap *)heapPtr;
     SimpleHeapNode *node;
     int best;
     SimpleHeapNode **link;
@@ -1714,10 +1717,10 @@ void *texHeapAlloc(void *arg0, int arg1)
     link = &heap->freeList;
     result = 0;
     choice = 0;
-    arg1 = ~heap->alignMask & (arg1 + heap->alignMask);
+    sizeBytes = ~heap->alignMask & (sizeBytes + heap->alignMask);
 
     while ((node = *link) != 0) {
-        if (node->size >= arg1 && best > node->size) {
+        if (node->size >= sizeBytes && best > node->size) {
             choice = link;
             best = node->size;
         }
@@ -1728,15 +1731,15 @@ void *texHeapAlloc(void *arg0, int arg1)
         SimpleHeapNode *block = *choice;
         SimpleHeapNode *next = block->next;
         SimpleHeapNode *split = 0;
-        int remaining = block->size - arg1;
+        int remaining = block->size - sizeBytes;
         if (remaining > ((~heap->alignMask & (heap->alignMask + 0x10)) + 0x20)) {
-            char *p = ((char *)block + heap->alignMask) + arg1;
+            char *p = ((char *)block + heap->alignMask) + sizeBytes;
             *(int *)(p + 1) = 0xABCFEED0;
             split = (SimpleHeapNode *)(p + 1);
             *(int *)(p + 9) = 0;
             *(int *)(p + 5) = remaining - ((heap->alignMask + 0x10) & ~heap->alignMask);
             *(void **)(p + 0xD) = heap;
-            block->size = arg1;
+            block->size = sizeBytes;
         }
         if (split != 0) {
             split->next = next;
