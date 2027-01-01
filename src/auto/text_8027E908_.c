@@ -424,7 +424,7 @@ extern "C" void fn_8027EEE4(int arg0) {
     extern char lbl_803481D0[];
     extern char lbl_803481F8[];
     extern char lbl_804B3018[];
-    extern int lbl_8055C7D8;
+    extern int sMessageFieldName;
     extern int sTitleFieldName;
     extern int dbgEmptyLabel;
     char buffer[100];
@@ -481,7 +481,7 @@ extern "C" void fn_8027EEE4(int arg0) {
     eight = 8;
     bab8 = (int)&dbgEmptyLabel;
     two = 2;
-    objects[2][0] = (int)&lbl_8055C7D8;
+    objects[2][0] = (int)&sMessageFieldName;
     objects[2][1] = three;
     objects[2][2] = hash2;
     objects[3][1] = six;
@@ -522,7 +522,7 @@ extern "C" void fn_8027F09C(int arg0) {
     extern char lbl_802FA8AC[];
     extern char lbl_804B3018[];
     extern int sTitleFieldName;
-    extern int lbl_8055C7D8;
+    extern int sMessageFieldName;
     struct Local {
         int args[30];
         char buffer[0x64];
@@ -565,7 +565,7 @@ extern "C" void fn_8027F09C(int arg0) {
     a2 = atable[1];
     a3 = atable[2];
     a4 = atable[3];
-    c7d8 = (int)&lbl_8055C7D8;
+    c7d8 = (int)&sMessageFieldName;
     six = 6;
     b860 = (int)&sEmptyItemLabel;
     minusTwo = -2;
@@ -659,7 +659,7 @@ extern "C" void fn_8027F288(Fn8027F288Obj *arg0, Fn8027F288Obj *arg1) {
     extern char lbl_80347E50[];
     extern char lbl_802FA8D8[];
     extern int lbl_802FA93C[];
-    extern int sTitleFieldName, lbl_8055C7D8, lbl_8055C7E4, lbl_8055C7EC;
+    extern int sTitleFieldName, sMessageFieldName, lbl_8055C7E4, lbl_8055C7EC;
     extern float sFourFloat_805641F8, sFillComplete, sZeroFloat_80564200;
     extern void *gCareerManager;
     extern unsigned int gSelectedEntry;
@@ -792,7 +792,7 @@ extern "C" void fn_8027F288(Fn8027F288Obj *arg0, Fn8027F288Obj *arg1) {
     frame.obj[7].flags = zero;
     frame.obj[7].id = zero;
     frame.obj[8].value = (void *)getLocalizedText((int)frame.buf84);
-    frame.obj[8].label = (void *)&lbl_8055C7D8;
+    frame.obj[8].label = (void *)&sMessageFieldName;
     frame.obj[8].type = three;
     frame.obj[8].flags = zero;
     frame.obj[8].id = zero;
