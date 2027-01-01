@@ -649,14 +649,14 @@ struct PathSimpleArray {
     }
 
     void remove(s32 idx) {
-        volatile PathSimpleArray<T> *self = this;
+        volatile s32 *cntPtr = &count;
         if (idx >= 0) {
-            s32 cnt = self->count;
+            s32 cnt = *cntPtr;
             if (idx < cnt) {
                 if (idx != cnt - 1) {
                     data[idx] = data[cnt - 1];
                 }
-                self->count = self->count - 1;
+                *cntPtr = *cntPtr - 1;
             }
         }
     }
