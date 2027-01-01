@@ -1134,14 +1134,14 @@ void activateObstacleWithEvent(void *self, int **eventSink) {
 #pragma processor 750
 #pragma scheduling on
 #pragma use_lmw_stmw off
-/* Obstacle event dispatcher (obstacle vtable slot 0x48). When eventCode is a hit
-   code (>= 100) and the obstacle is currently inactive (+0x220 == 0), compares the
-   squared magnitude of hitVelocity against a squared activation threshold derived
-   from the obstacle's +0xD4 force factor (scaled by the constant 1.77778): if the
-   hit is hard enough, activates the obstacle and dispatches a stack-built
-   ImpactEvent (vtable sImpactEventVtable, carrying velocity, contact point, code
-   and vehicle) through activateObstacleWithEvent's peer ring. Always applies the
-   force at the contact point via applyForceAtPointWrapper afterwards. */
+/* Obstacle vtable slot 0x48 (obstacle event dispatcher). When eventCode is a hit code
+   (>= 100) and the obstacle is not already reacting (+0x220 == 0), it derives an
+   activation threshold from the obstacle's +0xD4 force factor scaled by the constant
+   1.77778 and compares the squared magnitude of hitVelocity against it; a hard enough
+   hit builds a stack ImpactEvent (vtable 0x803357F0, handler fn_801AD5F4: velocity[3],
+   contact[3], code, vehicle) and hands it to activateObstacleWithEvent, which activates
+   the obstacle and walks its group peer ring. The force is always applied at the contact
+   point afterwards via applyForceAtPointWrapper. */
 extern "C" void dispatchObstacleEventForVehicle(void *obstacle, const float *hitVelocity, const float *contactPoint, int eventCode, int vehicle)
 {
   extern float sImpactSpeedThresholdScale; /* .sdata2 constant 1.77778 */
@@ -1397,6 +1397,7 @@ void fn_801AC544(void *arg0) {
     int nanchors;
     struct Link *link;
     int i;
+    int i_2;
     int j;
 
     reinitFencePost(arg0);
@@ -1513,18 +1514,11 @@ void fn_801AC544(void *arg0) {
                 for (j = 0; j < 5; j++, nlinks++) {
                     if (j > 0) {
                         float s, t;
-                        float bx, by, bz, ax, ay, az;
                         t = (float)j / 5.0f;
                         s = 1.0f - t;
-                        bx = b.x * s;
-                        by = b.y * s;
-                        bz = b.z * s;
-                        ax = a.x * t;
-                        ay = a.y * t;
-                        az = a.z * t;
-                        points[npoints].x = bx + ax;
-                        points[npoints].y = by + ay;
-                        points[npoints].z = bz + az;
+                        points[npoints].x = (b.x * s) + (a.x * t);
+                        points[npoints].y = (b.y * s) + (a.y * t);
+                        points[npoints].z = (b.z * s) + (a.z * t);
                         points[npoints].a = 1.0f;
                         points[npoints].b = 1.0f;
                         npoints++;
@@ -1551,7 +1545,7 @@ void fn_801AC544(void *arg0) {
         }
 
         link = links;
-        for (i = 0; i < nlinks; link++, i++) {
+        for (i_2 = 0; i_2 < nlinks; link++, i_2++) {
             PSQUATMultiply(&points[link->a], &points[link->b]);
             link->distance = 0.0f;
         }
