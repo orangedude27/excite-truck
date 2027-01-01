@@ -1014,6 +1014,7 @@ struct PartPoseSplit_1ED718 {
     PartPoseRot rot;
     PartPosePos pos;
 };
+#pragma always_inline on
 static inline void xf_mtx_1ED718(float *out, float *in, const float *m) {
     if (out == in) {
         float m8, m5, m2, m7, m4, m1, m6, m3, m0;
