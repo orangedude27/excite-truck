@@ -283,7 +283,8 @@ void *buildInlineLayout(const LayoutDesc *desc) {
     entry->arg9C = 0xff000000;
     entry->argB0 = 0x1a;
     entry->arg84 = 2;
-    /* One item per description record, walked top to bottom. */
+    /* One item per description record, walked top to bottom until the 0x7B
+     * terminator; most rows also get the "uifnt.gtx" text helper below. */
     src = desc->head;
     y = 0x5a;
     for (; (srcType = src->type) != 0x7b; src++) {
