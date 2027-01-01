@@ -31,6 +31,15 @@ extern unsigned int lbl_8055E0F4;
      read it (working get_assembly/read_data needed; read_data rejects the raw
      address) before deciding keep/drop of _ctor_fn_80138BB0_0. Best score 101, remaining local
      repairs 0: do not retry unchanged families.
+      NOTE (lease session): arg-stripping bug STILL live (get_function/get_assembly/
+       release_function/claim_readable all drop target_function); readable queue is
+       blocked by this lease until it expires. file_status re-confirmed: ".ctors:
+       differs (< original, missing from yours; > only yours: _ctor_fn_80138BB0_0)"
+       and resolve_addresses/read_data still cannot see the raw word at 0x802ED188
+       (kind=unknown / "no data symbol"). Siblings D_802ED184 (text_80137D50_) and
+       D_802ED18C (text_8013903C_) are matched+readable; only the 0x802ED188 slot
+       remains unverified. Next action: user/harness fix, then compile_and_diff from
+       the scheduling-off 406 baseline and settle the .ctors word.
      NOTE (untested lead, from a session that could not compile either): keep the
      assignment/return form and stop the scheduler reordering the two sdarel
      stores — try `*(volatile unsigned int *)&lbl_8055E0F0 = STATIC_DTOR_LIST_END;`
