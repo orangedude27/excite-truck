@@ -462,7 +462,7 @@ extern "C" void drawRaceCountdown(void)
         fade = fadeDist / gFloatZeroPointSeven;
         alpha = (s32)(((f32)alpha) * fade); /* fade the text alpha out over the last 0.7s */
       }
-              srcText = getLocalizedTextThunk(strPool + 0x1A4); /* "GO!" message key */
+      srcText = getLocalizedTextThunk(strPool + 0x1A4); /* "GO!" message key */
       dstPtr = msg;
       copyCount = 32;
       while ((*(dstPtr++) = *(srcText++)) != 0)
