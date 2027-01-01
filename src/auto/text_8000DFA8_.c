@@ -377,25 +377,26 @@ extern f32 gFloatThree, gFloatZeroPointZeroOne, gFloatZeroPointSeven;
 #pragma processor 750
 extern "C" void drawRaceCountdown(void)
 {
-  struct SaveDataObj {
-      virtual void dummy();
-      virtual UnkF4F0Style *lookup(const char *);
-  };
-  char *strPool;
-  char msg[32];
-  char numBuf[20];
-  UnkF4F0Style styleA;
-  UnkF4F0Style styleB;
-  s32 viewport[4];
-  f32 raceTime;
-  f32 glyphScale;
-  s32 countNum;
-  u32 alpha;
-  s32 copyCount;
-  char *srcText;
-  char *dstPtr;
-  UnkF4F0Style *styleARec;
-  UnkF4F0Style *styleBRec;
+      struct SaveDataObj { /* sub-resource object of the "260" save data */
+        virtual void dummy();
+        virtual HudTextStyle *lookup(const char *);
+    };
+    char *messagePool;   /* base of the countdown's format/message/style keys */
+    char *strPool;
+    char msg[32];
+    char numBuf[20];
+    HudTextStyle styleA;
+    HudTextStyle styleB;
+    s32 viewport[4];
+    f32 raceTime;
+    f32 glyphScale;
+    s32 countNum;
+    u32 alpha;
+    s32 copyCount;
+    char *srcText;
+    char *dstPtr;
+    HudTextStyle *styleARec;
+    HudTextStyle *styleBRec;
   strPool = (char *) gGlyphIndexTable;
   DrawList_saveViewport(viewport, 0, 0, sScreenWidth, sScreenHeight);
   raceTime = *((f32 *) (((u8 *) getGameStateSub()) + 0x10));
