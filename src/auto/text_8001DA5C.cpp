@@ -787,10 +787,14 @@ extern "C" void drawLapTitle(s32 lapRecordTable, s32 player) {
         }
         void* raceState = getGameStateSub();
         s32 lap = lapRecord->entries[player].lap;
+        /* The banner names the lap being driven: "Lap" plus the number while laps are left,
+         * the final-lap / goal wording on the last lap, nothing on the first lap or after
+         * the finish. */
         if (lap != 1 && lap <= 3) {
-            s32 lapTotal = *(s32*)((u8*)raceState + 8);
+            s32 lapTotal = *(s32*)((u8*)raceState + 8);  /* the race's total number of laps */
             if (lap < lapTotal) {
                 const char* srcText = getLocalizedText(msgTable + STR_LAP_LABEL_KEY);
+                /* Bounded copies: truncate (and terminate) at the pane's 32-byte buffer. */
                 {
                     s32 room = 0x20;
                     char* dstText = paneState.leftLabel;
