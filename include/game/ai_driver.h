@@ -178,7 +178,11 @@ typedef struct AIDriver {
     float boostWaitTime;       /* +0x1FC */
     float boostCooldownTime;   /* +0x200 */
     float boostCheckTime;      /* +0x204 */
-    unsigned char pad208[0x038];
+    unsigned char pad208[0x008];     /* +0x208 */
+    int driveState;               /* +0x210 current drive state (dispatchAIDriverState's switch word) */
+    int pendingState;             /* +0x214 state to hand driveState over to next */
+    float stuckBaseline;          /* +0x218 currentTime saved when the stuck state began */
+    unsigned char pad21C[0x024];     /* +0x21C */
     float boostThreshold;      /* +0x240 */
     unsigned char pad244[0x008];
     float scale24C;            /* +0x24C */
