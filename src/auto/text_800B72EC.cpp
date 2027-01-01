@@ -11932,15 +11932,15 @@ extern "C" void parseHomeButtonConfig(u8 *homeButton)
     s32 len2;
     s32 i;
     s32 count;
-    void *buf;
+    void *nameBuf;
 
     while (start[len1] != 0) {
         if (start[len1] == ',') break;
         len1++;
     }
-    buf = MEMAllocFromAllocator(gHomeButtonAllocatorPtr, len1 + 1);
-    *(void **)(homeButton + 0xA4) = buf;
-    if (buf == 0) Panic__Q26nw4hbm2dbFPCciPCce(s_hbmbase_file, 0x318, s_hbmbase_layout_msg);
+    nameBuf = MEMAllocFromAllocator(gHomeButtonAllocatorPtr, len1 + 1);
+    *(void **)(homeButton + 0xA4) = nameBuf;
+    if (nameBuf == 0) Panic__Q26nw4hbm2dbFPCciPCce(s_hbmbase_file, 0x318, s_hbmbase_layout_msg);
     strncpy(*(char **)(homeButton + 0xA4), start, len1);
     (*(char **)(homeButton + 0xA4))[len1] = 0;
     start = start + (len1 + 1);
@@ -11950,9 +11950,9 @@ extern "C" void parseHomeButtonConfig(u8 *homeButton)
         if (start[len2] == ',') break;
         len2++;
     }
-    buf = MEMAllocFromAllocator(gHomeButtonAllocatorPtr, len2 + 1);
-    *(void **)(homeButton + 0xA8) = buf;
-    if (buf == 0) Panic__Q26nw4hbm2dbFPCciPCce(s_hbmbase_file, 0x322, s_hbmbase_anime_msg);
+    nameBuf = MEMAllocFromAllocator(gHomeButtonAllocatorPtr, len2 + 1);
+    *(void **)(homeButton + 0xA8) = nameBuf;
+    if (nameBuf == 0) Panic__Q26nw4hbm2dbFPCciPCce(s_hbmbase_file, 0x322, s_hbmbase_anime_msg);
     strncpy(*(char **)(homeButton + 0xA8), start, len2);
     (*(char **)(homeButton + 0xA8))[len2] = 0;
     start += len2;
