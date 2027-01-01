@@ -326,18 +326,21 @@ typedef struct Vec3W_wb {
     u32 z;
 } Vec3W_wb;
 
-static inline void Mtx3MultVec_wb(void *argOut, void *argIn, void *argMtx) {
+static inline void Mtx3MultVec_wb(void *argOut, void *argMtx, void *argIn) {
     Vec3_wb *out = (Vec3_wb *)argOut;
-    float *in = (float *)argIn;
     const float *m = (const float *)argMtx;
+    const float *in = (const float *)argIn;
 
     if (out == (Vec3_wb *)argIn) {
         float x = in[0];
         float y = in[1];
         float z = in[2];
-        out->x = z * m[6] + (x * m[0] + y * m[3]);
-        out->y = z * m[7] + (x * m[1] + y * m[4]);
-        out->z = z * m[8] + (x * m[2] + y * m[5]);
+        float ox = z * m[6] + (x * m[0] + y * m[3]);
+        float oy = z * m[7] + (x * m[1] + y * m[4]);
+        float oz = z * m[8] + (x * m[2] + y * m[5]);
+        out->x = ox;
+        out->y = oy;
+        out->z = oz;
     } else {
         out->x = in[2] * m[6] + (in[0] * m[0] + in[1] * m[3]);
         out->y = in[2] * m[7] + (in[0] * m[1] + in[1] * m[4]);
@@ -347,7 +350,7 @@ static inline void Mtx3MultVec_wb(void *argOut, void *argIn, void *argMtx) {
 
 #pragma processor 750
 #pragma use_lmw_stmw off
-extern "C" void fn_8020E598(void *arg0) {
+extern "C" void fn_8020E598(CarSound *arg0) {
     void *s54;
     void *s48;
     void *s0c;
@@ -365,136 +368,136 @@ extern "C" void fn_8020E598(void *arg0) {
     float t2;
     float mag, inv;
     int eq;
-    int r28flag;
     int want;
-    char *p;
+    int r28flag;
 
-    s54 = *(void **)((char *)arg0 + 0x54);
+    s54 = arg0->invulnerable;
     if (s54 != 0) {
         int isSet = 0;
-        if (*(unsigned char *)((char *)arg0 + 0x71) == 0 && *(unsigned char *)((char *)arg0 + 0x72) != 0)
+        if (arg0->flag71 == 0 && arg0->flag72 != 0)
             isSet = 1;
         if (isSet != 0) {
-            if (*(unsigned char *)((char *)arg0 + 0x58) != 0) {
+            if (arg0->flags58 != 0) {
                 *(unsigned char *)((char *)s54 + 0x4A) = 1;
                 *(unsigned char *)((char *)s54 + 0x4C) = 0;
-                *(unsigned char *)((char *)arg0 + 0x58) = 0;
+                arg0->flags58 = 0;
             } else {
                 *(unsigned char *)((char *)s54 + 0x49) = 1;
                 *(unsigned char *)((char *)s54 + 0x4B) = 0;
                 *(unsigned char *)((char *)s54 + 0x4A) = 0;
-                *(unsigned char *)((char *)arg0 + 0x58) = 1;
-                *(unsigned char *)((char *)arg0 + 0x72) = 0;
+                arg0->flags58 = 1;
+                arg0->flag72 = 0;
             }
         } else {
-            int eq0 = (*(float *)((char *)*(void **)((char *)arg0 + 4) + 0x25BC) > s_floatEpsilon);
+            int eq0 = (*(float *)((char *)arg0->owner + 0x25BC) > s_floatEpsilon);
             if (eq0 == 0) {
-                *(unsigned char *)((char *)arg0 + 0x58) = 0;
-                s54 = *(void **)((char *)arg0 + 0x54);
+                arg0->flags58 = 0;
+                s54 = arg0->invulnerable;
                 *(unsigned char *)((char *)s54 + 0x4A) = 1;
                 *(unsigned char *)((char *)s54 + 0x4C) = 0;
             }
         }
     }
-    if (*(void **)((char *)arg0 + 0x48) != 0) {
-        void *truck = *(void **)((char *)arg0 + 4);
+    if (arg0->heatBeep != 0) {
+        void *truck = arg0->owner;
         float base;
+        float lv, lt, lt2;
         if (*(unsigned char *)((char *)truck + 0x259C) == 0)
             base = lbl_80563374;
         else
             base = lbl_80563378;
-        t = (*(float *)((char *)truck + 0x25A0) - base) / ((lbl_8056337C + base) - base);
-        v = lbl_80563368;
-        v = (v < t) ? v : t;
-        v = (v > lbl_80563370) ? v : lbl_80563370;
-        t2 = lbl_80563380;
-        t = (lbl_80563370 + (v * lbl_80563368)) - *(float *)((char *)arg0 + 0x6C);
-        t2 = (t2 < t) ? t2 : t;
-        t2 = (t2 > lbl_80563384) ? t2 : lbl_80563384;
-        t = *(float *)((char *)arg0 + 0x6C) + t2;
-        *(float *)((char *)arg0 + 0x6C) = t;
-        if (t > lbl_80563388) {
-            s48 = *(void **)((char *)arg0 + 0x48);
-            if (t != *(float *)((char *)s48 + 8)) {
+        lt = (*(float *)((char *)truck + 0x25A0) - base) / ((lbl_8056337C + base) - base);
+        lv = lbl_80563368;
+        lv = (lv < lt) ? lv : lt;
+        lv = (lv > lbl_80563370) ? lv : lbl_80563370;
+        lt2 = lbl_80563380;
+        lt = (lbl_80563370 + (lv * lbl_80563368)) - arg0->value6c;
+        lt2 = (lt2 < lt) ? lt2 : lt;
+        lt2 = (lt2 > lbl_80563384) ? lt2 : lbl_80563384;
+        lt = arg0->value6c + lt2;
+        arg0->value6c = lt;
+        if (lt > lbl_80563388) {
+            s48 = arg0->heatBeep;
+            if (lt != *(float *)((char *)s48 + 8)) {
                 *(unsigned char *)((char *)s48 + 0x4D) = 1;
-                *(float *)((char *)s48 + 8) = t;
+                *(float *)((char *)s48 + 8) = lt;
             }
-            s48 = *(void **)((char *)arg0 + 0x48);
+            s48 = arg0->heatBeep;
             *(unsigned char *)((char *)s48 + 0x4A) = 0;
             *(unsigned char *)((char *)s48 + 0x4B) = 1;
             *(unsigned char *)((char *)s48 + 0x49) = 1;
         } else {
-            s48 = *(void **)((char *)arg0 + 0x48);
+            s48 = arg0->heatBeep;
             *(unsigned char *)((char *)s48 + 0x4A) = 1;
             *(unsigned char *)((char *)s48 + 0x4C) = 0;
         }
     }
-    if (*(void **)((char *)arg0 + 0x0C) != 0) {
-        eq = (*(float *)((char *)*(void **)((char *)arg0 + 4) + 0x258C) > lbl_8056338C);
+    if (arg0->lastBoost != 0) {
+        eq = (*(float *)((char *)arg0->owner + 0x258C) > lbl_8056338C);
         if (eq != 0) {
-            *(float *)((char *)arg0 + 0x64) = lbl_80563368;
+            arg0->value64 = lbl_80563368;
         } else {
             float t_a1;
             float v_a1;
             v_a1 = lbl_80563370;
-            t_a1 = *(float *)((char *)arg0 + 0x64) - lbl_80563390;
+            t_a1 = arg0->value64 - lbl_80563390;
             v_a1 = (v_a1 > t_a1) ? v_a1 : t_a1;
-            *(float *)((char *)arg0 + 0x64) = v_a1;
+            arg0->value64 = v_a1;
         }
-        if ((eq != 0) || (*(float *)((char *)arg0 + 0x64) > lbl_8056338C)) {
-            s0c = *(void **)((char *)arg0 + 0x0C);
+        if ((eq != 0) || (arg0->value64 > lbl_8056338C)) {
+            s0c = arg0->lastBoost;
             if (*(unsigned char *)((char *)s0c + 0x19) == 0) {
                 char *rr = (char *)arg0;
                 int jj = 0;
                 void *tt;
-                while (jj < *(int *)((char *)arg0 + 0x5C)) {
+                while (jj < (int)arg0->boostCount) {
                     tt = *(void **)(rr + 0x10);
                     rr += 4;
                     jj++;
                     *(unsigned char *)((char *)tt + 0x4A) = 1;
                     *(unsigned char *)((char *)tt + 0x4C) = 0;
                 }
-                *(void **)((char *)arg0 + 0x0C) = *(void **)((char *)arg0 + (randomInt(6) * 4) + 0x10);
+                arg0->lastBoost = arg0->boosts[randomInt(6)];
             }
-            s0c = *(void **)((char *)arg0 + 0x0C);
-            t = *(float *)((char *)arg0 + 0x64);
+            s0c = arg0->lastBoost;
+            t = arg0->value64;
             if (t != *(float *)((char *)s0c + 8)) {
                 *(unsigned char *)((char *)s0c + 0x4D) = 1;
                 *(float *)((char *)s0c + 8) = t;
             }
-            s0c = *(void **)((char *)arg0 + 0x0C);
+            s0c = arg0->lastBoost;
             t = lbl_80563368;
             if (t != *(float *)((char *)s0c + 4)) {
                 *(unsigned char *)((char *)s0c + 0x4E) = 1;
                 *(float *)((char *)s0c + 4) = t;
             }
-            s0c = *(void **)((char *)arg0 + 0x0C);
+            s0c = arg0->lastBoost;
             *(unsigned char *)((char *)s0c + 0x4A) = 0;
             *(unsigned char *)((char *)s0c + 0x4B) = 1;
             *(unsigned char *)((char *)s0c + 0x49) = 1;
         } else {
-            s0c = *(void **)((char *)arg0 + 0x0C);
+            s0c = arg0->lastBoost;
             *(unsigned char *)((char *)s0c + 0x4A) = 1;
             *(unsigned char *)((char *)s0c + 0x4C) = 0;
         }
     }
-    s18 = *(void **)((char *)arg0 + 0x18);
+    s18 = arg0->boostManual;
     if (s18 != 0) {
-        void *truck = *(void **)((char *)arg0 + 4);
-        *(float *)((char *)arg0 + 0x68) = lbl_80563368;
+        void *truck = arg0->owner;
+        arg0->value68 = lbl_80563368;
         if (*(unsigned char *)((char *)truck + 0x259C) != 0) {
             float sq = *(float *)((char *)truck + 0x25A0);
             *(unsigned char *)((char *)s18 + 0x4A) = 0;
             *(unsigned char *)((char *)s18 + 0x4B) = 1;
             *(unsigned char *)((char *)s18 + 0x49) = 1;
             t = lbl_80563374 + (lbl_80563374 * (sq * sq));
-            s18 = *(void **)((char *)arg0 + 0x18);
-            v = *(float *)((char *)arg0 + 0x68);
+            s18 = arg0->boostManual;
+            v = arg0->value68;
             if (v != *(float *)((char *)s18 + 8)) {
                 *(unsigned char *)((char *)s18 + 0x4D) = 1;
                 *(float *)((char *)s18 + 8) = v;
             }
-            s18 = *(void **)((char *)arg0 + 0x18);
+            s18 = arg0->boostManual;
             if (t != *(float *)((char *)s18 + 4)) {
                 *(unsigned char *)((char *)s18 + 0x4E) = 1;
                 *(float *)((char *)s18 + 4) = t;
@@ -504,9 +507,9 @@ extern "C" void fn_8020E598(void *arg0) {
             *(unsigned char *)((char *)s18 + 0x4C) = 0;
         }
     }
-    s30 = *(void **)((char *)arg0 + 0x30);
+    s30 = arg0->airtime;
     if (s30 != 0) {
-        void *truck = *(void **)((char *)arg0 + 4);
+        void *truck = arg0->owner;
         f31 = *(float *)((char *)truck + 0x2618);
         if (f31 > lbl_80563394) {
             float a, b;
@@ -519,12 +522,12 @@ extern "C" void fn_8020E598(void *arg0) {
             t = (f31 - lbl_80563394) / lbl_805633A0;
             a = (a < t) ? a : t;
             a = (a > lbl_80563370) ? a : lbl_80563370;
-            t = (lbl_80563370 + (a * lbl_80563368)) * b;
+            t = b * (lbl_80563370 + (a * lbl_80563368));
             if (t != *(float *)((char *)s30 + 8)) {
                 *(unsigned char *)((char *)s30 + 0x4D) = 1;
                 *(float *)((char *)s30 + 8) = t;
             }
-            s30 = *(void **)((char *)arg0 + 0x30);
+            s30 = arg0->airtime;
             *(unsigned char *)((char *)s30 + 0x4A) = 0;
             *(unsigned char *)((char *)s30 + 0x4B) = 1;
             *(unsigned char *)((char *)s30 + 0x49) = 1;
@@ -532,11 +535,11 @@ extern "C" void fn_8020E598(void *arg0) {
             *(unsigned char *)((char *)s30 + 0x4A) = 1;
             *(unsigned char *)((char *)s30 + 0x4C) = 0;
         }
-        truck = *(void **)((char *)arg0 + 4);
+        truck = arg0->owner;
         f30 = QueryGroundHeightAtXZ((void *)((char *)truck + 0x6C), *(float *)((char *)truck + 0x60), *(float *)((char *)truck + 0x68));
         {
             Vec3_wb tmp;
-            tmp = *(Vec3_wb *)((char *)*(void **)((char *)arg0 + 4) + 0x118);
+            *(Vec3W_wb *)&tmp = *(Vec3W_wb *)((char *)arg0->owner + 0x118);
             mag = PSVECMag(&tmp);
             mag = (mag > lbl_80563388) ? mag : lbl_80563388;
             inv = lbl_80563368 / mag;
@@ -545,7 +548,7 @@ extern "C" void fn_8020E598(void *arg0) {
             tmp.z *= inv;
             r28flag = (getActiveRacerCount() == 1);
             want = 0;
-            if ((getMenuHoldsGamePrevFrame() == 0) && (r28flag != 0) && ((*(float *)((char *)*(void **)((char *)arg0 + 4) + 0x64) - f30) > lbl_805633A4) && (f31 > lbl_805633A8) && (tmp.y > lbl_805633AC)) {
+            if ((getMenuHoldsGamePrevFrame() == 0) && (r28flag != 0) && ((*(float *)((char *)arg0->owner + 0x64) - f30) > lbl_805633A4) && (f31 > lbl_805633A8) && (tmp.y > lbl_805633AC)) {
                 if (hasSelectedTrackMusicSong() == 0 || hasNoSelectedTrackMusicSong() != 0)
                     want = 1;
             }
@@ -560,9 +563,9 @@ extern "C" void fn_8020E598(void *arg0) {
             }
         }
     }
-    s4c = *(void **)((char *)arg0 + 0x4C);
+    s4c = arg0->overheat;
     if (s4c != 0) {
-        void *truck = *(void **)((char *)arg0 + 4);
+        void *truck = arg0->owner;
         eq = (*(float *)((char *)truck + 0x2588) > lbl_80563370);
         if (eq != 0) {
             t = *(float *)((char *)truck + 0x2588);
@@ -583,7 +586,7 @@ extern "C" void fn_8020E598(void *arg0) {
                     *(float *)((char *)s4c + 8) = t;
                 }
             }
-            s4c = *(void **)((char *)arg0 + 0x4C);
+            s4c = arg0->overheat;
             *(unsigned char *)((char *)s4c + 0x4A) = 0;
             *(unsigned char *)((char *)s4c + 0x4B) = 1;
             *(unsigned char *)((char *)s4c + 0x49) = 1;
@@ -595,31 +598,31 @@ extern "C" void fn_8020E598(void *arg0) {
     {
         Vec3_wb pos;
         int isHit = 0;
-        p = (char *)*(void **)((char *)arg0 + 4) + 0x23AC;
-        eq = 0;
+        int i = 0;
+        char *p = (char *)arg0->owner + 0x23AC;
         do {
-            void *truck = *(void **)((char *)arg0 + 4);
+            void *truck = arg0->owner;
             Mtx3MultVec_wb(&pos, p + 0x30, (char *)truck + 0x3C);
             pos.x += *(float *)((char *)truck + 0x60);
             pos.y += *(float *)((char *)truck + 0x64);
             pos.z += *(float *)((char *)truck + 0x68);
-            if (pos.y < ((float (*)(void))getWaterSurfaceY)()) {
+            if (pos.y < getWaterSurfaceY()) {
                 isHit = 1;
                 break;
             }
-            eq++;
+            i++;
             p += 0x74;
-        } while (eq < 4);
-        if (*(void **)((char *)arg0 + 0x34) != 0 && isSplashSystemActive() != 0) {
+        } while (i < 4);
+        if (arg0->waterDrive != 0 && isSplashSystemActive() != 0) {
             if (isHit != 0) {
-                void *truck = *(void **)((char *)arg0 + 4);
-                t = lbl_805633C8 * *(float *)((char *)truck + 0x25D4);
+                void *truck = arg0->owner;
+                t = *(float *)((char *)truck + 0x25D4) * lbl_805633C8;
                 v = lbl_80563368;
                 t2 = (t - lbl_80563370) / lbl_805633CC;
                 v = (v < t2) ? v : t2;
                 v = (v > lbl_80563370) ? v : lbl_80563370;
                 t2 = lbl_80563370 + (v * lbl_805633D0);
-                s34 = *(void **)((char *)arg0 + 0x34);
+                s34 = arg0->waterDrive;
                 if (t2 != *(float *)((char *)s34 + 8)) {
                     *(unsigned char *)((char *)s34 + 0x4D) = 1;
                     *(float *)((char *)s34 + 8) = t2;
@@ -629,42 +632,42 @@ extern "C" void fn_8020E598(void *arg0) {
                 v = (v < t2) ? v : t2;
                 v = (v > lbl_80563370) ? v : lbl_80563370;
                 t2 = lbl_80563368 + (v * lbl_805633D8);
-                s34 = *(void **)((char *)arg0 + 0x34);
+                s34 = arg0->waterDrive;
                 if (t2 != *(float *)((char *)s34 + 4)) {
                     *(unsigned char *)((char *)s34 + 0x4E) = 1;
                     *(float *)((char *)s34 + 4) = t2;
                 }
-                s34 = *(void **)((char *)arg0 + 0x34);
+                s34 = arg0->waterDrive;
                 *(unsigned char *)((char *)s34 + 0x4A) = 0;
                 *(unsigned char *)((char *)s34 + 0x4B) = 1;
                 *(unsigned char *)((char *)s34 + 0x49) = 1;
             } else {
-                s34 = *(void **)((char *)arg0 + 0x34);
+                s34 = arg0->waterDrive;
                 *(unsigned char *)((char *)s34 + 0x4A) = 1;
                 *(unsigned char *)((char *)s34 + 0x4C) = 0;
             }
         }
-        if (*(void **)((char *)arg0 + 0x38) != 0 && isSplashSystemActive() != 0 && isHit != 0 && *(unsigned char *)((char *)arg0 + 0x70) == 0) {
-            s38 = *(void **)((char *)arg0 + 0x38);
+        if (arg0->waterIn != 0 && isSplashSystemActive() != 0 && isHit != 0 && arg0->flag70 == 0) {
+            s38 = arg0->waterIn;
             *(unsigned char *)((char *)s38 + 0x49) = 1;
             *(unsigned char *)((char *)s38 + 0x4B) = 0;
             *(unsigned char *)((char *)s38 + 0x4A) = 0;
         }
-        if (*(void **)((char *)arg0 + 0x3C) != 0 && isSplashSystemActive() != 0 && *(unsigned char *)((char *)arg0 + 0x70) != 0 && isHit == 0 && sCurrentGameTime > lbl_80563380) {
-            s3c = *(void **)((char *)arg0 + 0x3C);
+        if (arg0->waterOut != 0 && isSplashSystemActive() != 0 && arg0->flag70 != 0 && isHit == 0 && sCurrentGameTime > lbl_80563380) {
+            s3c = arg0->waterOut;
             *(unsigned char *)((char *)s3c + 0x49) = 1;
             *(unsigned char *)((char *)s3c + 0x4B) = 0;
             *(unsigned char *)((char *)s3c + 0x4A) = 0;
         }
-        *(unsigned char *)((char *)arg0 + 0x70) = (unsigned char)isHit;
-        if (*(void **)((char *)arg0 + 0x40) != 0) {
+        arg0->flag70 = (unsigned char)isHit;
+        if (arg0->dirtSkid != 0) {
             int ok = 0;
-            void *truck = *(void **)((char *)arg0 + 4);
+            void *truck = arg0->owner;
             float speed = *(float *)((char *)truck + 0x25D4);
             if ((float)__fabs(*(float *)((char *)truck + 0x2690)) <= s_floatEpsilon && speed > lbl_805633DC && *(int *)((char *)truck + 0x2620) > 1 && isHit == 0) {
                 float dot = (float)__fabs(PSVECDotProduct((void *)((char *)truck + 0x118), (void *)((char *)truck + 0x3C)));
                 float base;
-                if ((float)__fabs(*(float *)((char *)arg0 + 0x60)) <= s_floatEpsilon)
+                if ((float)__fabs(arg0->value60) <= s_floatEpsilon)
                     base = lbl_805633E0;
                 else
                     base = lbl_805633E4;
@@ -675,26 +678,26 @@ extern "C" void fn_8020E598(void *arg0) {
                     t = lbl_805633DC * ((dot / (speed * base)) - cl);
                     cl = (cl < t) ? cl : t;
                     cl = (cl > lbl_80563370) ? cl : lbl_80563370;
-                    vv = lbl_805633E8 * *(float *)((char *)arg0 + 0x60);
+                    vv = lbl_805633E8 * arg0->value60;
                     vv = (vv < lbl_80563368) ? vv : lbl_80563368;
                     t = lbl_805633EC * (cl * vv);
-                    s40 = *(void **)((char *)arg0 + 0x40);
+                    s40 = arg0->dirtSkid;
                     if (t != *(float *)((char *)s40 + 8)) {
                         *(unsigned char *)((char *)s40 + 0x4D) = 1;
                         *(float *)((char *)s40 + 8) = t;
                     }
-                    s40 = *(void **)((char *)arg0 + 0x40);
+                    s40 = arg0->dirtSkid;
                     *(unsigned char *)((char *)s40 + 0x4A) = 0;
                     *(unsigned char *)((char *)s40 + 0x4B) = 1;
                     *(unsigned char *)((char *)s40 + 0x49) = 1;
-                    *(float *)((char *)arg0 + 0x60) += lbl_805633F0;
+                    arg0->value60 += lbl_805633F0;
                 }
             }
             if (ok == 0) {
-                s40 = *(void **)((char *)arg0 + 0x40);
+                s40 = arg0->dirtSkid;
                 *(unsigned char *)((char *)s40 + 0x4A) = 1;
                 *(unsigned char *)((char *)s40 + 0x4C) = 0;
-                *(float *)((char *)arg0 + 0x60) = lbl_80563370;
+                arg0->value60 = lbl_80563370;
             }
         }
     }
