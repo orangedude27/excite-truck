@@ -103,8 +103,8 @@ extern float PSVECDotProduct(Vec801EF *, Vec801EF *);
 extern double atan2Thunk(float, float);
 extern float dotProduct3(float, float, float, float, float, float);
 extern void setTransformMatrix(void *, void *);
-extern float cos(float);
-extern float sin(float);
+extern double cos(double);
+extern double sin(double);
 #pragma push
 #pragma processor 750
 void fn_801EF53C(void *p0, Matrix801EF *arg1, void *p2)
@@ -229,7 +229,7 @@ void fn_801EFC90(void **arg0, const void *arg1, void **arg2)
   Mat33 tmp_rot;
   Vec801EF offsets[2];
   Vec801EF tmp_pos;
-  int n;
+  unsigned int n;
   base.pos.x += base.rot.z.x * z;
   base.pos.y += base.rot.z.y * z;
   base.pos.z += base.rot.z.z * z;
