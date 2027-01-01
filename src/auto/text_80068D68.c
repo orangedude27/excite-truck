@@ -2,14 +2,11 @@ static unsigned char s_wudRegHidDesc[0x1A0] = { 1 };
 static unsigned char s_wudRegCntName[0x438] = { 1 };
 static char s_wudRegFmt1[0x18] = " ";
 static char s_wudRegFmt2[0x10] = " ";
-static struct {
-    unsigned char cb[0x6F8];
-    unsigned char scArray[0x570];
-    unsigned char work[0x60];
-} s_wudCB_bss_blk;
-#define s_wudCB_bss (s_wudCB_bss_blk.cb)
-#define s_wudScArray_bss (s_wudCB_bss_blk.scArray)
-#define s_wudWork_bss (s_wudCB_bss_blk.work)
+unsigned char s_wudCB_bss[0x6C8];
+unsigned char s_wudAlarm_bss[0x30];
+unsigned char s_wudScArray_bss[0x468];
+unsigned char s_wudDiscResp_bss[0x108];
+unsigned char s_wudWork_bss[0x60];
 static struct {
     unsigned int words[16];
     unsigned char pad[0x1018];
@@ -1361,6 +1358,7 @@ static inline u8 *WUDGetDevRecord(s32 index) {
 #pragma use_lmw_stmw off
 u8 wudSyncTick(void) {
     BOOL interrupts;
+    register s32 interval;
     register u8 state;
     register u8 state2;
     register u8 *base = wudCB;
@@ -1412,8 +1410,8 @@ u8 wudSyncTick(void) {
     }
     if ((s8)base[0x668] > 0) base[0x668]--;
     if ((s8)base[0x668] == -1) {
-        register u8 timer_state;
         register s32 interval;
+        u8 timer_state;
         ((s8 *)base)[0x668] = -2;
         interrupts = OSDisableInterrupts();
         timer_state = wudCB[0x665];
@@ -1425,9 +1423,9 @@ u8 wudSyncTick(void) {
         OSRestoreInterrupts(interrupts);
         if (timer_state == 4) {
             interrupts = OSDisableInterrupts();
-            state2 = wudCB[0x664];
+            timer_state = wudCB[0x664];
             OSRestoreInterrupts(interrupts);
-            if (state2 == 4) wudCB[0xC] = 0xE;
+            if (timer_state == 4) wudCB[0xC] = 0xE;
         }
         OSCreateAlarm((OSAlarm *)gWudSyncAlarm);
         OSSetAlarm((OSAlarm *)gWudSyncAlarm,
