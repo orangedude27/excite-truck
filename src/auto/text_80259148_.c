@@ -1378,13 +1378,24 @@ void approachVector3(void *unused, float *out, float *a, float *b, float t)
   rate = sVectorApproachRate * t;
   step = (step < rate) ? (step) : (rate);
   } while (0);
-  targetX = b[0]; baseX = a[0]; targetY = b[1];
+  targetX = b[0];
+  baseX = a[0];
+  targetY = b[1];
   deltaX = ((float) targetX) - baseX;
-  baseY = a[1]; targetZ = b[2]; deltaY = targetY - baseY; baseZ = a[2];
-  scaledDeltaX = step * deltaX; deltaZ = targetZ - baseZ; scaledDeltaY = step * deltaY; resultX = (baseX) + (scaledDeltaX); scaledDeltaZ = step * deltaZ;
-  resultY = baseY + scaledDeltaY; out[0] = resultX;
+  baseY = a[1];
+  targetZ = b[2];
+  deltaY = targetY - baseY;
+  baseZ = a[2];
+  scaledDeltaX = step * deltaX;
+  deltaZ = targetZ - baseZ;
+  scaledDeltaY = step * deltaY;
+  resultX = (baseX) + (scaledDeltaX);
+  scaledDeltaZ = step * deltaZ;
+  resultY = baseY + scaledDeltaY;
+  out[0] = resultX;
   ;
-  out[1] = resultY; out[2] = baseZ + scaledDeltaZ;
+  out[1] = resultY;
+  out[2] = baseZ + scaledDeltaZ;
 }
 /* Single-precision square root: delegates to the double sqrt wrapper and rounds back to float. */
 float floatSqrt(float x) {
