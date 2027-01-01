@@ -76,7 +76,7 @@ f32 updateWeatherDeltaTime(void);
 void fn_802A6A7C();
 void updateRainDepthRange(void *);
 void fn_802A6F70(void *, void *);
-void fn_802A71C4(void *);
+void generateFrustumEffectSamples(void *);
 s32 generateEffectSamples(void *, f32, f32, f32);
 void fn_802A5CA4();
 void updateAllMistItems(void);
@@ -1461,7 +1461,7 @@ void fn_802A6A7C(void *arg0)
     obj->vel[1] = obj->vel[1] * s;
     obj->vel[2] = obj->vel[2] * s;
     fn_802A6F70(obj, disp);
-    fn_802A71C4(obj);
+    generateFrustumEffectSamples(obj);
   }
   else
   {
@@ -1644,7 +1644,7 @@ extern f32 lbl_80564850, lbl_80564858, lbl_8056485C, lbl_805648C4;
 f32 getDisplayAspectScale(void);
 void appendSampleVector(void *, f32 *);
 #pragma scheduling invalid_target
-void fn_802A71C4(void *arg0)
+void generateFrustumEffectSamples(void *arg0)
 {
   volatile u8 *p = (volatile u8 *) arg0;
   f32 divisor;
