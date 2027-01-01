@@ -842,7 +842,7 @@ s32 buildCoursePathGraph(void) {
                                 if (aEnt->flag != 0) {
                                     bEnt->count++;
                                 } else {
-                                    volatile Ctr804302F0 *va = aMgr;
+                                    volatile ModelEntryArray *va = aMgr;
                                     s32 idx = va->count - 1;
                                     if (idx >= 0) {
                                         s32 cnt = va->count;
