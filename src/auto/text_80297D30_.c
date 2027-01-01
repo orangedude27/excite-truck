@@ -44,7 +44,13 @@ extern void fn_8000D838(void *record);
     0x802ED508-0x802ED50C still "> _ctor_fn_80297D30_0" (only ours), read_data
     still refuses raw address 0x802ED508 ("no data symbol"). Nothing compiled
     or changed. Next step unchanged: compile_and_diff baseline, then the
-    original .ctors section view around 0x802ED508 before touching the pointer. */
+          original .ctors section view around 0x802ED508 before touching the pointer.
+      Session 4 re-confirm: same argument-stripping bug (claim/release/get_assembly/
+      get_function/compile_and_diff all fail). search_code finds NO callers of
+      initPiQuarterDefault55F7A0 / fn_80297D30 in any source — only this unit's
+      ctor pointer; resolve_addresses shows 0x802ED508 unknown. So the original
+      must call it from a binary-only unit or a .ctors entry elsewhere; the
+      section-view check remains the one untried lead. */
 void initPiQuarterDefault55F7A0(void) {
     registerStaticDtorRecord(&sStaticDtorRecord55F798);
     s_piQuarter = sPiQuarterConst;
