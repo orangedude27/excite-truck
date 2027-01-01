@@ -5846,8 +5846,8 @@ extern "C" void applyRampScalePair(void *effectPtr, s16 rampSet, s16 step, void 
         s32 curA = *slotA;
         s32 fadeOut = fadeOutRamp[step];
         s32 fadeIn = fadeInRamp[step];
-        *slotB = fn_800C0E7C_fxmul(curA, fadeOut);
-        *slotA = fn_800C0E7C_fxmul(*slotA, fadeIn);
+        *slotB = fxmul(curA, fadeOut);
+        *slotA = fxmul(*slotA, fadeIn);
         return;
     }
     if (effect->inited == 0) {
