@@ -644,7 +644,7 @@ extern int getRecordEntryCount(void);
 extern void writeTextNumber(void *, int, int);
 extern void formatTime(void *, int, int, float);
 extern void *getContestRecordEntry();
-extern char *__AXGetStackHead(void);
+extern char *__AXGetStackHead();
 extern int getStatTypeName(int);
 extern signed char lbl_8055D671;
 extern int lbl_802ED850[3];
