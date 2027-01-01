@@ -54,10 +54,10 @@ void initTruckLights(void)
   extern void boundedSprintf(char *, int, const char *, ...);
   extern void addTruckLightByName(void *truck, int effectEntry, const char *lightName, Vec3 color, int unusedLightType, Vec3 pos, float size);
   char *truckBlock = truckLightQueue;  /* one 0x184-byte block per truck, light count at +0x180 */
-  int truckIdx;
+  int truckIndex;
 
   /* Empty every truck's light queue before this frame's lights are queued. */
-  for (truckIdx = 0; truckIdx < getTrackCount(); truckIdx++)
+  for (truckIndex = 0; truckIndex < getTrackCount(); truckIndex++)
   {
     *((int *)(truckBlock + 0x180)) = 0;
     truckBlock += 0x184;
