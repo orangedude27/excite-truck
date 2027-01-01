@@ -1667,15 +1667,15 @@ extern f32 lbl_805602E0;
 extern f32 lbl_805602E4;
  #pragma scheduling on
  #define FPRBIND(n, r) register float n a##sm(r)
-/* Draw `count` screen-space quads in one mode-2 mesh pass (the primitive behind
+/* Draw `quadCount` screen-space quads in one mode-2 mesh pass (the primitive behind
    drawScreenSpaceLines): begin DrawList_beginMode2Draw(layer, current UI context)
-   and beginMeshPass(count*4), then per quad emit four addMeshVertex calls at the
-   screen position (farg0, farg1) rotated by the angle farg4 (sin/cos scaled by
-   farg2, aspect farg3/farg2), each vertex colour lerped between the two endpoint
-   colours (farg6/farg7 and the sp8/spC stack arguments) by a clamped
-   0..1 parameter.  arg0 is the packed mesh colour/base id, arg1 the quad count,
-   arg2 the draw layer. */
-void drawScreenSpaceQuads(s32 arg0, s32 arg1, s32 arg2, register f32 farg0, register f32 farg1, register f32 farg2, register f32 farg3, register f32 farg4, register f32 farg5, register f32 farg6, register f32 farg7, register f32 arg_sp8, register f32 arg_spC)
+   and beginMeshPass(quadCount*4), then per quad emit four addMeshVertex calls at the
+   screen position (screenX, screenY) rotated by the angle `angle` (sin/cos scaled by
+   `spread`, aspect aspect/spread), each vertex colour lerped between the two endpoint
+   colours (colA0/colB0 and the colA1/colB1 stack arguments) by a clamped
+   0..1 parameter.  colourId is the packed mesh colour/base id, quadCount the quad
+   count, layer the draw layer. */
+void drawScreenSpaceQuads(s32 colourId, s32 quadCount, s32 layer, register f32 screenX, register f32 screenY, register f32 spread, register f32 aspect, register f32 angle, register f32 spin, register f32 colA0, register f32 colB0, register f32 colA1, register f32 colB1)
 {
   volatile f32 sp14;
   volatile f32 sp10;
@@ -1715,45 +1715,45 @@ void drawScreenSpaceQuads(s32 arg0, s32 arg1, s32 arg2, register f32 farg0, regi
   f32 w;
   f64 temp_f1;
   s32 var_r31;
-  if (arg1 > 0)
+  if (quadCount > 0)
   {
-    DrawList_beginMode2Draw(arg2, getCurrentUIContext());
-    beginMeshPass(arg1 * 4);
-    w = farg4;
+    DrawList_beginMode2Draw(layer, getCurrentUIContext());
+    beginMeshPass(quadCount * 4);
+    w = angle;
     temp_f25 = (f32) sin(w);
     temp_f1 = cos(w);
-    w = farg3 / farg2;
+    w = aspect / spread;
     var_f5 = gFloatOne;
     sp14 = temp_f25;
     temp_f4_1 = (f32) temp_f1;
     sp10 = temp_f4_1;
-    spC = temp_f25 * farg2;
-    sp8 = temp_f4_1 * farg2;
+    spC = temp_f25 * spread;
+    sp8 = temp_f4_1 * spread;
     temp_f0 = (temp_f4_1 - lbl_805602E0) / 2.0f;
     var_f5 = (var_f5 < temp_f0) ? (var_f5) : (temp_f0);
     var_f5 = (var_f5 > gFloatZero) ? (var_f5) : (gFloatZero);
-    temp_f29 = farg6 + (var_f5 * (arg_sp8 - farg6));
+    temp_f29 = colA0 + (var_f5 * (colA1 - colA0));
     temp_f0_2 = sp14;
     var_f3 = gFloatOne;
     temp_f0_2 = (temp_f0_2 - var_f3) / lbl_805602E4;
     var_f3 = (var_f3 < temp_f0_2) ? (var_f3) : (temp_f0_2);
     var_f3 = (var_f3 > gFloatZero) ? (var_f3) : (gFloatZero);
-    temp_f0_2 = var_f3 * (arg_spC - farg7);
-    addMeshVertex(arg0, 0, farg0 + sp8, farg1 + spC, gFloatZero, temp_f29, farg7 + temp_f0_2);
+    temp_f0_2 = var_f3 * (colB1 - colB0);
+    addMeshVertex(colourId, 0, screenX + sp8, screenY + spC, gFloatZero, temp_f29, colB0 + temp_f0_2);
     var_f4 = gFloatOne;
     temp_f0_3 = ((w * sp10) - lbl_805602E0) / 2.0f;
     var_f4 = (var_f4 < temp_f0_3) ? (var_f4) : (temp_f0_3);
     var_f4 = (var_f4 > gFloatZero) ? (var_f4) : (gFloatZero);
-    temp_f29 = farg6 + (var_f4 * (arg_sp8 - farg6));
+    temp_f29 = colA0 + (var_f4 * (colA1 - colA0));
     var_f5_2 = gFloatOne;
     temp_f0_4 = ((w * sp14) - var_f5_2) / lbl_805602E4;
     var_f5_2 = (var_f5_2 < temp_f0_4) ? (var_f5_2) : (temp_f0_4);
     var_f5_2 = (var_f5_2 > gFloatZero) ? (var_f5_2) : (gFloatZero);
-    temp_f0_2 = var_f5_2 * (arg_spC - farg7);
-    addMeshVertex(arg0, 0, farg0 + (w * sp8), farg1 + (w * spC), gFloatZero, temp_f29, (0, farg7 + temp_f0_2));
-    temp_f29 = arg_sp8 - farg6;
+    temp_f0_2 = var_f5_2 * (colB1 - colB0);
+    addMeshVertex(colourId, 0, screenX + (w * sp8), screenY + (w * spC), gFloatZero, temp_f29, (0, colB0 + temp_f0_2));
+    temp_f29 = colA1 - colA0;
     temp_f25_2 = gFloatOne;
-    temp_f31 = arg_spC - farg7;
+    temp_f31 = colB1 - colB0;
     temp_f28 = gFloatZero;
     temp_f26 = lbl_805602E0;
     temp_f27 = gFloatHalf;
@@ -1762,8 +1762,8 @@ void drawScreenSpaceQuads(s32 arg0, s32 arg1, s32 arg2, register f32 farg0, regi
     do
     {
       temp_f4_2_ = sp8;
-      temp_f23 = (f32) cos(farg5);
-      temp_f5 = (f32) sin(farg5);
+      temp_f23 = (f32) cos(spin);
+      temp_f5 = (f32) sin(spin);
       temp_f0_3 = spC;
       spC = (temp_f23 * temp_f0_3) + (temp_f4_2_ * temp_f5);
       temp_f4_2 = temp_f4_2_ * temp_f23;
@@ -1771,8 +1771,8 @@ void drawScreenSpaceQuads(s32 arg0, s32 arg1, s32 arg2, register f32 farg0, regi
       temp_f2 = temp_f4_2 - ((0, temp_f3));
       sp8 = temp_f2;
       temp_f4_1 = sp10;
-      temp_f23_2 = (f32) cos(farg5);
-      temp_f4_3 = (f32) sin(farg5);
+      temp_f23_2 = (f32) cos(spin);
+      temp_f4_3 = (f32) sin(spin);
       temp_f2_2 = (temp_f4_1 * temp_f23_2) - (sp14 * temp_f4_3);
       temp_f1_2 = (temp_f4_1 * temp_f4_3) + (sp14 * temp_f23_2);
       sp10 = temp_f2_2;
@@ -1783,7 +1783,7 @@ void drawScreenSpaceQuads(s32 arg0, s32 arg1, s32 arg2, register f32 farg0, regi
         var_f1 = temp_f25_2;
       }
       var_f1 = (var_f1 > temp_f28) ? (var_f1) : (temp_f28);
-      temp_f4_2 = farg6 + (var_f1 * temp_f29);
+      temp_f4_2 = colA0 + (var_f1 * temp_f29);
       var_f0 = (sp14 - temp_f25_2) / temp_f30;
       if (temp_f25_2 < var_f0)
       {
@@ -1791,14 +1791,14 @@ void drawScreenSpaceQuads(s32 arg0, s32 arg1, s32 arg2, register f32 farg0, regi
       }
       var_f0 = (var_f0 > temp_f28) ? (var_f0) : (temp_f28);
       ;
-      addMeshVertex(arg0, 1, farg0 + sp8, farg1 + spC, gFloatZero, temp_f4_2, (0, farg7 + (var_f0 * temp_f31)));
+      addMeshVertex(colourId, 1, screenX + sp8, screenY + spC, gFloatZero, temp_f4_2, (0, colB0 + (var_f0 * temp_f31)));
       var_f1_2 = ((w * sp10) - temp_f26) * temp_f27;
       if (temp_f25_2 < var_f1_2)
       {
         var_f1_2 = temp_f25_2;
       }
       var_f1_2 = (var_f1_2 > temp_f28) ? (var_f1_2) : (temp_f28);
-      temp_f4_2 = farg6 + (var_f1_2 * temp_f29);
+      temp_f4_2 = colA0 + (var_f1_2 * temp_f29);
       var_f0_2 = ((w * sp14) - temp_f25_2) / temp_f30;
       if (temp_f25_2 < var_f0_2)
       {
@@ -1806,10 +1806,10 @@ void drawScreenSpaceQuads(s32 arg0, s32 arg1, s32 arg2, register f32 farg0, regi
       }
       var_f0_2 = (var_f0_2 > temp_f28) ? (var_f0_2) : (temp_f28);
       ;
-      addMeshVertex(arg0, 1, farg0 + (w * sp8), farg1 + (w * spC), gFloatZero, temp_f4_2, (0, farg7 + (var_f0_2 * temp_f31)));
+      addMeshVertex(colourId, 1, screenX + (w * sp8), screenY + (w * spC), gFloatZero, temp_f4_2, (0, colB0 + (var_f0_2 * temp_f31)));
       var_r31++;
     }
-    while (var_r31 < arg1);
+    while (var_r31 < quadCount);
     endMeshPass();
     DrawList_RestoreNormalMode();
   }
