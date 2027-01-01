@@ -11,7 +11,7 @@ extern u32 lbl_8055D3FC;
 /* Unit .ctors initializer, same shape as initRaceStateDefaults: chains this
    unit's destructor record (lbl_8055D3F0) onto the global dtor list, clears the
    lbl_8034F610 table (word 1 = 0x7B header) and writes the 0xFFFF0000 /
-   0x7F000000 defaults into lbl_8055D3F8 / lbl_8055D3FC. */ void fn_8000D780(void) {
+   0x7F000000 defaults into lbl_8055D3F8 / lbl_8055D3FC. */ void initUnitStateDefaultsD780(void) {
     int v;
     fn_8000D838(&lbl_8055D3F0);
     ((volatile u32 *)lbl_8034F610)[0] = 0;
