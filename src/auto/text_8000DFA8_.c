@@ -1088,9 +1088,8 @@ extern s32 gUiTextScaleDivisor;
 #pragma processor 750
 #pragma paired_single off
 #pragma fp_contract off
-/* Scale a value by the UI text scale (gUITextScale) and the default font's glyph height. */ f32 scaledTextHeight(f32 value) {
-    /* Scale a value by the UI text scale factor (gUITextScale) and a count
-     * queried from the UI/font object (gDefaultUiFont). */
+/* Scale a value by the UI text scale (gUITextScale) and the default font's glyph height. */
+f32 scaledTextHeight(f32 value) {
     f32 glyphHeight;
     glyphHeight = (f32)fontGlyphHeight(gDefaultUiFont);
     return gUITextScale * (value * glyphHeight);
