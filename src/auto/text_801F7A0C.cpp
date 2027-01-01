@@ -41,8 +41,7 @@ struct AttrObject {
     virtual void s30();
     virtual AttrVec getVec(const char *);
 };
-typedef AttrVec F7B10Vec;
-typedef AttrObject F7B10Obj;
+
 struct FAANames { char *n[24]; };
 struct FAANames2 { u32 w[24]; };
 struct FAADest { u8 b[0x80]; };
