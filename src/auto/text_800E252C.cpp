@@ -629,7 +629,7 @@ void *__ct__Q46nw4hbm3snd6detail9AxManagerFv(void *manager)
   *((int *) (mgr + 0x6C68)) = -1;
   FillTmp((ElemTmp *) (mgr + 0x6C9C), (ElemTmp *) (mgr + 0x6C6C), 0.0f);
   FillTmp((ElemTmp *) (mgr + 0x6CCC), (ElemTmp *) (mgr + 0x6C9C), 0.0f);
-  fn_8002F53C(mgr + 0x6CCC, &initLinkList, &__dt__Q36nw4hbm3snd18MemorySoundArchiveFv_800E2CB8, 0xC, 3);
+  constructObjectArray(mgr + 0x6CCC, &initLinkList, &__dt__Q36nw4hbm3snd18MemorySoundArchiveFv_800E2CB8, 0xC, 3);
   {
     *((int *) (mgr + 0x6C3C)) = 0;
     *((float *) (mgr + 0x6C34)) = 1.0f;
