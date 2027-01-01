@@ -179,6 +179,7 @@ enum {
    * Lease note: get_claims/claim_function REFRESH the stuck lease (expires_at moved +767s
    * between two polls), so poll nothing; only a working release_function or expiry clears it. */
 extern "C" void initCreditsPageItem(void *itemRaw) {
+    /* Blank credits-page item: empty-name pointer, type 0x7B, no data, no flags. */
     struct CreditsPageItem {
         void *name;   /* +0x00 */
         int type;     /* +0x04 */
