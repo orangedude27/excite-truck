@@ -46,7 +46,6 @@ typedef struct HudTextStyle {
     u32 unk_0x18;
     s32 unk_0x1C;
 } HudTextStyle;
-typedef HudTextStyle UnkF4F0Style; /* old name, kept until the call sites rename */
 extern int vsprintf(char *, const char *, va_list);
 extern unsigned int strlen(const char *);
 __declspec(section ".data") extern s32 gHudList2;
