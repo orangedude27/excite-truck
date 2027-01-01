@@ -65,7 +65,7 @@ extern void initModelEntryElement(u8*);
 s32 buildCoursePathGraph(void);
 extern char strMechaSimpleArrayTab[];
 extern char strMechaSimpleArray[];
-extern char lbl_80330654[];
+extern char fmtRingTypeMissing[];
 extern char fmtRingFrame64Missing[];
 extern char fmtRingRadiusMissing[];
 extern char sRingCreatedLogMsg[];
@@ -839,7 +839,7 @@ s32 buildCoursePathGraph(void) {
                                                 aEnt->f44 = base;
                                                 aEnt->flag = 1;
                                             } else {
-                                                Abend_Log(&lbl_80330654, aEnt->id);
+                                                Abend_Log(&fmtRingTypeMissing, aEnt->id);
                                             }
                                         }
                                     } else {
