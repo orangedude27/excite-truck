@@ -378,7 +378,7 @@ void *pathmanDestroy(void *instance, int freeFlag) {
 }
 
 extern float sPathTimeStep, sPathBoundsScale;
-extern unsigned char lbl_8055E980;
+extern unsigned char sPathmanUninitWarned;
 extern char sSscanfFormatOneString;
 extern char lbl_80339318[];
 extern void advancePathCursor(int, float);
@@ -422,8 +422,8 @@ extern int isAtPathStart(int);
             if (slot[0x10] != 0)
                 transform[2][2] = *(float *)(slot + 0x14) + queryGroundHeight(transform[2][1], transform[2][3]);
             setNodeTransformAndVectors(*(int *)(slot + 0x20), transform, &first.x, &second.x);
-        } else if (lbl_8055E980 == 0) {
-            lbl_8055E980 = 1;
+        } else if (sPathmanUninitWarned == 0) {
+            sPathmanUninitWarned = 1;
             ((void (*)(char *, ...))Abend_Log)(&sSscanfFormatOneString, lbl_80339318);
         }
         if (*(float *)(slot + 0x1C) >= limit) {
