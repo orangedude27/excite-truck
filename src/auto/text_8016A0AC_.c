@@ -753,7 +753,7 @@ s32 buildCoursePathGraph(void) {
         ((ModelGlobalState *)sModelGlobalState)->aMgr.limit = 0;
     }
     ((ModelGlobalState *)sModelGlobalState)->aMgr.cap = 0xb4;
-    ((ModelGlobalState *)sModelGlobalState)->aMgr.ptr10 = (Entry28 *)constructNewArray(
+    ((ModelGlobalState *)sModelGlobalState)->aMgr.ptr10 = (ModelEntry *)constructNewArray(
         (void *)operatorNewArray(((ModelGlobalState *)sModelGlobalState)->aMgr.cap * 0x48 + 0x10, &lbl_80330510),
         initModelRecordElement, releaseModelRecordElement, 0x48, ((ModelGlobalState *)sModelGlobalState)->aMgr.cap);
     ((ModelGlobalState *)sModelGlobalState)->aMgr.data = ((ModelGlobalState *)sModelGlobalState)->aMgr.ptr10;
