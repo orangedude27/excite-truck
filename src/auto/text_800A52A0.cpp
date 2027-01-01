@@ -5227,7 +5227,7 @@ extern void getCurrentTaskIdThunk(void);
 extern "C" void getCalendarDateTime(void *dateOut, void *timeOut);
 
 
-extern "C" s32 lbl_80559238;
+extern "C" s32 sSdDeviceOps;
 extern "C" s32 pollSdCardStatus(void);
 
 extern "C" s32 initVfiP(s32, s32);

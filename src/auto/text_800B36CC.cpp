@@ -12486,7 +12486,7 @@ extern "C" void getCalendarDateTime(void *dateOut, void *timeOut) {
     ((s32 *)timeOut)[2] = time.sec;
 }
 
-extern "C" s32 lbl_80559238;
+extern "C" s32 sSdDeviceOps;
 extern "C" s32 pollSdCardStatus(void);
 /* Dispatch a VF/NAND drive request: validate the operation and drive context, resolve a handle for ops 0-2, submit the request (copying extra info for op 2), then update the per-drive handle/id tables. */ extern "C" s32 dispatchVfDriveRequest(u32 operation, s32 infoData, s32 extraInfo, void* drive) {
     struct Req {
@@ -12506,7 +12506,7 @@ extern "C" s32 pollSdCardStatus(void);
     if (operation == 2 && infoData == 0) return -2;
     if (operation == 3 && *(s32*)drive == 0) return -2;
     if (operation <= 2) {
-        if (vfLoadResource((u8*)lbl_80559238 + ((operation & 0xFF) << 3), &handle)) return -1;
+        if (vfLoadResource((u8*)sSdDeviceOps + ((operation & 0xFF) << 3), &handle)) return -1;
         if (vfAcquireDeviceRequest((void*)handle, 0, (s32*)drive)) return -1;
     }
     req.list[0] = drive;
