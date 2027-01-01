@@ -127,7 +127,7 @@ extern float sDirtyTruckParams[];
 extern float alternateTruckParams[];
 extern unsigned char gLfoModeFlag;
 extern const float engineSoundRpmDivisor;
-extern const float lbl_80561CC8;
+extern const float engineSoundCurveDivisor;
 extern void computeEngineSoundCurve(void *, const float *);
 extern void clearPhobImpulseState(void *);
 extern void fn_8018A750(void *, int);
@@ -292,7 +292,7 @@ void computeEngineSoundCurve(void *arg0, const float *arg1)
 void buildCarEngineSoundCurve(void *dst, float * __restrict fields, void *source, float fieldScale, float factorA, float factorB) {
     float values[6];
     values[0] = (fields[0x54 / 4] * fieldScale) / engineSoundRpmDivisor;
-    values[2] = (fields[0x50 / 4] * fieldScale) / lbl_80561CC8;
+    values[2] = (fields[0x50 / 4] * fieldScale) / engineSoundCurveDivisor;
     values[1] = fields[0x5C / 4] * factorB;
     values[3] = fields[0x58 / 4] * factorA;
     values[4] = fields[0x68 / 4];
