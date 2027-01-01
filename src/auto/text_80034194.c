@@ -363,21 +363,21 @@ void *__DSPHandler(DSPTask *task) {
  * If `task` has higher priority than the running task, marks it as the rude
  * task; if the running task is active, requests a DSP preempt via CC00500A.
  * Returns `task` when accepted, or NULL if it cannot preempt. */
-void *DSPAssertTask(void *arg0) {
+void *DSPAssertTask(void *task) {
     s32 interrupts;
     s32 irq;
     void *current;
 
     interrupts = OSDisableInterrupts();
     current = lbl_8055D824;
-    if (current == arg0) {
-        lbl_8055D814 = arg0;
+    if (current == task) {
+        lbl_8055D814 = task;
         lbl_8055D810 = 1;
         OSRestoreInterrupts(interrupts);
-        return arg0;
+        return task;
     }
-    if (*(u32 *)((u8 *)arg0 + 4) < *(u32 *)((u8 *)current + 4)) {
-        lbl_8055D814 = arg0;
+    if (*(u32 *)((u8 *)task + 4) < *(u32 *)((u8 *)current + 4)) {
+        lbl_8055D814 = task;
         lbl_8055D810 = 1;
         if (*(u32 *)current == 1) {
             irq = OSDisableInterrupts();
@@ -386,7 +386,7 @@ void *DSPAssertTask(void *arg0) {
             OSRestoreInterrupts(irq);
         }
         OSRestoreInterrupts(interrupts);
-        return arg0;
+        return task;
     }
     OSRestoreInterrupts(interrupts);
     return 0;
