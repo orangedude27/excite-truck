@@ -238,6 +238,17 @@ typedef struct BoostDrawColors {
     s32 lineColor;   /* +0x20: slots[slot].lineColor */
 } BoostDrawColors;
 
+/* Field accessors for updateBoostSlotGlow, which hand-walks BoostMan with u8*
+ * pointers (slot starts at the first slot, +0x0C; slotArea at +0x6C) instead
+ * of using the struct types above. */
+#define SLOT_AREA_ID(sp)     (*(s32 *)((sp) + 0x0C))  /* slot->areaId */
+#define SLOT_ON_AREA(sp)     (*(u8 *)((sp) + 0x10))   /* slot->pad04 */
+#define SLOT_PREV_SPEED(sp)  (*(f32 *)((sp) + 0x14))  /* slot->speed */
+#define SLOT_GLOW_TIMER(sp)  (*(f32 *)((sp) + 0x18))  /* slot->timer */
+#define SLOT_ARROW_COLOR(sp) (*(s32 *)((sp) + 0x1C))  /* slot->arrowColor */
+#define SLOT_LINE_COLOR(sp)  (*(s32 *)((sp) + 0x20))  /* slot->lineColor */
+#define BOOSTMAN_AREA_ID(sp) (*(s32 *)((sp) + 0x6C))  /* slotArea[slot] */
+
 /* BoostMan (boostMan, allocated 0xB78 bytes under the name "BoostMan"):
  * subdivides every boost area into a grid of cells and redraws the grids into
  * two draw lists, the area outlines (bstrlines.tex) and the arrows on them
@@ -368,16 +379,14 @@ void initBoostSlot(void *slot) {
     *(float *)((char *)slot + 8) = defaultX;
     *(float *)((char *)slot + 0xC) = defaultY;
 }
-#pragma push
-#pragma processor 750
-#pragma use_lmw_stmw off
+#pragma cplusplus on
 void buildBoostAreas(void *arg0) {
     Obj_801E0890 *obj = (Obj_801E0890 *)arg0;
-    u8 *ref = lbl_80339780;
     Vec2_801E0890 t4, t3, t2, t1;
     Vec2_801E0890 sp40, sp38, sp30, sp28;
     Vec2_801E0890 sp20, sp18, sp10, sp8;
-    s32 best, j, i;
+    s32 i, j, best;
+    u8 *ref = lbl_80339780;
     int ok;
     void *item;
     Poly_801E0890 *poly;
@@ -390,10 +399,10 @@ void buildBoostAreas(void *arg0) {
     register Cell_801E0890 *cell;
     f32 temp;
     p = *(void **)((u8 *)getContestSlotEntry(*(s32 *)getRaceStateBlock()) + 0x20);
-    ((void (*)(void *, void *, void *))(*(void ***)p)[6])(p, ref + 0x2C, ref + 0x3C);
+    ((BoostVTable_801E0890 *)p)->v4(ref + 0x2C, ref + 0x3C);
     it = getQuietValueFile();
     if (it) {
-        for (idx = 0; (item = ((void *(*)(void *, s32))(*(void ***)it)[3])(it, idx)) != 0; idx++) {
+        for (idx = 0; (item = ((BoostVTable_801E0890 *)it)->v1(idx)) != 0; idx++) {
             rec = &obj->recs[obj->count++];
             poly = readNumberedIntPairs(item);
             ok = 0;
@@ -415,7 +424,7 @@ void buildBoostAreas(void *arg0) {
                 sharedNoopStub(&sp20);
                 subtractVector2(&sp20, a, &sp10);
                 addScaledVec2((f32 *)&sp20, (f32 *)&sp20, (f32 *)&sp18, -dotVec2((f32 *)&sp18, (f32 *)&sp20));
-                rec->quad = createBoostAreaQuad(4);
+                rec->quad = (Poly_801E0890 *)createBoostAreaQuad(4);
                 addVector2(&rec->quad->p[0], &sp10, &sp20);
                 addScaledVec2((f32 *)&rec->quad->p[1], (f32 *)&sp10, (f32 *)&sp20, -1.0f);
                 addScaledVec2((f32 *)&rec->quad->p[2], (f32 *)&sp8, (f32 *)&sp20, -1.0f);
@@ -423,7 +432,7 @@ void buildBoostAreas(void *arg0) {
                 rec->quad->n = 4;
                 rec->nu = maxInt(2, (s32)((2.5f + getVec2Distance(&rec->quad->p[0], &rec->quad->p[1])) / 5.0f));
                 rec->nv = maxInt(2, (s32)((2.5f + getVec2Distance(&rec->quad->p[1], &rec->quad->p[2])) / 5.0f));
-                rec->cells = operatorNewArray(rec->nu * rec->nv * 0x18, ref + 0x4C);
+                rec->cells = (Cell_801E0890 *)operatorNewArray(rec->nu * rec->nv * 0x18, ref + 0x4C);
                 for (i = 0; i < rec->nv; i++) {
                     temp = (f32)i / (f32)(rec->nv - 1);
                     v = temp;
@@ -460,7 +469,7 @@ void buildBoostAreas(void *arg0) {
                 rec->cy = sampleBaseGroundHeight(rec->cx, rec->cz);
                 ok = 1;
             } else {
-                Abend_Log((const char *)(ref + 0x58), ((s32 (*)(void *))(*(void ***)item)[2])(item));
+                Abend_Log((const char *)(ref + 0x58), ((BoostVTable_801E0890 *)item)->v0());
             }
             freeRingAllocBlockAlias(poly);
             if (ok == 0) {
@@ -469,8 +478,15 @@ void buildBoostAreas(void *arg0) {
                     s32 cnt = *(volatile s32 *)&obj->count;
                     if (ri < cnt) {
                         s32 last = cnt - 1;
-                        if (ri != last)
-                            obj->recs[ri] = obj->recs[last];
+                        if (ri != last) {
+                            Rec_801E0890 *dst = &obj->recs[ri];
+                            Rec_801E0890 *src = &obj->recs[last];
+                            dst->quad = src->quad;
+                            dst->cells = src->cells;
+                            dst->nv = src->nv;
+                            dst->nu = src->nu;
+                            *(Vec_801E1048 *)&dst->cx = *(Vec_801E1048 *)&src->cx;
+                        }
                         obj->count = *(volatile s32 *)&obj->count - 1;
                     }
                 }
@@ -479,6 +495,7 @@ void buildBoostAreas(void *arg0) {
         releaseValueFile(it);
     }
 }
+#pragma cplusplus off
 /* Return the larger of two ints; callers use it to clamp a value to a minimum. */
 /* Return the larger of two ints; callers use it to clamp a value to a minimum. */ int maxInt(int minValue, int value) {
     return value > minValue ? value : minValue;
