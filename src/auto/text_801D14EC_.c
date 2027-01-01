@@ -6,7 +6,7 @@
  * the sampled speed at which this gear hands over to the next one (100000 = never,
  * top gear); downshiftLo/downshiftHi bound the band below which the shifter drops a
  * gear, 85%/90% of the previous gear's upshiftSpeed. */
-typedef struct { float ratio, upshiftSpeed, downshiftLo, downshiftHi; } Rec801D;
+typedef struct { float ratio, upshiftSpeed, downshiftLo, downshiftHi; } CarSoundGearRow;
 /* Per-car engine-sound state: one 0x9C-byte record per active car in gCarStateRecords
  * (rec[] is declared as eight records but only max <= 7 gears are ever filled, which is
  * why the rec-array memset below is 0x70 bytes). out is the playback multiplier the
@@ -25,10 +25,12 @@ typedef struct {
     int max;
     float div;
     float mul;
-    Rec801D rec[8];
-} Obj801D;
-typedef Rec801D CarSoundGear;          /* one gear's row of the engine-sound shift table */
-typedef Obj801D CarEngineSoundState;   /* one car's engine-sound state record in gCarStateRecords */
+    CarSoundGearRow rec[8];
+} CarEngineSoundStateRec;
+typedef CarSoundGearRow Rec801D;       /* compatibility aliases while callers are renamed */
+typedef CarEngineSoundStateRec Obj801D;
+typedef CarSoundGearRow CarSoundGear;          /* one gear's row of the engine-sound shift table */
+typedef CarEngineSoundStateRec CarEngineSoundState;   /* one car's engine-sound state record in gCarStateRecords */
 extern unsigned char *gCarTable[];
 extern float sEngineZero, rpmOvershootScale, rpmCorrectionWeight, downshiftHoldLimit, shiftHoldLimit, frameDeltaTime, shiftChangeTimeout, upshiftBlipAmount, downshiftBlipAmount, reverseGearRateScale;
 extern int getAbs(int);
