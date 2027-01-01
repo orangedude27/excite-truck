@@ -35,6 +35,7 @@ Written in decompdecomp from the decompiled code. Written pages can be edited he
 - [DVD drive monitor and power-button shutdown](dvd-drive-monitor-and-power-button-shutdown.md)
 - [FIPDM device I/O: flags, sector conversion and disk callbacks](fipdm-device-i-o-flags-sector-conversion-and-disk-callbacks.md)
 - [Game USB device library (IUSB)](game-usb-device-library-iusb.md)
+- [Game-menu boot: AppMain and the init/shutdown sequence](game-menu-boot-appmain-and-the-init-shutdown-sequence.md)
 - [Garage tuning: the tunable-parameter table, the overlay editor and applying a tune](garage-tuning-the-tunable-parameter-table-the-overlay-editor.md)
 - [GC surface drawing: the drgc\_surf layout dispatch and vertex-array drawers](gc-surface-drawing-the-drgc-surf-layout-dispatch-and-vertex.md)
 - [GX FIFOs: CPU and GP geometry pipelines and the sc barrier](gx-fifos-cpu-and-gp-geometry-pipelines-and-the-sc-barrier.md)
