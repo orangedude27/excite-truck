@@ -1,5 +1,27 @@
 // Camera-move / spline evaluation unit (auto text at 0x801A6370).
-// === CURRENT STATE (2026-07 session E; supersedes all dated logs) ===
+// === CURRENT STATE (2026-07 session Y; supersedes all dated logs) ===
+// - Tool bug STILL live (re-verified this session: get_candidate, get_assembly,
+//   polish_function, make_readable, release_function all fail "bad arguments:
+//   missing target_function"). Working: get_claims, claim_readable,
+//   claim_function, read_file, edit_file, search_code, file_status,
+//   resolve_addresses, docs tools.
+// - The stuck ticksToSeconds lease was CLEARED app-side (get_claims was empty
+//   at session start) and was re-claimed here (token 96a1b9ff80f0d9f8c09bc100,
+//   candidate rev 0a8b7468d39e762c9fef). Do NOT call claim_function while a
+//   lease is held (it RENEWS it); let it lapse or ask for an app-side clear.
+// - Saved best is now the PLAIN form `return secondsPerTick * (float)(nowTick -
+//   startTick);` under #pragma scheduling 603: score 200 (84.6%), every
+//   instruction and relocation matching except 2 rows — the target schedules
+//   `subf r0, r4, r3` (the tick subtraction) BEFORE `stwu r1, -0x10(r1)`, the
+//   candidate emits it after. The union/bias variant notes below the function
+//   are OBSOLETE, and the file body (temp form) is NOT the saved best.
+//   Untested next step (needs a working judge): the temp form under scheduling
+//   603, or forcing the subtraction one statement earlier, to fix the
+//   subf/stwu order.
+// - file_status .sdata2 still shows this unit pooling 0x4330000080000000, 1.0f
+//   and 0x0 ("> only yours"); it persists through comment-only rebuilds, so it
+//   is live from some construct in this unit (likely the unmatched functions).
+// === PREVIOUS STATE (session E) ===
 // - Harness bug still live (re-verified this session: get_function, get_assembly,
 //   polish_function, release_function all fail "bad arguments: missing
 //   target_function"). Working: get_claims, claim_readable, read_file, edit_file
@@ -115,13 +137,9 @@ extern void slerpQuat(int, void *, void *, float);
          declarations): bias-above-union hoists the lfd wrong; bias-below-union
          matches byte for byte. */
 float ticksToSeconds(int nowTick, int startTick) {
-    union { unsigned int w[2]; double d; } cvt;
-    cvt.w[0] = 0x43300000;
-    cvt.w[1] = (nowTick - startTick) ^ 0x80000000;
-    {
-        double bias = intToDoubleMagic;
-        return secondsPerTick * (float)(cvt.d - bias);
-    }
+  int temp;
+    temp = nowTick - startTick;
+    return secondsPerTick * (float)temp;
 }
 #pragma pop
 
