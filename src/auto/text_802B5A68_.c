@@ -302,7 +302,7 @@ typedef struct {
     Fn802B83CCPredicate predicate;
     Fn802B83CCAction action;
 } Fn802B83CCEntry;
-extern Fn802B83CCEntry lbl_8034A95C[];
+extern Fn802B83CCEntry dragActionTable[];
 #pragma push
 #pragma scheduling invalid_target
 #pragma scheduling on
@@ -1989,7 +1989,7 @@ void dispatchDebugDragAction(void)
   {
     return;
   }
-  entry = lbl_8034A95C;
+  entry = dragActionTable;
   for (i = 0; i < 3; i++, entry++)
   {
     if ((entry->name == 0) || (strcmp(entry->name, state->str1) != 0))
@@ -1999,7 +1999,7 @@ void dispatchDebugDragAction(void)
         continue;
       }
     }
-    actionEntry = (Fn802B83CCEntry *) ((volatile void *) (&lbl_8034A95C[i]));
+    actionEntry = (Fn802B83CCEntry *) ((volatile void *) (&dragActionTable[i]));
           callbackState = (DebugViewerInputState *) (&gDebugInputState);
           if (actionEntry->action(difference, ((DebugViewerInputState *) (&gDebugInputState))->str1) != 0)
     {
