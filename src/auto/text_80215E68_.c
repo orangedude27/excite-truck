@@ -563,16 +563,16 @@ s32 runUiGroupScreen(void *menuGroup) {
     s32 pointerFlags;
     void *previousGroup;
     f32 fadeOut;
-f32 __repair_phase_f29;
+    f32 __repair_phase_f29;   /* 1 / fadeInDuration: fade-in progress per second */
     f32 fadeIn;
-f32 __repair_phase_f28;
+    f32 __repair_phase_f28;   /* 1 / fadeOutDuration: fade-out decay per second */
     f32 reservedF31;
     f32 reservedF30;
     f32 duration;
     s32 animeNotified;
     s32 belowZero;
-    s32 old = sUiFrameState;
-    sUiFrameState = old + 1;
+    s32 previousState = sUiFrameState;
+    sUiFrameState = previousState + 1;
     if (getModeExitRequest() != 0) return -1;
     /* 0xDE4: group's sound-only flag - when set, play the UI start sound instead of resuming the game timer (and later skip pauseTimer). */
     if (*(u8 *)((u8 *)menuGroup + 0xDE4) != 0) playUiSound(5);
