@@ -33,9 +33,6 @@
 //     attempts, not by initCameraFields. Resolve when those functions match.
 // - Docs queues (facts_to_write, pages_to_check) and the mod queue verified EMPTY.
 
-
-
-
 extern void constructCarBase(void);
 extern void *constructSplinePoint(void *);
 extern void *operatorNewArray(int, void *);
