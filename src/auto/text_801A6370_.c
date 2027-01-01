@@ -95,6 +95,13 @@
 //   text_800375A8.c / text_80039424.c and the fn_8003BB48 / fn_8003BCC0 / fn_8003BE40
 //   getters in text_80039F3C.c resolve as "archived" (not functions of this project),
 //   so rename_symbol cannot touch them.
+// - Session P: blockage re-verified (release_function/get_candidate strip
+//   target_function; claim_readable refused 3x on the ticksToSeconds lease,
+//   expires_at 1798823625 — a NEW expiry, later than session L/M's 1798823179,
+//   so the lease was renewed somewhere between sessions; polling does not renew).
+//   facts_to_write, pages_to_check and search_notes all empty; no claim_function
+//   call made. No source changes to any function body. Same required user actions:
+//   clear lease token 3653fdbd440e086b45a4989c and fix the argument-stripping bug.
 
 extern void constructCarBase(void);
 extern void *constructSplinePoint(void *);
