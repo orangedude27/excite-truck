@@ -343,11 +343,9 @@ void openFrameArt(const char *name) {
 }
 
 /* Shuts the UI frame art down: drops this module's reference to the 9-slice
- * frame art set that openFrameArt cached at startup (ArtSetGet opens it by
- * name, drawUiFrameAlt lays its nine pictures as the frame) and clears the slot,
- * so the art set is freed once nothing else holds it.  Called by the UI module's
- * shutdown shutdownUiModule. */
-/* Releases the cached 9-slice frame art set (if held) and clears the slot on UI shutdown. */ void shutdownFrameArt(void) {
+   frame art set that openFrameArt cached at startup and clears the slot, so the
+   art set is freed once nothing else holds it.  Called by shutdownUiModule. */
+void shutdownFrameArt(void) {
     if (frameArtSet != 0) {
         releaseArtSet(frameArtSet);
         frameArtSet = 0;
