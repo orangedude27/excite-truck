@@ -152,55 +152,59 @@ extern "C" f32 getGameElapsedSeconds(void) {
 #pragma readonly_strings off
 #pragma scheduling invalid_target
 extern "C" void createHudOverlayWidgets(void) {
-    void* object;
-
     betalytLayout = (void**)createSaveObject((char*)"betalyt.val");
     betalyt2Layout = (void**)createSaveObject((char*)"betalyt_2.val");
     betaresLayout = (void**)createSaveObject((char*)"betares.val");
     betares2Layout = (void**)createSaveObject((char*)"betares_2.val");
     laptitleLayout = (void**)createSaveObject((char*)"laptitle.val");
 
-    object = operatorNew(0xC, (char*)"ScoreOverlay");
-    if (object != 0) {
-        void* p = object;
-        *(void**)p = lbl_802FDC98;
-        *(void**)((u8*)p + 4) = RegisterTextureByName((char*)"betatex2.tex", 0);
+    {
+        void* o0 = operatorNew(0xC, (char*)"ScoreOverlay");
+        if (o0 != 0) {
+            *(void**)o0 = lbl_802FDC98;
+            *(void**)((u8*)o0 + 4) = RegisterTextureByName((char*)"betatex2.tex", 0);
+        }
+        hudOverlays[0] = o0;
     }
-    hudOverlays[0] = object;
 
-    object = operatorNew(0x64, (char*)"OverheatOverlay");
-    if (object != 0) *(void**)object = lbl_802FDC84;
-    hudOverlays[1] = object;
-
-    object = operatorNew(0x38, (char*)"GradeOverlay");
-    if (object != 0) {
-        f32 initial_value = sGradePanelInitialScale;
-        *(void**)object = overheatOverlayVTable;
-        setFloatField((f32*)((u8*)object + 0x28), initial_value);
-        setFloatField((f32*)((u8*)object + 0x30), sFloatHalf);
-        *(void**)((u8*)object + 0x24) = createSoundObject((char*)"gradeup.sfx", 1);
-        *(s32*)((u8*)object + 4) = -1;
-        *(s32*)((u8*)object + 8) = -1;
-        *(s32*)((u8*)object + 0xC) = -1;
-        *(s32*)((u8*)object + 0x10) = -1;
-        *(s32*)((u8*)object + 0x14) = -1;
-        *(s32*)((u8*)object + 0x18) = -1;
-        *(s32*)((u8*)object + 0x1C) = -1;
-        *(s32*)((u8*)object + 0x20) = -1;
+    {
+        void* o1 = operatorNew(0x64, (char*)"OverheatOverlay");
+        if (o1 != 0) *(void**)o1 = lbl_802FDC84;
+        hudOverlays[1] = o1;
     }
-    hudOverlays[2] = object;
 
-    object = operatorNew(0x44, (char*)"LapTitleOverlay");
-    if (object != 0) *(void**)object = lbl_802FDC5C;
-    hudOverlays[3] = object;
+    {
+        void* o2 = operatorNew(0x38, (char*)"GradeOverlay");
+        if (o2 != 0) {
+            f32 initial_value = sGradePanelInitialScale;
+            *(void**)o2 = overheatOverlayVTable;
+            setFloatField((f32*)((u8*)o2 + 0x28), initial_value);
+            setFloatField((f32*)((u8*)o2 + 0x30), sFloatHalf);
+            *(void**)((u8*)o2 + 0x24) = createSoundObject((char*)"gradeup.sfx", 1);
+            for (s32 i = 0; i < 8; i++) {
+                *(s32*)((u8*)o2 + 4 + i * 4) = -1;
+            }
+        }
+        hudOverlays[2] = o2;
+    }
 
-    object = operatorNew(4, (char*)"ContinueOverlay");
-    if (object != 0) *(void**)object = lbl_802FDC48;
-    hudOverlays[4] = object;
+    {
+        void* o3 = operatorNew(0x44, (char*)"LapTitleOverlay");
+        if (o3 != 0) *(void**)o3 = lbl_802FDC5C;
+        hudOverlays[3] = o3;
+    }
 
-    object = operatorNew(4, (char*)"OutOfTimeOverlay");
-    if (object != 0) *(void**)object = lbl_802FDC34;
-    hudOverlays[5] = object;
+    {
+        void* o4 = operatorNew(4, (char*)"ContinueOverlay");
+        if (o4 != 0) *(void**)o4 = lbl_802FDC48;
+        hudOverlays[4] = o4;
+    }
+
+    {
+        void* o5 = operatorNew(4, (char*)"OutOfTimeOverlay");
+        if (o5 != 0) *(void**)o5 = lbl_802FDC34;
+        hudOverlays[5] = o5;
+    }
 }
 #pragma pop
 #pragma scheduling invalid_target
@@ -834,6 +838,8 @@ extern "C" void drawLapTitle(s32 lapRecords, s32 player) {
             } else {
                 return;
             }
+            /* Crossfade band: the threshold pair [time[band], time[band+1]] that the
+             * elapsed time falls into; the two panes crossfade between those widgets. */
             s32 fadeBand = 0;
             if (elapsed < paneState.thresholds.time[1]) {
                 fadeBand = 0;
