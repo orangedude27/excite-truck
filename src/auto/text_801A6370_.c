@@ -47,6 +47,11 @@
 //   still strip target_function; claim_readable refused 2x; facts/mod queues
 //   empty). No source changes to any function body. Same required user actions:
 //   clear lease token 3653fdbd440e086b45a4989c and fix the argument bug.
+// - Session I: blockage re-verified (get_candidate/get_function/release_function
+//   still strip target_function; claim_readable refused 2x; facts_to_write,
+//   pages_to_check, search_notes all empty). No source changes to any function
+//   body. Same required user actions: clear lease token 3653fdbd440e086b45a4989c
+//   and fix the target_function argument-stripping bug.
 
 extern void constructCarBase(void);
 extern void *constructSplinePoint(void *);
