@@ -36,13 +36,17 @@ static inline void setRange(s32 *p, s32 a, s32 b) {
     p[1] = a;
     p[2] = b;
 }
-typedef struct UnkF4F0Style {
+/* 0x20-byte HUD text style record fetched by name from the save-data object:
+ * layout words, a float at +0x10, the packed text color at +0x18 (alpha in the
+ * top byte) and a word at +0x1C. */
+typedef struct HudTextStyle {
     s32 unk_0x00, unk_0x04, unk_0x08, unk_0x0C;
     f32 unk_0x10;
     s32 unk_0x14;
     u32 unk_0x18;
     s32 unk_0x1C;
-} UnkF4F0Style;
+} HudTextStyle;
+typedef HudTextStyle UnkF4F0Style; /* old name, kept until the call sites rename */
 extern int vsprintf(char *, const char *, va_list);
 extern unsigned int strlen(const char *);
 __declspec(section ".data") extern s32 gHudList2;
@@ -1529,7 +1533,6 @@ void addTextToHudList2(char *name, s32 id) {
     }
 }
 #pragma push
-#pragma optimization_level 1
 #pragma use_lmw_stmw off
 #pragma scheduling generic
 /* Like addHudListMarker, but the entry also carries a z coordinate at +0x34
@@ -2414,7 +2417,7 @@ s32 hudTextColorForIndex(s32 colorIndex) {
 /* Draw the gHudList0 rows (kind at entry +0x38) down the left layout edge of
    player region `playerIndex` (negative: whole screen): text kinds 1-5 with
    shadow, bar kinds 6-9, walking rows by their +0x3C anchor fraction. */
-void drawLeftHudList(s32 playerIndex) {
+void drawLeftHudList(s32 arg0) {
     extern s32 sHudColorGray;
     extern s32 sPercentSFormatString;
     extern char lbl_80558AA8;
@@ -2443,15 +2446,15 @@ void drawLeftHudList(s32 playerIndex) {
     s32 color, i, a, b;
     f32 width, y, h, inset, aWidth, x0, x2, x, x1, y1, limit, v, half;
     if (*(s32 *)((char *)&gHudList0 + 0x288) < 1) return;
-    if (playerIndex < 0) y = getScreenLayoutTop();
-    else y = getLayoutRegionTop(playerIndex);
+    if (arg0 < 0) y = getScreenLayoutTop();
+    else y = getLayoutRegionTop(arg0);
     h = getPictureHeight(gHudList0, (a = getGlyphRecordWord1(0)));
-    limit = getRegionAnchorTop(playerIndex) - h;
+    limit = getRegionAnchorTop(arg0) - h;
     v = 0.0f;
     v = v < limit ? v : limit;
     y = v + y - 50.0f;
-    if (playerIndex < 0) width = getScreenLayoutLeft();
-    else width = getLayoutRegionLeft(playerIndex);
+    if (arg0 < 0) width = getScreenLayoutLeft();
+    else width = getLayoutRegionLeft(arg0);
     inset = *(u8 *)((char *)&gHudList0 + 4) ? 56.0f : 0.0f;
     base = (char *)&gHudList0;
     limit = 0.0f;
@@ -2510,7 +2513,7 @@ void drawLeftHudList(s32 playerIndex) {
                 a = hudBarColorForPercent(*(s32 *)(entry + 0x2c));
                 drawHudBarRow(entry, a, x0 + inset, y1);
                 barX = x0 + inset;
-                xStart = barX + 89.0f * (f32)*(s32 *)(entry + 0x34) / 100.0f;
+                xStart = barX + (f32)*(s32 *)(entry + 0x34) * 89.0f / 100.0f;
                 drawSolidQuad(color, xStart, y1 + 17.0f * half, (89.0f + barX) - xStart, 17.0f);
             }
             break;
@@ -2543,19 +2546,19 @@ extern char lbl_80558AAC, lbl_80558AB8, lbl_80558ABC, lbl_80558AC4;
 /* Draw the gHudList1 rows anchored at the right screen edge for player region
    `playerIndex` (negative: whole screen); same row kinds as drawLeftHudList,
    plus kind 10 which draws an icon from gHudIconArtSet. */
-void drawRightHudList(s32 playerIndex) {
+void drawRightHudList(s32 arg0) {
     char buf[16];
     char *entry, *end;
     s32 i, a, b, color;
-    f32 width, y, h, inset, limit, x, y1, aWidth, half, twenty, two, v;
+    f32 width, y, h, inset, x, y1, aWidth, limit, half, twenty, two, v;
     if (*(s32 *)((char *)&gHudList1 + 0x288) < 1) return;
-    if (playerIndex < 0) width = getScreenLayoutLeft();
-    else width = getLayoutRegionWidth(playerIndex);
-    if (playerIndex < 0) y = getScreenLayoutTop();
-    else y = getLayoutRegionTop(playerIndex);
+    if (arg0 < 0) width = getScreenLayoutLeft();
+    else width = getLayoutRegionWidth(arg0);
+    if (arg0 < 0) y = getScreenLayoutTop();
+    else y = getLayoutRegionTop(arg0);
     a = getGlyphRecordWord1(0);
     h = getPictureHeight(gHudList1, a);
-    limit = getRegionAnchorTop(playerIndex) - h;
+    limit = getRegionAnchorTop(arg0) - h;
     v = 0.0f;
     v = v < limit ? v : limit;
     y = v + y;
@@ -2571,7 +2574,7 @@ void drawRightHudList(s32 playerIndex) {
         f32 x1, x2;
         a = getGlyphRecordWord1(*(s32 *)(entry + 0x38));
         b = getGlyphRecordWord2(*(s32 *)(entry + 0x38));
-        aWidth = inset + getPictureWidth(gHudList1, a);
+        aWidth = getPictureWidth(gHudList1, a) + inset;
         h = getPictureHeight(gHudList1, a);
         x = 5.0f + (f32)sScreenWidth;
         x += *(f32 *)(entry + 0x3c) * (width - x);
