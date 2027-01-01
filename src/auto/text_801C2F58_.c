@@ -3805,8 +3805,9 @@ typedef struct DebugTimelineEntry {
     s32 rank; /* +0x4 */
     s32 type; /* +0x8 */
     s32 mode; /* +0xC */
-    u8 unknown0[0x204];
-    s32 field214; /* +0x214 */
+    u8 unknown0[0x200];
+    s32 submode; /* +0x210 */
+    f32 field214; /* +0x214 */
     f32 field218; /* +0x218 */
     f32 field21C; /* +0x21C */
     f32 field220; /* +0x220 */
@@ -3814,25 +3815,25 @@ typedef struct DebugTimelineEntry {
     u8 unknown1[0xE4];
 } DebugTimelineEntry;
 #pragma push
-#pragma processor 750
-#pragma ppc_psq_save off
-#pragma scheduling 603
 void fn_801CA67C(void)
 {
-    f32 quat[4];
     f32 color[3];
+    f32 quat[4];
     f32 angle;
     f32 sinAngle;
     f32 scale;
     f32 timeNow;
     f32 spanEnd;
     s32 lineHeight;
+    s32 rowHeight;
     s32 prod;
     s32 i;
     s32 x;
     s32 y;
     s32 colorCode;
     s32 index;
+    s32 base;
+    s32 bgColor;
     s16 groundIndex0;
     s16 groundIndex1;
     char buffer[0x100];
@@ -3840,13 +3841,18 @@ void fn_801CA67C(void)
     DebugTimelineEntry copy;
     u8 *panel;
     u8 *item;
-    #define LIMIT_X(v) ((v) <= 0x104 ? (v) : 0x104)
+    const char *strBase;
+    int temp;
+    strBase = lbl_80336B00;
     lineHeight = getTextLineHeight();
-    prod = (0x1b2 / lineHeight) * lineHeight;
+    temp = 0x1b2 / lineHeight;
+    y = temp;
+    prod = y * lineHeight;
+    rowHeight = lineHeight + 6;
     mtx_to_quat((float (*)[3]) sCurrentDebugMatrix, quat);
     angle = (f32) acosThunk(quat[3]);
-    sinAngle = sin(angle);
-    if ((f32) __fabs((f64) sinAngle) > s_floatEpsilon[0]) {
+    sinAngle = (f32) sin(angle);
+    if ((f32) __fabs(sinAngle) > s_floatEpsilon[0]) {
         scale = lbl_805629BC * angle / sinAngle;
         color[0] = quat[0] * scale;
         color[1] = quat[1] * scale;
@@ -3859,44 +3865,49 @@ void fn_801CA67C(void)
     beginOverlayTextPass();
     if ((u8) lbl_8055E7E0 != 0) {
         drawScreenRect(5, 5, 0x87, lineHeight + 0xf, lbl_8055E7DC);
-        drawOverlayTextUp3(0xa, 0xa, lbl_80336B00 + 0xe50, -1);
+        drawOverlayTextUp3(0xa, 0xa, (char *) (strBase + 0xe50), -1);
         endOverlayTextPass();
     } else {
+        bgColor = lbl_8055E7DC;
+        drawScreenRect(5, 5, 0x109, 0x6e, bgColor);
+        drawOverlayTextUp3(0xa, 0xa, (char *) (strBase + 0xe60), -0x100);
+        drawOverlayTextUp3(0x6e, 0xa, (char *) (isDebugModeEnabled() != 0 ? strBase + 0xe6c : strBase + 0xe78), -1);
         timeNow = getEventElapsed();
-        drawScreenRect(5, 5, 0x109, 0x6e, lbl_8055E7DC);
-        drawOverlayTextUp3(0xa, 0xa, lbl_80336B00 + 0xe60, -0x100);
-        drawOverlayTextUp3(0x6e, 0xa, lbl_80336B00 + (isDebugModeEnabled() != 0 ? 0xe6c : 0xe78), -1);
-        sprintf(buffer, lbl_80336B00 + 0xe84, timeNow, sEventTimeBase);
+        sprintf(buffer, strBase + 0xe84, timeNow, sEventTimeBase);
         drawOverlayTextUp3(0xa, 0x19, buffer, -1);
-        sprintf(buffer, lbl_80336B00 + 0xe98, lbl_8055E7F4, sTimelineEntryCount);
+        sprintf(buffer, strBase + 0xe98, lbl_8055E7F4, sTimelineEntryCount);
         drawOverlayTextUp3(0x6e, 0x19, buffer, -1);
-        sprintf(buffer, lbl_80336B00 + 0xea4,
+        sprintf(buffer, strBase + 0xea4,
                 *(f32 *) ((char *) sCurrentDebugMatrix + 0x24),
                 *(f32 *) ((char *) sCurrentDebugMatrix + 0x28),
                 *(f32 *) ((char *) sCurrentDebugMatrix + 0x2c));
         drawOverlayTextUp3(0xa, 0x32, buffer, -1);
-        sprintf(buffer, lbl_80336B00 + 0xebc, color[0], color[1], color[2]);
-        drawOverlayTextUp3(0xa, 0x41, buffer, -0x100);
-        sprintf(buffer, lbl_80336B00 + 0xed4, sCurrentFov / lbl_8056299C);
+        sprintf(buffer, strBase + 0xebc, color[0], color[1], color[2]);
+        drawOverlayTextUp3(0xa, 0x41, buffer, (s32) 0xffc0c0c0);
+        sprintf(buffer, strBase + 0xed4, sCurrentFov / lbl_8056299C);
         drawOverlayTextUp3(0xc8, 0x41, buffer, -0x100);
         if (sTimelineEntryCount != 0) {
             drawScreenRect(0xa, 0x5a, 0x104, 0x69, 0x40000000);
             spanEnd = lbl_8055A958 > lbl_805629D0 ? lbl_8055A958 : lbl_805629D0;
             scale = lbl_805629D8 / spanEnd;
             for (i = 0; i < sTimelineEntryCount; i++) {
-                colorCode = floatsNearlyEqual(*(f32 *) ((char *)(s32) sTimelineEntryTable + i * 0x30c),
-                                        *(f32 *) ((char *)(s32) sTimelineEntryTable + lbl_8055E828 * 0x30c)) == 0 ? 0xff000000 : -1;
-                x = LIMIT_X((s32) (lbl_80562974 + *(f32 *) ((char *)(s32) sTimelineEntryTable + i * 0x30c) * scale) + 0xa);
+                u8 *table = (u8 *) (s32) sTimelineEntryTable;
+                colorCode = floatsNearlyEqual(*(f32 *) (table + i * 0x30c),
+                                              *(f32 *) (table + lbl_8055E828 * 0x30c)) == 0 ? 0xff000000 : -1;
+                x = (s32) (lbl_80562974 + *(f32 *) (table + i * 0x30c) * scale) + 0xa;
+                if (x > 0x104) {
+                    x = 0x104;
+                }
                 drawScreenRect(x, 0x5a, x + 1, 0x69, colorCode);
             }
-            x = LIMIT_X((s32) (lbl_80562974 + timeNow * scale) + 0xa);
+            x = ((s32) (lbl_80562974 + timeNow * scale) + 0xa) > 0x104 ? 0x104 : ((s32) (lbl_80562974 + timeNow * scale) + 0xa);
             drawScreenRect(x, 0x5a, x + 1, 0x69, -0x100);
         }
         panel = (u8 *) sDebugMenuTable + gDebugMenuIndex * 0x10;
-        drawScreenRect(0x18e, 8, 0x258, (lineHeight + 6) * (*(s32 *) (panel + 8) + 1) + 0xa, lbl_8055E7DC);
-        drawScreenRect(0x18e, 8, 0x258, lineHeight + 0xa, 0x32000000);
+        ((void (*)(s32, s32, s32, s32, s32)) drawScreenRectThunk)(0x18e, 8, 0x258, rowHeight * (*(s32 *) (panel + 8) + 1) + 0xa, bgColor);
+        ((void (*)(s32, s32, s32, s32, s32)) drawScreenRectThunk)(0x18e, 8, 0x258, lineHeight + 0xa, 0x32000000);
         ((void (*)(s32, s32, char *, s32)) drawOverlayTextUp3Alias)(0x190, 0xa, *(char **) (panel + 4), -1);
-        y = lineHeight + 6 + 0xa;
+        y = rowHeight + 0xa;
         for (i = 0; i < *(s32 *) (panel + 8); i++) {
             item = (u8 *) (*(s32 *) panel + i * 0x10);
             if (*(char **) (item + 0xc) != 0) {
@@ -3906,16 +3917,16 @@ void fn_801CA67C(void)
                 strcpy(itemText, *(char **) item);
             }
             ((void (*)(s32, s32, char *, s32)) drawOverlayTextUp3Alias)(0x190, y, itemText, gDebugMenuItem == i ? -0x100 : -1);
-            y += lineHeight + 6;
+            y += rowHeight;
         }
         if ((u8) sConsoleTextActive != 0) {
-            drawScreenRect(0xc8, 0xc8, 0x190, lineHeight + 0xd4, lbl_8055E7DC);
+            ((void (*)(s32, s32, s32, s32, s32)) drawScreenRectThunk)(0xc8, 0xc8, 0x190, lineHeight + 0xd4, bgColor);
             sprintf(buffer, lbl_8055AB28, consoleLine);
             ((void (*)(s32, s32, char *, s32)) drawOverlayTextUp3Alias)(0xce, 0xce, buffer, -1);
             if ((u8) lbl_8055E83C != 0) {
-                ((void (*)(s32, s32, char *, s32)) drawOverlayTextUp3Alias)(0x10e, 5, lbl_80336B00 + 0xee0, -1);
+                ((void (*)(s32, s32, char *, s32)) drawOverlayTextUp3Alias)(0x10e, 5, (char *) (strBase + 0xee0), -1);
                 y = lineHeight + 5;
-                ((void (*)(s32, s32, char *, s32)) drawOverlayTextUp3Alias)(0x10e, y, lbl_80336B00 + 0xef0, -1);
+                ((void (*)(s32, s32, char *, s32)) drawOverlayTextUp3Alias)(0x10e, y, (char *) (strBase + 0xef0), -1);
                 y += lineHeight;
                 ((void (*)(s32, s32, char *, s32)) drawOverlayTextUp3Alias)(0x10e, y, lbl_8055A964, -1);
                 y += lineHeight;
@@ -3927,42 +3938,41 @@ void fn_801CA67C(void)
                 y += lineHeight;
                 ((void (*)(s32, s32, char *, s32)) drawOverlayTextUp3Alias)(0x10e, y, lbl_8055A968, -1);
                 y += lineHeight;
-                ((void (*)(s32, s32, char *, s32)) drawOverlayTextUp3Alias)(0x10e, y, lbl_80336B00 + 0xf04, -1);
+                ((void (*)(s32, s32, char *, s32)) drawOverlayTextUp3Alias)(0x10e, y, (char *) (strBase + 0xf04), -1);
             }
         } else {
-            sprintf(buffer, lbl_80336B00 + 0xf20, 'p');
+            sprintf(buffer, strBase + 0xf20, 'p');
             ((void (*)(s32, s32, char *, s32)) drawOverlayTextUp3Alias)(0x10e, 5, buffer, -1);
             y = lineHeight + 5;
-            sprintf(buffer, lbl_80336B00 + 0xf30, 'r');
+            sprintf(buffer, strBase + 0xf30, 'r');
             ((void (*)(s32, s32, char *, s32)) drawOverlayTextUp3Alias)(0x10e, y, buffer, -1);
             y += lineHeight;
-            sprintf(buffer, lbl_80336B00 + 0xf40, 'c');
+            sprintf(buffer, strBase + 0xf40, 'c');
             ((void (*)(s32, s32, char *, s32)) drawOverlayTextUp3Alias)(0x10e, y, buffer, -1);
             y += lineHeight;
-            sprintf(buffer, lbl_80336B00 + 0xf50, 'i');
+            sprintf(buffer, strBase + 0xf50, 'i');
             ((void (*)(s32, s32, char *, s32)) drawOverlayTextUp3Alias)(0x10e, y, buffer, -1);
             y += lineHeight;
-            sprintf(buffer, lbl_80336B00 + 0xf60, 'l');
+            sprintf(buffer, strBase + 0xf60, 'l');
             ((void (*)(s32, s32, char *, s32)) drawOverlayTextUp3Alias)(0x10e, y, buffer, -1);
             y += lineHeight;
-            sprintf(buffer, lbl_80336B00 + 0xf6c, 'h');
+            sprintf(buffer, strBase + 0xf6c, 'h');
             ((void (*)(s32, s32, char *, s32)) drawOverlayTextUp3Alias)(0x10e, y, buffer, -1);
         }
         if ((u8) gTimelineEntryListShown != 0) {
-            drawScreenRect(0xa, 0x7d, 0x104, lineHeight * 0xe + 0x7d, lbl_8055E7DC);
-            ((void (*)(s32, s32, char *, s32)) drawOverlayTextUp3Alias)(0xa, 0x7d, lbl_80336B00 + 0xf78, 0xe6969696);
+            ((void (*)(s32, s32, s32, s32, s32)) drawScreenRectThunk)(0xa, 0x7d, 0x104, lineHeight * 10 + lineHeight * 4 + 0x7d, bgColor);
+            ((void (*)(s32, s32, char *, s32)) drawOverlayTextUp3Alias)(0xa, 0x7d, (char *) (strBase + 0xf78), 0xe6969696);
             y = lineHeight * 2 + 0x7d;
-            for (i = 0; i < 0xa; i++) {
-                i = lbl_8055E82C * 0xa + i;
-                if (i >= sTimelineEntryCount) break;
-                sprintf(buffer, lbl_80336B00 + 0xf88,
-                        *(f32 *) ((char *)(s32) sTimelineEntryTable + i * 0x30c),
-                        *(s32 *) ((char *)(s32) sTimelineEntryTable + i * 0x30c + 4),
-                        nthPackedString((char *) lbl_80562950, *(s32 *) ((char *)(s32) sTimelineEntryTable + i * 0x30c + 8)));
-                ((void (*)(s32, s32, char *, s32)) drawOverlayTextUp3Alias)(0xa, y, buffer, i == lbl_8055E828 ? -0x100 : -1);
+            base = lbl_8055E82C * 0xa;
+            for (i = 0; i < 0xa && (index = base + i) < sTimelineEntryCount; i++) {
+                sprintf(buffer, strBase + 0xf88,
+                        *(f32 *) ((char *)(s32) sTimelineEntryTable + index * 0x30c),
+                        *(s32 *) ((char *)(s32) sTimelineEntryTable + index * 0x30c + 4),
+                        nthPackedString((char *) lbl_80562950, *(s32 *) ((char *)(s32) sTimelineEntryTable + index * 0x30c + 8)));
+                ((void (*)(s32, s32, char *, s32)) drawOverlayTextUp3Alias)(0xa, y, buffer, index == lbl_8055E828 ? -0x100 : -1);
                 y += lineHeight;
             }
-            if (lbl_8055E82C * 0xa < sTimelineEntryCount - 0xa) {
+            if (base < sTimelineEntryCount - 0xa) {
                 ((void (*)(s32, s32, char *, s32)) drawOverlayTextUp3Alias)(0xa, y, lbl_8055AB2C, -1);
                 ((void (*)(s32, s32, char *, s32)) drawOverlayTextUp3Alias)(0xa, y + lineHeight - 0xa, lbl_8055AB2C, -1);
             }
@@ -3976,6 +3986,9 @@ void fn_801CA67C(void)
         updateCameraProjectionFromProgress(0);
         copy = *(DebugTimelineEntry *) ((char *)(s32) sTimelineEntryTable + lbl_8055E828 * 0x30c);
         switch (copy.mode) {
+        case 6:
+            drawSphereAt(&copy.field218, 0xffffff00, lbl_805629BC);
+            break;
         case 4:
             if (copy.field214 == 0) {
                 f32 vecA[3];
@@ -3998,14 +4011,9 @@ void fn_801CA67C(void)
                 drawSphereAt(vecB, 0xff00ff00, lbl_805629BC);
             }
             break;
-        case 6:
-            if (copy.mode < 7)
-                drawSphereAt(&copy.field218, 0xffffff00, lbl_805629BC);
-            break;
         }
     }
     drawDebugConsoleLine(0xa, prod);
-    #undef LIMIT_X
 }
 #pragma pop
 extern char lbl_8055E7E0;
