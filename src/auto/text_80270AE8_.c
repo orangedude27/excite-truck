@@ -718,9 +718,17 @@ extern "C" void transformPoint(void *, float *, void *);
 extern "C" void mat33Mul(void *, float *, void *);
 extern "C" float PSVECDotProduct(const float *, const float *);
 #pragma dont_inline off
+#pragma cplusplus reset
 struct W12 { int w[12]; };
 struct Mat33_721 { float m[9]; };
 struct Vec3_721 { float x, y, z; };
+static inline void copyMat33_721(void *dst, const void *src) {
+    *(struct Mat33_721 *)dst = *(const struct Mat33_721 *)src;
+}
+static inline void copyVec3_721(void *dst, const void *src) {
+    *(struct Vec3_721 *)dst = *(const struct Vec3_721 *)src;
+}
+#pragma cplusplus on
 extern "C" void updateCameraFromRegionGroup(int mode, void *arg1)
 {
   void *s;
