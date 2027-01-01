@@ -400,14 +400,14 @@ struct CareerObj_8027EE88 {
 #pragma cplusplus on
 #pragma dont_inline on
 extern "C" unsigned char selectionMode2Flag, lbl_8055F685;
-extern "C" const char lbl_80348078[];
+extern "C" const char sUnlockedCareerLevelUpSfx[];
 extern "C" void *getCareerManager(void);
 /* One-shot trigger to play the career level-up unlock sound. */
 /* Once per session in selection mode 2, plays the "unlocked_career_a_levelup.sfx" unlock sound via the career object. */ extern "C" int playCareerLevelUpSound(void) {
     if (lbl_8055F685 == 0 && selectionMode2Flag != 0) {
         lbl_8055F685 = 1;
         CareerObj_8027EE88 *careerObj = (CareerObj_8027EE88 *)getCareerManager();
-        careerObj->f12(lbl_80348078);
+        careerObj->f12(sUnlockedCareerLevelUpSfx);
     }
     return 0;
 }
