@@ -1686,7 +1686,7 @@ char *__repair_phase_joined;
 #pragma opt_common_subs on
 #pragma optimization_level reset
 
-extern char lbl_8034BB28[];
+extern char sSimpleHeapOOMMsg[];
 void *texHeapAlloc(void *arg0, int arg1)
 {
     typedef struct SimpleHeapNode {
@@ -1750,7 +1750,7 @@ void *texHeapAlloc(void *arg0, int arg1)
     }
 
     if (result == 0 && heap->panicOnFail != 0) {
-        Abend_Panic(lbl_8034BB28);
+        Abend_Panic(sSimpleHeapOOMMsg);
     }
     return result;
 }

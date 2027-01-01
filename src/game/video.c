@@ -776,7 +776,7 @@ void BinkMovie_FreeObject(void) {
 }
 
 extern void Abend_Panic(char *, ...);
-extern char lbl_8034BB28[];
+extern char sSimpleHeapOOMMsg[];
 #pragma push
 #pragma optimization_level 3
 #pragma opt_lifetimes off
@@ -816,16 +816,16 @@ void *simpleHeapAlloc(u32 size) {
         freeNode = *bestLink;
         split = 0;
         align = head[1];
-        best = *(int *)((char *)freeNode + 8);
         freeSize = *(int *)((char *)freeNode + 4);
+        best = *(int *)((char *)freeNode + 8);
         left = freeSize - needed;
         if (left > ((align + 0x10) & ~align) + 0x20) {
             link = (char *)freeNode + align + needed;
             *(int *)(link + 1) = 0xABCFEED0;
             split = link + 1;
             *(int *)(link + 9) = 0;
-            align2 = head[1];
-            *(int *)(link + 5) = left - ((align2 + 0x10) & ~align2);
+            freeSize = head[1];
+            *(int *)(link + 5) = left - ((freeSize + 0x10) & ~freeSize);
             *(volatile int **)(link + 0xD) = head;
             *(int *)((char *)freeNode + 4) = needed;
         }
@@ -840,7 +840,7 @@ void *simpleHeapAlloc(u32 size) {
         result = (char *)freeNode + head[1] + 1;
     }
     if (result == 0 && *(volatile u8 *)head != 0) {
-        Abend_Panic(lbl_8034BB28);
+        Abend_Panic(sSimpleHeapOOMMsg);
     }
     return result;
 }
@@ -849,16 +849,15 @@ void *simpleHeapAlloc(u32 size) {
 void simpleHeapFree(u32 size)
 {
   u8 *node;
-  int new_var;
   u8 **link;
   u8 *block;
   u8 *head;
   u8 **anchor;
   u8 **scan;
   u32 align;
+  u32 merged;
   head = (u8 *) gSimpleHeap;
   align = *((u32 *) (head + 4));
-  new_var = 4;
   link = (u8 **) (head + 12);
   block = (u8 *) (size - (align + 1));
   while ((node = *link) != 0)
@@ -874,11 +873,10 @@ void simpleHeapFree(u32 size)
   *((u8 **) (block + 8)) = *((u8 **) (head + 8));
   *((u8 **) (head + 8)) = block;
   anchor = (u8 **) (head + 8);
-  do
-  {
+  __repair_rows: {
     u8 *current;
     scan = (u8 **) (head + 8);
-    align = 0;
+    merged = 0;
     while ((current = *scan) != 0)
     {
       u32 adjacent = 1;
@@ -899,7 +897,7 @@ void simpleHeapFree(u32 size)
         {
           u8 *kept = *selected;
           anchor = selected;
-          align = 1;
+          merged = 1;
           *((u32 *) (kept + 4)) = ((*((u32 *) ((*scan) + 4))) + ((a + 16) & (~a))) + (*((u32 *) (kept + 4)));
           *scan = *((u8 **) ((*scan) + 8));
         }
@@ -911,7 +909,7 @@ void simpleHeapFree(u32 size)
     }
 
   }
-  while (align != 0);
+if (merged != 0) goto __repair_rows;
 }
 
 /* Close a video object's Bink handle at +4 if loaded: free the subobject at
@@ -1152,152 +1150,57 @@ extern const u16 lbl_80565238, lbl_8056523A, lbl_8056523C, lbl_8056523E;
 #pragma processor 7400
 void drawBinkMovieFrame(f32 p0, f32 p1, f32 p2, f32 p3, void *arg0)
 {
-  register f32 v31 = p0;
-  register f32 v28 = p1;
-  register f32 v30 = p2;
-  register f32 v29 = p3;
-  f32 sp30[24];
-  u16 sp20[6];
-  GXColor kColor;
+  struct Vtx {
+    f32 x, y, z;
+    u32 color;
+    f32 u, v;
+  } sp30[4];
+  struct Idx {
+    u16 a[6];
+  } sp20;
   u16 tevColor[4];
-  u8 *var_r3;
-  f32 temp_f1;
-  f32 temp_f2;
-  f32 var_f1;
-  f32 var_f1_2;
-  f32 var_f1_3;
-  f32 var_f1_4;
-  f32 var_f1_5;
-  f32 var_f1_6;
-  f32 var_f1_7;
-  f32 var_f1_8;
-  s32 temp_r4;
-  s32 temp_r4_2;
-  s32 temp_r5;
-  s32 temp_r5_2;
-  s32 temp_r6;
-  s32 var_ctr;
-  s32 var_r6;
+  GXColor kColor;
+  struct Vtx *p;
+  s32 a;
+  s32 b;
+  s32 i;
   void *temp_r31;
   u32 *temp_r5_3;
   u32 *temp_r3;
+  f32 temp_f1;
+  f32 temp_f2;
+
   temp_r31 = BinkMovie_FreeNoop();
   gxInitRenderState();
   if ((*((u32 **) (((u8 *) temp_r31) + 4))) != 0)
   {
     DrawList_beginOrthoProjection(-1);
-    var_r3 = (u8 *) sp30;
-    var_r6 = 0;
-    for (var_ctr = 0; var_ctr < 2; var_ctr++)
+    for (p = sp30, i = 0; i < 4; i++, p++)
     {
-      temp_r4 = var_r6 & 1;
-      if (temp_r4 != 0)
-      {
-        var_f1 = lbl_805650CC;
-      }
-      else
-      {
-        var_f1 = lbl_805650D0;
-      }
-      temp_r5 = var_r6 & 2;
-      *((f32 *) (var_r3 + 0)) = var_f1;
-      if (temp_r5 != 0)
-      {
-        var_f1_2 = lbl_805650D4;
-      }
-      else
-      {
-        var_f1_2 = lbl_805650D0;
-      }
-      *((f32 *) (var_r3 + 4)) = var_f1_2;
-      *((f32 *) (var_r3 + 8)) = lbl_805650D0;
-      if (temp_r4 != 0)
-      {
-        var_f1_3 = lbl_805650D8;
-      }
-      else
-      {
-        var_f1_3 = lbl_805650D0;
-      }
-      *((f32 *) (var_r3 + 0x10)) = var_f1_3;
-      if (temp_r5 != 0)
-      {
-        var_f1_4 = lbl_805650D8;
-      }
-      else
-      {
-        var_f1_4 = lbl_805650D0;
-      }
-      *((f32 *) (var_r3 + 0x14)) = var_f1_4;
-      temp_r6 = var_r6 + 1;
-      temp_r4_2 = temp_r6 & 1;
-      *((s32 *) (var_r3 + 0xC)) = -1;
-      if (temp_r4_2 != 0)
-      {
-        var_f1_5 = lbl_805650CC;
-      }
-      else
-      {
-        var_f1_5 = lbl_805650D0;
-      }
-      temp_r5_2 = temp_r6 & 2;
-      *((f32 *) (var_r3 + 0x18)) = var_f1_5;
-      if (temp_r5_2 != 0)
-      {
-        var_f1_6 = lbl_805650D4;
-      }
-      else
-      {
-        var_f1_6 = lbl_805650D0;
-      }
-      *((f32 *) (var_r3 + 0x1C)) = var_f1_6;
-      *((f32 *) (var_r3 + 0x20)) = lbl_805650D0;
-      if (temp_r4_2 != 0)
-      {
-        var_f1_7 = lbl_805650D8;
-      }
-      else
-      {
-        var_f1_7 = lbl_805650D0;
-      }
-      *((f32 *) (var_r3 + 0x28)) = var_f1_7;
-      if (temp_r5_2 != 0)
-      {
-        var_f1_8 = lbl_805650D8;
-      }
-      else
-      {
-        var_f1_8 = lbl_805650D0;
-      }
-      *((f32 *) (var_r3 + 0x2C)) = var_f1_8;
-      var_r6 = temp_r6 + 1;
-      *((s32 *) (var_r3 + 0x24)) = -1;
-      var_r3 += 0x30;
+      a = i & 1;
+      p->x = a ? lbl_805650CC : lbl_805650D0;
+      b = i & 2;
+      p->y = b ? lbl_805650D4 : lbl_805650D0;
+      p->z = lbl_805650D0;
+      p->u = a ? lbl_805650D8 : lbl_805650D0;
+      p->v = b ? lbl_805650D8 : lbl_805650D0;
+      p->color = -1;
     }
-
-    {
-      register volatile const u16 *indexPtr = lbl_802FAE28;
-      sp20[1] = *(indexPtr++);
-      sp20[0] = *(indexPtr++);
-      sp20[2] = *(indexPtr++);
-      sp20[3] = *(indexPtr++);
-      sp20[4] = *(indexPtr++);
-      sp20[5] = *(indexPtr++);
-    }
-    DrawList_SubmitTriangles(sp30, 4, sp20, 6, sp20[4], sp20[3], sp20[2] & 0xFF, sp20[5]);
+    sp20 = *(const struct Idx *)lbl_802FAE28;
+    ((void (*)(void *, s32, u16 *, s32))DrawList_SubmitTriangles)(sp30, 4, sp20.a, 6);
     DrawList_RestoreNormalMode();
     temp_r5_3 = *((u32 **) (((u8 *) temp_r31) + 4));
     temp_f1 = (f32) temp_r5_3[0];
     temp_f2 = (f32) temp_r5_3[1];
-    v31 = lbl_805650DC + v31;
-    v28 = lbl_805650E0 + (-v28);
-    v30 = v30 / temp_f1;
-    v29 = v29 / temp_f2;
+    p0 = lbl_805650DC + p0;
+    p1 = lbl_805650E0 + (-p1);
+    p2 = p2 / temp_f1;
+    p3 = p3 / temp_f2;
     GXSetZMode(0, 7, 0);
     GXSetColorUpdate(1);
     GXSetAlphaCompare(7, 0, 1, 0, 0);
     temp_r3 = *((u32 **) (((u8 *) temp_r31) + 4));
-    fn_802E1DA4(((u8 *) temp_r31) + 0x50, temp_r3[0], temp_r3[1], v31, v28, v30, v29, lbl_805650D8);
+    fn_802E1DA4(((u8 *) temp_r31) + 0x50, temp_r3[0], temp_r3[1], p0, p1, p2, p3, lbl_805650D8);
     gxSetGlobalAlpha(lbl_805650D8);
     GXSetTevSwapMode(0, 0, 0);
     GXSetTevSwapMode(1, 0, 0);
