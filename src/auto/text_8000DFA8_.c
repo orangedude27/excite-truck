@@ -2041,9 +2041,9 @@ f32 measureMaxDigitWidth(void) {
  * three.  The block is allocated under the "DashSoundPlayer" pool tag, then the
  * saved "effects_volume" option (defaulting to, and being written back as, full
  * volume) is handed to every sound that loaded: a sound whose volume differs
- * gets the new value and its volumeDirty byte set so it passes the volume on to
- * its voice. */
-/* Allocate the dashboard sound player block, load the three press and three accept sounds, then apply the saved effects_volume option to every loaded sound. */ void InitDashSoundPlayer(void) {
+    * gets the new value and its volumeDirty byte set so it passes the volume on to
+   * its voice. */
+void InitDashSoundPlayer(void) {
     extern s32 *operatorNew(s32, const char *);
     extern s32 createSoundObject(void *, s32);
     extern void LoadFloatOption(s32, void *, f32 *);
