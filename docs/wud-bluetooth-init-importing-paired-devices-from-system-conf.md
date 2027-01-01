@@ -46,18 +46,19 @@ pointed to by `*(void **)*(void ***)(wudCB + 0x18)`.
 [wudRegisterDevice](../src/auto/text_80068D68.c "[[wudRegisterDevice]]") (called from `wudInitSub`) registers the current device slot
 returned by [WUDiGetDevInfo](../src/auto/text_80068D68.c "[[WUDiGetDevInfo]]") with the Bluetooth stack:
 
-- `BTA_DmAddDevice(info + 0x40, info + 0x46, 0, 0)` adds the device (the SC config
-  block at slot +0x40 and the BD_ADDR at slot +0x46); the status is logged with
-  `s_wudRegFmt1`.
+- `BTA_DmAddDevice(info + 0x40, info + 0x46, 0, 0)` adds the device (the 6-byte
+  BD_ADDR at slot +0x40 and the 16-byte LINK_KEY at slot +0x46); the status is
+  logged with `s_wudRegFmt1`.
 - If the slot's 16-byte name at `info +0` matches `s_wudRegCntName`, the device is
   treated as an HID device: a `WudDscp` descriptor pair `{dl_len = 0xD9,
   dsc_list = s_wudRegHidDesc}` (the 0xD9-byte HID descriptor list in
   `s_wudRegHidDesc`) is packed into an `f64` argument and attached with
   `BTA_HhAddDev(info + 0x40, *(u16 *)(info + 0x5E), info[0x57], info[0x58], &argData)`
   (handle, subclass and appID bytes from the slot); logged with `s_wudRegFmt2`.
-- With interrupts disabled, the slot's state byte at `info[0x5B]` is counted in the
-  control block: states 0, 2, 4 or 5 bump the counter at `wudCB + 0x12`, any other
-  state bumps `wudCB + 0x13`.
+- With interrupts disabled, the slot's state byte at `info[0x5B]` (`flags[1]`) is
+  counted in the control block: states 0, 2, 4 or 5 bump the counter at `wudCB + 0x12`
+  (standard pairing), any other state bumps `wudCB + 0x13` (simple pairing).
+  [wudRemoveDevice](../src/auto/text_80068D68.c "[[wudRemoveDevice]]") mirrors this count when a device is removed.
 
 ## Saving back
 

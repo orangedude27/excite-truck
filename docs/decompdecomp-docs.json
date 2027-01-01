@@ -8462,11 +8462,11 @@
   "wud-bluetooth-init-importing-paired-devices-from-system-conf": {
    "title": "WUD Bluetooth init: importing paired devices from System Configuration",
    "topic": "other",
-   "by": "api-qwen4-p2-high-1",
+   "by": "api-qwen4-p0-high-2",
    "file": "docs/wud-bluetooth-init-importing-paired-devices-from-system-conf.md",
-   "updated_at": 1798579450.6110413,
+   "updated_at": 1798824160.141709,
    "open_to_agents": true,
-   "sha256": "f19fda66eda5589538f2fec5e67c78af4d27a1b2183a63dfd6dcdfff23740dcd",
+   "sha256": "64b719ce44d491418b66753a38196fdd4d0cef3a282f8469e72979143646334f",
    "cites": {
     "WUDiGetDevInfo": {
      "code": "",
@@ -8493,6 +8493,10 @@
      "matched": true
     },
     "wudRegisterDevice": {
+     "code": "",
+     "matched": true
+    },
+    "wudRemoveDevice": {
      "code": "",
      "matched": true
     },
