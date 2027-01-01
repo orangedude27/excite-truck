@@ -78,7 +78,7 @@ extern char keyRing[];
 extern char keyName1[];
 extern char keyName2[];
 extern char keyFrame64[];
-extern char lbl_8055A1F0[];
+extern char keyRadius1[];
 extern char keyFrame642[];
 extern char keyRadius2[];
 extern void initModelBEntryElement(u8*);
@@ -731,7 +731,7 @@ s32 buildCoursePathGraph(void) {
     extern char keyName1[5];
     extern char keyName2[5];
     extern char keyFrame64[5];
-    extern char lbl_8055A1F0[5];
+    extern char keyRadius1[5];
     extern char keyFrame642[5];
     extern char keyRadius2[5];
 
@@ -817,7 +817,7 @@ s32 buildCoursePathGraph(void) {
                                 if (((s32 (*)(void *, void *))(*(void ***)sub)[3])(sub, keyRadius2) != 0) {
                                     if (((s32 (*)(void *, void *))(*(void ***)sub)[3])(sub, keyFrame642) != 0) {
                                         Xform_Local xf;
-                                        aEnt->id = ((s32 (*)(void *, void *))(*(void ***)sub)[7])(sub, lbl_8055A1F0);
+                                        aEnt->id = ((s32 (*)(void *, void *))(*(void ***)sub)[7])(sub, keyRadius1);
                                         ((void (*)(Xform_Local *, void *, void *))(*(void ***)sub)[17])(&xf, sub, keyFrame64);
                                         aEnt->rot = xf.rot;
                                         aEnt->pos = xf.pos;
