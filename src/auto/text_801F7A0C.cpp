@@ -167,7 +167,7 @@ public:
     virtual void v10();
     virtual void *v14(s32);  // encoded record for the given key/index
 };
-typedef EncodedRecordSource F7A88Class;
+
 extern "C" int decodeBase64(void *, s32, void *);
 class F9Resource {
 public:
