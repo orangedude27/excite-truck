@@ -3097,7 +3097,7 @@ extern "C" void applyRampScalePair(void *arg0, s16 arg1, s16 arg2, void *arg3, v
 extern "C" s16 fn_800BDD7C(s32, s32, s32 *);
 extern "C" s16 fn_800BDE18(s32, s32, s32, s32 *);
 extern s16 sMp3FrameSizeFullRate[];
-extern s16 lbl_802F3478[];
+extern s16 sMp3FrameSizeHalfRate[];
 extern "C" s32 lbl_802F33C8[];
 extern "C" s32 lbl_802F33E8[];
 #pragma push
@@ -3139,7 +3139,7 @@ extern "C" s16 fn_800BDD7C(s32, s32, s32 *); /* scan a bit stream for its 0xFFF 
  * header]; entries 0 and 15 are unused.  The first table is for a full-rate
  * stream, the second for the half-rate one (unk4). */
 extern s16 sMp3FrameSizeFullRate[];
-extern s16 lbl_802F3478[];
+extern s16 sMp3FrameSizeHalfRate[];
 #pragma opt_propagation off
 #pragma use_lmw_stmw on
 extern "C" s32 parseAudioStreamHeader(void *stream, s32 header, s32 unused);
