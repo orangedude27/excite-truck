@@ -854,9 +854,3 @@ void CarSound_ResetNiceLand(void *carSound) {
     /* Request invulnerable.sfx after a hit: raise flag72 so the per-frame update re-arms the sound and clears the flag. */
     ((CarSound *)carSound)->flag72 = 1;
 }
-extern float lbl_80563368;
-extern float lbl_80563370;
-extern float lbl_805633DC;
-extern float lbl_805633F4;
-extern float lbl_805633F8;
-extern float lbl_805633FC;
