@@ -1381,7 +1381,7 @@ void approachVector3(void *unused, float *out, float *a, float *b, float t)
   targetX = b[0];
   baseX = a[0];
   targetY = b[1];
-  deltaX = ((float) targetX) - baseX;
+  deltaX = targetX - baseX;
   baseY = a[1];
   targetZ = b[2];
   deltaY = targetY - baseY;
