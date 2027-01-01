@@ -7045,6 +7045,49 @@
     }
    }
   },
+  "track-map-and-truck-draw-records-trackmap-val-the-marker-bak": {
+   "title": "Track map and truck-draw records: trackmap.val, the marker bake and the ring-challenge marker table",
+   "topic": "mechanics",
+   "by": "api-qwen4-p1-high-2",
+   "file": "docs/track-map-and-truck-draw-records-trackmap-val-the-marker-bak.md",
+   "updated_at": 1798821314.2143898,
+   "open_to_agents": true,
+   "sha256": "aa337432bdd6478257afaec286dfe7043bf3eeef5c0ad4a6232ecdabc2e63369",
+   "cites": {
+    "TruckDraw_createRecord": {
+     "code": "",
+     "matched": true
+    },
+    "TruckDraw_destroyRecord": {
+     "code": "",
+     "matched": true
+    },
+    "bakeTrackMarkerTexture": {
+     "code": "",
+     "matched": true
+    },
+    "drawTrackMarkerPath": {
+     "code": "",
+     "matched": false
+    },
+    "drawTrackMarkers": {
+     "code": "",
+     "matched": true
+    },
+    "initDirectionRing": {
+     "code": "",
+     "matched": true
+    },
+    "releaseMapMarkerSlot": {
+     "code": "",
+     "matched": true
+    },
+    "reserveMapMarkerSlot": {
+     "code": "",
+     "matched": true
+    }
+   }
+  },
   "track-music-song-list-shuffle-order-context-slots-and-the-tr": {
    "title": "Track music: song list, shuffle order, context slots and the TrkMusDash menu",
    "topic": "mechanics",
