@@ -8975,6 +8975,24 @@
     }
    }
   },
+  "89bc591a156a42bc8cf4dbfffa8f3dd9": {
+   "basis": "assembly",
+   "page": "unit-ctors-initializers-and-the-static-destructor-chain",
+   "status": "proposed",
+   "created_at": 1798832407.8964124,
+   "updated_at": 1798832407.8964124,
+   "written": false,
+   "aside": "",
+   "by": "api-qwen4-p3-high-1",
+   "text": "[[initPiQuarterDefault55F7A0]] (fn_80297D30) is an exception to the .ctors template: the original registers NO ctor entry for it at 0x802ED508 \u2014 that .ctors slot holds a different function's ctor pointer (value unknown; the address is unmapped in the project's symbols), and fn_80297D30 is called directly from a binary-only unit. Its local __declspec .ctors pointer was extraneous and has been removed; the function body (dtor-record registration + s_piQuarter = pi/4) is unchanged.",
+   "evidence": "file_status A/B on src/auto/text_80297D30_.c: with the pointer, \".ctors 0x802ED508 > _ctor_fn_80297D30_0 (only ours)\"; without it, \".ctors: yours has none of it yet (1 items in the original)\" and .text 0x80297D30-0x80297D5C is retained. resolve_addresses: 0x802ED508 unknown.",
+   "cites": {
+    "initPiQuarterDefault55F7A0": {
+     "code": "",
+     "matched": false
+    }
+   }
+  },
   "a12952faf50f48c9b373851447654917": {
    "basis": "matched",
    "page": "audio-effect-gain-ramps-threshold-envelopes-ramp-steps-and-t",
