@@ -59,7 +59,7 @@ extern s32 mrModelCreateFromPath(void*, s32, s32);
 extern void Abend_Log(void*, ...);
 extern void buildModelEntryPool(void*);
 extern void initModelEntryElement(u8*);
-s32 buildCoursePathGraph();
+s32 buildCoursePathGraph(void);
 extern char lbl_80330510[];
 extern char lbl_803304F8[];
 extern char lbl_80330654[];
@@ -679,7 +679,7 @@ struct PathModelGlobalState {
 #pragma push
 #pragma small_data on
 #pragma use_lmw_stmw off
-s32 buildCoursePathGraph(s32 unused) {
+s32 buildCoursePathGraph(void) {
     typedef struct { f32 f[9]; } Mat9_Local;
     typedef struct { f32 x, y, z; } Vec3_Local;
     typedef struct { Mat9_Local rot; Vec3_Local pos; } Xform_Local;
@@ -719,8 +719,8 @@ s32 buildCoursePathGraph(s32 unused) {
     extern char lbl_8055A200[5];
 
     ModelGlobalState *gs = (ModelGlobalState *)sModelGlobalState;
-    volatile Ctr804302F0 *aMgr;
-    volatile Ctr804302F0 *bMgr;
+    Ctr804302F0 *aMgr;
+    Ctr804302F0 *bMgr;
     void *obj;
     void *cfg;
     void *iter;
@@ -731,8 +731,8 @@ s32 buildCoursePathGraph(s32 unused) {
     s32 i;
     s32 j;
     s32 k2;
-    f32 v1[3];
     f32 v2[3];
+    f32 v1[3];
     f32 limit;
     f32 base;
 
@@ -785,10 +785,7 @@ s32 buildCoursePathGraph(s32 unused) {
                         char *nm = ((char *(*)(void *, void *))(*(void ***)item)[5])(item, lbl_8055A1D8);
                         char *dst = bEnt->name;
                         s32 k = 0x1e;
-                        while (1) {
-                            char c = *nm++;
-                            *dst++ = c;
-                            if (c == 0) break;
+                        while ((*dst++ = *nm++) != 0) {
                             if (--k <= 0) {
                                 dst[-1] = 0;
                                 break;
@@ -837,24 +834,25 @@ s32 buildCoursePathGraph(s32 unused) {
                                 if (aEnt->flag != 0) {
                                     bEnt->count++;
                                 } else {
-                                    s32 idx = aMgr->count - 1;
+                                    volatile Ctr804302F0 *va = aMgr;
+                                    s32 idx = va->count - 1;
                                     if (idx >= 0) {
-                                        s32 cnt = aMgr->count;
+                                        s32 cnt = va->count;
                                         if (idx < cnt) {
                                             if (idx != cnt - 1) {
                                                 AEntry *dstE = &((AEntry *)gs->aMgr.data)[idx];
                                                 AEntry *srcE = &((AEntry *)gs->aMgr.data)[cnt - 1];
+                                                struct Xform12 { u32 w[12]; };
                                                 dstE->flag = srcE->flag;
                                                 dstE->id = srcE->id;
                                                 dstE->model = srcE->model;
-                                                dstE->rot = srcE->rot;
-                                                dstE->pos = srcE->pos;
+                                                *(struct Xform12 *)&dstE->rot = *(struct Xform12 *)&srcE->rot;
                                                 dstE->b3c = srcE->b3c;
                                                 dstE->b3d = srcE->b3d;
                                                 dstE->f40 = srcE->f40;
                                                 dstE->f44 = srcE->f44;
                                             }
-                                            aMgr->count = aMgr->count - 1;
+                                            va->count = va->count - 1;
                                         }
                                     }
                                 }
@@ -867,8 +865,8 @@ s32 buildCoursePathGraph(s32 unused) {
                             v1[1] = secondEnt->pos.y - firstEnt->pos.y;
                             v1[2] = secondEnt->pos.z - firstEnt->pos.z;
                             for (k2 = bEnt->first + 2; k2 < bEnt->first + bEnt->count; k2++) {
-                                AEntry *cur = &((AEntry *)gs->aMgr.data)[k2];
                                 AEntry *prev = &((AEntry *)gs->aMgr.data)[k2 - 1];
+                                AEntry *cur = &((AEntry *)gs->aMgr.data)[k2];
                                 v2[0] = cur->pos.x - prev->pos.x;
                                 v2[1] = cur->pos.y - prev->pos.y;
                                 v2[2] = cur->pos.z - prev->pos.z;
@@ -886,9 +884,10 @@ s32 buildCoursePathGraph(s32 unused) {
                         Abend_Log(&lbl_803305D8);
                     }
                     if (bEnt->flag == 0) {
-                        s32 idx = bMgr->count - 1;
+                        volatile Ctr804302F0 *vb = bMgr;
+                        s32 idx = vb->count - 1;
                         if (idx >= 0) {
-                            s32 cnt = bMgr->count;
+                            s32 cnt = vb->count;
                             if (idx < cnt) {
                                 if (idx != cnt - 1) {
                                     BEntry *dstE = &((BEntry *)gs->bMgr.data)[idx];
@@ -900,7 +899,7 @@ s32 buildCoursePathGraph(s32 unused) {
                                     dstE->count = srcE->count;
                                     dstE->last = srcE->last;
                                 }
-                                bMgr->count = bMgr->count - 1;
+                                vb->count = vb->count - 1;
                             }
                         }
                     }
