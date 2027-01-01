@@ -3815,6 +3815,8 @@ typedef struct DebugTimelineEntry {
     u8 unknown1[0xE4];
 } DebugTimelineEntry;
 #pragma push
+#pragma processor 750
+#pragma use_lmw_stmw off
 #pragma ppc_psq_save off
 void fn_801CA67C(void)
 {
@@ -3900,11 +3902,13 @@ void fn_801CA67C(void)
         endOverlayTextPass();
     } else {
         const char *modeStr;
+        s32 debugMode;
         bgColor = lbl_8055E7DC;
         drawScreenRect(5, 5, 0x109, 0x6e, bgColor);
         drawOverlayTextUp3(0xa, 0xa, (char *) (strBase + 0xe60), -0x100);
+        debugMode = isDebugModeEnabled();
         modeStr = strBase + 0xe78;
-        if (isDebugModeEnabled() != 0) {
+        if (debugMode != 0) {
             modeStr = strBase + 0xe6c;
         }
         drawOverlayTextUp3(0x6e, 0xa, (char *) modeStr, -1);
@@ -3924,18 +3928,21 @@ void fn_801CA67C(void)
         drawOverlayTextUp3(0xc8, 0x41, buffer, -0x100);
         if (sTimelineEntryCount != 0) {
             f32 half;
+            s32 offset;
             drawScreenRect(0xa, 0x5a, 0x104, 0x69, 0x40000000);
             spanEnd = lbl_8055A958 > lbl_805629D0 ? lbl_8055A958 : lbl_805629D0;
             half = lbl_80562974;
             scale = lbl_805629D8 / spanEnd;
-            for (i = 0; i < sTimelineEntryCount; i++) {
+            offset = 0;
+            for (i = 0; i < sTimelineEntryCount; i++, offset += 0x30c) {
                 u8 *table = (u8 *) (s32) sTimelineEntryTable;
+                s32 near = floatsNearlyEqual(*(f32 *) (table + offset),
+                                             *(f32 *) (table + lbl_8055E828 * 0x30c));
                 colorCode = 0xff000000;
-                if (floatsNearlyEqual(*(f32 *) (table + i * 0x30c),
-                                      *(f32 *) (table + lbl_8055E828 * 0x30c)) != 0) {
+                if (near != 0) {
                     colorCode = -1;
                 }
-                x = (s32) (half + *(f32 *) (table + i * 0x30c) * scale) + 0xa;
+                x = (s32) (half + *(f32 *) (table + offset) * scale) + 0xa;
                 x = x > 0x104 ? 0x104 : x;
                 drawScreenRect(x, 0x5a, x + 1, 0x69, colorCode);
             }
@@ -4034,9 +4041,9 @@ void fn_801CA67C(void)
         case 4:
             if (copy.submode == 0) {
                 invalidateIndex(&groundIndex0);
+                vecA[2] = copy.field21C;
                 vecA[0] = copy.field218;
                 vecA[1] = lbl_80562970;
-                vecA[2] = copy.field21C;
                 vecA[1] = getGroundHeightAt(&groundIndex0, vecA[0], vecA[2]);
                 drawSphereAt(vecA, 0xff0000ff, lbl_805629BC);
             }
@@ -4044,9 +4051,9 @@ void fn_801CA67C(void)
         case 5:
             if (copy.submode == 2) {
                 invalidateIndex(&groundIndex1);
+                vecB[2] = copy.field220;
                 vecB[0] = copy.field21C;
                 vecB[1] = lbl_80562970;
-                vecB[2] = copy.field220;
                 vecB[1] = getGroundHeightAt(&groundIndex1, vecB[0], vecB[2]);
                 drawSphereAt(vecB, 0xff00ff00, lbl_805629BC);
             }
