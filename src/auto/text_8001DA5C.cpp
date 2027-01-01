@@ -718,7 +718,8 @@ __declspec(section ".sdata") extern char sPaneSideLeft[];
 __declspec(section ".sdata") extern char sPaneSideRight[];
 #pragma push
 #pragma dont_inline off
-/* The four lap-title fade thresholds (seconds) at sLapTitleFadeSeconds. */
+/* The four lap-title fade thresholds (seconds) at sLapTitleFadeSeconds: the banner fades each
+   band of two panes in over the interval between consecutive entries (0, 0.15, 0.65, 0.8). */
 struct LapTitleThresholds {
     f32 time[4];
 };
