@@ -1683,7 +1683,7 @@ void generateFrustumEffectSamples(void *effect)
   tanHalfFov = *((volatile f32 *) (bytes + 0x14));
   velZ = *((volatile f32 *) (bytes + 0x34));
   horizScale = tanHalfFov / aspectScale;
-  if (velZ >= lbl_805648C4)
+  if (velZ >= EFFECT_MIN_FALL_VELOCITY)
   {
     halfSpread = lbl_80564850;
     one = lbl_8056485C;
