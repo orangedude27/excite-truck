@@ -2537,7 +2537,7 @@ extern f32 getLayoutRegionWidth(s32);
 extern f32 getScreenLayoutLeft(void);
 extern f32 getRegionAnchorTop(s32);
 extern s32 sScreenWidth, sHudColorGray;
-extern f32 lbl_80560288, lbl_80560290, lbl_805602A0, lbl_805602A4, lbl_805602A8, lbl_805602AC, gFloatTwo, lbl_805602B4;
+extern f32 lbl_80560288, lbl_80560290, lbl_805602A0, lbl_805602A4, lbl_805602A8, lbl_805602AC, gFloatTwo, gFloatTwenty;
 extern f64 lbl_80560298;
 extern char lbl_80558AAC, lbl_80558AB8, lbl_80558ABC, lbl_80558AC4;
 #pragma push
@@ -2568,7 +2568,7 @@ void drawRightHudList(s32 playerIndex) {
     color = sHudColorGray;
     two = gFloatTwo;
     half = gFloatHalf;
-    twenty = lbl_805602B4;
+    twenty = gFloatTwenty;
     for (i = 0; i < *(s32 *)(end + 0x288); entry += 0x40, i++) {
         f32 x1, x2;
         a = getGlyphRecordWord1(*(s32 *)(entry + 0x38));
