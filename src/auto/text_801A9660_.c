@@ -1142,7 +1142,7 @@ void activateObstacleWithEvent(void *self, int **eventSink) {
    contact[3], code, vehicle) and hands it to activateObstacleWithEvent, which activates
    the obstacle and walks its group peer ring. The force is always applied at the contact
    point afterwards via applyForceAtPointWrapper. */
-extern "C" void dispatchObstacleEventForVehicle(void *obstacle, const float *hitVelocity, const float *contactPoint, int eventCode, int vehicle)
+extern "C" void dispatchObstacleEventForVehicle(void *obstacle, const float *hitVelocity, const float *contactPoint, int eventCode, int vehicleId)
 {
   extern float sImpactSpeedThresholdScale; /* .sdata2 constant 1.77778 */
   extern int sImpactEventVtable[];
@@ -1178,7 +1178,7 @@ extern "C" void dispatchObstacleEventForVehicle(void *obstacle, const float *hit
     thresholdSquared = thresholdSpeed * thresholdSpeed;
     if (PSVECDotProduct((Vec *) hitVelocity, (Vec *) hitVelocity) > thresholdSquared)
     {
-      ImpactEvent event(hitVelocity, contactPoint, eventCode, vehicle);
+      ImpactEvent event(hitVelocity, contactPoint, eventCode, vehicleId);
       ((void (*)(void *, void *)) activateObstacleWithEvent)(obstacle, &event);
     }
   }
