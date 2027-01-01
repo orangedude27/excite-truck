@@ -102,6 +102,11 @@
 //   facts_to_write, pages_to_check and search_notes all empty; no claim_function
 //   call made. No source changes to any function body. Same required user actions:
 //   clear lease token 3653fdbd440e086b45a4989c and fix the argument-stripping bug.
+// - Session Q: blockage re-verified (release_function still strips target_function;
+//   claim_readable refused 4x on the ticksToSeconds lease, expires_at 1798823625
+//   unchanged across polls). facts_to_write and pages_to_check empty. No source
+//   changes to any function body. Same required user actions: clear lease token
+//   3653fdbd440e086b45a4989c and fix the argument-stripping bug.
 
 extern void constructCarBase(void);
 extern void *constructSplinePoint(void *);
