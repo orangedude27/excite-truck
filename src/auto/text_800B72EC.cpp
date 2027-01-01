@@ -5874,7 +5874,7 @@ extern "C" s16 fn_800BDD7C(s32, s32, s32 *);
 extern "C" u16 fn_800BDE18(s32, s32, s32, s32 *);
 extern s16 sMp3FrameSizeFullRate[];
 extern s16 sMp3FrameSizeHalfRate[];
-extern "C" s32 lbl_802F33C8[];
+extern "C" s32 sBandRotationCos[];
 extern "C" s32 lbl_802F33E8[];
 #pragma push
 #pragma use_lmw_stmw on
@@ -5888,7 +5888,7 @@ extern "C" void fn_800BD970(s32 arg0, s32 arg1, s8 arg2, s32 arg3, s32 *arg4) {
                 s16 k = (s16)(0x10 * i + 2 * i);
                 s32 *a = (s32 *)((u8 *)&arg4[k] + 0x1b00);
                 s32 *b = (s32 *)((u8 *)&arg4[k - 1] + 0x1b00);
-                const s32 *c = lbl_802F33C8;
+                const s32 *c = sBandRotationCos;
                 const s32 *d = lbl_802F33E8;
                 s32 j;
                 for (j = 0; j < 4; ++j) {
@@ -5920,7 +5920,7 @@ extern "C" void fn_800BD970(s32 arg0, s32 arg1, s8 arg2, s32 arg3, s32 *arg4) {
         for (row = 0; row < arg2; arg4 += 0x900, ++row) {
             s32 *a = (s32 *)((u8 *)arg4 + 0x1b48);
             s32 *b = (s32 *)((u8 *)arg4 + 0x1b44);
-            const s32 *c = lbl_802F33C8, *d = lbl_802F33E8;
+            const s32 *c = sBandRotationCos, *d = lbl_802F33E8;
             s32 j;
             for (j = 0; j < 4; ++j) {
                 s32 si = d[0], x = a[0], co = c[0], y = b[0];
