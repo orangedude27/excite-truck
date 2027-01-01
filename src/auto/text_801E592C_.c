@@ -57,7 +57,6 @@ void fn_801E5998(const void *src, const void *dst, s32 *outCount) {
 }
 
 #pragma push
-#pragma processor 750
 #pragma use_lmw_stmw off
 s32 fn_801E5E24(volatile long arg0, void *arg1, s32 arg2, void *arg3)
 {
