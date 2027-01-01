@@ -808,12 +808,6 @@ extern void mrRelocateResourcePtr(s32 *, s32);
 extern void mrModelRelocateEmbeddedPtr(s32 *, s32);
 extern void mrRelocateSubtablePtr(s32 *, s32);
 extern void mrRelocateResourcePtrAlt(s32 *, s32);
-static inline void mrSwap4(void *ptr) {
-    u8 *b = (u8 *)ptr;
-    u8 t;
-    t = b[0]; b[0] = b[3]; b[3] = t;
-    t = b[1]; b[1] = b[2]; b[2] = t;
-}
 void mrModelFixupResource(void *arg0, int arg1) {
     u8 *p = (u8 *)arg0;
     s32 i, j, k;
