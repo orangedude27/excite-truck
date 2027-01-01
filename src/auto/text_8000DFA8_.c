@@ -2010,8 +2010,8 @@ extern int sprintf(char *, const char *, ...);
 #pragma processor 750
 #pragma scheduling on
 #pragma dont_inline on
-/* Returns the maximum scaled width among digit glyphs '0' through '9' for the font/UI object. */
-/* Measure the text width of each digit glyph '0'..'9' at the UI text scale and return the widest one. */ f32 measureMaxDigitWidth(void) {
+/* Measure the text width of each digit glyph '0'..'9' at the UI text scale and return the widest one. */
+f32 measureMaxDigitWidth(void) {
     char glyphString[0x10];
     f32 digitScale = 0.73333335f;
     f32 widestGlyph = 0.0f;
