@@ -224,8 +224,8 @@ struct MRollTwoPlayers {
     MRollPlayerData p0;
     MRollPlayerData p1;
     MRollTwoPlayers() {}
-    MRollTwoPlayers(s32 arg0)
-        : p0(gMRollPlayerSlots, arg0), p1(gMRollPlayerSlots + 0x10, arg0) {}
+    MRollTwoPlayers(s32 playMode)
+        : p0(gMRollPlayerSlots, playMode), p1(gMRollPlayerSlots + 0x10, playMode) {}
 };
 struct MRollFocusEntry {
     void *target;
