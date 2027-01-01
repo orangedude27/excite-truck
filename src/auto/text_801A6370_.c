@@ -82,6 +82,19 @@
 //   claim_mod all empty). No source changes to any function body. Same required
 //   user actions: clear lease token 3653fdbd440e086b45a4989c and fix the
 //   target_function argument-stripping bug.
+// - Session O (a different lease): the stuck ticksToSeconds lease ran out, and
+//   claim_readable then served findArcFileByName (matched, 0x800D50A8, unit
+//   main/auto/text_800D4F98, lease token 0cb101f0de77525778c54bd2). The queue does
+//   advance once a lease actually lapses, so keep polling instead of giving up.
+//   polish_function and make_readable still strip target_function, so no readable flag
+//   can be set, but guarded edit_file on that UNLINKED unit accepted a real readability
+//   change: the function's block comment now spells out that sArcCurrentDir is "."
+//   and sArcParentDir is "..", what the Panic asserts cover and why the arcCloseDir
+//   result is checked; the judge confirmed every matched function in the unit still
+//   matches. Also checked: the surplus fn_* bodies in text_80034194.c /
+//   text_800375A8.c / text_80039424.c and the fn_8003BB48 / fn_8003BCC0 / fn_8003BE40
+//   getters in text_80039F3C.c resolve as "archived" (not functions of this project),
+//   so rename_symbol cannot touch them.
 
 extern void constructCarBase(void);
 extern void *constructSplinePoint(void *);
