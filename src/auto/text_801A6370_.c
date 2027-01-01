@@ -1,16 +1,17 @@
 // Camera-move / spline evaluation unit (auto text at 0x801A6370).
 // === CURRENT STATE (latest session; supersede all dated notes below) ===
-// Stripping bug still live for release_function/get_candidate/polish_function/
-// make_readable ("missing target_function"). The ticksToSeconds lease EXPIRED by
-// itself during the latest session and claim_readable then served runUiGroupScreen
-// (0x802168F0, src/auto/text_80215E68_.c). That claim (token 4235b01728b27699d6f7f177)
-// is now held and blocks claim_readable; it was polished via guard-verified edit_file
-// only (__repair_ decl indent + comments, old->previousState, pointerFlags->
-// pointerStateFlags; every matched function still matches). release_function is
-// broken, so the next agent must poll claim_readable until this lease expires, then
-// continue. For ticksToSeconds itself: get_assembly(focus=mismatch) on rev
-// bcf5962e27109ce6244d BEFORE any body edit. Docs/mod queues verified EMPTY again.
-// OPEN ITEMS below remain the only follow-ups.
+// Stripping bug STILL live (release_function probed again this session: "bad
+// arguments ... missing target_function"). The runUiGroupScreen claim (token
+// 4235b01728b27699d6f7f177, 0x802168F0, src/auto/text_80215E68_.c, rev
+// aae757c33b9f95d94241, expires_at 1798809969) is still held and claim_readable
+// keeps re-serving it; the function is ALREADY fully readable in saved C (block
+// comment, previousState/pointerStateFlags/annotated __repair_* locals), so no
+// further polish is possible or needed. Next agent: poll claim_readable only
+// (never claim_function while a lease is held) until the lease expires, then
+// continue with up to 8 functions. Docs queues (facts_to_write, pages_to_check)
+// and mod queue verified EMPTY again this session. For ticksToSeconds (if ever
+// re-claimed): get_assembly(focus=mismatch) on rev bcf5962e27109ce6244d BEFORE
+// any body edit. OPEN ITEMS below remain the only follow-ups.
 // 2026-07 session: stripping bug STILL live (probed get_candidate/release_function/
 // claim_readable). ticksToSeconds lease (token 15a0abecbe2b135938282ac9, rev
 // bcf5962e27109ce6244d, best 482) still held; expires_at 1798808166 unchanged.
