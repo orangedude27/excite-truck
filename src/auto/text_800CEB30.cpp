@@ -3109,7 +3109,7 @@ extern "C" s16 fn_800BDE18(s32, s32, s32, s32 *);
 extern s16 sMp3FrameSizeFullRate[];
 extern s16 sMp3FrameSizeHalfRate[];
 extern "C" s32 sBandRotationCos[];
-extern "C" s32 lbl_802F33E8[];
+extern "C" s32 sBandRotationSin[];
 #pragma push
 #pragma use_lmw_stmw on
 
