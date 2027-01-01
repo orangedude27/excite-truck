@@ -474,19 +474,19 @@ void updateProxPairPredictions(Proxer *proxer) {
                             ((ProxPair *)__repair_phase_pair)->hitA = 1;
                         } else ((ProxPair *)__repair_phase_pair)->hitA = 0;
                     } else {
-                        B(__repair_phase_pair, 8) = 0;
-                        velocity = F(__repair_phase_pair, 0x28);
+                        ((ProxPair *)__repair_phase_pair)->hitA = 0;
+                        velocity = ((ProxPair *)__repair_phase_pair)->dVelocity;
                         if (sign * -velocity < velocityFloor) {
-                            distance = F(__repair_phase_pair, 0x20);
+                            distance = ((ProxPair *)__repair_phase_pair)->dz;
                             __repair_phase_t = -((leagueRadius + sign * distance) / (sign * velocity));
                             if (__repair_phase_t < maxTime || sign * -distance <= hitLimit) {
-                                B(__repair_phase_pair, 0x10) = 1;
-                                F(__repair_phase_pair, 4) = __repair_phase_t;
-                            } else B(__repair_phase_pair, 0x10) = 0;
-                        } else if (sign * -F(__repair_phase_pair, 0x20) <= hitLimit) {
-                            F(__repair_phase_pair, 4) = maxTime;
-                            B(__repair_phase_pair, 0x10) = 1;
-                        } else B(__repair_phase_pair, 0x10) = 0;
+                                ((ProxPair *)__repair_phase_pair)->hitB = 1;
+                                ((ProxPair *)__repair_phase_pair)->time = __repair_phase_t;
+                            } else ((ProxPair *)__repair_phase_pair)->hitB = 0;
+                        } else if (sign * -((ProxPair *)__repair_phase_pair)->dz <= hitLimit) {
+                            ((ProxPair *)__repair_phase_pair)->time = maxTime;
+                            ((ProxPair *)__repair_phase_pair)->hitB = 1;
+                        } else ((ProxPair *)__repair_phase_pair)->hitB = 0;
                     }
                 } else if (!valuesShareSign(F(__repair_phase_pair, 0x28), F(__repair_phase_pair, 0x20))) {
                     {
