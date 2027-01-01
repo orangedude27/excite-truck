@@ -660,7 +660,7 @@ extern "C" void fn_8027F288(Fn8027F288Obj *arg0, Fn8027F288Obj *arg1) {
     extern char lbl_802FA8D8[];
     extern int lbl_802FA93C[];
     extern int lbl_8055C7D0, lbl_8055C7D8, lbl_8055C7E4, lbl_8055C7EC;
-    extern float lbl_805641F8, sFillComplete, sZeroFloat_80564200;
+    extern float sFourFloat_805641F8, sFillComplete, sZeroFloat_80564200;
     extern void *gCareerManager;
     extern unsigned int gSelectedEntry;
     struct Entry { void *label; int type; void *value; int flags; int id; };
@@ -702,7 +702,7 @@ extern "C" void fn_8027F288(Fn8027F288Obj *arg0, Fn8027F288Obj *arg1) {
 
     cnt = lst->count;
     frame.widget.unk14 = zero;
-    frame.widget.unk38 = lbl_805641F8;
+    frame.widget.unk38 = sFourFloat_805641F8;
     frame.widget.unk40 = two;
     frame.widget.unk3C = sFillComplete;
     frame.widget.unk18 = zero;
@@ -922,7 +922,7 @@ int fn_8027F958(int *selection, void *collection) {
     extern int lbl_8055F68C, lbl_8055F690;
     extern void *gPendingUnlockEntry;
     extern unsigned char lbl_8055F6A0;
-    extern float lbl_805641F8, sFillComplete, sZeroFloat_80564200;
+    extern float sFourFloat_805641F8, sFillComplete, sZeroFloat_80564200;
     extern int getLocalizedText(int);
     extern int activateSelectedEntryTrail(void), goBackToListEntry(void), returnToPageEntry(void), prevEntryOnPage(void);
     extern FN81138_RET playSelectionAndUnlockTrails(void);
@@ -946,7 +946,7 @@ int fn_8027F958(int *selection, void *collection) {
     float *value;
     object = ((GetItem)(*(void ***)collection)[4])(collection, 0);
     mode = ((GetInt)(*(void ***)object)[5])(object);
-    defaultScale = lbl_805641F8;
+    defaultScale = sFourFloat_805641F8;
     defaultValue = sFillComplete;
     widgetVtable = lbl_80348798;
     index = gUiEntryList.count;
