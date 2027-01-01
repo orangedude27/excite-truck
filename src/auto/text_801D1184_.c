@@ -75,14 +75,15 @@ void updateCarEngineSoundEntry(float *entry, int carIndex) {
 }
 #pragma scheduling on
 void destroyAudioListener(void *object, unsigned int shouldDelete);
-void fn_80128668(void *object); /* the game's operator delete: frees an object made with plain new */
+#define freeCppObject fn_80128668 /* the game's operator delete: frees an object made with plain new */
+extern int fn_80128668();
 /* Destructor for nw4hbm::snd::MemorySoundArchive: runs base destruction with
  * shouldDelete=0, then if requested frees this object. Returns this. */
 long __dt__Q36nw4hbm3snd18MemorySoundArchiveFv_801D130C(long self, long shouldDelete) {
     if (self != 0) {
         destroyAudioListener((void *)self, 0);
         if (shouldDelete > 0) {
-            fn_80128668((void *)self);
+            freeCppObject((void *)self);
         }
     }
     return self;
