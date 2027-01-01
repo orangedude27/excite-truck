@@ -160,13 +160,14 @@ public:
     virtual void next(s32);
 };
 
-class F7A88Class {
+class EncodedRecordSource {
 public:
     virtual void v8();
-    virtual int vC();
+    virtual int vC();  // nonzero when the source carries an encoded record
     virtual void v10();
-    virtual void *v14(s32);
+    virtual void *v14(s32);  // encoded record for the given key/index
 };
+typedef EncodedRecordSource F7A88Class;
 extern "C" int decodeBase64(void *, s32, void *);
 class F9Resource {
 public:
