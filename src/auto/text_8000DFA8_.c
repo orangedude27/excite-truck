@@ -713,8 +713,6 @@ void drawValueBanner(s32 value, s32 unused) {
     f32 temp_f1;
     f32 totalIconWidth;
 
-    /* Draw the value banner: a centered value string with a black shadow, flanked
-     * by two frames from the interlude-art sheet when that sheet is present. */
     temp_f1 = (f32)fontGlyphHeight(gValueBannerFont);
     textScale = lbl_80560300 / temp_f1;
     baseX = getHudScreenCenterX();
