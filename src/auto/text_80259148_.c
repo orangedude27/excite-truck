@@ -1357,19 +1357,19 @@ void vec3DotProduct(void) { PSVECDotProduct(); }
  * artifact of the original call site). */
 void approachVector3(void *unused, float *out, float *a, float *b, float t)
 {
-  float bX;
-  float bY;
+  float targetX;
+  float targetY;
   float deltaX;
   float deltaY;
   float deltaZ;
-  float stepX;
-  float aX;
-  float aY;
-  float aZ;
-  float bZ;
-  float stepY;
+  float scaledDeltaX;
+  float baseX;
+  float baseY;
+  float baseZ;
+  float targetZ;
+  float scaledDeltaY;
   float resultX;
-  float stepZ;
+  float scaledDeltaZ;
   float resultY;
   float resultZ;
   float step;
@@ -1379,13 +1379,13 @@ void approachVector3(void *unused, float *out, float *a, float *b, float t)
   rate = sVectorApproachRate * t;
   step = (step < rate) ? (step) : (rate);
   } while (0);
-  bX = b[0]; aX = a[0]; bY = b[1];
-  deltaX = ((float) bX) - aX;
-  aY = a[1]; bZ = b[2]; deltaY = bY - aY; aZ = a[2];
-  stepX = step * deltaX; deltaZ = bZ - aZ; stepY = step * deltaY; resultX = (aX) + (stepX); stepZ = step * deltaZ;
-  resultY = aY + stepY; out[0] = resultX;
+  targetX = b[0]; baseX = a[0]; targetY = b[1];
+  deltaX = ((float) targetX) - baseX;
+  baseY = a[1]; targetZ = b[2]; deltaY = targetY - baseY; baseZ = a[2];
+  scaledDeltaX = step * deltaX; deltaZ = targetZ - baseZ; scaledDeltaY = step * deltaY; resultX = (baseX) + (scaledDeltaX); scaledDeltaZ = step * deltaZ;
+  resultY = baseY + scaledDeltaY; out[0] = resultX;
   ;
-  out[1] = resultY; out[2] = aZ + stepZ;
+  out[1] = resultY; out[2] = baseZ + scaledDeltaZ;
 }
 /* Single-precision square root: delegates to the double sqrt wrapper and rounds back to float. */
 float floatSqrt(float x) {
