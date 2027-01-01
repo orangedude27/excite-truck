@@ -59,7 +59,7 @@ extern float sampleBaseGroundHeight(int, int, int);
 extern int attachObjectToNamedEmitters(unsigned char *, int);
 extern char sPathNodeHeapTag;
 extern char sLoopMarker;
-extern float lbl_80562B50;
+extern float sPlaybackSpeedOne;
 #pragma push
 #pragma scheduling invalid_target
 /* Create a path-group entry in the global PathMan instance: take the next 0x2C slot (count at +0x5808),
@@ -457,7 +457,7 @@ int runPathConsoleCommand(void *arg0, const char *arg1) {
         float value;
         char *entry;
         matchAll = strcmp(key, sPathWildcard) == 0;
-        value = lbl_80562B50;
+        value = sPlaybackSpeedOne;
         entry = (char *)arg0 + 8;
         found = 0;
         i = 0;
@@ -486,7 +486,7 @@ int runPathConsoleCommand(void *arg0, const char *arg1) {
         float value;
         char *entry;
         matchAll = strcmp((empty = sPathWildcard), sPathWildcard) == 0;
-        value = lbl_80562B50;
+        value = sPlaybackSpeedOne;
         entry = (char *)arg0 + 8;
         found = 0;
         i = 0;
