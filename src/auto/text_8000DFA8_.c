@@ -669,7 +669,7 @@ void drawContinuePromptBacking(f32 xPos, f32 yPos, f32 scale) {
        (art index 4) followed by a full-width body bar (art index 5). */
     extern f32 getPictureHeight(s32, s32);
     extern s32 gHudIconArtSet;
-    extern f32 lbl_80560290, lbl_805602F8, lbl_805602FC;
+    extern f32 gFloatFive, lbl_805602F8, lbl_805602FC;
     extern void drawPictureAt(f32, f32, f32, f32, s32, s32);
     f32 thickness;
     f32 drawX;
@@ -682,8 +682,8 @@ void drawContinuePromptBacking(f32 xPos, f32 yPos, f32 scale) {
     scaledHeight = scaledHeight * scale;
     midY = yPos + (scaledHeight * gFloatHalf);
     thickness = lbl_805602F8 + scaledHeight;
-    drawY = lbl_80560290 + midY;
-    drawX = xPos - lbl_80560290;
+    drawY = gFloatFive + midY;
+    drawX = xPos - gFloatFive;
     ((void (*)(s32, s32, f32, f32, f32, f32))drawPictureAt)(gContinuePromptArtSet, 4, drawX, drawY, thickness, thickness);
     ((void (*)(s32, s32, f32, f32, f32, f32))drawPictureAt)(gContinuePromptArtSet, 5, drawX + thickness, drawY, lbl_805602FC, thickness);
 }
@@ -1009,7 +1009,7 @@ extern f32 getTextWidth(s32, f32);
 extern f32 getPictureHeight(s32, s32);
 extern f32 gFloatHalf;
 extern f32 gFloatOne;
-extern f32 lbl_80560290;
+extern f32 gFloatFive;
 extern f32 lbl_805602F8;
 extern f32 lbl_805602FC;
 extern s32 gUiTextScaleDivisor;
@@ -1838,7 +1838,7 @@ void resetMessageState(void) {
 extern void computeLayoutRegionInsets(s32 *, s32 *, s32 *, s32 *);
 extern s32 sLayoutPlayerCount;
 extern s8 sSplitLayoutReady;
-extern f32 gFloatZero, lbl_80560290, sCenterItemMaxWidthWide, lbl_805602FC;
+extern f32 gFloatZero, gFloatFive, sCenterItemMaxWidthWide, lbl_805602FC;
 extern f32 lbl_80560320, lbl_80560324, lbl_80560328, lbl_8056032C;
 extern f32 lbl_80560330, lbl_80560334, lbl_80560338, lbl_8056033C;
 extern f32 lbl_80560340, lbl_80560344;
@@ -2537,7 +2537,7 @@ extern f32 getLayoutRegionWidth(s32);
 extern f32 getScreenLayoutLeft(void);
 extern f32 getRegionAnchorTop(s32);
 extern s32 sScreenWidth, sHudColorGray;
-extern f32 lbl_80560288, lbl_80560290, lbl_805602A0, lbl_805602A4, lbl_805602A8, lbl_805602AC, gFloatTwo, gFloatTwenty;
+extern f32 lbl_80560288, gFloatFive, lbl_805602A0, lbl_805602A4, lbl_805602A8, lbl_805602AC, gFloatTwo, gFloatTwenty;
 extern f64 lbl_80560298;
 extern char lbl_80558AAC, lbl_80558AB8, lbl_80558ABC, lbl_80558AC4;
 #pragma push
