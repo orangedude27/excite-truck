@@ -1174,8 +1174,8 @@ void beginQuadDrawBatch(void) {
 }
 
 /* Tail-call wrapper for DrawList_RestoreNormalMode: restores the
- * normal GX render mode after a batched quad flush (flushQueuedQuads). */
-/* Tail-call wrapper: restores the normal GX render mode after a batched quad flush (flushQueuedQuads). */ void restoreNormalRenderMode(void) {
+   normal GX render mode after a batched quad flush (flushQueuedQuads). */
+void restoreNormalRenderMode(void) {
     DrawList_RestoreNormalMode();
 }
 
