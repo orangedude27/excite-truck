@@ -112,7 +112,7 @@ extern char sDecimalFormat[];
 extern char sTrophyElementName[];
 extern char sLevelCountWidget1[];
 extern char sLevelCountWidget2[];
-extern char lbl_8055C27C[];
+extern char sLevelCountWidget3[];
 extern char lbl_8055C284[];
 extern char lbl_8055C28C[];
 #pragma cplusplus on
@@ -123,7 +123,7 @@ __declspec(section ".sdata") extern char sDecimalFormat[];
 __declspec(section ".sdata") extern char sTrophyElementName[];
 __declspec(section ".sdata") extern char sLevelCountWidget1[];
 __declspec(section ".sdata") extern char sLevelCountWidget2[];
-__declspec(section ".sdata") extern char lbl_8055C27C[];
+__declspec(section ".sdata") extern char sLevelCountWidget3[];
 __declspec(section ".sdata") extern char lbl_8055C284[];
 __declspec(section ".sdata") extern char lbl_8055C28C[];
 __declspec(section ".rodata") extern int lbl_80345158;
@@ -294,7 +294,7 @@ extern "C" int runAchievementLevelDialog(void **arg0) {
         Entry(base + 0x148, ((Pair *)(base + 0xC0))[*(int *)((char *)arg0 + 0x24)].b),
         Entry(3, sLevelCountWidget1, levelBuf[0], 0, 0),
         Entry(3, sLevelCountWidget2, levelBuf[1], 0, 0),
-        Entry(3, lbl_8055C27C, levelBuf[2], 0, 0),
+        Entry(3, sLevelCountWidget3, levelBuf[2], 0, 0),
         Entry(3, lbl_8055C284, levelBuf[3], 0, 0),
         Entry(3, lbl_8055C28C, levelBuf[4], 0, 0),
         Entry(6, sEmptyItemLabel, 0, -1, 0x1B),
