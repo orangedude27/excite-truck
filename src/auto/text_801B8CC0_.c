@@ -229,33 +229,9 @@ static inline void transform_vec_scheduled_reload(float *out, const float *m, fl
         out[1] = z * m7 + (x * m1 + y * m4);
         out[2] = z * m8 + (x * m2 + y * m5);
     } else {
-        {
-            float m3 = m[3];
-            float y0 = in[1] * m3;
-            float m0 = m[0];
-            float x0 = in[0] * m0;
-            float m6 = m[6];
-            float z0 = in[2] * m6;
-            out[0] = (x0 + y0) + z0;
-        }
-        {
-            float m4 = m[4];
-            float y1 = in[1] * m4;
-            float m1 = m[1];
-            float x1 = in[0] * m1;
-            float m7 = m[7];
-            float z1 = in[2] * m7;
-            out[1] = (x1 + y1) + z1;
-        }
-        {
-            float m5 = m[5];
-            float y2 = in[1] * m5;
-            float m2 = m[2];
-            float x2 = in[0] * m2;
-            float m8 = m[8];
-            float z2 = in[2] * m8;
-            out[2] = (x2 + y2) + z2;
-        }
+        out[0] = in[2] * m[6] + (in[0] * m[0] + in[1] * m[3]);
+        out[1] = in[2] * m[7] + (in[0] * m[1] + in[1] * m[4]);
+        out[2] = in[2] * m[8] + (in[0] * m[2] + in[1] * m[5]);
     }
 }
 /* Same source as the out-of-line Mtx33MultVec (out = in * 3x3 m, safe in place). */
@@ -630,6 +606,8 @@ extern "C" void resetTrailerCar(struct TrlrCar *car) {
 }
 #pragma scheduling invalid_target
 extern "C" void fn_801B97D8(struct TrlrCar *car) {
+char *__repair_addr;
+
     struct { s32 kind; s32 player; s32 count; f32 p[6]; u8 pad[0x30]; } event;
     struct CarPose pose;
     Vec turn;
@@ -661,8 +639,8 @@ extern "C" void fn_801B97D8(struct TrlrCar *car) {
         setTruckFloat25DC(car, car->flag275C != 0 ? lbl_80562780 : lbl_80562750);
     } else {
         player = car->player;
-        localDelta.x = player->position.x - ((Vec *)((char *)car + 0x60))->x;
         localDelta.y = player->position.y - ((Vec *)((char *)car + 0x60))->y;
+        localDelta.x = player->position.x - ((Vec *)((char *)car + 0x60))->x;
         localDelta.z = player->position.z - ((Vec *)((char *)car + 0x60))->z;
         rotate_vec_in_place(&localDelta, (const Vec *)((char *)car + 0x3C));
         speedDelta.x = ((Vec *)((char *)car + 0x118))->x - player->velocity.x;
@@ -688,7 +666,9 @@ extern "C" void fn_801B97D8(struct TrlrCar *car) {
         }
         if (car->unk2758 > lbl_805627A0) {
             player = car->player;
-            if (*(f32 *)((char *)player + 0x25D4) > lbl_805627A4) {
+__repair_addr = (char *)((char *)player + 0x25D4);
+
+            if (*(f32 *)(__repair_addr) > lbl_805627A4) {
                 car->unk2758 = lbl_80562750;
                 Abend_Log(lbl_80336A30);
                 offset.x = car->carPos.x - car->anchorPos.x;
