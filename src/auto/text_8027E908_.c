@@ -1927,6 +1927,11 @@ extern "C" char lbl_8055C820[];
 extern "C" void constructDynoTexPool(void *, int, int);
 extern "C" int Difficulty_ReadBool(void *, int, int);
 extern "C" int buildEbiRecordListItem(int *arg0, void *arg1, int *arg2, void *arg3) {
+    /* Runs the record-list item editor for the career menu: builds a stack UI
+     * list state (+0x230) and a fresh EBI entry record (+0x798) with the
+     * grouped-int "current/total" text for the current item, and returns the
+     * item (non-zero when the selection was confirmed, with the chosen child
+     * index written through arg0). */
     struct Item { void **vtable; };
     struct List { void **vtable; };
     class Child {
