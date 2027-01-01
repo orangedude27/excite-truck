@@ -43,9 +43,12 @@ typedef struct Mesh {
 static inline void fn_801CF080_xform(f32 *dst, f32 *src, f32 *m) {
     if (dst == src) {
         f32 x = src[0], y = src[1], z = src[2];
-        dst[0] = x * m[0] + y * m[3] + z * m[6];
-        dst[1] = x * m[1] + y * m[4] + z * m[7];
-        dst[2] = x * m[2] + y * m[5] + z * m[8];
+        f32 rx = x * m[0] + y * m[3] + z * m[6];
+        f32 ry = x * m[1] + y * m[4] + z * m[7];
+        f32 rz = x * m[2] + y * m[5] + z * m[8];
+        dst[0] = rx;
+        dst[1] = ry;
+        dst[2] = rz;
     } else {
         dst[0] = src[0] * m[0] + src[1] * m[3] + src[2] * m[6];
         dst[1] = src[0] * m[1] + src[1] * m[4] + src[2] * m[7];
@@ -55,9 +58,12 @@ static inline void fn_801CF080_xform(f32 *dst, f32 *src, f32 *m) {
 
 static inline void fn_801CF080_rot(f32 *v, f32 *m) {
     f32 x = v[0], y = v[1], z = v[2];
-    v[0] = x * m[0] + y * m[1] + z * m[2];
-    v[1] = x * m[3] + y * m[4] + z * m[5];
-    v[2] = x * m[6] + y * m[7] + z * m[8];
+    f32 rx = x * m[0] + y * m[1] + z * m[2];
+    f32 ry = x * m[3] + y * m[4] + z * m[5];
+    f32 rz = x * m[6] + y * m[7] + z * m[8];
+    v[0] = rx;
+    v[1] = ry;
+    v[2] = rz;
 }
 
 #pragma dont_inline on
@@ -68,7 +74,7 @@ static inline void fn_801CF080_rot(f32 *v, f32 *m) {
 #pragma processor 750
 #pragma use_lmw_stmw off
 void queryMeshPointsNear(u8 *mesh, f32 *pos, f32 *out, s32 *count, f32 *mtx, f32 radius) {
-    int nodeOff;
+    s32 nodeOff;
     Vec801CF local;
     s32 n;
     s32 maxCount;
@@ -94,20 +100,20 @@ void queryMeshPointsNear(u8 *mesh, f32 *pos, f32 *out, s32 *count, f32 *mtx, f32
     maxCount = *count;
     zero = zeroShared;
     n = 0;
-    for (node = 0, nodeOff = 0; (unsigned)node < *(s32 *)(mesh + 4); nodeOff += 0x18, node++) {
+    for (node = 0, nodeOff = 0; node < *(s32 *)(mesh + 4); nodeOff += 0x18, node++) {
         u8 *nd = *(u8 **)mesh + nodeOff;
         register f32 sq;
         f32 rr;
-        
-        long triOff;
+        s32 t;
+        s32 triOff;
         sq = PSVECSquareDistance((f32 *)nd, (f32 *)&local);
         rr = *(f32 *)(nd + 0xC) + radius;
         if (sq > rr * rr) {
             continue;
         }
-        nodeOff = *(s32 *)(nd + 0x10);
-        triOff = nodeOff * 0x3C;
-        for (; nodeOff < *(s32 *)(nd + 0x14); nodeOff++, triOff += 0x3C) {
+        t = *(s32 *)(nd + 0x10);
+        triOff = t * 0x3C;
+        for (; t < *(s32 *)(nd + 0x14); t++, triOff += 0x3C) {
             u8 *tri = *(u8 **)(mesh + 0x10) + triOff;
             f32 dist = *(f32 *)(tri + 0x14) - PSVECDotProduct((f32 *)&local, (f32 *)(tri + 8));
             f32 ad = -dist;
@@ -126,15 +132,15 @@ void queryMeshPointsNear(u8 *mesh, f32 *pos, f32 *out, s32 *count, f32 *mtx, f32
                 continue;
             }
             edge = (f32 *)(tri + 0x18);
-            { __typeof__(*(f32 *)(tri + 8) * dist) __load_first = *(f32 *)(tri + 8) * dist; proj.x = local.x + __load_first; }
+            proj.x = local.x + *(f32 *)(tri + 8) * dist;
             proj.y = local.y + *(f32 *)(tri + 0xC) * dist;
             proj.z = local.z + *(f32 *)(tri + 0x10) * dist;
             {
                 register f32 *v0 = (f32 *)(*(u8 **)(mesh + 8) + *(s16 *)(tri + 2) * 0xC);
                 f32 *v1 = (f32 *)(*(u8 **)(mesh + 8) + *(s16 *)(tri + 4) * 0xC);
                 f32 *v2 = (f32 *)(*(u8 **)(mesh + 8) + *(s16 *)(tri + 6) * 0xC);
-                p[1][0] = v1[0]; p[1][2] = v1[2]; p[1][1] = v1[1];
-                p[0][0] = v0[0]; p[0][2] = v0[2]; p[0][1] = v0[1];
+                p[0][0] = v0[0]; p[0][1] = v0[1]; p[0][2] = v0[2];
+                p[1][0] = v1[0]; p[1][1] = v1[1]; p[1][2] = v1[2];
                 p[2][0] = v2[0]; p[2][1] = v2[1]; p[2][2] = v2[2];
             }
             nout = 0;
@@ -145,9 +151,9 @@ void queryMeshPointsNear(u8 *mesh, f32 *pos, f32 *out, s32 *count, f32 *mtx, f32
             for (k = 0; k < 3; k++) {
                 f32 e[3];
                 f32 dd;
-                e[0] = (f32)proj.x - pp[0];
-                e[2] = (f32)proj.z - pp[2];
-                e[1] = (f32)proj.y - pp[1];
+                e[0] = proj.x - pp[0];
+                e[1] = proj.y - pp[1];
+                e[2] = proj.z - pp[2];
                 dd = PSVECDotProduct(e, pe);
                 if (dd > radius) {
                     goto next;
@@ -169,22 +175,21 @@ void queryMeshPointsNear(u8 *mesh, f32 *pos, f32 *out, s32 *count, f32 *mtx, f32
             flags = *(u16 *)tri;
             cp = proj;
             if (nout == 1) {
-                unsigned o = outs[0];
-                
+                s32 o = outs[0];
+                s32 o1 = (o + 1) % 3;
                 Vec801CF a, b;
                 f32 s = -d[o];
                 f32 dAB, dA, dB;
-                cp.y = proj.y + edge[o * 3 + 1] * s;
-                a = *(Vec801CF *)p[o];
                 cp.x = proj.x + edge[o * 3] * s;
-                triOff = (o + 1) % 3;
-                b = *(Vec801CF *)p[triOff];
+                cp.y = proj.y + edge[o * 3 + 1] * s;
                 cp.z = proj.z + edge[o * 3 + 2] * s;
+                a = *(Vec801CF *)p[o];
+                b = *(Vec801CF *)p[o1];
                 dAB = PSVECSquareDistance((f32 *)&a, (f32 *)&b);
                 dA = PSVECSquareDistance((f32 *)&cp, (f32 *)&a);
                 dB = PSVECSquareDistance((f32 *)&cp, (f32 *)&b);
                 if (dA > dAB) {
-                    last = triOff - 2;
+                    last = o1 - 2;
                     nout = 2;
                 } else if (dB > dAB) {
                     nout = 2;
@@ -195,24 +200,24 @@ void queryMeshPointsNear(u8 *mesh, f32 *pos, f32 *out, s32 *count, f32 *mtx, f32
                 cp.x = proj.x;
                 cp.y = proj.y;
                 cp.z = proj.z;
-            } else if ((int)nout == 2) {
-                register u32 m = (last + 2) % 3;
+            } else if (nout == 2) {
+                s32 m = (last + 2) % 3;
                 if (!(flags & (1 << m))) {
                     goto next;
                 }
                 cp.x = p[m][0];
                 cp.y = p[m][1];
                 cp.z = p[m][2];
-            } else if ((u32)nout == 1) {
+            } else if (nout == 1) {
                 s32 o = outs[0];
-                register f32 s;
+                f32 s;
                 if (!(flags & (1 << (o + 3)))) {
                     goto next;
                 }
                 s = -d[o];
-                cp.z = proj.z + edge[o * 3 + 2] * s;
-                cp.y = proj.y + edge[o * 3 + 1] * s;
                 cp.x = proj.x + edge[o * 3] * s;
+                cp.y = proj.y + edge[o * 3 + 1] * s;
+                cp.z = proj.z + edge[o * 3 + 2] * s;
             }
             if (PSVECSquareDistance((f32 *)&cp, (f32 *)&local) < radius * radius && n < maxCount) {
                 Vec801CF res;
