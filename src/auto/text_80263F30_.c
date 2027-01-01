@@ -180,7 +180,11 @@ enum {
      * moved +767s, then +1477s between polls), so poll NOTHING; only a working release_function
      * or un-probed expiry clears it. release_function and propose_change are now also broken by
      * the target_function-stripping bug ("bad arguments: missing target_function"); get_candidate
-     * too. file_status/read_file/edit_file/search_code/docs/list_functions still work. */
+            * too. file_status/read_file/edit_file/search_code/docs/list_functions still work.
+       * Update (later session): expires_at 1798813876.23 stayed byte-identical across ~12
+       * claim_readable refusals and several get_claims calls spanning many minutes — the
+       * timestamp is evidently in the past yet the server keeps honoring the lease. Polling
+       * cannot clear it; the user must release/clear the lease or fix target_function stripping. */
 extern "C" void initCreditsPageItem(void *itemRaw) {
     /* Blank credits-page item: empty-name pointer, type 0x7B, no data, no flags. */
     struct CreditsPageItem {
