@@ -80,12 +80,11 @@ extern void *memset(void *, s32, s32);
 extern float getPathProgress(void);
 extern void constructProxPair(void *);
 #pragma scheduling invalid_target
-/* Builds the proximity table ("proxer") for carCount cars: one ProxPair record
+/** Builds the proximity table ("proxer") for carCount cars: one ProxPair record
  * per unordered pair of cars, cleared and constructed by constructProxPair, plus a
  * carCount-row table whose rows hold three planes of pair pointers, which
  * linkProxerRows links up (a car's own entries stay 0). Returns the table, or the
- * half-built one if either allocation failed. */
-/* Build the proximity table ("proxer") for carCount cars: one ProxPair record per unordered car pair (cleared by constructProxPair), plus one row per car holding three planes of pair pointers that linkProxerRows fills in (a car's own entries stay 0). Returns the table, half-built if either allocation failed, with the build time recorded. */
+ * half-built one if either allocation failed, with the build time recorded. */
 Proxer *buildProxerTable(Proxer *proxer, s32 carCount) {
     s32 pairCount;
     s32 allocCount;
