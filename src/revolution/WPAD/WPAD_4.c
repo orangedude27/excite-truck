@@ -7397,10 +7397,10 @@ void decodeInputReport3f(s32 chan, u8* report)
     pStatus->exp[2].radius = report[6] & 0x0f;
     /* Brightness ranges: 0xFF marks an unused side, and the y ranges are mirrored
      * because the sensor's origin is at the top of the field. */
-    pStatus->exp[2].range_x1 = (s16)(((s8)(report[7]) == -1) ? 0 : report[7]);
-    pStatus->exp[2].range_y1 = (s16)(((s8)(report[8]) == -1) ? 0 : report[8]);
-    pStatus->exp[2].range_x2 = (s16)(((s8)(report[9]) == -1) ? 0 : report[9]);
-    pStatus->exp[2].range_y2 = (s16)(((s8)(report[10]) == -1) ? 0 : report[10]);
+    pStatus->exp[2].range_x1 = ((s8)report[7] == -1) ? 0 : report[7];
+    pStatus->exp[2].range_y1 = ((s8)report[8] == -1) ? 0 : report[8];
+    pStatus->exp[2].range_x2 = ((s8)report[9] == -1) ? 0 : report[9];
+    pStatus->exp[2].range_y2 = ((s8)report[10] == -1) ? 0 : report[10];
     pStatus->exp[2].range_x1 = (s16)(pStatus->exp[2].range_x1 * 8);
     pStatus->exp[2].range_y1 = (s16)((s16)WPAD_MAX_DPD_Y - (s16)(pStatus->exp[2].range_y1 * 8));
     pStatus->exp[2].range_x2 = (s16)(pStatus->exp[2].range_x2 * 8);
