@@ -669,7 +669,7 @@ void drawContinuePromptBacking(f32 xPos, f32 yPos, f32 scale) {
        (art index 4) followed by a full-width body bar (art index 5). */
     extern f32 getPictureHeight(s32, s32);
     extern s32 gHudIconArtSet;
-    extern f32 gFloatFive, gFloatTen, lbl_805602FC;
+    extern f32 gFloatFive, gFloatTen, gFloatSixHundredForty;
     extern void drawPictureAt(f32, f32, f32, f32, s32, s32);
     f32 thickness;
     f32 drawX;
@@ -685,7 +685,7 @@ void drawContinuePromptBacking(f32 xPos, f32 yPos, f32 scale) {
     drawY = gFloatFive + midY;
     drawX = xPos - gFloatFive;
     ((void (*)(s32, s32, f32, f32, f32, f32))drawPictureAt)(gContinuePromptArtSet, 4, drawX, drawY, thickness, thickness);
-    ((void (*)(s32, s32, f32, f32, f32, f32))drawPictureAt)(gContinuePromptArtSet, 5, drawX + thickness, drawY, lbl_805602FC, thickness);
+    ((void (*)(s32, s32, f32, f32, f32, f32))drawPictureAt)(gContinuePromptArtSet, 5, drawX + thickness, drawY, gFloatSixHundredForty, thickness);
 }
 
 #pragma push
@@ -1011,7 +1011,7 @@ extern f32 gFloatHalf;
 extern f32 gFloatOne;
 extern f32 gFloatFive;
 extern f32 gFloatTen;
-extern f32 lbl_805602FC;
+extern f32 gFloatSixHundredForty;
 extern s32 gUiTextScaleDivisor;
 extern s32 dashFont;
   extern UnkF22C *saveDataObject;
@@ -1838,7 +1838,7 @@ void resetMessageState(void) {
 extern void computeLayoutRegionInsets(s32 *, s32 *, s32 *, s32 *);
 extern s32 sLayoutPlayerCount;
 extern s8 sSplitLayoutReady;
-extern f32 gFloatZero, gFloatFive, sCenterItemMaxWidthWide, lbl_805602FC;
+extern f32 gFloatZero, gFloatFive, sCenterItemMaxWidthWide, gFloatSixHundredForty;
 extern f32 lbl_80560320, lbl_80560324, lbl_80560328, lbl_8056032C;
 extern f32 lbl_80560330, lbl_80560334, lbl_80560338, lbl_8056033C;
 extern f32 lbl_80560340, lbl_80560344;
