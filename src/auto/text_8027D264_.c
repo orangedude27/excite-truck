@@ -858,7 +858,7 @@ extern void destroyCareerManagerThunk(void);
 extern int selectMenuItemValue(int *arg0, void *arg1, unsigned char *arg2);
 extern int areAllListEntriesValid(void *arg0);
 extern int getUnlockableValue(void *arg0);
-extern int fn_8001931C(void *arg0);
+extern int showUnlockableStatusMessage(void *arg0);
 extern int isCarUnlockPending(void);
 extern int displayCarUnlockStatusMessage(void);
 extern void fillAchievementCounterValuesThunk(int *arg0);
@@ -1064,7 +1064,7 @@ extern "C" void fn_8027E0C8(void *arg0, int arg1)
         if ((flag29 == 0) && (cnt30 != 0))
         {
           obj29->vfunc_0c(getUnlockableValue((char *) (info + 0x2C)), 1, 0);
-          info = fn_8001931C(((char *) info) + 0x2C);
+          info = showUnlockableStatusMessage(((char *) info) + 0x2C);
           obj29->vfunc_10(obj29->vfunc_14() - 1, info);
         }
         if ((a194CC == 0) && (isCarUnlockPending() != 0))
