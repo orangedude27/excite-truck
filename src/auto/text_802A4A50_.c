@@ -349,6 +349,8 @@ typedef struct SnowLayer {
 #define FADE_TO_ALPHA lbl_80564854             /* 255.0f: 0..1 fade -> 8-bit alpha */
 #define FLOAT_ZERO lbl_80564858                /* 0.0f */
 #define FLOAT_ONE lbl_8056485C                 /* 1.0f */
+#define FLOAT_HALF lbl_80564850                /* 0.5f */
+#define EFFECT_MIN_FALL_VELOCITY lbl_805648C4  /* -0.01f: at or above this a drop is falling or level */
 #define FADE_TO_BRIGHTNESS lbl_80564860        /* 2.0f: snow fade -> model brightness */
 #define SNOW_TINT_RGB 0x00E6F0FF               /* pale blue snow tint; alpha is OR'd on top */
 #define RENDER_WIDTH sScreenWidth              /* 640 */
