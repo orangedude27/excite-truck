@@ -2,11 +2,16 @@ static unsigned char s_wudRegHidDesc[0x1A0] = { 1 };
 static unsigned char s_wudRegCntName[0x438] = { 1 };
 static char s_wudRegFmt1[0x18] = " ";
 static char s_wudRegFmt2[0x10] = " ";
-unsigned char s_wudCB_bss[0x6C8];
-unsigned char s_wudAlarm_bss[0x30];
-unsigned char s_wudScArray_bss[0x468];
-unsigned char s_wudDiscResp_bss[0x108];
-unsigned char s_wudWork_bss[0x60];
+static struct {
+    unsigned char cb[0x6C8];
+    unsigned char alarm[0x30];
+    unsigned char scArray[0x468];
+} s_wudCB_bss_blk;
+#define s_wudCB_bss (s_wudCB_bss_blk.cb)
+#define s_wudAlarm_bss (s_wudCB_bss_blk.alarm)
+#define s_wudScArray_bss (s_wudCB_bss_blk.scArray)
+static unsigned char s_wudDiscResp_bss[0x108];
+static unsigned char s_wudWork_bss[0x60];
 static struct {
     unsigned int words[16];
     unsigned char pad[0x1018];
@@ -1544,10 +1549,11 @@ s32 wudHandlePairingDone(void) {
 
 void wudSyncDeviceFiber(void) {
     u8 temp;
-    typedef struct { u8 b[0x1000]; } WUDBlock;
+    typedef struct { u8 b[0x6C8]; } WUDBlock;
+    typedef struct { u8 b[0x108]; } WUDDiscResp;
+    typedef struct { u8 b[0x60]; } WUDWork;
     const u8 *strings = gWudStringTable;
-    u8 *base = wudCB;
-    WUDBlock *state = (WUDBlock *)wudCB;
+    WUDBlock *state = (WUDBlock *)s_wudCB_bss;
     u8 sp30[0x14];
     switch (state->b[0xC]) {
     case 1:
@@ -1578,16 +1584,16 @@ void wudSyncDeviceFiber(void) {
             sp30[1] = r;
         }
         gWudFoundCount = 0;
-        memset(base + 0xB60, 0, 0x108);
+        memset(s_wudDiscResp_bss, 0, 0x108);
         BTA_DmSearch(sp30, 0, (u32)btaDmSearchCallback);
         state->b[0xC] = 3;
         return;
     }
     case 4: {
         u8 result = 1;
-        u8 *dev = base + 0xB60;
+        WUDDiscResp *dev = (WUDDiscResp *)s_wudDiscResp_bss;
         if (gWudFoundCount) {
-            if (memcmp(dev + 6, strings + 0x1A0, 0x10) == 0 && (s8)gWudFoundRssi > (s8)state->b[0x68B]) {
+            if (memcmp(dev->b + 6, strings + 0x1A0, 0x10) == 0 && (s8)gWudFoundRssi > (s8)state->b[0x68B]) {
                 result = 5;
             }
         } else {
@@ -1608,8 +1614,8 @@ void wudSyncDeviceFiber(void) {
                 OSRestoreInterrupts(interrupts);
                 if (timer_state == 4) state->b[0xC] = 0xE;
             }
-            OSCreateAlarm((OSAlarm *)(base + 0x6C8));
-            OSSetAlarm((OSAlarm *)(base + 0x6C8), (s64)(interval * ((*(u32 *)0x800000F8) >> 2)), (OSAlarmHandler)wudSyncAlarmHandler);
+            OSCreateAlarm((OSAlarm *)s_wudAlarm_bss);
+            OSSetAlarm((OSAlarm *)s_wudAlarm_bss, (s64)(interval * ((*(u32 *)0x800000F8) >> 2)), (OSAlarmHandler)wudSyncAlarmHandler);
             result = 0x18;
         }
         state->b[0xC] = result;
@@ -1617,31 +1623,31 @@ void wudSyncDeviceFiber(void) {
     }
     case 5: {
         u8 result = 0x11;
-        void *info = WUDiGetDevInfo(base + 0xB60);
+        void *info = WUDiGetDevInfo(s_wudDiscResp_bss);
         if (info != 0) {
-            memcpy(base + 0xC68, info, 0x60);
+            memcpy(s_wudWork_bss, info, 0x60);
             result = 0x10;
         }
         state->b[0xC] = result;
         return;
     }
     case 0x10: {
-        u8 *info = base + 0xC68;
-        u8 v = info[0x5B];
+        WUDWork *info = (WUDWork *)s_wudWork_bss;
+        u8 v = info->b[0x5B];
         u8 result;
-        info[0x59] = 1;
+        info->b[0x59] = 1;
         switch (v) {
         case 0: case 2: case 4: case 5:
             if (state->b[0x669] == 0) {
-                wudRemoveDevice(info + 0x40);
+                wudRemoveDevice(info->b + 0x40);
                 result = 0x11;
             } else {
-                info[0x5B] = 4;
+                info->b[0x5B] = 4;
                 result = 0xF;
             }
             break;
         case 1: case 3:
-            WUDiMoveBottomSmpDevInfoPtr_8006B98C(info);
+            WUDiMoveBottomSmpDevInfoPtr_8006B98C(info->b);
             wudRemoveDevice(**(u8 ***)(state->b + 0x18) + 0x40);
             result = 0x11;
             break;
@@ -1653,30 +1659,30 @@ void wudSyncDeviceFiber(void) {
         return;
     }
     case 0x11: {
-        u8 *info = base + 0xC68;
-        u8 *dev = base + 0xB60;
-        info[0x59] = 1;
-        info[0x5B] = (state->b[0x669] != 0);
-        memcpy(info + 0x40, dev, 6);
-        memcpy(info, dev + 6, 0x40);
-        memset(info + 0x46, 0, 0x10);
+        WUDWork *info = (WUDWork *)s_wudWork_bss;
+        WUDDiscResp *dev = (WUDDiscResp *)s_wudDiscResp_bss;
+        info->b[0x59] = 1;
+        info->b[0x5B] = (state->b[0x669] != 0);
+        memcpy(info->b + 0x40, dev->b, 6);
+        memcpy(info->b, dev->b + 6, 0x40);
+        memset(info->b + 0x46, 0, 0x10);
         state->b[0xC] = 0xF;
         return;
     }
     case 0xF: {
         u8 result = 0xFF;
-        u8 *dev = base + 0xB60;
-        if (memcmp(dev + 6, strings + 0x1A0, 0x10) == 0) {
-            register u8 *info = base + 0xC68;
-            info[0x59] = 2;
-            BTA_HhOpen(info + 0x40, 0, 0x12);
+        WUDDiscResp *dev = (WUDDiscResp *)s_wudDiscResp_bss;
+        if (memcmp(dev->b + 6, strings + 0x1A0, 0x10) == 0) {
+            WUDWork *info = (WUDWork *)s_wudWork_bss;
+            info->b[0x59] = 2;
+            BTA_HhOpen(info->b + 0x40, 0, 0x12);
             result = 6;
         }
         state->b[0xC] = result;
         return;
     }
     case 0x12: {
-        u8 v = *(base + 0xC68 + 0x5B);
+        u8 v = s_wudWork_bss[0x5B];
         u8 result = v;
         switch (v) {
         case 1: result = 0x13; break;
@@ -1700,10 +1706,10 @@ void wudSyncDeviceFiber(void) {
         }
         {
             void *info = WUDiGetNewDevInfo();
-            memcpy(info, base + 0xC68, 0x60);
+            memcpy(info, s_wudWork_bss, 0x60);
             ((void (*)(void *))wudRegisterDevice)((u8 *)info + 0x40);
             ((void (*)(u8 *))WUDiMoveTopSmpDevInfoPtr)(info);
-            ((void **)(base + 0xCC8))[((u8 *)info)[0x56]] = (u8 *)info + 0x40;
+            s_wudWords_bss[((u8 *)info)[0x56]] = (u32)((u8 *)info + 0x40);
             state->b[0xC] = 0x17;
         }
         return;
@@ -1721,16 +1727,16 @@ void wudSyncDeviceFiber(void) {
             result = 0xA;
         } else {
             void *info = WUDiGetNewDevInfo();
-            memcpy(info, base + 0xC68, 0x60);
+            memcpy(info, s_wudWork_bss, 0x60);
             ((void (*)(void *))wudRegisterDevice)((u8 *)info + 0x40);
-            ((void **)(base + 0xCC8))[((u8 *)info)[0x56]] = (u8 *)info + 0x40;
+            s_wudWords_bss[((u8 *)info)[0x56]] = (u32)((u8 *)info + 0x40);
             result = 7;
         }
         state->b[0xC] = result;
         return;
     }
     case 0x15: {
-        WUDiMoveBottomSmpDevInfoPtr_8006B98C(base + 0xC68);
+        WUDiMoveBottomSmpDevInfoPtr_8006B98C(s_wudWork_bss);
         wudRemoveDevice(**(u8 ***)(state->b + 0x18) + 0x40);
         {
             BOOL interrupts;
@@ -1745,9 +1751,9 @@ void wudSyncDeviceFiber(void) {
                 result = 0xA;
             } else {
                 void *info = WUDiGetNewDevInfo();
-                memcpy(info, base + 0xC68, 0x60);
+                memcpy(info, s_wudWork_bss, 0x60);
                 ((void (*)(void *))wudRegisterDevice)((u8 *)info + 0x40);
-                ((void **)(base + 0xCC8))[((u8 *)info)[0x56]] = (u8 *)info + 0x40;
+                s_wudWords_bss[((u8 *)info)[0x56]] = (u32)((u8 *)info + 0x40);
                 result = 7;
             }
             state->b[0xC] = result;
@@ -1759,8 +1765,8 @@ void wudSyncDeviceFiber(void) {
         if (state->b[0xE] != 0) {
             result = 7;
         } else {
-            u8 *info = base + 0xC68;
-            void *di = WUDiGetDevInfo(info + 0x40);
+            WUDWork *info = (WUDWork *)s_wudWork_bss;
+            void *di = WUDiGetDevInfo(info->b + 0x40);
             debugPrint((const char *)(strings + 0x1B4));
             debugPrint((const char *)(strings + 0x1CC), ((u8 *)di)[0x40], ((u8 *)di)[0x41], ((u8 *)di)[0x42], ((u8 *)di)[0x43], ((u8 *)di)[0x44], ((u8 *)di)[0x45]);
             debugPrint((const char *)(strings + 0x1F8), ((u8 *)di)[0x46], ((u8 *)di)[0x47], ((u8 *)di)[0x48], ((u8 *)di)[0x49], ((u8 *)di)[0x4A], ((u8 *)di)[0x4B], ((u8 *)di)[0x4C], ((u8 *)di)[0x4D], ((u8 *)di)[0x4E], ((u8 *)di)[0x4F], ((u8 *)di)[0x50], ((u8 *)di)[0x51], ((u8 *)di)[0x52], ((u8 *)di)[0x53], ((u8 *)di)[0x54], ((u8 *)di)[0x55]);
@@ -1798,10 +1804,10 @@ void wudSyncDeviceFiber(void) {
         return;
     }
     case 0x17: {
-        u8 *info = base + 0xC68;
+        WUDWork *info = (WUDWork *)s_wudWork_bss;
         u8 count = state->b[0x666];
         state->b[0x666] = count + 1;
-        memset(info, 0, 0x60);
+        memset(info->b, 0, 0x60);
         {
             s32 result = 1;
             if (state->b[0x669] == 0) result = 0xE;
@@ -1811,7 +1817,7 @@ void wudSyncDeviceFiber(void) {
     }
     case 0xFF: {
         s32 result;
-        memset(base + 0xC68, 0, 0x60);
+        memset(s_wudWork_bss, 0, 0x60);
         result = 1;
         if (state->b[0x669] == 0) result = 0xE;
         state->b[0xC] = result;
