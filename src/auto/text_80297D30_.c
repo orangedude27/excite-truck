@@ -68,5 +68,7 @@ void initPiQuarterDefault55F7A0(void) {
     registerStaticDtorRecord(&sStaticDtorRecord55F798);
     s_piQuarter = sPiQuarterConst;
 }
-__declspec(section ".ctors") void (* const _ctor_fn_80297D30_0)(void) = initPiQuarterDefault55F7A0;
+/* EXPERIMENT session 7: pointer removed to test whether the original registers
+   no .ctors entry at 0x802ED508 (file_status shows "> only ours"). Revert if
+   the .text at 0x80297D30 gets dropped by the linker. */
 #pragma force_active reset
