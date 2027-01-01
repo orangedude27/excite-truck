@@ -1807,19 +1807,18 @@ void drawScreenSpaceQuads(s32 colourId, s32 quadCount, s32 layer, register f32 s
 }
 #pragma scheduling invalid_target
 /* Draw everything queued for this frame: flushQueuedQuads replays the quads buffered in
- * gQueuedQuadEntries through drawGradientQuad and empties that queue, then flushTextQueue draws
- * the text strings queued in the font object and empties its own.  Neither reads a
- * real argument: r3 only travels from the caller through the flush into the drawer,
- * which is why decompilers show one as the other's argument. */
-/* Draw everything queued this frame: replay the buffered gradient quads, then the queued text strings. */ void flushQueuedDrawing(void *frameBase) {
+   gQueuedQuadEntries through drawGradientQuad and empties that queue, then flushTextQueue draws
+   the text strings queued in the font object and empties its own.  Neither reads a
+   real argument: r3 only travels from the caller through the flush into the drawer,
+   which is why decompilers show one as the other's argument. */
+void flushQueuedDrawing(void *frameBase) {
     flushQueuedQuads(frameBase);
     flushTextQueue();
 }
 
 /* Discard everything queued for drawing this frame: empty the quad queue and
- * then reset the on-screen text draw queue. */
+   then reset the on-screen text draw queue. */
 #define s_quadCount gQueuedQuadCount
-/* Reset the message draw state: zero the buffered quad count and reset the text draw queue. */
 void resetMessageState(void) {
     gQueuedQuadCount = 0;
     resetTextDrawQueue();
