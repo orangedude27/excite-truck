@@ -1914,7 +1914,7 @@ extern "C" unsigned char sUiListStateVtable[];
 extern "C" unsigned char lbl_8055F6A0;
 extern "C" int lbl_802FA848;
 extern "C" int gUiMenuState;
-extern "C" float sFiveFloat_80564204, sFillComplete, sZeroFloat_80564200, lbl_80564208;
+extern "C" float sFiveFloat_80564204, sFillComplete, sZeroFloat_80564200, sThirtyFloat_80564208;
 extern "C" unsigned char lbl_80348738[];
 extern "C" char lbl_8055C818[8];
 extern "C" void *selectedEbiEntry;
@@ -2318,7 +2318,7 @@ extern "C" int fn_802812B4(int *arg0, void *arg1, int *arg2, void *arg3) {
         }
         if (advance != 0 && selectedIndex < limit - 1) ++selectedIndex;
     }
-    f30 = lbl_80564208;
+    f30 = sThirtyFloat_80564208;
     f31 = sZeroFloat_80564200;
     {
         int i = 0;
@@ -2455,7 +2455,7 @@ extern "C" int fn_802812B4(int *arg0, void *arg1, int *arg2, void *arg3) {
             *(int *)(base + 0xE4) = count - 1;
         }
     }
-    f30 = lbl_80564208;
+    f30 = sThirtyFloat_80564208;
     f31 = sZeroFloat_80564200;
     *(volatile unsigned char *)(sp + 0x270) = (unsigned char)(f30 != f31);
     {
