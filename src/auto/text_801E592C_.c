@@ -49,7 +49,9 @@ void fn_801E5998(const void *src, const void *dst, s32 *outCount) {
     s32 count = ((s32 *)src)[2];
     s32 i;
     for (i = 0; i < count; i++) {
-        ((struct Rec14 *)dst)[i] = *(struct Rec14 *)((u8 *)src + i * 0x38 + 0x10);
+        struct Rec14 *d = (struct Rec14 *)dst;
+        const struct SrcHdr *s = (const struct SrcHdr *)src;
+        d[i] = s->data[i];
     }
     *outCount = count;
 }
@@ -57,7 +59,6 @@ void fn_801E5998(const void *src, const void *dst, s32 *outCount) {
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
-#pragma scheduling invalid_target
 s32 fn_801E5E24(volatile long arg0, void *arg1, s32 arg2, void *arg3)
 {
   register float ONE = 1.0f;
