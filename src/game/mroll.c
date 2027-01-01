@@ -274,8 +274,8 @@ struct MRollMenuEntry {
     s32 id;
     MRollMenuEntry() {}
     MRollMenuEntry(s32 l, s32 t, void *v, s32 f = 0, s32 i = 0) {
-        label = l;
         type = t;
+        label = l;
         value = v;
         flags = f;
         id = i;
