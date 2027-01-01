@@ -31,9 +31,9 @@ extern unsigned int lbl_8055E0F4;
    function-scoped tool strips required target_function (get_candidate,
    try_local_repairs re-verified live), so release_function cannot release this
    lease and no compile is possible; claim/claim_readable are refused by the
-   lease. Lease expires 1798824731; claim_readable refusals do NOT renew it
-   (expires_at unchanged across refusals), and claim_function returns this same
-   claim without error. After the harness fix: compile_and_diff from the 406
+   lease.    lease (expires_at moved 1798824731 -> 1798825144 after a claim_function call), so
+   do NOT call claim_function/claim_readable while holding it — polling may renew the
+   lease; only time releases it. After the harness fix: compile_and_diff from the 406
    baseline (77fb4735b25b) and settle the .ctors word. */
 /* .ctors initializer for this translation unit: registers its static-destructor
    record (lbl_8055E0E8) on the global dtor chain, then seeds the module's two
