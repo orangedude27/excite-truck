@@ -142,8 +142,8 @@ static inline int sample_tile(int x, int y, float *out_h, int *out_type, void *a
     return 0;
 }
 
-/* Console path-command callback: run fn_801DB13C on the structure starting 4 bytes before the entry pointer. */
-void pathCommandCallback(void *entryPtr, const char *text) { fn_801DB13C((char *)entryPtr - 4, text); }
+/* Console path-command callback: run runPathConsoleCommand on the structure starting 4 bytes before the entry pointer. */
+void pathCommandCallback(void *entryPtr, const char *text) { runPathConsoleCommand((char *)entryPtr - 4, text); }
 
 #pragma auto_inline off
 #pragma dont_inline on
@@ -371,12 +371,12 @@ void byteswapGroundResource(void *base)
     node = (*((unsigned char **) (arg0 + 0x18))) + (i * 0x894);
     swap32(node);
     swap32(node + 4);
-    for (j = 0; j < 32; j++)
+    for (k = 0; k < 32; k++)
     {
       q = node + 8;
-      for (k = 0; k < 32; k++)
+      for (j = 0; j < 32; j++)
       {
-        swap16(q + (j * 2));
+        swap16(q + (k * 2));
         q += 0x40;
       }
     }
@@ -384,12 +384,10 @@ void byteswapGroundResource(void *base)
     swap32(node + 0x808);
     swap32(node + 0x80C);
     p = node + 0x810;
-    for (k = 0; k < 8; k++)
+    for (k = 0; k < 32; k++)
     {
-      swap32(p); p += 4;
-      swap32(p); p += 4;
-      swap32(p); p += 4;
-      swap32(p); p += 4;
+      swap32(p);
+      p += 4;
     }
 
     swap32(node + 0x890);
@@ -516,8 +514,8 @@ int buildProceduralGround(void)
     float scale;
     float halfScale;
     float invScale;
-    int row;
     int col;
+    int row;
 
     gFlatHeightmap[1] = 256;
     gFlatHeightmap[0] = 256;
@@ -527,19 +525,23 @@ int buildProceduralGround(void)
     halfScale = scale * lbl_80562B64;
     object[0] = halfScale;
     object[1] = halfScale;
-    invScale = (float)gFlatHeightmap[0] / scale;
+    invScale = (float)*(volatile int *)gFlatHeightmap / scale;
     object[3] = invScale;
     object[2] = invScale;
     gFlatHeightmap[2] = (int)operatorNewArray(gFlatHeightmap[0] * gFlatHeightmap[1] * 4, lbl_80339458);
 
-    for (row = 0; row < gFlatHeightmap[0]; row++) {
-        int dz = row - 128;
-        for (col = 0; col < gFlatHeightmap[1]; col++) {
-            int dx = col - 128;
+    for (col = 0; col < gFlatHeightmap[0]; col++) {
+        int dz = col - 128;
+        for (row = 0; row < gFlatHeightmap[1]; row++) {
+            int dx = row - 128;
+            float amp;
             double val = lbl_80562B84;
             float factor = 1.0f;
             float dx2 = (float)dx * (float)dx;
-            float radius = (float)dz * (float)dz + dx2;
+            float dz2 = (float)dz * (float)dz;
+            float radius = dz2 + dx2;
+            int width;
+            int octave;
             if (radius > 1314.0625f && radius < 2025.0f) {
                 radius = (float)mslSqrt(radius);
                 if (radius > 40.625f) {
@@ -553,19 +555,16 @@ int buildProceduralGround(void)
                 radius *= (0.8f - 1.0f);
                 factor = 1.0f + radius;
             }
-            {
-                int width = gFlatHeightmap[0];
-                float amp = 15.0f;
-                float power = 0.6f * factor;
-                int octave = width / 2;
-                while (octave > 16) {
-                    val = (float)val + amp * (1.0f + (float)sin(6.2831855f * ((float)(row * 2) / (float)octave)));
-                    val = (float)val + amp * (1.0f + (float)cos(6.2831855f * ((float)(col * 2) / (float)octave)));
-                    amp *= power;
-                    octave /= 2;
-                }
-                ((float *)gFlatHeightmap[2])[width * col + row] = (float)val;
+            width = gFlatHeightmap[0];
+            amp = 15.0f;
+            octave = width / 2;
+            while (octave > 16) {
+                val = (float)val + amp * (1.0f + (float)sin(6.2831855f * ((float)(col * 2) / (float)octave)));
+                val = (float)val + amp * (1.0f + (float)cos(6.2831855f * ((float)(row * 2) / (float)octave)));
+                amp *= 0.6f * factor;
+                octave /= 2;
             }
+            ((float *)gFlatHeightmap[2])[width * row + col] = (float)val;
         }
     }
 

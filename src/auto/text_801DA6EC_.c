@@ -443,7 +443,7 @@ extern int sscanf(const char *, const char *, ...);
 extern void DBPrintf_8013B490(const char *, ...);
 extern char lbl_8055ADB8;
 #pragma opt_lifetimes off
-int fn_801DB13C(void *arg0, const char *arg1) {
+int runPathConsoleCommand(void *arg0, const char *arg1) {
     char key[64];
     char text[64];
     char *messageBase;
