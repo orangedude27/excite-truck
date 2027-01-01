@@ -1378,7 +1378,7 @@ extern float lbl_805624AC, lbl_805624F0, lbl_805624F4, lbl_805624F8;
    point index at +0x254 and contributes an anchor (its +0x3C matrix) so the rope follows it,
    then the whole network is handed to the rope solver (fn_801C1CBC). The `&anchorWorld ==
    obj + 0x244` tests are the original aliasing checks and are required for the byte match. */
-void fn_801AC544(void *post) {
+void rebuildFenceRopeFromPosts(void *post) {
     struct Point {
         float x;
         float y;
