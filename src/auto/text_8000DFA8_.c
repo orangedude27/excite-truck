@@ -654,10 +654,10 @@ extern "C" void shutdownUiModule(void) {
 #pragma cplusplus reset
 #pragma scheduling on
 extern void drawRaceCountdown(void);
-/* Tail-call thunk forwarding to the countdown/start-timer renderer (drawRaceCountdown), invoked by race setup once the remaining time drops below its display threshold. */ void drawCountdownTimer(void) {
-    /* Tail-call thunk forwarding to the countdown/start-timer renderer
-     * (drawRaceCountdown), invoked by race setup once the remaining time drops
-     * below its display threshold. */
+/* Tail-call thunk forwarding to the countdown/start-timer renderer
+   (drawRaceCountdown), invoked by race setup once the remaining time drops
+   below its display threshold. */
+void drawCountdownTimer(void) {
     drawRaceCountdown();
 }
 
