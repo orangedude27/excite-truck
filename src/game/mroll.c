@@ -191,25 +191,25 @@ struct MRollPlayerData {
     MRollMenuItem menuItem;
     s32 value;
     MRollPlayerData() {}
-    MRollPlayerData(char *slot, s32 arg0) {
+    MRollPlayerData(char *slot, s32 playMode) {
         MRollCarIcon_init(&carIcon, (s32)(slot + 0xC), &value, (s32)this);
         MRollContainer_init(&container);
         MRollRecordOption_constructor(&recordOpt, (s32)(slot + 4), slot + 8, &carIcon, &container, this);
         MRollMenuItem_constructor(&menuItem, (int *)slot, this);
         MRollMenuItem_addEntry(&menuItem, (s32)&recordOpt);
         MRollMenuItem_addEntry(&menuItem, (s32)&carIcon);
-        MRollContainer_setPlayMode(&container, arg0);
+        MRollContainer_setPlayMode(&container, playMode);
     }
-    void init(char *slot, s32 arg0) {
+    void init(char *slot, s32 playMode) {
         MRollCarIcon_init(&carIcon, (s32)(slot + 0xC), &value, (s32)this);
         MRollContainer_init(&container);
         MRollRecordOption_constructor(&recordOpt, (s32)(slot + 4), slot + 8, &carIcon, &container, this);
         MRollMenuItem_constructor(&menuItem, (int *)slot, this);
         MRollMenuItem_addEntry(&menuItem, (s32)&recordOpt);
         MRollMenuItem_addEntry(&menuItem, (s32)&carIcon);
-        MRollContainer_setPlayMode(&container, arg0);
+        MRollContainer_setPlayMode(&container, playMode);
     }
-    inline void setup(char *slot, s32 arg0) {
+    inline void setup(char *slot, s32 playMode) {
         CarUIModel_construct(&base, 0);
         MRollCarIcon_init(&carIcon, (s32)(slot + 0xC), &value, (s32)this);
         MRollContainer_init(&container);
@@ -217,7 +217,7 @@ struct MRollPlayerData {
         MRollMenuItem_constructor(&menuItem, (int *)slot, this);
         MRollMenuItem_addEntry(&menuItem, (s32)&recordOpt);
         MRollMenuItem_addEntry(&menuItem, (s32)&carIcon);
-        MRollContainer_setPlayMode(&container, arg0);
+        MRollContainer_setPlayMode(&container, playMode);
     }
 };
 struct MRollTwoPlayers {
@@ -1288,76 +1288,68 @@ extern void drawStyledText(int, void *, int, int, float, float, float, float, fl
 extern "C" void renderMrollStrip(void *arg0) {
     char *self = (char *)arg0;
     float sx, sy;
-    if (*(int *)(self + 0x28) != 0 && ((Fn241820Obj *)self)->vt->isActive(self) != 0) {
-        float k255, k03, k07, zero, one, half, w, h, cw, base;
+    if (*(int *)(self + 0x28) != 0 && ((MRollSelector *)self)->v1() != 0) {
+        float w, h, cw, base;
         float t, c, f4c;
         int i;
         screenToCentered(&sx, &sy, *(int *)(self + 0x14), *(int *)(self + 0x18));
         w = (float)*(int *)(self + 0x1c);
         h = (float)*(int *)(self + 0x20);
-        cw = w / lbl_80563780;
-        t = (float)((int)(lbl_80563768 * getActiveTimeSeconds()) - *(int *)(self + 0x48)) / lbl_8056376C;
-        t = (lbl_80563764 < t) ? lbl_80563764 : t;
-        t = (t > gZeroF32) ? t : gZeroF32;
-        c = (t < lbl_80563770) ? lbl_80563770 : ((t > lbl_80563764) ? lbl_80563764 : ((t > gZeroF32) ? (t * ((lbl_80563774 * t) * t) + (lbl_80563778 * t) * t) : (t * ((lbl_80563774 * t) * t) - (lbl_80563778 * t) * t)));
+        cw = w / 3.5f;
+        t = (float)((int)(1000.0f * getActiveTimeSeconds()) - *(int *)(self + 0x48)) / 250.0f;
+        t = (1.0f < t) ? 1.0f : t;
+        t = (t > 0.0f) ? t : 0.0f;
+        c = (t < -1.0f) ? -1.0f : ((t > 1.0f) ? 1.0f : ((t > 0.0f) ? (t * ((-2.0f * t) * t) + (3.0f * t) * t) : (t * ((-2.0f * t) * t) - (3.0f * t) * t)));
         f4c = *(float *)(self + 0x4c);
-        half = lbl_80563784;
-        zero = gZeroF32;
-        one = lbl_80563764;
-        k07 = lbl_8056378C;
-        k03 = lbl_80563788;
-        k255 = lbl_80563790;
-        base = ((sx + w * half) - cw * half) - cw * (f4c + c * (*(float *)(self + 0x50) - f4c));
+        base = ((sx + w / 2.0f) - cw / 2.0f) - cw * (f4c + c * (*(float *)(self + 0x50) - f4c));
         for (i = 0; i < *(int *)(*(char **)(self + 0x28) + 0x98); i++) {
             float x = base + (float)i * cw;
             if (x + cw > sx && x < sx + w) {
                 unsigned col, white;
                 int a;
                 float v;
-                v = (x + cw * half) - sx;
-                if (v > w * half) v = w - v;
-                v = (v - zero) / (w * half - zero);
-                if (one < v) v = one;
-                v = (v > zero) ? v : zero;
-                a = (int)(k255 * (k03 + v * k07));
+                v = (x + cw / 2.0f) - sx;
+                if (v > w / 2.0f) v = w - v;
+                v = (v - 0.0f) / (w / 2.0f - 0.0f);
+                if (1.0f < v) v = 1.0f;
+                v = (v > 0.0f) ? v : 0.0f;
+                a = (int)(255.0f * (0.3f + v * 0.7f));
                 col = *(unsigned *)(*(char **)(self + 0x28) + i * 4 + 0x64);
                 white = (a << 24) | 0xFFFFFF;
                 col = (col & 0xFFFFFF) | (a << 24);
                 if (x > sx && x + cw < sx + w) {
-                    drawPictureScaled(*(int *)(self + 0x44), 3, col, x, sy, gZeroF32, cw, h);
-                    drawPictureScaled(*(int *)(self + 0x44), 6, white, x, sy, gZeroF32, cw, h);
+                    drawPictureScaled(*(int *)(self + 0x44), 3, col, x, sy, 0.0f, cw, h);
+                    drawPictureScaled(*(int *)(self + 0x44), 6, white, x, sy, 0.0f, cw, h);
                 } else if (x > sx) {
                     float p = cw - ((x + cw) - (sx + w));
                     float q = p / cw;
-                    gxDrawPictureQuad(*(int *)(self + 0x44), 3, col, x, sy, p, h, gZeroF32, gZeroF32, q, lbl_80563764);
-                    gxDrawPictureQuad(*(int *)(self + 0x44), 6, white, x, sy, p, h, gZeroF32, gZeroF32, q, lbl_80563764);
+                    gxDrawPictureQuad(*(int *)(self + 0x44), 3, col, x, sy, p, h, 0.0f, 0.0f, q, 1.0f);
+                    gxDrawPictureQuad(*(int *)(self + 0x44), 6, white, x, sy, p, h, 0.0f, 0.0f, q, 1.0f);
                 } else {
                     float p = cw - (sx - x);
                     float q = (cw - p) / cw;
-                    gxDrawPictureQuad(*(int *)(self + 0x44), 3, col, sx, sy, p, h, q, gZeroF32, lbl_80563764, lbl_80563764);
-                    gxDrawPictureQuad(*(int *)(self + 0x44), 6, white, sx, sy, p, h, q, gZeroF32, lbl_80563764, lbl_80563764);
+                    gxDrawPictureQuad(*(int *)(self + 0x44), 3, col, sx, sy, p, h, q, 0.0f, 1.0f, 1.0f);
+                    gxDrawPictureQuad(*(int *)(self + 0x44), 6, white, sx, sy, p, h, q, 0.0f, 1.0f, 1.0f);
                 }
             }
         }
-        if (((Fn241820Obj *)self)->vt->isActive(self) != 0) {
+        if (((MRollSelector *)self)->v1() != 0) {
             if (*(int *)(self + 0x2c) > 0) {
                 s32 o = getMenuArrowArtSet(0);
-                float k = (h - getPictureHeight(o, 1)) * lbl_80563784;
-                float m = lbl_80563794 + *(float *)(self + 0x54);
-                drawPicture(o, 1, (sx - getPictureWidth(o, 1)) - m, sy - k, gZeroF32);
+                float py = sy - (h - getPictureHeight(o, 1)) / 2.0f;
+                float m = 4.0f + *(float *)(self + 0x54);
+                drawPicture(o, 1, (sx - getPictureWidth(o, 1)) - m, py, 0.0f);
             }
-            if (*(int *)(self + 0x2c) < *(int *)(*(char **)self + 0x28) + 0x98 == 0) {}
             if (*(int *)(self + 0x2c) < *(int *)(*(char **)(self + 0x28) + 0x98) - 1) {
                 s32 o = getMenuArrowArtSet(1);
-                float k = (h - getPictureHeight(o, 1)) * lbl_80563784;
-                drawPicture(o, 1, (lbl_80563794 + *(float *)(self + 0x58)) + (sx + w), sy - k, gZeroF32);
+                float py = sy - (h - getPictureHeight(o, 1)) / 2.0f;
+                drawPicture(o, 1, (4.0f + *(float *)(self + 0x58)) + (sx + w), py, 0.0f);
             }
             {
-                float a = *(float *)(self + 0x54) - lbl_80563764;
-                float b;
-                *(float *)(self + 0x54) = (gZeroF32 > a) ? gZeroF32 : a;
-                b = *(float *)(self + 0x58) - lbl_80563764;
-                *(float *)(self + 0x58) = (gZeroF32 > b) ? gZeroF32 : b;
+                float a = *(float *)(self + 0x54) - 1.0f;
+                *(float *)(self + 0x54) = (0.0f > a) ? 0.0f : a;
+                float b = *(float *)(self + 0x58) - 1.0f;
+                *(float *)(self + 0x58) = (0.0f > b) ? 0.0f : b;
             }
         }
     } else {
@@ -1365,7 +1357,7 @@ extern "C" void renderMrollStrip(void *arg0) {
         float y = (float)*(int *)(self + 0x18);
         float w = (float)*(int *)(self + 0x1c);
         float h = (float)*(int *)(self + 0x20);
-        drawStyledText(0xCC, self + 0x5C, 0, 0, x + lbl_80563784 * w, y + lbl_80563784 * h, gZeroF32, w, h, lbl_80563764, x, y);
+        drawStyledText(0xCC, self + 0x5C, 0, 0, x + 0.5f * w, y + 0.5f * h, 0.0f, w, h, 1.0f, x, y);
     }
 }
 #pragma pop
