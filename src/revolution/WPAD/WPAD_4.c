@@ -6668,15 +6668,27 @@ void decodeCoreAccDpdReport(s32 chan, u8* data)
 }
 
 /*
- * No-op stub - the compiled body is a single `blr`.  The SDK leaves it here
- * among the HID report parsers (decodeInputReport35 below decodes the frequency
- * sensor / classic-controller extension data into the channel's control
- * block); nothing is ever done in this one.
+ * Handler for HID input report 0x34 (buttons plus a 19-byte extension payload).
+ * The compiled body is a single `blr`: this build decodes nothing for that
+ * report.  decodeInputReport35 below is the one that decodes extension data.
  */
-/* No-op stub (single blr) among the HID report parsers; decodeInputReport35 below decodes extension data, this one does nothing. */ void noopHidReportParserHook(void) {
+void noopHidReportParserHook(void) {
     //
 }
 
+/**
+ * Handler for HID input report 0x35: buttons, the standard accelerometer and a
+ * 16-byte extension payload, i.e. the format that reports a Classic Controller
+ * or a Freestyle/Nunchuk together with the remote's own buttons and motion.
+ *
+ * It decodes into the receive buffer the application is not reading, narrows the
+ * buttons to the core set, subtracts the remote's zero-g point from the three
+ * accelerometer readings, and copies the extension bytes out through
+ * WPADiDecode.  When extension reporting is on it then unpacks the extension
+ * status (sticks, its own accelerometer and buttons, with the calibration
+ * centres captured from the first report) and finally flips rxBufSel with
+ * interrupts off to publish the sample.
+ */
 void decodeInputReport35(s32 chan, u8 *data)
 {
   typedef struct 
