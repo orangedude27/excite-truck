@@ -1914,7 +1914,7 @@ extern "C" unsigned char sUiListStateVtable[];
 extern "C" unsigned char lbl_8055F6A0;
 extern "C" int lbl_802FA848;
 extern "C" int gUiMenuState;
-extern "C" float lbl_80564204, sFillComplete, sZeroFloat_80564200, lbl_80564208;
+extern "C" float sFiveFloat_80564204, sFillComplete, sZeroFloat_80564200, lbl_80564208;
 extern "C" unsigned char lbl_80348738[];
 extern "C" char lbl_8055C818[8];
 extern "C" void *selectedEbiEntry;
@@ -2013,7 +2013,7 @@ extern "C" int fn_802812B4(int *arg0, void *arg1, int *arg2, void *arg3) {
         void **pool = *(void ***)(base + 0xE0);
         rec->unk14 = 0;
         rec->unk40 = 1;
-        rec->unk38 = lbl_80564204;
+        rec->unk38 = sFiveFloat_80564204;
         rec->unk3C = sFillComplete;
         rec->unk18 = 0;
         *(volatile unsigned char *)((unsigned char *)o + 0x50) = 0;
@@ -2072,7 +2072,7 @@ extern "C" int fn_802812B4(int *arg0, void *arg1, int *arg2, void *arg3) {
         void **pool = *(void ***)(base + 0xE0);
         rec->unk14 = 0;
         rec->unk40 = 1;
-        rec->unk38 = lbl_80564204;
+        rec->unk38 = sFiveFloat_80564204;
         rec->unk3C = sFillComplete;
         rec->unk18 = 0;
         *(volatile unsigned char *)((unsigned char *)o + 0x50) = 0;
@@ -2131,7 +2131,7 @@ extern "C" int fn_802812B4(int *arg0, void *arg1, int *arg2, void *arg3) {
         void **pool = *(void ***)(base + 0xE0);
         rec->unk14 = 0;
         rec->unk40 = 1;
-        rec->unk38 = lbl_80564204;
+        rec->unk38 = sFiveFloat_80564204;
         rec->unk3C = sFillComplete;
         rec->unk18 = 0;
         *(volatile unsigned char *)((unsigned char *)o + 0x50) = 0;
@@ -2190,7 +2190,7 @@ extern "C" int fn_802812B4(int *arg0, void *arg1, int *arg2, void *arg3) {
         void **pool = *(void ***)(base + 0xE0);
         rec->unk14 = 0;
         rec->unk40 = 1;
-        rec->unk38 = lbl_80564204;
+        rec->unk38 = sFiveFloat_80564204;
         rec->unk3C = sFillComplete;
         rec->unk18 = 0;
         *(volatile unsigned char *)((unsigned char *)o + 0x50) = 0;
@@ -2249,7 +2249,7 @@ extern "C" int fn_802812B4(int *arg0, void *arg1, int *arg2, void *arg3) {
         void **pool = *(void ***)(base + 0xE0);
         rec->unk14 = 0;
         rec->unk40 = 1;
-        rec->unk38 = lbl_80564204;
+        rec->unk38 = sFiveFloat_80564204;
         rec->unk3C = sFillComplete;
         rec->unk18 = 0;
         *(volatile unsigned char *)((unsigned char *)o + 0x50) = 0;
@@ -4178,7 +4178,7 @@ extern "C" void updateEbiEntryPanel(void *arg0) {
                 idx = *(int *)(self + 0x17C);
                 if (idx >= 0) {
                     Obj *obj;
-                    if (idx >= 0 && idx < fn_80286A34_size((struct Fn80283E28List *)(base + 0xE0)) && ((List *)(base + 0xE0))->items[idx]->sub != 0)
+                    if (idx >= 0 && idx < ((List *)(base + 0xE0))->size() && ((List *)(base + 0xE0))->items[idx]->sub != 0)
                         selectedEbiEntry = (void *)((List *)(base + 0xE0))->items[idx];
                     else
                         selectedEbiEntry = 0;
@@ -4420,15 +4420,15 @@ extern "C" void *fetchCachedByKey(void *arg0, int arg1) {
     class Obj {
     public:
         virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
-        virtual void *get();
+        virtual void *get(int);
     };
     void *cached = *(void **)((char *)arg0 + 8);
-    if (cached != 0) {
-        if (arg1 == *(int *)((char *)arg0 + 12)) {
-            return cached;
-        }
-    }
-    return (*(Obj **)((char *)arg0 + 4))->get();
+    if (cached == 0) goto miss;
+    if (arg1 != *(int *)((char *)arg0 + 12)) goto miss;
+    return cached;
+miss:
+    Obj *obj = *(Obj **)((char *)arg0 + 4);
+    return obj->get(arg1);
 }
 #pragma cplusplus off
 /* Empty no-op stub in the title (ebi::title) code; has no effect. */ void noopTitleStub80287360(void) {
