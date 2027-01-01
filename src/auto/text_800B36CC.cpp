@@ -327,7 +327,7 @@ extern "C" s32 getStrPosCode(void *);
 extern "C" s32 strCmpBytes(u8 *, u8 *);
 extern "C" s32 getStrPosForm(void *, u32);
 extern "C" s16 parseNumericPathToken(void *, u32, u32);
-extern "C" u8 sDotName, sDotDotName, sReservedChar01, lbl_80559231;
+extern "C" u8 sDotName, sDotDotName, sReservedChar01, sReservedChar02;
 extern "C" u16 VFiPFPATH_readNextChar(void *, s32);
 extern "C" u32 VFiPFPATH_DoMatchFileNameWithPattern(u16, s32 *, u16, s32 *, s32);
 extern "C" s32 initPathStringRange(void *, s32, u32);
@@ -10011,7 +10011,7 @@ extern "C" void vfPathSplitDriveAndNameAllowWildcards(s32 path, s32 outDrive, s3
     getDefaultVolume();
 }
 
-extern "C" u8 sReservedChar01, lbl_80559231;
+extern "C" u8 sReservedChar01, sReservedChar02;
 extern "C" u8 sDotName, sDotDotName;
 extern "C" u16 fn_800B25CC(s32 *, s32);
 extern "C" s32 fn_800B4D5C(s32 *, u32, u32);
@@ -10059,14 +10059,14 @@ if (getStrPosCode(var_r29) == 1U) {
 if ((arg2 == 0) && ((M2C_FIELD(vfManagerBlock, u32 *, 0x60) & 2) == 2)) {
 spC[0] = sReservedChar01;
 var_r29 = 0;
-spC[1] = lbl_80559231;
+spC[1] = sReservedChar02;
 if (VFiPFSTR_StrNCmp((s32)frame.sp10, spC, 1, 0, 2) == 0) {
 var_r29 = (s32 *)1;
 }
 if (var_r29 == (s32 *)1) {
 sp8[0] = sReservedChar01;
 var_r31 = 0;
-sp8[1] = lbl_80559231;
+sp8[1] = sReservedChar02;
 if (VFiPFSTR_StrNCmp((s32)frame.sp10, sp8, 1, 0, 2) == 0) {
 var_r31 = 1;
 }
@@ -10720,14 +10720,14 @@ extern "C" void getNamesFromPathToken(char *shortName, u16 *longName, void *toke
 }
 #pragma opt_lifetimes reset
 extern "C" u8 sReservedChar01;
-extern "C" u8 lbl_80559231;
+extern "C" u8 sReservedChar02;
 extern "C" s32 isReservedName(s32 name) {
     /* Return 1 if the Unicode 'name' equals the reserved two-character sequence in sReservedChar01/31 (0x01, 0x02). */
     u8 pattern[2];
     s32 disallowed = 0;
 
     pattern[0] = sReservedChar01;
-    pattern[1] = lbl_80559231;
+    pattern[1] = sReservedChar02;
     if (VFiPFSTR_StrNCmp(name, pattern, 1, 0, 2) == 0) {
         disallowed = 1;
     }
