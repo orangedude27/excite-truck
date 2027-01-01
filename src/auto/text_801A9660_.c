@@ -22,7 +22,6 @@ struct Obj_801ADA9C { struct FnTable_801ADA9C *vtable; };
 extern void noopStub(void) __attribute__((noreturn));
 extern void activateObstacle(void *);
 extern void clearObstacleActiveFlag(void *);
-extern void activateObstacleWithEvent(void *, int **);
 extern char lbl_80335940[];
 extern float lbl_805624D0;
 
