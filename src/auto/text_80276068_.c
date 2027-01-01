@@ -21,6 +21,7 @@ extern void *memcpy(void *, const void *, unsigned int);
 #pragma scheduling invalid_target
 /* Returns 1 when the camera mode is one of the chase/replay modes copyCameraSourceState
  * keeps as-is (4, 5, 6, 9 and 23); 0 for a mode that needs the default fallback. */
+#pragma dont_inline on
 /* Return 1 when cameraMode is one of the camera modes {4, 5, 6, 9, 23} whose camera state is kept from the source record, else 0. */ int isCameraModeWithSourceState(int cameraMode) {
     unsigned int bitIndex = cameraMode - 4;
     int isSourceMode = 0;
@@ -32,6 +33,7 @@ extern void *memcpy(void *, const void *, unsigned int);
 done:
     return isSourceMode;
 }
+#pragma dont_inline reset
 #pragma scheduling on
 extern float s_floatEpsilon[], lbl_80564048, lbl_8056404C, lbl_80564050;
 extern double mslSqrt(float);
@@ -581,257 +583,185 @@ void setCurrentCameraByName(char *name, int blend) {
     }
 }
 
-#pragma opt_propagation off
-void copyCameraSourceState(int arg0)
-{
-  struct TruckState *dst;
-  struct TruckState *src;
-  char *base;
-  Vec v[4];
-  Vec v_right;
-  Vec v_up;
-  Vec v_fwd;
-  Vec v_pos;
-  Vec input;
-  Vec axis;
-  float rot[3][3];
-  float trans[3][3];
-  void *target;
-  float mag;
-  volatile int *first;
-  int temp;
-  char *temp2;
-  src = (struct TruckState *) getCameraByIndex(arg0);
-  base = (char *) (&cameraBlendRecords);
-  temp = arg0 * 0x228;
-  temp2 = base + temp;
-  dst = (struct TruckState *) (temp2 + 0xF08);
-  first = (volatile int *) (base + 0xF08);
-  first[arg0 * ((long) 0x8A)] = src->unk_00;
-  dst->unk_04 = src->unk_04;
-  dst->unk_08 = src->unk_08;
-  dst->unk_0C = src->unk_0C;
-  dst->unk_10 = src->unk_10;
-  dst->unk_14 = src->unk_14;
-  dst->unk_18 = src->unk_18;
-  dst->unk_1C = src->unk_1C;
-  dst->unk_20 = src->unk_20;
-  dst->unk_24 = src->unk_24;
-  dst->unk_28[0] = src->unk_28[0];
-  dst->unk_28[1] = src->unk_28[1];
-  dst->unk_28[3] = src->unk_28[3];
-  dst->unk_28[2] = src->unk_28[2];
-  dst->unk_28[5] = src->unk_28[5];
-  dst->unk_28[4] = src->unk_28[4];
-  dst->unk_28[6] = src->unk_28[6];
-  dst->unk_28[8] = src->unk_28[8];
-  dst->unk_28[7] = src->unk_28[7];
-  dst->unk_28[10] = src->unk_28[10];
-  dst->unk_28[11] = src->unk_28[11];
-  dst->unk_28[9] = src->unk_28[9];
-  dst->unk_58[1] = src->unk_58[1];
-  dst->unk_58[0] = src->unk_58[0];
-  dst->unk_58[3] = src->unk_58[3];
-  dst->unk_58[4] = src->unk_58[4];
-  dst->unk_58[5] = src->unk_58[5];
-  dst->unk_58[2] = src->unk_58[2];
-  dst->unk_58[6] = src->unk_58[6];
-  dst->unk_58[7] = src->unk_58[7];
-  dst->unk_58[8] = src->unk_58[8];
-  dst->unk_58[9] = src->unk_58[9];
-  dst->unk_58[10] = src->unk_58[10];
-  dst->unk_58[11] = src->unk_58[11];
-  dst->unk_58[12] = src->unk_58[12];
-  dst->unk_58[13] = src->unk_58[13];
-  dst->unk_58[14] = src->unk_58[14];
-  dst->unk_58[15] = src->unk_58[15];
-  dst->unk_58[16] = src->unk_58[16];
-  dst->unk_58[17] = src->unk_58[17];
-  dst->unk_58[18] = src->unk_58[18];
-  dst->unk_58[19] = src->unk_58[19];
-  dst->unk_58[20] = src->unk_58[20];
-  dst->unk_58[21] = src->unk_58[21];
-  dst->unk_58[22] = src->unk_58[22];
-  dst->unk_58[23] = src->unk_58[23];
-  dst->unk_B8 = src->unk_B8;
-  dst->unk_BC = src->unk_BC;
-  dst->unk_C0[0] = src->unk_C0[0];
-  dst->unk_C0[1] = src->unk_C0[1];
-  dst->unk_C0[2] = src->unk_C0[2];
-  dst->unk_C0[3] = src->unk_C0[3];
-  dst->unk_C0[4] = src->unk_C0[4];
-  dst->unk_C0[5] = src->unk_C0[5];
-  dst->unk_C0[6] = src->unk_C0[6];
-  dst->unk_C0[7] = src->unk_C0[7];
-  dst->unk_C0[8] = src->unk_C0[8];
-  dst->unk_C0[9] = src->unk_C0[9];
-  dst->unk_C0[10] = src->unk_C0[10];
-  dst->unk_C0[11] = src->unk_C0[11];
-  dst->unk_C0[12] = src->unk_C0[12];
-  dst->unk_C0[13] = src->unk_C0[13];
-  dst->unk_C0[14] = src->unk_C0[14];
-  dst->unk_C0[15] = src->unk_C0[15];
-  dst->unk_C0[16] = src->unk_C0[16];
-  dst->unk_C0[17] = src->unk_C0[17];
-  dst->unk_C0[18] = src->unk_C0[18];
-  dst->unk_C0[19] = src->unk_C0[19];
-  dst->unk_C0[20] = src->unk_C0[20];
-  dst->unk_C0[21] = src->unk_C0[21];
-  dst->unk_C0[22] = src->unk_C0[22];
-  dst->unk_C0[23] = src->unk_C0[23];
-  dst->unk_C0[24] = src->unk_C0[24];
-  dst->unk_C0[25] = src->unk_C0[25];
-  dst->unk_C0[26] = src->unk_C0[26];
-  dst->unk_12C[0] = src->unk_12C[0];
-  dst->unk_12C[1] = src->unk_12C[1];
-  dst->unk_12C[2] = src->unk_12C[2];
-  dst->unk_138 = src->unk_138;
-  dst->unk_139 = src->unk_139;
-  dst->unk_13C = src->unk_13C;
-  dst->unk_140 = src->unk_140;
-  dst->unk_144 = src->unk_144;
-  dst->unk_148 = src->unk_148;
-  dst->unk_14C = src->unk_14C;
-  dst->unk_150 = src->unk_150;
-  dst->unk_154 = src->unk_154;
-  dst->unk_158 = src->unk_158;
-  dst->unk_15C = src->unk_15C;
-  dst->unk_160[0] = src->unk_160[0];
-  dst->unk_160[1] = src->unk_160[1];
-  dst->unk_160[2] = src->unk_160[2];
-  dst->unk_160[3] = src->unk_160[3];
-  dst->unk_160[4] = src->unk_160[4];
-  dst->unk_160[5] = src->unk_160[5];
-  dst->unk_160[6] = src->unk_160[6];
-  dst->unk_160[7] = src->unk_160[7];
-  dst->unk_160[8] = src->unk_160[8];
-  dst->unk_160[9] = src->unk_160[9];
-  dst->unk_188 = src->unk_188;
-  dst->unk_18C[0] = src->unk_18C[0];
-  dst->unk_18C[1] = src->unk_18C[1];
-  dst->unk_18C[2] = src->unk_18C[2];
-  dst->unk_18C[3] = src->unk_18C[3];
-  dst->unk_18C[4] = src->unk_18C[4];
-  dst->unk_18C[5] = src->unk_18C[5];
-  dst->unk_1A4[0] = src->unk_1A4[0];
-  dst->unk_1A4[1] = src->unk_1A4[1];
-  dst->unk_1A4[2] = src->unk_1A4[2];
-  dst->unk_1A4[3] = src->unk_1A4[3];
-  dst->unk_1A4[4] = src->unk_1A4[4];
-  dst->unk_1A4[5] = src->unk_1A4[5];
-  dst->unk_1A4[6] = src->unk_1A4[6];
-  dst->unk_1A4[7] = src->unk_1A4[7];
-  dst->unk_1A4[8] = src->unk_1A4[8];
-  dst->unk_1A4[9] = src->unk_1A4[9];
-  dst->unk_1A4[10] = src->unk_1A4[10];
-  dst->unk_1A4[11] = src->unk_1A4[11];
-  dst->unk_1D4 = src->unk_1D4;
-  dst->unk_1D8[0] = src->unk_1D8[0];
-  dst->unk_1D8[1] = src->unk_1D8[1];
-  dst->unk_1D8[2] = src->unk_1D8[2];
-  dst->unk_1D8[3] = src->unk_1D8[3];
-  dst->unk_1D8[4] = src->unk_1D8[4];
-  dst->unk_1EC = src->unk_1EC;
-  dst->unk_1F0[0] = src->unk_1F0[0];
-  dst->unk_1F0[1] = src->unk_1F0[1];
-  dst->unk_1F0[2] = src->unk_1F0[2];
-  dst->unk_1F0[3] = src->unk_1F0[3];
-  dst->unk_1F0[4] = src->unk_1F0[4];
-  dst->unk_1F0[5] = src->unk_1F0[5];
-  dst->unk_1F0[6] = src->unk_1F0[6];
-  dst->unk_1F0[7] = src->unk_1F0[7];
-  dst->unk_1F0[8] = src->unk_1F0[8];
-  dst->unk_1F0[9] = src->unk_1F0[9];
-  dst->unk_1F0[10] = src->unk_1F0[10];
-  dst->unk_1F0[11] = src->unk_1F0[11];
-  dst->unk_1F0[12] = src->unk_1F0[12];
-  dst->unk_1F0[13] = src->unk_1F0[13];
-  ((float *) (base + 0x1868))[arg0] = lbl_80564048;
-  v[0] = *((Vec *) (((char *) dst) + 0x58));
-  v[1] = *((Vec *) (((char *) dst) + 0x64));
-  v[2] = *((Vec *) (((char *) dst) + 0x70));
-  v[3] = *((Vec *) (((char *) dst) + 0x7C));
-  if ((isCameraModeWithSourceState(dst->unk_14) == 0) || ((*((int *) (((char *) src->unk_140) + 0x24))) == 0))
-  {
-    float t;
-    float *dir;
-    float *pos;
-    dst->unk_14 = 4;
-    t = getCameraPitchForModeThunk(4, lbl_80564048);
-    dir = (float *) (((char *) dst) + 0xD8);
-    pos = (float *) (((char *) dst) + 0xE4);
-    v[3].x = pos[0] + (dir[0] * t);
-    v[3].y = pos[1] + (dir[1] * t);
-    v[3].z = pos[2] + (dir[2] * t);
-    v[2] = *((Vec *) dir);
-    v[1].y = lbl_8056404C;
-    v[1].x = lbl_80564048;
-    v[1].z = lbl_80564048;
-    PSVECCrossProduct(&v[1], &v[2], &v[0]);
-    PSVECNormalize(&v[0], &v[0]);
-    PSVECCrossProduct(&v[2], &v[0], &v[1]);
-    PSVECNormalize(&v[1], &v[1]);
-  }
-  v_right = *((Vec *) (((char *) dst) + 0xC0));
-  v_up.x = lbl_80564048;
-  v_up.y = lbl_8056404C;
-  v_up.z = lbl_80564048;
-  v_fwd = *((Vec *) (((char *) dst) + 0xD8));
-  v_pos = *((Vec *) (((char *) dst) + 0xE4));
-  if (((lbl_8056404C - ((float *) (((char *) dst) + 0xD8))[1]) < lbl_80564064) != 0)
-  {
-    v_fwd.x = lbl_80564048;
-    v_fwd.y = lbl_80564048;
-    v_fwd.z = lbl_8056404C;
-  }
-  PSVECCrossProduct(&v_up, &v_fwd, &v_right);
-  PSVECNormalize(&v_right, &v_right);
-  PSVECCrossProduct(&v_right, &v_up, &v_fwd);
-  PSVECNormalize(&v_fwd, &v_fwd);
-  invalidateIndex((int *) (((char *) dst) + 0x1EC));
-  input.x = lbl_80564068 * lbl_802FA818[3];
-  input.y = lbl_80564068 * lbl_802FA818[4];
-  input.z = lbl_80564068 * lbl_802FA818[5];
-  axis.x = (*((float *) (((char *) src->unk_140) + 0x5E4))) * lbl_802FA818[0];
-  axis.y = lbl_802FA818[1] * (*((float *) (((char *) src->unk_140) + 0x5E4)));
-  axis.z = lbl_802FA818[2] * (*((float *) (((char *) src->unk_140) + 0x5E4)));
-  mag = PSVECMag(&input);
-  if (mag > lbl_8056406C)
-  {
-    float inv = lbl_8056404C / mag;
-    float y = inv * input.y;
-    float x = inv * input.x;
-    float z = inv * input.z;
-    float s = (float) sin(mag);
-    float c = (float) cos(mag);
-    float t = lbl_8056404C - c;
-    rot[0][0] = c + ((t * x) * x);
-    rot[0][1] = ((t * x) * y) + (s * z);
-    rot[0][2] = ((t * x) * z) - (s * y);
-    rot[1][0] = ((t * x) * y) - (s * z);
-    rot[1][1] = c + ((t * y) * y);
-    rot[1][2] = ((t * y) * z) + (s * x);
-    rot[2][0] = ((t * x) * z) + (s * y);
-    rot[2][1] = ((t * y) * z) - (s * x);
-    rot[2][2] = c + ((t * z) * z);
-  }
-  else
-  {
-    rot[0][0] = lbl_8056404C; rot[0][1] = lbl_80564048; rot[0][2] = lbl_80564048;
-    rot[1][0] = lbl_80564048; rot[1][1] = lbl_8056404C; rot[1][2] = lbl_80564048;
-    rot[2][0] = lbl_80564048; rot[2][1] = lbl_80564048; rot[2][2] = lbl_8056404C;
-  }
-  target = (((char *) base) + 0x17A8) + (arg0 * 0x30);
-  transformPoint(((char *) target) + 0x24, &axis, &v_right);
-  mat33Mul(target, rot, &v_right);
-  trans[0][0] = v[0].x; trans[0][1] = v[0].y; trans[0][2] = v[0].z;
-  trans[1][0] = v[1].x; trans[1][1] = v[1].y; trans[1][2] = v[1].z;
-  trans[2][0] = v[2].x; trans[2][1] = v[2].y; trans[2][2] = v[2].z;
-  transpose3x3Matrix(trans);
-  mat33Mul(target, target, trans);
-  transformVecByMatrix(((char *) target) + 0x24, ((char *) target) + 0x24, &v[0]);
-  setupCameraBlendRecord(((char *) src) + 0x58, rot, src->unk_BC, lbl_80564068 * lbl_802FA818[6], lbl_80564060, arg0, 0x22);
+#pragma push
+#pragma opt_propagation on
+#pragma auto_inline off
+#pragma cplusplus on
+#pragma processor 750
+#pragma use_lmw_stmw off
+extern "C" void copyCameraSourceState(int arg0) {
+    struct Mtx33_C {
+        float m[3][3];
+    };
+    struct Mtx34_C {
+        Vec right;
+        Vec up;
+        Vec fwd;
+        Vec pos;
+    };
+    struct Sub28_C {
+        int data[10];
+    };
+    struct Sub14_C {
+        int data[5];
+    };
+    struct Sub38_C {
+        int data[14];
+    };
+    struct ShortWithOp {
+        short val;
+        inline ShortWithOp &operator=(const ShortWithOp &o) {
+            val = o.val;
+            return *this;
+        }
+    };
+    struct CameraSourceState {
+        int unk_00;
+        int unk_04;
+        float unk_08;
+        float unk_0C;
+        int unk_10;
+        int unk_14;
+        int unk_18;
+        int unk_1C;
+        int unk_20;
+        int unk_24;
+        Vec unk_28;
+        Vec unk_34;
+        Vec unk_40;
+        Vec unk_4C;
+        Mtx34_C mtx_58;
+        Mtx34_C mtx_88;
+        int unk_B8;
+        float unk_BC;
+        Mtx34_C mtx_C0;
+        Mtx34_C mtx_F0;
+        Vec unk_120;
+        Vec unk_12C;
+        unsigned char unk_138;
+        unsigned char unk_139;
+        float unk_13C;
+        void *unk_140;
+        int unk_144;
+        int unk_148;
+        int unk_14C;
+        int unk_150;
+        float unk_154;
+        float unk_158;
+        float unk_15C;
+        Sub28_C unk_160;
+        unsigned char unk_188;
+        float unk_18C;
+        float unk_190;
+        float unk_194;
+        float unk_198;
+        float unk_19C;
+        float unk_1A0;
+        Mtx34_C unk_1A4;
+        float unk_1D4;
+        Sub14_C unk_1D8;
+        ShortWithOp unk_1EC;
+        Sub38_C unk_1F0;
+    };
+    struct CameraBlendBlock {
+        unsigned char pad_000[0xF08];
+        CameraSourceState states[4];
+        Mtx34_C targets[4];
+        float timers[4];
+    };
+
+    CameraBlendBlock *block = (CameraBlendBlock *)&cameraBlendRecords;
+    CameraSourceState *src = (CameraSourceState *)getCameraByIndex(arg0);
+    block->states[arg0] = *src;
+    block->timers[arg0] = 0.0f;
+
+    Mtx34_C v1 = block->states[arg0].mtx_58;
+    if (!isCameraModeWithSourceState(block->states[arg0].unk_14) ||
+        *(int *)((char *)src->unk_140 + 0x24) == 0) {
+        block->states[arg0].unk_14 = 4;
+        float t = getCameraPitchForModeThunk(4, 0.0f);
+        v1.pos.x = block->states[arg0].mtx_C0.pos.x + block->states[arg0].mtx_C0.fwd.x * t;
+        v1.pos.y = block->states[arg0].mtx_C0.pos.y + block->states[arg0].mtx_C0.fwd.y * t;
+        v1.pos.z = block->states[arg0].mtx_C0.pos.z + block->states[arg0].mtx_C0.fwd.z * t;
+        v1.fwd.x = block->states[arg0].mtx_C0.fwd.x;
+        v1.fwd.y = block->states[arg0].mtx_C0.fwd.y;
+        v1.fwd.z = block->states[arg0].mtx_C0.fwd.z;
+        v1.up.x = 0.0f;
+        v1.up.y = 1.0f;
+        v1.up.z = 0.0f;
+        PSVECCrossProduct(&v1.up, &v1.fwd, &v1.right);
+        PSVECNormalize(&v1.right, &v1.right);
+        PSVECCrossProduct(&v1.fwd, &v1.right, &v1.up);
+        PSVECNormalize(&v1.up, &v1.up);
+    }
+
+    Mtx34_C v2 = block->states[arg0].mtx_C0;
+    v2.up.x = 0.0f;
+    v2.up.y = 1.0f;
+    v2.up.z = 0.0f;
+    if (1.0f - v2.fwd.y < 0.15f) {
+        v2.fwd.x = 0.0f;
+        v2.fwd.y = 0.0f;
+        v2.fwd.z = 1.0f;
+    }
+    PSVECCrossProduct(&v2.up, &v2.fwd, &v2.right);
+    PSVECNormalize(&v2.right, &v2.right);
+    PSVECCrossProduct(&v2.right, &v2.up, &v2.fwd);
+    PSVECNormalize(&v2.fwd, &v2.fwd);
+
+    invalidateIndex(&block->states[arg0].unk_1EC);
+
+    Mtx34_C blendTarget;
+    Mtx33_C trans;
+    float params[7] = { -3.2f, 3.5f, 9.1f, 13.4f, 158.2f, -22.8f, 42.3f };
+    Vec input;
+
+    blendTarget.pos.x = params[0];
+    blendTarget.pos.y = params[1];
+    blendTarget.pos.z = params[2];
+    float scale = *(float *)((char *)src->unk_140 + 0x5E4);
+    blendTarget.pos.x *= scale;
+    blendTarget.pos.y *= scale;
+    blendTarget.pos.z *= scale;
+
+    input.x = 0.017453292f * params[3];
+    input.y = 0.017453292f * params[4];
+    input.z = 0.017453292f * params[5];
+
+    float mag = PSVECMag(&input);
+    if (mag > 0.0001f) {
+        float inv = 1.0f / mag;
+        float x = inv * input.x;
+        float y = inv * input.y;
+        float z = inv * input.z;
+        float s = (float)sin(mag);
+        float c = (float)cos(mag);
+        float t = 1.0f - c;
+        blendTarget.right.x = c + t * (x * x);
+        blendTarget.right.y = t * x * y + s * z;
+        blendTarget.right.z = t * x * z - s * y;
+        blendTarget.up.x = t * x * y - s * z;
+        blendTarget.up.y = c + t * (y * y);
+        blendTarget.up.z = t * y * z + s * x;
+        blendTarget.fwd.x = t * x * z + s * y;
+        blendTarget.fwd.y = t * y * z - s * x;
+        blendTarget.fwd.z = c + t * (z * z);
+    } else {
+        blendTarget.right.x = 1.0f; blendTarget.right.y = 0.0f; blendTarget.right.z = 0.0f;
+        blendTarget.up.x = 0.0f;    blendTarget.up.y = 1.0f;    blendTarget.up.z = 0.0f;
+        blendTarget.fwd.x = 0.0f;   blendTarget.fwd.y = 0.0f;   blendTarget.fwd.z = 1.0f;
+    }
+
+    Mtx34_C *target = &block->targets[arg0];
+    transformPoint(&target->pos, &blendTarget.pos, &v2);
+    mat33Mul(target, &blendTarget, &v2);
+    trans = *(Mtx33_C *)&v1;
+    transpose3x3Matrix(&trans);
+    mat33Mul(target, target, &trans);
+    transformVecByMatrix(&target->pos, &target->pos, &v1);
+    setupCameraBlendRecord(&src->mtx_58, &blendTarget, src->unk_BC, 0.017453292f * params[6], 2.0f, arg0, 0x22);
 }
+#pragma pop
 /* Return a camera blend's interpolation factor (elapsed / duration), or -1.0f if it is inactive. */
 float getCameraBlendFactor(int blendIndex) {
     volatile unsigned char *blends = (volatile unsigned char *)&gCameraBlends;
