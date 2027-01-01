@@ -11,7 +11,7 @@ __declspec(section ".sdata") extern u8 lbl_805591F8[];
 static inline s32 rampMul(s32 v, s32 *tbl, s32 idx) {
     return fxmul(v, tbl[idx]);
 }
-#define fn_800BD710_scale rampMul
+
 
 __declspec(section ".sdata") extern u8 lbl_805591FC[];
 __declspec(section ".sdata") extern u8 lbl_80559200[];
