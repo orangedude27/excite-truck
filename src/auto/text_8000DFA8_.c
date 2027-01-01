@@ -295,8 +295,8 @@ void loadContinuePromptArtSet(const char *resourceName) {
     gContinuePromptArtSet = ArtSetGet(resourceName);
 }
 
-/* Releases the Continue-prompt art set loaded at startup by loadContinuePromptArtSet and clears the handle. */ void releaseContinuePromptArtSet(void) {
-    /* Release the global ArtSet created by loadContinuePromptArtSet and clear its pointer. */
+/* Release the global ArtSet created by loadContinuePromptArtSet and clear its pointer. */
+void releaseContinuePromptArtSet(void) {
     if (gContinuePromptArtSet != 0) {
         releaseArtSet(gContinuePromptArtSet);
         gContinuePromptArtSet = 0;
