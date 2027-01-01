@@ -1022,10 +1022,7 @@ void drawWheelInstance(void *instance, int lodIndex, float spinAngle) {
     } while (index < 0x40);
 }
 #pragma pop
-extern int gWheelEntryTable[64];
 extern char sWheelEntryDuplicateMsg[];
-void Abend_Panic(const char *, ...);
-int wheelSlotOffset(int carId, int wheelId);
 #pragma push
 #pragma dont_inline on
 /* Return the wheel entry registered for this car and wheel: the slot table is
