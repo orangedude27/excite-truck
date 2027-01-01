@@ -1330,7 +1330,6 @@ void updateAchievementBannerOrientation(void *banner, float frameDt) {
     mat33Mul((char *)banner + 0x84, (char *)banner + 0x84, DrawList_getCurrentMatrix());
 }
 #pragma pop
-/* Linearly interpolate two 3D vectors component-wise: out = a + t*(b-a). */
 /* Linearly interpolate two 3D vectors component-wise: out = from + t*(to - from). */ void lerpVector3(float *out, float *from, float *to, float t) {
     float toZ;
     float toY;
