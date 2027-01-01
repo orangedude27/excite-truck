@@ -605,7 +605,7 @@ void *__ct__Q46nw4hbm3snd6detail9AxManagerFv(void *manager)
   ((LinkList *) (mgr + 0x14))->a = 0;
   ((LinkList *) (mgr + 0x14))->next = &((LinkList *) (mgr + 0x14))->next;
   ((LinkList *) (mgr + 0x14))->prev = &((LinkList *) (mgr + 0x14))->next;
-  ((LLTmp *) (mgr + 0x20))->a = 0;
+  ((LinkList *) (mgr + 0x20))->a = 0;
   {
     void **head = (void **) (mgr + 0x24);
     head[0] = head;
