@@ -6032,7 +6032,8 @@ extern "C" void *lbl_8055DD88;
 extern "C" void fn_800BC538(u8 *, u8 *, u8 *, s32, u8 *, s16 *, s16 *, u8 *, s16); /* extern */
 extern "C" void fn_800BF048(void *, u8 *, u8 *, u8 *, u8 *, u8 *, s32 *, u8 *, s16 *, s16 *, s16 *, s16 *, s16 *, s16 *, s16 *); /* extern */
 struct TransformState800C;
-extern "C" u32 fn_800C0E7C(TransformState800C *, s32 (*)[36], s32 (*)[18], s32 *, s32 *, s32 *); /* extern */
+#define FN_800C0E7C_RET u32
+extern "C" FN_800C0E7C_RET fn_800C0E7C(TransformState800C *, s32 (*)[36], s32 (*)[18], s32 *, s32 *, s32 *); /* extern */
 extern "C" void transformAndMirrorSamples(void *input, void *output);
 extern "C" void fn_800C2590(s32 *a0, s32 *a1, s32 *a2, s32 *a3);
 extern "C" void fn_800C280C(s32 *a0, s32 *a1, s32 *a2, s32 *a3);
@@ -9615,219 +9616,82 @@ extern "C" void permuteFftInput(void *dst, void *src, s32 isSingleBlock) {
     }
 }
 
-#pragma optimize_for_size on
+#pragma optimize_for_size off
 void fn_800C57B0(s32 arg0, s32 arg1, s32 arg2, s32 *arg3) {
-    s32 *p7, *p5, a, b, done, flag, tmp;
-    u32 k;
+    s32 i;
+    s32 i_b;
+    s32 *p5;
+    s32 *p7;
 
     if ((arg2 & 7) != 0) {
-        done = 0;
         p7 = (s32 *)((u8 *)arg3 + 0x3F00);
         p5 = (s32 *)((u8 *)arg3 + 0x1B00);
-        if (arg0 <= 0) return;
-        tmp = arg0 - 8;
-        if (arg0 > 8) {
-            flag = 0;
-            if (arg0 >= 0 && arg0 <= 0x7FFFFFFE) flag = 1;
-            if (flag != 0) {
-                for (; done < tmp; done += 8) {
-                    a = p5[0]; b = p7[0]; p5[0] = (b) + (a); p7[0] = a - b;
-                    a = p5[1]; b = p7[1]; p5[1] = a + b; p7[1] = a - b;
-                    a = p5[2]; b = p7[2]; p5[2] = a + b; p7[2] = a - b;
-                    a = p5[3]; b = p7[3]; p5[3] = a + b; p7[3] = a - b;
-                    a = p5[4]; b = p7[4]; p5[4] = a + b; p7[4] = a - b;
-                    a = p5[5]; b = p7[5]; p5[5] = a + b; p7[5] = a - b;
-                    a = p5[6]; b = p7[6]; p5[6] = a + b; p7[6] = a - b;
-                    a = p5[7]; b = p7[7]; p5[7] = a + b; p7[7] = a - b;
-                    p5 += 8; p7 += 8;
-                }
-            }
+        for (i_b = 0; i_b < arg0; i_b++) {
+            s32 a = *p5;
+            s32 b = *p7;
+            *p5++ = a + b;
+            *p7++ = a - b;
         }
-        for (; done < arg0; done += 1) {
-            a = *p5; b = *p7; *p5 = a + b; *p7 = a - b;
-            p5 += 1; p7 += 1;
-        }
-        return;
-    }
-
-    if ((arg2 & 8) != 0) {
+    } else if ((arg2 & 8) != 0) {
         p5 = (s32 *)((u8 *)arg3 + 0x1B00);
         p7 = (s32 *)((u8 *)arg3 + 0x3F00);
-        for (k = 0; k < 6; k++) {
-            a = p5[0]; b = p7[0]; p5[0] = a + b; p7[0] = a - b;
-            a = p5[1]; b = p7[1]; p5[1] = a + b; p7[1] = a - b;
-            a = p5[2]; b = p7[2]; p5[2] = a + b; p7[2] = a - b;
-            a = p5[3]; b = p7[3]; p5[3] = a + b; p7[3] = a - b;
-            a = p5[4]; b = p7[4]; p5[4] = a + b; p7[4] = a - b;
-            a = p5[5]; b = p7[5]; p5[5] = a + b; p7[5] = a - b;
-            p5 += 6; p7 += 6;
+        for (i = 0; i < 36; i++) {
+            s32 a = *p5;
+            s32 b = *p7;
+            *p5++ = a + b;
+            *p7++ = a - b;
         }
         p7 = (s32 *)((u8 *)arg3 + 0x2430);
         p5 = (s32 *)((u8 *)arg3 + 0x30);
-        done = 0;
-        if (arg1 > 0) {
-            tmp = arg1 - 8;
-            if (arg1 > 8) {
-                flag = 0;
-                if (arg1 >= 0 && arg1 <= 0x7FFFFFFE) flag = 1;
-                if (flag != 0) {
-                    for (; done < tmp; done += 8) {
-                        a = p5[0]; b = p7[0]; p5[0] = a + b; p7[0] = a - b;
-                        a = p5[1]; b = p7[1]; p5[1] = a + b; p7[1] = a - b;
-                        a = p5[2]; b = p7[2]; p5[2] = a + b; p7[2] = a - b;
-                        a = p5[3]; b = p7[3]; p5[3] = a + b; p7[3] = a - b;
-                        a = p5[4]; b = p7[4]; p5[4] = a + b; p7[4] = a - b;
-                        a = p5[5]; b = p7[5]; p5[5] = a + b; p7[5] = a - b;
-                        a = p5[6]; b = p7[6]; p5[6] = a + b; p7[6] = a - b;
-                        a = p5[7]; b = p7[7]; p5[7] = a + b; p7[7] = a - b;
-                        p5 += 8; p7 += 8;
-                    }
-                }
-            }
-        }
-        for (; done < arg1; done += 1) {
-            a = *p5; b = *p7; *p5 = a + b; *p7 = a - b;
-            p5 += 1; p7 += 1;
+        for (i = 0; i < arg1; i++) {
+            s32 a = *p5;
+            s32 b = *p7;
+            *p5++ = a + b;
+            *p7++ = a - b;
         }
         p7 = (s32 *)((u8 *)arg3 + 0x2D30);
         p5 = (s32 *)((u8 *)arg3 + 0x930);
-        done = 0;
-        if (arg1 > 0) {
-            tmp = arg1 - 8;
-            if (arg1 > 8) {
-                flag = 0;
-                if (arg1 >= 0 && arg1 <= 0x7FFFFFFE) flag = 1;
-                if (flag != 0) {
-                    for (; done < tmp; done += 8) {
-                        a = p5[0]; b = p7[0]; p5[0] = a + b; p7[0] = a - b;
-                        a = p5[1]; b = p7[1]; p5[1] = a + b; p7[1] = a - b;
-                        a = p5[2]; b = p7[2]; p5[2] = a + b; p7[2] = a - b;
-                        a = p5[3]; b = p7[3]; p5[3] = a + b; p7[3] = a - b;
-                        a = p5[4]; b = p7[4]; p5[4] = a + b; p7[4] = a - b;
-                        a = p5[5]; b = p7[5]; p5[5] = a + b; p7[5] = a - b;
-                        a = p5[6]; b = p7[6]; p5[6] = a + b; p7[6] = a - b;
-                        a = p5[7]; b = p7[7]; p5[7] = a + b; p7[7] = a - b;
-                        p5 += 8; p7 += 8;
-                    }
-                }
-            }
-        }
-        for (; done < arg1; done += 1) {
-            a = *p5; b = *p7; *p5 = a + b; *p7 = a - b;
-            p5 += 1; p7 += 1;
+        for (i = 0; i < arg1; i++) {
+            s32 a = *p5;
+            s32 b = *p7;
+            *p5++ = a + b;
+            *p7++ = a - b;
         }
         p7 = (s32 *)((u8 *)arg3 + 0x3630);
         p5 = (s32 *)((u8 *)arg3 + 0x1230);
-        done = 0;
-        if (arg1 <= 0) return;
-        tmp = arg1 - 8;
-        if (arg1 > 8) {
-            flag = 0;
-            if (arg1 >= 0 && arg1 <= 0x7FFFFFFE) flag = 1;
-            if (flag != 0) {
-                for (; done < tmp; done += 8) {
-                    a = p5[0]; b = p7[0]; p5[0] = a + b; p7[0] = a - b;
-                    a = p5[1]; b = p7[1]; p5[1] = a + b; p7[1] = a - b;
-                    a = p5[2]; b = p7[2]; p5[2] = a + b; p7[2] = a - b;
-                    a = p5[3]; b = p7[3]; p5[3] = a + b; p7[3] = a - b;
-                    a = p5[4]; b = p7[4]; p5[4] = a + b; p7[4] = a - b;
-                    a = p5[5]; b = p7[5]; p5[5] = a + b; p7[5] = a - b;
-                    a = p5[6]; b = p7[6]; p5[6] = a + b; p7[6] = a - b;
-                    a = p5[7]; b = p7[7]; p5[7] = a + b; p7[7] = a - b;
-                    p5 += 8; p7 += 8;
-                }
-            }
+        for (i = 0; i < arg1; i++) {
+            s32 a = *p5;
+            s32 b = *p7;
+            *p5++ = a + b;
+            *p7++ = a - b;
         }
-        for (; done < arg1; done += 1) {
-            a = *p5; b = *p7; *p5 = a + b; *p7 = a - b;
-            p5 += 1; p7 += 1;
+    } else if ((arg2 & 0x10) != 0) {
+        p7 = (s32 *)((u8 *)arg3 + 0x2400);
+        p5 = arg3;
+        for (i = 0; i < arg1; i++) {
+            s32 a = *p5;
+            s32 b = *p7;
+            *p5++ = a + b;
+            *p7++ = a - b;
         }
-        return;
-    }
-
-    if ((arg2 & 0x10) == 0) return;
-    p7 = (s32 *)((u8 *)arg3 + 0x2400);
-    p5 = (s32 *)arg3;
-    done = 0;
-    if (arg1 > 0) {
-        tmp = arg1 - 8;
-        if (arg1 > 8) {
-            flag = 0;
-            if (arg1 >= 0 && arg1 <= 0x7FFFFFFE) flag = 1;
-            if (flag != 0) {
-                for (; done < tmp; done += 8) {
-                    a = p5[0]; b = p7[0]; p5[0] = a + b; p7[0] = a - b;
-                    a = p5[1]; b = p7[1]; p5[1] = a + b; p7[1] = a - b;
-                    a = p5[2]; b = p7[2]; p5[2] = a + b; p7[2] = a - b;
-                    a = p5[3]; b = p7[3]; p5[3] = a + b; p7[3] = a - b;
-                    a = p5[4]; b = p7[4]; p5[4] = a + b; p7[4] = a - b;
-                    a = p5[5]; b = p7[5]; p5[5] = a + b; p7[5] = a - b;
-                    a = p5[6]; b = p7[6]; p5[6] = a + b; p7[6] = a - b;
-                    a = p5[7]; b = p7[7]; p5[7] = a + b; p7[7] = a - b;
-                    p5 += 8; p7 += 8;
-                }
-            }
+        p7 = (s32 *)((u8 *)arg3 + 0x2D00);
+        p5 = (s32 *)((u8 *)arg3 + 0x900);
+        for (i = 0; i < arg1; i++) {
+            s32 a = *p5;
+            s32 b = *p7;
+            *p5++ = a + b;
+            *p7++ = a - b;
         }
-    }
-    for (; done < arg1; done += 1) {
-        a = *p5; b = *p7; *p5 = a + b; *p7 = a - b;
-        p5 += 1; p7 += 1;
-    }
-    p7 = (s32 *)((u8 *)arg3 + 0x2D00);
-    p5 = (s32 *)((u8 *)arg3 + 0x900);
-    done = 0;
-    if (arg1 > 0) {
-        tmp = arg1 - 8;
-        if (arg1 > 8) {
-            flag = 0;
-            if (arg1 >= 0 && arg1 <= 0x7FFFFFFE) flag = 1;
-            if (flag != 0) {
-                for (; done < tmp; done += 8) {
-                    a = p5[0]; b = p7[0]; p5[0] = a + b; p7[0] = a - b;
-                    a = p5[1]; b = p7[1]; p5[1] = a + b; p7[1] = a - b;
-                    a = p5[2]; b = p7[2]; p5[2] = a + b; p7[2] = a - b;
-                    a = p5[3]; b = p7[3]; p5[3] = a + b; p7[3] = a - b;
-                    a = p5[4]; b = p7[4]; p5[4] = a + b; p7[4] = a - b;
-                    a = p5[5]; b = p7[5]; p5[5] = a + b; p7[5] = a - b;
-                    a = p5[6]; b = p7[6]; p5[6] = a + b; p7[6] = a - b;
-                    a = p5[7]; b = p7[7]; p5[7] = a + b; p7[7] = a - b;
-                    p5 += 8; p7 += 8;
-                }
-            }
+        p7 = (s32 *)((u8 *)arg3 + 0x3600);
+        p5 = (s32 *)((u8 *)arg3 + 0x1200);
+        for (i = 0; i < arg1; i++) {
+            s32 a = *p5;
+            s32 b = *p7;
+            *p5++ = a + b;
+            *p7++ = a - b;
         }
-    }
-    for (; done < arg1; done += 1) {
-        a = *p5; b = *p7; *p5 = a + b; *p7 = a - b;
-        p5 += 1; p7 += 1;
-    }
-    p7 = (s32 *)((u8 *)arg3 + 0x3600);
-    p5 = (s32 *)((u8 *)arg3 + 0x1200);
-    done = 0;
-    if (arg1 <= 0) return;
-    tmp = arg1 - 8;
-    if (arg1 > 8) {
-        flag = 0;
-        if (arg1 >= 0 && arg1 <= 0x7FFFFFFE) flag = 1;
-        if (flag != 0) {
-            for (; done < tmp; done += 8) {
-                a = p5[0]; b = p7[0]; p5[0] = a + b; p7[0] = a - b;
-                a = p5[1]; b = p7[1]; p5[1] = a + b; p7[1] = a - b;
-                a = p5[2]; b = p7[2]; p5[2] = a + b; p7[2] = a - b;
-                a = p5[3]; b = p7[3]; p5[3] = a + b; p7[3] = a - b;
-                a = p5[4]; b = p7[4]; p5[4] = a + b; p7[4] = a - b;
-                a = p5[5]; b = p7[5]; p5[5] = a + b; p7[5] = a - b;
-                a = p5[6]; b = p7[6]; p5[6] = a + b; p7[6] = a - b;
-                a = p5[7]; b = p7[7]; p5[7] = a + b; p7[7] = a - b;
-                p5 += 8; p7 += 8;
-            }
-        }
-    }
-    for (; done < arg1; done += 1) {
-        a = *p5; b = *p7; *p5 = a + b; *p7 = a - b;
-        p5 += 1; p7 += 1;
     }
 }
-#pragma optimize_for_size reset
 /* Encode a block of PCM samples into 4-bit Nintendo ADPCM.
  *
  * Every sample is described by the sign of its difference from the predicted
