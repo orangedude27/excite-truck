@@ -2,54 +2,68 @@
 
 # Untrimmed auto units in the 0x80034194 DSP/DVD dump and the whole-game link
 
-**Status: RED (re-verified live this session).** A comment-only `edit_file` probe on the
-linked unit `src/auto/text_800D2480.cpp` was rejected with `multiply-defined:
-'__DVDHandleError' in text_80039424.o` (also `__DVDHandleFatalCommandResult`, `fn_80035C64`,
-`fn_80035CB4`, `fn_80035DA8`, `fn_80037A8C`, `__DVDHandleDriveError`, `fn_8003801C`,
-`too many link errors`). The same session's edit on the *not-yet-linked* unit
-`src/auto/text_80034194.c` landed ("every matched function still matches"), so the edit guard
-builds/links the whole game only for units that are already LINKED. Every guarded edit to a
-linked unit is therefore refused project-wide, comment-only ones included. An earlier revision
-of this page claimed the link was green; that is not the state of the tree now.
+**Status: RED (re-verified live again).** A comment-only `edit_file` probe on a linked unit
+(`src/revolution/HBM/nw4hbm/snd/snd_StrmPlayer_2.cpp`) was rejected with `multiply-defined:
+'__DVDHandleFatalCommandResult' / 'fn_80035C64' / 'fn_80035CB4' / 'fn_80037A8C' / 'fn_80035DA8' /
+'__DVDHandleDriveError' / '__DVDHandleError' / 'fn_8003801C' in text_80039424.o`, followed by
+`too many link errors` / `mwldeppc.exe Linker Alert`. The edit guard builds and links the whole
+game for units that are already LINKED, so **every** guarded edit to a linked unit is refused
+project-wide, comment-only ones included. Edits on the not-yet-linked unit
+`src/auto/text_80034194.c` do land ("every matched function still matches").
 
 ## The three copies
 
-The whole `0x80034194`-`0x80039CE0` DSP/DVD region exists as three near-identical files:
+The whole `0x80034194`-`0x80039CE0` DSP/DVD region exists as three near-identical files
+(3633/3634 lines each; line numbers line up: `__DVDHandleError` at 1684 in both linked files,
+`onDiscHeaderReadComplete` at 2239, `fn_8003773C` at 2292, `DVDReadPrio` at 3315,
+`fn_80039CE0` at 3630):
 
 | file | unit status | owns (its real range) |
 | --- | --- | --- |
 | `src/auto/text_80034194.c` | not linked yet, 26/60 matched | `0x80034194-0x80035C64` |
-| `src/auto/text_800375A8.c` | LINKED, 1/1 matched | `0x800375A8-0x8003773C` ([onDiscHeaderReadComplete](../src/auto/text_800375A8.c "[[onDiscHeaderReadComplete]]")) |
-| `src/auto/text_80039424.c` | LINKED, 5/5 matched | `0x80039424-0x8003998C` ([DVDReadPrio](../src/auto/text_80034194.c "[[DVDReadPrio]]"), [DVDCancel](../src/auto/text_80039424.c "[[DVDCancel]]"), cancelSyncDoneCallback, [dvdCancelAll](../src/auto/text_80039424.c "[[dvdCancelAll]]"), [cbForCancel](../src/auto/text_80039424.c "[[cbForCancel]]")) |
+| `src/auto/text_800375A8.c` | LINKED, 1/1 matched | `0x800375A8-0x8003773C` = [onDiscHeaderReadComplete](../src/auto/text_800375A8.c "[[onDiscHeaderReadComplete]]") (404 bytes) |
+| `src/auto/text_80039424.c` | LINKED, 5/5 matched | `0x80039424-0x8003998C` = [DVDCancelAsyncCore](../src/auto/text_80039424.c "[[DVDCancelAsyncCore]]") (840 bytes), [DVDReadPrio](../src/auto/text_80034194.c "[[DVDReadPrio]]"), [DVDCancel](../src/auto/text_80039424.c "[[DVDCancel]]"), cancelSyncDoneCallback, [dvdCancelAll](../src/auto/text_80039424.c "[[dvdCancelAll]]"), [cbForCancel](../src/auto/text_80039424.c "[[cbForCancel]]") |
 
-The two linked files still hold the full ~3600-line dump each; their line numbers line up
-(`fn_8003773C` at 2292, `DVDReadPrio` at 3315, `fn_80039CE0` at 3630), i.e. the surplus bodies
-are verbatim copies, so both objects define every dump symbol and the link stops.
+The neighbouring slices either side of the region belong to other units (`0x8003773C` =
+[stateCoverClosed](../src/revolution/DVD/dvd_donor_3.c "[[stateCoverClosed]]") in `main/revolution/DVD/dvd_donor_3`, `0x8003998C` =
+`__BS2DVDLowCallback` in `main/revolution/DVD/dvd_donor`), so the duplicate definitions are
+exactly the surplus bodies inside the two linked auto files.
 
 ## Why an agent cannot trim it through the guarded tools
 
-The five functions that `src/auto/text_80039424.c` really owns reference symbols that only the
-surplus dump part defines: `stateReady`, `__DVDPopWaitingQueue`, `DVDCancelAsync`,
-`DVDCancelAsyncCore`, `ExecutingBlock`, `PauseFlag`, `DummyBlock`, `__DVDThreadQueue`. Trimming
-the surplus region in one file therefore leaves undefined references until the sibling file is
-trimmed too, and the guard requires a byte-identical build *after every single edit* - no
-intermediate state can pass. What is needed is the app's boundary/split machinery
-(`propose_change` with `keep`/`data`/`split_gap`/`delay_slot`), which is unusable while the
-`target_function`-stripping bug lasts (see below).
+- **Both directions are two-edit jobs, and no intermediate state links.** Any partial trim of one
+  file leaves the surplus symbols of the other file still duplicated (rejected), and the last
+  edit only passes when it is the *only* edit. Chunked deletions therefore all roll back; the
+  repair has to land as one edit (an `old` string of ~3400 lines) or go through the app's
+  split/boundary machinery.
+- **Statics pin the surplus to its file.** The five functions `src/auto/text_80039424.c` really
+  owns reference dump-internal symbols (`stateReady`, `__DVDPopWaitingQueue`, `ExecutingBlock`,
+  `PauseFlag`, `DummyBlock`, `__DVDThreadQueue`), so deleting that file's surplus first leaves
+  undefined references until the sibling is trimmed too.
+- `src/auto/text_800375A8.c` is the cheaper direction: everything
+  [onDiscHeaderReadComplete](../src/auto/text_800375A8.c "[[onDiscHeaderReadComplete]]") touches is declared `extern` at the top of the file
+  (`onBootDataReadComplete`, `lbl_80376A80`, `fn_80035C78`, `fn_8003A1A0`, `fn_8003B218`,
+  `errorLogCount`, `lbl_8055D860`, `__ErrorInfo`, `fn_8003BCDC`, `bootInfo_8055D8C0`), and the
+  three dump-local helpers it calls (`logErrorInfo`, `onBootDataReadComplete`, `fn_80035C78`) are
+  also defined in `text_80039424.c`. Reducing it to its own function would leave exactly one
+  remaining duplicate, `onDiscHeaderReadComplete` itself, which the sibling also defines.
+- A third full copy used to live in `src/revolution/DVD/dvd_donor.c` (unlinked slice
+  `0x8003998C-0x80039CE4`).
 
-History, kept as a recipe for the user: trim `src/auto/text_800375A8.c` **and**
-`src/auto/text_80039424.c` down to their own ranges in one go (drop everything outside the
-range, keep the includes/typedefs/externs the kept functions use, and declare the callees above
-and below the range as `extern`). A third full copy used to live in
-`src/revolution/DVD/dvd_donor.c` (unlinked slice `0x8003998C-0x80039CE4`).
+Recipe for the user, unchanged in substance: trim the two linked files down to their own ranges
+in **one** go (drop everything outside the range, keep the includes/typedefs/externs the kept
+functions use, and declare the callees above and below the range as `extern`), or let the app's
+`propose_change` boundary tools (`keep` / `data` / `split_gap` / `trim_start`) do it once their
+`target_function` plumbing works.
 
-## What else is broken (verified this session)
+## What else is broken (verified)
 
 - The `target_function`-stripping bug stands: `get_function`, `get_candidate`, `get_assembly`,
   `compile_and_diff`, `compile_patch`, `try_local_repairs`, `polish_function`, `make_readable`,
   `release_function`, `add_note` all answer `bad arguments ... missing target_function`, so no
-  readable flag can be set and `claim_readable` keeps returning the same function.
-- Working tools: `read_file`, `search_code`, `edit_file` (non-linked units only),
-  `file_status`, `get_claims`, `claim_readable` (no renewal on refusal), docs tools.
+  readable flag can be set and `claim_readable` keeps returning the same function (its lease is
+  not renewed, so it expires on its own).
+- Working tools: `read_file`, `search_code`, `edit_file` (non-linked units only), `file_status`,
+  `get_claims`, `claim_readable`, `resolve_addresses`, docs tools.
 - `rename_symbol` is effectively blocked for anything duplicated across the DSP/DVD and FFT
   units, because a rename rebuilds the linked units too and the link is red.
