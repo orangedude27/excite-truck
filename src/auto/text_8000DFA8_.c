@@ -381,7 +381,6 @@ extern "C" void drawRaceCountdown(void)
         virtual void dummy();
         virtual HudTextStyle *lookup(const char *);
     };
-    char *messagePool;   /* base of the countdown's format/message/style keys */
     char *strPool;
     char msg[32];
     char numBuf[20];
