@@ -635,24 +635,24 @@ extern "C" void checkTruckWallContact(void *truck, unsigned int wallKey) {
     LocalCar *car = (LocalCar *)truck;
     float zeroVec[3];
     WallContact *candidate = 0;
-    WallContact *other = 0;
-    unsigned int wall;
-    int i;
+    WallContact *heldContact = 0;
+    unsigned int slotWall;
+    int slotIndex;
 
-    for (i = 0; i < 8; i++) {
-        wall = car->contacts[i].wall;
-        if (wall != 0 && wall != wallKey) {
-            other = &car->contacts[i];
+    for (slotIndex = 0; slotIndex < 8; slotIndex++) {
+        slotWall = car->contacts[slotIndex].wall;
+        if (slotWall != 0 && slotWall != wallKey) {
+            heldContact = &car->contacts[slotIndex];
         }
         if (candidate == 0 || candidate->wall != wallKey) {
-            if (wall == wallKey || wall == 0) {
-                candidate = &car->contacts[i];
+            if (slotWall == wallKey || slotWall == 0) {
+                candidate = &car->contacts[slotIndex];
             }
         }
     }
 
     if (candidate != 0) {
-        claimWallContact(candidate, wallKey, truck, other);
+        claimWallContact(candidate, wallKey, truck, heldContact);
     } else {
         Abend_Log(sSpringWallOutOfWallsMsg, gFrameCount);
     }
