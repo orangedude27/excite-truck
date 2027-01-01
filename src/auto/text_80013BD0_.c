@@ -70,7 +70,7 @@ s32 drawRaceWarnings(void *);
 void drawRaceStandings(void);
 void drawCountsHud(void *);
 s32 showHybridRetryHint(void);
-void fn_80015F30(void *);
+void drawHudArtSetGroup(void *);
 void gameToScreenPosition(f32 *, f32 *, s32, f32, f32);
 #pragma push
 #pragma dont_inline on
@@ -900,7 +900,7 @@ extern s32 isAlternateModeEnabled(void *, f32, f32);
                     updateSpeedAndBoostGauges(overlay);
                 }
                 if (*(u32 *)((u8 *)gSession->app + 0x4) & 0x80000) {
-                    fn_80015F30(overlay);
+                    drawHudArtSetGroup(overlay);
                     applyOverheatHudOverlay(gSession->racerIndex);
                 }
             }
@@ -1227,7 +1227,7 @@ void buildEulerRotationMatrix();
 /* Draw a rotated quad in screen space: local corners (-height/2, width-14) to
  * (height/2, -14), rolled by `roll` (buildEulerRotationMatrix, z axis), translated
  * to screen (x, y, 0.5), then emitted as a 4-vertex mode-2 mesh pass with u in
- * {0.910156, 1} and v in {lbl_805603F4, 1}. Called by fn_80015F30 for the HUD
+ * {0.910156, 1} and v in {lbl_805603F4, 1}. Called by drawHudArtSetGroup for the HUD
  * widget at art base+0x24c, passing the widget's w/h and a 0..1 level. */
 void drawRotatedScreenQuad(void *hudContext, f32 x, f32 y, f32 width, f32 height, f32 roll)
 {
@@ -1446,7 +1446,7 @@ extern void gameToScreenPosition(f32*,f32*,s32,f32,f32);
 /* Draws the HUD widgets, rotated screen line/quad and text entry of one art-set
    group: widget frames via hudDrawWidgetWithArtSet, a screen-space line whose roll
    tracks the race-state value, and a rotated quad + text entry from the art set. */
-extern "C" void fn_80015F30(void* hudContext) {
+extern "C" void drawHudArtSetGroup(void* hudContext) {
  struct Desc { s32 a; f32 x,y; s32 d; f32 w,h; s32 g,k; };
  struct Copy { s32 a,x,y,d; f32 w; s32 h,g,k; };
  class Obj { public:
