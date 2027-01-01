@@ -30,7 +30,7 @@ __declspec(section ".sdata") extern int sTrackEffectInitDtorRecord;
    that buffer as a global object so shutdown resets/frees it. */
 void initTrackEffectGlobals(void) {
     registerStaticDtor(&sTrackEffectInitDtorRecord);
-    constructObjectArray(gTrackEffectTable, &noopTrackEffectTableReset, 0, 0x78, 0x40);
+    __construct_array(gTrackEffectTable, &noopTrackEffectTableReset, 0, 0x78, 0x40);
     sTrackEffectBuffer.data = sTrackEffectBuffer.inlineBuffer;
     sTrackEffectBuffer.capacity = 0x100;
     sTrackEffectBuffer.length = 0;
