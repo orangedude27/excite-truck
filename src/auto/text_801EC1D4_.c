@@ -1009,12 +1009,10 @@ struct DPair_1ED718 {
     int a, b;
     DPair_1ED718() { a = 0; b = 0; }
 };
-#pragma cplusplus reset
 struct PartPoseSplit_1ED718 {
     PartPoseRot rot;
     PartPosePos pos;
 };
-#pragma always_inline on
 static inline void xf_mtx_1ED718(float *out, float *in, const float *m) {
     if (out == in) {
         float m8, m5, m2, m7, m4, m1, m6, m3, m0;
@@ -1047,7 +1045,7 @@ static inline void xf_mtx_1ED718(float *out, float *in, const float *m) {
         }
     }
 }
-#pragma always_inline reset
+#pragma cplusplus reset
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
