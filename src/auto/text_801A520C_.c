@@ -661,8 +661,8 @@ extern "C" void checkTruckWallContact(void *truck, unsigned int wallKey) {
     zeroVec[1] = sZeroValue;
     zeroVec[2] = sZeroValue;
     {
-        SubobjectVTable *obj = (SubobjectVTable *)car->subobj;
-        obj->f12(zeroVec, zeroVec, 0x3EA, 0);
+        SubobjectVTable *subobj = (SubobjectVTable *)car->subobj;
+        subobj->f12(zeroVec, zeroVec, 0x3EA, 0);
     }
 }
 #pragma opt_dead_assignments reset
