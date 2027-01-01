@@ -53,9 +53,10 @@ void initTruckLights(void)
   extern void *getWeatherState();
   extern void boundedSprintf(char *, int, const char *, ...);
   extern void addTruckLightByName(void *truck, int effectEntry, const char *lightName, Vec3 color, int unusedLightType, Vec3 pos, float size);
-  char *truckBlock = truckLightQueue;
+  char *truckBlock = truckLightQueue;  /* one 0x184-byte block per truck, light count at +0x180 */
   int truckIdx;
 
+  /* Empty every truck's light queue before this frame's lights are queued. */
   for (truckIdx = 0; truckIdx < getTrackCount(); truckIdx++)
   {
     *((int *)(truckBlock + 0x180)) = 0;
@@ -64,6 +65,8 @@ void initTruckLights(void)
 
   truckLightsTextureRef = RegisterTextureByName("lights.tex", 0);
   truckGlowTextureRef = RegisterTextureByName("glowz.tex", 0);
+  /* The lamps are only queued in the wet: a rain flag at +4 of the weather block, or the
+     alternate weather id 1. */
   if ((*((unsigned char *)getWeatherState() + 4) != 0) || (*((int *)getWeatherState()) == 1))
   {
       int trackIndex;
@@ -763,33 +766,33 @@ extern "C" void addTruckLightByName(void *truck, int effectEntry, int lightName,
     int extra;
     float base, sx, sy;
     Props *obj;
-    if (queryCarEffectItemValue(effectEntry,lightName,&id)) {
-        if (sceneObjectMatchesName(effectEntry,lightName)) {
+    if (queryCarEffectItemValue(effectEntry, lightName, &id)) {
+        if (sceneObjectMatchesName(effectEntry, lightName)) {
             Vec3 result;
-            unsigned char r,g,bl;
+            unsigned char r, g, bl;
             int t;
-            obj = (Props *)getSceneObjectByName(effectEntry,lightName);
-            result = obj->getVec(propColorName,col);
-            t=(int)(float255*result.z); t=t>0?t:0; bl=(t<255?t:255);
-            t=(int)(float255*result.y); t=t>0?t:0; g=(t<255?t:255);
-            t=(int)(float255*result.x); t=t>0?t:0; r=(t<255?t:255);
-            packed=bl | ((g << 8) | (0xFF000000U | (r << 16)));
-            base = obj->getFloat(propRadName,size);
-            sx = obj->getFloat(propWidthName,floatNegOne);
-            sy = obj->getFloat(propHeightName,floatNegOne);
-            if (sx <= minLightExtent || sy <= minLightExtent) { sy=base; sx=base; }
-            extra = obj->getInt(propLightTypeName,0);
+            obj = (Props *)getSceneObjectByName(effectEntry, lightName);
+            result = obj->getVec(propColorName, col);
+            t = (int)(float255 * result.z); t = t > 0 ? t : 0; bl = (t < 255 ? t : 255);
+            t = (int)(float255 * result.y); t = t > 0 ? t : 0; g = (t < 255 ? t : 255);
+            t = (int)(float255 * result.x); t = t > 0 ? t : 0; r = (t < 255 ? t : 255);
+            packed = bl | ((g << 8) | (0xFF000000U | (r << 16)));
+            base = obj->getFloat(propRadName, size);
+            sx = obj->getFloat(propWidthName, floatNegOne);
+            sy = obj->getFloat(propHeightName, floatNegOne);
+            if (sx <= minLightExtent || sy <= minLightExtent) { sy = base; sx = base; }
+            extra = obj->getInt(propLightTypeName, 0);
         } else {
-            unsigned char r,g,bl;
+            unsigned char r, g, bl;
             int t;
-            t=(int)(float255*col.z); t=t>0?t:0; bl=(t<255?t:255);
-            t=(int)(float255*col.y); t=t>0?t:0; g=(t<255?t:255);
-            t=(int)(float255*col.x)>0?(int)((unsigned)float255*col.x):0;
-            r=(t<255?t:255);
-            packed=bl | ((g << 8) | (0xFF000000U | (r << 16)));
-            sx=size; sy=size; extra=0;
+            t = (int)(float255 * col.z); t = t > 0 ? t : 0; bl = (t < 255 ? t : 255);
+            t = (int)(float255 * col.y); t = t > 0 ? t : 0; g = (t < 255 ? t : 255);
+            t = (int)(float255 * col.x) > 0 ? (int)(float255 * col.x) : 0;
+            r = (t < 255 ? t : 255);
+            packed = bl | ((g << 8) | (0xFF000000U | (r << 16)));
+            sx = size; sy = size; extra = 0;
         }
-        addTruckLight(truck,id,pos,packed,extra,sx,sy);
+        addTruckLight(truck, id, pos, packed, extra, sx, sy);
     }
 }
 #pragma pop
