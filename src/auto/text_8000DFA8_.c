@@ -1399,9 +1399,8 @@ void resetHudList0(void) {
     *(s8 *)(hudList + 0x4) = 0;
 }
 
-/* Clear the second HUD display list (gHudList1): zero its entry count at +0x288 and its active flag at +0x4. */ void resetHudList1(void) {
-    /* Clear the second HUD display list (gHudList1): zero its entry count
-       at +0x288 and its active flag at +0x4. */
+/* Clear the second HUD display list (gHudList1): zero its entry count at +0x288 and its active flag at +0x4. */
+void resetHudList1(void) {
     s8 *hudList;
     s32 *entryCount;
     hudList = (s8 *)&gHudList1;
