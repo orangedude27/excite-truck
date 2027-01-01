@@ -73,7 +73,7 @@ static inline void swap16idx(unsigned char *r, int c) {
     r[c] = r[c + 1];
     r[c + 1] = t;
 }
-extern float fn_801DB514(float grid[4][4], void *, float, float);
+extern float interpolateGridHeightAndNormal(float grid[4][4], void *, float, float);
 
 static inline int sample_tile(int x, int y, float *out_h, int *out_type, void *arg4) {
     int tileX, tileZ, remX, remZ, divX, divY;
@@ -240,7 +240,7 @@ static inline float eval_spline(const float *p, int stride, float t, float *out_
 #pragma processor 750
 #pragma opt_common_subs off
 #pragma scheduling invalid_target
-float fn_801DB514(float grid[4][4], void *out, float t, float u)
+float interpolateGridHeightAndNormal(float grid[4][4], void *out, float t, float u)
 {
   float b[4];
   float a[4];
@@ -311,7 +311,7 @@ int interpolateGroundCells(int arg0, int arg1, float *arg2, int *arg3, void *arg
     }
 
     if (arg5 != 0) {
-        *arg2 = fn_801DB514(grid, arg5, farg0, farg1);
+        *arg2 = interpolateGridHeightAndNormal(grid, arg5, farg0, farg1);
     } else {
         *arg2 = interpolateGridHeight(grid, farg0, farg1);
     }

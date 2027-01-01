@@ -1914,35 +1914,35 @@ void fn_801958D8(void *arg0) {
 
 #pragma scheduling on
 void fn_80195B28(void *arg0, float arg1) {
+    struct TableEntry {
+        float a;
+        float b;
+        float c;
+    };
     float *p = (float *)arg0;
-    float *table;
-    float value;
-    float raw;
-    float scale;
-    unsigned int tableValue;
-    int index;
-    unsigned int selected;
+    const struct TableEntry *table;
+    int cond;
+    int selected;
 
     if (p[0x234 / 4] < p[0x26C / 4] || 0.0f != arg1) {
-        table = (float *)__AXFXGetLfoSinTable_801769CC();
-        if (((0x180201u - (tableValue = *(unsigned int *)((char *)table + 4))) | (tableValue - 0x180201u)) >> 31) {
-            index = *(int *)((char *)arg0 + 0x268);
-            selected = (unsigned int)__cntlzw(index - 1) >> 5;
-            table = lbl_80333308;
+        cond = ((int *)getRaceStateBlock())[1] != 0x180201;
+        if (cond) {
+            selected = *(int *)((char *)arg0 + 0x268) == 1;
+            table = (const struct TableEntry *)lbl_80333308;
             if (selected)
-                table += 3;
+                table += 1;
             {
+                float first = table->a;
                 float base = p[0x26C / 4];
-                float first = table[0];
                 p[0x22C / 4] = base;
-                p[0x234 / 4] = randFloatInRange(3, first, table[1]);
+                p[0x234 / 4] = randFloatInRange(3, first, table->b);
             }
             if (!selected)
                 p[0x234 / 4] *= lbl_8055E56C;
             {
-                float sum = p[0x234 / 4] + p[0x26C / 4];
                 float saved = p[0x220 / 4];
-                float last = table[2];
+                float sum = p[0x234 / 4] + p[0x26C / 4];
+                float last = table->c;
                 p[0x228 / 4] = saved;
                 p[0x234 / 4] = sum;
                 p[0x230 / 4] = last;
@@ -1952,8 +1952,9 @@ void fn_80195B28(void *arg0, float arg1) {
             else
                 p[0x224 / 4] = randFloatInRange(3, sClampMinusOne, gLevelMax);
             if (0.0f != arg1) {
-                raw = p[0x224 / 4];
-                value = (float)__fabs((double)raw);
+                float raw = p[0x224 / 4];
+                float value = (float)__fabs((double)raw);
+                float scale;
                 if (arg1 > 0.0f)
                     scale = gLevelMax;
                 else
@@ -2462,7 +2463,7 @@ typedef struct TruckXf {
  * truck's position) and writes the ground point back as floats: x, the terrain
  * height there, z.  Its second argument comes back as the terrain's surface
  * normal, so it is seeded with the world up for the case where the query finds
- * nothing (queryGroundFromPointNoContext -> resolveGroundSurface -> interpolateGroundCells -> fn_801DB514). */
+ * nothing (queryGroundFromPointNoContext -> resolveGroundSurface -> interpolateGroundCells -> interpolateGridHeightAndNormal). */
 typedef union GroundPoint {
     int word[3];
     float f[3];
@@ -2855,6 +2856,8 @@ extern int fn_80197FE4(void *, void *);
 extern int readProxPairDelta(void *, int, float *);
 extern int readProxPairSpeedDelta(void *, int, float *);
 extern int lbl_802F9578[3];
+#pragma push
+#pragma opt_common_subs off
 void fn_80196DC4(void *arg0)
 {
   struct Cnt
@@ -2887,39 +2890,26 @@ void fn_80196DC4(void *arg0)
     int stride;
     char *base;
   };
-  struct Local
-  {
-    struct Cnt cnt;
-    struct Info info;
-  } L;
-  int c2;
-  int c1;
-  int c0;
-  int *src;
+  struct Cnt cnt;
+  struct Info info;
   char *obj = (char *) arg0;
   float negx;
   float x;
-  float u;
-  float v;
-  float w;
   int s;
   int n;
   int i;
   float zero;
   tickDriverShake(arg0);
   x = *((float *) (obj + 0x274));
-  *((u8 *) (obj + 0x9C)) = 0;
   *((u8 *) (obj + 0x74)) = 0;
+  *((u8 *) (obj + 0x9C)) = 0;
   negx = -x;
-  ;
-  v = 1000.0f;
-  w = 0.0f;
   *((u8 *) (obj + 0xFC)) = 0;
   *((int *) (obj + 0x100)) = 0;
   *((int *) (obj + 0x98)) = 0;
   *((float *) (obj + 0x94)) = -1000.0f;
   *((int *) (obj + 0xC0)) = 0;
-  *((float *) (obj + 0xBC)) = v;
+  *((float *) (obj + 0xBC)) = 1000.0f;
   *((u8 *) (obj + 0x9C)) = 0;
   *((u8 *) (obj + 0x74)) = 0;
   *((float *) (obj + 0xC4)) = negx;
@@ -2927,15 +2917,11 @@ void fn_80196DC4(void *arg0)
   *((float *) (obj + 0xC8)) = x;
   *((float *) (obj + 0xD4)) = x;
   *((u8 *) (obj + 0x11C)) = 0;
-  *((float *) (obj + 0x120)) = w;
-  ((void (*)(int, int, float, float, float, float)) sortProxerRowIndices)(defaultProxer, *((int *) (obj + 0x290)), v, -1000.0f, x, negx);
-  src = (int *) lbl_802F9578;
-  c0 = src[0]; c1 = src[1]; c2 = src[2];
+  *((float *) (obj + 0x120)) = 0.0f;
+  ((void (*)(int, int, float, float, float, float)) sortProxerRowIndices)(defaultProxer, *((int *) (obj + 0x290)), 1000.0f, -1000.0f, x, negx);
+  cnt = *(const struct Cnt *)lbl_802F9578;
   zero = 0.0f;
-  L.cnt.a = c0;
   n = (*((struct Table **) (&defaultProxer)))->count - 1;
-  L.cnt.b = c1;
-  L.cnt.c = c2;
   for (i = 0; i < n; i++)
   {
     struct Table *t = *((struct Table **) (&defaultProxer));
@@ -2950,39 +2936,40 @@ void fn_80196DC4(void *arg0)
     {
       break;
     }
-    L.info.e = e;
+    info.e = e;
     if (e != 0)
     {
-      readProxPairDelta(e, s, &L.info.f[0]);
-      readProxPairSpeedDelta(e, s, &L.info.f[2]);
-      L.info.b = (s == e->w0C) ? (e->b8) : (e->b10);
-      L.info.w = (s == e->w0C) ? (e->w14) : (e->w0C);
+      readProxPairDelta(e, s, &info.f[0]);
+      readProxPairSpeedDelta(e, s, &info.f[2]);
+      info.b = (s == e->w0C) ? (e->b8) : (e->b10);
+      info.w = (s == e->w0C) ? (e->w14) : (e->w0C);
     }
     else
     {
-      L.info.f[0] = zero; L.info.f[1] = zero; L.info.f[2] = zero; L.info.f[3] = zero;
-      L.info.b = 0; L.info.w = 0;
+      info.f[0] = zero; info.f[1] = zero; info.f[2] = zero; info.f[3] = zero;
+      info.b = 0; info.w = 0;
     }
-    if ((*((u8 *) L.info.e)) != 0)
+    if ((*((u8 *) info.e)) != 0)
     {
-      if ((L.cnt.a > 0) && (considerDriverTargetCandidate(arg0, &L.info) != 0))
+      if ((cnt.a > 0) && (considerDriverTargetCandidate(arg0, &info) != 0))
       {
-        L.cnt.a--;
+        cnt.a--;
       }
     }
     else
     {
-      if ((L.cnt.c > 0) && (fn_80197FE4(arg0, &L.info) != 0))
+      if ((cnt.c > 0) && (fn_80197FE4(arg0, &info) != 0))
       {
-        L.cnt.c--;
+        cnt.c--;
       }
-      if ((L.cnt.b > 0) && (considerMovingTruckTarget(arg0, &L.info) != 0))
+      if ((cnt.b > 0) && (considerMovingTruckTarget(arg0, &info) != 0))
       {
-        L.cnt.b--;
+        cnt.b--;
       }
     }
   }
 }
+#pragma pop
 /* Returns 1 when the racer registered at slotIndex is missing or inactive
  * (+0x2A4 clear) -- i.e. the slot has no live racer; 0 when one is active. */
 /* Return 1 when the driver slot slotIndex holds no racer or an inactive one (live flag +0x2A4 clear), 0 when a live racer is registered. */ int isRacerSlotInactive(int slotIndex) {
@@ -3251,7 +3238,7 @@ extern void handleSlotCountOverflow(void *);
 #pragma use_lmw_stmw off
 void fn_8019743C(AIDriver *o, void *arg1) {
     float *out = (float *)arg1;
-    float diff = gLevelMin, scale, limit, f, t, v;
+    float diff = 0.0f, scale, limit, f, t, v;
     AISideData *side;
     int decay = 1, active = 0, fw, sw, md;
     if (o->secondarySide.active || o->primarySide.active) active = 1;
@@ -3286,19 +3273,19 @@ void fn_8019743C(AIDriver *o, void *arg1) {
             o->rightBound = f;
         }
         t = o->avoidDelta;
-        if (t > gLevelMin) {
+        if (t > 0.0f) {
             limit = o->baseHeight + t;
             f = o->leftBound;
             f = f > limit ? f : limit;
             o->leftBound = f;
-        } else if (t < gLevelMin) {
+        } else if (t < 0.0f) {
             limit = o->baseHeight + t;
             f = o->rightBound;
             f = f < limit ? f : limit;
             o->rightBound = f;
         }
-        fw = 0;
         side = 0;
+        fw = 0;
         scale = 2.0f;
         if (o->rightBound < o->leftBound) {
             if (o->primarySide.active && o->secondarySide.active) {
@@ -3352,27 +3339,27 @@ void fn_8019743C(AIDriver *o, void *arg1) {
             f = o->rightBound;
             if (t > f) diff = f - t;
         }
-        if ((float)__fabs(diff) > lbl_80562148) {
+        if ((float)__fabs(diff) > 0.01f) {
             if (isRacerSlotInactive(o->sideCarId)) {
                 o->flags |= 0x40;
-                out[2] -= lbl_80562170;
+                out[2] -= 2.2222223f;
             }
             o->avoidOffset = o->baseHeight + diff;
-            o->avoidDelta = gLevelMin;
+            o->avoidDelta = 0.0f;
             t = (float)__fabs(diff) / 0.61f;
-            f = gLevelMax;
+            f = 1.0f;
             f = f < t ? f : t;
-            f = f > gLevelMin ? f : gLevelMin;
+            f = f > 0.0f ? f : 0.0f;
             v = o->avoidBlend;
             if (v < f) {
-                t = gLevelMax - lbl_80562148 * scale;
+                t = 1.0f - 0.01f * scale;
                 o->avoidBlend = f + t * t * (v - f);
             } else {
                 o->avoidBlend = f + lbl_80562270 * (v - f);
             }
             decay = 0;
-        } else o->avoidDelta = gLevelMin;
-    } else o->avoidDelta = gLevelMin;
+        } else o->avoidDelta = 0.0f;
+    } else o->avoidDelta = 0.0f;
     if (o->avoidBlend > 0.05f) {
         volatile int blending = (o->currentTime - o->crossStartTime) < 1.5f;
         float ef = o->avoidOffset;
@@ -3666,7 +3653,7 @@ extern float lbl_80562184, lbl_80562290, lbl_80562294;
 extern float lbl_8055A48C;
 extern void setAiCarSteerTarget(void *, void *, float, float);
 #pragma scheduling on
-int fn_80197FE4(void *arg0, void *arg1)
+int fn_80197FE4(void * __restrict arg0, void * __restrict arg1)
 {
   int special;
   int mode;
@@ -3817,9 +3804,9 @@ void fn_801981A0(void *arg0, void *arg1) {
             temp_f3c = temp_f3 + var_f4 * (temp_f7 - temp_f3);
             p->speedOrThrottle = temp_f3c;
             o->followBlendX = temp_f3c;
+            temp_f0_2 = (o->followDist - c) / (temp_f6 - c);
             temp_f2 = o->followTargetY;
             temp_f3b = p->steerOrTarget;
-            temp_f0_2 = (o->followDist - c) / (temp_f6 - c);
             var_f5 = (var_f5 < temp_f0_2) ? var_f5 : temp_f0_2;
             var_f5 = (var_f5 > gLevelMin) ? var_f5 : gLevelMin;
             p->steerOrTarget = temp_f2 + var_f5 * (temp_f3b - temp_f2);
@@ -3845,7 +3832,8 @@ void fn_801981A0(void *arg0, void *arg1) {
                     o->followTimer = one;
                     var_f1 = (o->laneSide == 1) ? one : gLevelMax;
                     var_f0 = ((o->followLateral - (lbl_8056221C * (lbl_80562174 * var_f1))) > gLevelMin) ? gLevelMax : sClampMinusOne;
-                    var_f1 = o->followBias + ((lbl_805622A4 * var_f5) * (-var_f0));
+                    var_f0 = -var_f0;
+                    var_f1 = o->followBias + ((lbl_805622A4 * var_f5) * var_f0);
                     var_f1 = (var_f4 < var_f1) ? var_f4 : var_f1;
                     temp_f0_3 = -var_f4;
                     var_f1 = (var_f1 > temp_f0_3) ? var_f1 : temp_f0_3;
@@ -3898,20 +3886,21 @@ extern int getAutomationByte5E(int), getAutomationEntryByte5F(int), getAutomatio
 extern int getOrbitTuningFlag(void), throttleExceedsTurboThreshold(float);
 void fn_80198530(AIDriver *o)
 {
+  float throttle;
+  float brake;
+  int gearDir;
   float pushImpulse[3];
   float normalVec[3];
   float dirVec[3];
   float crossVec[3];
   float vec18[2];
-  float throttle;
-  float brake;
-  int gearDir;
   int c4;
   int c0;
   float f30;
   float f31;
-  throttle = 1.0f;
-  brake = 0.0f;
+  float f29;
+  throttle = gLevelMax;
+  brake = gLevelMin;
   c4 = o->input28 < brake;
   if (c4)
   {
@@ -3923,17 +3912,17 @@ void fn_80198530(AIDriver *o)
   }
   if (c0)
   {
-    float f2 = 0.0f;
-    float f4 = 1.0f;
-    float f3 = (f4 * o->vec40) - (f2 * o->vec44);
+    float f2 = gLevelMin;
+    float f4 = gLevelMax;
+    float f3 = (f4 * o->vec40) + ((-f2) * o->vec44);
     vec18[0] = f2;
     vec18[1] = f4;
     if (c4)
     {
-      float t = (((float) __fabsf(brake)) - f2) / lbl_80562274;
+      float t = (((float) __fabs(brake)) - f2) / lbl_80562274;
       f4 = f4 < t ? f4 : t;
-      f4 = f4 > f2 ? f4 : f2;
-      f30 = 1.0f;
+      f4 = f4 > gLevelMin ? f4 : gLevelMin;
+      f30 = gLevelMax;
       throttle = f30 + (f4 * sClampMinusOne);
       {
         float t2 = (f3 + (lbl_80562268 * o->vehicle->speed128)) / o->scale24C;
@@ -3949,18 +3938,18 @@ void fn_80198530(AIDriver *o)
   else
   {
     float t = o->input20;
-    f30 = 1.0f;
+    f30 = gLevelMax;
     f30 = f30 < t ? f30 : t;
     f30 = f30 > sClampMinusOne ? f30 : sClampMinusOne;
     o->unk1D4 = o->currentTime;
-    if (o->baseHeight > 0.0f)
+    if (o->baseHeight > gLevelMin)
     {
       o->timer1E0 = lbl_805621A0;
     }
     o->flags |= 0x800;
   }
   applyAIDriverOrbitScaling(o);
-  if (0.0f != o->followBlendX)
+  if (gLevelMin != o->followBlendX)
   {
     float v = o->input28;
     v = v < o->followBlendX ? v : o->followBlendX;
@@ -3968,20 +3957,26 @@ void fn_80198530(AIDriver *o)
   }
   gearDir = 1;
   computeAiThrottleBrake(&throttle, &brake, &gearDir, o->input28, PSVECDotProduct(o->vehicle->dir, o->vehicle->vel), o->input2C);
-  f31 = 0.0f;
+  f31 = gLevelMin;
   if ((o->aiMode == 1) && (getEventDeadline() < o->currentTime))
   {
+    float dot;
+    float hi;
+    float lo;
     float f4_2;
     float t;
-    brake = 0.0f;
-    f4_2 = 1.0f;
-    t = (PSVECDotProduct(o->vehicle->dir, o->vehicle->vel) - (lbl_80562230 + o->input28)) / ((lbl_805622A8 + o->input28) - (lbl_80562230 + o->input28));
+    brake = gLevelMin;
+    dot = PSVECDotProduct(o->vehicle->dir, o->vehicle->vel);
+    hi = lbl_805622A8 + o->input28;
+    f4_2 = gLevelMax;
+    lo = lbl_80562230 + o->input28;
+    t = (dot - lo) / (hi - lo);
     f4_2 = f4_2 < t ? f4_2 : t;
-    f4_2 = f4_2 > 0.0f ? f4_2 : 0.0f;
-    f31 = 0.0f + (f4_2 * 1.0f);
-    if (__fabsf(o->input28) <= (*((float *) s_floatEpsilon)))
+    f4_2 = f4_2 > gLevelMin ? f4_2 : gLevelMin;
+    f31 = gLevelMin + (f4_2 * gLevelMax);
+    if ((float)__fabs(o->input28) <= (*((float *) s_floatEpsilon)))
     {
-      brake = 1.0f;
+      brake = gLevelMax;
     }
   }
   {
@@ -3995,19 +3990,19 @@ void fn_80198530(AIDriver *o)
         float v2 = (o->maxSlotCount < lbl_80562174) ? (lbl_8056229C) : (sTuning444);
         if ((o->input28 - o->speed) < v2)
         {
-          throttle = 0.0f;
+          throttle = gLevelMin;
         }
       }
     }
   }
   if (o->flags & 0x40)
   {
-    throttle = 0.0f;
+    throttle = gLevelMin;
   }
-  if ((o->flags & 0x1150) == 0x1150)
+  if (((u32)o->flags & 0x1150u) == 0x1150u)
   {
-    f30 = 0.0f;
-    brake = 1.0f;
+    f30 = gLevelMin;
+    brake = gLevelMax;
   }
   if (o->aiMode != 3)
   {
@@ -4020,7 +4015,7 @@ void fn_80198530(AIDriver *o)
   {
   case 2:
     brake = lbl_8056215C;
-    throttle = 0.0f;
+    throttle = gLevelMin;
     break;
   case 1:
     if (o->speed > lbl_805622AC)
@@ -4032,9 +4027,10 @@ void fn_80198530(AIDriver *o)
     break;
   }
   o->brakeDecay = o->brakeDecay * lbl_805622B0;
+  f29 = gLevelMax;
   if (brake > lbl_80562148)
   {
-    throttle = 0.0f;
+    throttle = gLevelMin;
   }
   if (o->vehicle->wheelContactCount == 0)
   {
@@ -4051,26 +4047,27 @@ void fn_80198530(AIDriver *o)
   {
     setCarGearDir(o->vehicle, gearDir);
   }
-  setTruckFloat25E8((int) o->vehicle, 1.0f);
+  setTruckFloat25E8((int) o->vehicle, f29);
   if (gearDir == (-1))
   {
-    if ((o->vehicle->wheelContactCount >= 3) && (o->vehicle->metric25D4 < lbl_805622B4))
+    AIVehicle *veh = o->vehicle;
+    if ((veh->wheelContactCount >= 3) && (veh->metric25D4 < lbl_805622B4))
     {
-      float f2_2 = 1.0f;
+      float f2_2 = gLevelMax;
       float f1;
-      f2_2 = f2_2 < throttle ? throttle : f2_2;
-      f2_2 = f2_2 > 0.0f ? f2_2 : 0.0f;
+      f2_2 = f2_2 < throttle ? f2_2 : throttle;
+      f2_2 = f2_2 > gLevelMin ? f2_2 : gLevelMin;
       f1 = lbl_805622B8 * f2_2;
-      pushImpulse[0] = o->vehicle->dir[0] * f1;
-      pushImpulse[1] = o->vehicle->dir[1] * f1;
-      pushImpulse[2] = o->vehicle->dir[2] * f1;
-      applyForceAtPoint(o->vehicle, pushImpulse, o->vehicle->pos, f1);
+      pushImpulse[0] = veh->dir[0] * f1;
+      pushImpulse[1] = veh->dir[1] * f1;
+      pushImpulse[2] = veh->dir[2] * f1;
+      applyForceAtPoint(o->vehicle, pushImpulse, veh->pos, f1);
     }
   }
-  if ((o->flags & 0x140) == 0x140)
+  if (((u32)o->flags & 0x140u) == 0x140u)
   {
     updateVehicleAIDriving(o, 0);
-    setTruckFloat25EC(o->vehicle, 1.0f);
+    setTruckFloat25EC(o->vehicle, gLevelMax);
   }
   else
   {
@@ -4094,7 +4091,7 @@ void fn_80198530(AIDriver *o)
     int r4;
     if (getAutomationByte5E(o->carIndex) != 0)
     {
-      o->vehicle->turboMeter25A0 = 0.0f;
+      o->vehicle->turboMeter25A0 = gLevelMin;
     }
     f29 = lbl_8056227C;
     r28 = 0;
@@ -4115,19 +4112,19 @@ void fn_80198530(AIDriver *o)
         int turboReady = o->vehicle->turboMeter25A0 >= lbl_805622C0;
         if (r30 != 0)
         {
-          if (turboReady && r28)
+          if (!turboReady || r28)
           {
             o->flags |= 0x400;
             o->boostWaitTime = lbl_805621A0;
           }
-          else if (o->boostWaitTime < 0.0f)
+          else if (o->boostWaitTime < gLevelMin)
           {
             o->boostWaitTime = o->currentTime;
           }
         }
       }
       {
-        int hasTurbo = o->vehicle->turboTimer2588 > 0.0f;
+        int hasTurbo = o->vehicle->turboTimer2588 > gLevelMin;
         if (hasTurbo)
         {
           float cooldown = getAiBoostCooldownTime();
@@ -4149,26 +4146,27 @@ void fn_80198530(AIDriver *o)
   }
   if (getAutomationEntryByte60(o->carIndex) != 0)
   {
-    o->vehicle->boostScale5F0 = 0.0f;
+    o->vehicle->boostScale5F0 = gLevelMin;
   }
   else
   {
-    o->vehicle->boostScale5F0 = 1.0f;
+    o->vehicle->boostScale5F0 = gLevelMax;
   }
   if (o->speed > lbl_805622C4)
   {
     float v = lbl_805622C8;
     float diff = o->input28 - o->speed;
     v = v < diff ? v : diff;
-    v = v > 0.0f ? v : 0.0f;
-    if (((v > 0.0f) && (__fabsf(f30) < lbl_80562274)) && (isRacerProgressBelowThreshold(o->carIndex) != 0))
+    v = v > gLevelMin ? v : gLevelMin;
+    if (((v > gLevelMin) && ((float)__fabs(f30) < lbl_80562274)) && (isRacerProgressBelowThreshold(o->carIndex) != 0))
     {
+      AIVehicle *veh = o->vehicle;
       float *a5;
       float mag;
-      getGroundHeightAndNormal(normalVec, o->vehicle->pos[0], o->vehicle->pos[2]);
+      getGroundHeightAndNormal(normalVec, veh->pos[0], veh->pos[2]);
       a5 = o->currPathTangent;
       dirVec[0] = a5[2];
-      dirVec[1] = 0.0f;
+      dirVec[1] = gLevelMin;
       dirVec[2] = a5[3];
       PSVECCrossProduct(normalVec, dirVec, crossVec);
       PSVECCrossProduct(crossVec, normalVec, dirVec);
@@ -4176,8 +4174,8 @@ void fn_80198530(AIDriver *o)
       {
         float f2 = lbl_80562148;
         float inv;
-        f2 = f2 < mag ? f2 : mag;
-        inv = 1.0f / f2;
+        f2 = f2 > mag ? f2 : mag;
+        inv = gLevelMax / f2;
         dirVec[0] = dirVec[0] * inv;
         dirVec[2] = dirVec[2] * inv;
         dirVec[1] = (dirVec[1] * inv) * lbl_80562194;
@@ -4186,7 +4184,7 @@ void fn_80198530(AIDriver *o)
           dirVec[0] = dirVec[0] * scale;
           dirVec[1] = dirVec[1] * scale;
           dirVec[2] = dirVec[2] * scale;
-          applyForceAtPoint(o->vehicle, dirVec, o->vehicle->pos, dirVec[1]);
+          applyForceAtPoint(o->vehicle, dirVec, veh->pos, dirVec[1]);
         }
       }
     }
