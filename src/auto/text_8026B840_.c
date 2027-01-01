@@ -112,6 +112,7 @@ typedef struct Words12 { u32 w[12]; } Words12;
 #pragma dont_inline off
 
 #pragma push
+#pragma processor 750
 void fn_8026B8A0(void) {
 #pragma opt_common_subs off
     s32 a, b, c;
