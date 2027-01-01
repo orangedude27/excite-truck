@@ -50,9 +50,10 @@ typedef struct {
     s32 count;
     s32 limit;
     s32 pad0c;
-    ModelEntry* ptr10;
+    ModelEntry* mechaHeader;
     s32 cap;
 } ModelEntryArray;
+#define ptr10 mechaHeader
 extern void* getTrackRootObject(void);
 extern s32 constructNewArray(void*, void*, void*, s32, s32);
 extern s32 operatorNewArray(s32, void*);
