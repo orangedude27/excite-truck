@@ -280,7 +280,7 @@ extern "C" char *strstr(const char *, const char *);
 extern void clearStringList(void *list, int capacity);
 extern void appendSuffixToStringList(void *buffer, int capacity, int suffix);
 extern int getLeagueData(int league);
-extern int findRaceEventIndex(void *arg0);
+extern int findRaceEventIndex(void *eventName);
 extern int getCarClassTypeByName(void);
 extern int findChassisClassType(int chassisName);
 extern void assertEveFieldAbsent(char *fieldName, void *fieldChecker, char *ownerName);
