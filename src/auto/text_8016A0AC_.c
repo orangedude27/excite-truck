@@ -563,7 +563,7 @@ struct PathAEntry {
     u8 flag;
     s32 id;
     Entry28 *model;
-    Xform_Path xf;
+    f32 xf[12];
     u8 b3c;
     u8 b3d;
     f32 f40;
