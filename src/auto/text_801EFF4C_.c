@@ -995,7 +995,6 @@ void drawWheelInstance(void *instance, int lodIndex, float spinAngle) {
 
 #pragma push
 #pragma scheduling invalid_target
-/* Panic if any of the 64 wheel-module slots in gWheelEntryTable are still allocated. */
 /* Shutdown assertion: panic if any of the 64 wheel-entry slots is still allocated. */ int assertWheelModsReleased(void *caller) {
     int *slot = gWheelEntryTable;
     int index = 0;
