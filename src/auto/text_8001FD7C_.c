@@ -2,7 +2,7 @@
 extern int s_stageIndex, s_difficultyType;
 extern int s_lastTipIndex, s_tipTextId, s_eventNameText, s_eventSubtextId;
 extern unsigned char s_eventIsTutorial;
-extern signed char s_isNonExciteEvent;
+extern unsigned char s_isNonExciteEvent;
 extern struct lbl_8035BAD8_t { float f0; int f4; int f8; } s_overlayStats;
 extern char s_tipTextBuffer[];
 extern int getEveRecord(int);
@@ -660,7 +660,6 @@ void drawTipsOverlay(int arg0, float arg1)
   float f5;
   float t0;
   float t1;
-  int n = 0x40;
   float f25;
   float f26;
   float f27;
@@ -670,78 +669,62 @@ void drawTipsOverlay(int arg0, float arg1)
   float outB;
   float outC;
   float outD;
-  float g;
-  float u;
-  float v;
-  int alpha;
-  float f25b;
-  float f26b;
-  float f24;
-  int i;
-  int svals[3];
-  void *res;
-  char ch;
+  int notNonExcite;
   char *base = s_tipsConfig;
-  f5 = (isWidescreenMode() != 0) ? (lbl_80560500) : (lbl_805604B4);
-  t1 = (f32) sScreenHeight;
+
+  f5 = (isWidescreenMode() != 0) ? lbl_80560500 : lbl_805604B4;
+  t0 = (f32)sScreenWidth;
+  t1 = (f32)sScreenHeight;
   f27 = lbl_805604FC * t1;
-  t0 = (f32) sScreenWidth;
   f25 = (lbl_805604F8 * t0) + f5;
   f28 = f27 - lbl_80560504;
   f26 = lbl_80560504 + f25;
   f29 = f28 - lbl_80560504;
-  color = (((arg0 << 16) << 8) | 0xFF0000) | 0xFFFF;
+  color = (arg0 << 24) | 0xFFFFFF;
   colorTable[0] = 0xff259327;
   colorTable[1] = 0xffb71b00;
   colorTable[2] = 0xff003fa8;
   color2 = colorTable[s_difficultyType];
-  if (s_eventIsTutorial == 0)
+  if (s_eventIsTutorial != 0)
   {
     color2 = 0;
   }
   drawTexturedQuad(sTipsTex2, color2, f25, f27, f26 - f25, f27 - f28, lbl_805604B4, lbl_805604B4, lbl_805604B8, lbl_805604B8);
-  drawTexturedQuad(sTipsTex3, color2, f25, f28, f26 - f25, f28 - f29, lbl_805604B4, lbl_805604B4, (float) lbl_805604B8, lbl_805604B8);
+  drawTexturedQuad(sTipsTex3, color2, f25, f28, f26 - f25, f28 - f29, lbl_805604B4, lbl_805604B4, lbl_805604B8, lbl_805604B8);
   drawTexturedQuad(sTipsTex0, color, f25, f27, f26 - f25, f27 - f28, lbl_805604B4, lbl_805604B4, lbl_805604B8, lbl_805604B8);
   drawTexturedQuad(sTipsTex1, color, f25, f28, f26 - f25, f28 - f29, lbl_805604B4, lbl_805604B4, lbl_805604B8, lbl_805604B8);
   gameToScreenPosition(lbl_80560508, lbl_8056050C, &outA, &outB, 2);
   gameToScreenPosition(lbl_80560508, lbl_80560510, &outC, &outD, 2);
   drawTextLine(s_eventNameText, sTipsFontMain, color, 9, outA, outB, lbl_80560514, lbl_805604B4, lbl_805604B8);
   drawTextLine(s_eventSubtextId, sTipsFontMain, color, 9, outC, outD, lbl_80560518, lbl_805604B4, lbl_805604B8);
-  if ((s_eventIsTutorial == 0) && (s_isNonExciteEvent != 0))
+
+  notNonExcite = (s_isNonExciteEvent == 0);
+  if (s_eventIsTutorial == 0 && s_isNonExciteEvent != 0)
   {
-    g = lbl_805604D8;
+    float g;
+    float f25b;
+    float f26b;
+    int alpha;
+
     if (arg1 < lbl_805604D8)
     {
-      goto g1done;
+      g = lbl_805604D8;
     }
-    g = lbl_805604B8;
-    if (arg1 <= lbl_805604B8)
+    else if (arg1 > lbl_805604B8)
     {
-      goto g1b;
+      g = lbl_805604B8;
     }
-    goto g1done;
-    g1b:
-    u = lbl_805604DC * arg1;
-
-    v = lbl_805604E0 * arg1;
-    u = u * arg1;
-    v = v * arg1;
-    u = arg1 * u;
-    g = lbl_805604B4;
-    if (arg1 > lbl_805604B4)
+    else if (arg1 > lbl_805604B4)
     {
-      g = v + u;
+      g = (arg1 * ((lbl_805604DC * arg1) * arg1)) + ((lbl_805604E0 * arg1) * arg1);
     }
     else
     {
-      g = u - ((unsigned char) ((unsigned long) v));
+      g = (arg1 * ((lbl_805604DC * arg1) * arg1)) - ((lbl_805604E0 * arg1) * arg1);
     }
-    g1done:
-    alpha = ((arg0 * 0xC0) / 255) << 24;
-
-    alpha |= 0xFF0000 | 0xFFFF;
+    alpha = (((arg0 * 0xC0) / 255) << 24) | 0xFFFFFF;
     f25b = (lbl_805604FC * lbl_80560520) - lbl_80560524;
-    f26b = (((f32) sScreenWidth) * (g * lbl_8056051C)) - lbl_80560528;
+    f26b = (((f32)sScreenWidth) * (lbl_8056051C * g)) - lbl_80560528;
     drawUiFrameAt(alpha, sTipsArtSetAlt, f26b, f25b, lbl_8056052C);
     if (lbl_8055D671 == 0)
     {
@@ -750,47 +733,38 @@ void drawTipsOverlay(int arg0, float arg1)
     }
     if (lbl_8035BAF0.f8 != cacheGeneration)
     {
-      resolveLocalizedMessage();
+      resolveLocalizedMessage(&lbl_8035BAF0);
     }
     getTextWidth(sTipsFontMain, lbl_8035BAF0.f4, lbl_805604B8);
     Text_drawWordWrapped(s_tipTextId, sTipsFontMain, -1, 0x11, 0, lbl_805604C8 + f26b, f25b - lbl_80560530, lbl_80560534, lbl_80560538, lbl_805604B4, lbl_805604B8);
   }
-  if (((s_eventIsTutorial == 0) && ((((((s_isNonExciteEvent & 0xFF) & 0xFF) & 0xFF) & 0xFF) & 0xFF) == 0)) && (getRecordEntryCount() == 1))
+
+  if (s_eventIsTutorial == 0 && notNonExcite && getRecordEntryCount() == 1)
   {
-    g = lbl_805604D8;
+    float g;
+    float f24;
+    int alpha;
+    int svals[3];
+    unsigned int i;
+
     if (arg1 < lbl_805604D8)
     {
-      goto g2done;
+      g = lbl_805604D8;
     }
-    g = lbl_805604B8;
-    if (arg1 > lbl_805604B8)
+    else if (arg1 > lbl_805604B8)
     {
-      goto g2done;
+      g = lbl_805604B8;
     }
-    u = lbl_805604DC * arg1;
-    v = lbl_805604E0 * arg1;
-    u = u * arg1;
-    v = v * arg1;
-    u = u * arg1;
-    g = lbl_805604B4;
-    if (arg1 > lbl_805604B4)
+    else if (arg1 > lbl_805604B4)
     {
-      g = v + u;
-    }
-    else
-      if (t0)
-    {
-      g = u - v;
+      g = (arg1 * ((lbl_805604DC * arg1) * arg1)) + ((lbl_805604E0 * arg1) * arg1);
     }
     else
     {
-      g = u - v;
+      g = (arg1 * ((lbl_805604DC * arg1) * arg1)) - ((lbl_805604E0 * arg1) * arg1);
     }
-    g2done:
-    f24 = (((f32) sScreenHeight) * ((0, lbl_8056051C * g))) - lbl_8056053C;
-
-    alpha = ((arg0 * 0xC0) / 255) << 24;
-    alpha |= 0xFF0000 | 0xFFFF;
+    f24 = (((f32)sScreenWidth) * (lbl_8056051C * g)) - lbl_8056053C;
+    alpha = (((arg0 * 0xC0) / 255) << 24) | 0xFFFFFF;
     drawUiFrameAt(alpha, sTipsArtSetAlt, f24, lbl_8056050C, lbl_80560540);
     svals[0] = lbl_802ED850[0];
     svals[1] = lbl_802ED850[1];
@@ -798,36 +772,37 @@ void drawTipsOverlay(int arg0, float arg1)
     for (i = 0; i < 3; i++)
     {
       char buf[0x40] = {0};
-      textId = (int) (&lbl_80558DA0);
+      textId = (int)(&lbl_80558DA0);
       switch (svals[i])
       {
         case 0:
           textId = getStatTypeName(0x22205);
-          getStatValueText(0x22205, (unsigned char *) buf, 0x40);
+          getStatValueText(0x22205, (unsigned char *)buf, 0x40);
           break;
 
         case 1:
           textId = getStatTypeName(0x40901);
-          getStatValueText(0x40901, (unsigned char *) buf, 0x40);
+          getStatValueText(0x40901, (unsigned char *)buf, 0x40);
           break;
 
         case 2:
           textId = getStatTypeName(0x40902);
-          getStatValueText(0x40902, (unsigned char *) buf, 0x40);
+          getStatValueText(0x40902, (unsigned char *)buf, 0x40);
           break;
 
         case 3:
           textId = getStatTypeName(0x41206);
-          getStatValueText(0x41206, (unsigned char *) buf, 0x40);
+          getStatValueText(0x41206, (unsigned char *)buf, 0x40);
           break;
 
         case 4:
           textId = getStatTypeName(0x20507);
-          getStatValueText(0x20507, (unsigned char *) buf, 0x40);
+          getStatValueText(0x20507, (unsigned char *)buf, 0x40);
           break;
 
         case 5:
           buf[0] = 0;
+          textId = (int)(&lbl_80558DA0);
           break;
 
         case 6:
@@ -836,119 +811,105 @@ void drawTipsOverlay(int arg0, float arg1)
           break;
 
         case 7:
-          if (getRecordEntryCount() != 1)
-        {
-          if (arg1 || buf)
+          if (getRecordEntryCount() == 1)
           {
-            buf[0] = 0;
+            textId = getLocalizedText(&base[0x1c4]);
+            writeTextNumber(buf, 0x40, s_overlayStats.f4);
           }
           else
           {
             buf[0] = 0;
+            textId = (int)(&lbl_80558DA0);
           }
-        }
-        else
-        {
-          textId = getLocalizedText(&base[((((((((0x1c4 & 0xFFu) & 0xFFu) & 0xFFu) & 0xFFu) & 0xFFu) & 0xFFu) & 0xFFu) & 0xFFu) & 0xFFu]);
-          writeTextNumber(buf, 0x40, s_overlayStats.f4);
-        }
           break;
 
         case 8:
           if (getRecordEntryCount() == 1)
-        {
-          textId = getLocalizedText(&base[0x1d4]);
-          formatTime(buf, 0x40, 2, s_overlayStats.f0);
-        }
-        else
-        {
-          buf[0] = 0;
-        }
-          break;
-
-        case 9:
-          res = getContestRecordEntry(getCurrentIdentSlot(), s_stageIndex, s_difficultyType, 0);
-        {
-          char *d = buf;
-          char *s;
-          if ((res != 0) && (((*((int *) (((char *) res) + 8))) + 1) >= (0 + 1)))
           {
-            s = __AXGetStackHead();
+            textId = getLocalizedText(&base[0x1d4]);
+            formatTime(buf, 0x40, 2, s_overlayStats.f0);
           }
           else
           {
+            buf[0] = 0;
+            textId = (int)(&lbl_80558DA0);
+          }
+          break;
+
+        case 9:
+        {
+          void *res = getContestRecordEntry(getCurrentIdentSlot(), s_stageIndex, s_difficultyType, 0);
+          if (res != 0 && *(int *)((char *)res + 8) >= 0)
+          {
+            char *s = __AXGetStackHead(*(int *)((char *)res + 8));
+            char *d = buf;
             int n = 0x40;
-            s = gStatFallbackText;
-          }
-          do
-          {
-            ch = *(s++);
-            *(d++) = ch;
-            if (ch == 0)
+            while ((*d++ = *s++) != 0)
             {
-              break;
+              if (--n <= 0)
+              {
+                d[-1] = 0;
+                break;
+              }
             }
-            n--;
           }
-          while (n > 0);
-          if ((n - 1) <= (0 - 1))
+          else
           {
-            d[-1] = 0;
+            char *s = gStatFallbackText;
+            char *d = buf;
+            int n = 0x40;
+            while ((*d++ = *s++) != 0)
+            {
+              if (--n <= 0)
+              {
+                d[-1] = 0;
+                break;
+              }
+            }
           }
-        }
           textId = getLocalizedText(&base[0x1e8]);
           break;
+        }
 
         case 10:
-          res = getContestRecordEntry(getCurrentIdentSlot(), s_stageIndex, s_difficultyType, 0);
-          if ((res != 0) && ((*((int *) (((char *) res) + 4))) >= 0))
         {
-          writeTextNumber(buf, 0x40, *((int *) (((char *) res) + 4)));
-        }
-        else
-        {
-          char *d = buf;
-          char *s = gStatFallbackText;
-          do
+          void *res = getContestRecordEntry(getCurrentIdentSlot(), s_stageIndex, s_difficultyType, 0);
+          if (res != 0 && *(int *)((char *)res + 4) >= 0)
           {
-            ch = *(s++);
-            *(d++) = ch;
-            if (ch == 0)
+            writeTextNumber(buf, 0x40, *(int *)((char *)res + 4));
+          }
+          else
+          {
+            char *s = gStatFallbackText;
+            char *d = buf;
+            int n = 0x40;
+            while ((*d++ = *s++) != 0)
             {
-              break;
+              if (--n <= 0)
+              {
+                d[-1] = 0;
+                break;
+              }
             }
-            n--;
           }
-          while (n > 0);
-          if (n <= 0)
-          {
-            d[-1] = 0;
-          }
-        }
           textId = getLocalizedText(&base[0x1fc]);
           break;
-
-        default:
-          buf[0] = lbl_805604B4 * 0;
-          break;
-
+        }
       }
 
       {
-        float f23;
-        f23 = f27 - (f26 * (((f32) i) - f25));
-        drawTextLine(textId, sTipsFontMain, color, 0x11, f29 + f24, f23, lbl_8056054C, lbl_805604B4, lbl_805604B8);
+        float f23 = lbl_80560544 - (lbl_80560548 * (f32)(int)i);
+        drawTextLine(textId, sTipsFontMain, color, 0x11, lbl_805604C8 + f24, f23, lbl_8056054C, lbl_805604B4, lbl_805604B8);
         if (svals[i] != 8)
         {
-          drawTextLine((int) buf, sTipsFontMain, color, 0x12, (f28 + f24) - f29, f23, lbl_8056054C, lbl_805604B4, lbl_805604B8);
+          drawTextLine((int)buf, sTipsFontMain, color, 0x12, (lbl_80560540 + f24) - lbl_805604C8, f23, lbl_8056054C, lbl_805604B4, lbl_805604B8);
         }
         else
         {
-          drawTextLine((int) buf, sTipsFontAlt, color, 0x12, lbl_805604C4 + ((f28 + f24) - f29), arg1 + f23, lbl_80560550, lbl_805604B4, arg1);
+          drawTextLine((int)buf, sTipsFontAlt, color, 0x12, lbl_805604C4 + ((lbl_80560540 + f24) - lbl_805604C8), lbl_805604B8 + f23, lbl_80560550, lbl_805604B4, lbl_805604B8);
         }
       }
     }
-
   }
 }
 #pragma ppc_psq_save reset
