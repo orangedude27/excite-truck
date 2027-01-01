@@ -657,7 +657,15 @@ extern int lbl_802ED850[3];
 extern int lbl_80558DA0;
 #pragma processor 750
 #pragma ppc_psq_save off
-void drawTipsOverlay(int arg0, float arg1)
+/**
+ * Draws the event tips overlay: the two tip texture panels (tinted by the event's
+ * difficulty color, blanked during tutorial mode), the event name and subtitle, and
+ * — for non-Excite events with a single contest record — a stats board. overlayAlpha
+ * is the fade alpha (0..255) applied to every text and frame color; slideT is a
+ * transition value in [-1, 1] eased by a smoothstep-style curve that slides the
+ * frames and tip text in horizontally.
+ */
+void drawTipsOverlay(int overlayAlpha, float slideT)
 {
   int notNonExcite;
   char *base = s_tipsConfig;
@@ -682,7 +690,7 @@ void drawTipsOverlay(int arg0, float arg1)
   f28 = f27 - 256.0f;
   f26 = 256.0f + f25;
   f29 = f28 - 256.0f;
-  color = (arg0 << 24) | 0xFFFFFF;
+  color = (overlayAlpha << 24) | 0xFFFFFF;
   colorTable[0] = 0xff259327;
   colorTable[1] = 0xffb71b00;
   colorTable[2] = 0xff003fa8;
@@ -707,25 +715,25 @@ void drawTipsOverlay(int arg0, float arg1)
     float f25b;
     float f26b;
 
-    if (arg1 < -1.0f)
+    if (slideT < -1.0f)
     {
       g = -1.0f;
     }
-    else if (arg1 > 1.0f)
+    else if (slideT > 1.0f)
     {
       g = 1.0f;
     }
-    else if (arg1 > 0.0f)
+    else if (slideT > 0.0f)
     {
-      g = (arg1 * ((-2.0f * arg1) * arg1)) + ((3.0f * arg1) * arg1);
+      g = (slideT * ((-2.0f * slideT) * slideT)) + ((3.0f * slideT) * slideT);
     }
     else
     {
-      g = (arg1 * ((-2.0f * arg1) * arg1)) - ((3.0f * arg1) * arg1);
+      g = (slideT * ((-2.0f * slideT) * slideT)) - ((3.0f * slideT) * slideT);
     }
     f26b = (((f32)sScreenWidth) * (4.0f * g)) - 225.0f;
     f25b = (0.5f * lbl_80560520) - 80.0f;
-    drawUiFrameAt((((arg0 * 0xC0) / 255) << 24) | 0xFFFFFF, sTipsArtSetAlt, f26b, f25b, 450.0f);
+    drawUiFrameAt((((overlayAlpha * 0xC0) / 255) << 24) | 0xFFFFFF, sTipsArtSetAlt, f26b, f25b, 450.0f);
     if (lbl_8055D671 == 0)
     {
       initLocalizedMessage(&lbl_8035BAF0, &base[0x1a8]);
@@ -744,24 +752,24 @@ void drawTipsOverlay(int arg0, float arg1)
     float g;
     float f24;
 
-    if (arg1 < -1.0f)
+    if (slideT < -1.0f)
     {
       g = -1.0f;
     }
-    else if (arg1 > 1.0f)
+    else if (slideT > 1.0f)
     {
       g = 1.0f;
     }
-    else if (arg1 > 0.0f)
+    else if (slideT > 0.0f)
     {
-      g = (arg1 * ((-2.0f * arg1) * arg1)) + ((3.0f * arg1) * arg1);
+      g = (slideT * ((-2.0f * slideT) * slideT)) + ((3.0f * slideT) * slideT);
     }
     else
     {
-      g = (arg1 * ((-2.0f * arg1) * arg1)) - ((3.0f * arg1) * arg1);
+      g = (slideT * ((-2.0f * slideT) * slideT)) - ((3.0f * slideT) * slideT);
     }
     f24 = (((f32)sScreenWidth) * (4.0f * g)) - 160.0f;
-    drawUiFrameAt((((arg0 * 0xC0) / 255) << 24) | 0xFFFFFF, sTipsArtSetAlt, f24, 40.0f, 320.0f);
+    drawUiFrameAt((((overlayAlpha * 0xC0) / 255) << 24) | 0xFFFFFF, sTipsArtSetAlt, f24, 40.0f, 320.0f);
     {
       int svals[3] = { 10, 8, 9 };
       unsigned int i;
