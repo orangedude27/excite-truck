@@ -222,27 +222,27 @@ void TrackMusic_onIdentityEvent(long contextIndex, long event) {
 void trackMusicShufflePlayOrder(void)
 {
   long songCount;
-  long i;
+  long trackIndex;
   songCount = gTrackMusicPathList.m_count;
   gTrackMusicPlayOrder.m_count = 0;
   if (songCount != 0)
   {
-    for (i = 0; i < songCount; i++)
+    for (trackIndex = 0; trackIndex < songCount; trackIndex++)
     {
-      long *p;
-      p = &gTrackMusicPlayOrder.m_entries[gTrackMusicPlayOrder.m_count++];
-      *p = i;
+      long *slot;
+      slot = &gTrackMusicPlayOrder.m_entries[gTrackMusicPlayOrder.m_count++];
+      *slot = trackIndex;
     }
 
-    for (i = 0; i < gTrackMusicPlayOrder.m_count; i++)
+    for (trackIndex = 0; trackIndex < gTrackMusicPlayOrder.m_count; trackIndex++)
     {
       long swapIndex;
-      long *e;
+      long *entries;
       
       swapIndex = randomInt(6, gTrackMusicPlayOrder.m_count);
-      songCount = (e = gTrackMusicPlayOrder.m_entries)[i];
-      e[i] = e[swapIndex];
-      e[swapIndex] = songCount;
+      songCount = (entries = gTrackMusicPlayOrder.m_entries)[trackIndex];
+      entries[trackIndex] = entries[swapIndex];
+      entries[swapIndex] = songCount;
     }
     gTrackMusicOrderCursor = 0;
   }
@@ -398,9 +398,9 @@ null_result:
 extern int findTrackMusicPathIndex(void *);
 #pragma scheduling invalid_target
 int getCurrentTrackMusicIndex(void) {
+    struct TrackMusicList *list = &gTrackMusicPathList;
     void *p;
-    int count = ((int *)&gTrackMusicPathList)[1];
-    if (count == 0) {
+    if (list->m_count == 0) {
         return ((int (*)(int))trackMusicNoneSong)(0);
     }
     p = getCurrentTrackMusicPath();
@@ -1053,8 +1053,12 @@ extern "C" void fn_8021095C(void) {
     };
 #define layout ((Layout *)gTrackMusicResource)
 #define COPY_ENTRY(dst, src) do { \
+        long _y, _x; \
         (dst).f0 = (src)->f0; \
-        *(long long *)&(dst).f4 = *(long long *)&(src)->f4; \
+        _x = *(long *)&(src)->f4; \
+        _y = *(long *)&(src)->f8; \
+        *(long *)&(dst).f4 = _x; \
+        *(long *)&(dst).f8 = _y; \
         (dst).fC = (src)->fC; \
         (dst).f10 = (src)->f10; \
         (dst).f14 = (src)->f14; \
@@ -1062,9 +1066,12 @@ extern "C" void fn_8021095C(void) {
         (dst).f1C = (src)->f1C; \
     } while (0)
 #define COPY_ROW(dst, src) do { \
+        long _x, _y; \
         (dst).id = (src)->id; \
-        (dst).x = (src)->x; \
-        (dst).y = (src)->y; \
+        _x = (src)->x; \
+        _y = (src)->y; \
+        (dst).x = _x; \
+        (dst).y = _y; \
         (dst).justification = (src)->justification; \
         (dst).scale = (src)->scale; \
         (dst).unk14 = (src)->unk14; \
@@ -1086,7 +1093,7 @@ extern "C" void fn_8021095C(void) {
     struct Entry *a, *b, *c, *w;
     struct Record_802101F8 *d;
     unsigned long color;
-    long first, i, offset, sel, pic;
+    long first, i, sel, pic;
 
     if (gAXFXFree != 0) {
         ((void (*)(void))gAXFXFree)();
@@ -1110,19 +1117,16 @@ extern "C" void fn_8021095C(void) {
         c = layout->entry(gItem1Name);
         if (a != 0 && b != 0 && c != 0) {
             bx = b->f4 - a->f4;
-            dx = c->f4 - a->f4;
             by = b->f8 - a->f8;
+            dx = c->f4 - a->f4;
             dy = c->f8 - a->f8;
         }
         d = layout->picture(base + 0xAC);
-        if (d != 0) {
-            if (a != 0) {
-                ox = *(float *)&d->x - a->f4;
-                oy = *(float *)&d->y - a->f8;
-            }
+        if (d != 0 && a != 0) {
+            ox = *(float *)&d->x - a->f4;
+            oy = *(float *)&d->y - a->f8;
         }
         first = gTrackMusicPage * 10;
-        offset = first * 4;
         i = first;
         while (i < gTrackMusicPathList.m_count && i < first + 10) {
             COPY_ENTRY(e, a);
@@ -1131,7 +1135,7 @@ extern "C" void fn_8021095C(void) {
             COPY_ENTRY(g, b);
             g.f4 = e.f4 + bx;
             g.f8 = e.f8 + by;
-            if (i - first == gTrackMusicSelection) {
+            if (gTrackMusicSelection == i - first) {
                 d = layout->picture(base + 0xAC);
                 if (d != 0) {
                     COPY_ROW(row, d);
@@ -1149,7 +1153,6 @@ extern "C" void fn_8021095C(void) {
             }
             hudSetEntryText(&e, gPercentS, path);
             hudSetEntryText(&g, gRowNumberFmt, i + 1);
-            offset += 4;
             i++;
         }
         w = layout->entry(base + 0xB8);
