@@ -455,7 +455,7 @@ void updateProxPairPredictions(Proxer *proxer) {
             nearFlag = 1;
         ((ProxPair *)((char *)proxer->pairs + pairOffset))->near = nearFlag;
         ((ProxPair *)((char *)proxer->pairs + pairOffset))->time = defaultTime;
-        if (B(rowA, 0x16) & B(rowB, 0x16)) {
+        if (((ProxRow *)rowA)->state & ((ProxRow *)rowB)->state) {
             __repair_phase_pair = (char *)I(proxer, 8) + pairOffset;
             if (!B(__repair_phase_pair, 0)) {
                 hitLimit = limitScale * leagueRadius;
