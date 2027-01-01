@@ -257,7 +257,11 @@ extern void shuffleWordList(void *);
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
 #pragma dont_inline on
-void buildAlternateVehicleList(void *arg0, s32 *arg1)
+/* Fill `list` (an {s32 *items; s32 count} pair) with every vehicle id from the
+ * first vehicle container, then remove the vehicle targeted by each car-def id in
+ * `exclusions` (exclusions[0] is the count, exclusions[1..n] the ids); removal is
+ * swap-with-last. Finally shuffle `list` with shuffleWordList. */
+void buildAlternateVehicleList(void *list, s32 *exclusions)
 {
   char *__repair_addr;
   register s32 k;
@@ -270,32 +274,32 @@ void buildAlternateVehicleList(void *arg0, s32 *arg1)
   s32 j;
   s32 offset;
   unsigned long target;
-  entry = arg1;
+  entry = exclusions;
   object = getVehicleByIndex(0);
   cursor = object;
   i = 0;
   while (i < (*((s32 *) (((char *) object) + 0x98))))
   {
-    n = *((s32 *) (((char *) arg0) + 4));
+    n = *((s32 *) (((char *) list) + 4));
     i++;
-    items = *((s32 **) arg0);
-    *((s32 *) (((char *) arg0) + 4)) = n + 1;
+    items = *((s32 **) list);
+    *((s32 *) (((char *) list) + 4)) = n + 1;
     items[n] = *((s32 *) (((char *) cursor) + 0x64));
     cursor = ((char *) cursor) + 4;
   }
 
   k = 0;
-  while (k < arg1[0])
+  while (k < exclusions[0])
   {
     object = findCarDefById(entry[1]);
-    __repair_addr = (char *) (((char *) arg0) + 4);
+    __repair_addr = (char *) (((char *) list) + 4);
     n = *((s32 *) __repair_addr);
     j = 0;
     offset = 0;
     target = *((unsigned long *) (((char *) object) + 0x50));
     while (j < n)
     {
-      if ((*((unsigned long *) (((char *) (*((s32 **) arg0))) + offset))) == target)
+      if ((*((unsigned long *) (((char *) (*((s32 **) list))) + offset))) == target)
       {
         if (items)
         {
@@ -317,24 +321,24 @@ void buildAlternateVehicleList(void *arg0, s32 *arg1)
     }
     else
       if (j < 0)
-    {
-    }
-    else
-      if (j < (*((s32 *) (((char *) arg0) + 4))))
-    {
-      if (j != ((*((s32 *) (((char *) arg0) + 4))) - 1))
       {
-        items = *((s32 **) arg0);
-        items[j] = items[(*((s32 *) (((char *) arg0) + 4))) - 1];
       }
-      *((s32 *) (((char *) arg0) + 4)) = (*((s32 *) (((char *) arg0) + 4))) - 1;
-    }
+      else
+        if (j < (*((s32 *) (((char *) list) + 4))))
+        {
+          if (j != ((*((s32 *) (((char *) list) + 4))) - 1))
+          {
+            items = *((s32 **) list);
+            items[j] = items[(*((s32 *) (((char *) list) + 4))) - 1];
+          }
+          *((s32 *) (((char *) list) + 4)) = (*((s32 *) (((char *) list) + 4))) - 1;
+        }
 
     k++;
     entry++;
   }
 
-  shuffleWordList(arg0);
+  shuffleWordList(list);
 }
 #pragma dont_inline reset
 #pragma use_lmw_stmw reset
