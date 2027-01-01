@@ -106,6 +106,9 @@ void initTruckLights(void)
         accentPos.y = 0.0f;
         accentPos.z = 1.0f;
 
+        /* The car-effect table entry for this truck; the light sizes below (0.35 for the
+           headlights, 0.15 otherwise) are only fallbacks, replaced by the "rad" property
+           when the entry owns a scene object of that name. */
         effectEntry = getNoteTrack(trackIndex);
         effectKey = effectEntry;
         do { addTruckLightByName(truck, effectKey, "left headlight", headColor, 0, headPos, 0.35f); } while (0);
