@@ -421,7 +421,7 @@ extern "C" void fn_8027EEE4(int arg0) {
     extern int getLocalizedText(int);
     extern int lbl_802FA85C[];
     extern int lbl_802FA898[];
-    extern char lbl_803481D0[];
+    extern char sCareerDifficultyUnlockedEventPath[];
     extern char lbl_803481F8[];
     extern char lbl_804B3018[];
     extern int sMessageFieldName;
@@ -444,7 +444,7 @@ extern "C" void fn_8027EEE4(int arg0) {
     register void *func;
     int *temp;
 
-    boundedSprintf(buffer, 0x64, lbl_803481D0, arg0);
+    boundedSprintf(buffer, 0x64, sCareerDifficultyUnlockedEventPath, arg0);
     objects[0][0] = zero;
     objects[0][1] = 5;
     objects[0][2] = (int)lbl_804B3018;
