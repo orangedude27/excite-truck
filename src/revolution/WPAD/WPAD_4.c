@@ -7442,7 +7442,7 @@ void decodeInputReport3f(s32 chan, u8* report)
     irqState = OSDisableInterrupts();
     sReport3fReceived[chan] = 1;
     if (sReport3eReceived[chan] != 0 && sReport3fReceived[chan] != 0) {
-        pStatus->accZ -= pInfo->accZ0g;
+        pStatus->accZ -= pCb->accZ0g;
         pCb->rxBufSel = !pCb->rxBufSel;
         sReport3fReceived[chan] = 0;
         sReport3eReceived[chan] = 0;
