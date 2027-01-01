@@ -1063,7 +1063,7 @@ void writeNextFrameBufferRegs(SomeVIStruct *HorVer, u32 *tfbb, u32 *bfbb, u32 *r
    timing's odd/even porch values (equ: equalizing pulses, acv: total active
    lines). With black set the picture window is collapsed to zero height, so the
    display shows black while keeping the same TV timing. */
-void fn_80059D90(u16 dispPosY, u16 dispSizeY, u8 equ, u16 acv, u16 prbOdd, u16 prbEven, u16 psbOdd, u16 psbEven, int black)
+void writeVerticalBlankRegs(u16 dispPosY, u16 dispSizeY, u8 equ, u16 acv, u16 prbOdd, u16 prbEven, u16 psbOdd, u16 psbEven, int black)
 {
     u16 actualPrbOdd;
     u16 actualPrbEven;
@@ -1385,7 +1385,7 @@ void VIConfigure(const GXRenderModeObj *rm)
   {
     writeNextFrameBufferRegs(&HorVer, &HorVer.tfbb, &HorVer.bfbb, &HorVer.rtfbb, &HorVer.rbfbb);
   }
-  fn_80059D90(HorVer.AdjustedDispPosY, HorVer.AdjustedDispSizeY, tm->equ, tm->acv, tm->prbOdd, tm->prbEven, tm->psbOdd, tm->psbEven, HorVer.black);
+  writeVerticalBlankRegs(HorVer.AdjustedDispPosY, HorVer.AdjustedDispSizeY, tm->equ, tm->acv, tm->prbOdd, tm->prbEven, tm->psbOdd, tm->psbEven, HorVer.black);
   OSRestoreInterrupts(enabled);
 }
 
@@ -1420,7 +1420,7 @@ void VIConfigurePan(u16 xOrg, u16 yOrg, u16 width, u16 height)
     setScalingRegs(HorVer.PanSizeX, HorVer.DispSizeX, HorVer.threeD);
     setPicConfig(HorVer.FBSizeX, HorVer.FBMode, HorVer.PanPosX, HorVer.PanSizeX, &HorVer.wordPerLine, &HorVer.std, &HorVer.wpl, &HorVer.xof);
     if (FBSet != 0) writeNextFrameBufferRegs(&HorVer, &HorVer.tfbb, &HorVer.bfbb, &HorVer.rtfbb, &HorVer.rbfbb); /* the SDK's setNextFrameBuffer */
-    fn_80059D90(HorVer.AdjustedDispPosY, HorVer.DispSizeY, tm->equ, tm->acv, tm->prbOdd, tm->prbEven, tm->psbOdd, tm->psbEven, HorVer.black); /* the SDK's setVerticalBlank */
+    writeVerticalBlankRegs(HorVer.AdjustedDispPosY, HorVer.DispSizeY, tm->equ, tm->acv, tm->prbOdd, tm->prbEven, tm->psbOdd, tm->psbEven, HorVer.black); /* the SDK's setVerticalBlank */
     OSRestoreInterrupts(enabled);
 }
 
@@ -1476,7 +1476,7 @@ void VISetBlack(BOOL black)
     HorVer.black = black;
     tm = HorVer.timing;
     // setVerticalRegs(): rebuild the vertical porch/blanking registers for the new black state.
-    fn_80059D90(HorVer.AdjustedDispPosY, HorVer.DispSizeY, tm->equ, tm->acv, tm->prbOdd, tm->prbEven, tm->psbOdd, tm->psbEven, HorVer.black);
+    writeVerticalBlankRegs(HorVer.AdjustedDispPosY, HorVer.DispSizeY, tm->equ, tm->acv, tm->prbOdd, tm->prbEven, tm->psbOdd, tm->psbEven, HorVer.black);
     OSRestoreInterrupts(enabled);
 }
 
