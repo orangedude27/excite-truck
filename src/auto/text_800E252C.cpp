@@ -608,7 +608,7 @@ void *__ct__Q46nw4hbm3snd6detail9AxManagerFv(void *manager)
     head[0] = head;
     head[1] = head;
   }
-  fn_8002F53C(mgr + 0x2C, &__ct__Q46nw4hbm3snd6detail7AxVoiceFv, &__dt__Q46nw4hbm3snd6detail7AxVoiceFv, 0x1B0, 0x40);
+  constructObjectArray(mgr + 0x2C, &__ct__Q46nw4hbm3snd6detail7AxVoiceFv, &__dt__Q46nw4hbm3snd6detail7AxVoiceFv, 0x1B0, 0x40);
   mgr[0x6C30] = 0;
   mgr[0x6C31] = 1;
   mgr[0x6C32] = 0;
