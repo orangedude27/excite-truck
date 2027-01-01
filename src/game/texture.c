@@ -585,18 +585,18 @@ extern char sGxForgetTextureRefcountMsg[];
  * the last reference, clear its resource handle (+0x2C) and free its GPU
  * texture object (+0x28). */
 void releaseCachedTextureRef(int slotIndex) {
-    int *textureSlot;
+    struct Entry *entry;
     int refCount;
     if (slotIndex == -1)
         return;
-    textureSlot = (int *)(gTextureSlotTable + slotIndex * 0x4C);
-    refCount = --textureSlot[0];
+    entry = &((struct Entry *)gTextureSlotTable)[slotIndex];
+    refCount = --entry->refCount;
     if (refCount != 0)
         return;
-    if (textureSlot[0x2C / 4] == 0)
+    if (entry->resource == 0)
         return;
-    textureSlot[0x2C / 4] = 0;
-    ((void (*)(int))drFreeTexture)(textureSlot[0x28 / 4]);
+    entry->resource = 0;
+    ((void (*)(int))drFreeTexture)(entry->handle);
 }
 
 /* Invalidate the last-bound texture-slot cache so the next texSelectSlot rebinds even an unchanged slot. */
