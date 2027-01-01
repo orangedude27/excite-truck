@@ -416,6 +416,9 @@ extern "C" void *getCareerManager(void);
 #pragma use_lmw_stmw off
 #pragma opt_propagation off
 extern "C" void showCareerDifficultyUnlockPopup(int arg0) {
+    /* Shows the "career difficulty unlocked" popup for event `arg0`: builds the
+     * "EventPath:CAREER_DIFFICULTY_%d_UNLOCKED" text, resolves the congratulations
+     * text, and runs the title/message descriptor popup flow. */
     extern void boundedSprintf(char *, int, const char *, ...);
     extern int getLocalizedText(int);
     extern int lbl_802FA85C[];
