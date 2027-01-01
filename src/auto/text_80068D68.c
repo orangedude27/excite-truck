@@ -8522,25 +8522,27 @@ u8 getBtmAclDiscReason(void) {
     #undef btm_cb_acl_disc_reason
 }
 
-u16 BTM_GetHCIConnHandle(u8 *arg0) {
-    u32 var_r31;
-    u8 *var_r30;
+/* Searches the four ACL link control blocks for the one whose BD_ADDR is bdAddr and
+   whose link is in use; returns its HCI connection handle, or 0xFFFF if none match. */
+u16 BTM_GetHCIConnHandle(u8 *bdAddr) {
+    u32 index;
+    u8 *aclLink;
 
-    var_r31 = 0;
-    var_r30 = btmControlBlock + 0x34;
+    index = 0;
+    aclLink = btmControlBlock + 0x34;
 loop:
-    if (var_r30[0x119] != 0 && memcmp(var_r30 + 8, arg0, 6) == 0) {
+    if (aclLink[0x119] != 0 && memcmp(aclLink + 8, bdAddr, 6) == 0) {
         goto found;
     }
-    var_r31++;
-    var_r30 += 0x11C;
-    if (var_r31 < 4) {
+    index++;
+    aclLink += 0x11C;
+    if (index < 4) {
         goto loop;
     }
-    var_r30 = 0;
+    aclLink = 0;
 found:
-    if (var_r30 != 0) {
-        return *(u16 *)var_r30;
+    if (aclLink != 0) {
+        return *(u16 *)aclLink;
     }
     return 0xFFFF;
 }
