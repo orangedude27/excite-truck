@@ -2119,14 +2119,14 @@ extern "C" f32 updateTreeRunBonusTracker(void* tracker, void* car, void* unused)
     u8* player = (u8*)car;
     u8* base = (u8*)tracker;
     s32 runEnded, recordBound;
-    f32 one, displayValue, minAge, now;
-    now = sCurrentGameTime;
+    f32 oneValue, comboAwardTime, eventMinAge, gameTime;
+    gameTime = sCurrentGameTime;
     if (base[0x2d1]) {
-        f32 limit = TREE_RUN_STOP_LIMIT;
-        f32 elapsed = now - *(f32*)(base+0x2d4);
-        if (!(elapsed > limit)) {
-            bool fast = *(f32*)(player+0x25bc) > s_floatEpsilon[0];
-            if (fast) goto skip_reset;
+        f32 stopLimit = TREE_RUN_STOP_LIMIT;
+        f32 stoppedFor = gameTime - *(f32*)(base+0x2d4);
+        if (!(stoppedFor > stopLimit)) {
+            bool isMoving = *(f32*)(player+0x25bc) > s_floatEpsilon[0];
+            if (isMoving) goto skip_reset;
         }
         base[0x2d1] = 0;
     }
@@ -2141,29 +2141,29 @@ skip_reset:
         if (allowed || *(s32*)(player+0x2620) == 0) *(s32*)(base+0x2cc) |= 2;
         else *(s32*)(base+0x2cc) &= ~2;
     } else if (*(s32*)(player+0x2620) > 0) {
-        u8* sub = ((u8*)car);
-        for (s32 j = 0; j < 4; j++, sub += 0x74) {
-            if (*(s32*)(sub+0x2410) == 0) {
+        u8* recordBase = ((u8*)car);
+        for (s32 j = 0; j < 4; j++, recordBase += 0x74) {
+            if (*(s32*)(recordBase+0x2410) == 0) {
                 base[0x2d0] = 0;
                 break;
             }
         }
     }
-    displayValue = BONUS_AWARD_TIME;
-    one = F32_ONE;
-    minAge = TREE_RUN_MIN_AGE;
+    comboAwardTime = BONUS_AWARD_TIME;
+    oneValue = F32_ONE;
+    eventMinAge = TREE_RUN_MIN_AGE;
     u8* event = base+0x26c;
     s32 markedCount = 0;
     s32 scored = 0;
     for (s32 i = 0; i < 8; i++, event += 0xc) {
-        if (!event[8] && now - *(f32*)(event+4) > minAge) {
+        if (!event[8] && gameTime - *(f32*)(event+4) > eventMinAge) {
             event[8] = 1;
             if (!scored) {
                 u8* displayObj = *(u8**)(base+0x2d8);
                 if (displayObj) {
-                    if (displayValue != *(f32*)(displayObj+8)) {
+                    if (comboAwardTime != *(f32*)(displayObj+8)) {
                         displayObj[0x4d] = 1;
-                        *(f32*)(displayObj+8) = displayValue;
+                        *(f32*)(displayObj+8) = comboAwardTime;
                     }
                     displayObj = *(u8**)(base+0x2d8);
                     displayObj[0x49] = 1;
@@ -2173,7 +2173,7 @@ skip_reset:
                 ++*(s32*)(base+0x264);
                 ++*(s32*)(base+0x260);
                 *(f32*)(base+0x254) = *(f32*)(base+0x250);
-                *(f32*)(base+0x25c) = one;
+                *(f32*)(base+0x25c) = oneValue;
                 ((BonusTrackerObj*)tracker)->v32();
                 if (*(s32*)(base+0x248) && *(void**)(base+0x268))
                     *(s32*)((u8*)*(void**)(base+0x268)+8) = 0;
