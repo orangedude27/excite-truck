@@ -1030,8 +1030,6 @@ int getWheelEntry(int carId, int wheelId) {
 
 #pragma push
 #pragma use_lmw_stmw off
-/* Unregister a wheel entry from the (car, wheel) slot table, panicking if its
- * slot is already empty, then clear the slot. */
 /* Clears a wheel entry's slot table entry, panicking if the slot is already empty. */ int unregisterWheelEntry(void *entry) {
     int slotIndex = wheelSlotOffset(*(int *)((char *)entry + 8),
                                 *(int *)((char *)entry + 0xC));
