@@ -20,14 +20,22 @@ extern void fn_8000D838(void *record);
    i.e. the quarter store is sunk *after* the LR restore; our build keeps
    "lfs; stfs" adjacent.
 
-   Tried and still 0/1 (each verified by building the unit and reading file_status,
-   which reports the function's match status even though the diff tools are unavailable):
-   pragma scheduling/opt_propagation on-off and both removed, const extern constant,
-   float literal (creates a .sdata2 entry the original unit does not have, so the
-   extern is right), load-before-call temporary, do{}while(0) around the call, around
-   the store and around both. Data: the unit's .sdata/.sdata2/.sbss are empty in the
-   original - only .ctors is present - so the record, the global and the constant all
-   belong to other units and must stay extern. */
+        Tried and still 0/1 (each verified by building the unit and reading file_status,
+     which reports the function's match status even though the diff tools are unavailable):
+     pragma scheduling/opt_propagation on-off and both removed, const extern constant,
+     float literal (creates a .sdata2 entry the original unit does not have, so the
+     extern is right), load-before-call temporary, do{}while(0) around the call, around
+     the store and around both. Data: the unit's .sdata/.sdata2/.sbss are empty in the
+     original - only .ctors is present - so the record, the global and the constant all
+     belong to other units and must stay extern.
+     Also tried blind (file_status only, no diff visible - argument-stripping bug blocks
+     get_assembly/get_function/compile_* and release_function; read_data rejects raw
+     addresses; resolve_addresses shows 0x802ED508 as an unknown, unowned .ctors slot):
+     plain float copy, after-call float temporary in a block scope, and a post-call
+     store-address pointer - all still 0/1. The .ctors diff ("only yours: ctor pointer")
+     suggests the original .ctors slot at 0x802ED508 may not reference this function;
+     next step is diff visibility (user-side fix of the argument bug) to see whether the
+     residual is the text schedule or the ctor pointer value. */
 void initPiQuarterDefault55F7A0(void) {
     registerStaticDtorRecord(&sStaticDtorRecord55F798);
     s_piQuarter = *(const float *)&sPiQuarterConst;
