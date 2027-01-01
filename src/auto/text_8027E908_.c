@@ -168,7 +168,7 @@ struct Fn8027F958Global {
 
 /* One entry of the ebi UI's record list: it shows the record its +0x60 child points at
    and carries the flags the list walks to move the selection (selectedEbiEntry) over it.
-   Built by fn_802812B4, destroyed by destroyEbiRecordListItem. */
+   Built by buildEbiRecordListItem, destroyed by destroyEbiRecordListItem. */
 struct EbiListItem {
     void *vtable;            /* 0x00 */
     char pad04[0x10];
@@ -1924,7 +1924,7 @@ extern "C" void *operatorNew(int, const char *);
 extern "C" char lbl_8055C818[8], lbl_8055C820[];
 extern "C" void constructDynoTexPool(void *, int, int);
 extern "C" int Difficulty_ReadBool(void *, int, int);
-extern "C" int fn_802812B4(int *arg0, void *arg1, int *arg2, void *arg3) {
+extern "C" int buildEbiRecordListItem(int *arg0, void *arg1, int *arg2, void *arg3) {
     struct Item { void **vtable; };
     struct List { void **vtable; };
     class Child {
@@ -2905,7 +2905,7 @@ void initCareerManagerThunk(void) {
 #pragma cplusplus on
 extern "C" unsigned char lbl_8055F67C;
 extern "C" int fn_8027F958(int *, void *);
-extern "C" int fn_802812B4(int *, void *, int *, void *);
+extern "C" int buildEbiRecordListItem(int *, void *, int *, void *);
 extern "C" void showCareerDifficultyUnlockPopup(int);
 extern "C" void *constructChassisList(int);
 extern "C" int getCareerCompletedChassisCount(void);
@@ -3022,7 +3022,7 @@ extern "C" int selectMenuItemValue(int *selectedValue, void *itemList, const int
             selChild = 0;
         }
         prevNode = selNode;
-        adjusted = fn_802812B4(&selChild, curNode, options.fields, itemList);
+        adjusted = buildEbiRecordListItem(&selChild, curNode, options.fields, itemList);
         stateBytes = (unsigned char *)&options.fields[4];
         if (stateBytes[1] != 0) {
             showCareerDifficultyUnlockPopup(curNode->state() + 1);
