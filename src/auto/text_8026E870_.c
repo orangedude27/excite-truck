@@ -1093,9 +1093,9 @@ void setupCameraForMode(void *mode, void *camera) {
     ((void (*)(void *, s32, void *))updateCarChaseCameraThunk)(mode, *(s32 *)((u8 *)camera + 4), camera);
 }
 
-/* Tail-call thunk: forwards its arguments unchanged to getCameraPitchForMode, the camera
- * type-id factor lookup, giving callers a separate entry point to that routine. */
-/* Tail-call thunk: forwards cameraMode, context and speed value unchanged to getCameraPitchForMode, giving callers a second entry point to the per-mode camera pitch lookup. */ f32 getCameraPitchForModeThunk(s32 cameraMode, void *context, f32 speedValue) {
+/* Tail-call thunk: forwards cameraMode, context and speedValue unchanged to getCameraPitchForMode,
+ * giving callers a second entry point to the per-mode camera pitch lookup. */
+f32 getCameraPitchForModeThunk(s32 cameraMode, void *context, f32 speedValue) {
     return getCameraPitchForMode(cameraMode, context, speedValue);
 }
 
