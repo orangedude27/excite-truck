@@ -749,9 +749,12 @@ extern float lbl_80560418, lbl_80560420, lbl_80560424, lbl_80560440;
 #pragma processor 750
 #pragma use_lmw_stmw off
 #pragma push
-void drawTrackMarkerPath(int arg0, float farg0) {
-char *__repair_addr;
-
+/* Draw one registered track marker path: build a path follower over the resource
+ * `markerId` (ids come from drawTrackMarkers' scene-callback walk), then walk its
+ * control-point ring emitting a ribbon of width `markerWidth` -- every 4th node
+ * pair is offset perpendicular by +/- markerWidth * lbl_80560420 and pushed as two
+ * updateDrawListActiveFlag vertices with a wrapping texture ratio. */
+void drawTrackMarkerPath(int markerId, float markerWidth) {
     unsigned char sp20[0x38];
     int n, result, i;
     float y, x, t, step, texscale2, angle, ratio, inv, ratio2;
@@ -762,15 +765,13 @@ char *__repair_addr;
     void *node;
     void *head;
     constructPathFollower(sp20);
-    if (setPathFollowerResource(sp20, arg0) == 0) {
+    if (setPathFollowerResource(sp20, markerId) == 0) {
         destroySubobject(sp20, -1);
         return;
     }
     shape = *(void **)(sp20 + 0x2c);
-__repair_addr = (char *)((char *)shape + 8);
-
-    step = *(float *)(__repair_addr);
-    ratio2 = step / farg0;
+    step = *(float *)((char *)shape + 8);
+    ratio2 = step / markerWidth;
     n = (int)ratio2;
     if (ratio2 - n > lbl_80560420) n++;
     texscale2 = (float)n / step;
@@ -793,11 +794,12 @@ __repair_addr = (char *)((char *)shape + 8);
         if ((i % 4) == 0) {
             float *s = (float *)head;
             float *e = *(float **)((char *)head + 0x14);
+            float s2 = s[2];
             float e2 = e[2];
             float e3 = e[3];
-            d2 = e2 - s[2];
+            d2 = e2 - s2;
             d3 = e3 - s[3];
-            a[0] = s[2] + t * d2;
+            a[0] = s2 + t * d2;
             a[1] = s[3] + t * d3;
             a[2] = s[0] + t * (e[0] - s[0]);
             a[3] = s[1] + t * (e[1] - s[1]);
@@ -810,11 +812,11 @@ __repair_addr = (char *)((char *)shape + 8);
                 ratio = texscale2 * (s[7] + step);
             else ratio = s[7] * texscale2;
             angle = s[7];
-            p[0] = a[2] + a[0] * (-farg0 * y);
-            p[1] = a[3] + a[1] * (-farg0 * y);
+            p[0] = a[2] + a[0] * (-markerWidth * y);
+            p[1] = a[3] + a[1] * (-markerWidth * y);
             updateDrawListActiveFlag(-1, result, p[0], lbl_80560418, p[1], lbl_80560418, ratio);
-            p[0] = a[2] + a[0] * (farg0 * y);
-            p[1] = a[3] + a[1] * (farg0 * y);
+            p[0] = a[2] + a[0] * (markerWidth * y);
+            p[1] = a[3] + a[1] * (markerWidth * y);
             updateDrawListActiveFlag(-1, result, p[0], lbl_80560418, p[1], lbl_80560424, ratio);
             result = 1;
         }
