@@ -1788,7 +1788,7 @@ extern void appendEventRecord(int, void *, int);
 }
 /* A spring between a point of a rigid body (+0x34) and a target point: a fixed
    world point (+0x00) when there is no second body (+0x0C == 0), or that body's
-   world position of +0x00.  initSpring/fn_801AD148/initSpringPreservingRestLength set one up and
+   world position of +0x00.  initSpring/initSpringFromLocalAnchor/initSpringPreservingRestLength set one up and
    applySpringForce measures it and feeds the force it produces into the bodies. */
 typedef struct Spring {
     Vec target;                 /* +0x00: point to pull the anchor towards */
@@ -1844,7 +1844,7 @@ extern float sZeroF32;
 }
 #pragma processor 750
 #pragma scheduling invalid_target
-void fn_801AD148(void *arg0, void *arg1, void *arg2, f32 farg0, f32 farg1)
+void initSpringFromLocalAnchor(void *arg0, void *arg1, void *arg2, f32 farg0, f32 farg1)
 {
   unsigned long pad;
   Vec sp14;
