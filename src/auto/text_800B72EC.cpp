@@ -6032,7 +6032,7 @@ extern "C" void *lbl_8055DD88;
 extern "C" void fn_800BC538(u8 *, u8 *, u8 *, s32, u8 *, s16 *, s16 *, u8 *, s16); /* extern */
 extern "C" void fn_800BF048(void *, u8 *, u8 *, u8 *, u8 *, u8 *, s32 *, u8 *, s16 *, s16 *, s16 *, s16 *, s16 *, s16 *, s16 *); /* extern */
 struct TransformState800C;
-#define FN_800C0E7C_RET u32
+#define FN_800C0E7C_RET void
 extern "C" FN_800C0E7C_RET fn_800C0E7C(TransformState800C *, s32 (*)[36], s32 (*)[18], s32 *, s32 *, s32 *); /* extern */
 extern "C" void transformAndMirrorSamples(void *input, void *output);
 extern "C" void fn_800C2590(s32 *a0, s32 *a1, s32 *a2, s32 *a3);
