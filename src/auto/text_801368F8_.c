@@ -438,7 +438,7 @@ extern float sProxHalfScale, sProxOne, sProxTouchScale, sProxDefaultTime, sProxL
  * maxTime falls back to maxTime when the pair is within the limit distance, else to "no hit".
  * The extra getLeagueData(-1) call and the __repair_* locals are there for the match: the
  * original reloads the league pointer and reuses those temporaries. */
-void updateProxPairPredictions(Proxer *proxer) {
+void updateProxerPairPredictions(Proxer *proxer) {
     register float maxTime, velocityFloor, zero, limitScale, defaultTime, touchThreshold, halfScale, leagueRadius, hitLimit;
     register float distance, velocity, sign;
     float dz;
