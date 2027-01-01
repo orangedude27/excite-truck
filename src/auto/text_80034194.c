@@ -1461,7 +1461,7 @@ void fn_80035DA8(s32 unusedCode) {
     *(volatile u32 *)&errorLogCount = *(volatile u32 *)&errorLogCount + 1;
     OSRestoreInterrupts(enabled);
     DVDLowRawReadAsync(0, 0, __DVDHandleDriveError);
-    #pragma unused(arg0)
+    #pragma unused(unusedCode)
 }
 
 /* Cancel the executing command if a cancel is pending: report it as
