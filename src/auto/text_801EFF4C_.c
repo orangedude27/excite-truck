@@ -319,13 +319,6 @@ typedef struct MatrixPair {
 }
 #pragma pop
 
-extern "C" int sprintf(char *, const char *, ...);
-extern "C" int sscanf(const char *, const char *, ...);
-extern "C" char *strchr(const char *, int);
-extern int sLodValueFmt;
-extern float sNullF;
-extern char sBadLodEntryMsg[];
-
 extern int sBaseKey;
 extern int sModOneFmt;
 extern int sLeftSideLabel;
