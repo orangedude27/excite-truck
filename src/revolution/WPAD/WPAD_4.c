@@ -7443,7 +7443,7 @@ void decodeInputReport3f(s32 chan, u8* report)
     sReport3fReceived[chan] = 1;
     if (sReport3eReceived[chan] != 0 && sReport3fReceived[chan] != 0) {
         pStatus->accZ -= pInfo->accZ0g;
-        pCb->rxBufSel = (u8)((u32)__cntlzw(pCb->rxBufSel) >> 5);
+        pCb->rxBufSel = !pCb->rxBufSel;
         sReport3fReceived[chan] = 0;
         sReport3eReceived[chan] = 0;
     }
