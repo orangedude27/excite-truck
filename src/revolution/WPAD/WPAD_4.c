@@ -6135,8 +6135,8 @@ s32 WPADiHIDParser(u8 port, u8* p_rpt) {
     }
 }
 #pragma opt_propagation reset
-// fn_80064B1C: WPAD data processing
-void fn_80064B1C(s32 chan, void* data) {
+// decodeStatusReport: WPAD data processing
+void decodeStatusReport(s32 chan, void* data) {
     register const char* strBase asm("r31") = (const char*)sWPADReportHandlers;
     register s32 channel asm("r26") = chan;
     register void* report asm("r27") = data;
