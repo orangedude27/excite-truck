@@ -29,7 +29,7 @@ extern void *operatorNew(int, void *);
 extern void **getValueFile(void *);
 extern void *operatorNewArray(int, void *);
 extern void *gCarIconManager;
-extern char lbl_8055C108[], lbl_8055C100[];
+extern char lbl_8055C108[1], lbl_8055C100[1];
 extern char lbl_8055C0FC, lbl_8055C0F8, lbl_8055C0F4, lbl_8055C0F0, lbl_8055C0EC;
 extern char lbl_80344750, lbl_80344740, lbl_80344730, lbl_80344720;
 extern void *RegisterTextureByName(void *, int);
@@ -40,7 +40,7 @@ extern void releaseTextureRef(void *);
 extern int freeNewArrayBlock(void *);
 extern char sModuleStateBlock_80498ED0[];
 extern char lbl_802FA678[];
-extern char sEmptyItemLabel[];
+extern char sEmptyItemLabel[1];
 extern char lbl_803456B8[];
 extern void selectBestRecordDisplay(void *, void *);
 #define sp8 low.f8
