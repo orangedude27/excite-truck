@@ -76,7 +76,7 @@ struct Fn800D3B40Str {
 #pragma push
 #pragma dont_inline on
 #pragma scheduling on
-extern s32 lbl_802F3238[];
+extern s32 sAudioRampTables[];
 struct Fn800BD710Tbl {
     s32 a[8];
     s32 b[8];
@@ -3100,7 +3100,7 @@ extern "C" void fn_800BC538(u8 *arg0, u8 *arg1, u8 *arg2, s32 arg3, u8 *arg4, s1
 #pragma pop
 
 
-extern s32 lbl_802F3238[];
+extern s32 sAudioRampTables[];
 extern "C" void applyRampScalePair(void *arg0, s16 arg1, s16 arg2, void *arg3, void *arg4);
 
 

@@ -76,8 +76,8 @@ struct Fn800D3B40Str {
 #pragma push
 #pragma dont_inline on
 #pragma scheduling on
-extern s32 lbl_802F3238[];
-/* Layout of the shared constant table lbl_802F3238: two 8-entry 12.20 crossfade ramps
+extern s32 sAudioRampTables[];
+/* Layout of the shared constant table sAudioRampTables: two 8-entry 12.20 crossfade ramps
  * (a at +0, b at +0x20 s32 words), then a 33-value ramp with its trailing byte-pattern
  * words (c at +0x40) and the half-step 33-value ramp (d at +0xE8). */
 struct RampTables {
@@ -5794,7 +5794,7 @@ extern "C" void fn_800BC538(u8 *arg0, u8 *arg1, u8 *arg2, s32 arg3, u8 *arg4, s1
  * is the 64-bit (a * b) >> 20 helper, so a factor of 0x100000 means 1.0.
  *
  * The four ramps are duplicated here as function-local constants, in the same order as
- * the shared table lbl_802F3238 (see RampTables) that the byte-identical copies of this
+ * the shared table sAudioRampTables (see RampTables) that the byte-identical copies of this
  * routine in the sibling overlays read: reading the shared table from this unit changes
  * the emitted relocations and loses the match. */
 extern "C" void applyRampScalePair(void *effectPtr, s16 rampSet, s16 step, void *slotAPtr, void *slotBPtr) {

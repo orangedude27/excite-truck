@@ -76,7 +76,7 @@ struct Fn800D3B40Str {
 #pragma push
 #pragma dont_inline on
 #pragma scheduling on
-extern s32 lbl_802F3238[];
+extern s32 sAudioRampTables[];
 struct Fn800BD710Tbl {
     s32 a[8];
     s32 b[8];
@@ -15290,19 +15290,19 @@ extern "C" void fn_800BC538(u8 *arg0, u8 *arg1, u8 *arg2, s32 arg3, u8 *arg4, s1
 
 
 /* Effect gain-ramp step, shared-table variant.  This overlay links against the read-only
- * ramp table lbl_802F3238 instead of carrying its own constant copies; the fully
+ * ramp table sAudioRampTables instead of carrying its own constant copies; the fully
  * documented copy of the routine is in src/auto/text_800B72EC.cpp.
- * lbl_802F3238 layout (s32 words): fadeInRamp[8] at +0x0, fadeOutRamp[8] at +0x20,
+ * sAudioRampTables layout (s32 words): fadeInRamp[8] at +0x0, fadeOutRamp[8] at +0x20,
  * shallowRamp[42] at +0x40, steepRamp[33] at +0xE8.
  * `step` is the ramp step: mode 0 crossfades slotA out and slotB in with the two 8-entry
  * crossfade ramps; otherwise the effect's 33-entry per-instance table at +0xA6E is built
  * on first use from the shallow or steep ramp and applied (even step scales A into B,
  * odd step copies A to B and attenuates A).  All products are 12.20 fixed point. */
-extern s32 lbl_802F3238[];
+extern s32 sAudioRampTables[];
 extern "C" void applyRampScalePair(void *effectPtr, s16 rampSet, s16 step, void *slotAPtr, void *slotBPtr) {
-    u8 *rampBytes = (u8 *)lbl_802F3238;
-    s32 *fadeInRamp = (s32 *)lbl_802F3238;
-    s32 *fadeOutRamp = (s32 *)(lbl_802F3238 + 0x20);
+    u8 *rampBytes = (u8 *)sAudioRampTables;
+    s32 *fadeInRamp = (s32 *)sAudioRampTables;
+    s32 *fadeOutRamp = (s32 *)(sAudioRampTables + 0x20);
     Fn800BD710Obj *effect = (Fn800BD710Obj *)effectPtr;
     s32 *slotA = (s32 *)slotAPtr;
     s32 *slotB = (s32 *)slotBPtr;
