@@ -70,7 +70,7 @@ extern s32 getRegisteredObject(s32);
 extern s32 mrModelGetInstanceGroupList(s32);
 extern void *getDeitySlotThunk(s32);
 #pragma push
-#pragma scheduling invalid_target
+#pragma scheduling invalid_target   /* scheduling off: buildProxerTable and linkProxerRows only match unscheduled */
 extern const char lbl_8032BE98[];   /* allocation tag: "proxer delta." */
 extern const char lbl_8032BEA8[];   /* allocation tag: "proxer tab" */
 extern void *operatorNewArray(s32 size, const char *tag);
