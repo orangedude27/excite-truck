@@ -6,6 +6,8 @@ __declspec(section ".sdata") extern u8 lbl_805591F8[];
  static inline s32 fn_800C0E7C_fxmul(s32 a, s32 b) {
      return (s32)(((s64)a * b) >> 20);
  }
+/* Scale `v` by the 12.20 ramp factor `tbl[idx]`: the ramp-step multiply, named after
+ * applyRampScalePair (0x800BD710) whose odd/even step pairs index the table doubled. */
 static inline s32 fn_800BD710_scale(s32 v, s32 *tbl, s32 idx) {
     return fn_800C0E7C_fxmul(v, tbl[idx]);
 }
