@@ -939,7 +939,7 @@ s32 buildCoursePathGraph(void) {
     if (object) {
         *(u8 *)object = 0;
         if (deleteFlag > 0)
-            fn_80128668(object);
+            freeCppObject(object);
     }
     return object;
 }
