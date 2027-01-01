@@ -74,7 +74,7 @@ extern char lbl_80330578[];
 extern char lbl_803305A0[];
 extern char lbl_803305D8[];
 extern char sModelRecordTable[];
-extern char lbl_8055A1D0[];
+extern char keyRing[];
 extern char lbl_8055A1D8[];
 extern char lbl_8055A1E0[];
 extern char lbl_8055A1E8[];
@@ -727,7 +727,7 @@ s32 buildCoursePathGraph(void) {
         ModelEntryArray bMgr;
     } ModelGlobalState;
 
-    extern char lbl_8055A1D0[5];
+    extern char keyRing[5];
     extern char lbl_8055A1D8[5];
     extern char lbl_8055A1E0[5];
     extern char lbl_8055A1E8[5];
@@ -811,7 +811,7 @@ s32 buildCoursePathGraph(void) {
                         bEnt->first = aMgr->count;
                         bEnt->count = 0;
                         for (i = 0; (sub = ((void *(*)(void *, s32))(*(void ***)item)[24])(item, i)) != 0; i++) {
-                            if (strcmp(((char *(*)(void *))(*(void ***)sub)[2])(sub), lbl_8055A1D0) == 0) {
+                            if (strcmp(((char *(*)(void *))(*(void ***)sub)[2])(sub), keyRing) == 0) {
                                 aEnt = &((AEntry *)gs->aMgr.data)[aMgr->count++];
                                 aEnt->flag = 0;
                                 if (((s32 (*)(void *, void *))(*(void ***)sub)[3])(sub, lbl_8055A200) != 0) {
