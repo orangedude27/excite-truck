@@ -6704,14 +6704,14 @@ void decodeCoreAccDpdReport(s32 chan, u8* data)
     //
 }
 
-void fn_80066634(s32 chan, u8 *data) // WPAD report decode
+void fn_80066634(s32 chan, u8 *data)
 {
   typedef struct 
   {
     u8 _head[0xA0];
     u8 rxBufs[2][RX_BUFFER_SIZE];
     u8 _gap160[0x780 - 0x160];
-    s32 UNK_0x780;
+    u32 UNK_0x780;
     u8 _gap784[0x788 - 0x784];
     u32 extDisconnected;
     u8 _gap78C[0x7B4 - 0x78C];
@@ -6834,7 +6834,7 @@ void fn_80066634(s32 chan, u8 *data) // WPAD report decode
           cl = (WPADCLStatus *) cb->rxBufs[cb->rxBufIndex];
           cl->clLStickX = ((s16) ((data[6] & 63) << 4)) - 512;
           cl->clLStickY = ((s16) ((data[7] & 63) << 4)) - 512;
-          v = ((data[8] >> 7) | (((s16) (data[7] >> 5)) & 6)) | (((s16) (data[6] >> 3)) & 24);
+          v = (s16)(data[8] >> 7) | ((s16)((s16)(data[6] >> 3) & 24) | (s16)((s16)(data[7] >> 5) & 6));
           v <<= 5;
           cl->clRStickX = v - 512;
           v = (data[8] & 31) << 5;
@@ -6866,18 +6866,10 @@ void fn_80066634(s32 chan, u8 *data) // WPAD report decode
 
         case 3:
           cl = (WPADCLStatus *) cb->rxBufs[cb->rxBufIndex];
-          v = (s16) data[6];
-          v <<= 2;
-          cl->clLStickX = v - 512;
-          v = (s16) data[7];
-          v <<= 2;
-          cl->clRStickX = v - 512;
-          v = (s16) data[8];
-          v <<= 2;
-          cl->clLStickY = v - 512;
-          v = (s16) data[9];
-          v = v << 2;
-          cl->clRStickY = v - 512;
+          cl->clLStickX = (s16)((s16)(u16)data[6] << 2) - 512;
+          cl->clRStickX = (s16)((s16)(u16)data[7] << 2) - 512;
+          cl->clLStickY = (s16)((s16)(u16)data[8] << 2) - 512;
+          cl->clRStickY = (s16)((s16)(u16)data[9] << 2) - 512;
           cl->clTriggerL = data[10];
           cl->clTriggerR = data[11];
           cl->clButton = ((data[12] << 8) | data[13]) ^ 0xFFFF;
