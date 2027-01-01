@@ -667,14 +667,16 @@ extern void MRModel_InitDisplayEntryRefCount(s32 *);
 void MRModel_initEntryPools(void) {
     char *jumpTable = jumptable_8034B1B8;
     void *memory;
+    char *temp;
 
     gModelInstances[1] = 0x280;
-    memory = operatorNewArray(0x2810, jumpTable + 0x44);
+    temp = jumpTable + 0x44;
+    memory = operatorNewArray(0x2810, temp);
     gModelInstances[2] = (int)constructNewArray(memory, (void (*)(void *))MRModel_InitDisplayEntryRefCount, 0, 0x10, 0x280);
     gModelInstances[0] = 0;
 
     gDisplayEntryPool[1] = 0x800;
-    gDisplayEntryPool[2] = (int)operatorNewArray(0xA000u, jumpTable + 0x58);
+    gDisplayEntryPool[2] = (int)operatorNewArray(0xA000, jumpTable + 0x58);
     gDisplayEntryPool[0] = 0;
 
     gModelDisplayEntryPool[1] = 0x400;
@@ -806,316 +808,123 @@ extern void mrRelocateResourcePtr(s32 *, s32);
 extern void mrModelRelocateEmbeddedPtr(s32 *, s32);
 extern void mrRelocateSubtablePtr(s32 *, s32);
 extern void mrRelocateResourcePtrAlt(s32 *, s32);
-#pragma opt_lifetimes off
-void mrModelFixupResource(void *arg0, int arg1)
-{
-  unsigned char *p = (unsigned char *) arg0;
-  unsigned char *base;
-  s32 t2;
-  s32 t3;
-  s32 t5;
-  s32 t6;
-  s32 t8;
-  s32 t9;
-  s32 t10;
-  s32 t14;
-  s32 t15;
-  s32 t16;
-  s32 t17;
-  s32 t26;
-  s32 t18;
-  s32 t19;
-  s32 t22;
-  s32 t20;
-  s32 t23;
-  s32 t24;
-  s32 t25;
-  s32 t28;
-  s32 s6;
-  s32 __repair_t15_1;
-  s32 s9;
-  s32 s12;
-  unsigned int s13;
-  s32 s14;
-  s32 s15;
-  s32 s16;
-  s32 s17;
-  s32 s18;
-  s32 t0;
-  s32 s19;
-  s32 s20;
-  s32 s21;
-  int i;
-  int j_1;
-  int j;
-  int k;
-  int tag;
-  unsigned char pad;
-  int ctr;
-  int ctr_0x4D52424E;
-  int sp10;
-  int sp8;
-  int spC;
-  int k_1;
-  unsigned char *q2;
-  (void) arg1;
-  if ((*((unsigned int *) p)) >= 0x3E80)
-  {
- do { return; } while (0);
-  }
-  if ((*((unsigned int *) (p + 0x10))) < 0x3E80)
-  {
-    return;
-  }
-  t0 = p[0xE];
-  sp10 = (0, t0);
-  t2 = p[0x1B];
-  sp8 = t2;
-  t2 = sp8;
-  t3 = p[0x1A];
-  t15 = p[0x19];
-  spC = t3;
-  t3 = spC;
-  t28 = p[0];
-  p[0xD] = t0;
-  t0 = p[1];
-  p[0x18] = t2;
-  t20 = p[5];
-  t26 = p[0x10];
-  t10 = p[6];
-  t2 = p[4];
-  t9 = p[0x13];
-  t19 = p[0x11];
-  t8 = p[0x12];
-  t25 = p[0x14];
-  t18 = p[0x15];
-  t24 = p[8];
-  t17 = p[9];
-  t23 = p[0xC];
-  t14 = p[0xF];
-  p[3] = t28;
-  p[0] = p[3];
-  p[1] = p[2];
-  p[2] = t0;
-  p[4] = p[7];
-  p[7] = t2;
-  p[5] = t10;
-  p[6] = t20;
-  p[0x10] = t9;
-  p[0x13] = t26;
-  p[0x11] = t8;
-  p[0x12] = t19;
-  p[0x14] = p[0x17];
-  p[0x16] = t18;
-  p[0x17] = t25;
-  p[0x15] = p[0x16];
-  p[8] = p[0xB];
-  p[0xB] = t24;
-  p[9] = p[0xA];
-  p[0xA] = t17;
-  p[0xC] = p[0xF];
-  p[0xF] = t23;
-  t16 = p[0xD];
-  p[0xE] = t16;
-  t22 = p[0x18];
-  p[0x1B] = t22;
-  p[0x19] = t3;
-  p[0x1A] = t15;
-  __repair_t15_1 = p[0x1C];
-  p[0x1C] = p[0x1F];
-  p[0x1F] = __repair_t15_1;
-  t15 = p[0x1D];
-  p[0x1D] = p[0x1E];
-  p[0x1E] = t15;
-  t15 = p[0x20];
-  p[0x20] = p[0x23];
-  p[0x23] = t15;
-  t15 = p[0x21];
-  p[0x21] = p[0x22];
-  p[0x22] = t15;
-  t15 = p[0x24];
-  p[0x24] = p[0x27];
-  p[0x27] = t15;
-  s6 = p[0x25];
-  p[0x25] = p[0x26];
-  p[0x26] = s6;
-  s6 = p[0x28];
-  p[0x28] = p[0x2B];
-  p[0x2B] = s6;
-  s6 = p[0x29];
-  p[0x29] = p[0x2A];
-  p[0x2A] = s6;
-  s9 = p[0x2C];
-  p[0x2C] = p[0x2F];
-  p[0x2F] = s9;
-  s9 = p[0x2D];
-  p[0x2D] = p[0x2E];
-  p[0x2E] = s9;
-  s9 = p[0x30];
-  p[0x30] = p[0x33];
-  p[0x33] = s9;
-  s12 = p[0x31];
-  p[0x31] = p[0x32];
-  p[0x32] = s12;
-  s13 = p[0x34];
-  p[0x34] = p[0x37];
-  p[0x37] = s13;
-  s14 = p[0x35];
-  p[0x35] = p[0x36];
-  p[0x36] = s14;
-  s15 = p[0x38];
-  p[0x38] = p[0x3B];
-  p[0x3B] = s15;
-  s16 = p[0x39];
-  p[0x39] = p[0x3A];
-  p[0x3A] = s16;
-  s17 = p[0x3C];
-  p[0x3C] = p[0x3F];
-  p[0x3F] = s17;
-  s18 = p[0x3D];
-  p[0x3D] = p[0x3E];
-  p[0x3E] = s18;
-  s19 = p[0x40];
-  p[0x40] = p[0x43];
-  p[0x43] = s19;
-  s20 = p[0x41];
-  p[0x41] = p[0x42];
-  p[0x42] = s20;
-  s21 = p[0x44];
-  p[0x44] = p[0x47];
-  p[0x47] = s21;
-  p[0x45] = p[0x46];
-  mrRelocatePointer((s32 *) (p + 4), (s32) arg0);
-  base = *((unsigned char **) (p + 4));
-  i = 0;
-  while (0 < (*((int *) p)))
-  {
-    unsigned char *e = base + (i * 0x10);
-    SW4(e, 0);
-    SW4(e, 4);
-    SW4(e, 8);
-    SW4(e, 0xC);
-    mrRelocateEntryPtr((s32 *) (e + 0xC), (s32) arg0);
-    drLoadSurface(*((unsigned char **) (e + 0xC)), (s32) arg0, arg1);
-    mrRelocateEntryPtrNullSafe((s32 *) (e + 8), (s32) arg0);
-    i++;
-  }
+static inline void mrSwap4(void *ptr) {
+    u8 *b = (u8 *)ptr;
+    u8 t;
+    t = b[0]; b[0] = b[3]; b[3] = t;
+    t = b[1]; b[1] = b[2]; b[2] = t;
+}
+void mrModelFixupResource(void *arg0, int arg1) {
+    u8 *p = (u8 *)arg0;
+    s32 i, j, k;
+#undef SW4
+#define SW4(b, o) do { u8 t0 = (b)[o]; (b)[o] = (b)[(o)+3]; (b)[(o)+3] = t0; { u8 t1 = (b)[(o)+1]; (b)[(o)+1] = (b)[(o)+2]; (b)[(o)+2] = t1; } } while (0)
 
-  mrRelocateTablePtr((s32 *) (p + 0x14), (s32) arg0);
-  {
-    for (j_1 = 0; j_1 < (*((int *) (p + 0x10))); j_1++)
-    {
-      unsigned char *r = (unsigned char *) ((*((u32 *) (p + 0x14))) + (j_1 * 4));
-      unsigned char *q;
-      SW4(r, 0);
-      mrRelocateResourcePtr((s32 *) r, (s32) arg0);
-      q = *((unsigned char **) r);
-      SW4(q, 0);
-      SW4(q, 4);
-      switch (*((s32 *) q))
-      {
-        case 0x4D524A54:
-        {
-          unsigned char *s;
-          SW4(q, 8);
-          s = q + 0x2C;
-          {
-            for (k_1 = 0; k_1 < (*((int *) (q + 8))); k_1++)
-            {
-              ctr = 2;
-              do
-              {
-                SW4(s, 0);
-                SW4(s, 4);
-                SW4(s, 8);
-                SW4(s, 0xC);
-                SW4(s, 0x10);
-                SW4(s, 0x14);
-                s += 0x18;
-              }
-              while ((--ctr) != 0);
-              s += 0x50;
-            }
-
-          }
-          break;
-        }
-
-        case 0x4D52424E:
-        {
-          unsigned char *s;
-          SW4(q, 8);
-          s = q + 0x10;
-          for (j = 0; j < (*((int *) (q + 8))); j++)
-          {
-            k = 2;
-            do
-            {
-              SW4(s, 0);
-              SW4(s, 4);
-              SW4(s, 8);
-              SW4(s, 0xC);
-              SW4(s, 0x10);
-              SW4(s, 0x14);
-              s += 0x18;
-            }
-            while ((--k) != 0);
-            SW4(s, 0x18);
-            SW4(s, 0x1C);
-            SW4(s, 0x20);
-            SW4(s, 0x24);
-            s += 0x38;
-          }
-
-          break;
-        }
-
-        case 0x5350484C:
-        {
-          unsigned char *s = q + 8;
-          for (j = 0; (j + 1) < ((*((int *) p)) + 1); j++)
-          {
-            SW4(s, 0);
-            SW4(s, 4);
-            SW4(s, 8);
-            SW4(s, 0xC);
-            s += 0x10;
-          }
-
-          break;
-        }
-
-        default:
-          Abend_Panic(lbl_8034B2BC, (s32) arg0, arg1);
-          break;
-
-      }
-
+    if (*(u32 *)(p + 0x00) < 0x3E80 && *(u32 *)(p + 0x10) < 0x3E80) {
+        return;
     }
 
-  }
-  mrModelRelocateEmbeddedPtr((s32 *) (p + 0xC), (s32) arg0);
-  for (j = 0; j < (*((int *) (p + 8))); j++)
-  {
-    unsigned char *r = (unsigned char *) ((*((u32 *) (p + 0xC))) + (j * 4));
-    unsigned char *q;
-    SW4(r, 0);
-    mrRelocateEntryPtrNullSafe((s32 *) r, (s32) arg0);
-    q = *((unsigned char **) r);
-    SW4(q, 0);
-    SW4(q, 4);
-    mrRelocateSubtablePtr((s32 *) (q + 4), (s32) arg0);
-    for (k = 0; k < (*((int *) q)); k++)
-    {
-      unsigned char *r2 = (unsigned char *) ((*((u32 *) (q + 4))) + (k * 4));
-      SW4(r2, 0);
-      mrRelocateResourcePtrAlt((s32 *) r2, (s32) arg0);
-      q2 = *((unsigned char **) r2);
-      SW4(q2, 0);
+    SW4(p, 0x00);
+    SW4(p, 0x04);
+    SW4(p, 0x10);
+    SW4(p, 0x14);
+    SW4(p, 0x08);
+    SW4(p, 0x0C);
+    SW4(p, 0x18);
+    for (i = 0; i < 4; i++) {
+        SW4(p, 0x1C + i * 4);
+    }
+    for (i = 0; i < 6; i++) {
+        SW4(p, 0x2C + i * 4);
+    }
+    SW4(p, 0x44);
+
+    mrRelocatePointer((s32 *)(p + 4), (s32)arg0);
+    for (i = 0; i < *(s32 *)(p + 0); i++) {
+        u8 *e = *(u8 **)(p + 4) + i * 0x10;
+        SW4(e, 0x00);
+        SW4(e, 0x04);
+        SW4(e, 0x08);
+        SW4(e, 0x0C);
+        mrRelocateEntryPtr((s32 *)(e + 0xC), (s32)arg0);
+        drLoadSurface(*(u8 **)(e + 0xC), (s32)arg0, arg1);
+        mrRelocateEntryPtrNullSafe((s32 *)(e + 8), (s32)arg0);
     }
 
-  }
+    mrRelocateTablePtr((s32 *)(p + 0x14), (s32)arg0);
+    for (i = 0; i < *(s32 *)(p + 0x10); i++) {
+        u8 *r = *(u8 **)(p + 0x14) + i * 4;
+        u8 *q;
+        s32 tag;
+        SW4(r, 0);
+        mrRelocateResourcePtr((s32 *)(*(u8 **)(p + 0x14) + i * 4), (s32)arg0);
+        q = *(u8 **)(*(u8 **)(p + 0x14) + i * 4);
+        SW4(q, 0x00);
+        SW4(q, 0x04);
+        tag = *(s32 *)q;
+        switch (tag) {
+            case 0x4D524A54: {
+                u8 *s;
+                SW4(q, 0x08);
+                s = q + 0x2C;
+                for (j = 0; j < *(s32 *)(q + 8); j++) {
+                    for (k = 0; k < 12; k++) {
+                        SW4(s + k * 4, 0);
+                    }
+                    s += 0x50;
+                }
+                break;
+            }
+            case 0x4D52424E: {
+                u8 *s;
+                SW4(q, 0x08);
+                s = q + 0x10;
+                for (j = 0; j < *(s32 *)(q + 8); j++) {
+                    for (k = 0; k < 12; k++) {
+                        SW4(s + k * 4, 0);
+                    }
+                    SW4(s, 0x30);
+                    SW4(s, 0x34);
+                    s += 0x38;
+                }
+                break;
+            }
+            case 0x5350484C: {
+                u8 *s = q + 8;
+                for (j = 0; j < *(s32 *)(p + 0); j++) {
+                    SW4(s, 0x00);
+                    SW4(s, 0x04);
+                    SW4(s, 0x08);
+                    SW4(s, 0x0C);
+                    s += 0x10;
+                }
+                break;
+            }
+            default:
+                Abend_Panic(lbl_8034B2BC, tag, arg1);
+                break;
+        }
+    }
 
+    mrModelRelocateEmbeddedPtr((s32 *)(p + 0xC), (s32)arg0);
+    for (i = 0; i < *(s32 *)(p + 8); i++) {
+        u8 *r = *(u8 **)(p + 0xC) + i * 4;
+        u8 *q;
+        SW4(r, 0);
+        mrRelocateEntryPtrNullSafe((s32 *)(*(u8 **)(p + 0xC) + i * 4), (s32)arg0);
+        q = *(u8 **)(*(u8 **)(p + 0xC) + i * 4);
+        SW4(q, 0x00);
+        SW4(q, 0x04);
+        mrRelocateSubtablePtr((s32 *)(q + 4), (s32)arg0);
+        for (j = 0; j < *(s32 *)(q + 0); j++) {
+            u8 *r2 = *(u8 **)(q + 4) + j * 4;
+            u8 *q2;
+            SW4(r2, 0);
+            mrRelocateResourcePtrAlt((s32 *)(*(u8 **)(q + 4) + j * 4), (s32)arg0);
+            q2 = *(u8 **)(*(u8 **)(q + 4) + j * 4);
+            SW4(q2, 0x00);
+        }
+    }
 }
 /* Relocate an embedded pointer while mrModelFixupResource converts a model: add delta, but leave a zero (null) field untouched. */
 /* Relocate an embedded pointer while mrModelFixupResource converts a model: add delta, but leave a zero (null) field untouched. */ void mrRelocatePointer(s32 *value, s32 delta) {
