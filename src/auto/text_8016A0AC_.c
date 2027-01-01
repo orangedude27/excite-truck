@@ -694,7 +694,7 @@ s32 buildCoursePathGraph(void) {
     typedef struct AEntry {
         u8 flag;
         s32 id;
-        Entry28 *model;
+        ModelEntry *model;
         Mat9_Local rot;
         Vec3_Local pos;
         u8 b3c;
