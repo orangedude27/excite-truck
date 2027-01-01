@@ -85,7 +85,8 @@ extern void constructProxPair(void *);
  * carCount-row table whose rows hold three planes of pair pointers, which
  * linkProxerRows links up (a car's own entries stay 0). Returns the table, or the
  * half-built one if either allocation failed. */
-/* Build the proximity table ("proxer") for carCount cars: one ProxPair record per unordered car pair (cleared by constructProxPair), plus one row per car holding three planes of pair pointers that linkProxerRows fills in (a car's own entries stay 0). Returns the table, half-built if either allocation failed, with the build time recorded. */ Proxer *buildProxerTable(Proxer *proxer, s32 carCount) {
+/* Build the proximity table ("proxer") for carCount cars: one ProxPair record per unordered car pair (cleared by constructProxPair), plus one row per car holding three planes of pair pointers that linkProxerRows fills in (a car's own entries stay 0). Returns the table, half-built if either allocation failed, with the build time recorded. */
+Proxer *buildProxerTable(Proxer *proxer, s32 carCount) {
     s32 pairCount;
     s32 allocCount;
     s32 rowStride;
