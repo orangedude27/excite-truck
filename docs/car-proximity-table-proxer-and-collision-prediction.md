@@ -14,7 +14,7 @@ The game tracks how the racing cars relate to each other in a global pairwise ta
 
 ## Prediction pass
 
-[updateProxPairPredictions](../src/auto/text_801368F8_.c "[[updateProxPairPredictions]]") walks all pairs and, for each:
+[updateProxerPairPredictions](../src/auto/text_801368F8_.c "[[updateProxerPairPredictions]]") walks all pairs and, for each:
 
 1. Refreshes the pair's deltas from the two rows.
 2. Computes `dz` (B's z minus A's). When the gap exceeds half the current time value's worth of travel (`|dz| > time * 0.5`) and neither row carries state bit 8, it is shrunk by one full `time` step in the direction of the gap — a wrap-around correction so the measured gap becomes the surface separation.

@@ -1114,7 +1114,7 @@
    "file": "docs/car-proximity-table-proxer-and-collision-prediction.md",
    "updated_at": 1798808245.3820417,
    "open_to_agents": true,
-   "sha256": "04619096c2ddc41158d44c8d59e8a757d42960673b67fe9e11ce232a3b81ddea",
+   "sha256": "ec9b1497786be8354b1d9532041d8032efbdfe3c72cd7a320f0f2447cf8ca8da",
    "cites": {
     "buildProxerTable": {
      "code": "",
@@ -1192,7 +1192,7 @@
      "code": "",
      "matched": false
     },
-    "updateProxPairPredictions": {
+    "updateProxerPairPredictions": {
      "code": "",
      "matched": true
     },
@@ -8182,6 +8182,28 @@
    "evidence": "[[initCarEngineSound]] (0x801D1540, matched): rec[i].a copied from gCarTable[idx]+0x32C+0x38; rec[i].b is the sampled upshift speed (100000.0f for the top gear); rec[i].c/rec[i].d = 0.85f/0.9f of the previous gear's b (*(float*)(prevRec+0x20)), clamped by curve[12]/ratio; memset(rec,0,0x70) = 7 records inside a 0x9C-byte state record.",
    "cites": {
     "initCarEngineSound": {
+     "code": "",
+     "matched": true
+    }
+   }
+  },
+  "4d3079cfbc494249b1ce7b6d442a3096": {
+   "basis": "matched",
+   "page": "race-hud-overlays-the-six-widgets-the-layout-val-resources-a",
+   "status": "proposed",
+   "created_at": 1798811204.0119536,
+   "updated_at": 1798811204.0119536,
+   "written": false,
+   "aside": "",
+   "by": "api-deepseek-v4.1-flash-1017-6",
+   "text": "The lap banner ([[drawLapTitle]]) only shows text on laps 2 and 3: with the total lap count read from [[getGameStateSub]] at +8, it draws \"Lap\" + the lap number when lap < lapTotal, the final-lap/goal wording when lap == lapTotal, and returns without drawing on lap 1 or past the finish. Its four fade thresholds in sLapTitleFadeSeconds are 0, 0.15, 0.65 and 0.8 seconds, and the eight panes it crossfades are named \"Left01\"..\"Left04\" and \"Right01\"..\"Right04\".",
+   "evidence": "[[drawLapTitle]]: thresholds read from sLapTitleFadeSeconds (ROM data 0, 0.15, 0.65, 0.8); panes named \"Left01\"..\"Left04\"/\"Right01\"..\"Right04\" via sPaneNameFormat + sPaneSideLeft/sPaneSideRight; labels from hudOverlayStrings + STR_LAP_LABEL_KEY/STR_LAP_COUNT_FMT/STR_FINAL_LAP_KEY/STR_GOAL_KEY; guard `lap != 1 && lap <= 3` with lapTotal at getGameStateSub()+8.",
+   "cites": {
+    "drawLapTitle": {
+     "code": "",
+     "matched": true
+    },
+    "getGameStateSub": {
      "code": "",
      "matched": true
     }
