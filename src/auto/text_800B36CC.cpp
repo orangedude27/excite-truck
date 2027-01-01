@@ -15112,7 +15112,7 @@ report:
 extern "C" void applyRampScalePair(void *, s16, s16, void *, void *);
 extern "C" { DECL_SECTION(".rodata") extern Fn800BC538Tbl sShortEnvelopeTables[6]; }
 extern "C" u8 sMixThrBands8;
-extern "C" u8 lbl_80559258;
+extern "C" u8 sMixValBands8;
 extern "C" u8 lbl_80559260;
 extern "C" u8 lbl_80559268;
 static inline void fn_800BC538_setShort(Fn800BC538Obj *obj, s16 *thr, u8 *val) {
@@ -15222,7 +15222,7 @@ extern "C" void fn_800BC538(u8 *arg0, u8 *arg1, u8 *arg2, s32 arg3, u8 *arg4, s1
             s16 sub = obj->sub;
             for (k = 0; k < 8; k++) {
                 obj->mixThr[k] = (&sMixThrBands8)[k];
-                obj->mixVal[k] = (&lbl_80559258)[k];
+                obj->mixVal[k] = (&sMixValBands8)[k];
             }
             if (sub == 0) {
                 fn_800BC538_setShort(obj, sShortEnvelopeTables[0].thr, sShortEnvelopeTables[0].val);
