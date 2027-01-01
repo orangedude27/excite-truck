@@ -554,128 +554,282 @@ void initModelEntryElement(u8 *entry) {
 }
 
 #pragma push
+#pragma cplusplus on
+struct Mat9_Path { f32 f[9]; };
+struct Vec3_Path { f32 x, y, z; };
+struct Xform_Path { Mat9_Path rot; Vec3_Path pos; };
+
+struct PathAEntry {
+    u8 flag;
+    s32 id;
+    Entry28 *model;
+    Xform_Path xf;
+    u8 b3c;
+    u8 b3d;
+    f32 f40;
+    f32 f44;
+};
+
+struct PathBEntry {
+    u8 flag;
+    char name[30];
+    s32 first;
+    s32 count;
+    u8 last;
+};
+
+struct PathValObj {
+    virtual void v0();
+    virtual void v1();
+    virtual char *getName();
+    virtual s32 hasKey(const char *);
+    virtual void v4();
+    virtual char *getString(const char *);
+    virtual void v6();
+    virtual s32 getInt(const char *);
+    virtual void v8();
+    virtual void v9();
+    virtual void v10();
+    virtual void v11();
+    virtual void v12();
+    virtual void v13();
+    virtual void v14();
+    virtual void v15();
+    virtual void v16();
+    virtual Xform_Path getXform(const char *);
+    virtual void v18();
+    virtual void v19();
+    virtual void v20();
+    virtual void v21();
+    virtual void v22();
+    virtual void v23();
+    virtual PathValObj *getSub(s32);
+};
+
+struct PathValFile {
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual PathValObj *getItem(s32);
+};
+
+template <typename T>
+struct PathSimpleArray {
+    T *data;
+    s32 count;
+    s32 limit;
+    s32 pad0c;
+    T *ptr10;
+    s32 cap;
+
+    void clear(void *(*dtor)(void *, s32)) {
+        if (ptr10 != 0) {
+            freeArrayWithCallback(ptr10, dtor);
+            ptr10 = 0;
+            cap = 0;
+            data = 0;
+            count = 0;
+            limit = 0;
+        }
+    }
+
+    void alloc(s32 n, void *typeName, void *ctor, void *dtor) {
+        cap = n;
+        ptr10 = (T *)constructNewArray(
+            (void *)operatorNewArray(cap * (s32)sizeof(T) + 0x10, typeName),
+            ctor, dtor, (s32)sizeof(T), cap);
+        data = ptr10;
+        limit = cap;
+        count = 0;
+    }
+
+    T *push() {
+        return &data[count++];
+    }
+
+    void remove(s32 idx) {
+        if (idx >= 0 && idx < count) {
+            if (idx != count - 1) {
+                data[idx] = data[count - 1];
+            }
+            count--;
+        }
+    }
+};
+
+struct PathModelGlobalState {
+    u8 pad00[0x10];
+    PathSimpleArray<Entry28> pool;
+    u8 pad28[0x10];
+    PathSimpleArray<PathAEntry> aMgr;
+    u8 pad50[0x10];
+    PathSimpleArray<PathBEntry> bMgr;
+
+    s32 findModelById(s32 id) {
+        for (s32 i = 0; i < pool.count; i++) {
+            if (pool.data[i].id == id) {
+                return i;
+            }
+        }
+        return -1;
+    }
+};
+#pragma pop
+
+#pragma push
+#pragma small_data on
 #pragma use_lmw_stmw off
 s32 buildCoursePathGraph(s32 unused) {
-    typedef struct AEntry { u8 flag; u8 pad1[3]; void *ptr4; void *ptr8; float data[11]; u8 b3c; u8 b3d; u8 pad3e[2]; float f40; float f44; } AEntry;
-    typedef struct BEntry { u8 flag; char name[31]; s32 first; s32 count; u8 last; } BEntry;
-    Ctr804302F0 *aMgr;
-    void *sub;
-    register BEntry *bEnt;
-    void *cfg;
-    AEntry *p2;
-    AEntry *aEnt;
-    void *iter;
-    s32 k2;
+    typedef struct { f32 f[9]; } Mat9_Local;
+    typedef struct { f32 x, y, z; } Vec3_Local;
+    typedef struct { Mat9_Local rot; Vec3_Local pos; } Xform_Local;
+    typedef struct AEntry {
+        u8 flag;
+        s32 id;
+        Entry28 *model;
+        Mat9_Local rot;
+        Vec3_Local pos;
+        u8 b3c;
+        u8 b3d;
+        f32 f40;
+        f32 f44;
+    } AEntry;
+    typedef struct BEntry {
+        u8 flag;
+        char name[30];
+        s32 first;
+        s32 count;
+        u8 last;
+    } BEntry;
+    typedef struct {
+        u8 pad00[0x10];
+        Ctr804302F0 pool;
+        u8 pad28[0x10];
+        Ctr804302F0 aMgr;
+        u8 pad50[0x10];
+        Ctr804302F0 bMgr;
+    } ModelGlobalState;
+
+    extern char lbl_8055A1D0[5];
+    extern char lbl_8055A1D8[5];
+    extern char lbl_8055A1E0[5];
+    extern char lbl_8055A1E8[5];
+    extern char lbl_8055A1F0[5];
+    extern char lbl_8055A1F8[5];
+    extern char lbl_8055A200[5];
+
+    ModelGlobalState *gs = (ModelGlobalState *)sModelGlobalState;
+    volatile Ctr804302F0 *aMgr;
+    volatile Ctr804302F0 *bMgr;
     void *obj;
-    Ctr804302F0 *bMgr;
+    void *cfg;
+    void *iter;
     void *item;
-    int j;
+    void *sub;
+    BEntry *bEnt;
+    AEntry *aEnt;
     s32 i;
-    float floats[12];
-    float v2[3];
-    float v1[3];
-    register float base;
-    float limit;
-    aMgr = (Ctr804302F0 *)(sModelGlobalState + 0x38);
-    bMgr = (Ctr804302F0 *)(sModelGlobalState + 0x60);
+    s32 j;
+    s32 k2;
+    f32 v1[3];
+    f32 v2[3];
+    f32 limit;
+    f32 base;
+
+    aMgr = &gs->aMgr;
     if (aMgr->ptr10 != 0) {
         freeArrayWithCallback(aMgr->ptr10, releaseModelRecordElement);
         aMgr->ptr10 = 0;
         aMgr->cap = 0;
-        aMgr->data = 0;
+        gs->aMgr.data = 0;
         aMgr->count = 0;
         aMgr->limit = 0;
     }
     aMgr->cap = 0xb4;
-    aMgr->ptr10 = (void*)constructNewArray((void*)operatorNewArray(aMgr->cap * 0x48 + 0x10, &lbl_80330510), initModelRecordElement, releaseModelRecordElement, 0x48, aMgr->cap);
-    aMgr->data = aMgr->ptr10;
+    aMgr->ptr10 = (Entry28 *)constructNewArray(
+        (void *)operatorNewArray(aMgr->cap * 0x48 + 0x10, &lbl_80330510),
+        initModelRecordElement, releaseModelRecordElement, 0x48, aMgr->cap);
+    gs->aMgr.data = aMgr->ptr10;
     aMgr->limit = aMgr->cap;
     aMgr->count = 0;
+
+    bMgr = &gs->bMgr;
     if (bMgr->ptr10 != 0) {
-        bMgr->cap = 0;
-        freeArrayWithCallback(bMgr->ptr10, (void*(*)(void*,s32))releaseModelEntryElement);
+        freeArrayWithCallback(bMgr->ptr10, (void *(*)(void *, s32))releaseModelEntryElement);
         bMgr->ptr10 = 0;
+        bMgr->cap = 0;
+        gs->bMgr.data = 0;
         bMgr->count = 0;
-        bMgr->data = 0;
         bMgr->limit = 0;
     }
     bMgr->cap = 0x24;
-    bMgr->ptr10 = (void*)constructNewArray((void*)operatorNewArray(bMgr->cap * 0x2c + 0x10, &lbl_803304F8), initModelBEntryElement, (void*)releaseModelEntryElement, 0x2c, bMgr->cap);
-    bMgr->data = bMgr->ptr10;
+    bMgr->ptr10 = (Entry28 *)constructNewArray(
+        (void *)operatorNewArray(bMgr->cap * 0x2c + 0x10, &lbl_803304F8),
+        initModelBEntryElement, (void *)releaseModelEntryElement, 0x2c, bMgr->cap);
+    gs->bMgr.data = bMgr->ptr10;
     bMgr->limit = bMgr->cap;
     bMgr->count = 0;
+
     obj = *(void **)((char *)getTrackRootObject() + 0x20);
-    cfg = getDifficultySettingString((char*)sRadiusScoreModeKey + 0x14);
-    if (((s32 (*)(void*, void*, s32))(*(void ***)obj)[3])(obj, cfg, 0) != 0) {
-        ((void *(*)(void*, void*))(*(void ***)obj)[5])(obj, cfg);
-        iter = getQuietValueFile();
-        if (iter) {
+    cfg = getDifficultySettingString(sRadiusScoreModeKey + 0x14);
+    if (((s32 (*)(void *, void *))(*(void ***)obj)[3])(obj, cfg) != 0) {
+        iter = ((void *(*)(void *))getQuietValueFile)(((void *(*)(void *, void *))(*(void ***)obj)[5])(obj, cfg));
+        if (iter != 0) {
             limit = lbl_80561970;
             base = lbl_8056195C;
-            for (i = 0; ; i++) {
-                item = ((void *(*)(void*, s32))(*(void ***)iter)[2])(iter, i);
-                if (!item) break;
-                ((void (*)(void*))(*(void ***)item)[2])(item);
-                if (strcmp((char *)((void *(*)(void*))(*(void ***)item)[2])(item), (char*)sRadiusScoreModeKey + 0x24) == 0) {
-                    bMgr->count += 1;
-                    bEnt = &((BEntry *)bMgr->data)[bMgr->count];
+            for (i = 0; (item = ((void *(*)(void *, s32))(*(void ***)iter)[3])(iter, i)) != 0; i++) {
+                if (strcmp(((char *(*)(void *))(*(void ***)item)[2])(item), sRadiusScoreModeKey + 0x24) == 0) {
+                    bEnt = &((BEntry *)gs->bMgr.data)[bMgr->count++];
                     bEnt->flag = 0;
-                    if (((void *(*)(void*, char*))(*(void ***)item)[2])(item, lbl_8055A1E0) != 0) {
-                        char *nm = ((char *(*)(void*, void*))(*(void ***)item)[5])(item, lbl_8055A1D8);
+                    if (((s32 (*)(void *, void *))(*(void ***)item)[3])(item, lbl_8055A1E0) != 0) {
+                        char *nm = ((char *(*)(void *, void *))(*(void ***)item)[5])(item, lbl_8055A1D8);
                         char *dst = bEnt->name;
-                        unsigned k = 0x1e;
-                        loop_goto_1:
-                        if (k-- > 0)
-                        {
+                        s32 k = 0x1e;
+                        while (1) {
                             char c = *nm++;
                             *dst++ = c;
-                            if (c == 0) goto loop_goto_end_1;
-                            goto loop_goto_1;
+                            if (c == 0) break;
+                            if (--k <= 0) {
+                                dst[-1] = 0;
+                                break;
+                            }
                         }
-                        loop_goto_end_1:;
-                        dst[-1] = 0;
                         bEnt->first = aMgr->count;
                         bEnt->count = 0;
-                        for (j = 0; ; j++) {
-                            sub = ((void *(*)(void*, s32))(*(void ***)iter)[24])(item, j);
-                            if (sub == 0) break;
-                            ((void (*)(void*))(*(void ***)sub)[2])(sub);
-                            if (strcmp((char *)((void *(*)(void*))(*(void ***)sub)[2])(sub), lbl_8055A1D0) == 0) {
-                                aEnt = &((AEntry *)aMgr->data)[aMgr->count];
-                                aMgr->count++;
+                        for (j = 0; (sub = ((void *(*)(void *, s32))(*(void ***)item)[24])(item, j)) != 0; j++) {
+                            if (strcmp(((char *(*)(void *))(*(void ***)sub)[2])(sub), lbl_8055A1D0) == 0) {
+                                aEnt = &((AEntry *)gs->aMgr.data)[aMgr->count++];
                                 aEnt->flag = 0;
-                                if (((s32 (*)(void*, void*, s32, void*))(*(void ***)sub)[3])(sub, lbl_8055A200, aMgr->count, aMgr->data) != 0) {
-                                    if (((s32 (*)(void*, void*, s32, void*))(*(void ***)sub)[3])(sub, lbl_8055A1F8, aMgr->count, aMgr->data) == 0) {
-                                        Abend_Log(&lbl_8033062C);
-                                    } else {
-                                        aEnt->ptr4 = ((void *(*)(void*, void*))(*(void ***)sub)[7])(sub, lbl_8055A1F0);
-                                        ((void (*)(void*, void*, void*))(*(void ***)sub)[17])(floats, sub, lbl_8055A1E8);
-                                        aEnt->data[0] = floats[0];
-                                        aEnt->data[1] = floats[1];
-                                        aEnt->data[2] = floats[2];
-                                        aEnt->data[3] = floats[3];
-                                        aEnt->data[5] = floats[5];
-                                        aEnt->data[4] = floats[4];
-                                        aEnt->data[6] = floats[6];
-                                        aEnt->data[8] = floats[8];
-                                        aEnt->data[7] = floats[7];
-                                        aEnt->data[9] = floats[9];
-                                        aEnt->data[10] = floats[10];
+                                if (((s32 (*)(void *, void *))(*(void ***)sub)[3])(sub, lbl_8055A200) != 0) {
+                                    if (((s32 (*)(void *, void *))(*(void ***)sub)[3])(sub, lbl_8055A1F8) != 0) {
+                                        Xform_Local xf;
+                                        aEnt->id = ((s32 (*)(void *, void *))(*(void ***)sub)[7])(sub, lbl_8055A1F0);
+                                        ((void (*)(Xform_Local *, void *, void *))(*(void ***)sub)[17])(&xf, sub, lbl_8055A1E8);
+                                        aEnt->rot = xf.rot;
+                                        aEnt->pos = xf.pos;
                                         {
-                                            register s32 found = -1;
-                                            s32 ctr = ((Ctr804302F0 *)(sModelGlobalState + 0x10))->count;
-                                            for (p2 = (AEntry *)((Ctr804302F0 *)(sModelGlobalState + 0x10))->data; ctr > 0; p2++, ctr--) {
-                                                if (p2->ptr4 == aEnt->ptr4) { found = (s32)(p2 - (AEntry *)((Ctr804302F0 *)(sModelGlobalState + 0x10))->data); break; }
+                                            s32 found;
+                                            s32 poolCount = gs->pool.count;
+                                            Entry28 *poolData = gs->pool.data;
+                                            Entry28 *p = poolData;
+                                            for (found = 0; found < poolCount; found++, p++) {
+                                                if (p->id == aEnt->id) {
+                                                    goto found_model;
+                                                }
                                             }
-                                            if (0 <= found) {
-                                                aEnt->ptr8 = &((AEntry *)((Ctr804302F0 *)(sModelGlobalState + 0x10))->data)[found];
+                                            found = -1;
+                                        found_model:
+                                            if (found >= 0) {
+                                                aEnt->model = &poolData[found];
                                                 aEnt->b3c = 0;
                                                 aEnt->f44 = base;
                                                 aEnt->flag = 1;
                                             } else {
-                                                Abend_Log(&lbl_80330654, aEnt->ptr4);
+                                                Abend_Log(&lbl_80330654, aEnt->id);
                                             }
                                         }
+                                    } else {
+                                        Abend_Log(&lbl_8033062C);
                                     }
                                 } else {
                                     Abend_Log(&lbl_80330604);
@@ -683,28 +837,46 @@ s32 buildCoursePathGraph(s32 unused) {
                                 if (aEnt->flag != 0) {
                                     bEnt->count++;
                                 } else {
-                                    if (aMgr->count > 0) {
-                                        aMgr->count--;
+                                    s32 idx = aMgr->count - 1;
+                                    if (idx >= 0) {
+                                        s32 cnt = aMgr->count;
+                                        if (idx < cnt) {
+                                            if (idx != cnt - 1) {
+                                                AEntry *dstE = &((AEntry *)gs->aMgr.data)[idx];
+                                                AEntry *srcE = &((AEntry *)gs->aMgr.data)[cnt - 1];
+                                                dstE->flag = srcE->flag;
+                                                dstE->id = srcE->id;
+                                                dstE->model = srcE->model;
+                                                dstE->rot = srcE->rot;
+                                                dstE->pos = srcE->pos;
+                                                dstE->b3c = srcE->b3c;
+                                                dstE->b3d = srcE->b3d;
+                                                dstE->f40 = srcE->f40;
+                                                dstE->f44 = srcE->f44;
+                                            }
+                                            aMgr->count = aMgr->count - 1;
+                                        }
                                     }
                                 }
                             }
                         }
                         if (bEnt->count > 2) {
-                            AEntry *firstEnt = &((AEntry *)aMgr->data)[bEnt->first];
-                            AEntry *secondEnt = &((AEntry *)aMgr->data)[bEnt->first + 1];
-                            v1[0] = secondEnt->data[9] - firstEnt->data[9];
-                            v1[1] = secondEnt->data[10] - firstEnt->data[10];
-                            v1[2] = secondEnt->data[11] - firstEnt->data[11];
+                            AEntry *firstEnt = &((AEntry *)gs->aMgr.data)[bEnt->first];
+                            AEntry *secondEnt = &((AEntry *)gs->aMgr.data)[bEnt->first + 1];
+                            v1[0] = secondEnt->pos.x - firstEnt->pos.x;
+                            v1[1] = secondEnt->pos.y - firstEnt->pos.y;
+                            v1[2] = secondEnt->pos.z - firstEnt->pos.z;
                             for (k2 = bEnt->first + 2; k2 < bEnt->first + bEnt->count; k2++) {
-                                AEntry *cur = &((AEntry *)aMgr->data)[k2];
-                                register AEntry *prev = &((AEntry *)aMgr->data)[k2 - 1];
-                                v2[0] = cur->data[9] - prev->data[9];
-                                v2[1] = cur->data[10] - prev->data[10];
-                                v2[2] = cur->data[11] - prev->data[11];
-                                if (((f32(*)(f32*, f32*))PSVECDotProduct)(v2, v1) < limit) {
+                                AEntry *cur = &((AEntry *)gs->aMgr.data)[k2];
+                                AEntry *prev = &((AEntry *)gs->aMgr.data)[k2 - 1];
+                                v2[0] = cur->pos.x - prev->pos.x;
+                                v2[1] = cur->pos.y - prev->pos.y;
+                                v2[2] = cur->pos.z - prev->pos.z;
+                                if (((f32 (*)(f32 *, f32 *))PSVECDotProduct)(v2, v1) < limit) {
                                     Abend_Log(&lbl_803305A0);
-                                    Abend_Log(&lbl_80330578, bEnt->name + 1);
+                                    Abend_Log(&lbl_80330578, bEnt->name);
                                     Abend_Log(&lbl_80330540);
+                                    break;
                                 }
                             }
                         }
@@ -713,20 +885,34 @@ s32 buildCoursePathGraph(s32 unused) {
                     } else {
                         Abend_Log(&lbl_803305D8);
                     }
-                    if (bEnt->flag == 0 && bMgr->count > 0) {
-                        bMgr->count--;
+                    if (bEnt->flag == 0) {
+                        s32 idx = bMgr->count - 1;
+                        if (idx >= 0) {
+                            s32 cnt = bMgr->count;
+                            if (idx < cnt) {
+                                if (idx != cnt - 1) {
+                                    BEntry *dstE = &((BEntry *)gs->bMgr.data)[idx];
+                                    BEntry *srcE = &((BEntry *)gs->bMgr.data)[cnt - 1];
+                                    struct Name30 { char v[30]; };
+                                    dstE->flag = srcE->flag;
+                                    *(struct Name30 *)dstE->name = *(struct Name30 *)srcE->name;
+                                    dstE->first = srcE->first;
+                                    dstE->count = srcE->count;
+                                    dstE->last = srcE->last;
+                                }
+                                bMgr->count = bMgr->count - 1;
+                            }
+                        }
                     }
                 }
             }
             releaseValueFile(iter);
-            goto __shared_return_0;
+        } else {
+            Abend_Log(sRadiusScoreModeKey + 0x30, ((void *(*)(void *, void *))(*(void ***)obj)[5])(obj, sRadiusScoreModeKey + 0x58));
         }
-        Abend_Log(&sRadiusScoreModeKey[0x30], ((void *(*)(void*, void*))(*(void ***)obj)[5])(obj, &sRadiusScoreModeKey[0x58]));
-        goto __shared_return_0;
+    } else {
+        Abend_Log(sRadiusScoreModeKey + 0x64);
     }
-    Abend_Log(&sRadiusScoreModeKey[0x64]);
-    __shared_return_0:
-    return 0;
 }
 #pragma pop
 /* Constructs a newly allocated B-manager entry: clears its in-use flag byte, matching releaseModelEntryElement. */ void initModelBEntryElement(u8* element) { *element = 0; }
