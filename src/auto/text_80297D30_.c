@@ -82,6 +82,10 @@ void initPiQuarterDefault55F7A0(void) {
    remaining .ctors diff (1 original item we lack) is a split_file placement
    issue for that unknown function X, not fixable from this unit. Do NOT add
    the __declspec pointer back.
-   Remaining text diff: only the stfs f0,s_piQuarter sink (best 9/11); needs
-   compile tools (target_function arg-stripping bug) to attack. */
+        Remaining text diff: only the stfs f0,s_piQuarter sink (best 9/11); needs
+     compile tools (target_function arg-stripping bug) to attack.
+     Session 8: bug persists on get_candidate/get_assembly/get_function/
+     compile_and_diff/release_function; tools without target_function (claim_
+     readable, get_claims, list_functions, read_file, edit_file) work. Lease
+     still held; nothing compiled or changed. Next step unchanged. */
 #pragma force_active reset
