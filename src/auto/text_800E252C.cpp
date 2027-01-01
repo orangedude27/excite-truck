@@ -1,11 +1,14 @@
 typedef int s32;
-struct LLTmp { int a; void* next; void* prev; };
-struct ElemTmp { float f1; float f2; int i1; int i2; };
+struct LinkList { int a; /* count of entries linked */ void* next; void* prev; };
+struct MixEntry { float volume; float mix; int pad0; int pad1; };
+typedef LinkList LLTmp;
+typedef MixEntry ElemTmp;
 extern float lbl_80560F20;
 extern float kOneScalar;
 extern double lbl_80560F28;
 extern float lbl_80560F30;
-static inline void FillTmp(ElemTmp* end, ElemTmp* q, float f) { do { q->f1 = f; q->f2 = f; q->i1 = 0; q->i2 = 0; q++; } while (q < end); }
+static inline void fillMixEntries(MixEntry* end, MixEntry* q, float f) { do { q->volume = f; q->mix = f; q->pad0 = 0; q->pad1 = 0; q++; } while (q < end); }
+#define FillTmp fillMixEntries
 typedef unsigned int u32;
 typedef signed char s8;
 typedef int M2C_UNK;
