@@ -7,7 +7,7 @@ The unit at `0x80259148` (`src/auto/text_80259148_.c`) shows unlocked achievemen
 
 ## Construction
 
-[fn\_8025A204](../src/auto/text_80259148_.c "[[fn_8025A204]]") builds the banner singleton's row state: it registers the sounds
+[buildAchievementBannerRows](../src/auto/text_80259148_.c "[[buildAchievementBannerRows]]") builds the banner singleton's row state: it registers the sounds
 ([registerAchievementSounds](../src/auto/text_80259148_.c "[[registerAchievementSounds]]")), resets the shared stick/light direction
 `sBannerStickDir` (0x80498EAC) to (0, -1, 0) and the spin angle `sBannerSpinAngle`
 (0x8055F398) to PI/10, then walks `sAchievementCounterIds`. Each row gets a fade value —
@@ -28,7 +28,7 @@ is rotated about Y by the spin angle and multiplied into the view matrix.
 
 ## Model draw
 
-[fn\_8025AE18](../src/auto/text_80259148_.c "[[fn_8025AE18]]") draws the banner model: the row's value times `sRowValueScale` (4.3) sets
+[drawAchievementBannerModel](../src/auto/text_80259148_.c "[[drawAchievementBannerModel]]") draws the banner model: the row's value times `sRowValueScale` (4.3) sets
 its size, with a perspective ratio from `sin(sHalfScale * sProjFovAngle)` — the
 projection angle (0x8055F39C), 15 degrees, initialized in `text_8025BFD0_.c`. The model is
 drawn with projection near `sProjNear` (0.1) / far `sProjFar` (100) and global draw
@@ -37,7 +37,7 @@ reflection Tev pipeline with an env-map texture.
 
 ## Level dialog
 
-[fn\_80259224](../src/auto/text_80259148_.c "[[fn_80259224]]") builds the `LevelDialog` (threshold name, "Level %d", level number,
+[runAchievementLevelDialog](../src/auto/text_80259148_.c "[[runAchievementLevelDialog]]") builds the `LevelDialog` (threshold name, "Level %d", level number,
 sound to release); the previous/next buttons are `LevelButton` records whose message
 handler is [handleLevelButtonMessage](../src/auto/text_80259148_.c "[[handleLevelButtonMessage]]") — stepping the level within the achievement's
 thresholds, refreshing the texts, or playing the "cannot go further" cue at the ends.

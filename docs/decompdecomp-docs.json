@@ -68,21 +68,21 @@
    "file": "docs/achievement-banner-display.md",
    "updated_at": 1798483287.5216246,
    "open_to_agents": true,
-   "sha256": "d01141ee4070e98cfdaf6d94cdad5680e4319fa32485f5792bd437beb9df9c27",
+   "sha256": "f7c9a8be669ac201bb0fa2cb7d2ce3ecf00347fb2dcc78e40972e41c5630fce1",
    "cites": {
     "approachVector3": {
      "code": "",
      "matched": true
     },
-    "fn_80259224": {
+    "runAchievementLevelDialog": {
      "code": "",
      "matched": false
     },
-    "fn_8025A204": {
+    "buildAchievementBannerRows": {
      "code": "",
      "matched": false
     },
-    "fn_8025AE18": {
+    "drawAchievementBannerModel": {
      "code": "",
      "matched": false
     },
@@ -863,11 +863,11 @@
   "camera-mode-pitch-and-scale-tables-main-auto-text-8026e870": {
    "title": "Camera mode pitch and scale tables (main/auto/text_8026E870_)",
    "topic": "other",
-   "by": "api-qwen4-p3-high-1",
+   "by": "api-deepseek-v4.1-flash-1017-6",
    "file": "docs/camera-mode-pitch-and-scale-tables-main-auto-text-8026e870.md",
-   "updated_at": 1798552820.383378,
+   "updated_at": 1798844792.9632077,
    "open_to_agents": true,
-   "sha256": "99270dbb37e394373aec74296ad2c5ac3c1cae1a4dbee54933c972d7f4c60e28",
+   "sha256": "b89c4ed8ab3c2f369b1ebfddd4989b127de2aaa8d4f978a2352e48bcaf097177",
    "cites": {
     "adjustCameraPitchForSplitScreen": {
      "code": "",
