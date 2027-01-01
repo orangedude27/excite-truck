@@ -775,7 +775,7 @@ __declspec(section ".sdata") extern const char lbl_8055CE74[];
 extern u8 lbl_8055FA30;
 #pragma use_lmw_stmw off
 #pragma cplusplus on
-extern "C" void fn_802B6804(void) {
+extern "C" void drawDebugRecordList(void) {
     class Dummy {
     public:
         virtual void v0();
@@ -2190,7 +2190,7 @@ extern char gDrawModelFlag;
 extern float lbl_80564CA0, lbl_80564CA4;
 extern char strModeButton[];
 extern void updateTerrainBrush(void), DrawModelInstance(s32), initDefaultViewMatrix(void *), DrawList_loadMatrix(void *);
-extern void setCameraProjection(float,float,float), resetDebugHoverState(void), updateCurrentMaterialLabel(void), fn_802B6804(void);
+extern void setCameraProjection(float,float,float), resetDebugHoverState(void), updateCurrentMaterialLabel(void), drawDebugRecordList(void);
 extern void setupTweakerDebugPanel(void), setupAdvancedDebugView(void), setupMaterialMapDebugPanel(void), setupSaveRoadOpacityDebugPanel(void);
 extern void drawAllHudLists(s32), flushQueuedDrawing(void);
 #pragma cplusplus on
@@ -2216,7 +2216,7 @@ extern "C" void updateDebugViewer(void) {
         initDefaultViewMatrix(viewMatrix); DrawList_loadMatrix(viewMatrix);
         setCameraProjection(lbl_80564CA0, gMsPerSecond, lbl_80564CA4);
         resetDebugHoverState(); updateCurrentMaterialLabel();
-        if (viewMode != 2 && viewMode != 3) fn_802B6804();
+        if (viewMode != 2 && viewMode != 3) drawDebugRecordList();
         switch (viewMode) { case 0: setupTweakerDebugPanel(); break; case 1: setupAdvancedDebugView(); break; case 2: setupMaterialMapDebugPanel(); break; case 3: setupSaveRoadOpacityDebugPanel(); break; }
         modeName = getDebugViewModeName(viewMode % 4);
         formatDebugTextEntry(((UiFrame *)uiFrame)->getControl(strModeButton), (const char *)modeName);
