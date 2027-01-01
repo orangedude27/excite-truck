@@ -1134,14 +1134,15 @@ void activateObstacleWithEvent(void *self, int **eventSink) {
 #pragma processor 750
 #pragma scheduling on
 #pragma use_lmw_stmw off
-/* Obstacle vtable slot 0x48 (obstacle event dispatcher). When eventCode is a hit code
-   (>= 100) and the obstacle is not already reacting (+0x220 == 0), it derives an
-   activation threshold from the obstacle's +0xD4 force factor scaled by the constant
-   1.77778 and compares the squared magnitude of hitVelocity against it; a hard enough
-   hit builds a stack ImpactEvent (vtable 0x803357F0, handler fn_801AD5F4: velocity[3],
-   contact[3], code, vehicle) and hands it to activateObstacleWithEvent, which activates
-   the obstacle and walks its group peer ring. The force is always applied at the contact
-   point afterwards via applyForceAtPointWrapper. */
+/* Obstacle vtable slot 0x48 (obstacle event dispatcher), also called directly by
+   postObstacleEventForVehicle. When eventCode is a hit code (>= 100) and the obstacle is
+   not already active (+0x220 == 0), it derives an activation threshold from the
+   obstacle's +0xD4 force factor scaled by the constant 1.77778 and compares the squared
+   magnitude of hitVelocity against it; a hard enough hit builds a stack ImpactEvent
+   (vtable 0x803357F0, handler fn_801AD5F4: velocity[3], contact[3], code, vehicleId) and
+   hands it to activateObstacleWithEvent, which activates the obstacle and walks its group
+   peer ring. The force is always applied at the contact point afterwards via
+   applyForceAtPointWrapper. */
 extern "C" void dispatchObstacleEventForVehicle(void *obstacle, const float *hitVelocity, const float *contactPoint, int eventCode, int vehicleId)
 {
   extern float sImpactSpeedThresholdScale; /* .sdata2 constant 1.77778 */
