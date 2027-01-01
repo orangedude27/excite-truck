@@ -32,7 +32,6 @@
 //     persist, so they are live, not stale - most likely pooled by the unmatched
 //     attempts, not by initCameraFields. Resolve when those functions match.
 // - Docs queues (facts_to_write, pages_to_check) and the mod queue verified EMPTY.
-// Everything below is a historical session log.
 
 
 
