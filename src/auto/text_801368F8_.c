@@ -482,11 +482,11 @@ void updateProxerPairPredictions(Proxer *proxer) {
             dz += proxer->time * -sign;
         }
         nearFlag = 0;
-        ((ProxPair *)((char *)proxer->pairs + pairOffset))->dz = dz;
-        if ((float)__fabs(dz) < touchThreshold && carsCollisionTouch(((ProxPair *)((char *)proxer->pairs + pairOffset))->indexA, ((ProxPair *)((char *)proxer->pairs + pairOffset))->indexB))
+        PAIR_AT(proxer, pairOffset)->dz = dz;
+        if ((float)__fabs(dz) < touchThreshold && carsCollisionTouch(PAIR_AT(proxer, pairOffset)->indexA, PAIR_AT(proxer, pairOffset)->indexB))
             nearFlag = 1;
-        ((ProxPair *)((char *)proxer->pairs + pairOffset))->near = nearFlag;
-        ((ProxPair *)((char *)proxer->pairs + pairOffset))->time = defaultTime;
+        PAIR_AT(proxer, pairOffset)->near = nearFlag;
+        PAIR_AT(proxer, pairOffset)->time = defaultTime;
         if (((ProxRow *)rowA)->state & ((ProxRow *)rowB)->state) {
             __repair_phase_pair = (char *)proxer->pairs + pairOffset;
             if (!B(__repair_phase_pair, 0)) {
