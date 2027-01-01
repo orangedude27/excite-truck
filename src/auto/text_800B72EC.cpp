@@ -5865,7 +5865,7 @@ extern "C" void applyRampScalePair(void *effectPtr, s16 rampSet, s16 step, void 
     if ((step & 1) == 1) {
         s32 factor = effect->tab[(s16)(step + 1)];
         *slotB = *slotA;
-        *slotA = fn_800C0E7C_fxmul(*slotA, factor);
+        *slotA = fxmul(*slotA, factor);
         return;
     }
     *slotB = fn_800C0E7C_fxmul(*slotA, effect->tab[step]);
