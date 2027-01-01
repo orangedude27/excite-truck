@@ -2824,7 +2824,7 @@ extern void (*lbl_80558E08)(void *, void *);
  }
 }
 
-void fn_80038870(u32 arg0) {
+void fn_80038870(u32 errorCode) {
 #define CMD (*(volatile u32 *)&lbl_8055D8BC)
 #define CMDN (*(u32 *)&lbl_8055D8BC)
     char *block;
@@ -2838,22 +2838,22 @@ void fn_80038870(u32 arg0) {
 
     interrupts = OSDisableInterrupts();
     if (*(volatile u32 *)&errorLogCount == 0) {
-        *(u32 *)(__ErrorInfo + 0x78) = arg0;
+        *(u32 *)(__ErrorInfo + 0x78) = errorCode;
     } else {
-        *(u32 *)(__ErrorInfo + *(volatile u32 *)&errorLogCount * 0x14 + 0x14) = arg0;
+        *(u32 *)(__ErrorInfo + *(volatile u32 *)&errorLogCount * 0x14 + 0x14) = errorCode;
     }
     OSRestoreInterrupts(interrupts);
 
-    if (arg0 == 0x10) {
+    if (errorCode == 0x10) {
         fn_8003A1A0(0x01234568, &fn_80035C78);
         return;
     }
-    if (arg0 == 0x20) {
+    if (errorCode == 0x20) {
         fn_8003A1A0(0x01234569, &fn_80035C78);
         return;
     }
     if (CMD == 3 || CMD == 0xF) {
-        if (arg0 & 2) {
+        if (errorCode & 2) {
             fn_8003A1A0(0x01234567, &fn_80035C64);
             return;
         }
@@ -2889,7 +2889,7 @@ void fn_80038870(u32 arg0) {
         else if (CMDN == lbl_80558E14) cmd_valid = 1;
         else cmd_valid = 0;
         if (cmd_valid) {
-            s32 add = (arg0 & 9) ? *(s32 *)((char *)executing_8055D8C8 + 0x1C) : 0;
+            s32 add = (errorCode & 9) ? *(s32 *)((char *)executing_8055D8C8 + 0x1C) : 0;
             *(s32 *)((char *)executing_8055D8C8 + 0x20) += add;
         }
         if (lbl_8055D86C != 0) {
@@ -2904,7 +2904,7 @@ void fn_80038870(u32 arg0) {
             __DVDStateReady();
             return;
         }
-        if (arg0 & 1) {
+        if (errorCode & 1) {
             *(volatile u32 *)&lbl_8055D860 = 0;
             if (CMD == 0x10) {
                 block = (char *)executing_8055D8C8;
