@@ -7524,14 +7524,14 @@ void bta_hh_write_dev_act(void *p_dev, void *p_msg) {
 /* BTA Headset (HH) HID device callback: maps HID host events to internal BTA_HH
    state-machine events and posts them to the HH controller.  Also tracks
    virtual-plug status on VC_UNPLUG and logs the event to the debug buffer. */
-void bta_hh_cback(u8 arg0, u8 arg1, u32 arg2, BT_HDR *arg3) {
+void bta_hh_cback(u8 handle, u8 event, u32 result, BT_HDR *p_buf) {
     u16 sm_event = 0x1710;
     void *p504;
     u8 *base504 = btaHhDebugStrings;
-    BT_HDR *pdata = arg3;
+    BT_HDR *pdata = p_buf;
     u8 xx;
     if (sBtaTraceLevel >= 5) {
-        switch (arg1) {
+        switch (event) {
         case 0: p504 = base504 + 0x3AC; break;
         case 1: p504 = base504 + 0x3C0; break;
         case 2: p504 = base504 + 0x3D4; break;
@@ -7545,7 +7545,7 @@ void bta_hh_cback(u8 arg0, u8 arg1, u32 arg2, BT_HDR *arg3) {
         }
         ((void (*)(u32, void *, void *))bteLogMsg1)(0x504, base504 + 0x490, p504);
     }
-    switch (arg1) {
+    switch (event) {
     case 0: sm_event = 0x1702; break;
     case 1: sm_event = 0x1703; break;
     case 2: sm_event = 0x1704; break;
@@ -7556,7 +7556,7 @@ void bta_hh_cback(u8 arg0, u8 arg1, u32 arg2, BT_HDR *arg3) {
     case 7:
     case 8:
         for (xx = 0; xx < 16; xx++) {
-            if (arg0 == btaHhCb[(xx << 5) + 0x26]) {
+            if (handle == btaHhCb[(xx << 5) + 0x26]) {
                 btaHhCb[(xx << 5) + 0x27] = 1;
                 break;
             }
@@ -7568,8 +7568,8 @@ void bta_hh_cback(u8 arg0, u8 arg1, u32 arg2, BT_HDR *arg3) {
         void *buf = GKI_getbuf(0x18);
         if (buf != 0) {
             *(u16 *)buf = sm_event;
-            *(u16 *)((u8 *)buf + 6) = arg0;
-            *(u32 *)((u8 *)buf + 8) = arg2;
+            *(u16 *)((u8 *)buf + 6) = handle;
+            *(u32 *)((u8 *)buf + 8) = result;
             *(u32 *)((u8 *)buf + 12) = (u32)pdata;
             btaPostTaskMsg(buf);
         }
