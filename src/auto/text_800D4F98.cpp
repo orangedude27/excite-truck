@@ -5039,18 +5039,18 @@ extern "C" s32 arcResourceAccessorAttach(void *accessor, void *archiveStart, con
     static const char s_arc_file[0x7C] = "lyt_arcResourceAccessor.cpp";
     void *handle = archiveStart;
     const char *rootDir = resourceRootDirectory;
-    void *self = accessor;
-    if (*(s32 *)((u8 *)self + 0x20) != 0)
+    void *acc = accessor;
+    if (*(s32 *)((u8 *)acc + 0x20) != 0)
         Panic__Q26nw4hbm2dbFPCciPCce(s_arc_file, 0xDC, "NW4HBM:Failed assertion ! IsAttached()");
     if (handle == 0)
         Panic__Q26nw4hbm2dbFPCciPCce(s_arc_file, 0xDD, "NW4HBM:Pointer must not be NULL (archiveStart)");
     if (rootDir == 0)
         Panic__Q26nw4hbm2dbFPCciPCce(s_arc_file, 0xDE, "NW4HBM:Pointer must not be NULL (resourceRootDirectory)");
-    if (ARCInitHandle(handle, (ARCHandle *)((u8 *)self + 4)) == 0)
+    if (ARCInitHandle(handle, (ARCHandle *)((u8 *)acc + 4)) == 0)
         return 0;
-    *(void **)((u8 *)self + 0x20) = handle;
-    strncpy((char *)self + 0x30, rootDir, 0x7F);
-    *((u8 *)self + 0xAF) = 0;
+    *(void **)((u8 *)acc + 0x20) = handle;
+    strncpy((char *)acc + 0x30, rootDir, 0x7F);
+    *((u8 *)acc + 0xAF) = 0;
     return 1;
 }
 #pragma pop
