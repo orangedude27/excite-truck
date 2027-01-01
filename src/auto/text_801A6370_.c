@@ -1,6 +1,28 @@
 // Camera-move / spline evaluation unit (auto text at 0x801A6370).
 // === CURRENT STATE (latest session; supersede all dated notes below) ===
 // 2026-07 session: stripping bug STILL live (get_candidate/get_function/
+// get_assembly/release_function/polish_function all "bad arguments: missing
+// target_function"; release with claim token also fails). ticksToSeconds lease
+// (rev bcf5962e27109ce6244d, best 482) finally EXPIRED; claim_readable then
+// served initCarEngineSound (token e2bc50e4..., already fully readable, no
+// edits made; release_function still fails so the lease lingers until expiry).
+// Readability work this session via guarded edit_file (each re-judged
+// "still matches"): free params arg0->block + comment (text_8002261C_.c;
+// NOTE the extab/extabindex data placement of that file was already broken
+// before this session - pre-existing), drawScreenSpaceQuads params
+// colourId/quadCount/layer/screenX/screenY/spread/aspect/angle/spin/colA0/
+// colB0/colA1/colB1 (text_8000DFA8_.c), fn_80015F30 arg0->hudContext +
+// comment and drawCarProgressBars arg0->hud (text_80013BD0_.c), stale
+// placeCarProgressMarker inner comment reworded, mergeAchievementStats
+// unused arg2->unused (text_8001EF38_.c), fn_8000D838 prototype arg0->node
+// in text_80137D50_.c and text_80216CBC_.c, updateCarGearState arg0->state
+// (text_801D14EC_.c). Prototype edits to text_80133008_.c/text_8013903C_.c
+// were REJECTED by the whole-game link check (multiply-defined symbols in
+// text_80039424.o - pre-existing, user needs to trim that unit); edits to
+// other files pass. Docs queues EMPTY. Next agent: poll claim_readable; for
+// ticksToSeconds run get_assembly(focus=mismatch) on rev bcf5962e27109ce6244d
+// BEFORE any body edit; do not retry unchanged local-repair families.
+// 2026-07 session: stripping bug STILL live (get_candidate/get_function/
 // get_assembly/release_function all "bad arguments: missing target_function";
 // release_function with claim token also fails). ticksToSeconds lease (token
 // e15be58b..., rev bcf5962e27109ce6244d, best 482) still blocks claim_readable
