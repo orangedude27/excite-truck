@@ -27,8 +27,7 @@ typedef struct {
     float mul;
     CarSoundGearRow rec[8];
 } CarEngineSoundStateRec;
-typedef CarSoundGearRow Rec801D;       /* compatibility aliases while callers are renamed */
-typedef CarEngineSoundStateRec Obj801D;
+
 typedef CarSoundGearRow CarSoundGear;          /* one gear's row of the engine-sound shift table */
 typedef CarEngineSoundStateRec CarEngineSoundState;   /* one car's engine-sound state record in gCarStateRecords */
 extern unsigned char *gCarTable[];
