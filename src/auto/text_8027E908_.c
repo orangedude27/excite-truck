@@ -423,7 +423,7 @@ extern "C" void fn_8027EEE4(int arg0) {
     extern int lbl_802FA898[];
     extern char sCareerDifficultyUnlockedEventPath[];
     extern char sEventPathCongratulationsText[];
-    extern char lbl_804B3018[];
+    extern char gLocalizedTextBuffer[];
     extern int sMessageFieldName;
     extern int sTitleFieldName;
     extern int dbgEmptyLabel;
@@ -447,11 +447,11 @@ extern "C" void fn_8027EEE4(int arg0) {
     boundedSprintf(buffer, 0x64, sCareerDifficultyUnlockedEventPath, arg0);
     objects[0][0] = zero;
     objects[0][1] = 5;
-    objects[0][2] = (int)lbl_804B3018;
+    objects[0][2] = (int)gLocalizedTextBuffer;
     index = arg0 - 1;
     objects[0][3] = zero;
     objects[0][4] = zero;
-    arg0 = ((int (*)(int, int))getLocalizedText)((int)sEventPathCongratulationsText, (int)lbl_804B3018);
+    arg0 = ((int (*)(int, int))getLocalizedText)((int)sEventPathCongratulationsText, (int)gLocalizedTextBuffer);
     three = 3;
     objects[1][3] = 0;
     objects[1][0] = (int)&sTitleFieldName;
@@ -520,7 +520,7 @@ extern "C" void fn_8027F09C(int arg0) {
     extern void boundedSprintf(char *, int, const char *, ...);
     extern int getLocalizedText(int);
     extern char lbl_802FA8AC[];
-    extern char lbl_804B3018[];
+    extern char gLocalizedTextBuffer[];
     extern int sTitleFieldName;
     extern int sMessageFieldName;
     struct Local {
@@ -541,7 +541,7 @@ extern "C" void fn_8027F09C(int arg0) {
     z0 = 0;
     local.args[5] = z0;
     local.args[6] = 5;
-    local.args[7] = (int)lbl_804B3018;
+    local.args[7] = (int)gLocalizedTextBuffer;
     z1 = 0;
     local.args[8] = z0;
     local.args[9] = z0;
