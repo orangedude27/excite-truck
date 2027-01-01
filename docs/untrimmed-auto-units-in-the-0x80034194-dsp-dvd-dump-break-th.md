@@ -60,10 +60,14 @@ functions use, and declare the callees above and below the range as `extern`), o
 
 - The `target_function`-stripping bug stands: `get_function`, `get_candidate`, `get_assembly`,
   `compile_and_diff`, `compile_patch`, `try_local_repairs`, `polish_function`, `make_readable`,
-  `release_function`, `add_note` all answer `bad arguments ... missing target_function`, so no
-  readable flag can be set and `claim_readable` keeps returning the same function (its lease is
-  not renewed, so it expires on its own).
+  `release_function`, `add_note` and `propose_change` all answer `bad arguments ... missing
+  target_function`, so no readable flag can be set and `claim_readable` keeps returning the same
+  function (its lease is not renewed, so it expires on its own). `propose_change` confirmed
+  affected this session, which closes the "boundary tools as the fix" route as well.
 - Working tools: `read_file`, `search_code`, `edit_file` (non-linked units only), `file_status`,
   `get_claims`, `claim_readable`, `resolve_addresses`, docs tools.
 - `rename_symbol` is effectively blocked for anything duplicated across the DSP/DVD and FFT
   units, because a rename rebuilds the linked units too and the link is red.
+
+Facts about it:
+- fact 10 (matched c, not reviewed): rename_symbol refuses any rename that would rebuild more than 50 units, so the runtime static-destructor registrar [fn\_8000D838](../src/auto/text_8000D838.c "[[fn_8000D838]]") (tags a record 0x31 and pushes it onto the global dtor chain, called from ~100 .ctors thunks) cannot get a descriptive global name; its collision check also counts the per-file #define aliases (registerStaticDtorRecord, pushStaticDtorRecord, chainStaticDtorRecord), so those names are taken too.
