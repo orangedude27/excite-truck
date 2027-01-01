@@ -10,7 +10,7 @@ typedef struct { float ratio, upshiftSpeed, downshiftLo, downshiftHi; } CarSound
 /* Per-car engine-sound state: one 0x9C-byte record per active car in gCarStateRecords
  * (rec[] is declared as eight records but only max <= 7 gears are ever filled, which is
  * why the rec-array memset below is 0x70 bytes). out is the playback multiplier the
- * engine sound runs at, f4 a shift blip (0.8 up, -1 down), in the requested gear (-10 =
+ * engine sound runs at, shiftBlip a shift blip (0.8 up, -1 down), in the requested gear (-10 =
  * "no change"), cur/prev/target the gear numbers (negative = reverse), timer1/timer2 the
  * shift hold timers, div/mul the rpm scale factors and rec the gear table. */
 typedef struct {
