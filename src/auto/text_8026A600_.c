@@ -92,9 +92,12 @@ typedef struct Transform_8026A698 {
 static inline void Mtx3MultVec_8026A698(const float *m, const float *v, float *out) {
     if (out == v) {
         float x = v[0], y = v[1], z = v[2];
-        out[0] = z * m[6] + (x * m[0] + y * m[3]);
-        out[1] = z * m[7] + (x * m[1] + y * m[4]);
-        out[2] = z * m[8] + (x * m[2] + y * m[5]);
+        float t0 = z * m[6] + (x * m[0] + y * m[3]);
+        float t1 = z * m[7] + (x * m[1] + y * m[4]);
+        float t2 = z * m[8] + (x * m[2] + y * m[5]);
+        out[0] = t0;
+        out[1] = t1;
+        out[2] = t2;
     } else {
         float m10 = m[3], m00 = m[0], m20 = m[6];
         out[0] = v[2] * m20 + (v[0] * m00 + v[1] * m10);
