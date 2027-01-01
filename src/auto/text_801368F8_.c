@@ -268,25 +268,29 @@ void setProxerRowActive(void *proxerObj, s32 carIndex, signed char active) {
 }
 
 #pragma scheduling 603
-void sortProxerRowIndices(void *arg0, s32 arg1) {
-    s32 values[3];
+/** Sort the index array of one relation plane of car carIndex's proxer row (the
+ * third plane, at rows + carIndex * rowStride + 0x18 + 8 * carCount) using
+ * compareProxPair, and record the car in proxer->sortIndex. sProxerSortSpec holds
+ * that comparator as an MWCC pointer-to-member-function value. */
+void sortProxerRowIndices(void *table, s32 carIndex) {
+    s32 cmp[3];
     s32 *source;
     s32 stride;
-    s32 index;
-    s32 base;
+    s32 carCount;
+    s32 rowBase;
     s32 destination;
 
     source = sProxerSortSpec;
-    values[0] = *source++;
-    values[1] = *source++;
-    values[2] = *source++;
-    stride = *(s32 *)((char *)arg0 + 0xC);
-    index = *(s32 *)arg0;
-    base = *(s32 *)((char *)arg0 + 0x10);
-    destination = base + arg1 * stride;
-    destination += index * 8;
+    cmp[0] = *source++;
+    cmp[1] = *source++;
+    cmp[2] = *source++;
+    stride = *(s32 *)((char *)table + 0xC);
+    carCount = *(s32 *)table;
+    rowBase = *(s32 *)((char *)table + 0x10);
+    destination = rowBase + carIndex * stride;
+    destination += carCount * 8;
     destination += 0x18;
-    proxerSortIndexArray((s32)arg0, (s32 *)destination, (s32)values, arg1, (s32 *)base);
+    proxerSortIndexArray((s32)table, (s32 *)destination, (s32)cmp, carIndex, (s32 *)rowBase);
 }
 extern void *getDeitySlotThunk(int);
 extern void recomputeProxPairDistSq(void*);
