@@ -178,14 +178,18 @@ enum {
  * field order (name, type, data, a, b) and run try_local_repairs on revision 302b84a6498b41838c4d
  * (4 proposals left: signedness=3, declaration_order=1).
  *
- * BLOCKER (re-confirmed this session): the initCreditsPageItem lease (token e0c1a32e...) is stuck
- * server-side — expires_at is in the past yet the server keeps honoring it, polling never clears
- * it, and every function-scoped tool strips target_function ("bad arguments: missing
- * target_function"): claim_readable, claim_function, release_function, get_candidate,
- * get_assembly, get_function, compile_patch, try_local_repairs, compiler_experiments, add_note,
- * propose_change. Only file-level tools work (read_file, edit_file, search_code, file_status,
- * docs, list_functions). The user must clear the lease and fix the stripping bug before any
- * progress on this function is possible. */
+    * BLOCKER (re-confirmed again, latest session): the initCreditsPageItem lease (token e0c1a32e...)
+   * is stuck server-side; every function-scoped tool strips target_function ("bad arguments:
+   * missing target_function"): claim_readable, release_function, get_candidate, get_function,
+   * compile_and_diff, compile_patch, try_local_repairs. claim_function (unnamed) works but only
+   * re-returns this lease and RENEWS its expires_at — do not call it while the lease is held.
+   * Only file-level tools work (read_file, edit_file, search_code, file_status, docs,
+   * list_functions). The user must clear the lease and fix the stripping bug.
+   *
+   * Schedule analysis (from .decomp/diagnostics/m2c-screen/functions/2149990560/comparison.json,
+   * the old 73.9% candidate): that candidate's li order (0, 0x7b, lbl) implies source order
+   * data, type, name.  The TARGET's li order (0, lbl, 0x7b) matches the current source order
+   * data, name, type, so the current variant is the likely-correct one — still unjudged. */
 extern "C" void initCreditsPageItem(void *itemRaw) {
     /* Blank credits-page item: empty-name pointer, type 0x7B, no data, no flags. */
     struct CreditsPageItem {
