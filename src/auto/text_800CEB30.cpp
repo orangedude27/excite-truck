@@ -7014,36 +7014,45 @@ extern "C" s32 LoadGroup__Q36nw4hbm3snd18SoundArchivePlayerFUlPQ36nw4hbm3snd22So
    a 384 KB SoundHeap (+0x5D0) and loads archive group 0 into it. Panics if any step
    fails; HBMBase_setupMemorySoundArchive calls it with the archive it just set up. */
 extern "C" void HBMBase_setupSoundArchivePlayer(void *homeButton, void *archive, s32 enable) {
- static const char sFile[0xd2c] = "HBMBase.cpp";
- static const char sMsgB[0xe7] = "NW4HBM:Failed assertion b";
- static const char sMsgPlayer[0x2d] = "NW4HBM:Failed assertion mpSoundArchivePlayer";
- static const char sMsgHandle[0x26] = "NW4HBM:Failed assertion mpSoundHandle";
- static const char sMsgHeap[0x24] = "NW4HBM:Failed assertion mpSoundHeap";
- static const char sMsgValid[] = "NW4HBM:Failed assertion mpSoundHeap->IsValid()";
-   u8 *manager=(u8 *)homeButton;
+  static const char sFile[0xd2c] = "HBMBase.cpp";
+  static const char sMsgB[0xe7] = "NW4HBM:Failed assertion b";
+  static const char sMsgPlayer[0x2d] = "NW4HBM:Failed assertion mpSoundArchivePlayer";
+  static const char sMsgHandle[0x26] = "NW4HBM:Failed assertion mpSoundHandle";
+  static const char sMsgHeap[0x24] = "NW4HBM:Failed assertion mpSoundHeap";
+  static const char sMsgValid[] = "NW4HBM:Failed assertion mpSoundHeap->IsValid()";
   typedef void (*PanicFn)(const char *, s32, const char *, ...);
-  void *scratch, *streamBuf, *archiveBuf;
+  /* Sound objects owned by the home-button manager (same layout as HomeButton_shutdownSound). */
+  struct HBSound {
+      u8 pad5C0[0x5C0];
+      void *soundArchivePlayer; /* +0x5C0 */
+      void *dvdSoundArchive;    /* +0x5C4 */
+      void *soundPlayer;        /* +0x5C8 */
+      void *nandSoundArchive;   /* +0x5CC */
+      void *soundHeap;          /* +0x5D0 */
+      void *soundHandle;        /* +0x5D4 */
+  } *hb = (struct HBSound *)homeButton;
+  void *mem, *streamBuf, *archiveBuf;
   unsigned long archiveSize, streamSize;
-  scratch=MEMAllocFromAllocator((MEMAllocator *)gHbmAllocator,0xd8);
-  if (scratch) { if (scratch) { scratch=__ct__Q36nw4hbm3snd18SoundArchivePlayerFv(scratch); } *(void **)(manager+0x5c0)=scratch; }
-  if(!*(void * volatile *)(manager+0x5c0)) ((PanicFn)Panic__Q26nw4hbm2dbFPCciPCce)(sFile,0xe62,sMsgPlayer);
-  archiveSize=GetRequiredMemSize__Q36nw4hbm3snd18SoundArchivePlayerFPCQ36nw4hbm3snd12SoundArchive(*(void **)(manager+0x5c0),archive);
-  streamSize=GetRequiredStrmBufferSize__Q36nw4hbm3snd18SoundArchivePlayerFPCQ36nw4hbm3snd12SoundArchive(*(void **)(manager+0x5c0),archive);
-  streamBuf=MEMAllocFromAllocator((MEMAllocator *)gHbmAllocator,streamSize);
-  archiveBuf=MEMAllocFromAllocator((MEMAllocator *)gHbmAllocator,archiveSize);
-  if(!Setup__Q36nw4hbm3snd18SoundArchivePlayerFPCQ36nw4hbm3snd12SoundArchivePvUlPvUl(*(void **)(manager+0x5c0),archive,archiveBuf,archiveSize,streamBuf,streamSize)) ((PanicFn)Panic__Q26nw4hbm2dbFPCciPCce)(sFile,0xe74,sMsgB);
-  scratch=MEMAllocFromAllocator((MEMAllocator *)gHbmAllocator,4);
-  if (scratch) { if (scratch) { *(u32 *)scratch=0; } *(void **)(manager+0x5d4)=scratch; }
-  if(!*(void * volatile *)(manager+0x5d4)) ((PanicFn)Panic__Q26nw4hbm2dbFPCciPCce)(sFile,0xe7b,sMsgHandle);
-  if(enable) {
-   scratch=MEMAllocFromAllocator((MEMAllocator *)gHbmAllocator,0x2c);
-   if (scratch) { if (scratch) { scratch=__ct__Q36nw4hbm3snd9SoundHeapFv(scratch); } *(void **)(manager+0x5d0)=scratch; }
-   if(!*(void * volatile *)(manager+0x5d0)) ((PanicFn)Panic__Q26nw4hbm2dbFPCciPCce)(sFile,0xe84,sMsgHeap);
-   scratch=MEMAllocFromAllocator((MEMAllocator *)gHbmAllocator,0x60000);
-   soundHeapCreate(*(void **)(manager+0x5d0),scratch,0x60000);
-   if(!*(u32 *)(*(u8 **)(manager+0x5d0)+0x1c)) ((PanicFn)Panic__Q26nw4hbm2dbFPCciPCce)(sFile,0xe8b,sMsgValid);
-   if(!LoadGroup__Q36nw4hbm3snd18SoundArchivePlayerFUlPQ36nw4hbm3snd22SoundMemoryAllocatableUl(*(void **)(manager+0x5c0),0,*(void **)(manager+0x5d0),0)) ((PanicFn)Panic__Q26nw4hbm2dbFPCciPCce)(sFile,0xe8e,sMsgB);
-  } else *(void **)(manager+0x5d0)=0;
+  mem = MEMAllocFromAllocator((MEMAllocator *)gHbmAllocator, 0xd8);
+  if (mem) { if (mem) { mem = __ct__Q36nw4hbm3snd18SoundArchivePlayerFv(mem); } hb->soundArchivePlayer = mem; }
+  if (!*(void * volatile *)&hb->soundArchivePlayer) ((PanicFn)Panic__Q26nw4hbm2dbFPCciPCce)(sFile, 0xe62, sMsgPlayer);
+  archiveSize = GetRequiredMemSize__Q36nw4hbm3snd18SoundArchivePlayerFPCQ36nw4hbm3snd12SoundArchive(hb->soundArchivePlayer, archive);
+  streamSize = GetRequiredStrmBufferSize__Q36nw4hbm3snd18SoundArchivePlayerFPCQ36nw4hbm3snd12SoundArchive(hb->soundArchivePlayer, archive);
+  streamBuf = MEMAllocFromAllocator((MEMAllocator *)gHbmAllocator, streamSize);
+  archiveBuf = MEMAllocFromAllocator((MEMAllocator *)gHbmAllocator, archiveSize);
+  if (!Setup__Q36nw4hbm3snd18SoundArchivePlayerFPCQ36nw4hbm3snd12SoundArchivePvUlPvUl(hb->soundArchivePlayer, archive, archiveBuf, archiveSize, streamBuf, streamSize)) ((PanicFn)Panic__Q26nw4hbm2dbFPCciPCce)(sFile, 0xe74, sMsgB);
+  mem = MEMAllocFromAllocator((MEMAllocator *)gHbmAllocator, 4);
+  if (mem) { if (mem) { *(u32 *)mem = 0; } hb->soundHandle = mem; }
+  if (!*(void * volatile *)&hb->soundHandle) ((PanicFn)Panic__Q26nw4hbm2dbFPCciPCce)(sFile, 0xe7b, sMsgHandle);
+  if (enable) {
+      mem = MEMAllocFromAllocator((MEMAllocator *)gHbmAllocator, 0x2c);
+      if (mem) { if (mem) { mem = __ct__Q36nw4hbm3snd9SoundHeapFv(mem); } hb->soundHeap = mem; }
+      if (!*(void * volatile *)&hb->soundHeap) ((PanicFn)Panic__Q26nw4hbm2dbFPCciPCce)(sFile, 0xe84, sMsgHeap);
+      mem = MEMAllocFromAllocator((MEMAllocator *)gHbmAllocator, 0x60000);
+      soundHeapCreate(hb->soundHeap, mem, 0x60000);
+      if (!*(u32 *)((u8 *)hb->soundHeap + 0x1c)) ((PanicFn)Panic__Q26nw4hbm2dbFPCciPCce)(sFile, 0xe8b, sMsgValid);
+      if (!LoadGroup__Q36nw4hbm3snd18SoundArchivePlayerFUlPQ36nw4hbm3snd22SoundMemoryAllocatableUl(hb->soundArchivePlayer, 0, hb->soundHeap, 0)) ((PanicFn)Panic__Q26nw4hbm2dbFPCciPCce)(sFile, 0xe8e, sMsgB);
+  } else hb->soundHeap = 0;
 }
 #pragma pop
 
