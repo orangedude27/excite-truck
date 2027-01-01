@@ -515,7 +515,7 @@ extern "C" void showCareerDifficultyUnlockPopup(int arg0) {
 #pragma push
 #pragma use_lmw_stmw off
 #pragma opt_propagation off
-extern "C" void fn_8027F09C(int arg0) {
+extern "C" void showUnlockMessagePopup(int arg0) {
     extern void boundedSprintf(char *, int, const char *, ...);
     extern int getLocalizedText(int);
     extern char lbl_802FA8AC[];
@@ -2911,7 +2911,7 @@ extern "C" int getCareerCompletedChassisCount(void);
 extern "C" int showCareerCompletedCarUnlock(void);
 extern "C" void buildAndPlaySequenceBuffer(int, int, void *, int);
 extern "C" int startCredits(int, int, int);
-extern "C" void fn_8027F09C(int);
+extern "C" void showUnlockMessagePopup(int);
 extern "C" void *memset(void *, int, unsigned int);
 #pragma cplusplus on
 /* Find the menu item whose child value matches *selectedValue (-1: the first
@@ -3044,7 +3044,7 @@ extern "C" int selectMenuItemValue(int *selectedValue, void *itemList, const int
             return 0;
         }
         if (stateBytes[0] != 0 && curNode->state() < 2) {
-            fn_8027F09C(curNode->state() + 1);
+            showUnlockMessagePopup(curNode->state() + 1);
         }
         memset(options.fields, 0, 0x14);
         if (adjusted != 0) {
@@ -4255,7 +4255,7 @@ extern "C" void updateEbiEntryPanel(void *arg0) {
                 if (*(unsigned char *)(self + 0x2B) != 0)
                     ((void (*)(int, int))fn_8027F288)(*(int *)(self + 0x2C), *(int *)(self + 0x30));
                 if (*(unsigned char *)(self + 0x34) != 0)
-                    fn_8027F09C(*(int *)(self + 0x38));
+                    showUnlockMessagePopup(*(int *)(self + 0x38));
                 if (*(unsigned char *)(self + 0x3C) != 0)
                     requestFade(-1);
             }
