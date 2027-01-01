@@ -92,7 +92,7 @@ extern u8 lbl_8055EC3C;
 extern void *staticGobList;
 extern void *staticGobListDrawLast;
 __declspec(section ".sdata") extern char sKeyPath[];
-__declspec(section ".sdata") extern char lbl_8055B3A0[];
+__declspec(section ".sdata") extern char sKeySolId[];
 extern u8 gBatchedGobVtable[];
 extern const float gZero;
 extern "C" void *mrModelCreateFromPath(void *, int, int);
@@ -3049,7 +3049,7 @@ extern "C" void fn_801FB420(const void *arg0, const void *arg1) {
     } else {
         ParVObj *o34 = par->vobj;
         if (o34 != 0) {
-            id = o34->v20(lbl_8055B3A0, -1);
+            id = o34->v20(sKeySolId, -1);
         }
         u8 *obj = (u8 *)operatorNew(0x48, (void *)(base + 0x540));
         if (obj != 0) {
