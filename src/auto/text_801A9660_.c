@@ -1621,8 +1621,7 @@ void updateFencePost(void *post) {
 }
 #pragma pop
 extern float s_floatEpsilon, animLerpFraction, lbl_805624AC;
-struct Pair_801ACB30 { int a, b; };
-static inline void transform_801ACB30(const float *m, const float *src, float *dst) {
+static inline void transformPointByMatrix(const float *m, const float *src, float *dst) {
     if (dst == src) {
         float m3 = m[3];
         float y = src[1];
