@@ -555,6 +555,7 @@ void initModelEntryElement(u8 *entry) {
 
 #pragma push
 #pragma cplusplus on
+extern "C" int strcmp(const char *, const char *);
 struct Mat9_Path { f32 f[9]; };
 struct Vec3_Path { f32 x, y, z; };
 struct Xform_Path { Mat9_Path rot; Vec3_Path pos; };
