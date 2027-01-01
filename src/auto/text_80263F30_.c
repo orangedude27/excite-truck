@@ -165,7 +165,17 @@ enum {
 #pragma push
 /* Initializes one 0x14-byte credits page item as a blank placeholder ("empty name" pointer at +0,
  * type 0x7B = "nothing yet", no data and no flags), so a page slot that no .val entry filled in
- * still has a valid item type.  The real constructors (initCreditsEffectItem, ...) overwrite it. */
+ * still has a valid item type.  The real constructors (initCreditsEffectItem, ...) overwrite it.
+ *
+ * NEXT STEP (blocked: target_function tools stripped, lease stuck, no compile possible):
+ * target asm (.decomp/diagnostics/m2c-screen/functions/2149990560/comparison.json), 9 insns:
+ *   li r0, 0 / li r5, lbl_8055C458@sda21 / li r4, 0x7b / stw r0, 0x8(r3) / stw r4, 0x4(r3) /
+ *   stw r5, 0x0(r3) / stw r0, 0xc(r3) / stw r0, 0x10(r3) / blr
+ * i.e. zero in r0, &creditsEmptyName in r5, 0x7b in r4; store order +8, +4, +0, +0xc, +0x10.
+ * Current C stores in field order (+0,+4,+8,+0xc,+0x10) with zero/pointer registers swapped
+ * (best score 12).  UNTESTED variant to try with a working compiler: assign data, name, type, a, b
+ * (data=0 first so r0 holds the zero; &creditsEmptyName second so r5 holds the pointer; type last).
+ * Do not blind-edit: unmatched-function edits are not re-judged (proposal #4294968152). */
 extern "C" void initCreditsPageItem(void *itemRaw) {
     struct CreditsPageItem {
         void *name;   /* +0x00 */
