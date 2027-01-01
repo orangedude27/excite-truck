@@ -255,10 +255,11 @@ void resetEffectEntry(void *entry) { ((unsigned char *)entry)[4] = 0; }
  * all-goals-met and unlock-grade flags and the status text.  Returns the record's valid flag;
  * loadValueFileIntoTable drops the record when it is 0.
  *
- * The record's +0x18 field is a pointer to a separately allocated array of 0x3C-byte goal
- * entries (count at +0x1C), so the number of goals is limited by whoever allocates that array,
- * not by the record stride.  bracketBase is the base of the caller's 0x1F4-stride record array:
- * loadValueFileIntoTable uses it to place the record, this routine does not touch it.
+ * BRACKET_OFF_GOAL_LIST points at a separately allocated array of GOAL_ENTRY_SIZE-byte goal
+ * entries (live count at BRACKET_OFF_GOAL_COUNT), so the number of goals is limited by whoever
+ * allocates that array, not by the record stride.  bracketBase is the base of the caller's
+ * 0x1F4-stride record array: loadValueFileIntoTable uses it to place the record, this routine
+ * does not touch it.
  */
 extern "C" long loadBracketRecord(void *recordPtr, void *valueItem, void *bracketBase) {
 #pragma scheduling 603
