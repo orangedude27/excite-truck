@@ -212,8 +212,7 @@ void initCountdown(void) {
  * (releaseArtSet releases a refcounted file handle) and destroy the two Sound
  * objects it made from "321low.sfx" and "321high.sfx".  Each destroy is the
  * virtual destructor (vtable slot 0x8) called with the delete flag, behind
- * the usual double null check. */
-/* Release the countdown file handle and destroy the two 3-2-1 Sound objects. */
+    * the usual double null check. */
 extern "C" void shutdownCountdown(void) {
     struct Sound { virtual void destroy(int); };
 #define countdownFileHandle gCountdownFileHandle
