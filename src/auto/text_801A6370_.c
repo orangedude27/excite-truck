@@ -33,73 +33,7 @@
 //     attempts, not by initCameraFields. Resolve when those functions match.
 // - Docs queues (facts_to_write, pages_to_check) and the mod queue verified EMPTY.
 // Everything below is a historical session log.
-// 2026-07 session B: ticksToSeconds re-held (token 87860cde..., rev bcf5962e27109ce6244d,
-// open/best 482). Stripping bug still live (get_candidate/get_assembly/release_function all
-// "missing target_function"); 0 local repairs left; no assembly visibility => no blind edit.
-// Lease expires on its own; next agent: poll claim_readable, and for ticksToSeconds run
-// get_assembly(focus=mismatch) as soon as tools work.
-// 2026-07 session: stripping bug STILL live (get_candidate/get_function/
-// get_assembly/release_function/polish_function all "bad arguments: missing
-// target_function"; release with claim token also fails). ticksToSeconds lease
-// (rev bcf5962e27109ce6244d, best 482) finally EXPIRED; claim_readable then
-// served initCarEngineSound (token e2bc50e4..., already fully readable, no
-// edits made; release_function still fails so the lease lingers until expiry).
-// Readability work this session via guarded edit_file (each re-judged
-// "still matches"): free params arg0->block + comment (text_8002261C_.c;
-// NOTE the extab/extabindex data placement of that file was already broken
-// before this session - pre-existing), drawScreenSpaceQuads params
-// colourId/quadCount/layer/screenX/screenY/spread/aspect/angle/spin/colA0/
-// colB0/colA1/colB1 (text_8000DFA8_.c), fn_80015F30 arg0->hudContext +
-// comment and drawCarProgressBars arg0->hud (text_80013BD0_.c), stale
-// placeCarProgressMarker inner comment reworded, mergeAchievementStats
-// unused arg2->unused (text_8001EF38_.c), fn_8000D838 prototype arg0->node
-// in text_80137D50_.c and text_80216CBC_.c, updateCarGearState arg0->state
-// (text_801D14EC_.c). Prototype edits to text_80133008_.c/text_8013903C_.c
-// were REJECTED by the whole-game link check (multiply-defined symbols in
-// text_80039424.o - pre-existing, user needs to trim that unit); edits to
-// other files pass. Docs queues EMPTY. Next agent: poll claim_readable; for
-// ticksToSeconds run get_assembly(focus=mismatch) on rev bcf5962e27109ce6244d
-// BEFORE any body edit; do not retry unchanged local-repair families.
-// 2026-07 session: stripping bug STILL live (get_candidate/get_function/
-// get_assembly/release_function all "bad arguments: missing target_function";
-// release_function with claim token also fails). ticksToSeconds lease (token
-// e15be58b..., rev bcf5962e27109ce6244d, best 482) still blocks claim_readable
-// and cannot be released — let it expire and poll claim_readable. Readability
-// polish done via guarded edit_file path (each edit re-judged "still matches"):
-// drawTipsOverlay params overlayAlpha/slideT + comment (text_8001FD7C_.c),
-// startupGameSession param sessionConfig + comment (text_8000AC98_.c),
-// handleSettingCommand param slot (text_8000AC98_.c), registerVehicleFromNode
-// param node + comment (text_80016354_.c), fillEveRecord params record/eventId/
-// srcNode/panicStr + comment (text_800126CC_.c), initEveValueFields params
-// rootHandle/panicContext + comment (text_800126CC_.c), findRaceEventIndex and
-// fn_8000D838 prototype arg renames. Remaining argN candidate if more polish is
-// wanted: drawScreenSpaceQuads (text_8000DFA8_.c:1678, block comment already
-// explains arg0=colour id, arg1=quad count, arg2=layer, farg0-7/sp8/spC roles).
-// For ticksToSeconds (if ever re-claimed): run get_assembly(focus=mismatch) on
-// rev bcf5962e27109ce6244d BEFORE any body edit; do not retry unchanged
-// local-repair families. Docs pages for Eve value-file loading already exist.
-// 2026-07 session: stripping bug STILL live (get_candidate/get_function/
-// release_function all "missing target_function"); ticksToSeconds lease (token
-// e15be58b..., rev bcf5962e27109ce6244d) still blocks claim_readable — let it
-// expire and poll claim_readable. Docs/mod queues EMPTY. Readability work done
-// via the guarded edit_file/rename_symbol path on 8 matched functions (all
-// re-judged "still matches"): mat33Mul params (text_80013BD0_.c), fn_80015770
-// renamed drawRotatedScreenQuad + params (text_80013BD0_.c), buildAlternateVehicleList
-// params (text_8001786C_.c), parseBootOptions param (text_80019898_.c),
-// drawTrackMarkerPath params (text_80019BBC_.c), mergeAchievementStats params
-// (text_8001EF38_.c), allocSmallBlock params (text_80022188_.c), buildTipsViewMatrix
-// params (text_8001FD7C_.c). Next agent: poll claim_readable only; for
-// ticksToSeconds run get_assembly(focus=mismatch) on rev bcf5962e27109ce6244d
-// BEFORE any body edit. Remaining argN candidates if more polish is wanted:
-// drawTipsOverlay (text_8001FD7C_.c:654, arg0=brightness idx, arg1=anim t),
-// startupGameSession/drawUiFrameAt (text_8000AC98_.c:212, text_8000DFA8_.c:1584).
-// 2026-07 session: stripping bug STILL live (probed get_function/release_function:
-// "missing target_function"). My ticksToSeconds lease (token e15be58b..., rev
-// bcf5962e27109ce6244d) blocks claim_readable; release impossible, so let it
-// expire (epoch 1798811621) and poll claim_readable. Mod queue and docs queues
-// (facts_to_write, pages_to_check) verified EMPTY. No source edits to any
-// function body. Next agent: poll claim_readable only; for ticksToSeconds run
-// get_assembly(focus=mismatch) on rev bcf5962e27109ce6244d BEFORE any body edit.
+
 // 2026-07 session: stripping bug STILL live (probed get_function/release_function/
 // polish_function/get_assembly: all "missing target_function"; claim_readable and
 // claim_function WORK). claim_readable serves ONLY the stuck drawLapTitle lease
