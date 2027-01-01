@@ -279,23 +279,11 @@ void initVolumeOptionsMenu(void) {
 }
 
 #pragma push
-#pragma processor 750
 #pragma cplusplus on
 #pragma use_lmw_stmw off
 extern "C" void fn_8020D2D4(void)
 {
   char buf130[0x30];
-  char buf110[32];
-  char bufF0[32];
-  char bufD0[32];
-  ItemText8020D2D4 spB0;
-  Item8020D2D4 sp94;
-  Item8020D2D4 sp78;
-  char buf58[32];
-  Item8020D2D4 sp38;
-  Item8020D2D4 sp1C;
-  unsigned char sp8;
-  float spC;
   float f31;
   float f30;
   float f29;
@@ -338,6 +326,17 @@ extern "C" void fn_8020D2D4(void)
     f31 = lbl_8056335C;
     for (i = 0; i < 3; i++)
     {
+      char buf110[32];
+      char bufF0[32];
+      char bufD0[32];
+      ItemText8020D2D4 spB0;
+      Item8020D2D4 sp94;
+      Item8020D2D4 sp78;
+      char buf58[32];
+      Item8020D2D4 sp38;
+      Item8020D2D4 sp1C;
+      unsigned char sp8;
+      float spC;
       int isSel;
       char *name;
       {
@@ -383,7 +382,9 @@ extern "C" void fn_8020D2D4(void)
       isSel = (i == sVolMenuSelection);
       {
         ItemText8020D2D4 *it = ((Dummy_8020D2D4 *) sVolMenuLayout)->m1(bufD0);
-        spB0.h = it->h;
+        spB0.h.a = it->h.a;
+        spB0.h.pos = it->h.pos;
+        spB0.h.d = it->h.d;
         spB0.e = it->e;
         spB0.f = it->f;
         spB0.color = it->color;
@@ -399,18 +400,23 @@ extern "C" void fn_8020D2D4(void)
         Item8020D2D4 *it = ((Dummy_8020D2D4 *) sVolMenuLayout)->m3(bufF0);
         if (it != 0)
         {
-          sp94.h = it->h;
+          sp94.h.a = it->h.a;
+          sp94.h.pos = it->h.pos;
+          sp94.h.d = it->h.d;
           sp94.e = it->e;
           sp94.f = it->f;
           sp94.color = it->color;
           if (i == 2 && menuHasTrackMusicSongs() == 0)
           {
-            sp94.color = (sp94.color & 0x00FF0000) | ((sp94.color >> 1) & 0x7F000000) | (sp94.color & 0xFFFF);
+            unsigned int c = sp94.color;
+            sp94.color = (c & 0x00FF0000) | (((c >> 24) >> 1) << 24) | (c & 0x0000FF00) | (c & 0x000000FF);
           }
           hudDrawWidgetArt(sVolMenuLayout, &sp94, fmt + 0xA0, isSel ? 1 : 2);
           if (isSel)
           {
-            sp78.h = it->h;
+            sp78.h.a = it->h.a;
+            sp78.h.pos = it->h.pos;
+            sp78.h.d = it->h.d;
             sp78.e = it->e;
             sp78.f = it->f;
             sp78.h.b = sp78.h.b - ((f23 * sp78.e) * spC);
@@ -486,7 +492,9 @@ extern "C" void fn_8020D2D4(void)
           if (it != 0)
           {
             float f;
-            sp38.h = it->h;
+            sp38.h.a = it->h.a;
+            sp38.h.pos = it->h.pos;
+            sp38.h.d = it->h.d;
             sp38.e = it->e;
             sp38.f = it->f;
             f = ((f21 - lbl_8055EE98) - f29) / f30;
@@ -507,7 +515,9 @@ extern "C" void fn_8020D2D4(void)
           if (it != 0)
           {
             float f;
-            sp1C.h = it->h;
+            sp1C.h.a = it->h.a;
+            sp1C.h.pos = it->h.pos;
+            sp1C.h.d = it->h.d;
             sp1C.e = it->e;
             sp1C.f = it->f;
             f = ((f21 - lbl_8055EE9C) - f29) / f30;
@@ -525,7 +535,8 @@ extern "C" void fn_8020D2D4(void)
       }
       if (i == 2 && menuHasTrackMusicSongs() == 0)
       {
-        spB0.color = (spB0.color & 0x00FF0000) | ((spB0.color >> 1) & 0x7F000000) | (spB0.color & 0xFFFF);
+        unsigned int c = spB0.color;
+        spB0.color = (c & 0x00FF0000) | (((c >> 24) >> 1) << 24) | (c & 0x0000FF00) | (c & 0x000000FF);
       }
       hudSetEntryText(&spB0, lbl_8055B638, buf110);
     }
