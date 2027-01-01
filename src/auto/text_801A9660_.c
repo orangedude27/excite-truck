@@ -1844,42 +1844,48 @@ extern float sZeroF32;
 }
 #pragma processor 750
 #pragma scheduling invalid_target
-void initSpringFromLocalAnchor(void *arg0, void *arg1, void *arg2, f32 farg0, f32 farg1)
+/* Initialize a spring whose anchor is a point in the spring body's own local frame:
+   transform that point to world space, and when a second body is given, express it in
+   that body's local frame (subtract its position +0x60, rotate by its +0x3C 3x3 basis)
+   as the spring target; then hand target, body, anchor and constants to initSpring.
+   The (0, x) comma expressions belong to the original float expressions and keep MWCC
+   from reassociating the math - they are required for the byte-identical build. */
+void initSpringFromLocalAnchor(void *spring, void *localAnchor, void *otherBody, f32 strength, f32 range)
 {
   unsigned long pad;
-  Vec sp14;
-  Vec sp8;
+  Vec worldAnchor;
+  Vec target;
   f32 diffX;
   f32 diffY;
   f32 diffZ;
   f32 outX;
   f32 outY;
   f32 outZ;
-  void **temp;
-  temp = (void **) (((char *) arg0) + 0x34);
-  transformPointToWorld(*temp, &sp14, arg1);
-  if (arg2 != 0)
+  void **bodyField;
+  bodyField = (void **) (((char *) spring) + 0x34);
+  transformPointToWorld(*bodyField, &worldAnchor, localAnchor);
+  if (otherBody != 0)
   {
-    diffX = sp14.x - (*((f32 *) (((char *) arg2) + 0x60)));
-    sp8.x = diffX;
-    diffY = sp14.y - (*((f32 *) (((char *) arg2) + 0x64)));
-    sp8.y = diffY;
-    diffZ = (0, sp14.z - (*((f32 *) (((char *) arg2) + 0x68))));
-    sp8.z = diffZ;
-    outX = ((diffY * (*((f32 *) (((char *) arg2) + 0x40)))) + ((0, diffX * (*((f32 *) (((char *) arg2) + 0x3C)))))) + (diffZ * (*((f32 *) (((char *) arg2) + 0x44))));
-    outY = ((diffY * (*((f32 *) (((char *) arg2) + 0x4C)))) + (diffX * (*((f32 *) (((char *) arg2) + 0x48))))) + (diffZ * (*((f32 *) (((char *) arg2) + 0x50))));
-    outZ = ((diffY * (*((f32 *) (((char *) arg2) + 0x58)))) + (diffX * (*((f32 *) (((char *) arg2) + 0x54))))) + (diffZ * ((0, *((f32 *) (((char *) arg2) + 0x5C)))));
-    sp8.x = outX;
-    sp8.y = outY;
-    sp8.z = outZ;
+    diffX = worldAnchor.x - (*((f32 *) (((char *) otherBody) + 0x60)));
+    target.x = diffX;
+    diffY = worldAnchor.y - (*((f32 *) (((char *) otherBody) + 0x64)));
+    target.y = diffY;
+    diffZ = (0, worldAnchor.z - (*((f32 *) (((char *) otherBody) + 0x68))));
+    target.z = diffZ;
+    outX = ((diffY * (*((f32 *) (((char *) otherBody) + 0x40)))) + ((0, diffX * (*((f32 *) (((char *) otherBody) + 0x3C)))))) + (diffZ * (*((f32 *) (((char *) otherBody) + 0x44))));
+    outY = ((diffY * (*((f32 *) (((char *) otherBody) + 0x4C)))) + (diffX * (*((f32 *) (((char *) otherBody) + 0x48))))) + (diffZ * (*((f32 *) (((char *) otherBody) + 0x50))));
+    outZ = ((diffY * (*((f32 *) (((char *) otherBody) + 0x58)))) + (diffX * (*((f32 *) (((char *) otherBody) + 0x54))))) + (diffZ * ((0, *((f32 *) (((char *) otherBody) + 0x5C)))));
+    target.x = outX;
+    target.y = outY;
+    target.z = outZ;
   }
   else
   {
-    sp8.x = sp14.x;
-    sp8.y = sp14.y;
-    sp8.z = sp14.z;
+    target.x = worldAnchor.x;
+    target.y = worldAnchor.y;
+    target.z = worldAnchor.z;
   }
-  initSpring(arg0, &sp8, arg2, arg1, farg0, farg1);
+  initSpring(spring, &target, otherBody, localAnchor, strength, range);
 }
 extern void initSpring(void *, void *, void *, void *, f32, f32);
 #pragma scheduling on
