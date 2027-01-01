@@ -15110,7 +15110,7 @@ report:
 }
 
 extern "C" void applyRampScalePair(void *, s16, s16, void *, void *);
-extern "C" { DECL_SECTION(".rodata") extern Fn800BC538Tbl lbl_8031BFA8[6]; }
+extern "C" { DECL_SECTION(".rodata") extern Fn800BC538Tbl sShortEnvelopeTables[6]; }
 extern "C" u8 lbl_80559250;
 extern "C" u8 lbl_80559258;
 extern "C" u8 lbl_80559260;
@@ -15177,17 +15177,17 @@ extern "C" void fn_800BC538(u8 *arg0, u8 *arg1, u8 *arg2, s32 arg3, u8 *arg4, s1
             s32 mode = obj->mode;
             obj->shortInit = 1;
             if (mode == 0 && obj->sub == 0) {
-                fn_800BC538_setShort(obj, lbl_8031BFA8[0].thr, lbl_8031BFA8[0].val);
+                fn_800BC538_setShort(obj, sShortEnvelopeTables[0].thr, sShortEnvelopeTables[0].val);
             } else if (mode == 0 && obj->sub == 1) {
-                fn_800BC538_setShort(obj, lbl_8031BFA8[1].thr, lbl_8031BFA8[1].val);
+                fn_800BC538_setShort(obj, sShortEnvelopeTables[1].thr, sShortEnvelopeTables[1].val);
             } else if (mode == 0 && obj->sub == 2) {
-                fn_800BC538_setShort(obj, lbl_8031BFA8[2].thr, lbl_8031BFA8[2].val);
+                fn_800BC538_setShort(obj, sShortEnvelopeTables[2].thr, sShortEnvelopeTables[2].val);
             } else if (mode == 1 && obj->sub == 0) {
-                fn_800BC538_setShort(obj, lbl_8031BFA8[3].thr, lbl_8031BFA8[3].val);
+                fn_800BC538_setShort(obj, sShortEnvelopeTables[3].thr, sShortEnvelopeTables[3].val);
             } else if (mode == 1 && obj->sub == 1) {
-                fn_800BC538_setShort(obj, lbl_8031BFA8[4].thr, lbl_8031BFA8[4].val);
+                fn_800BC538_setShort(obj, sShortEnvelopeTables[4].thr, sShortEnvelopeTables[4].val);
             } else {
-                fn_800BC538_setShort(obj, lbl_8031BFA8[5].thr, lbl_8031BFA8[5].val);
+                fn_800BC538_setShort(obj, sShortEnvelopeTables[5].thr, sShortEnvelopeTables[5].val);
             }
         }
         p = arg4;
@@ -15225,11 +15225,11 @@ extern "C" void fn_800BC538(u8 *arg0, u8 *arg1, u8 *arg2, s32 arg3, u8 *arg4, s1
                 obj->mixVal[k] = (&lbl_80559258)[k];
             }
             if (sub == 0) {
-                fn_800BC538_setShort(obj, lbl_8031BFA8[0].thr, lbl_8031BFA8[0].val);
+                fn_800BC538_setShort(obj, sShortEnvelopeTables[0].thr, sShortEnvelopeTables[0].val);
             } else if (sub == 1) {
-                fn_800BC538_setShort(obj, lbl_8031BFA8[1].thr, lbl_8031BFA8[1].val);
+                fn_800BC538_setShort(obj, sShortEnvelopeTables[1].thr, sShortEnvelopeTables[1].val);
             } else {
-                fn_800BC538_setShort(obj, lbl_8031BFA8[2].thr, lbl_8031BFA8[2].val);
+                fn_800BC538_setShort(obj, sShortEnvelopeTables[2].thr, sShortEnvelopeTables[2].val);
             }
         } else {
             s16 sub = obj->sub;
@@ -15238,11 +15238,11 @@ extern "C" void fn_800BC538(u8 *arg0, u8 *arg1, u8 *arg2, s32 arg3, u8 *arg4, s1
                 obj->mixVal[k] = (&lbl_80559268)[k];
             }
             if (sub == 0) {
-                fn_800BC538_setShort(obj, lbl_8031BFA8[3].thr, lbl_8031BFA8[3].val);
+                fn_800BC538_setShort(obj, sShortEnvelopeTables[3].thr, sShortEnvelopeTables[3].val);
             } else if (sub == 1) {
-                fn_800BC538_setShort(obj, lbl_8031BFA8[4].thr, lbl_8031BFA8[4].val);
+                fn_800BC538_setShort(obj, sShortEnvelopeTables[4].thr, sShortEnvelopeTables[4].val);
             } else {
-                fn_800BC538_setShort(obj, lbl_8031BFA8[5].thr, lbl_8031BFA8[5].val);
+                fn_800BC538_setShort(obj, sShortEnvelopeTables[5].thr, sShortEnvelopeTables[5].val);
             }
         }
     }
