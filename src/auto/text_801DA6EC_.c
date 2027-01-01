@@ -361,7 +361,8 @@ void noopPathmanStub(void) {
     /* Empty stub (returns immediately). */
 }
 
-/* Unreferenced empty stub in the pathman unit; returns immediately. */ void noopPathmanStub2(void) {
+/* Unreferenced empty stub in the pathman unit; returns immediately. */
+void noopPathmanStub2(void) {
     /* No-op placeholder (returns immediately). */
 }
 
