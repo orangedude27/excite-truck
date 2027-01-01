@@ -10,6 +10,22 @@ extern void *memset(void *, int, unsigned int);
 extern void deallocate_from_fixed_pools(void ***, unsigned char *, unsigned int);
 extern void Block_link(void *, void *);
 extern void __sys_free(void *);
+void free(void *block);
+
+typedef struct {
+    void (*function)(void *);
+    unsigned int size;
+    const unsigned long long *extab;
+} FreeExtabIndex;
+
+#pragma section ".extab"
+DECL_SECTION(".extab") const unsigned long long etb_80004550 = 0x1008000000000000ULL;
+#pragma section ".extabindex"
+DECL_SECTION(".extabindex") const FreeExtabIndex eti_80004748 = {
+    free, 0x130, &etb_80004550
+};
+#pragma section ".extab"
+#pragma section ".extabindex"
 /* Frees a block allocated from the fixed-size-pool heap: small blocks (<= 68 bytes)
    go back to the pools; large blocks are unlinked from the doubly linked block list
    (and dropped from the pool head) and handed to the system allocator. */
