@@ -1,6 +1,5 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
-// probe: comment-only edit test.
 //
 // NOTE: this file is NOT linked. It is one of three copies of the same
 // 0x80034194-0x8003A000 DSP/DVD dump (the other two are text_800375A8.c and
