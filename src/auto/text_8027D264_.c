@@ -866,27 +866,73 @@ extern void buildAndPlaySequenceBuffer(int arg0, int arg1, void *arg2, int *arg3
 extern void fn_8025A204(void);
 extern void finalizeAchievementsThunk(void);
 extern void saveGameNow(void);
-#pragma dont_inline on
-void fn_8027E0C8(void *arg0, int arg1)
+#pragma cplusplus on
+#pragma inline_depth(0)
+extern "C" void fn_8027E0C8(void *arg0, int arg1)
 {
+  class Sub {
+  public:
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual void v5();
+    virtual int vfunc_20();
+    virtual void v7();
+    virtual int vfunc_28();
+    virtual void v9();
+    virtual void v10();
+    virtual void v11();
+    virtual int vfunc_38();
+    virtual void v13();
+    virtual int vfunc_40();
+    virtual void v15();
+    virtual int vfunc_48();
+  };
+  class Item {
+  public:
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual int getSubCount();
+    virtual Sub *getSub(int idx);
+    virtual int vfunc_20();
+    virtual void v7();
+    virtual int vfunc_28();
+  };
+  class List {
+  public:
+    virtual void v0();
+    virtual int getCount();
+    virtual Item *getItem(int idx);
+    virtual int vfunc_14();
+  };
+  class Handle {
+  public:
+    virtual void release(int flag);
+    virtual void vfunc_0c(int a, int b, int c);
+    virtual void vfunc_10(int a, int b);
+    virtual int vfunc_14();
+  };
+
   int chain28b;
   int chain20;
   int chain48;
   int chain40;
   int info;
   int bab1;
-int __repair_phase_bab1;
-  void *list;
+  int __repair_phase_bab1;
+  List *list;
   int v22;
   int v21;
-  
   int v20;
   int v19;
   int flag18;
   int a194CC;
-  void *item;
+  Item *item;
   int idx14;
-  int idx16;
   int spE8;
   unsigned char buf[0xB0];
   unsigned char frame[0x14];
@@ -897,14 +943,14 @@ int __repair_phase_bab1;
   void *cb;
   int sel;
   int a19604;
-  void *sub;
+  Sub *sub;
   int flag29;
   int cnt30;
-  void *obj29;
+  Handle *obj29;
   int diff;
   int a19604new;
-  void *t0;
-  void *t1;
+  Item *t0;
+  Sub *t1;
   int chain28_1;
   int chain28_2;
   int flagCheck;
@@ -913,12 +959,13 @@ int __repair_phase_bab1;
   int tmp20;
   int flagSecond;
   int j16;
+
   cb = arg0;
   key = -1;
   spE8 = *((int *) (((char *) getCarDef(0)) + 4));
   sp10 = *((int *) (((char *) getVehicleByIndex(*((void **) (((char *) getCarDef(0)) + 0x4C)))) + 4));
   spC = *((int *) (((char *) getCarDef(0)) + 0x50));
-  list = ((void *(*)(int)) cb)(arg1);
+  list = ((List *(*)(int)) cb)(arg1);
   initCareerManagerThunk();
   memset(frame, 0, 0x14);
   while (selectMenuItemValue(&key, list, frame) != 0)
@@ -926,7 +973,7 @@ int __repair_phase_bab1;
     memset(frame, 0, 0x14);
     if (((int (*)(int *, int *, int, int)) resolveDefaultVehicle)(&sp10, &spC, *((int *) (((char *) getContestSlotEntry(key)) + 4)), arg1) != 0)
     {
-    int idx16;
+      int idx16;
       idx14 = -1;
       idx16 = -1;
       v22 = 0;
@@ -934,30 +981,29 @@ int __repair_phase_bab1;
       v20 = 0;
       v19 = 0;
       flag18 = 1;
-      for (chain28b = 0; chain28b < ((int (*)(void *)) (*((void **) (((char *) (*((void **) list))) + 0xC))))(list); chain28b++)
+      for (chain28b = 0; chain28b < list->getCount(); chain28b++)
       {
-        item = ((void *(*)(void *, int)) (*((void **) (((char *) (*((void **) list))) + 0x10))))(list, chain28b);
-        sel = ((int (*)(void *)) (*((void **) (((char *) (*((void **) item))) + 0x20))))(item);
+        item = list->getItem(chain28b);
+        sel = item->vfunc_20();
         flag18 = ((flag18 != 0) && (sel != 0)) ? (1) : (0);
-        for (a19604 = 0; a19604 < ((int (*)(void *)) (*((void **) (((char *) (*((void **) item))) + 0x18))))(item); a19604++)
+        for (a19604 = 0; a19604 < item->getSubCount(); a19604++)
         {
-          sub = ((void *(*)(void *, int)) (*((void **) (((char *) (*((void **) item))) + 0x1C))))(item, a19604);
-          if (key == ((int (*)(void *)) (*((void **) (((char *) (*((void **) sub))) + 0x20))))(sub))
+          sub = item->getSub(a19604);
+          if (key == sub->vfunc_20())
           {
-            idx16 = a19604;
             idx14 = chain28b;
-            v22 = ((int (*)(void *)) (*((void **) (((char *) (*((void **) sub))) + 0x40))))(sub);
-            v21 = ((int (*)(void *)) (*((void **) (((char *) (*((void **) sub))) + 0x48))))(sub);
+            idx16 = a19604;
+            v22 = sub->vfunc_40();
+            v21 = sub->vfunc_48();
             v20 = sel;
-            v19 = ((int (*)(void *)) (*((void **) (((char *) (*((void **) item))) + 0x28))))(item);
+            v19 = item->vfunc_28();
           }
         }
-
       }
 
-      t0 = ((void *(*)(void *, int)) (*((void **) (((char *) (*((void **) list))) + 0x10))))(list, idx14);
-      t1 = ((void *(*)(void *, int)) (*((void **) (((char *) (*((void **) t0))) + 0x1C))))(t0, idx16);
-      chain28_1 = ((int (*)(void *)) (*((void **) (((char *) (*((void **) t1))) + 0x28))))(t1);
+      t0 = list->getItem(idx14);
+      t1 = t0->getSub(idx16);
+      chain28_1 = t1->vfunc_28();
       __repair_phase_bab1 = areAllListEntriesValid(list);
       info = (int) getVehicleByNumber(sp10);
       flag29 = 0;
@@ -974,23 +1020,22 @@ int __repair_phase_bab1;
       ((void (*)(int, int)) setIdentSlotName)(((int (*)(void)) getIdentSlotName)(), 0);
       ((void (*)(int, int)) initLeagueEntry)(((int (*)(void)) getInputNibble)(), 0);
       setExcitePointsCapped(((int (*)(int)) checkPlayerGroupListValid)(0) == 0);
-      t0 = ((void *(*)(void *, int)) (*((void **) (((char *) (*((void **) list))) + 0x10))))(list, idx14);
-      if (((int (*)(void *)) (*((void **) (((char *) (*((void **) t0))) + 0x20))))(t0) != 0)
+      t0 = list->getItem(idx14);
+      if (t0->vfunc_20() != 0)
       {
         sel = 0;
       }
-      else
-        if (arg1 || v21)
+      else if (arg1 || v21)
       {
-        t0 = ((void *(*)(void *, int)) (*((void **) (((char *) (*((void **) list))) + 0x10))))(list, idx14);
-        t1 = ((void *(*)(void *, int)) (*((void **) (((char *) (*((void **) t0))) + 0x1C))))(t0, idx16);
-        sel = ((int (*)(void *)) (*((void **) (((char *) (*((void **) t1))) + 0x38))))(t1);
+        t0 = list->getItem(idx14);
+        t1 = t0->getSub(idx16);
+        sel = t1->vfunc_38();
       }
       else
       {
-        t0 = ((void *(*)(void *, int)) (*((void **) (((char *) (*((void **) list))) + 0x10))))(list, idx14);
-        t1 = ((void *(*)(void *, int)) (*((void **) (((char *) (*((void **) t0))) + 0x1C))))(t0, idx16);
-        sel = ((int (*)(void *)) (*((void **) (((char *) (*((void **) t1))) + 0x38))))(t1);
+        t0 = list->getItem(idx14);
+        t1 = t0->getSub(idx16);
+        sel = t1->vfunc_38();
       }
       gRankOverride = (void *) sel;
       memset(buf, 0, 0xB0);
@@ -998,14 +1043,14 @@ int __repair_phase_bab1;
       gRankOverride = (void *) (-1);
       resetPlayerDriver(0);
       setExcitePointsCapped(0);
-      list = ((void *(*)(int)) cb)(arg1);
+      list = ((List *(*)(int)) cb)(arg1);
       initCareerManagerThunk();
       if (((int *) buf)[2] > 0)
       {
         updateCareerResults();
-        t0 = ((void *(*)(void *, int)) (*((void **) (((char *) (*((void **) list))) + 0x10))))(list, idx14);
-        t1 = ((void *(*)(void *, int)) (*((void **) (((char *) (*((void **) t0))) + 0x1C))))(t0, idx16);
-        chain28_2 = ((int (*)(void *)) (*((void **) (((char *) (*((void **) t1))) + 0x28))))(t1);
+        t0 = list->getItem(idx14);
+        t1 = t0->getSub(idx16);
+        chain28_2 = t1->vfunc_28();
         cnt30 = 0;
         if ((flagCheck != 0) && (isUnlockableWithinLimits(info + 0x2C) != 0))
         {
@@ -1015,48 +1060,48 @@ int __repair_phase_bab1;
         z[1] = 0;
         z[2] = 0;
         fillAchievementCounterValuesThunk(z);
-        obj29 = constructChassisList(2);
+        obj29 = (Handle *) constructChassisList(2);
         if ((flag29 == 0) && (cnt30 != 0))
         {
-          ((void (*)(void *, int, int, int)) (*((void **) (((char *) (*((void **) obj29))) + 0xC))))(obj29, getUnlockableValue((char *) (info + 0x2C)), 1, 0);
+          obj29->vfunc_0c(getUnlockableValue((char *) (info + 0x2C)), 1, 0);
           info = fn_8001931C(((char *) info) + 0x2C);
-          ((void (*)(void *, int, int)) (*((void **) (((char *) (*((void **) obj29))) + 0x10))))(obj29, ((int (*)(void *)) (*((void **) (((char *) (*((void **) obj29))) + 0x14))))(obj29) - 1, info);
+          obj29->vfunc_10(obj29->vfunc_14() - 1, info);
         }
         if ((a194CC == 0) && (isCarUnlockPending() != 0))
         {
-          ((void (*)(void *, int, int, int)) (*((void **) (((char *) (*((void **) obj29))) + 0xC))))(obj29, getAllExtremesChassisUnlocked(), 1, 0);
+          obj29->vfunc_0c(getAllExtremesChassisUnlocked(), 1, 0);
           a194CC = displayCarUnlockStatusMessage();
-          ((void (*)(void *, int, int)) (*((void **) (((char *) (*((void **) obj29))) + 0x10))))(obj29, ((int (*)(void *)) (*((void **) (((char *) (*((void **) obj29))) + 0x14))))(obj29) - 1, a194CC);
+          obj29->vfunc_10(obj29->vfunc_14() - 1, a194CC);
         }
         buildAndPlaySequenceBuffer(z[1], z[2], obj29, &spC);
         if (obj29 != 0)
         {
-          ((void (*)(void *, int)) (*((void **) (((char *) (*((void **) obj29))) + 8))))(obj29, 1);
+          obj29->release(1);
         }
         fn_8025A204();
         finalizeAchievementsThunk();
-        if (((int (*)(void *)) (*((void **) (((char *) (*((void **) list))) + 0x14))))(list) != 0)
+        if (list->vfunc_14() != 0)
         {
-          t0 = ((void *(*)(void *, int)) (*((void **) (((char *) (*((void **) list))) + 0x10))))(list, idx14);
-          t1 = ((void *(*)(void *, int)) (*((void **) (((char *) (*((void **) t0))) + 0x1C))))(t0, idx16);
-          chain40 = ((int (*)(void *)) (*((void **) (((char *) (*((void **) t1))) + 0x40))))(t1);
-          t0 = ((void *(*)(void *, int)) (*((void **) (((char *) (*((void **) list))) + 0x10))))(list, idx14);
-          t1 = ((void *(*)(void *, int)) (*((void **) (((char *) (*((void **) t0))) + 0x1C))))(t0, idx16);
-          chain48 = ((int (*)(void *)) (*((void **) (((char *) (*((void **) t1))) + 0x48))))(t1);
-          t0 = ((void *(*)(void *, int)) (*((void **) (((char *) (*((void **) list))) + 0x10))))(list, idx14);
-          chain20 = ((int (*)(void *)) (*((void **) (((char *) (*((void **) t0))) + 0x20))))(t0);
-          t0 = ((void *(*)(void *, int)) (*((void **) (((char *) (*((void **) list))) + 0x10))))(list, idx14);
-          chain28b = ((int (*)(void *)) (*((void **) (((char *) (*((void **) t0))) + 0x28))))(t0);
+          t0 = list->getItem(idx14);
+          t1 = t0->getSub(idx16);
+          chain40 = t1->vfunc_40();
+          t0 = list->getItem(idx14);
+          t1 = t0->getSub(idx16);
+          chain48 = t1->vfunc_48();
+          t0 = list->getItem(idx14);
+          chain20 = t0->vfunc_20();
+          t0 = list->getItem(idx14);
+          chain28b = t0->vfunc_28();
           idx14 = areAllListEntriesValid(list);
           flagSecond = 1;
-          for (j16 = 0; j16 < ((int (*)(void *)) (*((void **) (((char *) (*((void **) list))) + 0xC))))(list); j16++)
+          for (j16 = 0; j16 < list->getCount(); j16++)
           {
             tmpFlag = flagSecond;
             flagSecond = 0;
             if (tmpFlag)
             {
-              t0 = ((void *(*)(void *, int)) (*((void **) (((char *) (*((void **) list))) + 0x10))))(list, j16);
-              tmp20 = ((int (*)(void *)) (*((void **) (((char *) (*((void **) t0))) + 0x20))))(t0);
+              t0 = list->getItem(j16);
+              tmp20 = t0->vfunc_20();
               if (tmp20 != 0)
               {
                 flagSecond = 1;
@@ -1084,3 +1129,5 @@ int __repair_phase_bab1;
 
   destroyCareerManagerThunk();
 }
+#pragma inline_depth(8)
+#pragma cplusplus off
