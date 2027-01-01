@@ -3561,7 +3561,7 @@ static inline void fn_802857A8_post(void *entry, const char *name) {
 #pragma push
 #pragma cplusplus off
 #pragma dont_inline getCareerManager
-void fn_802857A8(void *arg0) {
+void setupEbiEntry(void *arg0) {
     extern char lbl_8055C86C;
     extern unsigned int ebiEntryList[];
     extern char lbl_80347E50[];
