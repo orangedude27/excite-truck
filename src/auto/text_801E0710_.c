@@ -920,18 +920,18 @@ void updateBoostSlotGlow(void *boost) {
     s32 i;
 
     for (i = 0; i < GetRacerCount(); areaIds += 4, slot += 0x18, i++) {
-        s32 areaId = *(s32 *)(areaIds + 0x6C);
-        if (areaId != *(s32 *)(slot + 0x0C)) {
-            *(s32 *)(slot + 0x0C) = -1;
-            *(u8 *)(slot + 0x10) = 0;
-            *(s32 *)(slot + 0x1C) = 0;
-            *(s32 *)(slot + 0x20) = 0;
-            *(f32 *)(slot + 0x14) = -1.0f;
-            *(f32 *)(slot + 0x18) = 0.0f;
-            *(s32 *)(slot + 0x0C) = areaId;
+        s32 areaId = BOOSTMAN_AREA_ID(areaIds);
+        if (areaId != SLOT_AREA_ID(slot)) {
+            SLOT_AREA_ID(slot) = -1;
+            SLOT_ON_AREA(slot) = 0;
+            SLOT_ARROW_COLOR(slot) = 0;
+            SLOT_LINE_COLOR(slot) = 0;
+            SLOT_PREV_SPEED(slot) = -1.0f;
+            SLOT_GLOW_TIMER(slot) = 0.0f;
+            SLOT_AREA_ID(slot) = areaId;
         }
-        if (*(s32 *)(slot + 0x0C) != -1) {
-            void *truck = getRegisteredObject(*(s32 *)(slot + 0x0C));
+        if (SLOT_AREA_ID(slot) != -1) {
+            void *truck = getRegisteredObject(SLOT_AREA_ID(slot));
             f32 speed = *(f32 *)((u8 *)truck + 0x258C);
             int dirty = 0;
             int speedRaised = speed > 0.001f;
@@ -940,21 +940,21 @@ void updateBoostSlotGlow(void *boost) {
                 dirty = 1;
             }
             currentSpeed = *(f32 *)((u8 *)truck + 0x258C);
-            if (dirty && currentSpeed > *(f32 *)(slot + 0x14)) {
-                *(f32 *)(slot + 0x18) = 1.0f;
+            if (dirty && currentSpeed > SLOT_PREV_SPEED(slot)) {
+                SLOT_GLOW_TIMER(slot) = 1.0f;
             } else {
-                *(f32 *)(slot + 0x18) -= 0.011122227f;
+                SLOT_GLOW_TIMER(slot) -= 0.011122227f;
             }
-            *(f32 *)(slot + 0x14) = currentSpeed;
-            if (*(f32 *)(slot + 0x18) > 0.0f) {
-                *(s32 *)(slot + 0x20) = -1;
-                *(s32 *)(slot + 0x1C) = -0x100;
-            } else if (*(u8 *)(slot + 0x10) != 0) {
-                *(s32 *)(slot + 0x20) = -1;
-                *(s32 *)(slot + 0x1C) = 0xFFFF0000;
+            SLOT_PREV_SPEED(slot) = currentSpeed;
+            if (SLOT_GLOW_TIMER(slot) > 0.0f) {
+                SLOT_LINE_COLOR(slot) = -1;
+                SLOT_ARROW_COLOR(slot) = -0x100;
+            } else if (SLOT_ON_AREA(slot) != 0) {
+                SLOT_LINE_COLOR(slot) = -1;
+                SLOT_ARROW_COLOR(slot) = 0xFFFF0000;
             } else {
-                *(s32 *)(slot + 0x20) = 0xFF7F7F7F;
-                *(s32 *)(slot + 0x1C) = 0;
+                SLOT_LINE_COLOR(slot) = 0xFF7F7F7F;
+                SLOT_ARROW_COLOR(slot) = 0;
             }
         }
     }
