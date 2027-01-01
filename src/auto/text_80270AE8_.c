@@ -1112,6 +1112,7 @@ float __repair_r_1;
 
   }
 }
+#pragma dont_inline on
 #pragma cplusplus reset
 /* CameraType_fromName: look up a camera mode index by its name string, returning CAM_TYPE_MAX (11) if not found. */
 /* Look up a camera mode index by its name string, returning CAM_TYPE_MAX (11) if not found. */ int cameraTypeFromName(const char *typeName) {
