@@ -7,7 +7,7 @@ extern char gHeapRingVtable[];
 extern void *gHeapRingPrimary[];
 extern void *gHeapRingSecondary[];
 #pragma scheduling 603
-void fn_80129290(void) {
+void initHeapRingAllocators(void) {
     fn_8000D838(&lbl_8055DF78);
     gHeapRingPrimary[0] = gHeapRingVtable;
     gHeapRingSecondary[0] = gHeapRingVtable;
