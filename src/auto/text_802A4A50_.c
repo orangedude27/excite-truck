@@ -1726,7 +1726,7 @@ void generateFrustumEffectSamples(void *effect)
   {
     while ((*((volatile s32 *) (bytes + 4))) < (*((volatile s32 *) (bytes + 8))))
     {
-      curve = randFloatBetween(lbl_80564858, lbl_8056485C);
+      curve = randFloatBetween(FLOAT_ZERO, FLOAT_ONE);
       {
         f32 curveField = *((volatile f32 *) (bytes + 0x34));
         f32 curveSquared = curve * curve;
