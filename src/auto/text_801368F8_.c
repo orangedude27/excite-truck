@@ -157,7 +157,9 @@ s32 destroyProxerTable(s32 self, s32 deleteFlag) {
 #pragma opt_lifetimes off
 #pragma push
 #pragma use_lmw_stmw off
-/* Link every unordered car pair: each pair record stores (i, j) and all three relation planes of rows i and j point at it; rows start inactive. */ void linkProxerRows(void *proxer) {
+/** Link every unordered car pair: each pair record stores (i, j) and all three
+ * relation planes of rows i and j point at it; rows start inactive. */
+void linkProxerRows(void *proxer) {
     Proxer *g = (Proxer *)proxer;
     s32 i;
     s32 j;
