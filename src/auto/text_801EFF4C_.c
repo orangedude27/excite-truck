@@ -817,7 +817,6 @@ void updateWheelEffectTransform(const void *wheel, const void *source, const voi
     }
 }
 
-/* Draw a detached wheel with its nearest (lod0) model, unless state 3 hides the wheel. */
 /* Draws a detached wheel with its nearest (lod0) model, unless draw state 3 hides the wheel. */ void drawDetachedWheel(WheelInstance *wheel) {
     if (wheel->state != 3)
         drawWheelInstance(wheel, 0, wheel->spinAngle);
