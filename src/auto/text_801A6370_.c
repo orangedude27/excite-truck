@@ -114,6 +114,17 @@
 //   all already named and commented. No source changes to any function body.
 //   Same required user actions: clear lease token 3653fdbd440e086b45a4989c and
 //   fix the argument-stripping bug.
+// - Session S: blockage re-verified (release_function/get_candidate still strip
+//   target_function; claim_readable refused 2x, expires_at 1798823625 unchanged;
+//   facts_to_write, pages_to_check empty). Rename sweep instead: fn_8000D838 and
+//   fn_80128668 are NOT renameable — every natural name (registerStaticDtorRecord,
+//   pushStaticDtorRecord, freeCppObject, deleteCppObject...) is taken by a file-local
+//   #define alias, and the rename tool refuses names used anywhere in the project;
+//   fn_8000D838 also exceeds the 50-unit rebuild limit (354 units). Narrow fn_* left:
+//   fn_8000C774 / fn_8000D780 (open .ctors descriptor-state units, single-file use;
+//   left unnamed — their owning state block is unidentified), fn_8019B3C/fn_8019B54
+//   (unknown/archived, unresolvable). Same required user actions: clear lease token
+//   3653fdbd440e086b45a4989c and fix the argument-stripping bug.
 
 extern void constructCarBase(void);
 extern void *constructSplinePoint(void *);
