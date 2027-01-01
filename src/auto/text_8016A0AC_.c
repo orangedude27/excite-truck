@@ -294,76 +294,84 @@ extern f32 gFOne;
 }
 #pragma push
 #pragma processor 750
+/* Fade-draws the ring records listed by the sModelEntryTable groups: for each record whose
+ * +0 flag is set, compute a fade parameter t over floatQuarter (0.25 s) from the record's
+ * fade clock (+0x44), clamped to [gFZero, gFOne]; scale = t while the record's fade flag
+ * (+0x3C) is set, else gFOne - t.  When scale > 0.01, draw the record's model instance
+ * (handle via the model group pointer at +8) at its stored matrix (+0xC) scaled by scale
+ * and its stored position (+0x30), with alpha = scale: submit type 4 if the record was
+ * visited (+0x3D), else type 2.  Half a second (gFHalf) after a visited record's visit
+ * time (+0x40), clear its fade flag and reset its fade clock so it fades back out. */
 void drawFadingRecordEntries(void)
 {
-  Blk8016A438 blk;
-  register s32 j;
-  register char *ent;
-  register char *rec;
-  register s32 offset;
-  register s32 index;
-  f32 c70 = gFZero;
-  f32 c60 = gFOne;
-  f32 c74 = floatQuarter;
-  f32 t;
+  FadeDrawXform xf;
+  register s32 recordIndex;
+  register char *groupEntry;
+  register char *record;
+  register s32 groupOffset;
+  register s32 groupIndex;
+  f32 zero = gFZero;
+  f32 one = gFOne;
+  f32 quarter = floatQuarter;
+  f32 fadeT;
   f32 scale;
-  f32 c7c = gFHalf;
+  f32 half = gFHalf;
   f32 now;
-  index = 0;
-  offset = 0;
-  while (index < sModelEntryTable.unk_0x4)
+  groupIndex = 0;
+  groupOffset = 0;
+  while (groupIndex < sModelEntryTable.unk_0x4)
   {
-    ent = sModelEntryTable.unk_0x0 + offset;
-    j = *((s32 *) (ent + 0x24));
-    while ((j--) > 0)
+    groupEntry = sModelEntryTable.unk_0x0 + groupOffset;
+    recordIndex = *((s32 *) (groupEntry + 0x24));
+    while ((recordIndex--) > 0)
     {
-      rec = (*((char **) sModelRecordTable)) + (((*((s32 *) (ent + 0x20))) + j) * 0x48);
-      if ((*((u8 *) rec)) == 0)
+      record = (*((char **) sModelRecordTable)) + (((*((s32 *) (groupEntry + 0x20))) + recordIndex) * 0x48);
+      if ((*((u8 *) record)) == 0)
       {
         continue;
       }
       now = getGameTimeSeconds();
-      t = ((now - (*((f32 *) (rec + 0x44)))) - c70) / c74;
-      if (c60 < t)
+      fadeT = ((now - (*((f32 *) (record + 0x44)))) - zero) / quarter;
+      if (one < fadeT)
       {
-        t = c60;
+        fadeT = one;
       }
-      t = (t > c70) ? (t) : (c70);
-      scale = c70 + (t * c60);
-      scale = ((*((u8 *) (rec + 0x3C))) != 0) ? (scale) : (c60 - scale);
+      fadeT = (fadeT > zero) ? (fadeT) : (zero);
+      scale = zero + (fadeT * one);
+      scale = ((*((u8 *) (record + 0x3C))) != 0) ? (scale) : (one - scale);
       if (scale > 0.01f)
       {
         DrawList_setAlpha((float) scale);
-        *((Mat9_8016A438 *) blk.f) = *((Mat9_8016A438 *) (rec + 0xC));
-        *((Vec3_8016A438 *) blk.w) = *((Vec3_8016A438 *) (rec + 0x30));
-        blk.f[0] *= scale;
-        blk.f[1] *= scale;
-        blk.f[2] *= scale;
-        blk.f[3] *= scale;
-        blk.f[4] *= scale;
-        blk.f[5] *= scale;
-        blk.f[6] *= scale;
-        blk.f[7] *= scale;
-        blk.f[8] *= scale;
-        if ((*((u8 *) (rec + 0x3D))) != 0)
+        *((Mat3x3 *) xf.f) = *((Mat3x3 *) (record + 0xC));
+        *((Pos3 *) xf.w) = *((Pos3 *) (record + 0x30));
+        xf.f[0] *= scale;
+        xf.f[1] *= scale;
+        xf.f[2] *= scale;
+        xf.f[3] *= scale;
+        xf.f[4] *= scale;
+        xf.f[5] *= scale;
+        xf.f[6] *= scale;
+        xf.f[7] *= scale;
+        xf.f[8] *= scale;
+        if ((*((u8 *) (record + 0x3D))) != 0)
         {
-          MRModel_SubmitInstanceAt(*((s32 *) ((*((char **) (rec + 8))) + 0x20)), blk.f, -1, 4);
-          if (((now - (*((f32 *) (rec + 0x40)))) > c7c) && ((*((u8 *) (rec + 0x3C))) != 0))
+          MRModel_SubmitInstanceAt(*((s32 *) ((*((char **) (record + 8))) + 0x20)), xf.f, -1, 4);
+          if (((now - (*((f32 *) (record + 0x40)))) > half) && ((*((u8 *) (record + 0x3C))) != 0))
           {
-            *((u8 *) (rec + 0x3C)) = 0;
-            *((f32 *) (rec + 0x44)) = sCurrentGameTime;
+            *((u8 *) (record + 0x3C)) = 0;
+            *((f32 *) (record + 0x44)) = sCurrentGameTime;
           }
         }
         else
         {
-          MRModel_SubmitInstanceAt(*((s32 *) ((*((char **) (rec + 8))) + 0x20)), blk.f, -1, 2);
+          MRModel_SubmitInstanceAt(*((s32 *) ((*((char **) (record + 8))) + 0x20)), xf.f, -1, 2);
         }
         DrawList_resetAlpha();
       }
     }
 
-    offset += 0x2c;
-    index++;
+    groupOffset += 0x2c;
+    groupIndex++;
   }
 
 }
