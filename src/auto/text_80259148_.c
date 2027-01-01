@@ -110,7 +110,7 @@ extern char dbgEmptyLabel[];
 extern char sEmptyItemLabel[];
 extern char sDecimalFormat[];
 extern char sTrophyElementName[];
-extern char lbl_8055C26C[];
+extern char sLevelCountWidget1[];
 extern char lbl_8055C274[];
 extern char lbl_8055C27C[];
 extern char lbl_8055C284[];
@@ -121,7 +121,7 @@ __declspec(section ".sdata") extern char dbgEmptyLabel[];
 __declspec(section ".sdata") extern char sEmptyItemLabel[];
 __declspec(section ".sdata") extern char sDecimalFormat[];
 __declspec(section ".sdata") extern char sTrophyElementName[];
-__declspec(section ".sdata") extern char lbl_8055C26C[];
+__declspec(section ".sdata") extern char sLevelCountWidget1[];
 __declspec(section ".sdata") extern char lbl_8055C274[];
 __declspec(section ".sdata") extern char lbl_8055C27C[];
 __declspec(section ".sdata") extern char lbl_8055C284[];
@@ -292,7 +292,7 @@ extern "C" int runAchievementLevelDialog(void **arg0) {
         Entry(3, sTrophyElementName, (char *)button + 0x20, 0, 0),
         Entry(3, base + 0x134, ((void *(*)(int))getAchievementSrcCoefId)(*(int *)((char *)arg0 + 0x18)), 0, 0),
         Entry(base + 0x148, ((Pair *)(base + 0xC0))[*(int *)((char *)arg0 + 0x24)].b),
-        Entry(3, lbl_8055C26C, levelBuf[0], 0, 0),
+        Entry(3, sLevelCountWidget1, levelBuf[0], 0, 0),
         Entry(3, lbl_8055C274, levelBuf[1], 0, 0),
         Entry(3, lbl_8055C27C, levelBuf[2], 0, 0),
         Entry(3, lbl_8055C284, levelBuf[3], 0, 0),
