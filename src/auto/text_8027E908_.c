@@ -4065,7 +4065,7 @@ void refreshObjectValue(void *self) {
 extern float s_floatEpsilon[];
 extern float getFrameDeltaTime(void);
 extern void requestFade(int);
-extern char lbl_8055C874[4];
+extern char sRankCategoryNameUpper[4];
 static inline void fn_80286A34_select(int idx);
 #pragma cplusplus on
 class Fn86A34Draw { public:
@@ -4281,7 +4281,7 @@ extern "C" void updateEbiEntryPanel(void *arg0) {
                                 while ((*d++ = *s++) != 0) { if (--c <= 0) { d[-1] = 0; break; } }
                                 s = (char *)e[1]; c = 0xc8; d = text;
                                 while ((*d++ = *s++) != 0) { if (--c <= 0) { d[-1] = 0; break; } }
-                            } else if (((int (*)(char *, char *))stricmp)((char *)e[0], lbl_8055C874) == 0) {
+                            } else if (((int (*)(char *, char *))stricmp)((char *)e[0], sRankCategoryNameUpper) == 0) {
                                 char *s = (char *)getLocalizedText((int)(strs + 0xB58));
                                 int c = 0x14; char *d = name;
                                 while ((*d++ = *s++) != 0) { if (--c <= 0) { d[-1] = 0; break; } }
@@ -4300,7 +4300,7 @@ extern "C" void updateEbiEntryPanel(void *arg0) {
 extern float s_floatEpsilon[];
 extern float getFrameDeltaTime(void);
 extern void requestFade(int);
-extern char lbl_8055C874[];
+extern char sRankCategoryNameUpper[];
 static inline void fn_80286A34_select(int idx) {
     char *base = (char *)&gUiMenuState;
     struct Fn80283E28Obj **items = *(struct Fn80283E28Obj ***)(base + 0xE0);
