@@ -8457,6 +8457,28 @@
     }
    }
   },
+  "c1bff8ad1fd8489b8003c93537115705": {
+   "basis": "matched",
+   "page": "event-paths-bracket-records-event-goal-children-and-the-clea",
+   "status": "proposed",
+   "created_at": 1798811829.7122054,
+   "updated_at": 1798811829.7122054,
+   "written": false,
+   "aside": "",
+   "by": "api-deepseek-v4.1-flash-1017-6",
+   "text": "A 0x3C-byte event_goal entry has this layout, filled by [[loadEventGoalEntry]]: +0x00 vtable pointer, +0x04 valid flag, +0x08 the \"event_goal\" scene object, +0x0C contest id, +0x10 grade-requirement-met, +0x11 dispatched, +0x12 contest-recorded, +0x14 a 0x18-byte grade-info block, +0x2C contest grade, +0x30 contest context value at load time, +0x34 the player's saved record value, +0x38 record-present. The drop copy in [[loadBracketRecord]] copies every field except the vtable pointer.",
+   "evidence": "[[loadEventGoalEntry]] writes +4,+8,+0xC,+0x10..+0x12,+0x14 (readGradeInfoFromRecord),+0x2C,+0x30,+0x34,+0x38 of the entry; the rejected-goal drop copy in [[loadBracketRecord]] copies exactly +4..+0x38 and skips the first word.",
+   "cites": {
+    "loadBracketRecord": {
+     "code": "",
+     "matched": true
+    },
+    "loadEventGoalEntry": {
+     "code": "",
+     "matched": true
+    }
+   }
+  },
   "c3a7aa53cbec47e3b05d5934d3eb8c60": {
    "basis": "matched",
    "page": "",
