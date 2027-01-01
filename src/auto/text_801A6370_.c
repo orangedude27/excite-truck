@@ -143,6 +143,14 @@
 //   claim_mod all empty; no docs or mods to do. No source changes to any function body.
 //   Same required user actions: clear the ticksToSeconds lease (token
 //   9691587dac74ed8fd96f5fe8) and fix the target_function argument-stripping bug.
+// - Session W: bug re-verified (release_function with token 9691587dac74ed8fd96f5fe8
+//   + move_on + next_experiment, get_function, and claim_readable all fail; the
+//   lease still shows expires_at 1798831366 unchanged after two polls). Working:
+//   get_claims, file_status, read_file, edit_file, search_code, search_docs,
+//   search_notes. facts_to_write, pages_to_check and claim_mod all empty; the
+//   spline/camera-follow docs pages already exist. No source changes to any
+//   function body. Same required user actions: clear the ticksToSeconds lease and
+//   fix the target_function argument-stripping bug.
 
 extern void constructCarBase(void);
 extern void *constructSplinePoint(void *);
