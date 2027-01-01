@@ -14,7 +14,7 @@ static inline s32 rampMul(s32 v, s32 *tbl, s32 idx) {
 
 
 __declspec(section ".sdata") extern u8 sPathBackslash[];
-__declspec(section ".sdata") extern u8 lbl_80559200[];
+__declspec(section ".sdata") extern u8 sPathSlash[];
 __declspec(section ".sdata") extern u8 lbl_80559204[];
 }
 extern "C" s32 getTaskCachedEntry(void *, void *);

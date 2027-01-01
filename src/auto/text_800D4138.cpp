@@ -37,7 +37,7 @@ static inline s32 fn_800BD710_scale(s32 v, s32 *tbl, s32 idx) {
 }
 
 __declspec(section ".sdata") extern u8 sPathBackslash[];
-__declspec(section ".sdata") extern u8 lbl_80559200[];
+__declspec(section ".sdata") extern u8 sPathSlash[];
 __declspec(section ".sdata") extern u8 lbl_80559204[];
 }
 extern "C" s32 getTaskCachedEntry(void *, void *);

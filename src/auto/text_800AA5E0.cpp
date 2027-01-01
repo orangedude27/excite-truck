@@ -13,7 +13,7 @@ static inline s32 fn_800BD710_scale(s32 v, s32 *tbl, s32 idx) {
 }
 
 __declspec(section ".sdata") extern u8 sPathBackslash[];
-__declspec(section ".sdata") extern u8 lbl_80559200[];
+__declspec(section ".sdata") extern u8 sPathSlash[];
 __declspec(section ".sdata") extern u8 lbl_80559204[];
 }
 extern "C" s32 getTaskCachedEntry(void *, void *);
@@ -2317,7 +2317,7 @@ extern "C" s32 resolvePathToEntry(VFResolveIter *p0, VFResolveEntry *p1, s32 arg
     if (VFiPFSTR_StrNCmp(arg3, &lbl_805591F8, 1, 1, 1) == 0) {
         ((void (*)(void *, s32))VFiPFSTR_MoveStrPos)(p3, 2);
     }
-    if ((VFiPFSTR_StrNCmp(arg3, &sPathBackslash, 1, 0, 1) == 0) || (VFiPFSTR_StrNCmp(arg3, &lbl_80559200, 1, 0, 1) == 0)) {
+    if ((VFiPFSTR_StrNCmp(arg3, &sPathBackslash, 1, 0, 1) == 0) || (VFiPFSTR_StrNCmp(arg3, &sPathSlash, 1, 0, 1) == 0)) {
         temp_r3_5 = VFiPFENT_initSlot(arg2, p1);
         if (temp_r3_5 != 0) {
             return temp_r3_5;
