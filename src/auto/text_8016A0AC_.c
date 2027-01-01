@@ -107,7 +107,7 @@ extern void DrawList_resetAlpha(void);
 extern void MRModel_SubmitInstanceAt(s32, f32*, s32, s32);
 extern f32 lbl_80561960;
 extern f32 lbl_80561970;
-extern f32 lbl_80561974;
+extern f32 floatQuarter;
 extern f32 lbl_80561978;
 extern f32 lbl_8056197C;
 
@@ -301,7 +301,7 @@ void drawFadingRecordEntries(void)
   register s32 index;
   f32 c70 = lbl_80561970;
   f32 c60 = lbl_80561960;
-  f32 c74 = lbl_80561974;
+  f32 c74 = floatQuarter;
   f32 t;
   f32 scale;
   f32 c7c = lbl_8056197C;
