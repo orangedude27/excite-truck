@@ -1370,7 +1370,7 @@ void TexRequestUnlink(register int **link, int *node, int *scan) {
 
 #pragma use_lmw_stmw off
 extern void startStreamTransfer(void *, int, int, int);
-extern char lbl_8034BA28[];
+extern char sDiscardedName[];
 extern char lbl_8055D088;
 extern void texMoveNode(void **, void **, void *);
 #pragma use_lmw_stmw off
@@ -1391,7 +1391,7 @@ void evictTextureNodes(void *managerPtr, int arg1) {
 inspect:
     if (*(int *)(node + 8) > priorityLimit)
         goto advance;
-    ((void (*)(int, const char *))textureNoopCallback)(*(int *)node, lbl_8034BA28);
+    ((void (*)(int, const char *))textureNoopCallback)(*(int *)node, sDiscardedName);
     ((void (*)(int))freeTextureRecord)(*(int *)(node + 4));
     *(int *)(node + 4) = zero;
     texMoveNode(manager + 4, manager + 3, node);
