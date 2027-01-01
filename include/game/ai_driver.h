@@ -201,7 +201,7 @@ typedef struct AIDriver {
     void *controller;          /* +0x28C */
     int carIndex;              /* +0x290 */
     AIVehicle *vehicle;        /* +0x294 */
-    void *unk298;              /* +0x298 */
+    void *context;              /* +0x298 race context: +0x108/+0x17C flag bytes gate the stuck tick */
     unsigned char pad29C[0x008];
     unsigned char enabled;     /* +0x2A4 */
     unsigned char inactiveFlag;/* +0x2A5 */
