@@ -2538,7 +2538,7 @@ extern f32 getScreenLayoutLeft(void);
 extern f32 getRegionAnchorTop(s32);
 extern s32 sScreenWidth, sHudColorGray;
 extern f32 gFloatFiftySix, gFloatFive, lbl_805602A0, lbl_805602A4, lbl_805602A8, lbl_805602AC, gFloatTwo, gFloatTwenty;
-extern f64 lbl_80560298;
+extern f64 gBlinkPeriodD;
 extern char lbl_80558AAC, lbl_80558AB8, lbl_80558ABC, lbl_80558AC4;
 #pragma push
 #pragma opt_common_subs on
@@ -2608,7 +2608,7 @@ void drawRightHudList(s32 playerIndex) {
             break;
         case 5:
             drawScaledText(-0x2fc1, 0x11, (const char *)&sPercentSFormatString, 1.0f, x1, y1, entry);
-            if ((f32)((f64 (*)(f32, f64))fmodThunk)(((f32 (*)(void))getGameTimeSeconds)(), lbl_80560298) > 0.1f)
+            if ((f32)((f64 (*)(f32, f64))fmodThunk)(((f32 (*)(void))getGameTimeSeconds)(), gBlinkPeriodD) > 0.1f)
                 drawScaledText(-0x2fc1, 0x12, (const char *)&lbl_80558ABC, 1.0f, x - 4.0f, y1, *(s32 *)(entry + 0x2c), *(s32 *)(entry + 0x30));
             break;
         case 6:
