@@ -63,7 +63,7 @@ extern f32 f_zero;
 extern f32 sNegativeOne;
 extern f32 lbl_80561370;
 extern f32 sVelocitySmoothing;
-extern s32 lbl_8032BEB4[];
+extern s32 sProxerSortSpec[];
 extern void proxerSortIndexArray(s32, s32 *, s32, s32, s32 *);
 extern void updateProxerCarEntry(void *, s32);
 extern s32 getRegisteredObject(s32);
@@ -276,7 +276,7 @@ void sortProxerRowIndices(void *arg0, s32 arg1) {
     s32 base;
     s32 destination;
 
-    source = lbl_8032BEB4;
+    source = sProxerSortSpec;
     values[0] = *source++;
     values[1] = *source++;
     values[2] = *source++;
