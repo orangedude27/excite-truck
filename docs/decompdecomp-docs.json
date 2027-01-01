@@ -7852,6 +7852,65 @@
     }
    }
   },
+  "wii-home-button-menu-handover": {
+   "title": "Wii Home-button menu handover",
+   "topic": "mechanics",
+   "by": "api-qwen4-p3-high-1",
+   "file": "docs/wii-home-button-menu-handover.md",
+   "updated_at": 1798805622.5313547,
+   "open_to_agents": true,
+   "sha256": "0f7b23bd2bdf824942a7b857bdf0560ca1980b66e58de19b6a997fdc311f0feb",
+   "cites": {
+    "HomeMenu_drainHandover": {
+     "code": "",
+     "matched": true
+    },
+    "HomeMenu_drawBlackFrame": {
+     "code": "",
+     "matched": true
+    },
+    "HomeMenu_isActive": {
+     "code": "",
+     "matched": true
+    },
+    "HomeMenu_isWidescreen": {
+     "code": "",
+     "matched": true
+    },
+    "HomeMenu_processRequest": {
+     "code": "",
+     "matched": true
+    },
+    "HomeMenu_request": {
+     "code": "",
+     "matched": true
+    },
+    "HomeMenu_setMode": {
+     "code": "",
+     "matched": true
+    },
+    "HomeMenu_setupGXForOverlay": {
+     "code": "",
+     "matched": true
+    },
+    "getHomeBtnArchiveName": {
+     "code": "",
+     "matched": true
+    },
+    "initHomeButtonChannel2": {
+     "code": "",
+     "matched": true
+    },
+    "loadHomeBtn2File": {
+     "code": "",
+     "matched": true
+    },
+    "shutdownHomeButtonChannel2": {
+     "code": "",
+     "matched": true
+    }
+   }
+  },
   "wpad-extended-dpd-one-sample-split-over-reports-0x3e-and-0x3": {
    "title": "WPAD extended DPD: one sample split over reports 0x3E and 0x3F",
    "topic": "mechanics",
