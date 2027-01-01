@@ -6,7 +6,7 @@ __declspec(section ".sdata") extern u8 lbl_805591F8[];
  static inline s32 fxmul(s32 a, s32 b) {
     return (s32)(((s64)a * b) >> 20);
 }
-#define fn_800C0E7C_fxmul fxmul
+#define fn_800BD710_PLACEHOLDER_REMOVED rampMul
 /* Scale `v` by a 12.20 ramp factor `tbl[idx]`, as the mixer ramp steps do. */
 static inline s32 rampMul(s32 v, s32 *tbl, s32 idx) {
     return fxmul(v, tbl[idx]);
