@@ -407,7 +407,7 @@ extern float sProxHalfScale, sProxOne, sProxTouchScale, sProxDefaultTime, sProxL
  * refresh the pair's dSpeed/dVelocity/dx/dz from the two car rows, detect a near touch (within the
  * touch radius and with touching collision shapes), and predict the earliest time the pair would
  * meet, flagging which car would be hit. */
-void updateProxPairPredictions(void *proxer) {
+void updateProxPairPredictions(Proxer *proxer) {
     register float maxTime, velocityFloor, zero, limitScale, defaultTime, touchThreshold, halfScale, leagueRadius, hitLimit;
     register float distance, velocity, sign;
     float dz;
