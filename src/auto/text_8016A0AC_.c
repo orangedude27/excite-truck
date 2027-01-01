@@ -21,6 +21,8 @@ public:
 #pragma cplusplus off
 
 extern void fn_80128668(void*);
+/* C++ global operator delete: frees a new-allocated block via MemFreeRing(block, 3). */
+#define freeCppObject fn_80128668
 extern void MRModel_ReleaseModel(void*);
 /* Model-name manager header (sModelEntryTable): name pool pointer +0x0
    (entry names start at +1), entry count +0x4, pad +0x8, owned element
