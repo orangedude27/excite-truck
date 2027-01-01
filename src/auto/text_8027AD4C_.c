@@ -306,7 +306,11 @@ extern "C" long loadBracketRecord(void *self, void *item, void *bracketBase) {
                         if (dropIndex < count) {
                             long lastIndex = count - 1;
                             if (dropIndex != lastIndex) {
-                                /* Byte copy of one goal entry (layout: see loadEventGoalEntry). */
+                                /* Field copy of one goal entry (the vptr at +0 is left alone).  The entry, as filled
+                             * by loadEventGoalEntry: +4 valid, +8 the "event_goal" scene object, +0xC contest id,
+                             * +0x10 grade requirement met, +0x11 dispatched, +0x12 contest recorded, +0x14 the
+                             * 0x18-byte grade-info block, +0x2C contest grade, +0x30 context at load time,
+                             * +0x34 the player's saved record value, +0x38 record present. */
                                 register char *dst = *(char **)(record + BRACKET_OFF_GOAL_LIST);
                                 char *src = dst + lastIndex * GOAL_ENTRY_SIZE;
                                 dst = dst + dropIndex * GOAL_ENTRY_SIZE;
