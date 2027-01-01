@@ -769,8 +769,8 @@ extern f32 gFloatTwo, sRowHeightThirteen;
  * message (a "%s" printf of one argument, measured with getTextWidth) scaled to
  * INTERLUDE_TEXT_HEIGHT pixels and centred on the screen's middle, white over a
  * black shadow. Called from runPendingBannerMessages while an interlude message is pending.
- * The original took a second, unused argument. */
-/* Draws a bottom-screen interlude text banner: a translucent panel with end caps and centred, shadowed text. */ void drawInterludeBanner(const char *text) {
+    * The original took a second, unused argument. */
+void drawInterludeBanner(const char *text) {
     extern f32 getScreenLayoutBottom(void);
     extern f32 getHudScreenCenterX(void);
     extern f32 getTextWidth(s32, f32);
