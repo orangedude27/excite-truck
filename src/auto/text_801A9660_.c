@@ -173,7 +173,7 @@ extern f32 lbl_80562478, sZeroF32;
     addBoxCorner(object, &v7, w);
 }
 #pragma pop
-void fn_801A9AB0(void *self, void *cfg) {
+void initObstacleBody(void *self, void *cfg) {
     extern void initPhobBody(void *, void *);
     extern void updateNodeTransform(void *);
     extern void addOffsetVector(void *, void *);
@@ -1330,7 +1330,7 @@ extern void Abend_Log(const char *, ...);
     /* Initialize fence pole state, copy base fields from config, and bind to the previous pole if it is within range. */
     *(void **)((char *)post + 0x23C) = 0;
     *(void **)((char *)post + 0x240) = 0;
-    fn_801A9AB0(post, config);
+    initObstacleBody(post, config);
     postIndex = *(int *)((char *)post + 0x250);
     radius = *(float *)((char *)config + 0x5C);
     defaultRadius = sZeroF32;
@@ -2104,7 +2104,7 @@ extern "C" void fn_801AD5F4(void *arg0, void *arg1) {
 extern void notifyEventListenersList2(void *, void *);
 extern void dispatchObstacleEventForVehicle();
 extern void notifySoeventListenersList2(void *, int);
-extern void fn_801A9AB0(void *, void *);
+extern void initObstacleBody(void *, void *);
 extern void notifySecondDispatchListeners(void *);
 extern void notifySolidListenersList2(void *);
 #pragma push
@@ -2138,12 +2138,12 @@ void *destroyDynamicObstacle(void *obstacle, int shouldFree) {
     return obstacle;
 }
 /* In-place constructor for a DynamicObstacle: runs the shared obstacle
- * construction from the mode config fn_801A9AB0, keeps the config's +0x80
+ * construction from the mode config initObstacleBody, keeps the config's +0x80
  * interface in the object's +0x240 field, and notifies the second dispatch list
  * of the new object's notifier sub-object at +0x23C. Pairs with
  * destroyDynamicObstacle. */
 void constructDynamicObstacle(void *obstacle, void *cfg) {
-    fn_801A9AB0(obstacle, cfg);
+    initObstacleBody(obstacle, cfg);
     *(int *)((char *)obstacle + 0x240) = *(int *)((char *)cfg + 0x80);
     if (obstacle != 0) {
         obstacle = (unsigned char *)obstacle + 0x23C;
