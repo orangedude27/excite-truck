@@ -392,8 +392,8 @@ extern "C" s32 decodeEncodedRecord(void *source, s32 recordIndex, void *out, s32
     /* Decode the source object's encoded string for recordIndex (v14) into out
        (at most outSize bytes); 1 on success, 0 when nothing is encoded or decoding fails. */
     s32 result = 0;
-    if (((F7A88Class *)source)->vC()) {
-        result = decodeBase64(out, outSize, ((F7A88Class *)source)->v14(recordIndex));
+    if (((EncodedRecordSource *)source)->vC()) {
+        result = decodeBase64(out, outSize, ((EncodedRecordSource *)source)->v14(recordIndex));
     }
     return result;
 }
