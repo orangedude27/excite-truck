@@ -1,4 +1,11 @@
 // Camera-move / spline evaluation unit (auto text at 0x801A6370).
+// 2026-07 later session: stripping bug STILL live (probed get_candidate/release_function/
+// claim_readable); ticksToSeconds lease unchanged (token d54320c918fc3e6e16a1d4d1,
+// expires 1798805867, not renewed by polling - expires_at identical across get_claims
+// calls); docs queues (facts_to_write, pages_to_check) verified EMPTY again. No edits to
+// any function body (handoff forbids blind edits; the 603-pragma/scheduling deadlock and
+// the single stwu-line residual are only measurable with compile tools). Next agent:
+// poll claim_readable only; never call claim_function while a lease is held.
 // 2026-07 session: the app-level target_function-stripping bug is STILL live (probed
 // get_assembly/get_candidate/release_function/claim_readable-after-hold). The
 // ticksToSeconds lease (token d54320c918fc3e6e16a1d4d1, rev bcf5962e27109ce6244d,
