@@ -15289,6 +15289,15 @@ extern "C" void fn_800BC538(u8 *arg0, u8 *arg1, u8 *arg2, s32 arg3, u8 *arg4, s1
 #pragma pop
 
 
+/* Effect gain-ramp step, shared-table variant.  This overlay links against the read-only
+ * ramp table lbl_802F3238 instead of carrying its own constant copies; the fully
+ * documented copy of the routine is in src/auto/text_800B72EC.cpp.
+ * lbl_802F3238 layout (s32 words): fadeInRamp[8] at +0x0, fadeOutRamp[8] at +0x20,
+ * shallowRamp[42] at +0x40, steepRamp[33] at +0xE8.
+ * `step` is the ramp step: mode 0 crossfades slotA out and slotB in with the two 8-entry
+ * crossfade ramps; otherwise the effect's 33-entry per-instance table at +0xA6E is built
+ * on first use from the shallow or steep ramp and applied (even step scales A into B,
+ * odd step copies A to B and attenuates A).  All products are 12.20 fixed point. */
 extern s32 lbl_802F3238[];
 extern "C" void applyRampScalePair(void *arg0, s16 arg1, s16 arg2, void *arg3, void *arg4) {
     u8 *t = (u8 *)lbl_802F3238;
