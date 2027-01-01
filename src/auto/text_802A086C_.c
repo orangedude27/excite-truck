@@ -2,7 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 #define registerStaticDtor fn_8000D838 /* tag the record 0x31 and chain it onto the global static-dtor list head */
-#define constructObjectArray fn_8002F53C /* runtime/array: construct `count` elements of `elemSize` bytes at `base`, calling initFn for each element */
+#define __construct_array fn_8002F53C /* MSL runtime (see include/rvl_sdk/Runtime/NMWException.h): construct `count` elements of `elemSize` bytes at `base`, calling initFn for each element */
 
 extern void registerStaticDtor(void *);
 extern void constructObjectArray(void *, void *, void *, unsigned int, unsigned int);
