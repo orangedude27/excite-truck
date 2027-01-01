@@ -51,7 +51,7 @@ extern void closeFileHandle(int *);
     va_end(args);
 }
 
-extern char sAbendFormatProbeTest[];
+extern char lbl_8034CF34[];
 extern void Abend_ReportFatal(void *);
 extern char lbl_8055D190;
 extern char lbl_8055D198;
@@ -59,7 +59,7 @@ extern void exit(int);
 
 #define sPanicPrefix lbl_8055D190 /* "PANIC: " */
 #define sPanicLabel lbl_8055D198  /* "PANIC" */
-#define sAbendFormat sAbendFormatProbeTest  /* "\nABEND: %s\n" */
+#define sAbendFormat lbl_8034CF34  /* "\nABEND: %s\n" */
 #pragma dont_inline on
 #pragma scheduling invalid_target
 /* Report a fatal "ABEND" with the given message, then deliberately fault on a
