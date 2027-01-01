@@ -40,6 +40,8 @@ typedef struct {
     s32 handle;
     s32 id;
 } Entry28;
+/* Readable names for the model-entry element and its dynamic-array header. */
+typedef Entry28 ModelEntry;
 typedef struct {
     Entry28* data;
     s32 count;
@@ -48,6 +50,7 @@ typedef struct {
     Entry28* ptr10;
     s32 cap;
 } Ctr804302F0;
+typedef Ctr804302F0 ModelEntryArray;
 /* Readable alias: dynamic array of model entries (flag, name, handle, model at +0x20). */
 typedef Ctr804302F0 ModelEntryPool;
 extern void* getTrackRootObject(void);
@@ -741,22 +744,22 @@ s32 buildCoursePathGraph(void) {
     f32 limit;
     f32 base;
 
-    aMgr = &gs->aMgr;
-    if (aMgr->ptr10 != 0) {
-        freeArrayWithCallback(aMgr->ptr10, releaseModelRecordElement);
-        aMgr->ptr10 = 0;
-        aMgr->cap = 0;
-        gs->aMgr.data = 0;
-        aMgr->count = 0;
-        aMgr->limit = 0;
+    if (((ModelGlobalState *)sModelGlobalState)->aMgr.ptr10 != 0) {
+        freeArrayWithCallback(((ModelGlobalState *)sModelGlobalState)->aMgr.ptr10, releaseModelRecordElement);
+        ((ModelGlobalState *)sModelGlobalState)->aMgr.ptr10 = 0;
+        ((ModelGlobalState *)sModelGlobalState)->aMgr.cap = 0;
+        ((ModelGlobalState *)sModelGlobalState)->aMgr.data = 0;
+        ((ModelGlobalState *)sModelGlobalState)->aMgr.count = 0;
+        ((ModelGlobalState *)sModelGlobalState)->aMgr.limit = 0;
     }
-    aMgr->cap = 0xb4;
-    aMgr->ptr10 = (Entry28 *)constructNewArray(
-        (void *)operatorNewArray(aMgr->cap * 0x48 + 0x10, &lbl_80330510),
-        initModelRecordElement, releaseModelRecordElement, 0x48, aMgr->cap);
-    gs->aMgr.data = aMgr->ptr10;
-    aMgr->limit = aMgr->cap;
-    aMgr->count = 0;
+    ((ModelGlobalState *)sModelGlobalState)->aMgr.cap = 0xb4;
+    ((ModelGlobalState *)sModelGlobalState)->aMgr.ptr10 = (Entry28 *)constructNewArray(
+        (void *)operatorNewArray(((ModelGlobalState *)sModelGlobalState)->aMgr.cap * 0x48 + 0x10, &lbl_80330510),
+        initModelRecordElement, releaseModelRecordElement, 0x48, ((ModelGlobalState *)sModelGlobalState)->aMgr.cap);
+    ((ModelGlobalState *)sModelGlobalState)->aMgr.data = ((ModelGlobalState *)sModelGlobalState)->aMgr.ptr10;
+    ((ModelGlobalState *)sModelGlobalState)->aMgr.limit = ((ModelGlobalState *)sModelGlobalState)->aMgr.cap;
+    ((ModelGlobalState *)sModelGlobalState)->aMgr.count = 0;
+    aMgr = &gs->aMgr;
 
     bMgr = &gs->bMgr;
     if (bMgr->ptr10 != 0) {
@@ -782,7 +785,7 @@ s32 buildCoursePathGraph(void) {
         if (iter != 0) {
             limit = lbl_80561970;
             base = lbl_8056195C;
-            for (i = 0; (item = ((void *(*)(void *, s32))(*(void ***)iter)[3])(iter, i)) != 0; i++) {
+            for (j = 0; (item = ((void *(*)(void *, s32))(*(void ***)iter)[3])(iter, j)) != 0; j++) {
                 if (strcmp(((char *(*)(void *))(*(void ***)item)[2])(item), sRadiusScoreModeKey + 0x24) == 0) {
                     bEnt = &((BEntry *)gs->bMgr.data)[bMgr->count++];
                     bEnt->flag = 0;
@@ -798,7 +801,7 @@ s32 buildCoursePathGraph(void) {
                         }
                         bEnt->first = aMgr->count;
                         bEnt->count = 0;
-                        for (j = 0; (sub = ((void *(*)(void *, s32))(*(void ***)item)[24])(item, j)) != 0; j++) {
+                        for (i = 0; (sub = ((void *(*)(void *, s32))(*(void ***)item)[24])(item, i)) != 0; i++) {
                             if (strcmp(((char *(*)(void *))(*(void ***)sub)[2])(sub), lbl_8055A1D0) == 0) {
                                 aEnt = &((AEntry *)gs->aMgr.data)[aMgr->count++];
                                 aEnt->flag = 0;
