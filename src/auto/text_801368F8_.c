@@ -469,9 +469,9 @@ void updateProxPairPredictions(Proxer *proxer) {
         pair2 = (char *)proxer->pairs + pairOffset;
         ((ProxPair *)pair2)->dx = ((ProxRow *)rowB)->x - ((ProxRow *)rowA)->x;
         ((ProxPair *)pair2)->dz = ((ProxRow *)rowB)->z - ((ProxRow *)rowA)->z;
-        xA = ((ProxRow *)rowA)->z;
-        xB = ((ProxRow *)rowB)->z;
-        dz = xB - xA;
+        zA = ((ProxRow *)rowA)->z;
+        zB = ((ProxRow *)rowB)->z;
+        dz = zB - zA;
         if ((float)__fabs(dz) > proxer->time * halfScale && !((((ProxRow *)rowA)->state | ((ProxRow *)rowB)->state) & 8)) {
             sign = dz > zero ? sProxOne : sNegativeOne;
             dz += proxer->time * -sign;
