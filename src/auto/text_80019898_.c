@@ -123,7 +123,12 @@ extern char *findWordStartMatch(const char *, const char *);
 #pragma optimize_for_size on
 #pragma use_lmw_stmw off
 #pragma unroll off
-void parseBootOptions(const char *arg0) {
+/* Parse the boot/command-line option string `bootOptions` against the option table
+ * at lbl_802FD528 ({const char *name; unsigned mask; handler}): set each matched
+ * option's bit in gBootOptionMask, and for options with a handler copy the text
+ * after "name:" into a 256-byte buffer (validating characters against the locale's
+ * 0x100 table) and call the handler. Bits 0x20/0x24 imply bit 0 at the end. */
+void parseBootOptions(const char *bootOptions) {
     register unsigned int *entry;
     register char *result;
     register const char *name;
@@ -144,7 +149,7 @@ void parseBootOptions(const char *arg0) {
     gBootOptionMask = 0;
     temp = (unsigned int *)lbl_802FD528;
     entry = temp;
-    input = (unsigned char *)arg0;
+    input = (unsigned char *)bootOptions;
     localeBase = __current_locale;
     while (entry[0] != 0) {
         result = findWordStartMatch((const char *)input, (const char *)entry[0]);
