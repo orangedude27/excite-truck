@@ -121,6 +121,10 @@ typedef struct UnlockableTable {
 #pragma push
 #pragma scheduling on
 #pragma cplusplus on
+/* Build the unlock-limits registry at init: walk the unlock Manager's items, and for
+   each one whose name matches the category string, register its display name in
+   sUnlockableLimits (appending a row when new) and store its two bound properties
+   plus the category name; called by initUnlocks after collectScheduleUnlockables. */
 extern "C" void fn_80018CCC(void) {
     struct Manager { virtual void unused(); virtual void *get(int); };
     struct Item {
