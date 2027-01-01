@@ -445,7 +445,7 @@ extern "C" void drawRaceCountdown(void)
       countNum = 0;
       if (sCountdownLastNumber != 0)
       {
-                  u8 *snd = (u8 *) gCountdownHighSound; /* first GO! frame: play the high sound */
+        u8 *snd = (u8 *) gCountdownHighSound; /* first GO! frame: play the high sound */
           snd[0x49] = 1;
         snd[0x4B] = 0;
         snd[0x4A] = 0;
