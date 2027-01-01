@@ -2545,19 +2545,19 @@ extern char lbl_80558AAC, lbl_80558AB8, lbl_80558ABC, lbl_80558AC4;
 /* Draw the gHudList1 rows anchored at the right screen edge for player region
    `playerIndex` (negative: whole screen); same row kinds as drawLeftHudList,
    plus kind 10 which draws an icon from gHudIconArtSet. */
-void drawRightHudList(s32 arg0) {
+void drawRightHudList(s32 playerIndex) {
     char buf[16];
     char *entry, *end;
     s32 i, a, b, color;
     f32 width, y, h, inset, x, y1, aWidth, limit, half, twenty, two, v;
     if (*(s32 *)((char *)&gHudList1 + 0x288) < 1) return;
-    if (arg0 < 0) width = getScreenLayoutLeft();
-    else width = getLayoutRegionWidth(arg0);
-    if (arg0 < 0) y = getScreenLayoutTop();
-    else y = getLayoutRegionTop(arg0);
+    if (playerIndex < 0) width = getScreenLayoutLeft();
+    else width = getLayoutRegionWidth(playerIndex);
+    if (playerIndex < 0) y = getScreenLayoutTop();
+    else y = getLayoutRegionTop(playerIndex);
     a = getGlyphRecordWord1(0);
     h = getPictureHeight(gHudList1, a);
-    limit = getRegionAnchorTop(arg0) - h;
+    limit = getRegionAnchorTop(playerIndex) - h;
     v = 0.0f;
     v = v < limit ? v : limit;
     y = v + y;
