@@ -280,6 +280,7 @@ void initVolumeOptionsMenu(void) {
 
 #pragma push
 #pragma processor 750
+#pragma use_lmw_stmw off
 #pragma cplusplus on
 extern "C" void fn_8020D2D4(void)
 {
