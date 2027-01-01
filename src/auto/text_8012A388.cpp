@@ -1554,15 +1554,15 @@ suffix_done_2:
                         mapStringCharTable(name);
                         toc = (u8 *)getResourceData((s32)name, 0x45544F43, (s32)&tocSize, 0, 0, (s32)&tocFound);
                         if (toc != 0 && tocFound != 0) {
-                            u8 b0; u32 entryCount; u8 *swapEntry;
-                            b0=toc[0]; toc[0]=toc[3]; toc[3]=b0; b0=toc[1]; toc[1]=toc[2]; toc[2]=b0;
-                            b0=toc[4]; toc[4]=toc[7]; toc[7]=b0; b0=toc[5]; toc[5]=toc[6]; toc[6]=b0;
-                            b0=toc[8]; toc[8]=toc[0xB]; toc[0xB]=b0; b0=toc[9]; toc[9]=toc[0xA]; toc[0xA]=b0;
-                            b0=toc[0xC]; toc[0xC]=toc[0xF]; toc[0xF]=b0; b0=toc[0xD]; toc[0xD]=toc[0xE]; toc[0xE]=b0;
-                            b0=toc[0x10]; toc[0x10]=toc[0x13]; toc[0x13]=b0; b0=toc[0x11]; toc[0x11]=toc[0x12]; toc[0x12]=b0;
-                            u32 magic = *(u32 *)toc; if (magic != 0 || *(u32 *)(toc+4) != 0x14)
-                                Abend_Panic(sBadTocVersionMsg, magic, 0, *(u32 *)(toc+4), 0x14);
-                            swapEntry = toc+0x14; entryCount=0; while (entryCount < *(u32 *)(toc+0xC)) { byteSwapResEntry(swapEntry); swapEntry += 0x44; ++entryCount; }
+                            u8 tmpByte; u32 entryCount; u8 *entryPtr;
+                            tmpByte=toc[0]; toc[0]=toc[3]; toc[3]=tmpByte; tmpByte=toc[1]; toc[1]=toc[2]; toc[2]=tmpByte;
+                            tmpByte=toc[4]; toc[4]=toc[7]; toc[7]=tmpByte; tmpByte=toc[5]; toc[5]=toc[6]; toc[6]=tmpByte;
+                            tmpByte=toc[8]; toc[8]=toc[0xB]; toc[0xB]=tmpByte; tmpByte=toc[9]; toc[9]=toc[0xA]; toc[0xA]=tmpByte;
+                            tmpByte=toc[0xC]; toc[0xC]=toc[0xF]; toc[0xF]=tmpByte; tmpByte=toc[0xD]; toc[0xD]=toc[0xE]; toc[0xE]=tmpByte;
+                            tmpByte=toc[0x10]; toc[0x10]=toc[0x13]; toc[0x13]=tmpByte; tmpByte=toc[0x11]; toc[0x11]=toc[0x12]; toc[0x12]=tmpByte;
+                            u32 tocVersion = *(u32 *)toc; if (tocVersion != 0 || *(u32 *)(toc+4) != 0x14)
+                                Abend_Panic(sBadTocVersionMsg, tocVersion, 0, *(u32 *)(toc+4), 0x14);
+                            entryPtr = toc+0x14; entryCount=0; while (entryCount < *(u32 *)(toc+0xC)) { byteSwapResEntry(entryPtr); entryPtr += 0x44; ++entryCount; }
                         }
                         if (toc != 0) {
                             if ((u32)tocFileHeader[2] != *(u32 *)(toc+8)) {
@@ -2036,8 +2036,7 @@ extern "C" void fn_8012D024_old(void *arg0, s32 arg1, s32 arg2) {
     }
 }
 
-#pragma push
-#pragma scheduling generic
+#pragma scheduling 603
 extern "C" void teardownResourceSet(s32 arg0) {
     u8 *self = (u8 *)arg0;
     s32 off;
@@ -2086,7 +2085,6 @@ extern "C" void teardownResourceSet(s32 arg0) {
         break;
     }
 }
-#pragma pop
 /* Copy a load request's cached 0x34-byte RST0 header (dst) from the just-read stream
    buffer (src), 12 words at a time plus the trailing word; the caller byte-swaps dst
    in place afterwards. Used when an async set-load request finishes its stream read. */
