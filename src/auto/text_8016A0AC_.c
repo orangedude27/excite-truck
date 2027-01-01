@@ -79,7 +79,7 @@ extern char keyName1[];
 extern char keyName2[];
 extern char keyFrame64[];
 extern char lbl_8055A1F0[];
-extern char lbl_8055A1F8[];
+extern char keyFrame642[];
 extern char lbl_8055A200[];
 extern void initModelBEntryElement(u8*);
 extern u8 *releaseModelEntryElement(u8*, s32);
@@ -732,7 +732,7 @@ s32 buildCoursePathGraph(void) {
     extern char keyName2[5];
     extern char keyFrame64[5];
     extern char lbl_8055A1F0[5];
-    extern char lbl_8055A1F8[5];
+    extern char keyFrame642[5];
     extern char lbl_8055A200[5];
 
     ModelGlobalState *gs = (ModelGlobalState *)sModelGlobalState;
@@ -815,7 +815,7 @@ s32 buildCoursePathGraph(void) {
                                 aEnt = &((AEntry *)gs->aMgr.data)[aMgr->count++];
                                 aEnt->flag = 0;
                                 if (((s32 (*)(void *, void *))(*(void ***)sub)[3])(sub, lbl_8055A200) != 0) {
-                                    if (((s32 (*)(void *, void *))(*(void ***)sub)[3])(sub, lbl_8055A1F8) != 0) {
+                                    if (((s32 (*)(void *, void *))(*(void ***)sub)[3])(sub, keyFrame642) != 0) {
                                         Xform_Local xf;
                                         aEnt->id = ((s32 (*)(void *, void *))(*(void ***)sub)[7])(sub, lbl_8055A1F0);
                                         ((void (*)(Xform_Local *, void *, void *))(*(void ***)sub)[17])(&xf, sub, keyFrame64);
