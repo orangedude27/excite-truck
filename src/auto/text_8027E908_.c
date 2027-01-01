@@ -4428,6 +4428,8 @@ struct Obj8732C {
 };
 #pragma cplusplus on
 extern "C" void *fetchCachedByKey(void *arg0, int arg1) {
+    /* One-slot cache: returns the cached object when its key (+0xC) matches
+     * arg1, otherwise fetches a new one through the owner's get() at +0x4. */
     class Obj {
     public:
         virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
