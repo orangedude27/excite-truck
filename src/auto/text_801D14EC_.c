@@ -155,40 +155,40 @@ void initCarEngineSound(CarEngineSoundState *state, int carIndex)
           {
             float curOutput = ratio * (curveValue - (curve[7] * speed)); /* this gear's curve output */
             if (nextSpeed > curve[11])
+            {
+              excess = nextSpeed - curve[8];
+              if (0.0f > excess)
               {
-                excess = nextSpeed - curve[8];
-                if (0.0f > excess)
+                excess = 0.0f;
+              }
+              nextCurveValue = curve[10];
+              {
+                float nextSpeed2 = nextSpeed * nextSpeed;
+                float above = (curve[3] + ((curve[2] * nextSpeed) + (curve[1] * nextSpeed2))) - (curve[9] * excess);
                 {
-                  excess = 0.0f;
-                }
-                nextCurveValue = curve[10];
-                {
-                  float nextSpeed2 = nextSpeed * nextSpeed;
-                  float above = (curve[3] + ((curve[2] * nextSpeed) + (curve[1] * nextSpeed2))) - (curve[9] * excess);
-                  {
-                      float chosen;
-                      if (nextCurveValue > above) {
-                          chosen = nextCurveValue;
-                      } else {
-                          chosen = above;
-                      }
-                      nextCurveValue = chosen;
+                  float chosen;
+                  if (nextCurveValue > above) {
+                    chosen = nextCurveValue;
+                  } else {
+                    chosen = above;
                   }
+                  nextCurveValue = chosen;
                 }
-              }
-              else
-              {
-                nextCurveValue = curve[6] + ((curve[5] * nextSpeed) + (curve[4] * ((0, nextSpeed * nextSpeed))));
-              }
-              if ((nextRatio * (nextCurveValue - (curve[7] * nextSpeed))) > curOutput)
-              {
-                break;
               }
             }
+            else
+            {
+              nextCurveValue = curve[6] + ((curve[5] * nextSpeed) + (curve[4] * ((0, nextSpeed * nextSpeed))));
+            }
+            if ((nextRatio * (nextCurveValue - (curve[7] * nextSpeed))) > curOutput)
+            {
+              break;
+            }
           }
-
-          gearRec->upshiftSpeed = speed / ratio;
         }
+
+        gearRec->upshiftSpeed = speed / ratio;
+      }
         else
         {
           gearRec->upshiftSpeed = 100000.0f;
