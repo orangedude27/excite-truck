@@ -1644,99 +1644,107 @@ extern f32 lbl_80564850, lbl_80564858, lbl_8056485C, lbl_805648C4;
 f32 getDisplayAspectScale(void);
 void appendSampleVector(void *, f32 *);
 #pragma scheduling invalid_target
-void generateFrustumEffectSamples(void *arg0)
+/* Refill a weather effect's sample buffer up to its limit (+0x08): while count
+ * (+0x04) < limit, append one {x, y, depth} vector per drop. The depth is lerped
+ * over the effect's depth range (+0x18..+0x1C), and the lateral terms are the
+ * depth times the effect's tan(fov/2) (+0x14, divided by the display aspect for
+ * x) times a random fraction. Which profile shapes the spread depends on the
+ * effect's vertical velocity (+0x34): a falling or level effect stays inside an
+ * oval around the +0x38/+0x3C offset direction, a rising one bends the depth
+ * distribution. */
+void generateFrustumEffectSamples(void *effect)
 {
-  volatile u8 *p = (volatile u8 *) arg0;
-  f32 divisor;
-  f32 dt;
-  f32 threshold;
-  f32 speed;
-  f32 scale;
+  volatile u8 *bytes = (volatile u8 *) effect;
+  f32 aspectScale;
+  f32 tanHalfFov;
+  f32 velZ;
+  f32 horizScale;
+  f32 halfSpread;
   f32 one;
   f32 curve;
-  f32 a;
-  f32 factor;
-  f32 x;
-  f32 y;
-  f32 ax;
-  f32 ay_1;
-  f32 ay_2;
-  f32 ay_3;
-  volatile f32 yStack;
-  volatile f32 xStack;
-  f32 rx;
-  f32 ry;
-  f32 end;
-  f32 newx;
-  f32 temp;
-  divisor = getDisplayAspectScale();
-  dt = *((volatile f32 *) (p + 0x14));
-  threshold = *((volatile f32 *) (p + 0x34));
-  speed = dt / divisor;
-  if (threshold >= lbl_805648C4)
+  f32 halfScaled;
+  f32 dirFactor;
+  f32 dirX;
+  f32 dirY;
+  f32 limitX;
+  f32 dirYRaw;
+  f32 absY;
+  f32 limitY;
+  volatile f32 savedY;
+  volatile f32 savedX;
+  f32 randX;
+  f32 randY;
+  f32 depthMax;
+  f32 depth;
+  f32 scaled;
+  aspectScale = getDisplayAspectScale();
+  tanHalfFov = *((volatile f32 *) (bytes + 0x14));
+  velZ = *((volatile f32 *) (bytes + 0x34));
+  horizScale = tanHalfFov / aspectScale;
+  if (velZ >= lbl_805648C4)
   {
-    scale = lbl_80564850;
+    halfSpread = lbl_80564850;
     one = lbl_8056485C;
-    while (((*((volatile s32 *) (p + 4))) ^ 0) < (*((volatile s32 *) (p + 8))))
+    while (((*((volatile s32 *) (bytes + 4))) ^ 0) < (*((volatile s32 *) (bytes + 8))))
     {
-      f32 curve1 = randFloatBetween(lbl_80564858, lbl_8056485C);
-      temp = scale * curve1;
-      a = temp;
-      factor = scale - a;
-      x = (*((volatile f32 *) (p + 0x38))) * factor;
-      ay_1 = *((volatile f32 *) (p + 0x3C));
-      y = ay_1 * factor;
+      f32 t = randFloatBetween(lbl_80564858, lbl_8056485C);
+      scaled = halfSpread * t;
+      halfScaled = scaled;
+      dirFactor = halfSpread - halfScaled;
+      dirX = (*((volatile f32 *) (bytes + 0x38))) * dirFactor;
+      dirYRaw = *((volatile f32 *) (bytes + 0x3C));
+      dirY = dirYRaw * dirFactor;
       {
-        double dx = __fabs((double) x);
-        double dy = __fabs((double) y);
-        xStack = x;
-        yStack = y;
-        ax = (f32) dx;
-        ay_2 = (f32) dy;
+        double dx = __fabs((double) dirX);
+        double dy = __fabs((double) dirY);
+        savedX = dirX;
+        savedY = dirY;
+        limitX = (f32) dx;
+        absY = (f32) dy;
       }
-      ax = one - ax;
-      ay_3 = one - ay_2;
-      rx = randFloatBetween(-ax, ax);
-      ry = randFloatBetween(-ay_3, ay_3);
-      end = (end = *((volatile f32 *) (p + 0x1C)));
+      limitX = one - limitX;
+      limitY = one - absY;
+      randX = randFloatBetween(-limitX, limitX);
+      randY = randFloatBetween(-limitY, limitY);
+      depthMax = (depthMax = *((volatile f32 *) (bytes + 0x1C)));
       {
-        volatile f32 *new_var = (volatile f32 *) (p + 0x18);
-        f32 start = *new_var;
-        f32 v[3];
-        newx = start + (curve1 * (end - start));
-        v[2] = newx;
-        v[1] = (dt * newx) * (yStack + ry);
-        v[0] = (speed * newx) * (xStack + rx);
-        appendSampleVector(arg0, v);
+        volatile f32 *new_var = (volatile f32 *) (bytes + 0x18);
+        f32 depthMin = *new_var;
+        f32 vec[3];
+        depth = depthMin + (t * (depthMax - depthMin));
+        vec[2] = depth;
+        vec[1] = (tanHalfFov * depth) * (savedY + randY);
+        vec[0] = (horizScale * depth) * (savedX + randX);
+        appendSampleVector(effect, vec);
       }
     }
 
   }
   else
   {
-    while ((*((volatile s32 *) (p + 4))) < (*((volatile s32 *) (p + 8))))
+    while ((*((volatile s32 *) (bytes + 4))) < (*((volatile s32 *) (bytes + 8))))
     {
       curve = randFloatBetween(lbl_80564858, lbl_8056485C);
       {
-        f32 localThreshold = *((volatile f32 *) (p + 0x34));
-        f32 squared = curve * curve;
-        f32 negativeThreshold = -localThreshold;
-        f32 localStart;
-        f32 localEnd;
-        f32 bend = (squared - curve) * negativeThreshold;
-        f32 distance;
-        f32 v[3];
-        f32 newxLocal;
-        localEnd = *((f32 *) ((u8 *) arg0 + 0x1C));
-        localStart = *((f32 *) ((u8 *) arg0 + 0x18));
-        distance = (curve + bend) * (localEnd - localStart);
-        newxLocal = localStart + distance;
-        rx = randFloatBetween(-newxLocal, newxLocal);
-        ry = randFloatBetween(-newxLocal, newxLocal);
-        v[2] = newxLocal;
-        v[0] = speed * rx;
-        v[1] = dt * ry;
-        appendSampleVector(arg0, v);
+        f32 curveField = *((volatile f32 *) (bytes + 0x34));
+        f32 curveSquared = curve * curve;
+        f32 curveStrength = -curveField;
+        f32 depthMin;
+        f32 depthMaxLocal;
+        f32 bend = (curveSquared - curve) * curveStrength;
+        f32 depthOffset;
+        f32 vec[3];
+        f32 depthLocal;
+        depthMaxLocal = *((f32 *) ((u8 *) effect + 0x1C));
+        depthMin = *((f32 *) ((u8 *) effect + 0x18));
+        depthOffset = (curve + bend) * (depthMaxLocal - depthMin);
+        depthLocal = depthMin + depthOffset;
+        randX = randFloatBetween(-depthLocal, depthLocal);
+        randY = randFloatBetween(-depthLocal, depthLocal);
+        vec[2] = depthLocal;
+        vec[0] = horizScale * randX;
+        vec[1] = tanHalfFov * randY;
+        appendSampleVector(effect, vec);
       }
     }
 
