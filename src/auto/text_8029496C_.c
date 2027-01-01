@@ -73,12 +73,12 @@ void initTruckLights(void)
       int effectEntry;
       int effectKey;
       char *truck = truckLightQueue;
-      const char *accFmt;
+      const char *accentNameFormat;
       /* Queue the lamps of every truck: white headlights, red taillights and eight white
          accent lights, each offset from the truck's origin. */
       for (trackIndex = 0; trackIndex < getTrackCount(); trackIndex++)
       {
-        char name[64];
+        char lightName[64];
         Vec3 headColor;
         Vec3 tailColor;
         Vec3 accentColor;
@@ -112,11 +112,11 @@ void initTruckLights(void)
         addTruckLightByName(truck, effectKey, "right headlight", headColor, 0, headPos, 0.35f);
         addTruckLightByName(truck, effectKey, "left taillight", tailColor, 0, tailPos, 0.15f);
         addTruckLightByName(truck, effectKey, "right taillight", tailColor, 0, tailPos, 0.15f);
-        accFmt = "acc light %d";
+        accentNameFormat = "acc light %d";
         for (accentIndex = 0; accentIndex < 8; accentIndex++)
         {
-          boundedSprintf(name, 0x40, accFmt, accentIndex + 1);
-          addTruckLightByName(truck, effectKey, name, accentColor, 0, accentPos, 0.15f);
+          boundedSprintf(lightName, 0x40, accentNameFormat, accentIndex + 1);
+          addTruckLightByName(truck, effectKey, lightName, accentColor, 0, accentPos, 0.15f);
         }
 
         truck += 0x184;
