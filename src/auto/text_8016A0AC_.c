@@ -493,7 +493,7 @@ extern "C" void buildModelEntryPool(void* unused) {
         gModelEntryPool.limit = 0;
     }
     gModelEntryPool.cap = 5;
-    gModelEntryPool.ptr10 = (Entry28*)constructNewArray((void*)operatorNewArray(gModelEntryPool.cap * 0x28 + 0x10, &sMechaSimpleArrayTypeName), initModelEntryElement, destroyModelInstanceElement, 0x28, gModelEntryPool.cap);
+    gModelEntryPool.ptr10 = (ModelEntry*)constructNewArray((void*)operatorNewArray(gModelEntryPool.cap * 0x28 + 0x10, &sMechaSimpleArrayTypeName), initModelEntryElement, destroyModelInstanceElement, 0x28, gModelEntryPool.cap);
     gModelEntryPool.data = gModelEntryPool.ptr10;
     gModelEntryPool.limit = gModelEntryPool.cap;
     gModelEntryPool.count = 0;
