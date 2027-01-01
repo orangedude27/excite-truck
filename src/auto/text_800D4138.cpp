@@ -291,7 +291,7 @@ struct Fn800C0440Context { u8 pad[0xC]; volatile u32 bitIndex; volatile s32 limi
 extern "C" { DECL_SECTION(".sdata") extern s32 lbl_80559270[]; }
 extern "C" s32 vfiToupper(s32);
 extern "C" s32 VFiPFCACHE_DoReadPage(void *, s32, s32, s32, s32);
-extern "C" { DECL_SECTION(".sdata") extern const u8 lbl_8055920C[]; }
+extern "C" { DECL_SECTION(".sdata") extern const u8 sPathEmptyName2[]; }
 extern "C" { DECL_SECTION(".sdata") extern const u8 lbl_8055921C[]; }
 extern "C" { DECL_SECTION(".sdata") extern const u8 lbl_80559220[]; }
 extern "C" { DECL_SECTION(".sdata") extern const u8 lbl_80559224[]; }
@@ -2205,7 +2205,7 @@ extern "C" void VFiPFPATH_InitStrPos(void *cursor, s32 firstChar, s32 code);
 
 extern "C" s32 VFiPFSTR_StrNCmp(s32, const void *, s32, s32, s32);
 extern "C" void VFiPFSTR_MoveStrPos(void *, s16, s32);
-extern "C" const u8 lbl_8055920C[];
+extern "C" const u8 sPathEmptyName2[];
 extern "C" const u8 lbl_8055921C[];
 extern "C" const u8 lbl_80559220[];
 extern "C" const u8 lbl_80559224[];
@@ -2223,7 +2223,7 @@ struct VFiPFStrPos {
 };
 
 /* the strings a path is compared against */
-#define PF_PATH_END         lbl_8055920C  /* ""  nothing left of the path */
+#define PF_PATH_END         sPathEmptyName2  /* ""  nothing left of the path */
 #define PF_SEP              lbl_8055921C  /* "\\" separates two tokens */
 #define PF_ALT_SEP          lbl_80559220  /* "/"  the same separator */
 #define PF_WILDCARD_ANY     lbl_80559224  /* "*"  stands for any name */
@@ -2328,7 +2328,7 @@ extern "C" s32 isReservedName(s32 name);
 
 
 extern "C" s32 getStrPosForm(void *, u32);
-extern "C" { DECL_SECTION(".sdata") extern const u8 lbl_8055920C[]; }
+extern "C" { DECL_SECTION(".sdata") extern const u8 sPathEmptyName2[]; }
 extern "C" { DECL_SECTION(".sdata") extern const u8 lbl_8055921C[]; }
 extern "C" { DECL_SECTION(".sdata") extern const u8 lbl_80559220[]; }
 extern "C" { DECL_SECTION(".sdata") extern const u8 lbl_80559228[]; }

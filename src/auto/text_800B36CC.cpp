@@ -317,7 +317,7 @@ struct Fn800C0440Context { u8 pad[0xC]; volatile u32 bitIndex; volatile s32 limi
 extern "C" { DECL_SECTION(".sdata") extern s32 lbl_80559270[]; }
 extern "C" s32 vfiToupper(s32);
 extern "C" s32 VFiPFCACHE_DoReadPage(void *, s32, s32, s32, s32);
-extern "C" { DECL_SECTION(".sdata") extern const u8 lbl_8055920C[]; }
+extern "C" { DECL_SECTION(".sdata") extern const u8 sPathEmptyName2[]; }
 extern "C" { DECL_SECTION(".sdata") extern const u8 lbl_8055921C[]; }
 extern "C" { DECL_SECTION(".sdata") extern const u8 lbl_80559220[]; }
 extern "C" { DECL_SECTION(".sdata") extern const u8 lbl_80559224[]; }
@@ -9401,7 +9401,7 @@ extern "C" s32 VFiPFPATH_SplitDriveAndName(s32 path, s32 outDir, s32 outName, s3
     finalToken.dbl[0] = currentToken.dbl[0];
     finalToken.dbl[1] = currentToken.dbl[1];
     for (;;) {
-        if (VFiPFSTR_StrNCmp((s32)&currentToken, lbl_8055920C, 2, 0, 1) == 0) {
+        if (VFiPFSTR_StrNCmp((s32)&currentToken, sPathEmptyName2, 2, 0, 1) == 0) {
             dirEnd = finalToken.words[1];
             break;
         }
@@ -9827,7 +9827,7 @@ extern "C" void VFiPFPATH_InitStrPos(void *cursor, s32 firstChar, s32 code) {
 
 extern "C" s32 VFiPFSTR_StrNCmp(s32, const void *, s32, s32, s32);
 extern "C" void VFiPFSTR_MoveStrPos(void *, s16, s32);
-extern "C" const u8 lbl_8055920C[];
+extern "C" const u8 sPathEmptyName2[];
 extern "C" const u8 lbl_8055921C[];
 extern "C" const u8 lbl_80559220[];
 extern "C" const u8 lbl_80559224[];
@@ -9845,7 +9845,7 @@ struct VFiPFStrPos {
 };
 
 /* the strings a path is compared against */
-#define PF_PATH_END         lbl_8055920C  /* ""  nothing left of the path */
+#define PF_PATH_END         sPathEmptyName2  /* ""  nothing left of the path */
 #define PF_SEP              lbl_8055921C  /* "\\" separates two tokens */
 #define PF_ALT_SEP          lbl_80559220  /* "/"  the same separator */
 #define PF_WILDCARD_ANY     lbl_80559224  /* "*"  stands for any name */
@@ -10735,7 +10735,7 @@ extern "C" s32 isReservedName(s32 name) {
 }
 
 extern "C" s32 getStrPosForm(void *, u32);
-extern "C" { DECL_SECTION(".sdata") extern const u8 lbl_8055920C[]; }
+extern "C" { DECL_SECTION(".sdata") extern const u8 sPathEmptyName2[]; }
 extern "C" { DECL_SECTION(".sdata") extern const u8 lbl_8055921C[]; }
 extern "C" { DECL_SECTION(".sdata") extern const u8 lbl_80559220[]; }
 extern "C" { DECL_SECTION(".sdata") extern const u8 lbl_80559228[]; }
@@ -10809,7 +10809,7 @@ if (isSeparator != 0)
 goto after_loop;
 if (VFiPFSTR_StrNCmp((s32)p0, lbl_80559234, (s32)selector, (s16)charIndex, 1) == 0)
 goto after_loop;
-if (VFiPFSTR_StrNCmp((s32)p0, lbl_8055920C, (s32)selector, (s16)charIndex, 1) == 0)
+if (VFiPFSTR_StrNCmp((s32)p0, sPathEmptyName2, (s32)selector, (s16)charIndex, 1) == 0)
 goto after_loop;
 goto parse;
 after_loop:
@@ -10819,7 +10819,7 @@ isSeparator = 0;
 if (VFiPFSTR_StrNCmp((s32)p0, lbl_8055921C, (s32)selector, (s16)charIndex, 1) == 0 ||
 VFiPFSTR_StrNCmp((s32)p0, lbl_80559220, (s32)selector, (s16)charIndex, 1) == 0)
 isSeparator = 1;
-if (isSeparator != 0 && VFiPFSTR_StrNCmp((s32)p0, lbl_8055920C, (s32)selector, (s16)charIndex, 1) != 0)
+if (isSeparator != 0 && VFiPFSTR_StrNCmp((s32)p0, sPathEmptyName2, (s32)selector, (s16)charIndex, 1) != 0)
 goto return_result;
 }
 result = (s16)charIndex;
@@ -10838,7 +10838,7 @@ extern "C" const u8 lbl_80560D9D;
      * (lbl_/fn_ names kept: rename_symbol unavailable for game symbols.) */
     #define PATH_MARKER_LO  lbl_80560D9C
     #define PATH_MARKER_HI  lbl_80560D9D
-    #define PATH_NUL        lbl_8055920C
+    #define PATH_NUL        sPathEmptyName2
     #define PATH_BACKSLASH  lbl_8055921C
     #define PATH_SLASH      lbl_80559220
     #define PATH_MARKER_LEN 2
