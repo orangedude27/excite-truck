@@ -1224,7 +1224,12 @@ void drawCountsHud(void *overlay) {
 void buildEulerRotationMatrix();
 #pragma push
 #pragma scheduling 603
-void drawRotatedScreenQuad(void *arg0, f32 x, f32 y, f32 a, f32 b, f32 c)
+/* Draw a rotated quad in screen space: local corners (-height/2, width-14) to
+ * (height/2, -14), rolled by `roll` (buildEulerRotationMatrix, z axis), translated
+ * to screen (x, y, 0.5), then emitted as a 4-vertex mode-2 mesh pass with u in
+ * {0.910156, 1} and v in {lbl_805603F4, 1}. Called by fn_80015F30 for the HUD
+ * widget at art base+0x24c, passing the widget's w/h and a 0..1 level. */
+void drawRotatedScreenQuad(void *hudContext, f32 x, f32 y, f32 width, f32 height, f32 roll)
 {
     f32 vec[4];
     f32 mtx[12];
@@ -1238,7 +1243,7 @@ void drawRotatedScreenQuad(void *arg0, f32 x, f32 y, f32 a, f32 b, f32 c)
 
     vec[0] = 0.0f;
     vec[1] = 0.0f;
-    vec[2] = c;
+    vec[2] = roll;
     buildEulerRotationMatrix(mtx, vec);
     z = lbl_80560360;
     mtx[9] = x;
@@ -1249,8 +1254,8 @@ void drawRotatedScreenQuad(void *arg0, f32 x, f32 y, f32 a, f32 b, f32 c)
     p = verts[0];
     q = p;
     for (i = 0; i < 4; i++) {
-        p[1] = (i % 2) != 0 ? (b * k1) : (-b * k1);
-        p[0] = (i < 2) ? (a - k2) : lbl_805603EC;
+        p[1] = (i % 2) != 0 ? (height * k1) : (-height * k1);
+        p[0] = (i < 2) ? (width - k2) : lbl_805603EC;
         p[2] = z;
         if (p == q) {
             f32 tx = mtx[3] * p[1] + mtx[0] * p[0] + mtx[6] * p[2];
@@ -1271,7 +1276,7 @@ void drawRotatedScreenQuad(void *arg0, f32 x, f32 y, f32 a, f32 b, f32 c)
         p += 3;
     }
 
-    DrawList_ResetAndBeginMode2(*(s32 *)((u8 *)arg0 + 0x44));
+    DrawList_ResetAndBeginMode2(*(s32 *)((u8 *)hudContext + 0x44));
     beginMeshPass(4);
     p = verts[0];
     for (i = 0; i < 4; i++) {
