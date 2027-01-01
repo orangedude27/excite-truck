@@ -113,9 +113,9 @@ Proxer *buildProxerTable(Proxer *proxer, s32 carCount) {
     proxer->time = getPathProgress();
     return proxer;
 }
-/* Clears a fresh ProxPair record: invalid car indices, zeroed displacement/speed/velocity fields, and the near flag lowered. */ void constructProxPair(void *pair) {
-    /* Element constructor for the ProxPair pool: clear the two car indices, the
-     * displacement/speed/velocity fields and the near flag of a fresh record. */
+/** Element constructor for the ProxPair pool: clear the two car indices, the
+ * displacement/speed/velocity fields and the near flag of a fresh record. */
+void constructProxPair(void *pair) {
     f32 value = f_zero;
     ((ProxPair *)pair)->indexB = -1;
     ((ProxPair *)pair)->dVelocity = value;
