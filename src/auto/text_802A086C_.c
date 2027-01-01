@@ -7,13 +7,16 @@
 extern void registerStaticDtor(void *);
 extern void __construct_array(void *, void *, void *, unsigned int, unsigned int);
 extern void __register_global_object(void *, void *, void *);
+/* Growable byte buffer: pointer to the active storage, current length and capacity,
+   plus inline storage used until the buffer has to grow. Its first three words are
+   also the object header that resetAndFreeGlobalObject clears at shutdown. */
 struct TrackEffectBuffer {
     unsigned char *data;
     int length;
     int capacity;
     unsigned char inlineBuffer[0x100];
 };
-unsigned char gTrackEffectTable[0x4B00] = {0};
+unsigned char gTrackEffectTable[0x4B00] = {0}; /* 0x160 records of 0x78 bytes */
 static int sTrackEffectDtorLink[3] = {0};
 static struct TrackEffectBuffer sTrackEffectBuffer = {0};
 extern void resetAndFreeGlobalObject(void);
