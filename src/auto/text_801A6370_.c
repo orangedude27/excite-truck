@@ -7,8 +7,10 @@
 //   search_code, file_status, docs tools, claim_mod. Never call claim_function
 //   while a lease is held (it RENEWS the lease); poll claim_readable (refusals do
 //   not renew) and let leases expire on their own.
-// - ticksToSeconds (0x801A6370): open, best 482, 0 local repairs left. Do NOT edit
-//   the body blind: first run get_assembly(focus=mismatch) on rev
+// - ticksToSeconds: open, best 482, 0 local repairs left. A STUCK CLAIM lease
+//   (token 3653fdbd440e086b45a4989c) blocks claim_readable and release_function
+//   is broken by the tool bug; let it expire or ask for an app-side clear. Do NOT
+//   edit the body blind: first run get_assembly(focus=mismatch) on rev
 //   bcf5962e27109ce6244d. Both the extern-bias union form and the m2c locally-
 //   pooled draft score 482, so the bias form is NOT the residual. The matching
 //   notes in the function's comment are load-bearing: keep the extern
