@@ -1707,10 +1707,10 @@ void blendNodePose(void *node, int instanceBase) {
     if (*(void **)(p + 0x23C) != 0) {
         float *qsrc;
         char *q;
-        transform_801ACB30((float *)(p + 0x3C), (float *)(p + 0x244), st);
+        transformPointByMatrix((float *)(p + 0x3C), (float *)(p + 0x244), st);
         q = *(char **)(p + 0x23C);
         qsrc = (float *)(q + 0x244);
-        transform_801ACB30((float *)(q + 0x3C), qsrc, st2);
+        transformPointByMatrix((float *)(q + 0x3C), qsrc, st2);
     }
 }
 
