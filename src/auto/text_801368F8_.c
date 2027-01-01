@@ -488,28 +488,28 @@ void updateProxPairPredictions(Proxer *proxer) {
                             ((ProxPair *)__repair_phase_pair)->hitB = 1;
                         } else ((ProxPair *)__repair_phase_pair)->hitB = 0;
                     }
-                } else if (!valuesShareSign(F(__repair_phase_pair, 0x28), F(__repair_phase_pair, 0x20))) {
+                } else if (!valuesShareSign(((ProxPair *)__repair_phase_pair)->dVelocity, ((ProxPair *)__repair_phase_pair)->dz)) {
                     {
-                        double av = __fabs(F(__repair_phase_pair, 0x28));
-                        distance = (float)__fabs(F(__repair_phase_pair, 0x20));
+                        double av = __fabs(((ProxPair *)__repair_phase_pair)->dVelocity);
+                        distance = (float)__fabs(((ProxPair *)__repair_phase_pair)->dz);
                         velocity = (float)av;
-                        F(__repair_phase_pair, 4) = (distance - leagueRadius) / velocity;
+                        ((ProxPair *)__repair_phase_pair)->time = (distance - leagueRadius) / velocity;
                     }
-                    B(__repair_phase_pair, 0x10) = 1;
-                    B(__repair_phase_pair, 8) = 1;
+                    ((ProxPair *)__repair_phase_pair)->hitB = 1;
+                    ((ProxPair *)__repair_phase_pair)->hitA = 1;
                 } else {
-                    B(__repair_phase_pair, 0x10) = 0;
-                    B(__repair_phase_pair, 8) = 0;
+                    ((ProxPair *)__repair_phase_pair)->hitB = 0;
+                    ((ProxPair *)__repair_phase_pair)->hitA = 0;
                 }
             } else {
-                B(__repair_phase_pair, 0x10) = 1;
-                B(__repair_phase_pair, 8) = 1;
+                ((ProxPair *)__repair_phase_pair)->hitB = 1;
+                ((ProxPair *)__repair_phase_pair)->hitA = 1;
             }
         } else {
-            B((char *)I(proxer, 8) + pairOffset, 0x10) = 0;
-            B((char *)I(proxer, 8) + pairOffset, 8) = 0;
+            ((ProxPair *)((char *)proxer->pairs + pairOffset))->hitB = 0;
+            ((ProxPair *)((char *)proxer->pairs + pairOffset))->hitA = 0;
         }
-        recomputeProxPairDistSq((char *)I(proxer, 8) + pairOffset);
+        recomputeProxPairDistSq((char *)proxer->pairs + pairOffset);
     }
 }
 #pragma pop
