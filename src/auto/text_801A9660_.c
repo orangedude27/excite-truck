@@ -1671,7 +1671,7 @@ static inline void transform_801ACB30(const float *m, const float *src, float *d
     dst[0] += m[9]; dst[1] += m[10]; dst[2] += m[11];
 }
 __declspec(section ".data") extern float s_floatEpsilon;
-void fn_801ACB30(void *arg0, int arg1) {
+void blendNodePose(void *arg0, int arg1) {
     struct Mat33 { float m[9]; };
     struct Vec3 { float v[3]; };
     char *p = (char *)arg0;
