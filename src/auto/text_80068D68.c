@@ -4371,7 +4371,11 @@ __declspec(section ".sdata") extern u8 gHcisuTypeLengths[];
 __declspec(section ".sdata") extern u8 gHcisuTypeMarkers[];
 #pragma push
 #pragma use_lmw_stmw off
-s32 hcisu_h2_receive_msg(u16 arg0, u8 *arg1) {
+/* HCI H2 (USB) receive pump for one controller: reads single bytes through usbBtHciRead,
+   assembles them into a pool buffer using the H2 packet-type/length header, and queues each
+   completed packet to the HCI task.  Stops early only when the byte read fails (link down or
+   no data); returns the number of bytes consumed by this call. */
+s32 hcisu_h2_receive_msg(u16 controller, u8 *ctx) {
     extern s32 usbBtHciRead(void);
     extern void bteLogMsg0(u32, void *);
     extern u16 fn_8006D8D0(u32);
@@ -4379,139 +4383,144 @@ s32 hcisu_h2_receive_msg(u16 arg0, u8 *arg1) {
     extern BOOL l2cap_link_chk_pkt_end(void);
     extern char hcisUnableToAllocateBufStr[];
     extern char hcisInvalidLengthStr[];
-    u8 sp8;
-    register u8 *var_r15 = arg1;
-    register u8 *var_r22;
-    register u16 *var_r21;
-    register u32 temp;
-    register s32 var_r19 = 0;
-    register u16 var_r18;
-    register u8 var_r17;
-    register u16 var_r16;
-    register u32 var_r23;
+    u8 rxByte;
+    register u8 *ch = ctx;
+    register u8 *state;
+    register u16 *counters;
+    register u32 conn32;
+    register s32 totalRead = 0;
+    register u16 pktLen;
+    register u8 packetReady;
+    register u16 conn;
+    register u32 bufOff;
     register u16 offset;
     register u8 *buf;
     register u16 remaining;
     register u8 len2;
     register s32 got;
 
-    if (var_r15[0x1E] != 2) return 0;
-    temp = arg0 + 1;
-    var_r16 = temp;
-    var_r22 = arg1 + arg0;
-    var_r23 = ((u32)arg0 << 2) & 0x3FFFC;
-    var_r21 = (u16 *)(arg1 + (((u32)arg0 << 1) & 0x1FFFE));
+    if (ch[0x1E] != 2) return 0;
+    conn32 = controller + 1;
+    conn = conn32;
+    state = ctx + controller;
+    bufOff = ((u32)controller << 2) & 0x3FFFC;
+    counters = (u16 *)(ctx + (((u32)controller << 1) & 0x1FFFE));
 for (;;) {
-    if ((u16)((u16 (*)(u8, u8 *, u16))usbBtHciRead)((u8)var_r16, &sp8, 1) == 0)
+    if ((u16)((u16 (*)(u8, u8 *, u16))usbBtHciRead)((u8)conn, &rxByte, 1) == 0)
         break;
-    var_r17 = 0;
-    var_r19 += 1;
-    switch (var_r22[0x1A]) {
+    packetReady = 0;
+    totalRead += 1;
+    switch (state[0x1A]) {
     case 0:
-        if (var_r16 == 1) {
-            *(void **)(var_r15 + var_r23) = GKI_getpoolbuf(2);
-            var_r22[0x14] = 4;
-        } else if (var_r16 == 2) {
-            *(void **)(var_r15 + var_r23) = GKI_getpoolbuf(3);
-            var_r22[0x14] = 2;
-        } else if (var_r16 == 3) {
-            *(void **)(var_r15 + var_r23) = GKI_getpoolbuf(1);
-            var_r22[0x14] = 3;
+        /* Idle: allocate a pool buffer sized for the packet type just seen. */
+        if (conn == 1) {
+            *(void **)(ch + bufOff) = GKI_getpoolbuf(2);
+            state[0x14] = 4;
+        } else if (conn == 2) {
+            *(void **)(ch + bufOff) = GKI_getpoolbuf(3);
+            state[0x14] = 2;
+        } else if (conn == 3) {
+            *(void **)(ch + bufOff) = GKI_getpoolbuf(1);
+            state[0x14] = 3;
         }
-        if (*(void **)(var_r15 + var_r23) != 0) {
-            *(u16 *)(*(u8 **)(var_r15 + var_r23) + 2) = 0;
-            *(u16 *)*(u8 **)(var_r15 + var_r23) =
-                *(u16 *)(gHcisuTypeMarkers + (var_r22[0x14] * 2) - 2);
-            *(u16 *)(*(u8 **)(var_r15 + var_r23) + 4) = 0;
-            var_r22[0x1A] = 1;
+        if (*(void **)(ch + bufOff) != 0) {
+            *(u16 *)(*(u8 **)(ch + bufOff) + 2) = 0;
+            *(u16 *)*(u8 **)(ch + bufOff) =
+                *(u16 *)(gHcisuTypeMarkers + (state[0x14] * 2) - 2);
+            *(u16 *)(*(u8 **)(ch + bufOff) + 4) = 0;
+            state[0x1A] = 1;
         } else {
             bteLogMsg0(0x70000, hcisUnableToAllocateBufStr);
-            var_r22[0x1A] = 2;
+            state[0x1A] = 2;
         }
-        *(u16 *)(var_r21 + 6) = gHcisuTypeLengths[var_r22[0x14] - 1];
+        *(u16 *)(counters + 6) = gHcisuTypeLengths[state[0x14] - 1];
         /* fall through */
     case 1:
-        buf = *(u8 **)(var_r15 + var_r23);
+        /* Header: collect the fixed H2 header bytes, then the (possibly 16-bit) length. */
+        buf = *(u8 **)(ch + bufOff);
         offset = *(u16 *)(buf + 2);
-        buf[offset + 8] = (u8)sp8;
+        buf[offset + 8] = (u8)rxByte;
         *(u16 *)(buf + 2) = offset + 1;
-        if ((*(u16 *)(var_r21 + 6) -= 1) == 0) {
-            var_r18 = sp8;
-            if (var_r22[0x14] == 2) {
-                var_r18 = (var_r18 << 8) + var_r22[0x17];
-                *(u8 **)(var_r15 + var_r23) =
-                    (u8 *)l2cap_link_chk_pkt_start((BT_HDR *)*(void **)(var_r15 + var_r23));
-                if (*(void **)(var_r15 + var_r23) == 0) {
-                    *(u16 *)(var_r21 + 6) = var_r18;
-                    if (var_r18 == 0) var_r22[0x1A] = 0;
-                    else var_r22[0x1A] = 4;
+        if ((*(u16 *)(counters + 6) -= 1) == 0) {
+            pktLen = rxByte;
+            if (state[0x14] == 2) {
+                pktLen = (pktLen << 8) + state[0x17];
+                *(u8 **)(ch + bufOff) =
+                    (u8 *)l2cap_link_chk_pkt_start((BT_HDR *)*(void **)(ch + bufOff));
+                if (*(void **)(ch + bufOff) == 0) {
+                    *(u16 *)(counters + 6) = pktLen;
+                    if (pktLen == 0) state[0x1A] = 0;
+                    else state[0x1A] = 4;
                     break;
                 }
             }
-            *(u16 *)(var_r21 + 6) = var_r18;
-            if ((u32)var_r18 + gHcisuTypeLengths[var_r22[0x14] - 1] + 8 >
-                fn_8006D8D0((u32)*(void **)(var_r15 + var_r23))) {
-                GKI_freebuf(*(void **)(var_r15 + var_r23));
-                *(void **)(var_r15 + var_r23) = 0;
-                var_r22[0x1A] = 4;
+            *(u16 *)(counters + 6) = pktLen;
+            if ((u32)pktLen + gHcisuTypeLengths[state[0x14] - 1] + 8 >
+                fn_8006D8D0((u32)*(void **)(ch + bufOff))) {
+                GKI_freebuf(*(void **)(ch + bufOff));
+                *(void **)(ch + bufOff) = 0;
+                state[0x1A] = 4;
                 bteLogMsg0(0x70000, hcisInvalidLengthStr);
-            } else if (var_r18 != 0) {
-                var_r22[0x1A] = 3;
+            } else if (pktLen != 0) {
+                state[0x1A] = 3;
             } else {
-                var_r22[0x1A] = 0;
-                var_r17 = 1;
+                state[0x1A] = 0;
+                packetReady = 1;
             }
         } else {
-            var_r22[0x17] = sp8;
+            state[0x17] = rxByte;
         }
         break;
     case 2:
-        if ((*(u16 *)(var_r21 + 6) -= 1) == 0) {
-            var_r18 = sp8;
-            if (var_r22[0x14] == 2)
-                var_r18 = (var_r18 << 8) + var_r22[0x17];
-            *(u16 *)(var_r21 + 6) = var_r18;
-            var_r22[0x1A] = 4;
+        /* Buffer allocation failed: swallow the payload bytes until the packet drains. */
+        if ((*(u16 *)(counters + 6) -= 1) == 0) {
+            pktLen = rxByte;
+            if (state[0x14] == 2)
+                pktLen = (pktLen << 8) + state[0x17];
+            *(u16 *)(counters + 6) = pktLen;
+            state[0x1A] = 4;
         } else {
-            var_r22[0x17] = sp8;
+            state[0x17] = rxByte;
         }
         break;
     case 3:
-        buf = *(u8 **)(var_r15 + var_r23);
+        /* Body: read the rest of the payload straight into the buffer. */
+        buf = *(u8 **)(ch + bufOff);
         offset = *(u16 *)(buf + 2);
-        len2 = sp8;
+        len2 = rxByte;
         buf[offset + 8] = len2;
         *(u16 *)(buf + 2) = offset + 1;
-        remaining = *(u16 *)(var_r21 + 6) - 1;
-        *(u16 *)(var_r21 + 6) = remaining;
+        remaining = *(u16 *)(counters + 6) - 1;
+        *(u16 *)(counters + 6) = remaining;
         got = ((s32 (*)(u8, u8 *, u16, u8, BT_HDR *))usbBtHciRead)(
-            (u8)temp,
-            *(u8 **)(var_r15 + var_r23) + *(u16 *)(*(u8 **)(var_r15 + var_r23) + 2) + 8,
+            (u8)conn32,
+            *(u8 **)(ch + bufOff) + *(u16 *)(*(u8 **)(ch + bufOff) + 2) + 8,
             remaining, len2, (BT_HDR *)buf);
-        var_r19 += got;
-        *(u16 *)(*(u8 **)(var_r15 + var_r23) + 2) =
-            *(u16 *)(*(u8 **)(var_r15 + var_r23) + 2) + got;
-        remaining = *(u16 *)(var_r21 + 6) - got;
-        *(u16 *)(var_r21 + 6) = remaining;
-        if ((*(u16 *)(var_r21 + 6)) == 0) {
-            if (var_r22[0x14] == 2 && (u8)l2cap_link_chk_pkt_end() == 0) {
-                var_r22[0x1A] = 0;
+        totalRead += got;
+        *(u16 *)(*(u8 **)(ch + bufOff) + 2) =
+            *(u16 *)(*(u8 **)(ch + bufOff) + 2) + got;
+        remaining = *(u16 *)(counters + 6) - got;
+        *(u16 *)(counters + 6) = remaining;
+        if ((*(u16 *)(counters + 6)) == 0) {
+            if (state[0x14] == 2 && (u8)l2cap_link_chk_pkt_end() == 0) {
+                state[0x1A] = 0;
             } else {
-                var_r22[0x1A] = 0;
-                var_r17 = 1;
+                state[0x1A] = 0;
+                packetReady = 1;
             }
         }
         break;
     case 4:
-        if ((*(u16 *)(var_r21 + 6) -= 1) == 0) var_r22[0x1A] = 0;
+        /* Oversized/invalid packet: discard its remaining bytes one at a time. */
+        if ((*(u16 *)(counters + 6) -= 1) == 0) state[0x1A] = 0;
         break;
     }
-    if (var_r17 != 0) {
-        GKI_send_msg(hcisu_h2_cb.at_0x1F, 0, *(void **)(var_r15 + var_r23));
-        *(void **)(var_r15 + var_r23) = 0;
+    if (packetReady != 0) {
+        GKI_send_msg(hcisu_h2_cb.at_0x1F, 0, *(void **)(ch + bufOff));
+        *(void **)(ch + bufOff) = 0;
     }
     }
-    return var_r19;
+    return totalRead;
 }
 #pragma push
 #pragma use_lmw_stmw off
