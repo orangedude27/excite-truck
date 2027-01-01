@@ -6,6 +6,8 @@ __declspec(section ".sdata") extern u8 lbl_805591F8[];
  static inline s32 fn_800C0E7C_fxmul(s32 a, s32 b) {
      return (s32)(((s64)a * b) >> 20);
  }
+/* Scale `v` by the 12.20 ramp factor `tbl[idx]`: the ramp-step multiply, named after
+ * applyRampScalePair (0x800BD710) whose odd/even step pairs index the table doubled. */
 static inline s32 fn_800BD710_scale(s32 v, s32 *tbl, s32 idx) {
     return fn_800C0E7C_fxmul(v, tbl[idx]);
 }
@@ -5247,24 +5249,44 @@ extern "C" void fn_800D1054(void *arg0, void *arg1, s32 arg2);
 extern "C" void SpeakerCallback__10homebuttonFP7OSAlarmP9OSContext(void);
 extern "C" void fn_800CA264(void *arg0, void *arg1) {
 #define V3P(o) (*(void **)((char *)*(void **)((u8 *)(o) + 0x1E4) + 0x10))
-#define V3(o, t, ...) ((t)((*(void ***)V3P(o))[15]))(V3P(o), __VA_ARGS__)
+#define V3(o, id) (((PaneFindDispatch *)V3P(o))->find((id), 1))
 #define VBP(o) (*(void **)((char *)*(void **)((u8 *)(o) + 0x1E0) + 0x10))
-#define VB(o, t, ...) ((t)((*(void ***)VBP(o))[15]))(VBP(o), __VA_ARGS__)
+#define VB(o, id) (((PaneFindDispatch *)VBP(o))->find((id), 1))
 #define SYS ((char *)*(void **)(self + 4))
-#define V2C(o, ...) ((void (*)(void *, s32, s32, s32, s32, s32, f32, f32))((void **)(*(void **)(*(void **)((u8 *)(o) + 0x1F8))))[0x2C/4])(*(void **)((u8 *)(o) + 0x1F8), __VA_ARGS__)
+    struct InEntry {
+        void *kpad;
+        u32 u4;
+        u32 u8;
+        u32 uC;
+    };
+    struct RectLocal {
+        f32 f[4];
+    };
+    struct Vec2Local {
+        f32 x, y;
+    };
+    struct Vec3Local {
+        f32 x, y, z;
+        Vec3Local() {}
+        Vec3Local(f32 a, f32 b, f32 c) : x(a), y(b), z(c) {}
+    };
+    struct Mgr2C {
+        virtual void d0();
+        virtual void d1();
+        virtual void d2();
+        virtual void d3();
+        virtual void d4();
+        virtual void d5();
+        virtual void d6();
+        virtual void d7();
+        virtual void d8();
+        virtual void update(s32, f32, f32, u32, u32, u32, void *);
+    };
     u8 *self = (u8 *)arg0;
-    u8 *in = (u8 *)arg1;
-    u8 *s = self;
-    u8 *ic = in;
-    u8 *info;
-    OSAlarm *alarmA, *alarmB;
-    s32 *ids;
+    InEntry *in = (InEntry *)arg1;
     s32 i, j, idx, probe, res;
     void *ctrl, *pane;
-    f32 z, f29, f30;
-    f32 a, b, ang, px, py;
-    s32 progBuf[4];
-    f32 rect[4];
+    s32 devType;
     s32 mode = *(s32 *)(self + 0x404);
     if (mode == 1) {
         *(s32 *)(self + 0x3FC) = *(s32 *)(self + 0x3FC) + 1;
@@ -5276,52 +5298,46 @@ extern "C" void fn_800CA264(void *arg0, void *arg1) {
     } else if (*(s32 *)(self + 0x3FC) > *(s32 *)(self + 0x400)) {
         *(s32 *)(self + 0x3FC) = *(s32 *)(self + 0x400);
     }
-    f30 = lbl_80560E08;
-    z = lbl_80560DC8;
-    f29 = lbl_80560E04;
-    info = self + 0x158;
-    alarmA = (OSAlarm *)(self + 0x410);
-    alarmB = (OSAlarm *)(self + 0x4D0);
-    ids = homeButtonPaneNames;
-    i = 0;
-    while (i < 4) {
-        ctrl = *(void **)ic;
+    for (i = 0; i < 4; i++) {
+        ctrl = in[i].kpad;
         if (ctrl != 0) {
             if ((s8)((u8 *)ctrl)[0x85] != -1) {
-                if (*(s32 *)(s + 0x54) > 5) {
+                if (*(s32 *)(self + i * 4 + 0x54) > 5) {
                     if ((s8)((u8 *)ctrl)[0x85] == 0) {
-                        if (*(u32 *)(ic + 0xC) != 2U && *(u32 *)((u8 *)ctrl + 0x5C) != 2U) {
+                        if (in[i].uC != 2U && *(u32 *)((u8 *)ctrl + 0x5C) != 2U) {
                             if ((s8)((u8 *)ctrl)[0x84] > 0) j = 1; else j = 0;
                         } else {
                             j = 1;
                         }
-                        copyEntryTransform(*(void **)(s + 0x254), in + i * 0x10, j);
+                        copyEntryTransform(*(void **)(self + i * 4 + 0x254), (u8 *)arg1 + i * 0x10, j);
                         if (*(s32 *)(SYS + 0x20) == 0) {
-                            pane = V3(s, void *(*)(void *, s32, s32), transPaneName, 1);
+                            pane = V3(self + i * 4, transPaneName);
                             ((u8 *)pane)[0xCF] = (((u8 *)pane)[0xCF] & 0xFE) | 1;
                         }
                     }
                 } else {
-                    *(s32 *)(s + 0x54) = *(s32 *)(s + 0x54) + 1;
+                    *(s32 *)(self + i * 4 + 0x54) = *(s32 *)(self + i * 4 + 0x54) + 1;
                 }
-                if (*(u32 *)(ic + 0xC) != 2U) {
-                    if (*(u32 *)((u8 *)(*(void **)ic) + 0x5C) != 2U && (s8)((u8 *)(*(void **)ic))[0x84] <= 0) {
-                        probe = WPADProbe(i, progBuf);
-                        if ((s8)((u8 *)(*(void **)ic))[0x85] != -2 && probe != -2) {
-                            ((void (*)(void *))clearRemoteSpeakerFloatFields)(*(void **)(s + 0x254));
+                if (in[i].uC != 2U) {
+                    if (*(u32 *)((u8 *)in[i].kpad + 0x5C) != 2U) {
+                        if ((s8)((u8 *)in[i].kpad)[0x84] <= 0) {
+                            probe = WPADProbe(i, &devType);
+                            if ((s8)((u8 *)in[i].kpad)[0x85] != -2 && probe != -2) {
+                                ((void (*)(void *))clearRemoteSpeakerFloatFields)(*(void **)(self + i * 4 + 0x254));
+                            }
                         }
                     }
                 }
             } else {
-                ((void (*)(void *))clearRemoteSpeakerFloatFields)(*(void **)(s + 0x254));
+                ((void (*)(void *))clearRemoteSpeakerFloatFields)(*(void **)(self + i * 4 + 0x254));
                 if (*(s32 *)(SYS + 0x20) == 0) {
-                    pane = V3(s, void *(*)(void *, s32, s32), transPaneName, 1);
+                    pane = V3(self + i * 4, transPaneName);
                     ((u8 *)pane)[0xCF] = ((u8 *)pane)[0xCF] & 0xFE;
                 }
             }
             if (self[0x7C + i] == 0) {
                 self[0x7C + i] = 1;
-                ((s32 (*)(void *, void *))getInfoAsync__Q210homebutton10ControllerFP8WPADInfo)(*(void **)(s + 0x254), info);
+                ((s32 (*)(void *, void *))getInfoAsync__Q210homebutton10ControllerFP8WPADInfo)(*(void **)(self + i * 4 + 0x254), self + 0x158 + i * 0x18);
                 idx = findEventSlot(i + 0x1F, 0x11);
                 pane = ((void **)self)[idx + 166];
                 ((void (*)(void *))refreshPaneCurrentValue)(pane);
@@ -5334,56 +5350,48 @@ extern "C" void fn_800CA264(void *arg0, void *arg1) {
                 if (*(s32 *)(SYS + 0x14) != 0)
                     res = ((s32 (*)(s32, s32))*(s32 *)(SYS + 0x14))(5, i + 0x11);
                 if (res == 0 && *(s32 *)(self + 0x5C0) != 0 && *(s32 *)(self + 0x5D4) != 0) {
-                    DetachSound__Q34nw4r3snd11SoundHandleFv();
+                    ((void (*)(void *))DetachSound__Q34nw4r3snd11SoundHandleFv)((void *)*(s32 *)(self + 0x5D4));
                     detail_StartSound__Q34nw4r3snd14SoundStartableFPQ34nw4r3snd11SoundHandleUlPQ54nw4r3snd6detail10BasicSound14AmbientArgInfoPQ44nw4r3snd6detail19ExternalSoundPlayerPCQ44nw4r3snd14SoundStartable9StartInfo((void *)(*(s32 *)(self + 0x5C0) + 0xC), (void *)*(s32 *)(self + 0x5D4), (unsigned long)(i + 0x11), 0, 0, 0);
                 }
-                ((void (*)(void *))connectRemoteSpkChannel)(*(void **)(s + 0x254));
-                ((void (*)(void *))HomeButton_startRumble)(*(void **)(s + 0x254));
-                OSSetAlarmUserData(alarmA, *(void **)(s + 0x254));
-                OSCancelAlarm(alarmA);
-                ((void (*)(OSAlarm *, u32, u32, u32, OSAlarmHandler))OSSetAlarm)(alarmA, 0x10624DD3, 0, ((*(volatile u32 *)0x800000F8 >> 2) / 1000U) * 0x12C, (OSAlarmHandler)homeButtonStopRumbleAlarmCallback);
-                OSSetAlarmUserData(alarmB, (void *)(i << 16 | (i + 2)));
-                OSCancelAlarm(alarmB);
-                ((void (*)(OSAlarm *, u32, u32, u32, OSAlarmHandler))OSSetAlarm)(alarmB, 0x10624DD3, 0, ((*(volatile u32 *)0x800000F8 >> 2) / 1000U) * 0x190, (OSAlarmHandler)SpeakerCallback__10homebuttonFP7OSAlarmP9OSContext);
+                ((void (*)(void *))connectRemoteSpkChannel)(*(void **)(self + i * 4 + 0x254));
+                ((void (*)(void *))HomeButton_startRumble)(*(void **)(self + i * 4 + 0x254));
+                OSSetAlarmUserData((OSAlarm *)(self + 0x410 + i * 0x30), *(void **)(self + i * 4 + 0x254));
+                OSCancelAlarm((OSAlarm *)(self + 0x410 + i * 0x30));
+                OSSetAlarm((OSAlarm *)(self + 0x410 + i * 0x30), (u64)(((*(volatile u32 *)0x800000F8 >> 2) / 1000U) * 0x12C), (OSAlarmHandler)homeButtonStopRumbleAlarmCallback);
+                OSSetAlarmUserData((OSAlarm *)(self + 0x4D0 + i * 0x30), (void *)(i << 16 | (i + 2)));
+                OSCancelAlarm((OSAlarm *)(self + 0x4D0 + i * 0x30));
+                OSSetAlarm((OSAlarm *)(self + 0x4D0 + i * 0x30), (u64)(((*(volatile u32 *)0x800000F8 >> 2) / 1000U) * 0x190), (OSAlarmHandler)SpeakerCallback__10homebuttonFP7OSAlarmP9OSContext);
             }
-            if ((s8)((u8 *)(*(void **)ic))[0x85] == 0) {
-                volatile f32 q[3];
-                if (*(u32 *)(ic + 0xC) == 2U && *(u32 *)((u8 *)(*(void **)ic) + 0x5C) == 2U) {
-                    q[0] = z; q[1] = z; q[2] = f29;
+            ctrl = in[i].kpad;
+            if ((s8)((u8 *)ctrl)[0x85] == 0) {
+                Vec3Local rot;
+                if (in[i].uC == 2U && *(u32 *)((u8 *)ctrl + 0x5C) == 2U) {
+                    rot = Vec3Local(0.0f, 0.0f, 15.0f);
                 } else {
-                    s32 xi = *(s32 *)((u8 *)(*(void **)ic) + 0x34);
-                    s32 yi = *(s32 *)((u8 *)(*(void **)ic) + 0x38);
-                    ang = f30 * ((f32 (*)(f32, f32))Atan2FIdx__Q24nw4r4mathFff)(-*(f32 *)&yi, *(f32 *)&xi);
-                    q[0] = z; q[1] = z; q[2] = ang;
+                    Vec2Local v = *(Vec2Local *)((u8 *)ctrl + 0x34);
+                    rot = Vec3Local(0.0f, 0.0f, 1.40625f * ((f32 (*)(f32, f32))Atan2FIdx__Q24nw4r4mathFff)(-v.y, v.x));
                 }
                 if (*(s32 *)(SYS + 0x20) == 0) {
-                    pane = V3(s, void *(*)(void *, s32, s32), lbl_80559724, 1);
-                    *(f32 *)((u8 *)pane + 0x38) = q[0];
-                    *(f32 *)((u8 *)pane + 0x3C) = q[1];
-                    *(f32 *)((u8 *)pane + 0x40) = q[2];
-                    pane = V3(s, void *(*)(void *, s32, s32), lbl_80559730, 1);
-                    *(f32 *)((u8 *)pane + 0x38) = q[0];
-                    *(f32 *)((u8 *)pane + 0x3C) = q[1];
-                    *(f32 *)((u8 *)pane + 0x40) = q[2];
+                    pane = V3(self + i * 4, lbl_80559724);
+                    *(Vec3Local *)((u8 *)pane + 0x38) = rot;
+                    pane = V3(self + i * 4, lbl_80559730);
+                    *(Vec3Local *)((u8 *)pane + 0x38) = rot;
                 }
                 if (*(s32 *)(self + 0x78) > 0x64) {
-                    ((s32 (*)(void *, void *))getInfoAsync__Q210homebutton10ControllerFP8WPADInfo)(*(void **)(s + 0x254), info);
+                    ((s32 (*)(void *, void *))getInfoAsync__Q210homebutton10ControllerFP8WPADInfo)(*(void **)(self + i * 4 + 0x254), self + 0x158 + i * 0x18);
                 }
                 homeButtonProcessRemoteInput(self, i);
                 if (*(s32 *)(SYS + 0x20) == 0) {
-                    void *lay = ((void *(*)(void *))homeButtonControllerPassthrough)(*(void **)(s + 0x254));
-                    GetLayoutRect__Q36nw4hbm3lyt6LayoutCFv(rect, *(void **)(self + 0x1E0));
-                    volatile f32 lv[2];
-                    f32 la = *(f32 *)((u8 *)lay + 0xC);
-                    lv[0] = *(f32 *)((u8 *)lay + 8) * rect[2];
-                    lv[1] = la * rect[3];
-                    pane = V3(s, void *(*)(void *, s32, s32, f32, f32), transPaneName, 1, la, lv[0]);
-                    *(f32 *)((u8 *)pane + 0x2C) = lv[0];
-                    *(f32 *)((u8 *)pane + 0x30) = lv[1];
-                    *(f32 *)((u8 *)pane + 0x34) = z;
+                    void *lay = ((void *(*)(void *))homeButtonControllerPassthrough)(*(void **)(self + i * 4 + 0x254));
+                    const RectLocal &rect = ((RectLocal (*)(void *))GetLayoutRect__Q36nw4hbm3lyt6LayoutCFv)(*(void **)(self + 0x1E0));
+                    Vec2Local pos;
+                    pos.x = *(f32 *)((u8 *)lay + 8) * rect.f[2];
+                    pos.y = *(f32 *)((u8 *)lay + 0xC) * rect.f[3];
+                    pane = V3(self + i * 4, transPaneName);
+                    *(Vec3Local *)((u8 *)pane + 0x2C) = Vec3Local(pos.x, pos.y, 0.0f);
                 }
             }
-            if (((u8 (*)(s32 *))getControllerActiveFlag)((s32 *)(s + 0x254)) != 0) calc_battery__Q210homebutton10HomeButtonFi(self, i);
+            if (((s32 (*)(void *))getControllerActiveFlag)(*(void **)(self + i * 4 + 0x254)) != 0) calc_battery__Q210homebutton10HomeButtonFi(self, i);
         } else {
             if (self[0x7C + i] != 0) {
                 idx = findEventSlot(i + 0x1F, 0x11);
@@ -5395,26 +5403,25 @@ extern "C" void fn_800CA264(void *arg0, void *arg1) {
                 ((void (*)(void *))refreshPaneCurrentValue)(pane);
                 *(s32 *)((u8 *)pane + 0x14) = 1;
                 for (j = 0; j < 4; j++) {
-                    u8 *vp = (u8 *)VB(self, void *(*)(void *, s32, s32), ids[j], 1);
+                    u8 *vp = (u8 *)VB(self, ((s32 (*)[4])homeButtonPaneNames)[i][j]);
                     vp[0xCF] = vp[0xCF] & 0xFE;
                 }
                 if (*(s32 *)(SYS + 0x20) == 0) {
-                    pane = V3(s, void *(*)(void *, s32, s32), transPaneName, 1);
+                    pane = V3(self + i * 4, transPaneName);
                     ((u8 *)pane)[0xCF] = ((u8 *)pane)[0xCF] & 0xFE;
                 }
-                *(s32 *)(s + 0x54) = 0;
+                *(s32 *)(self + i * 4 + 0x54) = 0;
                 self[0x7C + i] = 0;
-                ((void (*)(void *))clearRemoteSpeakerFloatFields)(*(void **)(s + 0x254));
-                ((void (*)(void *))clearControllerFlags)(*(void **)(s + 0x254));
-                ((void (*)(void *))homeButtonControllerNoopReset)(*(void **)(s + 0x254));
+                ((void (*)(void *))clearRemoteSpeakerFloatFields)(*(void **)(self + i * 4 + 0x254));
+                ((void (*)(void *))clearControllerFlags)(*(void **)(self + i * 4 + 0x254));
+                ((void (*)(void *))homeButtonControllerNoopReset)(*(void **)(self + i * 4 + 0x254));
             }
             if (i < 0) {
-                for (j = 0; j < 8; j++) V2C(self, j, 0, 0, 0, 0, lbl_80560DD8, lbl_80560DD8);
+                for (j = 0; j < 8; j++) (*(Mgr2C **)(self + 0x1F8))->update(j, lbl_80560DD8, lbl_80560DD8, 0, 0, 0, 0);
             } else {
-                V2C(self, i, 0, 0, 0, 0, lbl_80560DD8, lbl_80560DD8);
+                (*(Mgr2C **)(self + 0x1F8))->update(i, lbl_80560DD8, lbl_80560DD8, 0, 0, 0, 0);
             }
         }
-        i++, s += 4, ic += 0x10, info += 0x18, alarmA = (OSAlarm *)((u8 *)alarmA + 0x30), alarmB = (OSAlarm *)((u8 *)alarmB + 0x30), ids += 4;
     }
     if (*(s32 *)(self + 0x78) > 0x64) {
         *(s32 *)(self + 0x78) = 0;
