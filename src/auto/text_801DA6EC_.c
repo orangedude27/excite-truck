@@ -366,8 +366,8 @@ void noopPathmanStub2(void) {
     /* No-op placeholder (returns immediately). */
 }
 
-/* Copies each entry's pending flag to its active flag and resets its timer. */
-/* For every path entry, copy its pending flag (+0x19) to the active flag (+0x18) and seek its cursor back to time 0. */ void pathmanSyncPendingFlags(void *container) {
+/* For every path entry, copy its pending flag (+0x19) to the active flag (+0x18) and seek its cursor back to time 0. */
+void pathmanSyncPendingFlags(void *container) {
     unsigned char *entry = (unsigned char *)container + 8;
     int index;
     for (index = 0; index < *(int *)((char *)container + 0x5808); index++) {
