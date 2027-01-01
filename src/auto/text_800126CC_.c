@@ -573,7 +573,14 @@ extern int isResourceRegistered();
 extern int fieldMatchesCurrentMode();
 extern void fillEveRecord();
 #pragma cplusplus on
-extern "C" void initEveValueFields(int a0, int arg1) {
+/**
+ * Walks the children of the "Eves" value file (rootHandle): an "Include" child
+ * registers its Name resource; an "Eve" child that matches the current mode fills
+ * the next eveRecordTable slot; a "MyoEve" child fills myoEveRecordTable; any other
+ * name becomes selectedObject. panicContext (the source object id) is forwarded to
+ * fillEveRecord for its panic messages.
+ */
+extern "C" void initEveValueFields(int rootHandle, int panicContext) {
     struct Dummy {
         virtual char *name();
         virtual void *child(int);
@@ -584,8 +591,8 @@ extern "C" void initEveValueFields(int a0, int arg1) {
     int i;
     Dummy *obj;
     char *base = evesValStrings;
-    if (a0 != 0) {
-        for (i = 0; (obj = (Dummy *)((Dummy *)a0)->child(i)) != 0; i++) {
+    if (rootHandle != 0) {
+        for (i = 0; (obj = (Dummy *)((Dummy *)rootHandle)->child(i)) != 0; i++) {
             if (stricmp(obj->name(), strEveFieldInclude) == 0) {
                 if (isResourceRegistered(obj->get(strEveFieldName)) == 0)
                     Abend_Panic(evesValStrings + 0x488, obj->get(strEveFieldName));
@@ -595,14 +602,14 @@ extern "C" void initEveValueFields(int a0, int arg1) {
                 if ((int)eveCount >= 0x23)
                     Abend_Panic(evesValStrings + 0x4B4, (int)eveCount - 1);
                 if (fieldMatchesCurrentMode(obj) != 0) {
-                    fillEveRecord(eveRecordTable + (int)eveCount * 0x84, (int)eveCount, obj, arg1);
+                    fillEveRecord(eveRecordTable + (int)eveCount * 0x84, (int)eveCount, obj, panicContext);
                     eveCount = (void *)((int)eveCount + 1);
                 }
             } else if (stricmp(obj->name(), strEveFieldMyoEve) == 0) {
                 if (myoEveCount >= 0x23)
                     Abend_Panic(evesValStrings + 0x4E4, myoEveCount - 1);
                 if (fieldMatchesCurrentMode(obj) != 0) {
-                    fillEveRecord(myoEveRecordTable + myoEveCount * 0x88, -1 - myoEveCount, obj, arg1);
+                    fillEveRecord(myoEveRecordTable + myoEveCount * 0x88, -1 - myoEveCount, obj, panicContext);
                     *(int *)(myoEveRecordTable + myoEveCount * 0x88 + 0x84) = 0;
                     myoEveCount += 1;
                 }
