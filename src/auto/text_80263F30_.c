@@ -176,8 +176,11 @@ enum {
  * (best score 12).  UNTESTED variant to try with a working compiler: assign data, name, type, a, b
  * (data=0 first so r0 holds the zero; &creditsEmptyName second so r5 holds the pointer; type last).
     * Do not blind-edit: unmatched-function edits are not re-judged (proposal #4294968152).
-   * Lease note: get_claims/claim_function REFRESH the stuck lease (expires_at moved +767s
-   * between two polls), so poll nothing; only a working release_function or expiry clears it. */
+        * Lease note: claim_readable/get_claims/claim_function REFRESH the stuck lease (expires_at
+     * moved +767s, then +1477s between polls), so poll NOTHING; only a working release_function
+     * or un-probed expiry clears it. release_function and propose_change are now also broken by
+     * the target_function-stripping bug ("bad arguments: missing target_function"); get_candidate
+     * too. file_status/read_file/edit_file/search_code/docs/list_functions still work. */
 extern "C" void initCreditsPageItem(void *itemRaw) {
     /* Blank credits-page item: empty-name pointer, type 0x7B, no data, no flags. */
     struct CreditsPageItem {
