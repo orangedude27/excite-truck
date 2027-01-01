@@ -452,8 +452,8 @@ extern void *memcpy(void *, const void *, unsigned long);
 /* Add the source achievement block `srcBlock` into the destination block
  * `dstBlock`: sum the first 8 words, then for each of the 0x32 40-byte entries
  * at +0x50 merge name-matching entries (adding the words at +0x20/+0x24) or copy
- * the entry into the first free slot. `arg2` is unused. */
-void mergeAchievementStats(const void *dstBlock, const void *srcBlock, int arg2)
+ * the entry into the first free slot. The third parameter is unused. */
+void mergeAchievementStats(const void *dstBlock, const void *srcBlock, int unused)
 {
   int *a = (int *) dstBlock;
   int *b = (int *) srcBlock;
