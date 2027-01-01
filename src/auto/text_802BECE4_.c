@@ -1011,16 +1011,17 @@ extern "C" void *destroyWaterQuad(void *self, int shouldFree) {
     unsigned int outer = (color << 8) & 0xFF0000FF;
     return middle | outer;
 }
+#pragma pop
 
 extern float lbl_80564DF4, lbl_80564E00, lbl_80564E04, lbl_80564E08;
 extern double lbl_80564DF8;
 extern int cpulightAllocVertexBuffer(int, float);
 extern void DrawList_getViewParams(float *, float *, float *, float *, float);
 extern double mslSqrt(double, double);
-extern unsigned int getViewportX(void);
-extern unsigned int getViewportY(void);
-extern unsigned int getViewportHeight(void);
-extern unsigned int getViewportWidth(void);
+extern int getViewportX(void);
+extern int getViewportY(void);
+extern int getViewportHeight(void);
+extern int getViewportWidth(void);
 extern void normalizeVector(float *);
 extern int lerpPackedColor(int, int, float);
 extern void projectWorldToScreen(void *, float *, float, float, float, float);
@@ -1037,6 +1038,7 @@ extern int CpuLight_BeginIndirectPass(int, int, int, int, float, float);
 extern void CpuLight_DrawIndexedTriangles(void *, int, void *, int), CpuLight_EndIndirectPass(void);
 extern void fn_802C03F0(void *arg0);
 extern void fn_802D3D94(int, void *);
+#pragma push
 extern void fn_802C03F0(void *arg0)
 {
   float s[0x83];
