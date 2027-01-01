@@ -74,47 +74,49 @@ void initTruckLights(void)
       int effectKey;
       char *truck = truckLightQueue;
       const char *accFmt;
+      /* Queue the lamps of every truck: white headlights, red taillights and eight white
+         accent lights, each offset from the truck's origin. */
       for (trackIndex = 0; trackIndex < getTrackCount(); trackIndex++)
       {
         char name[64];
-        Vec3 c_head;
-        Vec3 c_tail;
-        Vec3 c_acc;
-        Vec3 p_head;
-        Vec3 p_tail;
-        Vec3 p_acc;
-        int j;
+        Vec3 headColor;
+        Vec3 tailColor;
+        Vec3 accentColor;
+        Vec3 headPos;
+        Vec3 tailPos;
+        Vec3 accentPos;
+        int accentIndex;
 
-        c_head.x = 1.0f;
-        c_head.y = 1.0f;
-        c_head.z = 1.0f;
-        c_tail.x = 1.0f;
-        c_tail.y = 0.0f;
-        c_tail.z = 0.0f;
-        c_acc.x = 1.0f;
-        c_acc.y = 1.0f;
-        c_acc.z = 1.0f;
-        p_head.x = 0.0f;
-        p_head.y = 0.0f;
-        p_head.z = 1.0f;
-        p_tail.x = 0.0f;
-        p_tail.y = 0.0f;
-        p_tail.z = -1.0f;
-        p_acc.x = 0.0f;
-        p_acc.y = 0.0f;
-        p_acc.z = 1.0f;
+        headColor.x = 1.0f;
+        headColor.y = 1.0f;
+        headColor.z = 1.0f;
+        tailColor.x = 1.0f;
+        tailColor.y = 0.0f;
+        tailColor.z = 0.0f;
+        accentColor.x = 1.0f;
+        accentColor.y = 1.0f;
+        accentColor.z = 1.0f;
+        headPos.x = 0.0f;
+        headPos.y = 0.0f;
+        headPos.z = 1.0f;
+        tailPos.x = 0.0f;
+        tailPos.y = 0.0f;
+        tailPos.z = -1.0f;
+        accentPos.x = 0.0f;
+        accentPos.y = 0.0f;
+        accentPos.z = 1.0f;
 
         effectEntry = getNoteTrack(trackIndex);
         effectKey = effectEntry;
-        do { addTruckLightByName(truck, effectKey, "left headlight", c_head, 0, p_head, 0.35f); } while (0);
-        addTruckLightByName(truck, effectKey, "right headlight", c_head, 0, p_head, 0.35f);
-        addTruckLightByName(truck, effectKey, "left taillight", c_tail, 0, p_tail, 0.15f);
-        addTruckLightByName(truck, effectKey, "right taillight", c_tail, 0, p_tail, 0.15f);
+        do { addTruckLightByName(truck, effectKey, "left headlight", headColor, 0, headPos, 0.35f); } while (0);
+        addTruckLightByName(truck, effectKey, "right headlight", headColor, 0, headPos, 0.35f);
+        addTruckLightByName(truck, effectKey, "left taillight", tailColor, 0, tailPos, 0.15f);
+        addTruckLightByName(truck, effectKey, "right taillight", tailColor, 0, tailPos, 0.15f);
         accFmt = "acc light %d";
-        for (j = 0; j < 8; j++)
+        for (accentIndex = 0; accentIndex < 8; accentIndex++)
         {
-          boundedSprintf(name, 0x40, accFmt, j + 1);
-          addTruckLightByName(truck, effectKey, name, c_acc, 0, p_acc, 0.15f);
+          boundedSprintf(name, 0x40, accFmt, accentIndex + 1);
+          addTruckLightByName(truck, effectKey, name, accentColor, 0, accentPos, 0.15f);
         }
 
         truck += 0x184;
