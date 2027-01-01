@@ -64,7 +64,7 @@ extern void buildModelEntryPool(void*);
 extern void initModelEntryElement(u8*);
 s32 buildCoursePathGraph(void);
 extern char lbl_80330510[];
-extern char lbl_803304F8[];
+extern char strMechaSimpleArray[];
 extern char lbl_80330654[];
 extern char lbl_8033062C[];
 extern char lbl_80330604[];
@@ -781,7 +781,7 @@ s32 buildCoursePathGraph(void) {
     }
     bMgr->cap = 0x24;
     bMgr->ptr10 = (ModelEntry *)constructNewArray(
-        (void *)operatorNewArray(bMgr->cap * 0x2c + 0x10, &lbl_803304F8),
+        (void *)operatorNewArray(bMgr->cap * 0x2c + 0x10, &strMechaSimpleArray),
         initModelBEntryElement, (void *)releaseModelEntryElement, 0x2c, bMgr->cap);
     gs->bMgr.data = bMgr->ptr10;
     bMgr->limit = bMgr->cap;
