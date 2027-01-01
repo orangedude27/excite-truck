@@ -4,8 +4,7 @@
 extern char sStaticDtorRecord55F798[4]; /* static-dtor registration record (4 bytes, defined in another unit) */
 extern float s_piQuarter;
 extern float sPiQuarterConst; /* .sdata2 float pi/4 = 0.785398 */
-extern void fn_8000D838(void *record);
-#define registerStaticDtorRecord fn_8000D838 /* tag the record 0x31 and push it on gStaticDtorListHead */
+extern void registerStaticDtorRecord(void *record); /* tag the record 0x31 and push it on gStaticDtorListHead */
 #pragma optimization_level 2
 #pragma scheduling gekko
 /* Startup constructor of this auto unit (entry _ctor_fn_80297D30_0 in .ctors):
