@@ -1014,17 +1014,15 @@ static void calcFbbs(u32 bufAddr, u16 panPosX, u16 panPosY, u8 wordPerLine, VIXF
 /* The SDK's setNextFrameBuffer: works out where the top and bottom blanking
    intervals of the frame buffer (and, in 3D, of the right-eye buffer) start, and
    writes the four base addresses into the shadow registers 14-21. */
-void fn_80059AD8(SomeVIStruct *HorVer, u32 *tfbb, u32 *bfbb, u32 *rtfbb, u32 *rbfbb)
+void writeNextFrameBufferRegs(SomeVIStruct *HorVer, u32 *tfbb, u32 *bfbb, u32 *rtfbb, u32 *rbfbb)
 {
   u32 shifted;
-  u32 temp;
   calcFbbs(HorVer->bufAddr, HorVer->PanPosX, HorVer->AdjustedPanPosY, HorVer->wordPerLine, HorVer->FBMode, HorVer->AdjustedDispPosY, tfbb, bfbb);
   if (HorVer->threeD)
   {
     calcFbbs(HorVer->rbufAddr, HorVer->PanPosX, HorVer->AdjustedPanPosY, HorVer->wordPerLine, HorVer->FBMode, HorVer->AdjustedDispPosY, rtfbb, rbfbb);
   }
-  temp = *tfbb;
-  if ((((temp < 0x01000000U) && ((*bfbb) < 0x01000000U)) && ((*rtfbb) < 0x01000000U)) && (((*rbfbb) + 1) <= ((((0x01000000U & 0xFFFF) & 0xFFFF) & 0xFFFF) & 0xFFFF)))
+  if (((((*tfbb) < 0x01000000U) && ((*bfbb) < 0x01000000U)) && ((*rtfbb) < 0x01000000U)) && (((*rbfbb) + 1) <= ((((0x01000000U & 0xFFFF) & 0xFFFF) & 0xFFFF) & 0xFFFF)))
   {
     shifted = 0;
   }
@@ -1106,7 +1104,7 @@ void fn_80059D90(u16 dispPosY, u16 dispSizeY, u8 equ, u16 acv, u16 prbOdd, u16 p
         actualAcv = 0;
     }
 
-    regs[0] = equ | (actualAcv << 4);
+    regs[0] = (u16)((u32)equ | ((u32)actualAcv << 4));
     regs[7] = actualPrbOdd;
     MARK_CHANGED(0);
     MARK_CHANGED(7);
@@ -1385,7 +1383,7 @@ void VIConfigure(const GXRenderModeObj *rm)
   setPicConfig(HorVer.FBSizeX, HorVer.FBMode, HorVer.PanPosX, HorVer.PanSizeX, &HorVer.wordPerLine, &HorVer.std, &HorVer.wpl, &HorVer.xof);
   if (FBSet != 0)
   {
-    fn_80059AD8(&HorVer, &HorVer.tfbb, &HorVer.bfbb, &HorVer.rtfbb, &HorVer.rbfbb);
+    writeNextFrameBufferRegs(&HorVer, &HorVer.tfbb, &HorVer.bfbb, &HorVer.rtfbb, &HorVer.rbfbb);
   }
   fn_80059D90(HorVer.AdjustedDispPosY, HorVer.AdjustedDispSizeY, tm->equ, tm->acv, tm->prbOdd, tm->prbEven, tm->psbOdd, tm->psbEven, HorVer.black);
   OSRestoreInterrupts(enabled);
@@ -1421,7 +1419,7 @@ void VIConfigurePan(u16 xOrg, u16 yOrg, u16 width, u16 height)
     AdjustPosition(tm->acv);
     setScalingRegs(HorVer.PanSizeX, HorVer.DispSizeX, HorVer.threeD);
     setPicConfig(HorVer.FBSizeX, HorVer.FBMode, HorVer.PanPosX, HorVer.PanSizeX, &HorVer.wordPerLine, &HorVer.std, &HorVer.wpl, &HorVer.xof);
-    if (FBSet != 0) fn_80059AD8(&HorVer, &HorVer.tfbb, &HorVer.bfbb, &HorVer.rtfbb, &HorVer.rbfbb); /* the SDK's setNextFrameBuffer */
+    if (FBSet != 0) writeNextFrameBufferRegs(&HorVer, &HorVer.tfbb, &HorVer.bfbb, &HorVer.rtfbb, &HorVer.rbfbb); /* the SDK's setNextFrameBuffer */
     fn_80059D90(HorVer.AdjustedDispPosY, HorVer.DispSizeY, tm->equ, tm->acv, tm->prbOdd, tm->prbEven, tm->psbOdd, tm->psbEven, HorVer.black); /* the SDK's setVerticalBlank */
     OSRestoreInterrupts(enabled);
 }
@@ -1456,7 +1454,7 @@ void VISetNextFrameBuffer(void *fb)
     enabled = OSDisableInterrupts();
     HorVer.bufAddr = (u32)fb;
     FBSet = 1;
-    fn_80059AD8(&HorVer, &HorVer.tfbb, &HorVer.bfbb, &HorVer.rtfbb, &HorVer.rbfbb);
+    writeNextFrameBufferRegs(&HorVer, &HorVer.tfbb, &HorVer.bfbb, &HorVer.rtfbb, &HorVer.rbfbb);
     OSRestoreInterrupts(enabled);
 }
 
