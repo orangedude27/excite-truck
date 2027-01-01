@@ -851,8 +851,8 @@ extern double sTwoPiDouble, lbl_80564C28;
 #pragma processor 750
 int drawMaterialGroup(int arg0)
 {
-  char *obj;
   char *base;
+  char *obj;
   char *transform;
   register float *entry;
   char *head;
@@ -890,6 +890,7 @@ int drawMaterialGroup(int arg0)
   unsigned short selector;
   unsigned char temp2;
   float temp3;
+  char *temp5;
   base = (char *) arg0;
   conversion = lbl_80564C28;
   scaleY = sFiveFloat;
@@ -903,7 +904,8 @@ int drawMaterialGroup(int arg0)
   eight = 8;
   goto outer_check;
 outer_body:
-  obj = *((char **) ((*((char **) (base + 0x408))) + arrayOffset));
+  temp5 = base + 0x408;
+  obj = *((char **) ((*((char **) temp5)) + arrayOffset));
   head = *((char **) (obj + 0x10));
   if (head != 0)
   {
@@ -1111,12 +1113,6 @@ check:
     }
 }
 #pragma push
-#pragma processor 750
-#pragma use_lmw_stmw off
-#pragma ctrloop on
-#pragma opt_loop_invariants off
-#pragma opt_common_subs off
-#pragma scheduling invalid_target
 int buildLayerSpawnList(int arg)
 {
   unsigned char *p = (unsigned char *) arg;
