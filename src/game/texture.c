@@ -376,7 +376,11 @@ extern unsigned int strlen(const char *);
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
 #pragma dont_inline on
-int findOrAllocTextureSlot(int arg0, int arg1, int arg2, int arg3) {
+/* Look up an in-use slot with the same name and type (bumping its ref count), or
+ * allocate the first free one: validate the name, load its "TEX " resource when no
+ * handle was passed, copy the name in, and create the named texture. Returns the
+ * slot index, or -1 for an empty or '.'/'#'-prefixed placeholder name. */
+int findOrAllocTextureSlot(int name, int type, int resource, int category) {
     struct Entry {
         int refCount;
         char name[0x20];
@@ -385,11 +389,11 @@ int findOrAllocTextureSlot(int arg0, int arg1, int arg2, int arg3) {
         int resource;
         unsigned char flag;
         unsigned char pad[3];
-        int arg3;
+        int category;
         int unk38;
         int size;
-        int unk40;
-        int unk44;
+        int texRecord;
+        int poolBlock;
         int unk48;
     };
     unsigned strings;
@@ -405,7 +409,7 @@ int findOrAllocTextureSlot(int arg0, int arg1, int arg2, int arg3) {
     int c;
     struct Entry *entry;
 
-    path_value = arg0;
+    path_value = name;
     strings = (int)textureStrings;
     if (strlen((char *)path_value) >= 0x10 &&
         ((int (*)(const char *))texIsExtractionName)((char *)path_value) == 0 &&
@@ -414,11 +418,11 @@ int findOrAllocTextureSlot(int arg0, int arg1, int arg2, int arg3) {
     }
     if (strlen((char *)path_value) >= 0x20)
         Abend_Panic((const char *)(strings + 0x2E0), (char *)path_value, strlen((char *)path_value), 0x20);
-    if ((signed char)*(char *)path_value == 0 && arg3 == 1)
+    if ((signed char)*(char *)path_value == 0 && category == 1)
         path_value = (int)(strings + 0x30C);
 
     first = *(unsigned char *)path_value;
-    flag = arg2 != 0;
+    flag = resource != 0;
     if ((signed char)first == 0 || (signed char)first == '.' || (signed char)first == '#')
         return -1;
 
@@ -427,12 +431,12 @@ int findOrAllocTextureSlot(int arg0, int arg1, int arg2, int arg3) {
         struct Entry *slot = &((struct Entry *)gTextureSlotTable)[count];
         if (slot->refCount > 0) {
             if (stricmp(slot->name, (char *)texGetExtractionName((int)(char *)path_value)) == 0 &&
-                slot->type == arg1 &&
+                slot->type == type &&
                 flag == 0) {
-                if (((int (*)(int, int, int))textureCompatAlwaysOk)((int)(char *)path_value, arg3, ((struct Entry *)gTextureSlotTable)[count].arg3) == 0) {
+                if (((int (*)(int, int, int))textureCompatAlwaysOk)((int)(char *)path_value, category, ((struct Entry *)gTextureSlotTable)[count].category) == 0) {
                     Abend_Log((const char *)(strings + 0x318), (char *)path_value);
                     ((struct Entry *)gTextureSlotTable)[count].size = 0;
-                    ((struct Entry *)gTextureSlotTable)[count].arg3 = 0xE;
+                    ((struct Entry *)gTextureSlotTable)[count].category = 0xE;
                 }
                 slot->refCount++;
                 return count;
@@ -446,22 +450,22 @@ int findOrAllocTextureSlot(int arg0, int arg1, int arg2, int arg3) {
         Abend_Panic((const char *)(strings + 0x33C), (char *)path_value);
 
     if (flag == 0) {
-        arg2 = loadTextureResource((int)(char *)path_value, arg3);
-        if (arg2 == 0) {
+        resource = loadTextureResource((int)(char *)path_value, category);
+        if (resource == 0) {
             Abend_Log((const char *)(strings + 0x354), (char *)path_value);
-            arg2 = loadTextureResource((int)(strings + 0x370), 0xE);
+            resource = loadTextureResource((int)(strings + 0x370), 0xE);
         }
     } else {
-        ((int (*)(int, int, int, int))prepareTextureResource)(arg2, (int)(char *)path_value, 0, arg3);
+        ((int (*)(int, int, int, int))prepareTextureResource)(resource, (int)(char *)path_value, 0, category);
     }
-    if (arg2 == 0)
+    if (resource == 0)
         return -1;
 
     entry = &((struct Entry *)gTextureSlotTable)[best];
     entry->flag = flag;
     { int repair_store_value = 1; entry->refCount = repair_store_value; }
     entry->unk48 = 0;
-    entry->type = arg1;
+    entry->type = type;
 
     if (((int (*)(const char *))texIsExtractionName)((char *)path_value) == 0) {
         src = (char *)path_value;
@@ -508,11 +512,11 @@ copy2_done:
         entry->size = 0;
     }
 
-    entry->unk40 = 0;
-    entry->unk44 = 0;
-    entry->resource = arg2;
-    entry->arg3 = arg3;
-    entry->handle = createNamedTexture(arg2, (int)(char *)path_value, 0, 0, arg3);
+    entry->texRecord = 0;
+    entry->poolBlock = 0;
+    entry->resource = resource;
+    entry->category = category;
+    entry->handle = createNamedTexture(resource, (int)(char *)path_value, 0, 0, category);
     gActiveTextureSlot = -2;
     return best;
 }
