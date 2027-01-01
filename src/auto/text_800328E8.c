@@ -46,8 +46,8 @@ extern void TRKAppendBuffer(void *);
 }
 
 #pragma cplusplus off
-void __AXUpdatePB(void *arg0) {
-    unsigned char *p = (unsigned char *)arg0;
+void __AXUpdatePB(void *paramBlock) {
+    unsigned char *p = (unsigned char *)paramBlock;
     unsigned char *src;
     unsigned char *dst;
     unsigned int flags;
