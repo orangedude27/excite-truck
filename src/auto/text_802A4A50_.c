@@ -1891,25 +1891,30 @@ extern f32 lbl_805648CC;
 extern f32 lbl_805648D0;
 extern f32 lbl_805648D4;
 #pragma optimization_level 4
-void updateMistItemFog(void *arg0)
+/* Animate one registered mist item: while the camera is outside the item's
+ * radius (+0x18) every particle drifts along the item's direction (+0x2C..+0x34)
+ * by the frame delta, respawning particles that leave the radius at a random
+ * point on the disc; then fade the item in/out by the camera distance, recolor it
+ * when the new alpha differs from the stored one and store the alpha (+0x3C). */
+void updateMistItemFog(void *mistItem)
 {
-  Obj802A775C *obj = (Obj802A775C *) arg0;
+  Obj802A775C *obj = (Obj802A775C *) mistItem;
   s32 offset;
   s32 i;
   Vec2_802A775C sp10;
   Vec2_802A775C sp8;
   f32 sp18[3];
-  float new_var;
-  f32 f29;
+  float dirZSquared;
+  f32 fade;
   f32 distSq;
   f32 one;
-  Obj802A775C *new_var2;
+  Obj802A775C *item;
   void *cam;
-  f32 temp;
+  f32 radiusSquared;
   cam = ((u8 *) getPlayerDrawListSlot(0)) + 0x24;
   distSq = PSVECSquareDistance(cam, &obj->posX);
-  temp = obj->radius * obj->radius;
-  if (distSq > temp)
+  radiusSquared = obj->radius * obj->radius;
+  if (distSq > radiusSquared)
   {
     f32 t;
     f32 xx;
@@ -1935,7 +1940,7 @@ void updateMistItemFog(void *arg0)
     sp10.x = x;
     tx = x * t;
     ty = y * t;
-    zz = (new_var = z * z);
+    zz = (dirZSquared = z * z);
     sp10.z = z;
     tz = z * t;
     sum = xx + zz;
@@ -2001,19 +2006,19 @@ void updateMistItemFog(void *arg0)
       i++;
     }
 
-    f29 = lbl_80564858;
+    fade = lbl_80564858;
   }
   else
   {
-    f29 = obj->unk38 * (lbl_8056485C - (((f32) mslSqrt(distSq)) / obj->radius));
+    fade = obj->unk38 * (lbl_8056485C - (((f32) mslSqrt(distSq)) / obj->radius));
   }
-  if (((u32)(*(f32 *)&s_floatEpsilon >= (f32) __fabs(f29))) != ((u32)(*(f32 *)&s_floatEpsilon >= (f32) __fabs(obj->unk3C))))
+  if (((u32)(*(f32 *)&s_floatEpsilon >= (f32) __fabs(fade))) != ((u32)(*(f32 *)&s_floatEpsilon >= (f32) __fabs(obj->unk3C))))
   {
-    new_var2 = obj;
-    setModelColor(new_var2->unk34);
+    item = obj;
+    setModelColor(item->unk34);
   }
-  setViewScaleRange(lbl_80564850, lbl_805648D4, f29);
-  obj->unk3C = f29;
+  setViewScaleRange(lbl_80564850, lbl_805648D4, fade);
+  obj->unk3C = fade;
 }
 s32 drawSnowQuadBillboards(s32 arg0)
 {
