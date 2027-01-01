@@ -242,7 +242,7 @@ void resetEffectEntry(void *entry) { ((unsigned char *)entry)[4] = 0; }
  * not by the record stride.  bracketBase is the base of the caller's 0x1F4-stride record array:
  * loadValueFileIntoTable uses it to place the record, this routine does not touch it.
  */
-extern "C" long loadBracketRecord(void *self, void *item, void *bracketBase) {
+extern "C" long loadBracketRecord(void *recordPtr, void *valueItem, void *bracketBase) {
 #pragma scheduling 603
     extern char gEventPathStringPool[];
     /* The bracket's "event_goal" children; check() is the entry's own "still valid" query. */
@@ -254,9 +254,9 @@ extern "C" long loadBracketRecord(void *self, void *item, void *bracketBase) {
         virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
         virtual long check();
     };
-    /* The value-file item.  The game's vtables carry two hidden entries, so declared virtual N
-     * sits at slot 4 + 4*N: has = 0xC, get = 0x14, at = 0x54. */
-    class Source {
+    /* The value-file item being read.  The game's vtables carry two hidden entries, so declared
+     * virtual N sits at slot 4 + 4*N: has = 0xC, get = 0x14, at = 0x54. */
+    class ValueFileItem {
     public:
         virtual void v0();
         virtual long has(const char *);
@@ -269,36 +269,38 @@ extern "C" long loadBracketRecord(void *self, void *item, void *bracketBase) {
         virtual void v20(); virtual void v21();
         virtual Entry *at(long);
     };
-    char *record = (char *)self;
-    /* Attribute-name pool: "difficulty", "bracket_name", "identifier". */
-    char *attrName = gEventPathStringPool;
+    char *record = (char *)recordPtr;
+    /* Attribute-name pool, read as fixed-offset substrings: "difficulty", "bracket_name",
+     * "identifier". */
+    char *attributeNames = gEventPathStringPool;
     long unlockGrade;
     long goalIndex;
     long cursor; /* child index in the first loop, byte offset into the goal list in the second */
-    Entry *goalObj;
+    Entry *goalObject;
 
-    *(void **)(record + BRACKET_OFF_ITEM) = item;
+    *(void **)(record + BRACKET_OFF_ITEM) = valueItem;
     *(unsigned char *)(record + BRACKET_OFF_VALID) = 1;
-    if (item) {
+    if (valueItem) {
         unlockGrade = 0;
-        if (((Source *)item)->has(attrName + ATTR_OFF_DIFFICULTY) != 0) {
+        if (((ValueFileItem *)valueItem)->has(attributeNames + ATTR_OFF_DIFFICULTY) != 0) {
             /* The bracket is only usable when the player's difficulty reaches the bracket's. */
-            unlockGrade = findDifficultyByName((const char *)((Source *)item)->get(attrName + ATTR_OFF_DIFFICULTY));
+            unlockGrade = findDifficultyByName(
+                (const char *)((ValueFileItem *)valueItem)->get(attributeNames + ATTR_OFF_DIFFICULTY));
             if (getContestContextValue() < unlockGrade) {
                 *(unsigned char *)(record + BRACKET_OFF_VALID) = 0;
             }
         }
         if (*(unsigned char *)(record + BRACKET_OFF_VALID) != 0) {
-            *(long *)(record + BRACKET_OFF_NAME) = ((Source *)item)->get(attrName + ATTR_OFF_BRACKET_NAME);
-            *(long *)(record + BRACKET_OFF_IDENTIFIER) = ((Source *)item)->get(attrName + ATTR_OFF_IDENTIFIER);
+            *(long *)(record + BRACKET_OFF_NAME) = ((ValueFileItem *)valueItem)->get(attributeNames + ATTR_OFF_BRACKET_NAME);
+            *(long *)(record + BRACKET_OFF_IDENTIFIER) = ((ValueFileItem *)valueItem)->get(attributeNames + ATTR_OFF_IDENTIFIER);
             *(long *)(record + BRACKET_OFF_CONTEXT) = getContestContextValue();
             cursor = 0;
-            while ((goalObj = ((Source *)item)->at(cursor)) != 0) {
+            while ((goalObject = ((ValueFileItem *)valueItem)->at(cursor)) != 0) {
                 /* Append the goal, then drop it again if loadEventGoalEntry rejected it. */
                 long goalCount = *(volatile long *)(record + BRACKET_OFF_GOAL_COUNT);
                 char *goalList = *(char **)(record + BRACKET_OFF_GOAL_LIST);
                 *(volatile long *)(record + BRACKET_OFF_GOAL_COUNT) = goalCount + 1;
-                if (((long (*)(char *, void *))loadEventGoalEntry)(goalList + goalCount * GOAL_ENTRY_SIZE, goalObj) == 0) {
+                if (((long (*)(char *, void *))loadEventGoalEntry)(goalList + goalCount * GOAL_ENTRY_SIZE, goalObject) == 0) {
                     /* Unusable goal: drop it by copying the last goal over it. */
                     register long dropIndex = *(volatile long *)(record + BRACKET_OFF_GOAL_COUNT) - 1;
                     if (dropIndex >= 0) {
