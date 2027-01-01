@@ -18,7 +18,7 @@ extern float lbl_8055F578;
 extern unsigned char lbl_8055F57C;
 extern int queryGroundPosAtXZ(void *, void *, float *, int *, float, float);
 extern float PSVECDotProduct(float *, float *);
-extern double getDefaultOffsetX(void *), returnConstantZero_8018AE44(void *), getDefaultOffsetZ(void *);
+extern float getDefaultOffsetX(void *), returnConstantZero_8018AE44(void *), getDefaultOffsetZ(void *);
 extern void buildEulerRotationMatrix(void *, float *, float, float);
 extern void PSVECCrossProduct(void *, void *, void *);
 extern void PSVECNormalize(void *, void *);
@@ -502,13 +502,12 @@ int fn_80274730(void *arg0, float arg1, float arg2, float arg3, float arg4) {
     float up[3], forward[3], side[3], right[3];
     char *p=arg0;
     float x,y,z,d,scale,dist,lower,angle,ratio,speed,v;
-    float th;
     x=(*(float *)(p+0x4c))-(*(float *)(p+0x7c)); y=(*(float *)(p+0x50))-(*(float *)(p+0x80)); z=(*(float *)(p+0x54))-(*(float *)(p+0x84));
     (*(float *)(p+0x70))=x; (*(float *)(p+0x74))=y; (*(float *)(p+0x78))=z;
-    th=s_floatEpsilon[0];
-    if ((float)__fabs((*(float *)(p+0x70)))<=th) {
-        float az=(float)__fabs((*(float *)(p+0x78)));
-        if (az<=th) {
+    {
+        float th=s_floatEpsilon[0];
+        y=(float)__fabs(x);
+        if (y<=th && (float)__fabs(z)<=th) {
             (*(float *)(p+0x70))=(*(float *)(p+0xd8)); (*(float *)(p+0x78))=(*(float *)(p+0xe0));
         }
     }
@@ -616,9 +615,9 @@ void fn_802749FC(void *arg0, void *arg1)
       m20 = *(float *)((char *)arg0 + 0x70);
       m21 = *(float *)((char *)arg0 + 0x74);
       m22 = *(float *)((char *)arg0 + 0x78);
-      o0 = (x * m00 + y * m10) + z * m20;
-      o1 = (x * m01 + y * m11) + z * m21;
-      o2 = (x * m02 + y * m12) + z * m22;
+      o0 = z * m20 + (x * m00 + y * m10);
+      o1 = z * m21 + (x * m01 + y * m11);
+      o2 = z * m22 + (x * m02 + y * m12);
       result[0] = o0;
       result[1] = o1;
       result[2] = o2;
@@ -662,8 +661,7 @@ void fn_802749FC(void *arg0, void *arg1)
   else
   {
     temp_f0_3 = (PSVECDotProduct(&local.sp48[0], (float *)((char *)arg0 + 0xCC)) - lbl_8055F580) / (1.0f - lbl_8055F580);
-    var_f5 = 0.0f;
-    var_f5 = (var_f5 > temp_f0_3) ? var_f5 : temp_f0_3;
+    var_f5 = ((var_f5 = 0.0f) > temp_f0_3) ? var_f5 : temp_f0_3;
     temp_f4 = local.sp48[0] * var_f5;
     temp_f3 = local.sp48[1] * var_f5;
     temp_f2 = local.sp48[2] * var_f5;
@@ -831,7 +829,54 @@ static inline void helper_80274F74(void *arg0, void *arg1) {
 #pragma push
 #pragma scheduling 603
 void fn_80274F74(void *arg0, void *arg1, float angle) {
-    helper_80274F74(arg0, arg1);
+    float x;
+    float s;
+    float z;
+    float y;
+    float magnitude;
+    float scale;
+    float c;
+    float t;
+    float tx;
+    float ty;
+    float xx;
+    float yy;
+    float zz;
+
+    magnitude = PSVECMag(arg1);
+    if (magnitude > 0.0001f) {
+        scale = 1.0f / magnitude;
+        x = scale * *(float *)arg1;
+        y = scale * *(float *)((char *)arg1 + 4);
+        z = scale * *(float *)((char *)arg1 + 8);
+        s = (float)sin(magnitude);
+        c = (float)cos(magnitude);
+        t = 1.0f - c;
+        xx = x * x;
+        yy = y * y;
+        zz = z * z;
+        tx = t * x;
+        ty = t * y;
+        *(float *)((char *)arg0 + 0x58) = c + t * xx;
+        *(float *)((char *)arg0 + 0x5C) = (y * tx) + (s * z);
+        *(float *)((char *)arg0 + 0x60) = (z * tx) - (s * y);
+        *(float *)((char *)arg0 + 0x64) = (y * tx) - (s * z);
+        *(float *)((char *)arg0 + 0x68) = c + t * yy;
+        *(float *)((char *)arg0 + 0x6C) = (z * ty) + (s * x);
+        *(float *)((char *)arg0 + 0x70) = (z * tx) + (s * y);
+        *(float *)((char *)arg0 + 0x74) = (z * ty) - (s * x);
+        *(float *)((char *)arg0 + 0x78) = c + t * zz;
+    } else {
+        *(float *)((char *)arg0 + 0x58) = 1.0f;
+        *(float *)((char *)arg0 + 0x5C) = 0.0f;
+        *(float *)((char *)arg0 + 0x60) = 0.0f;
+        *(float *)((char *)arg0 + 0x64) = 0.0f;
+        *(float *)((char *)arg0 + 0x68) = 1.0f;
+        *(float *)((char *)arg0 + 0x6C) = 0.0f;
+        *(float *)((char *)arg0 + 0x70) = 0.0f;
+        *(float *)((char *)arg0 + 0x74) = 0.0f;
+        *(float *)((char *)arg0 + 0x78) = 1.0f;
+    }
     *(float *)((char *)arg0 + 0xBC) = angle;
 }
 #pragma pop
@@ -992,8 +1037,10 @@ void fn_80275410(const void *arg0)
   temp = (struct Params *) lbl_802FA7A4;
   *((struct Matrix *) (self + 0x58)) = *((struct Matrix *) (self + 0xC0));
   w.params = *temp;
-  { __typeof__(w.input[0]) __reread38 = w.params.a[3] * lbl_80564024;
-  w.ofs[0] = lbl_80563FE8;
+  {
+  float *temp2; __typeof__(w.input[0]) __reread38 = w.params.a[3] * lbl_80564024;
+  temp2 = w.ofs;
+  temp2[0] = lbl_80563FE8;
   w.ofs[1] = lbl_80564028;
   w.ofs[2] = lbl_8056402C;
   w.axis[0] = w.dir.x + w.ofs[0];
@@ -1280,91 +1327,93 @@ if (0) goto __repair_rows;
 }
 #pragma push
 #pragma use_lmw_stmw off
-void fn_80275D0C(void *arg0, void *arg1)
-{
-    int record_index;
-    int unused_choice;
-  struct Words12
-  {
-    unsigned int value[12];
-  };
-  struct Words7
-  {
-    unsigned int value[7];
-  };
-  struct Work
-  {
-    float sp8[3];
-    struct Words7 local_14;
-    float sp30[3];
-    float sp3C[3];
-    float sp48[3];
-    float sp54[3];
-    float matrix[9];
-    float sp84[3];
-    char pad[0x20];
-  } work;
-  extern const struct Words7 lbl_802FA7F8;
-  float x;
-  float s;
-  float z;
-  float y;
-  float mag;
-  float c;
-  work.local_14 = lbl_802FA7F8;
-  *((struct Words12 *) (((char *) arg0) + ((unsigned long long) 0x58))) = *((struct Words12 *) (((char *) arg0) + 0xC0));
-  work.sp54[0] = *((float *) (((char *) arg0) + 0xE4));
-  record_index = 1;
-  unused_choice = arg0 ? 1 : 2;
-  work.sp54[record_index] = *((float *) (((char *) arg0) + 0xE8));
-  work.sp54[2] = *((float *) (((char *) arg0) + 0xEC));
-  work.sp48[0] = *((float *) (((char *) arg0) + 0xD8));
-  work.sp48[record_index] = *((float *) (((char *) arg0) + 0xDC));
-  work.sp48[2] = *((float *) (((char *) arg0) + 0xE0));
-  work.sp3C[0] = lbl_80563FB0;
-  work.sp3C[record_index] = lbl_80563FAC;
-  work.sp3C[2] = lbl_80563FB0;
-  PSVECCrossProduct(work.sp3C, work.sp48, work.sp30);
-  PSVECCrossProduct(work.sp48, work.sp30, work.sp3C);
-  work.sp84[record_index] = ((float *) (&work.local_14))[record_index];
-  work.sp84[0] = ((float *) (&work.local_14))[0];
-  work.sp84[2] = ((float *) (&work.local_14))[2];
-  work.sp8[0] = (lbl_80564024 * ((float *) (&work.local_14))[3]);
-  work.sp8[record_index] = (((float *) (&work.local_14))[4] * lbl_80564024);
-  work.sp8[2] = (((float *) (&work.local_14))[5] * lbl_80564024);
-  mag = PSVECMag(work.sp8);
-  if (mag > lbl_80564020)
-  {
-    x = (lbl_80563FAC / mag) * work.sp8[0];
-    y = (lbl_80563FAC / mag) * work.sp8[record_index];
-    z = (lbl_80563FAC / mag) * work.sp8[2];
-    s = (float) sin(mag);
-    c = (float) cos(mag);
-    work.matrix[0] = c + ((lbl_80563FAC - c) * (x * x));
-    work.matrix[record_index] = (s * z) + (y * ((lbl_80563FAC - c) * x));
-    work.matrix[3] = (y * ((lbl_80563FAC - c) * x)) - (s * z);
-    work.matrix[2] = (z * ((lbl_80563FAC - c) * x)) - (s * y);
-    work.matrix[4] = (0, c + ((lbl_80563FAC - c) * ((0, y * y))));
-    work.matrix[6] = (z * ((lbl_80563FAC - c) * x)) + (s * y);
-    work.matrix[5] = (s * x) + (z * ((lbl_80563FAC - c) * y));
-    work.matrix[7] = (z * ((lbl_80563FAC - c) * y)) - (s * x);
-    work.matrix[8] = c + ((lbl_80563FAC - c) * (z * z));
-  }
-  else
-  {
-    work.matrix[record_index] = lbl_80563FB0;
-    work.matrix[0] = lbl_80563FAC;
-    work.matrix[2] = lbl_80563FB0;
-    work.matrix[3] = lbl_80563FB0;
-    work.matrix[4] = lbl_80563FAC;
-    work.matrix[5] = lbl_80563FB0;
-    work.matrix[6] = lbl_80563FB0;
-    work.matrix[7] = lbl_80563FB0;
-    work.matrix[8] = lbl_80563FAC;
-  }
-  transformPoint(((char *) arg0) + 0x7C, work.sp84, work.sp30);
-  mat33Mul(((char *) arg0) + 0x58, work.matrix, work.sp30);
-  *((float *) (((char *) arg0) + 0xBC)) = ((float *) (&work.local_14))[6] * lbl_80564024;
+void fn_80275D0C(void *arg0, void *arg1) {
+    struct Mtx34 {
+        float m[9];
+        float pos[3];
+    };
+    struct Basis {
+        float right[3];
+        float up[3];
+        float fwd[3];
+        float pos[3];
+    };
+    struct Preset {
+        float pos[3];
+        float rot[3];
+        float fov;
+    };
+    struct CamObj {
+        char pad00[0x58];
+        struct Mtx34 cur;
+        char pad88[0x34];
+        float fov;
+        struct Basis base;
+    };
+    extern struct Preset lbl_802FA7F8;
+    struct CamObj *self = (struct CamObj *)arg0;
+    struct Mtx34 localMtx;
+    struct Basis basis;
+    struct Preset preset;
+    float rotRad[3];
+    float mag;
+    float x, s, z, y;
+    float c, t;
+
+    preset = lbl_802FA7F8;
+    self->cur = *(struct Mtx34 *)&self->base;
+    basis.pos[0] = self->base.pos[0];
+    basis.pos[1] = self->base.pos[1];
+    basis.pos[2] = self->base.pos[2];
+    basis.fwd[0] = self->base.fwd[0];
+    basis.fwd[1] = self->base.fwd[1];
+    basis.fwd[2] = self->base.fwd[2];
+    basis.up[0] = 0.0f;
+    basis.up[1] = 1.0f;
+    basis.up[2] = 0.0f;
+
+    PSVECCrossProduct(basis.up, basis.fwd, basis.right);
+    PSVECCrossProduct(basis.fwd, basis.right, basis.up);
+
+    localMtx.pos[1] = preset.pos[1];
+    localMtx.pos[0] = preset.pos[0];
+    localMtx.pos[2] = preset.pos[2];
+    rotRad[0] = preset.rot[0] * lbl_80564024;
+    rotRad[1] = preset.rot[1] * lbl_80564024;
+    rotRad[2] = preset.rot[2] * lbl_80564024;
+
+    mag = PSVECMag(rotRad);
+    if (mag > 0.0001f) {
+        float invMag = 1.0f / mag;
+        x = invMag * rotRad[0];
+        y = invMag * rotRad[1];
+        z = invMag * rotRad[2];
+        s = (float)sin(mag);
+        c = (float)cos(mag);
+        localMtx.m[0] = c + (1.0f - c) * (x * x);
+        localMtx.m[4] = c + (1.0f - c) * (y * y);
+        localMtx.m[8] = c + (1.0f - c) * (z * z);
+        localMtx.m[1] = y * ((1.0f - c) * x) + s * z;
+        localMtx.m[3] = y * ((1.0f - c) * x) - s * z;
+        localMtx.m[2] = z * ((1.0f - c) * x) - s * y;
+        localMtx.m[6] = z * ((1.0f - c) * x) + s * y;
+        localMtx.m[5] = z * ((1.0f - c) * y) + s * x;
+        localMtx.m[7] = z * ((1.0f - c) * y) - s * x;
+    } else {
+        localMtx.m[0] = 1.0f;
+        localMtx.m[1] = 0.0f;
+        localMtx.m[2] = 0.0f;
+        localMtx.m[3] = 0.0f;
+        localMtx.m[4] = 1.0f;
+        localMtx.m[5] = 0.0f;
+        localMtx.m[6] = 0.0f;
+        localMtx.m[7] = 0.0f;
+        localMtx.m[8] = 1.0f;
+    }
+
+    transformPoint(self->cur.pos, localMtx.pos, &basis);
+    mat33Mul(self->cur.m, localMtx.m, &basis);
+    self->fov = preset.fov * 0.017453292f;
 }
 #pragma pop
 #pragma pop
