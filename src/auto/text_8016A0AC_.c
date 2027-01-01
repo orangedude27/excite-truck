@@ -494,17 +494,17 @@ extern "C" void buildModelEntryPool(void* unused) {
     s32 ringIndex;
     radiusScoreModeProvider = *(void**)((char*)getTrackRootObject() + 0x20);
     gRadiusScoreMode = ((ObjVt*)radiusScoreModeProvider)->f(&sRadiusScoreModeKey, 0);
-    if (gModelEntryPool.ptr10 != 0) {
-        freeArrayWithCallback(gModelEntryPool.ptr10, destroyModelInstanceElement);
-        gModelEntryPool.ptr10 = 0;
+    if (gModelEntryPool.mechaHeader != 0) {
+        freeArrayWithCallback(gModelEntryPool.mechaHeader, destroyModelInstanceElement);
+        gModelEntryPool.mechaHeader = 0;
         gModelEntryPool.cap = 0;
         gModelEntryPool.data = 0;
         gModelEntryPool.count = 0;
         gModelEntryPool.limit = 0;
     }
     gModelEntryPool.cap = 5;
-    gModelEntryPool.ptr10 = (ModelEntry*)constructNewArray((void*)operatorNewArray(gModelEntryPool.cap * 0x28 + 0x10, &sMechaSimpleArrayTypeName), initModelEntryElement, destroyModelInstanceElement, 0x28, gModelEntryPool.cap);
-    gModelEntryPool.data = gModelEntryPool.ptr10;
+    gModelEntryPool.mechaHeader = (ModelEntry*)constructNewArray((void*)operatorNewArray(gModelEntryPool.cap * 0x28 + 0x10, &sMechaSimpleArrayTypeName), initModelEntryElement, destroyModelInstanceElement, 0x28, gModelEntryPool.cap);
+    gModelEntryPool.data = gModelEntryPool.mechaHeader;
     gModelEntryPool.limit = gModelEntryPool.cap;
     gModelEntryPool.count = 0;
     ringIndex = 1;
