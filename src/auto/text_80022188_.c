@@ -5,7 +5,11 @@ extern unsigned int lbl_802ED860[];
 extern void *memAlloc(void *, unsigned int, unsigned int *);
 extern void *allocFromExistingBlocks(void *, unsigned int, unsigned int *);
 extern void initBlockPool(void *, void *, void *, int, void *, int);
-void *allocSmallBlock(void *arg0, unsigned int arg1, unsigned int *arg2)
+/* Allocate a small block of at least `size` bytes from the size-class allocator
+ * based at `allocator`: pick the first class in lbl_802ED860 whose capacity fits,
+ * lazily build its block pool (allocFromExistingBlocks / memAlloc), and return the
+ * payload pointer, writing the class block size through `outSize` (0 on failure). */
+void *allocSmallBlock(void *allocator, unsigned int size, unsigned int *outSize)
 {
   unsigned int spC;
   unsigned int sp8;
@@ -21,13 +25,13 @@ void *allocSmallBlock(void *arg0, unsigned int arg1, unsigned int *arg2)
   unsigned char *h;
   unsigned char *r5;
     
-  while (arg1 > (*p))
+  while (size > (*p))
   {
     p++;
     i++;
   }
 
-  pool = ((unsigned char *) arg0) + (i * 8);
+  pool = ((unsigned char *) allocator) + (i * 8);
   h = *((unsigned char **) (pool + 8));
   if ((h == 0) || ((*((unsigned int *) (h + 0xC))) == 0))
   {
@@ -43,7 +47,7 @@ void *allocSmallBlock(void *arg0, unsigned int arg1, unsigned int *arg2)
       sz = (0, (*((volatile unsigned int *) (tbl + i4))) + 4);
       while (cnt >= 10)
       {
-        p29 = (unsigned char *) allocFromExistingBlocks(arg0, (cnt * sz) + 0x14, &spC);
+        p29 = (unsigned char *) allocFromExistingBlocks(allocator, (cnt * sz) + 0x14, &spC);
         if (p29 != 0)
         {
           break;
@@ -65,7 +69,7 @@ void *allocSmallBlock(void *arg0, unsigned int arg1, unsigned int *arg2)
         for (;;)
         {
           unsigned int temp;
-          p29 = (unsigned char *) memAlloc(arg0, (n23 * cnt) + 0x14, &sp8);
+          p29 = (unsigned char *) memAlloc(allocator, (n23 * cnt) + 0x14, &sp8);
           if (p29 != 0)
           {
             break;
@@ -74,9 +78,9 @@ void *allocSmallBlock(void *arg0, unsigned int arg1, unsigned int *arg2)
           n23 = temp;
           if (n23 < 10)
           {
-            if (arg2 != 0)
+            if (outSize != 0)
             {
-              *arg2 = 0;
+              *outSize = 0;
             }
             return 0;
           }
@@ -114,9 +118,9 @@ void *allocSmallBlock(void *arg0, unsigned int arg1, unsigned int *arg2)
     *((unsigned int *) (pool + 8)) = *((unsigned int *) (h + 4));
     *((unsigned int *) (pool - -4)) = *((unsigned int *) ((*((unsigned char **) (pool + 4))) + 4));
   }
-  if (arg2 != 0)
+  if (outSize != 0)
   {
-    *arg2 = lbl_802ED860[i];
+    *outSize = lbl_802ED860[i];
   }
   return r5 + 4;
 }
