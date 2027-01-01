@@ -771,8 +771,9 @@ float __repair_temp_f3_1;
 
 #pragma push
 #pragma processor 750
-#pragma scheduling invalid_target
+#pragma scheduling 750
 #pragma use_lmw_stmw off
+#pragma ppc_psq_save off
 void fn_8017C7C8(void *arg0, void *arg1, void *arg2) {
     volatile float sp4C;
     volatile float sp48;
@@ -1100,8 +1101,6 @@ void fn_8017D160(void *arg0, unsigned char *arg1, unsigned char *arg2, int *arg3
     float first[3];
     float second[3];
     float scale;
-    float dxs;
-    float dys;
     float dz;
     float dy;
     float sz;
@@ -1111,9 +1110,11 @@ void fn_8017D160(void *arg0, unsigned char *arg1, unsigned char *arg2, int *arg3
     float sx;
     float out1;
     float out0;
-    float dx2;
-    float dy2;
     float dz2;
+    float dy2;
+    float dx2;
+    float dys;
+    float dxs;
     float sx2;
     float sx1;
     float sx0;
