@@ -328,7 +328,7 @@ static inline void CareerMenuItemSet(CareerMenuItem *item, void *name, int type,
 }
 #pragma use_lmw_stmw off
 #pragma opt_propagation off
-void fn_8027ED78(int arg0, int arg1, int arg2) {
+void showTitleMessagePopup(int arg0, int arg1, int arg2) {
     CareerMenu menu;
     CareerMenuItem items[4];
     int c0 = 0;
@@ -4288,7 +4288,7 @@ extern "C" void updateEbiEntryPanel(void *arg0) {
                                 s = (char *)e[1]; c = 0xc8; d = text;
                                 while ((*d++ = *s++) != 0) { if (--c <= 0) { d[-1] = 0; break; } }
                             }
-                            ((void (*)(char *, char *))fn_8027ED78)(name, text);
+                            ((void (*)(char *, char *))showTitleMessagePopup)(name, text);
                         }
                     }
                 }
