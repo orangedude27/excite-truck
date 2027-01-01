@@ -1164,7 +1164,7 @@ extern char sFreeListHeader;
                     Abend_Log(sFreeTotalKFmt, freeBytes >> 10);
                     Abend_Panic(sSimpleHeapDestroyedMsg);
                 }
-                fn_80128668(heap);
+                freeCppObject(heap);
             }
             freeNewArrayBlock(*(int *)((char *)mgr + 0x20));
             *(int *)((char *)mgr + 0x20) = 0;
