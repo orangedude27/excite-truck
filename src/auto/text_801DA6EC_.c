@@ -382,7 +382,7 @@ extern unsigned char lbl_8055E980;
 extern char lbl_8055ADB4;
 extern char lbl_80339318[];
 extern void advancePathCursor(int, float);
-extern int fn_801DA294(int, void *, float *, float *);
+extern int samplePathNodeTransform(int, void *, float *, float *);
 extern void setNodeTransformAndVectors(int, void *, float *, float *);
 extern float queryGroundHeight(float, float);
 extern int hasReachedPathEnd(int);
@@ -412,7 +412,7 @@ extern int isAtPathStart(int);
             continue;
         if (slot[0x18] != 0)
             advancePathCursor(*(int *)(slot + 0x28), step * *(float *)(slot + 0x1C));
-        if (fn_801DA294(*(int *)(slot + 0x28), transform, &first.x, &second.x) != 0) {
+        if (samplePathNodeTransform(*(int *)(slot + 0x28), transform, &first.x, &second.x) != 0) {
             first.x *= extent;
             first.y *= extent;
             first.z *= extent;

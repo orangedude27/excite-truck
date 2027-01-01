@@ -285,7 +285,7 @@ extern float __fabsf(float);
 #pragma push
 #pragma scheduling 603
 #pragma processor 750
-int fn_801DA294(void *arg0, void *arg1, void *arg2, void *arg3) {
+int samplePathNodeTransform(void *arg0, void *arg1, void *arg2, void *arg3) {
     float *a = 0, *b = 0;
     float t = 0.0f;
     float q[4], dl[3], qa[4], qb[4], ax[3], tr[3];
