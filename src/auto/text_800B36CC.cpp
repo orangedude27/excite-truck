@@ -321,7 +321,7 @@ extern "C" { DECL_SECTION(".sdata") extern const u8 sPathEmptyName2[]; }
 extern "C" { DECL_SECTION(".sdata") extern const u8 sDirSepBackslash[]; }
 extern "C" { DECL_SECTION(".sdata") extern const u8 sDirSepSlash[]; }
 extern "C" { DECL_SECTION(".sdata") extern const u8 sDirStarWildcard[]; }
-extern "C" { DECL_SECTION(".sdata") extern const u8 lbl_80559228[]; }
+extern "C" { DECL_SECTION(".sdata") extern const u8 sDirQuestionWildcard[]; }
 extern "C" u32 readLe16(u8 *);
 extern "C" s32 getStrPosCode(void *);
 extern "C" s32 strCmpBytes(u8 *, u8 *);
@@ -9831,7 +9831,7 @@ extern "C" const u8 sPathEmptyName2[];
 extern "C" const u8 sDirSepBackslash[];
 extern "C" const u8 sDirSepSlash[];
 extern "C" const u8 sDirStarWildcard[];
-extern "C" const u8 lbl_80559228[];
+extern "C" const u8 sDirQuestionWildcard[];
 
 /*
  * A NAND path read one token at a time.  VFiPFSTR_StrNCmp() is told which of
@@ -9849,7 +9849,7 @@ struct VFiPFStrPos {
 #define PF_SEP              sDirSepBackslash  /* "\\" separates two tokens */
 #define PF_ALT_SEP          sDirSepSlash  /* "/"  the same separator */
 #define PF_WILDCARD_ANY     sDirStarWildcard  /* "*"  stands for any name */
-#define PF_WILDCARD_ONE     lbl_80559228  /* "?"  stands for any character */
+#define PF_WILDCARD_ONE     sDirQuestionWildcard  /* "?"  stands for any character */
 #define PF_WILDCARD_ALL     lbl_8055922C  /* "*.*"  stands for any name and any extension */
 
 /*
@@ -10738,7 +10738,7 @@ extern "C" s32 getStrPosForm(void *, u32);
 extern "C" { DECL_SECTION(".sdata") extern const u8 sPathEmptyName2[]; }
 extern "C" { DECL_SECTION(".sdata") extern const u8 sDirSepBackslash[]; }
 extern "C" { DECL_SECTION(".sdata") extern const u8 sDirSepSlash[]; }
-extern "C" { DECL_SECTION(".sdata") extern const u8 lbl_80559228[]; }
+extern "C" { DECL_SECTION(".sdata") extern const u8 sDirQuestionWildcard[]; }
 extern "C" { DECL_SECTION(".sdata") extern const u8 lbl_80559234[]; }
 extern "C" const u8 lbl_80560D98;
 extern "C" const u8 lbl_80560D99;
@@ -10769,8 +10769,8 @@ prefix[0] = lbl_80560D98;
 prefix[1] = lbl_80560D99;
 if (VFiPFSTR_StrNCmp((s32)p0, (const void *)prefix, (s32)selector, 0, 2) == 0)
 goto begin;
-if (VFiPFSTR_StrNCmp((s32)p0, lbl_80559228, (s32)selector, 0, 1) == 0) {
-if (VFiPFSTR_StrNCmp((s32)p0, lbl_80559228, (s32)selector, 1, 1) == 0)
+if (VFiPFSTR_StrNCmp((s32)p0, sDirQuestionWildcard, (s32)selector, 0, 1) == 0) {
+if (VFiPFSTR_StrNCmp((s32)p0, sDirQuestionWildcard, (s32)selector, 1, 1) == 0)
 goto begin;
 if (VFiPFSTR_StrNCmp((s32)p0, sDirStarWildcard, (s32)selector, 0, 1) == 0)
 goto begin;
@@ -10790,7 +10790,7 @@ if (digit < 0 || digit > 9) {
 if ((s32)wildcards == 0)
 goto after_loop;
 if (VFiPFSTR_StrNCmp((s32)p0, sDirStarWildcard, (s32)selector, (s16)charIndex, 1) != 0 &&
-VFiPFSTR_StrNCmp((s32)p0, lbl_80559228, (s32)selector, (s16)charIndex, 1) != 0)
+VFiPFSTR_StrNCmp((s32)p0, sDirQuestionWildcard, (s32)selector, (s16)charIndex, 1) != 0)
 goto after_loop;
 if ((u32)wildcards == 1U &&
 VFiPFSTR_StrNCmp((s32)p0, sDirStarWildcard, (s32)selector, (s16)charIndex, 1) == 0)
