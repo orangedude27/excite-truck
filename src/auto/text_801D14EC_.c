@@ -245,7 +245,7 @@ void updateCarGearState(int state, int idx)
   float lim;
   int tgt;
   float t1;
-  p->f4 = 0.0f;
+  p->shiftBlip = 0.0f;
   if (in == (-10))
   {
     if (p->target < 1)
