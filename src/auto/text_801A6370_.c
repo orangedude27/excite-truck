@@ -310,6 +310,23 @@
 //   (35), evaluateMovePathPosition (136), slerpCameraMoveRotation (179),
 //   startNextCameraMove (310 insns).
 
+// 2026-06 session (ForceStop__Q46nw4hbm3snd6detail10StrmPlayerFv): the C in
+// src/revolution/HBM/nw4hbm/snd/snd_StrmPlayer_2.cpp is ALREADY readable (named
+// members, inline purpose comments), so only the readable flag is missing.
+// polish_function/make_readable/get_function/get_candidate all still answer
+// "missing target_function"; lease 770286310f602bb10ac337e3 (expires 1798820241)
+// held all session, claim_readable keeps serving the same function. Nothing to
+// change in that function; a flag-only make_readable is all that is left.
+// edit_file guard re-verified: still whole-game-linked, so any edit to a LINKED
+// unit is rejected with multiply-defined '__DVDHandleError'/'fn_80035C64'/
+// '__DVDHandleFatalCommandResult' in text_80039424.o (the three overlapping
+// 0x80034194.. dumps above). Unlinked units and rename_symbol still pass.
+// Done instead: rename_symbol fn_80059AD8 -> writeNextFrameBufferRegs and
+// fn_80059D90 -> writeVerticalBlankRegs (src/revolution/VI/vi.c, the SDK's
+// internal setNextFrameBuffer / setVerticalBlank helpers; both renames verified,
+// every match kept). Docs page nw4hbm-strmplayer-streamed-audio-playback -> rev 4
+// (load-command queues, ForceStop teardown order, FreeChannels, AxVoice callback).
+
 extern void constructCarBase(void);
 extern void *constructSplinePoint(void *);
 extern void *operatorNewArray(int, void *);
