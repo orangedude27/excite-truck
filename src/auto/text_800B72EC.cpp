@@ -2369,7 +2369,7 @@ extern "C" { DECL_SECTION(".sdata") extern const u8 sPathEmptyName2[]; }
 extern "C" { DECL_SECTION(".sdata") extern const u8 sDirSepBackslash[]; }
 extern "C" { DECL_SECTION(".sdata") extern const u8 sDirSepSlash[]; }
 extern "C" { DECL_SECTION(".sdata") extern const u8 sDirQuestionWildcard[]; }
-extern "C" { DECL_SECTION(".sdata") extern const u8 lbl_80559234[]; }
+extern "C" { DECL_SECTION(".sdata") extern const u8 sDirSpaceName[]; }
 extern "C" const u8 lbl_80560D98;
 extern "C" const u8 lbl_80560D99;
 #pragma scheduling 750

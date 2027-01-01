@@ -10719,7 +10719,7 @@ extern "C" { DECL_SECTION(".sdata") extern const u8 sPathEmptyName2[]; }
 extern "C" { DECL_SECTION(".sdata") extern const u8 sDirSepBackslash[]; }
 extern "C" { DECL_SECTION(".sdata") extern const u8 sDirSepSlash[]; }
 extern "C" { DECL_SECTION(".sdata") extern const u8 sDirQuestionWildcard[]; }
-extern "C" { DECL_SECTION(".sdata") extern const u8 lbl_80559234[]; }
+extern "C" { DECL_SECTION(".sdata") extern const u8 sDirSpaceName[]; }
 extern "C" const u8 lbl_80560D98;
 extern "C" const u8 lbl_80560D99;
 #pragma scheduling 750
@@ -10787,14 +10787,14 @@ VFiPFSTR_StrNCmp((s32)p0, sDirSepSlash, (s32)selector, (s16)charIndex, 1) == 0)
 isSeparator = 1;
 if (isSeparator != 0)
 goto after_loop;
-if (VFiPFSTR_StrNCmp((s32)p0, lbl_80559234, (s32)selector, (s16)charIndex, 1) == 0)
+if (VFiPFSTR_StrNCmp((s32)p0, sDirSpaceName, (s32)selector, (s16)charIndex, 1) == 0)
 goto after_loop;
 if (VFiPFSTR_StrNCmp((s32)p0, sPathEmptyName2, (s32)selector, (s16)charIndex, 1) == 0)
 goto after_loop;
 goto parse;
 after_loop:
 if ((s16)charIndex == 8 || foundSeparator == 1) {
-if (VFiPFSTR_StrNCmp((s32)p0, lbl_80559234, (s32)selector, (s16)charIndex, 1) != 0) {
+if (VFiPFSTR_StrNCmp((s32)p0, sDirSpaceName, (s32)selector, (s16)charIndex, 1) != 0) {
 isSeparator = 0;
 if (VFiPFSTR_StrNCmp((s32)p0, sDirSepBackslash, (s32)selector, (s16)charIndex, 1) == 0 ||
 VFiPFSTR_StrNCmp((s32)p0, sDirSepSlash, (s32)selector, (s16)charIndex, 1) == 0)
