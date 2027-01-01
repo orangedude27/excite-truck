@@ -63,6 +63,12 @@
 //   expect it to expire on its own. Docs/mod queues empty. Required user
 //   actions unchanged: clear lease token 3653fdbd440e086b45a4989c, fix the
 //   argument-stripping bug.
+// - Session L: blockage re-verified (release_function still strips
+//   target_function; claim_readable refused 2x; lease expires_at 1798823179
+//   unchanged across polls, so it is not being renewed by polling but also has
+//   not lapsed yet). No claim_function call made. Docs queues (facts_to_write,
+//   pages_to_check) empty. Same required user actions: clear lease token
+//   3653fdbd440e086b45a4989c and fix the argument-stripping bug.
 
 extern void constructCarBase(void);
 extern void *constructSplinePoint(void *);
