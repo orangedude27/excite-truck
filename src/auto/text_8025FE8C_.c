@@ -161,7 +161,7 @@ extern "C" void *loadFontTexture(void *);
 extern "C" void *createSoundObject(void *, s32);
 extern "C" s32 nandDeviceIsPresent(void);
 extern "C" void saveGameNow(void);
-extern void *memset(void *, int, unsigned int);
+extern "C" void *memset(void *, int, unsigned int);
 #pragma cplusplus reset
 void fn_8026003C(void) {
 s32 temp;
@@ -1705,6 +1705,7 @@ void fn_802625D4(void *arg0, s32 arg_sp0)
   float temp_f2_4;
   float temp_f2_5;
   float temp_f2_6;
+  float temp_b;
   float var_f28;
   float var_f31;
   float var_f30;
@@ -1800,23 +1801,40 @@ void fn_802625D4(void *arg0, s32 arg_sp0)
         var_f3_2 = (var_f3_2 < temp_f0) ? (var_f3_2) : (temp_f0);
         var_f3_2 = (var_f3_2 > sTimedUiGroupPayloadFloat_80563B90) ? (var_f3_2) : (sTimedUiGroupPayloadFloat_80563B90);
         temp_f0_2 = sTimedUiGroupPayloadFloat_80563B90 + (var_f3_2 * lbl_80563B88);
-        var_f5 = (temp_f0_2 < lbl_80563BB0) ? (lbl_80563BB0) : ((temp_f0_2 > lbl_80563B88) ? (lbl_80563B88) : ((temp_f0_2 > sTimedUiGroupPayloadFloat_80563B90) ? ((temp_f0_2 * ((lbl_80563BB4 * temp_f0_2) * temp_f0_2)) + ((lbl_80563BB8 * temp_f0_2) * temp_f0_2)) : ((temp_f0_2 * ((lbl_80563BB4 * temp_f0_2) * temp_f0_2)) - ((lbl_80563BB8 * temp_f0_2) * temp_f0_2))));
+        var_f5 = lbl_80563BB0;
+        if (temp_f0_2 < lbl_80563BB0) var_f5 = lbl_80563BB0;
+        else if (temp_f0_2 > lbl_80563B88) var_f5 = lbl_80563B88;
+        else if (temp_f0_2 > sTimedUiGroupPayloadFloat_80563B90) var_f5 = -2.0f * temp_f0_2 * temp_f0_2 * temp_f0_2 + 3.0f * temp_f0_2 * temp_f0_2;
+        else var_f5 = -2.0f * temp_f0_2 * temp_f0_2 * temp_f0_2 - 3.0f * temp_f0_2 * temp_f0_2;
         var_f6 = lbl_80563BB0;
+        temp_b = sp10 - (lbl_8055F410 * lbl_80563B8C);
         temp_f2 = sp10 - (lbl_8055F400 * lbl_80563B8C);
-        var_f31 = temp_f2 + (var_f5 * ((sp10 - (lbl_8055F410 * lbl_80563B8C)) - temp_f2));
-        var_f6 = (temp_f0_2 < lbl_80563BB0) ? (lbl_80563BB0) : ((temp_f0_2 > lbl_80563B88) ? (lbl_80563B88) : ((temp_f0_2 > sTimedUiGroupPayloadFloat_80563B90) ? ((temp_f0_2 * ((lbl_80563BB4 * temp_f0_2) * temp_f0_2)) + ((lbl_80563BB8 * temp_f0_2) * temp_f0_2)) : ((temp_f0_2 * ((lbl_80563BB4 * temp_f0_2) * temp_f0_2)) - ((lbl_80563BB8 * temp_f0_2) * temp_f0_2))));
+        var_f31 = temp_f2 + (var_f5 * (temp_b - temp_f2));
+        if (temp_f0_2 < lbl_80563BB0) var_f6 = lbl_80563BB0;
+        else if (temp_f0_2 > lbl_80563B88) var_f6 = lbl_80563B88;
+        else if (temp_f0_2 > sTimedUiGroupPayloadFloat_80563B90) var_f6 = -2.0f * temp_f0_2 * temp_f0_2 * temp_f0_2 + 3.0f * temp_f0_2 * temp_f0_2;
+        else var_f6 = -2.0f * temp_f0_2 * temp_f0_2 * temp_f0_2 - 3.0f * temp_f0_2 * temp_f0_2;
         var_f7 = lbl_80563BB0;
+        temp_b = spC + (lbl_8055F418 * lbl_80563B8C);
         temp_f2_2 = spC + (lbl_8055F408 * lbl_80563B8C);
-        var_f30 = temp_f2_2 + (var_f6 * ((spC + (lbl_8055F418 * lbl_80563B8C)) - temp_f2_2));
-        var_f7 = (temp_f0_2 < lbl_80563BB0) ? (lbl_80563BB0) : ((temp_f0_2 > lbl_80563B88) ? (lbl_80563B88) : ((temp_f0_2 > sTimedUiGroupPayloadFloat_80563B90) ? ((temp_f0_2 * ((lbl_80563BB4 * temp_f0_2) * temp_f0_2)) + ((lbl_80563BB8 * temp_f0_2) * temp_f0_2)) : ((temp_f0_2 * ((lbl_80563BB4 * temp_f0_2) * temp_f0_2)) - ((lbl_80563BB8 * temp_f0_2) * temp_f0_2))));
+        var_f30 = temp_f2_2 + (var_f6 * (temp_b - temp_f2_2));
+        if (temp_f0_2 < lbl_80563BB0) var_f7 = lbl_80563BB0;
+        else if (temp_f0_2 > lbl_80563B88) var_f7 = lbl_80563B88;
+        else if (temp_f0_2 > sTimedUiGroupPayloadFloat_80563B90) var_f7 = -2.0f * temp_f0_2 * temp_f0_2 * temp_f0_2 + 3.0f * temp_f0_2 * temp_f0_2;
+        else var_f7 = -2.0f * temp_f0_2 * temp_f0_2 * temp_f0_2 - 3.0f * temp_f0_2 * temp_f0_2;
         temp_r0 = *((s32 *) (((u8 *) arg0) + 0xC));
         var_f6_2 = lbl_80563BB0;
+        temp_b = lbl_8055F410 + ((float) temp_r0);
         temp_f2_3 = lbl_8055F400 + ((float) temp_r0);
-        var_f29 = temp_f2_3 + (var_f7 * ((lbl_8055F410 + ((float) temp_r0)) - temp_f2_3));
-        var_f6_2 = (temp_f0_2 < lbl_80563BB0) ? (lbl_80563BB0) : ((temp_f0_2 > lbl_80563B88) ? (lbl_80563B88) : ((temp_f0_2 > sTimedUiGroupPayloadFloat_80563B90) ? ((temp_f0_2 * ((lbl_80563BB4 * temp_f0_2) * temp_f0_2)) + ((lbl_80563BB8 * temp_f0_2) * temp_f0_2)) : ((temp_f0_2 * ((lbl_80563BB4 * temp_f0_2) * temp_f0_2)) - ((lbl_80563BB8 * temp_f0_2) * temp_f0_2))));
+        var_f29 = temp_f2_3 + (var_f7 * (temp_b - temp_f2_3));
+        if (temp_f0_2 < lbl_80563BB0) var_f6_2 = lbl_80563BB0;
+        else if (temp_f0_2 > lbl_80563B88) var_f6_2 = lbl_80563B88;
+        else if (temp_f0_2 > sTimedUiGroupPayloadFloat_80563B90) var_f6_2 = -2.0f * temp_f0_2 * temp_f0_2 * temp_f0_2 + 3.0f * temp_f0_2 * temp_f0_2;
+        else var_f6_2 = -2.0f * temp_f0_2 * temp_f0_2 * temp_f0_2 - 3.0f * temp_f0_2 * temp_f0_2;
         temp_r0_2 = *((s32 *) (((u8 *) arg0) + 0x10));
+        temp_b = lbl_8055F418 + ((float) temp_r0_2);
         temp_f1_3 = lbl_8055F408 + ((float) temp_r0_2);
-        var_f28 = temp_f1_3 + (var_f6_2 * ((lbl_8055F418 + ((float) temp_r0_2)) - temp_f1_3));
+        var_f28 = temp_f1_3 + (var_f6_2 * (temp_b - temp_f1_3));
       }
       else
       {
@@ -1825,23 +1843,40 @@ void fn_802625D4(void *arg0, s32 arg_sp0)
         var_f3_3 = (var_f3_3 < temp_f0_3) ? (var_f3_3) : (temp_f0_3);
         var_f3_3 = (var_f3_3 > sTimedUiGroupPayloadFloat_80563B90) ? (var_f3_3) : (sTimedUiGroupPayloadFloat_80563B90);
         temp_f0_4 = sTimedUiGroupPayloadFloat_80563B90 + (var_f3_3 * lbl_80563B88);
-        var_f5_2 = (temp_f0_4 < lbl_80563BB0) ? (lbl_80563BB0) : ((temp_f0_4 > lbl_80563B88) ? (lbl_80563B88) : ((temp_f0_4 > sTimedUiGroupPayloadFloat_80563B90) ? ((temp_f0_4 * ((lbl_80563BB4 * temp_f0_4) * temp_f0_4)) + ((lbl_80563BB8 * temp_f0_4) * temp_f0_4)) : ((temp_f0_4 * ((lbl_80563BB4 * temp_f0_4) * temp_f0_4)) - ((lbl_80563BB8 * temp_f0_4) * temp_f0_4))));
+        var_f5_2 = lbl_80563BB0;
+        if (temp_f0_4 < lbl_80563BB0) var_f5_2 = lbl_80563BB0;
+        else if (temp_f0_4 > lbl_80563B88) var_f5_2 = lbl_80563B88;
+        else if (temp_f0_4 > sTimedUiGroupPayloadFloat_80563B90) var_f5_2 = -2.0f * temp_f0_4 * temp_f0_4 * temp_f0_4 + 3.0f * temp_f0_4 * temp_f0_4;
+        else var_f5_2 = -2.0f * temp_f0_4 * temp_f0_4 * temp_f0_4 - 3.0f * temp_f0_4 * temp_f0_4;
         var_f6_3 = lbl_80563BB0;
+        temp_b = sp10 - (lbl_8055F400 * lbl_80563B8C);
         temp_f2_4 = sp10 - (lbl_8055F410 * lbl_80563B8C);
-        var_f31 = temp_f2_4 + (var_f5_2 * ((sp10 - (lbl_8055F400 * lbl_80563B8C)) - temp_f2_4));
-        var_f6_3 = (temp_f0_4 < lbl_80563BB0) ? (lbl_80563BB0) : ((temp_f0_4 > lbl_80563B88) ? (lbl_80563B88) : ((temp_f0_4 > sTimedUiGroupPayloadFloat_80563B90) ? ((temp_f0_4 * ((lbl_80563BB4 * temp_f0_4) * temp_f0_4)) + ((lbl_80563BB8 * temp_f0_4) * temp_f0_4)) : ((temp_f0_4 * ((lbl_80563BB4 * temp_f0_4) * temp_f0_4)) - ((lbl_80563BB8 * temp_f0_4) * temp_f0_4))));
+        var_f31 = temp_f2_4 + (var_f5_2 * (temp_b - temp_f2_4));
+        if (temp_f0_4 < lbl_80563BB0) var_f6_3 = lbl_80563BB0;
+        else if (temp_f0_4 > lbl_80563B88) var_f6_3 = lbl_80563B88;
+        else if (temp_f0_4 > sTimedUiGroupPayloadFloat_80563B90) var_f6_3 = -2.0f * temp_f0_4 * temp_f0_4 * temp_f0_4 + 3.0f * temp_f0_4 * temp_f0_4;
+        else var_f6_3 = -2.0f * temp_f0_4 * temp_f0_4 * temp_f0_4 - 3.0f * temp_f0_4 * temp_f0_4;
         var_f7_2 = lbl_80563BB0;
+        temp_b = spC + (lbl_8055F408 * lbl_80563B8C);
         temp_f2_5 = spC + (lbl_8055F418 * lbl_80563B8C);
-        var_f30 = temp_f2_5 + (var_f6_3 * ((spC + (lbl_8055F408 * lbl_80563B8C)) - temp_f2_5));
-        var_f7_2 = (temp_f0_4 < lbl_80563BB0) ? (lbl_80563BB0) : ((temp_f0_4 > lbl_80563B88) ? (lbl_80563B88) : ((temp_f0_4 > sTimedUiGroupPayloadFloat_80563B90) ? ((temp_f0_4 * ((lbl_80563BB4 * temp_f0_4) * temp_f0_4)) + ((lbl_80563BB8 * temp_f0_4) * temp_f0_4)) : ((temp_f0_4 * ((lbl_80563BB4 * temp_f0_4) * temp_f0_4)) - ((lbl_80563BB8 * temp_f0_4) * temp_f0_4))));
+        var_f30 = temp_f2_5 + (var_f6_3 * (temp_b - temp_f2_5));
+        if (temp_f0_4 < lbl_80563BB0) var_f7_2 = lbl_80563BB0;
+        else if (temp_f0_4 > lbl_80563B88) var_f7_2 = lbl_80563B88;
+        else if (temp_f0_4 > sTimedUiGroupPayloadFloat_80563B90) var_f7_2 = -2.0f * temp_f0_4 * temp_f0_4 * temp_f0_4 + 3.0f * temp_f0_4 * temp_f0_4;
+        else var_f7_2 = -2.0f * temp_f0_4 * temp_f0_4 * temp_f0_4 - 3.0f * temp_f0_4 * temp_f0_4;
         temp_r0_3 = *((s32 *) (((u8 *) arg0) + 0xC));
         var_f6_4 = lbl_80563BB0;
+        temp_b = lbl_8055F400 + ((float) temp_r0_3);
         temp_f2_6 = lbl_8055F410 + ((float) temp_r0_3);
-        var_f29 = temp_f2_6 + (var_f7_2 * ((lbl_8055F400 + ((float) temp_r0_3)) - temp_f2_6));
-        var_f6_4 = (temp_f0_4 < lbl_80563BB0) ? (lbl_80563BB0) : ((temp_f0_4 > lbl_80563B88) ? (lbl_80563B88) : ((temp_f0_4 > sTimedUiGroupPayloadFloat_80563B90) ? ((temp_f0_4 * ((lbl_80563BB4 * temp_f0_4) * temp_f0_4)) + ((lbl_80563BB8 * temp_f0_4) * temp_f0_4)) : ((temp_f0_4 * ((lbl_80563BB4 * temp_f0_4) * temp_f0_4)) - ((lbl_80563BB8 * temp_f0_4) * temp_f0_4))));
+        var_f29 = temp_f2_6 + (var_f7_2 * (temp_b - temp_f2_6));
+        if (temp_f0_4 < lbl_80563BB0) var_f6_4 = lbl_80563BB0;
+        else if (temp_f0_4 > lbl_80563B88) var_f6_4 = lbl_80563B88;
+        else if (temp_f0_4 > sTimedUiGroupPayloadFloat_80563B90) var_f6_4 = -2.0f * temp_f0_4 * temp_f0_4 * temp_f0_4 + 3.0f * temp_f0_4 * temp_f0_4;
+        else var_f6_4 = -2.0f * temp_f0_4 * temp_f0_4 * temp_f0_4 - 3.0f * temp_f0_4 * temp_f0_4;
         temp_r0_4 = *((s32 *) (((u8 *) arg0) + 0x10));
+        temp_b = lbl_8055F408 + ((float) temp_r0_4);
         temp_f1_4 = lbl_8055F418 + ((float) temp_r0_4);
-        var_f28 = temp_f1_4 + (var_f6_4 * ((lbl_8055F408 + ((float) temp_r0_4)) - temp_f1_4));
+        var_f28 = temp_f1_4 + (var_f6_4 * (temp_b - temp_f1_4));
       }
       resetHighlightColor(&sp8);
     }
@@ -1854,7 +1889,7 @@ void fn_802625D4(void *arg0, s32 arg_sp0)
   drawPictureScaled(*((void **) (((u8 *) arg0) + 0x24)), var_r31, color2, sp10, spC, sTimedUiGroupPayloadFloat_80563B90, (float) (*((s32 *) (((u8 *) arg0) + 0xC))), (float) (*((s32 *) (((u8 *) arg0) + 0x10))));
   temp_r3 = *((void **) (((u8 *) arg0) + 0x18));
   {
-    char *name = (*((char *(*)(void **)) (((u8 *) (*temp_r3)) + 0xC)))(temp_r3);
+    char *name = (*(char *(**)(void **)) (((u8 *) (*temp_r3)) + 0xC))(temp_r3);
     drawTextLine(name, *((s32 *) (((u8 *) arg0) + 0x28)), sp8, 0x11, lbl_80563BBC + sp10, lbl_80563BC0 + spC, lbl_80563BC4, sTimedUiGroupPayloadFloat_80563B90, lbl_80563B88);
   }
 }
