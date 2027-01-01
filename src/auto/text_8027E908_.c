@@ -3063,7 +3063,7 @@ extern "C" int getUnlockableCount(void);
 extern "C" void *getUnlockableEntry(int);
 extern "C" int fn_8024FBD8(void *, int);
 extern "C" int stricmp(const char *, ...);
-extern "C" int lbl_8055C860;
+extern "C" int sCarCategoryNameUpper;
 #pragma push
 #pragma use_lmw_stmw off
 #pragma cplusplus on
@@ -3105,7 +3105,7 @@ extern "C" void buildAndPlaySequenceBuffer(int oldPos, int newPos, void *srcSeq,
     int entryIndex = 0;
     while (entryIndex < getUnlockableCount()) {
         char **carEntry = (char **)getUnlockableEntry(entryIndex);
-        if (((int (*)(const char *, const char *))stricmp)(carEntry[0], (const char *)&lbl_8055C860) == 0) {
+        if (((int (*)(const char *, const char *))stricmp)(carEntry[0], (const char *)&sCarCategoryNameUpper) == 0) {
             int triggerPos = *(int *)((char *)carEntry + 8);
             if (oldPos < triggerPos && newPos >= triggerPos)
                 destination->set(*(void **)((char *)carEntry + 4), 1, 0);
@@ -4275,7 +4275,7 @@ extern "C" void updateEbiEntryPanel(void *arg0) {
                         char name[0x14];
                         char text[0xc8];
                         if (lo < e[2] && hi >= e[2]) {
-                            if (((int (*)(char *, char *))stricmp)((char *)e[0], (char *)&lbl_8055C860) == 0) {
+                            if (((int (*)(char *, char *))stricmp)((char *)e[0], (char *)&sCarCategoryNameUpper) == 0) {
                                 char *s = (char *)getLocalizedText((int)(strs + 0xB3C));
                                 int c = 0x14; char *d = name;
                                 while ((*d++ = *s++) != 0) { if (--c <= 0) { d[-1] = 0; break; } }
