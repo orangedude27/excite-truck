@@ -4,7 +4,7 @@
 extern char lbl_8055E0E8[8];          /* this unit's 8-byte static-destructor record (.sbss) */
 extern void fn_8000D838(void *record);
 #define registerStaticDtorRecord fn_8000D838 /* tag the record 0x31 and push it on the global dtor chain */
-extern unsigned int lbl_8055E0F0;
+extern unsigned int staticDtorListEnd;
 extern unsigned int lbl_8055E0F4;
 #pragma scheduling 603
 #define STATIC_DTOR_LIST_END  0xFFFF0000 /* "not on the dtor list" marker / ctor return value */
@@ -42,17 +42,17 @@ extern unsigned int lbl_8055E0F4;
        the scheduling-off 406 baseline and settle the .ctors word.
      NOTE (untested lead, from a session that could not compile either): keep the
      assignment/return form and stop the scheduler reordering the two sdarel
-     stores — try `*(volatile unsigned int *)&lbl_8055E0F0 = STATIC_DTOR_LIST_END;`
+     stores — try `*(volatile unsigned int *)&staticDtorListEnd = STATIC_DTOR_LIST_END;`
      with `return STATIC_DTOR_LIST_END;` (target wants `stw r0,F4` before
      `stw r3,F0`), or a `#pragma scheduling off` around the two stores. */
 /* .ctors initializer for this translation unit: registers its static-destructor
    record (lbl_8055E0E8) on the global dtor chain, then seeds the module's two
-   state sentinels - STATIC_DTOR_LIST_END at lbl_8055E0F0 and END_OF_TABLE_SENTINEL
+   state sentinels - STATIC_DTOR_LIST_END at staticDtorListEnd and END_OF_TABLE_SENTINEL
    at lbl_8055E0F4 - and returns 0xFFFF0000, the value the caller set. */
 unsigned int registerDtor_8055E0E8(void) {
     registerStaticDtorRecord(&lbl_8055E0E8);
     lbl_8055E0F4 = END_OF_TABLE_SENTINEL;
-    lbl_8055E0F0 = STATIC_DTOR_LIST_END;
+    staticDtorListEnd = STATIC_DTOR_LIST_END;
     return STATIC_DTOR_LIST_END;
 }
 #undef registerStaticDtorRecord
