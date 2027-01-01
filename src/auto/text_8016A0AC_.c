@@ -66,7 +66,7 @@ s32 buildCoursePathGraph(void);
 extern char strMechaSimpleArrayTab[];
 extern char strMechaSimpleArray[];
 extern char lbl_80330654[];
-extern char lbl_8033062C[];
+extern char fmtRingFrame64Missing[];
 extern char fmtRingRadiusMissing[];
 extern char sRingCreatedLogMsg[];
 extern char strDashLine[];
@@ -843,7 +843,7 @@ s32 buildCoursePathGraph(void) {
                                             }
                                         }
                                     } else {
-                                        Abend_Log(&lbl_8033062C);
+                                        Abend_Log(&fmtRingFrame64Missing);
                                     }
                                 } else {
                                     Abend_Log(&fmtRingRadiusMissing);
