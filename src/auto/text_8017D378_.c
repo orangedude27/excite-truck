@@ -132,7 +132,7 @@ extern float randFloatInRange(int rngSlot, float minValue, float maxValue);
 extern void applyExternalImpulse(void *phob, int sourceId, int mergeKey, float *direction, float *contact, int tag, int contactOverride, void *owner, float magnitude);
 /* The blast's tunables: 1.0f, the minimum squared distance that still reacts,
    the contact-point jitter range, and how far the push is biased downwards. */
-extern float blastMinDistSq, floatOnePointZero, floatJitterMin, floatJitterMax, floatBlastDownBias;
+extern float blastMinDistSq, floatOnePointZero, blastJitterMin, floatJitterMax, floatBlastDownBias;
 #pragma cplusplus on
 /* A physics object (phob) as the blast sees it: only the "can this be pushed?"
    query, which is vtable slot 15, is called. */
@@ -208,13 +208,13 @@ extern "C" void applyRadialBlastAtPoint(float *origin, int sourceObject, float b
                     contactPoint[0] = ((Phob *)phob)->position.x + pushDir[0];
                     contactPoint[1] = ((Phob *)phob)->position.y + pushDir[1];
                     contactPoint[2] = ((Phob *)phob)->position.z + pushDir[2];
-                    jitter = randFloatInRange(3, floatJitterMin, floatJitterMax);
+                    jitter = randFloatInRange(3, blastJitterMin, floatJitterMax);
                     /* spin the push by shoving the contact point along the body's
                        right axis, then along its up axis */
                     contactPoint[0] += ((Phob *)phob)->rotation[0]*jitter;
                     contactPoint[1] += ((Phob *)phob)->rotation[1]*jitter;
                     contactPoint[2] += ((Phob *)phob)->rotation[2]*jitter;
-                    jitter = randFloatInRange(3, floatJitterMin, floatJitterMax);
+                    jitter = randFloatInRange(3, blastJitterMin, floatJitterMax);
                     contactPoint[0] += ((Phob *)phob)->rotation[6]*jitter;
                     contactPoint[1] += ((Phob *)phob)->rotation[7]*jitter;
                     contactPoint[2] += ((Phob *)phob)->rotation[8]*jitter;
