@@ -7340,23 +7340,19 @@ void decodeInputReport3e(s32 chan, u8 *data)
  */
 void decodeInputReport3f(s32 chan, u8* report)
 {
-    /* View of the control-block fields this decoder touches. */
+    /* View of the control-block fields this decoder touches that WPADCB does not
+     * name in the header: the accelerometer zero-g point, the status flag at +0x788
+     * (cleared for every accepted report) and the extension kind copied into
+     * WPADStatus::dev. */
     typedef struct {
-        u8 _head[0xA0];
-        u8 rxBufs[2][RX_BUFFER_SIZE]; /* 0xA0 decoded reports, double buffered */
-        u8 _gap160[0x788 - 0x160];
+        u8 _head[0x788];
         u32 extDisconnected;          /* 0x788 cleared for every accepted report */
         u8 _gap78C[0x7B4 - 0x78C];
-        s16 accX0g;                   /* 0x7B4 accelerometer zero-g point */
+        s16 accX0g;                   /* 0x7B4 accelerometer zero-g point (report 0x3E) */
         s16 accY0g;                   /* 0x7B6 */
         s16 accZ0g;                   /* 0x7B8 subtracted once the sample is complete */
-        u8 _gap7BA[0x7F8 - 0x7BA];
-        u32 dataFormat;               /* 0x7F8 WPADDataFormat the remote is set to */
-        s32 status;                   /* 0x7FC WPADResult of the last read */
-        u8 _gap800;
-        u8 extType;                   /* 0x801 WPADDeviceType of the attached extension */
-        u8 _gap802[0x806 - 0x802];
-        u8 rxBufIndex;                /* 0x806 which rxBufs[] holds the last report */
+        u8 _gap7BA[0x801 - 0x7BA];
+        u8 extType;                   /* 0x801 extension kind, copied to WPADStatus::dev */
     } CBView;
 
     WPADCB* pCb;
