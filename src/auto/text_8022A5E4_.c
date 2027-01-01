@@ -153,7 +153,7 @@ void startUiStyleSubsystem(void) {
     v6C = *(int *)(gUIStyleDefaultRecord + 0x6C); v70 = *(int *)(gUIStyleDefaultRecord + 0x70);
     v34 = *(float *)(gUIStyleDefaultRecord + 0x34); v5C = *(float *)(gUIStyleDefaultRecord + 0x5C);
     v60 = *(float *)(gUIStyleDefaultRecord + 0x60);
-    out = (struct Record74 *)gUIStyleRecords;
+    out = (struct UIStyleRecord *)gUIStyleRecords;
     for (i = 0; i < 0x80; i++) {
         out[0].b0 = b0;
         out[0].w4 = v4; out[0].w8 = v8; out[0].wC = vC; out[0].w10 = v10;
