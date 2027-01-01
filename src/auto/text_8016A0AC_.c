@@ -499,7 +499,7 @@ extern "C" void buildModelEntryPool(void* unused) {
     gModelEntryPool.count = 0;
     ringIndex = 1;
     while (gModelEntryPool.count + 1 <= gModelEntryPool.limit && ringIndex < 0x64) {
-        entry = &gModelEntryPool.data[((volatile Ctr804302F0 *)&gModelEntryPool)->count++];
+        entry = &gModelEntryPool.data[((volatile ModelEntryArray *)&gModelEntryPool)->count++];
         if (entry->flag != 0) {
             MRModel_ReleaseModel((void*)entry->handle);
             entry->flag = 0;
