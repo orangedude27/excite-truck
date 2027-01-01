@@ -734,23 +734,23 @@ extern "C" void parseBasisTransformFromNode(void *transform, void *valueNode, co
   {
           /* Two 24-byte groups (two 3x3 matrices of floats): byte-swap every
          4-byte group from big-endian file order to host order. */
-        u8 swap;
-        u8 *bytes = (u8 *) transform;
-        int block;
-        for (block = 0; block < 2; block++, bytes += 0x18)
+        u8 tmp;
+        u8 *dst = (u8 *) transform;
+        int group;
+        for (group = 0; group < 2; group++, dst += 0x18)
         {
-          swap = bytes[0]; bytes[0] = bytes[3]; bytes[3] = swap;
-          swap = bytes[1]; bytes[1] = bytes[2]; bytes[2] = swap;
-          swap = bytes[4]; bytes[4] = bytes[7]; bytes[7] = swap;
-          swap = bytes[5]; bytes[5] = bytes[6]; bytes[6] = swap;
-          swap = bytes[8]; bytes[8] = bytes[0xB]; bytes[0xB] = swap;
-          swap = bytes[9]; bytes[9] = bytes[0xA]; bytes[0xA] = swap;
-          swap = bytes[0xC]; bytes[0xC] = bytes[0xF]; bytes[0xF] = swap;
-          swap = bytes[0xD]; bytes[0xD] = bytes[0xE]; bytes[0xE] = swap;
-          swap = bytes[0x10]; bytes[0x10] = bytes[0x13]; bytes[0x13] = swap;
-          swap = bytes[0x11]; bytes[0x11] = bytes[0x12]; bytes[0x12] = swap;
-          swap = bytes[0x14]; bytes[0x14] = bytes[0x17]; bytes[0x17] = swap;
-          swap = bytes[0x15]; bytes[0x15] = bytes[0x16]; bytes[0x16] = swap;
+          tmp = dst[0]; dst[0] = dst[3]; dst[3] = tmp;
+          tmp = dst[1]; dst[1] = dst[2]; dst[2] = tmp;
+          tmp = dst[4]; dst[4] = dst[7]; dst[7] = tmp;
+          tmp = dst[5]; dst[5] = dst[6]; dst[6] = tmp;
+          tmp = dst[8]; dst[8] = dst[0xB]; dst[0xB] = tmp;
+          tmp = dst[9]; dst[9] = dst[0xA]; dst[0xA] = tmp;
+          tmp = dst[0xC]; dst[0xC] = dst[0xF]; dst[0xF] = tmp;
+          tmp = dst[0xD]; dst[0xD] = dst[0xE]; dst[0xE] = tmp;
+          tmp = dst[0x10]; dst[0x10] = dst[0x13]; dst[0x13] = tmp;
+          tmp = dst[0x11]; dst[0x11] = dst[0x12]; dst[0x12] = tmp;
+          tmp = dst[0x14]; dst[0x14] = dst[0x17]; dst[0x17] = tmp;
+          tmp = dst[0x15]; dst[0x15] = dst[0x16]; dst[0x16] = tmp;
         }
       return;
     }
