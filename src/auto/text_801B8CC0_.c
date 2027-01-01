@@ -229,9 +229,33 @@ static inline void transform_vec_scheduled_reload(float *out, const float *m, fl
         out[1] = z * m7 + (x * m1 + y * m4);
         out[2] = z * m8 + (x * m2 + y * m5);
     } else {
-        out[0] = in[2] * m[6] + (in[0] * m[0] + in[1] * m[3]);
-        out[1] = in[2] * m[7] + (in[0] * m[1] + in[1] * m[4]);
-        out[2] = in[2] * m[8] + (in[0] * m[2] + in[1] * m[5]);
+        {
+            float m3 = m[3];
+            float m0 = m[0];
+            float m6 = m[6];
+            float y = in[1];
+            float x = in[0];
+            float z = in[2];
+            out[0] = z * m6 + (x * m0 + y * m3);
+        }
+        {
+            float m4 = m[4];
+            float m1 = m[1];
+            float m7 = m[7];
+            float y = in[1];
+            float x = in[0];
+            float z = in[2];
+            out[1] = z * m7 + (x * m1 + y * m4);
+        }
+        {
+            float m5 = m[5];
+            float m2 = m[2];
+            float m8 = m[8];
+            float y = in[1];
+            float x = in[0];
+            float z = in[2];
+            out[2] = z * m8 + (x * m2 + y * m5);
+        }
     }
 }
 /* Same source as the out-of-line Mtx33MultVec (out = in * 3x3 m, safe in place). */
