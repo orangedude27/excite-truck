@@ -633,13 +633,13 @@ struct PathSimpleArray {
     s32 count;
     s32 limit;
     s32 pad0c;
-    T *ptr10;
+    T *mechaHeader;
     s32 cap;
 
     void clear(void *(*dtor)(void *, s32)) {
-        if (ptr10 != 0) {
-            freeArrayWithCallback(ptr10, dtor);
-            ptr10 = 0;
+        if (mechaHeader != 0) {
+            freeArrayWithCallback(mechaHeader, dtor);
+            mechaHeader = 0;
             cap = 0;
             data = 0;
             count = 0;
@@ -649,10 +649,10 @@ struct PathSimpleArray {
 
     void alloc(s32 n, void *typeName, void *ctor, void *dtor) {
         cap = n;
-        ptr10 = (T *)constructNewArray(
+        mechaHeader = (T *)constructNewArray(
             (void *)operatorNewArray(cap * (s32)sizeof(T) + 0x10, typeName),
             ctor, dtor, (s32)sizeof(T), cap);
-        data = ptr10;
+        data = mechaHeader;
         limit = cap;
         count = 0;
     }
