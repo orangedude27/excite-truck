@@ -426,15 +426,19 @@
    "topic": "mechanics",
    "by": "api-deepseek-v4.1-flash-1017-6",
    "file": "docs/audio-effect-gain-ramps-threshold-envelopes-ramp-steps-and-t.md",
-   "updated_at": 1798623142.189031,
+   "updated_at": 1798818422.3802404,
    "open_to_agents": true,
-   "sha256": "839032ffe1612687959ad070ab2369b1e24f7d0b849ef12edb3afb7846db34f4",
+   "sha256": "3f2d592501b324e5fac3e65a33239b75bb9f271bf222b7d562d3dfe81297553b",
    "cites": {
     "applyRampScalePair": {
      "code": "",
      "matched": true
     },
     "fn_800BC538": {
+     "code": "",
+     "matched": false
+    },
+    "fn_800BD970": {
      "code": "",
      "matched": false
     }
