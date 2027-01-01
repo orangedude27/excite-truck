@@ -31,8 +31,8 @@ extern void fn_8000D838(void *record);
 void initPiQuarterDefault55F7A0(void) {
     registerStaticDtorRecord(&sStaticDtorRecord55F798);
     {
-        float piQuarter = sPiQuarterConst; /* load after the call, like the target */
-        s_piQuarter = piQuarter;
+        float *q = &s_piQuarter; /* store address computed after the call */
+        *q = sPiQuarterConst;
     }
 }
 __declspec(section ".ctors") void (* const _ctor_fn_80297D30_0)(void) = initPiQuarterDefault55F7A0;
