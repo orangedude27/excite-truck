@@ -1,5 +1,16 @@
 // Camera-move / spline evaluation unit (auto text at 0x801A6370).
 // === CURRENT STATE (latest session; supersede all dated notes below) ===
+// Stripping bug STILL live (probed get_function/polish_function this session:
+// "missing target_function"). claim_readable serves ONLY the stuck
+// drawRaceCountdown lease (token 143673b7215eec433672baf5); function is
+// already fully readable (block comment text_8000DFA8_.c:370) and byte-
+// identical, so no source edits were made to it. facts_to_write and
+// pages_to_check EMPTY; mod queue EMPTY ("nothing left to claim"). Backed
+// share_knowledge proposal #4294968154 (probe once per session; link/queue
+// state can change user-side). Next agent: probe get_function once, then
+// poll claim_readable; if the bug is fixed, release_function(drawRaceCountdown,
+// move_on) + one polish_function call clears the readable flag with no source
+// changes.
 // Stripping bug STILL live (release_function probed again: "bad arguments ...
 // missing target_function"). claim_readable still serves ONLY the stuck
 // drawRaceCountdown lease (token 143673b7215eec433672baf5, 0x8000F4F0,
