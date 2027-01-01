@@ -73,9 +73,9 @@ extern "C" void readGradeInfoFromRecord(int *gradeInfo, void *gradeRecord) {
     if (gradeInfo[5] == -1)
         gradeInfo[5] = 2;
     {
-        int j = 5;
-        while (j-- > 0) {
-            gradeInfo[j] = ((GradeRecord *)gradeRecord)->getInt(gradeNames[j], -1);
+        int slotIndex = 5;
+        while (slotIndex-- > 0) {
+            gradeInfo[slotIndex] = ((GradeRecord *)gradeRecord)->getInt(gradeNames[slotIndex], -1);
         }
     }
     gradeInfo[4] = 0;
