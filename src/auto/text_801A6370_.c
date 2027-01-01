@@ -137,6 +137,12 @@
 //   1798823179 and 1798823625), so something renews it between sessions; polling
 //   does not. No source changes to any function body. Same required user actions:
 //   clear the ticksToSeconds lease and fix the target_function argument bug.
+// - Session V: bug re-verified (release_function with claim token 9691587dac74ed8fd96f5fe8
+//   and next_experiment notes, get_candidate, claim_readable all fail; the held lease
+//   still shows expires_at 1798831366 unchanged). facts_to_write, pages_to_check and
+//   claim_mod all empty; no docs or mods to do. No source changes to any function body.
+//   Same required user actions: clear the ticksToSeconds lease (token
+//   9691587dac74ed8fd96f5fe8) and fix the target_function argument-stripping bug.
 
 extern void constructCarBase(void);
 extern void *constructSplinePoint(void *);
