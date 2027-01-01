@@ -425,7 +425,7 @@ extern "C" void fn_8027EEE4(int arg0) {
     extern char lbl_803481F8[];
     extern char lbl_804B3018[];
     extern int lbl_8055C7D8;
-    extern int lbl_8055C7D0;
+    extern int sTitleFieldName;
     extern int dbgEmptyLabel;
     char buffer[100];
     int objects[6][5];
@@ -454,7 +454,7 @@ extern "C" void fn_8027EEE4(int arg0) {
     arg0 = ((int (*)(int, int))getLocalizedText)((int)lbl_803481F8, (int)lbl_804B3018);
     three = 3;
     objects[1][3] = 0;
-    objects[1][0] = (int)&lbl_8055C7D0;
+    objects[1][0] = (int)&sTitleFieldName;
     objects[1][1] = three;
     objects[1][2] = arg0;
     objects[1][4] = zero;
@@ -521,7 +521,7 @@ extern "C" void fn_8027F09C(int arg0) {
     extern int getLocalizedText(int);
     extern char lbl_802FA8AC[];
     extern char lbl_804B3018[];
-    extern int lbl_8055C7D0;
+    extern int sTitleFieldName;
     extern int lbl_8055C7D8;
     struct Local {
         int args[30];
@@ -547,7 +547,7 @@ extern "C" void fn_8027F09C(int arg0) {
     local.args[9] = z0;
     result1 = getLocalizedText((int)(base + 0x40C));
     local.args[12] = result1;
-    local.args[10] = (int)&lbl_8055C7D0;
+    local.args[10] = (int)&sTitleFieldName;
     local.args[11] = 3;
     z2 = 0;
     local.args[13] = z1;
@@ -659,7 +659,7 @@ extern "C" void fn_8027F288(Fn8027F288Obj *arg0, Fn8027F288Obj *arg1) {
     extern char lbl_80347E50[];
     extern char lbl_802FA8D8[];
     extern int lbl_802FA93C[];
-    extern int lbl_8055C7D0, lbl_8055C7D8, lbl_8055C7E4, lbl_8055C7EC;
+    extern int sTitleFieldName, lbl_8055C7D8, lbl_8055C7E4, lbl_8055C7EC;
     extern float sFourFloat_805641F8, sFillComplete, sZeroFloat_80564200;
     extern void *gCareerManager;
     extern unsigned int gSelectedEntry;
@@ -787,7 +787,7 @@ extern "C" void fn_8027F288(Fn8027F288Obj *arg0, Fn8027F288Obj *arg1) {
     frame.obj[6].flags = zero;
     frame.obj[6].id = zero;
     frame.obj[7].value = (void *)getLocalizedText((int)(strings + 0x3A8));
-    frame.obj[7].label = (void *)&lbl_8055C7D0;
+    frame.obj[7].label = (void *)&sTitleFieldName;
     frame.obj[7].type = three;
     frame.obj[7].flags = zero;
     frame.obj[7].id = zero;
