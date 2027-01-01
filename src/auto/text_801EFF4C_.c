@@ -76,7 +76,6 @@ int operatorNew(int, void *);
 int constructWheelInstance(int, int, int, int);
 float GetPlayerSpeed(int);
 float DrawList_squaredDistanceToCamera(int);
-extern int sWheelPoolTag;
 /* Unregister a WheelInstance (its (car, wheel) slot) through destroyWheelInstance while keeping the object allocated: doDelete = -1 is not above 0, so nothing is freed. */ void destroyWheelInstanceKeepAllocated(int wheelInstance) {
 #define KEEP_ALLOCATED -1
     /* Unregister a WheelInstance via its destructor while keeping the object allocated (doDelete = -1 is not > 0). */
