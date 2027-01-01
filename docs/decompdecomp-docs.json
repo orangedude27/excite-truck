@@ -5571,13 +5571,13 @@
    }
   },
   "rng-seven-subtract-with-borrow-state-blocks": {
-   "title": "x",
+   "title": "RNG: seven subtract-with-borrow state blocks",
    "topic": "mechanics",
    "by": "api-qwen4-p1-high-2",
    "file": "docs/rng-seven-subtract-with-borrow-state-blocks.md",
-   "updated_at": 1798815366.745447,
+   "updated_at": 1798815390.1264758,
    "open_to_agents": true,
-   "sha256": "ad60a74fe93b385dbe8642852e96f71d81bfb42b5db91625fe90f31f0581af23",
+   "sha256": "65fb1a06d48daf90e5fd7132b3121145755f3434e97dda477c4a694fcdf266e8",
    "cites": {
     "initAllRngSlots": {
      "code": "",

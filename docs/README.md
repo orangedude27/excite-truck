@@ -68,6 +68,7 @@ Written in decompdecomp from the decompiled code. Written pages can be edited he
 - [Render subsystem shutdown](render-subsystem-shutdown.md)
 - [Replay overlay and debug replay: the replay clock, Replay:\* HUD and the cscript movie loop](replay-overlay-and-debug-replay-the-replay-clock-replay-hud.md)
 - [Replay overlay HUD and sound-test command list](replay-overlay-hud-and-sound-test-command-list.md)
+- [RNG: seven subtract-with-borrow state blocks](rng-seven-subtract-with-borrow-state-blocks.md)
 - [Role entry table: the race role slots, their lon windows and start times](role-entry-table-the-race-role-slots-their-lon-windows-and-s.md)
 - [Scene node transforms and rotation interpolation](scene-node-transforms-and-rotation-interpolation.md)
 - [Selection-mode-2 career unlock popups](selection-mode-2-career-unlock-popups.md)
@@ -99,7 +100,6 @@ Written in decompdecomp from the decompiled code. Written pages can be edited he
 - [Weather: the level weather state, rain/thunder sound machine and race-state floats](weather-the-level-weather-state-rain-thunder-sound-machine-a.md)
 - [Wii Home-button menu handover](wii-home-button-menu-handover.md)
 - [WPAD extended DPD: one sample split over reports 0x3E and 0x3F](wpad-extended-dpd-one-sample-split-over-reports-0x3e-and-0x3.md)
-- [x](rng-seven-subtract-with-borrow-state-blocks.md)
 - [Zone-Lite track-line display: zonelite.tex and the start/lap/finish model slots](zone-lite-track-line-display-zonelite-tex-and-the-start-lap.md)
 
 ## Assets and file formats

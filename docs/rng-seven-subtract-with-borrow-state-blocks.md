@@ -1,6 +1,6 @@
-# x
+# RNG: seven subtract-with-borrow state blocks
 
-# RNG system
+# RNG: seven subtract-with-borrow state blocks
 
 The game's randomness comes from seven independent state blocks at 0x804223F8
 (`gRngStateBuffer`, seven `RngState` entries of `RNG_STATE_SIZE` = 0x19C bytes each).
