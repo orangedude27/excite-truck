@@ -109,7 +109,7 @@ extern int lbl_802FA63C[5];
 extern char dbgEmptyLabel[];
 extern char sEmptyItemLabel[];
 extern char sDecimalFormat[];
-extern char lbl_8055C264[];
+extern char sTrophyElementName[];
 extern char lbl_8055C26C[];
 extern char lbl_8055C274[];
 extern char lbl_8055C27C[];
@@ -120,7 +120,7 @@ extern char lbl_8055C28C[];
 __declspec(section ".sdata") extern char dbgEmptyLabel[];
 __declspec(section ".sdata") extern char sEmptyItemLabel[];
 __declspec(section ".sdata") extern char sDecimalFormat[];
-__declspec(section ".sdata") extern char lbl_8055C264[];
+__declspec(section ".sdata") extern char sTrophyElementName[];
 __declspec(section ".sdata") extern char lbl_8055C26C[];
 __declspec(section ".sdata") extern char lbl_8055C274[];
 __declspec(section ".sdata") extern char lbl_8055C27C[];
@@ -288,8 +288,8 @@ extern "C" int runAchievementLevelDialog(void **arg0) {
     Entry entries[13] = {
         Entry(onAchievementScriptValue, dbgEmptyLabel, 2),
         Entry(button),
-        Entry(0x13, lbl_8055C264, &dialog, 0, 0),
-        Entry(3, lbl_8055C264, (char *)button + 0x20, 0, 0),
+        Entry(0x13, sTrophyElementName, &dialog, 0, 0),
+        Entry(3, sTrophyElementName, (char *)button + 0x20, 0, 0),
         Entry(3, base + 0x134, ((void *(*)(int))getAchievementSrcCoefId)(*(int *)((char *)arg0 + 0x18)), 0, 0),
         Entry(base + 0x148, ((Pair *)(base + 0xC0))[*(int *)((char *)arg0 + 0x24)].b),
         Entry(3, lbl_8055C26C, levelBuf[0], 0, 0),
@@ -563,13 +563,13 @@ int runAchievementLevelSelector(void **arg0)
   *((void ***) ((((char *) frame) + 0x2A4) - 8)) = (void **) (&(*((void **) ((((char *) frame) + 0xB8) - 8))));
   *((int *) ((((char *) frame) + 0x2A8) - 8)) = 0;
   *((int *) ((((char *) frame) + 0x2AC) - 8)) = 0;
-  *((void **) ((((char *) frame) + 0x2B0) - 8)) = lbl_8055C264;
+  *((void **) ((((char *) frame) + 0x2B0) - 8)) = sTrophyElementName;
   *((int *) ((((char *) frame) + 0x2B4) - 8)) = 0x13;
   *((void ***) ((((char *) frame) + 0x2B8) - 8)) = (void **) (&(*((void **) ((((char *) frame) + 0x1B4) - 8))));
   *((int *) ((((char *) frame) + 0x2BC) - 8)) = 0;
   *((int *) ((((char *) frame) + 0x2C0) - 8)) = 0;
   *((int *) ((((char *) frame) + 0x2C8) - 8)) = 3;
-  *((void **) ((((char *) frame) + 0x2C4) - 8)) = lbl_8055C264;
+  *((void **) ((((char *) frame) + 0x2C4) - 8)) = sTrophyElementName;
   *((void **) ((((char *) frame) + 0x2CC) - 8)) = ((char *) arg0) + 0x60;
   *((int *) ((((char *) frame) + 0x2D0) - 8)) = 0;
   *((int *) ((((char *) frame) + 0x2D4) - 8)) = 0;
