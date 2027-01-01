@@ -771,7 +771,7 @@ s32 buildCoursePathGraph(void) {
         bMgr->limit = 0;
     }
     bMgr->cap = 0x24;
-    bMgr->ptr10 = (Entry28 *)constructNewArray(
+    bMgr->ptr10 = (ModelEntry *)constructNewArray(
         (void *)operatorNewArray(bMgr->cap * 0x2c + 0x10, &lbl_803304F8),
         initModelBEntryElement, (void *)releaseModelEntryElement, 0x2c, bMgr->cap);
     gs->bMgr.data = bMgr->ptr10;
