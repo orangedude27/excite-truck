@@ -471,7 +471,7 @@ extern "C" void applyForceChassisOverride(void *outList, s32 contextId) {
     };
     struct DavMapHolder { char pad[0x80]; DavMapInterface *iface; };
     extern char sCarOverrideNoneName;
-    extern char lbl_80558C1C;
+    extern char sCarIndexKeyFormat;
     extern void boundedSprintf(void *, s32, const char *, ...);
     extern int stricmp(const char *, const char *);
     register const char *strings;
@@ -504,7 +504,7 @@ extern "C" void applyForceChassisOverride(void *outList, s32 contextId) {
         } else {
             char carKey[0x20];
             char *resultName;
-            boundedSprintf(carKey, 0x20, &lbl_80558C1C, i + 1);
+            boundedSprintf(carKey, 0x20, &sCarIndexKeyFormat, i + 1);
             resultName = nameIface->get(carKey, carTypeName);
             if (stricmp(resultName, &sCarOverrideNoneName) != 0) {
                 entry[10] = *(s32 *)((char *)findRecordByName(resultName, 0) + 4);
