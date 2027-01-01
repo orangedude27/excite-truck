@@ -6,6 +6,8 @@ __declspec(section ".sdata") extern u8 lbl_805591F8[];
  static inline s32 fn_800C0E7C_fxmul(s32 a, s32 b) {
      return (s32)(((s64)a * b) >> 20);
  }
+/* Scale `v` by the 12.20 ramp factor `tbl[idx]`: the ramp-step multiply, named after
+ * applyRampScalePair (0x800BD710) whose odd/even step pairs index the table doubled. */
 static inline s32 fn_800BD710_scale(s32 v, s32 *tbl, s32 idx) {
     return fn_800C0E7C_fxmul(v, tbl[idx]);
 }
@@ -1988,6 +1990,7 @@ __declspec(section ".sdata") extern const char lbl_805591F0[], lbl_805591F4[];
 #pragma use_lmw_stmw off
 extern "C" s32 fn_800AB528(void *arg0, void *arg1, s32 arg2, u8 arg3, u8 arg4, s32 *arg5) {
     extern s32 VFiPFSTR_StrCmp(void *, s32);
+    extern s32 VFiPFENT_LoadLFNEntryFieldsFromBuf(void *, void *);
     extern s32 VFiPFENT_loadEntryNumericFieldsFromBuf(void *, void *);
     extern u8 VFiPFENT_CalcCheckSum(u8 *);
     extern s32 VFiPFENT_ITER_IsAtLogicalEnd(void *);
@@ -2002,7 +2005,7 @@ extern "C" s32 fn_800AB528(void *arg0, void *arg1, s32 arg2, u8 arg3, u8 arg4, s
     extern const char lbl_805591F0[];
     extern const char lbl_805591F4[];
     u8 nameBuf[16];
-    volatile s32 sp14;
+    s32 sp14;
     u32 sp10, spC, sp8;
     s32 var_r23;
     s32 var_r30;
@@ -2031,7 +2034,7 @@ extern "C" s32 fn_800AB528(void *arg0, void *arg1, s32 arg2, u8 arg3, u8 arg4, s
     ((u8 *)arg1)[0x20C] = 0;
     *(s16 *)arg1 = 0;
     if ((*(u32 *)((const u8 *)vfManagerBlock + 0x60) & 2) == 2) {
-        var_r23 = VFiPFFSTR_ParsePathNumber(arg2, (s32 *)&sp14);
+        var_r23 = VFiPFFSTR_ParsePathNumber(arg2, &sp14);
     }
     if ((u32)var_r23 == 1) {
         steps = sp14 - 1;
@@ -2062,82 +2065,85 @@ extern "C" s32 fn_800AB528(void *arg0, void *arg1, s32 arg2, u8 arg3, u8 arg4, s
             }
             var_r23 = value & ((s32)(-value | value) >> 31);
         }
-loop_16:
-        if (var_r23 != 0) {
-            return var_r23;
-        }
-        if ((self[0x57] & 0xF) == 0xF) {
-            if (VFiPFENT_LoadLFNEntryFieldsFromBuf(arg1, self + 0x4C) != 0) {
-                return 3;
+        for (;; var_r23 = vfDirIterNextEntry(self, 0)) {
+            if (var_r23 != 0) {
+                return var_r23;
             }
-            if ((self[0x4C] & 0x40) != 0) {
-                prev = *(s32 *)self;
-                *(void **)(self + 4) = vol;
-                vol = *(void **)(self + 0x3C);
-                shift = *(u8 *)((u8 *)vol + 0x20) - 5;
-                *(s32 *)(self + 0x40) = -1;
-                big = 1 << shift;
-                *(u8 *)(self + 0x6C) = shift;
-                *(s16 *)(self + 0x4A) = (s16)(big - 1);
-                *(s32 *)self = sp14;
-                attempt = VFiPFENT_ITER_seek(self, 0);
-                var_r23 = attempt;
-                if (attempt != 0) {
-                    *(s32 *)self = prev;
-                    VFiPFENT_ITER_seek(self, 0);
-                } else {
-                    if ((u32)(*(s32 *)(self + 0x44) + 0x10000) == 0xFFFF) {
-                        value = 0x10;
-                    } else {
-                        value = readVolumeData(*(void **)(self + 4), self + 0x4C, *(u32 *)(self + 0x44), *(u16 *)(self + 0x48), 0x20, &spC, 0);
-                        tmp = 0x11;
-                        if (spC == 0x20) {
-                            tmp = value;
-                        }
-                        value = tmp;
-                    }
-                    var_r23 = value & ((s32)(-value | value) >> 31);
-                }
-                if (var_r23 != 0) {
-                    return var_r23;
-                }
-                flag = self[0x57];
-                if (flag == 0) {
-                    flag = 0x40;
-                }
-                if ((var_r27 & 0x80) != 0) {
-                    var_r27 &= 0x7F;
-                    var_r28 &= 0x7F;
-                    if (((var_r27 != 0) && (var_r27 != (var_r27 & flag))) || ((var_r28 != 0) && (var_r28 == (var_r28 & flag)))) {
-                        var_r23 = -1;
-                    }
-                } else if ((var_r27 != 0x7F) && ((u32)flag != (u32)var_r27) && ((!(flag & var_r27)) || (flag & var_r28))) {
-                    var_r23 = -1;
-                }
-                if (var_r23 == -1) {
-                    return 0;
-                }
-                if ((flag & 8) != 0) {
+            if ((self[0x57] & 0xF) == 0xF) {
+                if (VFiPFENT_LoadLFNEntryFieldsFromBuf(arg1, self + 0x4C) != 0) {
                     return 3;
                 }
-                VFiPFENT_LoadEntryShortName(arg1, self + 0x4C);
-                if (vfPathMatchFileNameWithPattern((s32)((u8 *)arg1 + 0x20E), (s32 *)arg2, 0) != 0) {
-                    VFiPFENT_loadEntryNumericFieldsFromBuf(arg1, self + 0x4C);
-                    *(s32 *)((u8 *)arg1 + 0x238) = *(s32 *)(self + 0x44);
-                    *(u16 *)((u8 *)arg1 + 0x23C) = *(u16 *)(self + 0x48);
-                    *(void **)((u8 *)arg1 + 0x22C) = *(void **)(self + 0x3C);
-                    if ((((u8 *)arg1)[0x21C] & 0x10) && (*(s32 *)((u8 *)arg1 + 0x234) == 0)) {
-                        *(u32 *)((u8 *)arg1 + 0x234) = 1;
-                    }
-                    *arg5 = 1;
-                    return 0;
+                if ((self[0x4C] & 0x40) != 0) {
+                } else {
+                    continue;
                 }
-                goto block_107;
+            } else {
+                return 0;
             }
-            var_r23 = vfDirIterNextEntry(self, 0);
-            goto loop_16;
+            steps = sp14;
+            prev = *(s32 *)self;
+            vol = *(void **)(self + 0x3C);
+            *(void **)(self + 4) = vol;
+            shift = *(u8 *)((u8 *)vol + 0x20) - 5;
+            *(s32 *)(self + 0x40) = -1;
+            big = 1 << shift;
+            *(u8 *)(self + 0x6C) = shift;
+            *(s16 *)(self + 0x4A) = (s16)(big - 1);
+            *(s32 *)self = steps;
+            attempt = VFiPFENT_ITER_seek(self, 0);
+            var_r23 = attempt;
+            if (attempt != 0) {
+                *(s32 *)self = prev;
+                VFiPFENT_ITER_seek(self, 0);
+            } else {
+                if ((u32)(*(s32 *)(self + 0x44) + 0x10000) == 0xFFFF) {
+                    value = 0x10;
+                } else {
+                    value = readVolumeData(*(void **)(self + 4), self + 0x4C, *(u32 *)(self + 0x44), *(u16 *)(self + 0x48), 0x20, &spC, 0);
+                    tmp = 0x11;
+                    if (spC == 0x20) {
+                        tmp = value;
+                    }
+                    value = tmp;
+                }
+                var_r23 = value & ((s32)(-value | value) >> 31);
+            }
+            if (var_r23 != 0) {
+                return var_r23;
+            }
+            flag = self[0x57];
+            if (flag == 0) {
+                flag = 0x40;
+            }
+            if ((var_r27 & 0x80) != 0) {
+                var_r27 &= 0x7F;
+                var_r28 &= 0x7F;
+                if (((var_r27 != 0) && (var_r27 != (var_r27 & flag))) || ((var_r28 != 0) && (var_r28 == (var_r28 & flag)))) {
+                    var_r23 = -1;
+                }
+            } else if ((var_r27 != 0x7F) && ((u32)flag != (u32)var_r27) && ((!(flag & var_r27)) || (flag & var_r28))) {
+                var_r23 = -1;
+            }
+            if (var_r23 == -1) {
+                return 0;
+            }
+            if ((flag & 8) != 0) {
+                return 3;
+            }
+            VFiPFENT_LoadEntryShortName(arg1, self + 0x4C);
+            if (vfPathMatchFileNameWithPattern((s32)((u8 *)arg1 + 0x20E), (s32 *)arg2, 0) != 0) {
+                VFiPFENT_loadEntryNumericFieldsFromBuf(arg1, self + 0x4C);
+                *(s32 *)((u8 *)arg1 + 0x238) = *(s32 *)(self + 0x44);
+                *(u16 *)((u8 *)arg1 + 0x23C) = *(u16 *)(self + 0x48);
+                *(void **)((u8 *)arg1 + 0x22C) = *(void **)(self + 0x3C);
+                if ((((u8 *)arg1)[0x21C] & 0x10) && (*(s32 *)((u8 *)arg1 + 0x234) == 0)) {
+                    *(u32 *)((u8 *)arg1 + 0x234) = 1;
+                }
+                *arg5 = 1;
+                return 0;
+            }
+            goto block_107;
         }
-        return 0;
     }
     goto loop_106_check;
 loop_106_body:
@@ -2194,10 +2200,10 @@ loop_106_body:
             *arg5 = 1;
             return 0;
         }
-        if (vfPathMatchFileNameWithPattern((s32)((u8 *)arg1 + 0x20E), (s32 *)arg2, 0) != 0) {
+        if (vfPathMatchFileNameWithPattern((s32)&((u8 *)arg1)[0x20E], (s32 *)arg2, 0) != 0) {
             if ((self[0x58] & 0x18) != 0) {
                 
-                VFiPFPATH_getLongNameformShortName((void *)((u8 *)arg1 + 0x20E), nameBuf, self[0x58]);
+                VFiPFPATH_getLongNameformShortName((void *)&((u8 *)arg1)[0x20E], nameBuf, self[0x58]);
                 len = VFiPFPATH_transformInUnicode((s16 *)arg1, (s32)nameBuf);
                 chunks = len / 13;
                 var_r23 = len % 13;
