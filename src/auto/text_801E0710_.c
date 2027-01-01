@@ -917,9 +917,9 @@ extern f32 lbl_80562C78, lbl_80562C7C, lbl_80562C8C, lbl_80562CA0, lbl_80562CA4;
  * dirty (+0x259D) and its speed (+0x258C) is rising, otherwise decay it ~1/90 per frame, then
  * pick the arrow/outline colors redrawBoostAreas tints with (timer up: yellow arrow + white
  * outline; else on-area: red arrow + white outline; else: gray arrow, no outline). */
-void updateBoostSlotGlow(void *boost) {
-    u8 *areaIds = (u8 *)boost;  /* walks BoostMan.slotArea[4] at +0x6C, 4 bytes apart */
-    u8 *slot = (u8 *)boost;     /* walks the slot at +0x0C, 0x18 bytes apart */
+void updateBoostSlotGlow(void *boostMan) {
+    u8 *areaIds = (u8 *)boostMan;  /* walks BoostMan.slotArea[4] at +0x6C, 4 bytes apart */
+    u8 *slot = (u8 *)boostMan;     /* walks the slot at +0x0C, 0x18 bytes apart */
     s32 i;
 
     for (i = 0; i < GetRacerCount(); areaIds += 4, slot += 0x18, i++) {
