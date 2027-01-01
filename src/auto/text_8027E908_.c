@@ -911,7 +911,7 @@ void *destroyEbiListItem(struct EbiListItem *widget, int freeMemory) {
 #undef WIDGET_VTABLE
 
 #pragma scheduling on
-int fn_8027F958(int *selection, void *collection) {
+int runEntryPageMenu(int *selection, void *collection) {
     struct Fn8027F958State {
         char pad[0x50];
         struct Fn8027F834List list;
@@ -2904,7 +2904,7 @@ void initCareerManagerThunk(void) {
 
 #pragma cplusplus on
 extern "C" unsigned char lbl_8055F67C;
-extern "C" int fn_8027F958(int *, void *);
+extern "C" int runEntryPageMenu(int *, void *);
 extern "C" int buildEbiRecordListItem(int *, void *, int *, void *);
 extern "C" void showCareerDifficultyUnlockPopup(int);
 extern "C" void *constructChassisList(int);
@@ -3016,7 +3016,7 @@ extern "C" int selectMenuItemValue(int *selectedValue, void *itemList, const int
     int prevNode = selNode;
     keepGoing = firstItemMode == 0;
     changed = 0;
-    while (keepGoing != 0 || fn_8027F958(&selNode, itemList) != 0) {
+    while (keepGoing != 0 || runEntryPageMenu(&selNode, itemList) != 0) {
         Node *curNode = ((List *)itemList)->at(selNode);
         if (selNode != prevNode) {
             selChild = 0;
