@@ -1200,6 +1200,7 @@ extern "C" void *fn_8024F17C(void *arg0, void **arg1, s32 *arg2, s32 *arg3, void
     M2C_FIELD(arg0, s32, 0xC0) = 1;
     return arg0;
 }
+#pragma pop
 #pragma cplusplus off
 typedef unsigned int u32;
 extern unsigned char s_menuArtObjectVtable[];
