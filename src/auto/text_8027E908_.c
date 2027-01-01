@@ -2784,7 +2784,7 @@ extern "C" int selectNextEbiRecord(void) {
     }
     return 0;
 }
-extern "C" int fn_80283E28(void) {
+extern "C" int selectPreviousEbiRecord(void) {
     class Child {
     public:
         virtual void d0();
