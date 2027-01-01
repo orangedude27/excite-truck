@@ -9760,7 +9760,7 @@ return vfPathMatchFileNameWithPattern(name, (s32 *)pattern, 1) == 0;
 }
 
 extern "C" s32 VFiPFPATH_cmpNameImpl(u8 *, u8 *, s32 *);
-extern "C" u8 lbl_80559218;
+extern "C" u8 sStarDotPattern;
 /* Compare a path component name against a pattern name, handling special "."/".." cases and "*." extension matching. */
 extern "C" s32 VFiPFPATH_cmpName(void *name, s32 pathEntry, s32 exactMatch) {
     s32 result = 0;
@@ -9780,7 +9780,7 @@ extern "C" s32 VFiPFPATH_cmpName(void *name, s32 pathEntry, s32 exactMatch) {
         exactMatch == 0) {
         return 1;
     }
-    if (strCmpBytes(pattern, &lbl_80559218) == 0) {
+    if (strCmpBytes(pattern, &sStarDotPattern) == 0) {
         goto test;
         do {
             scan = scan + 1;

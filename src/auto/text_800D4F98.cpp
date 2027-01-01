@@ -2171,7 +2171,7 @@ extern "C" s32 vfPathCmpNameUni(s32 name, s32 pattern);
 
 
 extern "C" s32 VFiPFPATH_cmpNameImpl(u8 *, u8 *, s32 *);
-extern "C" u8 lbl_80559218;
+extern "C" u8 sStarDotPattern;
 extern "C" s32 VFiPFPATH_cmpName(void *name, s32 pathEntry, s32 exactMatch);
 
 
