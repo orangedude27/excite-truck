@@ -425,36 +425,36 @@ void updateProxPairPredictions(Proxer *proxer) {
     void *rowBase;
     leagueRadius = F(getLeagueData(-1), 4);
     getLeagueData(-1);
-    pairCount = I(proxer, 0) * (I(proxer, 0) - 1) / 2;
+    pairCount = proxer->carCount * (proxer->carCount - 1) / 2;
     touchThreshold = leagueRadius * sProxTouchScale;
     maxTime = sProxMaxTime; velocityFloor = sProxVelocityFloor; zero = f_zero;
     limitScale = sProxLimitScale; halfScale = sProxHalfScale; defaultTime = sProxDefaultTime;
     pairIndex = 0;
     pairOffset = 0;
     for (; pairIndex < pairCount; pairOffset += 0x2c, pairIndex++) {
-        rowStride = I(proxer, 0xc);
-        pair = (char *)I(proxer, 8) + pairOffset;
-        rowBase = (void *)I(proxer, 0x10);
-        rowA = (char *)rowBase + I(pair, 0xc) * rowStride;
-        rowB = (char *)rowBase + I(pair, 0x14) * rowStride;
-        F(pair, 0x24) = F(rowB, 8) - F(rowA, 8);
-        F(pair, 0x28) = F(rowB, 0xc) - F(rowA, 0xc);
-        pair2 = (char *)I(proxer, 8) + pairOffset;
-        F(pair2, 0x1c) = F(rowB, 0) - F(rowA, 0);
-        F(pair2, 0x20) = F(rowB, 4) - F(rowA, 4);
-        xA = F(rowA, 4);
-        xB = F(rowB, 4);
+        rowStride = proxer->rowStride;
+        pair = (char *)proxer->pairs + pairOffset;
+        rowBase = (void *)proxer->rows;
+        rowA = (char *)rowBase + ((ProxPair *)pair)->indexA * rowStride;
+        rowB = (char *)rowBase + ((ProxPair *)pair)->indexB * rowStride;
+        ((ProxPair *)pair)->dSpeed = ((ProxRow *)rowB)->speed - ((ProxRow *)rowA)->speed;
+        ((ProxPair *)pair)->dVelocity = ((ProxRow *)rowB)->velocity - ((ProxRow *)rowA)->velocity;
+        pair2 = (char *)proxer->pairs + pairOffset;
+        ((ProxPair *)pair2)->dx = ((ProxRow *)rowB)->x - ((ProxRow *)rowA)->x;
+        ((ProxPair *)pair2)->dz = ((ProxRow *)rowB)->z - ((ProxRow *)rowA)->z;
+        xA = ((ProxRow *)rowA)->z;
+        xB = ((ProxRow *)rowB)->z;
         dz = xB - xA;
-        if ((float)__fabs(dz) > F(proxer, 0x14) * halfScale && !((B(rowA, 0x16) | B(rowB, 0x16)) & 8)) {
+        if ((float)__fabs(dz) > proxer->time * halfScale && !((((ProxRow *)rowA)->state | ((ProxRow *)rowB)->state) & 8)) {
             sign = dz > zero ? sProxOne : sNegativeOne;
-            dz += F(proxer, 0x14) * -sign;
+            dz += proxer->time * -sign;
         }
         nearFlag = 0;
-        F((char *)I(proxer, 8) + pairOffset, 0x20) = dz;
-        if ((float)__fabs(dz) < touchThreshold && carsCollisionTouch(I((char *)I(proxer, 8) + pairOffset, 0xc), I((char *)I(proxer, 8) + pairOffset, 0x14)))
+        ((ProxPair *)((char *)proxer->pairs + pairOffset))->dz = dz;
+        if ((float)__fabs(dz) < touchThreshold && carsCollisionTouch(((ProxPair *)((char *)proxer->pairs + pairOffset))->indexA, ((ProxPair *)((char *)proxer->pairs + pairOffset))->indexB))
             nearFlag = 1;
-        B((char *)I(proxer, 8) + pairOffset, 0) = nearFlag;
-        F((char *)I(proxer, 8) + pairOffset, 4) = defaultTime;
+        ((ProxPair *)((char *)proxer->pairs + pairOffset))->near = nearFlag;
+        ((ProxPair *)((char *)proxer->pairs + pairOffset))->time = defaultTime;
         if (B(rowA, 0x16) & B(rowB, 0x16)) {
             __repair_phase_pair = (char *)I(proxer, 8) + pairOffset;
             if (!B(__repair_phase_pair, 0)) {
