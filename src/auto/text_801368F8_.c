@@ -72,7 +72,7 @@ extern void *getDeitySlotThunk(s32);
 #pragma push
 #pragma scheduling invalid_target   /* scheduling off: buildProxerTable and linkProxerRows only match unscheduled */
 extern const char sProxerPairsAllocTag[];   /* allocation tag: "proxer delta." */
-extern const char lbl_8032BEA8[];   /* allocation tag: "proxer tab" */
+extern const char sProxerRowsAllocTag[];   /* allocation tag: "proxer tab" */
 extern void *operatorNewArray(s32 size, const char *tag);
 extern void *taggedMemAlloc(const char *tag, s32 size);
 extern s32 constructNewArray();
@@ -103,7 +103,7 @@ Proxer *buildProxerTable(Proxer *proxer, s32 carCount) {
     rowSize = rowStride * 4 + 0x18;
     proxer->rowStride = rowSize;
     tableSize = carCount * rowSize;
-    rows = (ProxRow *)taggedMemAlloc(lbl_8032BEA8, tableSize);
+    rows = (ProxRow *)taggedMemAlloc(sProxerRowsAllocTag, tableSize);
     proxer->rows = rows;
     if (rows != 0 && proxer->pairs != 0) {
         memset(rows, 0, tableSize);
