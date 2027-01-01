@@ -1371,7 +1371,7 @@ void TexRequestUnlink(register int **link, int *node, int *scan) {
 #pragma use_lmw_stmw off
 extern void startStreamTransfer(void *, int, int, int);
 extern char sDiscardedName[];
-extern char lbl_8055D088;
+extern char sLoadingName;
 extern void texMoveNode(void **, void **, void *);
 #pragma use_lmw_stmw off
 /* Evict the loaded texture nodes whose priority is at or below priorityLimit:
@@ -1406,7 +1406,7 @@ inspect:
                             *(int *)(childResource + 4) * 0x4C + 0x3C), 0);
             ((void (*)(void *, const char *))textureNoopCallback)(
                 (void *)((char *)gTextureSlotTable + *(int *)(childResource + 4) * 0x4C + 4),
-                &lbl_8055D088);
+                &sLoadingName);
         }
         *(void **)(node + 0xC) = 0;
     }
@@ -1572,10 +1572,10 @@ void TexClearRequestRefs(void *texMgr, unsigned int request) {
 }
 
 void startTextureRequestRead(void *mgr, void *request) {
-    extern char lbl_8055D088;
+    extern char sLoadingName;
     *(int *)((char *)request + 0x10) = -1;
     ((void (*)(int, int, int, int))startStreamTransfer)(*(int *)((char *)request + 0), *(int *)((char *)request + 8), *(int *)((char *)gTextureSlotTable + *(int *)((char *)request + 4) * 0x4C + 0x3C), 0);
-    ((void (*)(void *, void *))textureNoopCallback)((char *)gTextureSlotTable + *(int *)((char *)request + 4) * 0x4C + 4, &lbl_8055D088);
+    ((void (*)(void *, void *))textureNoopCallback)((char *)gTextureSlotTable + *(int *)((char *)request + 4) * 0x4C + 4, &sLoadingName);
 }
 
 extern char texMsgLoadFail[];
