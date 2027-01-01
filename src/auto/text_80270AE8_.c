@@ -717,6 +717,7 @@ extern "C" void Abend_Panic(const char *, ...);
 extern "C" void transformPoint(void *, float *, void *);
 extern "C" void mat33Mul(void *, float *, void *);
 extern "C" float PSVECDotProduct(const float *, const float *);
+#pragma dont_inline off
 struct W12 { int w[12]; };
 struct Mat33_721 { float m[9]; };
 struct Vec3_721 { float x, y, z; };
