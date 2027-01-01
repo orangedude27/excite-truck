@@ -361,6 +361,8 @@ int fn_80270EC4(void *arg0, int arg1)
   int __block_byteOffset;
   int last;
   struct SortEntry *p;
+  char *record;
+  int j;
   buildCameraSlotTable(arg0, flags);
   if ((flags & 0x100) != 0)
   {
@@ -370,13 +372,13 @@ int fn_80270EC4(void *arg0, int arg1)
     zero = 0;
     do
     {
-      char *record = cameraSlotTable;
+      record = cameraSlotTable;
       count = 0;
       __block_byteOffset = 0;
       i = 0;
       while (i < (*((volatile int *) (&cameraSlotCount))))
       {
-        if (getCameraSlotCategory(*((int *) ((*((char **) record)) + 0x5C))) == category)
+        if (category == getCameraSlotCategory(*((int *) ((*((char **) record)) + 0x5C))))
         {
           struct SortEntry *out = (struct SortEntry *) (((char *) entries) + __block_byteOffset);
           ((struct SortEntry *) (((char *) entries) + __block_byteOffset))->record = record;
@@ -716,6 +718,8 @@ extern "C" void transformPoint(void *, float *, void *);
 extern "C" void mat33Mul(void *, float *, void *);
 extern "C" float PSVECDotProduct(const float *, const float *);
 struct W12 { int w[12]; };
+struct Mat33_721 { float m[9]; };
+struct Vec3_721 { float x, y, z; };
 extern "C" void updateCameraFromRegionGroup(int mode, void *arg1)
 {
   void *s;
@@ -1135,14 +1139,14 @@ extern "C" int fn_80272028(void *arg0, Parser72028 *arg1, int arg_sp0)
   char *path;
   int hash;
   char buffer[0x10];
+  register char *name;
   register Parser72028 *parser;
   register void *output;
-  register char *name;
   char *p;
   int index;
-  int j;
+  
   unsigned char bit;
-  name = lbl_80346B00; /* name = section string table */
+  name = lbl_80346B00;
   parser = arg1;
   output = arg0;
   initCameraTypeRecord(arg0);
@@ -1196,10 +1200,10 @@ extern "C" int fn_80272028(void *arg0, Parser72028 *arg1, int arg_sp0)
     return 0;
   }
   *((int *) (((char *) output) + 0x58)) = parser->getCount(name + 0x47C);
-  p = (char *) arg0;
-  for (j = 0; j < (*((int *) (((char *) arg0) + 0x58))); j++)
+  p = (char *) output;
+  for (index = 0; index < (*((int *) (((char *) output) + 0x58))); index++)
   {
-    sprintf(buffer, name + 0x48C, j);
+    sprintf(buffer, name + 0x48C, index);
     if (parser->has(buffer) == 0)
     {
       DBPrintf_80270B00(name + 0x430, buffer);
@@ -1280,14 +1284,15 @@ float fn_80272428(void *arg0, void *arg1, float a, float b, float radius)
   volatile struct Point deltaB;
   void *new_var[2];
   float fraction;
-  float x;
-  float y;
   float dx_1;
   float dx_2;
   float dy_1;
   float dy_2;
-  float squareX;
+  float squareX_1;
+  float squareX_2;
   float squareY;
+  float x;
+  float y;
   double tmpD;
   float distA;
   float distB;
@@ -1334,11 +1339,11 @@ float fn_80272428(void *arg0, void *arg1, float a, float b, float radius)
   dx_1 = x - (*((float *) arg1));
   pointA.x = x;
   pointA.y = y;
-  squareX = dx_1 * dx_1;
+  squareX_1 = dx_1 * dx_1;
   deltaA.x = dx_1;
   squareY = dy_1 * dy_1;
   deltaA.y = dy_1;
-  tmpD = __fabs((double) (argR - (squareY + squareX)));
+  tmpD = __fabs((double) (argR - (squareX_1 + squareY)));
   distA = (float) tmpD;
   if (distA < lbl_8055F560)
   {
@@ -1359,11 +1364,11 @@ float fn_80272428(void *arg0, void *arg1, float a, float b, float radius)
   dx_2 = x - (*((float *) arg1));
   pointB.x = x;
   pointB.y = y;
-  squareX = dx_2 * dx_2;
+  squareX_2 = dx_2 * dx_2;
   deltaB.x = dx_2;
   squareY = dy_2 * dy_2;
   deltaB.y = dy_2;
-  tmpD = __fabs((double) (argR - (squareX + squareY)));
+  tmpD = __fabs((double) (argR - (squareX_2 + squareY)));
   distB = (float) tmpD;
   if (distB < lbl_8055F560)
   {
@@ -1432,9 +1437,8 @@ extern double fabs(double);
 extern double mslSqrt(void);
 extern void fn_801355C0(void *, void *, int, void **, int);
 extern void *memmove(void *, void *, int);
+#pragma cplusplus on
 void computeCameraSlotAim(void *arg0, void *arg1) {
-char *__repair_addr;
-
     typedef struct {
         float x;
         float y;
@@ -1483,9 +1487,7 @@ char *__repair_addr;
         center.x = cx;
         center.y = cy;
     }
-__repair_addr = (char *)((char *)slot->def + 0xC);
-
-    radius = *(float *)(__repair_addr);
+    radius = *(float *)((char *)slot->def + 0xC);
     totalLen = *(float *)((char *)*(void **)((char *)arg1 + 0x2C) + 8);
     radiusSq = radius * radius;
     *(int *)((char *)arg1 + 0xC) = getCameraSlotCategory(*(int *)((char *)slot->def + 0x5C));
@@ -1593,7 +1595,7 @@ __repair_addr = (char *)((char *)slot->def + 0xC);
 
     if (count > 2) {
         DBPrintf_80270B00(base + 0x61C);
-        slot->hasFour = 1;
+        { int repair_store_value = 1; slot->hasFour = repair_store_value; }
     } else {
         slot->hasFour = 0;
     }
@@ -1634,8 +1636,7 @@ __repair_addr = (char *)((char *)slot->def + 0xC);
         debugPrintPathSample((int)(base + 0x684), arg1, slot->vals[3]);
     }
 }
-
-#pragma dont_inline on
+#pragma cplusplus reset
 /* Returns whether a value lies within an interval, adjusting a wrapped lower/upper bound by the period. */
 /* Returns whether a value lies within an interval, adjusting a wrapped lower/upper bound by the period. */ int valueInWrappedRange(float value, float lower, float upper, float period) {
     int inRange;
@@ -1726,12 +1727,12 @@ extern "C" float lbl_80563F50;
 #pragma processor gekko
 extern "C" int fn_80272DCC(void *arg0, Parser2 *arg1)
 {
-  unsigned int a;
+  int a;
   int b;
   int c;
   int d;
   int flags;
-  char *name = lbl_80346B00;
+  register char *name = lbl_80346B00;
   Parser2 *p = arg1;
   char *o = (char *) arg0;
   if (((((p->has(lbl_8055C5BC) != 0) && (p->has(lbl_8055C5C0) != 0)) && (p->has(lbl_8055C5C4) != 0)) && ((p->has(lbl_8055C5C8) != 0) || (p->has(lbl_8055C5D0) != 0))) && (p->has(lbl_8055C5D8) != 0))
@@ -1755,8 +1756,7 @@ extern "C" int fn_80272DCC(void *arg0, Parser2 *arg1)
     b = p->getFlag(lbl_8055C5F8, 0);
     c = p->getFlag(lbl_8055C600, 0);
     d = p->getFlag(name + 0x69C, 0);
-    flags = a | ((((-b) | b) >> 31) & 2) | ((((-c) | c) >> 31) & 4);
-    flags |= (((-d) | d) >> 31) & 8;
+    (flags = (a | ((((-b) | b) >> 31) & 2)) | ((((-c) | c) >> 31) & 4)) |= (((-d) | d) >> 31) & 8;
     *((unsigned char *) (o + 0x1D)) = flags;
     switch (*((int *) (o + 0x58)))
     {
