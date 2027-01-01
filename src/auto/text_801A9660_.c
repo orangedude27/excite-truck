@@ -2302,7 +2302,7 @@ extern "C" void postObstacleHitEvent(void *obstacle, float *hitVelocity, float *
     int *event;
     if (enable) {
         event = (int *)lbl_80335940;
-        ((void (*)(void *, int **))activateObstacleWithEvent)(object, &event);
+        ((void (*)(void *, void *))activateObstacleWithEvent)(object, &event);
     } else {
         *((char *)object + 0x220) = 0;
     }
