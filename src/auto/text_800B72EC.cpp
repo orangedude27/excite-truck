@@ -8596,7 +8596,7 @@ extern "C" void fn_800C2C18(s32 *a, s32 *b, s32 *c, s32 *d) {
 extern u32 lbl_8031D730[];
 extern "C" void fn_800C2DBC(s32 *arg0, s32 *arg1, s32 *arg2) {
     s32 *t = (s32 *)lbl_8031D730;
-#define STEP0(i) { s32 a = arg0[i]; arg2[-(i)] = fn_800BD710_scale(a, t, 2*(i)+1); arg1[i] = fn_800BD710_scale(a, t, 2*(i)); }
+    #define STEP0(i) { s32 a = arg0[i]; arg2[-(i)] = rampMul(a, t, 2*(i)+1); arg1[i] = rampMul(a, t, 2*(i)); }
 #define STEP1(i) { s32 a = arg0[i]; s32 c0 = t[2 * (i)]; s32 c1 = t[2 * (i) + 1]; c0 = (s32)(((s64)a * c0) >> 20); arg1[i] = c0; c1 = (s32)(((s64)a * c1) >> 20); arg2[-(i)] = c1; }
     STEP0(0) STEP0(1) STEP0(2) STEP0(3) STEP0(4)
     STEP1(5) STEP1(6) STEP1(7) STEP1(8)
