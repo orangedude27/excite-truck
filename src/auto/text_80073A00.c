@@ -613,7 +613,7 @@ typedef struct t_l2c_ccb_view {
     tL2CAP_QOS_PART our_qos[3];   /* +0x58  the FLOW_SPEC our configuration sends */
 } tL2C_CCB_VIEW;
 
-/* Events l2c_csm_execute() (fn_80089E40) feeds the state handlers. This stack
+/* Events l2c_csm_execute() (l2c_csm_dispatch) feeds the state handlers. This stack
    predates l2c_int.h's L2CEVT_ list: it has no L2CEVT_L2CAP_INFO_RSP and no
    L2CA_FLUSH_REQ, and numbers the security events after the link ones, so the
    values are the game's own. Checked against the senders: the HCI connect
@@ -673,7 +673,7 @@ typedef struct t_l2c_ccb_view {
 
 extern void l2c_init(void);
 extern char l2capNoBufSetIdleTimeoutStr[];
-extern void fn_80089E40(void *, u8, void *);
+extern void l2c_csm_dispatch(void *, u8, void *);
 extern u8 btaHhDebugStrings[];
 extern char l2caDisconnectReqLogStr[];
 extern char l2capNoBufDiscReqStr[];
@@ -3511,7 +3511,7 @@ extern u8 lbl_80560D48[];
 
 extern void bteLogMsg1(u32, void *, u16);
 extern void *l2cu_find_ccb_by_cid(void *, u16);
-extern void fn_80089E40(void *, u8, void *);
+extern void l2c_csm_dispatch(void *, u8, void *);
 extern char l2caDisconnectReqLogStr[];
 extern char l2capNoBufDiscReqStr[];
 extern char l2caDisconnectRspLogStr[];
@@ -3542,7 +3542,7 @@ extern void l2cu_process_our_cfg_req(void *, void *);
 extern void l2cu_send_peer_config_req(tL2C_CCB_VIEW *, tL2CAP_CFG_INFO *);
 extern void l2cu_save_cfg_qos(void *, void *);
 extern void l2cu_save_our_cfg_qos(void *, void *);
-extern void fn_80089E40(void *ccb, u8 event, void *eventData);
+extern void l2c_csm_dispatch(void *ccb, u8 event, void *eventData);
 
 
 extern void l2c_csm_closed(void *p_ccb, u16 event, void *p_msg);

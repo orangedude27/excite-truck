@@ -874,7 +874,7 @@ u32 HID_HostOpenDev(u16 dev) {
 /* tL2C_LCB: p_first_ccb @0x8; tL2C_CCB: p_next_ccb @0x8, p_rcb @0x30;
  * p_rcb api QoSViolationInd callback @0x20. */
 extern u8* l2cu_find_lcb_by_handle(u16 handle);
-extern void fn_80089E40(void* p_ccb, u32 evt, void* param); // l2c_csm_execute
+extern void l2c_csm_dispatch(void* p_ccb, u32 evt, void* param); // l2c_csm_execute
 
 typedef struct tL2C_CCB_view {
     u8 pad[0x8];
@@ -901,7 +901,7 @@ BOOL l2c_link_hci_qos_violation(u16 handle) {
     for (p_ccb = p_lcb->p_first_ccb; p_ccb; p_ccb = p_ccb->p_next_ccb) {
         p_rcb = p_ccb->p_rcb;
         if (*(void**)&p_rcb[0x20] != NULL) {
-            fn_80089E40(p_ccb, 6, NULL);
+            l2c_csm_dispatch(p_ccb, 6, NULL);
         }
     }
 
