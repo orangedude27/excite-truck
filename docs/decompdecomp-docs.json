@@ -2876,6 +2876,93 @@
     }
    }
   },
+  "gx-canvas-drawing-surfaces-pixel-formats-and-blit-dispatch": {
+   "title": "GX canvas: drawing surfaces, pixel formats and blit dispatch",
+   "topic": "mechanics",
+   "by": "api-qwen4-p1-high-2",
+   "file": "docs/gx-canvas-drawing-surfaces-pixel-formats-and-blit-dispatch.md",
+   "updated_at": 1798820895.8511684,
+   "open_to_agents": true,
+   "sha256": "857713840b9d79fe0fda927893737c25d17a1900e616fdc6396e66731a96400d",
+   "cites": {
+    "gxCanvasAlphaBlit": {
+     "code": "",
+     "matched": true
+    },
+    "gxCanvasBlitRect": {
+     "code": "",
+     "matched": true
+    },
+    "gxCanvasClipBlitRect": {
+     "code": "",
+     "matched": true
+    },
+    "gxCanvasClipRect": {
+     "code": "",
+     "matched": true
+    },
+    "gxCanvasConvert1555ToRGBA": {
+     "code": "",
+     "matched": true
+    },
+    "gxCanvasConvert565ToRGBA": {
+     "code": "",
+     "matched": true
+    },
+    "gxCanvasCopy16to16": {
+     "code": "",
+     "matched": true
+    },
+    "gxCanvasFillRect": {
+     "code": "",
+     "matched": true
+    },
+    "gxCanvasFillRect16": {
+     "code": "",
+     "matched": true
+    },
+    "gxCanvasFillRectRGBA": {
+     "code": "",
+     "matched": true
+    },
+    "gxCanvasFillRectRGBA4444": {
+     "code": "",
+     "matched": false
+    },
+    "gxCanvasInit": {
+     "code": "",
+     "matched": false
+    },
+    "gxCanvasLoad": {
+     "code": "",
+     "matched": true
+    },
+    "gxCanvasPlotPixel565": {
+     "code": "",
+     "matched": true
+    },
+    "gxCanvasPointInClipRect": {
+     "code": "",
+     "matched": true
+    },
+    "gxCanvasSwitch": {
+     "code": "",
+     "matched": true
+    },
+    "gxDrawLine": {
+     "code": "",
+     "matched": true
+    },
+    "gxPlotPixel16": {
+     "code": "",
+     "matched": true
+    },
+    "gxPoint": {
+     "code": "",
+     "matched": true
+    }
+   }
+  },
   "gx-fifos-cpu-and-gp-geometry-pipelines-and-the-sc-barrier": {
    "title": "GX FIFOs: CPU and GP geometry pipelines and the sc barrier",
    "topic": "mechanics",

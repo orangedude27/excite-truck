@@ -38,6 +38,7 @@ Written in decompdecomp from the decompiled code. Written pages can be edited he
 - [Game-menu boot: AppMain and the init/shutdown sequence](game-menu-boot-appmain-and-the-init-shutdown-sequence.md)
 - [Garage tuning: the tunable-parameter table, the overlay editor and applying a tune](garage-tuning-the-tunable-parameter-table-the-overlay-editor.md)
 - [GC surface drawing: the drgc\_surf layout dispatch and vertex-array drawers](gc-surface-drawing-the-drgc-surf-layout-dispatch-and-vertex.md)
+- [GX canvas: drawing surfaces, pixel formats and blit dispatch](gx-canvas-drawing-surfaces-pixel-formats-and-blit-dispatch.md)
 - [GX FIFOs: CPU and GP geometry pipelines and the sc barrier](gx-fifos-cpu-and-gp-geometry-pipelines-and-the-sc-barrier.md)
 - [GX scene lighting](gx-scene-lighting.md)
 - [Home-button sound bring-up: memory sound archive, SoundArchivePlayer and the 384 KB heap](home-button-sound-bring-up-memory-sound-archive-soundarchive.md)
