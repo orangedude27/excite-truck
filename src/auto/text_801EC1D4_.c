@@ -1169,8 +1169,8 @@ void drawVehicleInteriorView(void *arg0)
   }
 }
 #pragma pop
-#pragma cplusplus off
 
+#pragma cplusplus off
 /* Build a vehicle effect's left/right offset transforms from its owner matrix:
    pass its effect-data list, the owner transform, and its four transform slots. */
 /* Build a vehicle effect's left/right offset transforms from its owner matrix and effect-data list. */ void updateVehicleEffectTransforms(void *vehicleRender) {
