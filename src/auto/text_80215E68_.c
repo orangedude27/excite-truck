@@ -560,7 +560,7 @@ extern double __fabs(double);
  * Returns the fade result: 0, or -1 if a mode exit interrupted the screen. */
 s32 runUiGroupScreen(void *menuGroup) {
     f32 fadeDurations[2];
-    s32 pointerFlags;
+    s32 pointerStateFlags;   /* pointer button/state flags from getPointerPosition */
     void *previousGroup;
     f32 fadeOut;
     f32 __repair_phase_f29;   /* 1 / fadeInDuration: fade-in progress per second */
@@ -579,7 +579,7 @@ s32 runUiGroupScreen(void *menuGroup) {
     else resumeTimer();
     gxResetFrameCopyState(0);
     *(u8 *)&gUiModeFlag = 1;
-    getPointerPosition(&sPointerScreenX, &sPointerScreenY, &pointerFlags);
+    getPointerPosition(&sPointerScreenX, &sPointerScreenY, &pointerStateFlags);
     previousGroup = sPrimaryUiGroup;
     fadeDurations[0] = sUiZeroAlpha;
     sPrimaryUiGroup = menuGroup;
