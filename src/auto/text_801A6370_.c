@@ -107,6 +107,13 @@
 //   unchanged across polls). facts_to_write and pages_to_check empty. No source
 //   changes to any function body. Same required user actions: clear lease token
 //   3653fdbd440e086b45a4989c and fix the argument-stripping bug.
+// - Session R: blockage re-verified (release_function with next_experiment still
+//   strips target_function; get_search_brief too; claim_readable refused 2x on
+//   the stuck lease, expires_at 1798823625 unchanged). facts_to_write,
+//   pages_to_check and claim_mod all empty; this unit's matched functions are
+//   all already named and commented. No source changes to any function body.
+//   Same required user actions: clear lease token 3653fdbd440e086b45a4989c and
+//   fix the argument-stripping bug.
 
 extern void constructCarBase(void);
 extern void *constructSplinePoint(void *);
