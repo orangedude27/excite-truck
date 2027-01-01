@@ -483,16 +483,16 @@ s32 countGroupEntriesPassed(const char *groupName, s32 objectIndex) {
  * are swap-removed from the pool.  Also caches the track manager's "radius_score_mode"
  * answer in gRadiusScoreMode (read by activateNearbyRecords).  The argument is unused. */
 extern "C" void buildModelEntryPool(void* unused) {
-    s32 removedSlot;
-    void* scoreModeObj;
+    s32 removedIndex;
+    void* radiusScoreModeProvider;
     ModelEntry* entry;
     volatile ModelEntryArray* pool;
     u8* d;
     u8* s;
     s32 poolCount;
     s32 ringIndex;
-    scoreModeObj = *(void**)((char*)getTrackRootObject() + 0x20);
-    gRadiusScoreMode = ((ObjVt*)scoreModeObj)->f(&sRadiusScoreModeKey, 0);
+    radiusScoreModeProvider = *(void**)((char*)getTrackRootObject() + 0x20);
+    gRadiusScoreMode = ((ObjVt*)radiusScoreModeProvider)->f(&sRadiusScoreModeKey, 0);
     if (gModelEntryPool.ptr10 != 0) {
         freeArrayWithCallback(gModelEntryPool.ptr10, destroyModelInstanceElement);
         gModelEntryPool.ptr10 = 0;
@@ -526,12 +526,12 @@ extern "C" void buildModelEntryPool(void* unused) {
         }
         if (entry->flag == 0) {
             pool = &gModelEntryPool;
-            removedSlot = pool->count - 1;
-            if (removedSlot >= 0) {
+            removedIndex = pool->count - 1;
+            if (removedIndex >= 0) {
                 poolCount = pool->count;
-                if (removedSlot < poolCount) {
-                    if (removedSlot != poolCount - 1) {
-                        u8* dst = (u8*)gModelEntryPool.data + removedSlot * 0x28;
+                if (removedIndex < poolCount) {
+                    if (removedIndex != poolCount - 1) {
+                        u8* dst = (u8*)gModelEntryPool.data + removedIndex * 0x28;
                         u8* src = (u8*)gModelEntryPool.data + (poolCount - 1) * 0x28;
                         dst[0] = src[0];
                         {
