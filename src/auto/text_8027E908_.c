@@ -297,13 +297,11 @@ extern "C" void destroyCareerManager(void) {
 extern int runDescriptorUiFlow(int *, int, int, int, int, int, int, int);
 extern int lbl_802FA848;
 extern int sMessageItemName;
-extern int gUiMenuState;
-extern int sEmptyItemLabel;
-extern int sTitleItemName;
 __declspec(section ".data") extern int lbl_802FA848;
 __declspec(section ".data") extern int gUiMenuState;
 __declspec(section ".data") extern int sMessageItemName;
-extern int sTitleItemName, sEmptyItemLabel;
+__declspec(section ".data") extern int sTitleItemName;
+__declspec(section ".data") extern int sEmptyItemLabel;
 /* One line of a debug menu passed to runDescriptorUiFlow (see text_8025E034_.c). */
 typedef struct CareerMenuItem {
     void *name;
