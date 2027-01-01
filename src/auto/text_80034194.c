@@ -1551,7 +1551,7 @@ static inline void StateCoverClosed(void) {
 }
 
 #pragma dont_inline off
-void fn_80035E6C(u32 arg0) {
+void fn_80035E6C(u32 errorCode) {
     s32 taskType;
     u32 kind;
     s32 firstInterrupts;
@@ -1562,14 +1562,14 @@ void fn_80035E6C(u32 arg0) {
 
     firstInterrupts = OSDisableInterrupts();
     if (*(volatile u32 *)&errorLogCount == 0)
-        *(u32 *)(__ErrorInfo + 0x78) = arg0;
+        *(u32 *)(__ErrorInfo + 0x78) = errorCode;
     else
-        *(u32 *)(__ErrorInfo + *(volatile u32 *)&errorLogCount * 0x14 + 0x14) = arg0;
+        *(u32 *)(__ErrorInfo + *(volatile u32 *)&errorLogCount * 0x14 + 0x14) = errorCode;
     OSRestoreInterrupts(firstInterrupts);
 
-    if (arg0 == 0x10) { fn_8003A1A0(0x1234568, fn_80035C78); return; }
-    if (arg0 == 0x20) { fn_8003A1A0(0x1234569, fn_80035C78); return; }
-    if (arg0 & 2) { fn_8003A1A0(0x1234567, fn_80035C64); return; }
+    if (errorCode == 0x10) { fn_8003A1A0(0x1234568, fn_80035C78); return; }
+    if (errorCode == 0x20) { fn_8003A1A0(0x1234569, fn_80035C78); return; }
+    if (errorCode & 2) { fn_8003A1A0(0x1234567, fn_80035C64); return; }
 
     taskType = ((s32 (*)(void))fn_8003BCC0)();
     kind = taskType & 0xFF000000;
