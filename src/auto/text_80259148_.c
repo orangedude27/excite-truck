@@ -127,7 +127,7 @@ __declspec(section ".sdata") extern char lbl_8055C27C[];
 __declspec(section ".sdata") extern char lbl_8055C284[];
 __declspec(section ".sdata") extern char lbl_8055C28C[];
 __declspec(section ".rodata") extern int lbl_80345158;
-extern "C" int fn_80259224(void **arg0) {
+extern "C" int runAchievementLevelDialog(void **arg0) {
     extern float sNullFloat;
     extern unsigned char *getAchievementLevelName(int, int);
     extern int boundedSprintf(char *, int, const char *, int);
@@ -989,7 +989,7 @@ extern int getAchievementLevel(int, int);
 extern int getAchievementLevelValue(int, int);
 extern void fillAchievementCounterValuesThunk(void *);
 extern void writeTextNumber(void *, int, int);
-extern int fn_80259224(void **);
+extern int runAchievementLevelDialog(void **);
 extern int fn_8025978C(void **);
 extern void Abend_Panic(const char *, int);
 #pragma push
@@ -1077,7 +1077,7 @@ extern void Abend_Panic(const char *, int);
         case 1: index = (index + 6) % 7; break;
         case 2: index = (index + 1) % 7; break;
         case 3:
-            do { result = fn_80259224((void **)&text); } while (result != -1);
+            do { result = runAchievementLevelDialog((void **)&text); } while (result != -1);
             break;
         case -1: running = 0; break;
         default: ((void (*)(const char *, ...))Abend_Panic)(sAchievementsBadReturnMsg, result); break;
@@ -1590,7 +1590,7 @@ extern int showActiveWindowGroup(int);
     }
 }
 
-// The achievement-level dialog fn_80259224 builds: the name of the threshold a
+// The achievement-level dialog runAchievementLevelDialog builds: the name of the threshold a
 // level reached, the "Level %d" line and the level itself.
 typedef struct LevelDialog {
     /* 0x00 */ void *vtable;             // lbl_80345158
@@ -1605,7 +1605,7 @@ typedef struct LevelDialog {
 } LevelDialog;
 
 // The "previous/next level" button of that dialog (operatorNew makes it and
-// fn_80259224 fills these in); handleLevelButtonMessage is its message handler.
+// runAchievementLevelDialog fills these in); handleLevelButtonMessage is its message handler.
 typedef struct LevelButton {
     /* 0x00 */ void *vtable;             // lbl_803450F8
     /* 0x04 */ char pad04[0x10];
