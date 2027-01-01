@@ -54,7 +54,7 @@ typedef struct Proxer {
 #define B(p,o) (*(unsigned char *)((char *)(p)+(o)))
 extern s32 currentProxer;
 extern s32 defaultProxer;
-extern s32 lbl_80559BF8;
+extern s32 sProxerAllocTag;
 extern void linkProxerRows(void*);
 extern s32 destroyProxerTable(s32, s32);
 extern s32 operatorNew(s32, s32*);
@@ -756,7 +756,7 @@ void recomputeProxPairDistSq(void *pairArg) {
 
 /* Allocate and initialize the global Proxer object for the given car count, storing it as the current and default instance. */
 void createProxer(s32 carCount) {
-  Proxer *proxer = (Proxer *)operatorNew(0x18, &lbl_80559BF8);
+  Proxer *proxer = (Proxer *)operatorNew(0x18, &sProxerAllocTag);
   if (proxer != 0) proxer = buildProxerTable(proxer, carCount);
   currentProxer = (s32)proxer;
   defaultProxer = (s32)proxer;
