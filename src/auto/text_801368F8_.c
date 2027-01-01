@@ -79,7 +79,6 @@ extern s32 constructNewArray();
 extern void *memset(void *, s32, s32);
 extern float getPathProgress(void);
 extern void constructProxPair(void *);
-#pragma scheduling invalid_target
 /** Builds the proximity table ("proxer") for carCount cars: one ProxPair record
  * per unordered pair of cars, cleared and constructed by constructProxPair, plus a
  * carCount-row table whose rows hold three planes of pair pointers, which
