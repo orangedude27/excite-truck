@@ -1340,13 +1340,13 @@ extern f64 sin(f32);
    or b the operands are snapshotted into temporaries first, so in-place
    multiplication reads the original values; otherwise each output element is
    computed directly from the (unaliased) inputs. */
-void mat33Mul(void *arg0, void *arg1, void *arg2) {
-    f32 *out = (f32 *)arg0;
-    f32 *a = (f32 *)arg1;
-    f32 *b = (f32 *)arg2;
+void mat33Mul(void *dest, void *srcA, void *srcB) {
+    f32 *out = (f32 *)dest;
+    f32 *a = (f32 *)srcA;
+    f32 *b = (f32 *)srcB;
     f32 temp;
 
-    if ((arg0 == arg1) || (arg0 == arg2)) {
+    if ((dest == srcA) || (dest == srcB)) {
         f32 temp_f10, temp_f1, temp_f19, temp_f12, temp_f3, temp_f9, temp_f0, temp_f20;
         f32 temp_f11, temp_f18, temp_f7, temp_f6, temp_f1_2, temp_f0_2, temp_f2;
         f32 temp_f4, temp_f5, temp_f8;
