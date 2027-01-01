@@ -757,7 +757,8 @@ void recomputeProxPairDistSq(void *pairArg) {
     return proxRow[0] + ((meetingTime = meetingData[1]) * proxRow[2]);
 }
 
-/* Allocate and initialize the global Proxer object for the given car count, storing it as the current and default instance. */
+/** Allocate and initialize the global Proxer object for the given car count, storing it as
+ * both the current and the default instance. */
 void createProxer(s32 carCount) {
   Proxer *proxer = (Proxer *)operatorNew(0x18, &sProxerAllocTag);
   if (proxer != 0) proxer = buildProxerTable(proxer, carCount);
