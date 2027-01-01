@@ -3056,8 +3056,8 @@ void *WUDiGetNewDevInfo(void) {
 }
 
 #pragma use_lmw_stmw off
-void WUDiMoveTopSmpDevInfoPtr(u8 *arg0, void *arg1) {
-    /* Move the SMP device-info list entry matching arg0's device address to the top of the list, if it is not already there. */
+void WUDiMoveTopSmpDevInfoPtr(u8 *devInfo, void *unused) {
+    /* Move the SMP device-info list entry matching devInfo's device address to the top of the list, if it is not already there. */
     typedef struct WUDDevInfoView {
         u8 pad[0x40];
         u8 devAddr[6];
@@ -3076,7 +3076,7 @@ void WUDiMoveTopSmpDevInfoPtr(u8 *arg0, void *arg1) {
     } WUDCBView;
 
     WUDCBView *wudCb = (WUDCBView *)wudCB;
-    WUDDevInfoView *targetDevInfo = (WUDDevInfoView *)arg0;
+    WUDDevInfoView *targetDevInfo = (WUDDevInfoView *)devInfo;
     BOOL interrupts;
     s32 i;
 
