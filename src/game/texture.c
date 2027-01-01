@@ -2154,20 +2154,3 @@ void evictUnusedTextures(void)
   gActiveTextureSlot = -2;
 }
 #pragma pop
-extern void Abend_Panic(const char *, ...);
-extern char texMsgBadExtractionName[];
-
-extern int lightmapTextureSlot;
-extern char sTextureStillInUseMsg[];
-void releaseTextureRef(int);
-void destroyTextureManager(void);
-int freeNewArrayBlock(int);
-int buildTextureArchiveName(void *, int, int);
-int openResourceStream(void *, int, int *);
-int getResourceSizeAligned(void);
-int loadPoolReleaseObject(int);
-extern char textureStrings[];
-extern char textureNullName[];
-extern char invalidTextureName[];
-extern int TextureSlot_isLoaded(int);
-extern char textureStrings[];
