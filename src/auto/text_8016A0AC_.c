@@ -711,11 +711,11 @@ s32 buildCoursePathGraph(void) {
     } BEntry;
     typedef struct {
         u8 pad00[0x10];
-        Ctr804302F0 pool;
+        ModelEntryArray pool;
         u8 pad28[0x10];
-        Ctr804302F0 aMgr;
+        ModelEntryArray aMgr;
         u8 pad50[0x10];
-        Ctr804302F0 bMgr;
+        ModelEntryArray bMgr;
     } ModelGlobalState;
 
     extern char lbl_8055A1D0[5];
