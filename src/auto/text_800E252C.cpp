@@ -571,6 +571,7 @@ extern "C" float Atan2FIdx__Q24nw4r4mathFff(float y, float x) {
 
 extern "C" void __ct__Q46nw4hbm3snd6detail7AxVoiceFv(void *);
 extern "C" void fn_8002F53C(void *, void *, void *, s32, s32); /* extern */
+#define constructObjectArray fn_8002F53C /* runtime/array: construct `count` elements of `elemSize` bytes at `base`, calling initFn for each and remembering dtorFn for teardown */
 extern "C" void *__dt__Q36nw4hbm3snd18MemorySoundArchiveFv_800E2CB8(void *, int);
 extern "C" void initLinkList(void *);
 #pragma push
