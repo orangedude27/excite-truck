@@ -2990,56 +2990,60 @@ extern "C" int initWorldMorphAse(void *element, void *config) {
     struct AseConfig { virtual void v0(); virtual int has(char *); virtual void v2(); virtual const char *name(char *); virtual void v4(); virtual int number(char *); virtual void v6(); virtual void v7(); virtual float value(char *, float); };
     struct AseConfigAlt { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual float value(char *); };
     struct ElementBase { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void finish(); };
-    struct ElementInit : ElementBase {
-        void *morphGroup;
-        int index;
-        int length;
-        int delay;
-        float startVal;
-        float endVal;
+    struct WorldMorphAseInit : ElementBase {
+        void *morphGroup;   /* resolved by mgroup_name, else 0 */
+        int index;          /* morph_index into the source table, else -1 */
+        int length;         /* blend length in ticks */
+        int delay;          /* ticks before the blend starts */
+        float startVal;     /* "start_t" blend value */
+        float endVal;       /* "end_t" blend value */
         int pad[3];
         int active;
     };
     char *aseStrings = &sAseStringPool; /* ASE string pool: key names and log messages */
+#define K_MGROUP_NAME (aseStrings + 0x994) /* "mgroup_name" */
+#define K_MORPH_INDEX (aseStrings + 0x9E0) /* "morph_index" */
+#define K_POSITION_1  (aseStrings + 0xAD8) /* "position_1" */
+#define K_POSITION_2  (aseStrings + 0xAE4) /* "position_2" */
     const char *groupName;
     int morphIndex;
     float seconds;
-    ((ElementInit *)element)->morphGroup = 0;
-    ((ElementInit *)element)->index = -1;
-    if (((AseConfig *)config)->has(aseStrings + 0x994)) { /* "mgroup_name" */
-        groupName = ((AseConfig *)config)->name(aseStrings + 0x994);
-        ((ElementInit *)element)->morphGroup = findMorphGroupByName(groupName);
-        if (((ElementInit *)element)->morphGroup == 0) {
-            ((void (*)(const char *, ...))Abend_Log)(aseStrings + 0x9A0, groupName);
+    ((WorldMorphAseInit *)element)->morphGroup = 0;
+    ((WorldMorphAseInit *)element)->index = -1;
+    if (((AseConfig *)config)->has(K_MGROUP_NAME)) {
+        groupName = ((AseConfig *)config)->name(K_MGROUP_NAME);
+        ((WorldMorphAseInit *)element)->morphGroup = findMorphGroupByName(groupName);
+        if (((WorldMorphAseInit *)element)->morphGroup == 0) {
+            ((void (*)(const char *, ...))Abend_Log)(aseStrings + 0x9A0, groupName); /* unknown morph group */
             return 0;
         }
     } else {
-        if (!((AseConfig *)config)->has(aseStrings + 0x9E0)) { /* "morph_index" */
-            ((void (*)(const char *, ...))Abend_Log)(aseStrings + 0x9EC);
+        if (!((AseConfig *)config)->has(K_MORPH_INDEX)) {
+            ((void (*)(const char *, ...))Abend_Log)(aseStrings + 0x9EC); /* missing target key */
             return 0;
         }
-        morphIndex = ((AseConfig *)config)->number(aseStrings + 0x9E0);
-        ((ElementInit *)element)->index = morphIndex;
+        morphIndex = ((AseConfig *)config)->number(K_MORPH_INDEX);
+        ((WorldMorphAseInit *)element)->index = morphIndex;
         if (morphIndex < 0) {
-            ((void (*)(const char *, ...))Abend_Log)(aseStrings + 0xA40, morphIndex);
+            ((void (*)(const char *, ...))Abend_Log)(aseStrings + 0xA40, morphIndex); /* negative index */
             return 0;
         }
         if (morphIndex >= 0x4B) {
-            ((void (*)(const char *, ...))Abend_Log)(aseStrings + 0xA90, morphIndex, 0x4B);
+            ((void (*)(const char *, ...))Abend_Log)(aseStrings + 0xA90, morphIndex, 0x4B); /* index out of range */
             return 0;
         }
     }
     seconds = ((AseConfig *)config)->value(&sLengthKey, sMinusOne);
     if (seconds < 0.0f) return 0;
-    ((ElementInit *)element)->length = (int)(sFramesPerSecond * seconds);
+    ((WorldMorphAseInit *)element)->length = (int)(sFramesPerSecond * seconds);
     seconds = ((AseConfig *)config)->value(&sDelayKey, 0.0f);
-    ((ElementInit *)element)->delay = (int)(sFramesPerSecond * seconds);
-    ((AseConfig *)config)->value(aseStrings + 0xAD8, 0.0f); /* "position_1": read, unused */
-    ((ElementInit *)element)->startVal = ((AseConfigAlt *)config)->value(&sStartTKey);
-    ((AseConfig *)config)->value(aseStrings + 0xAE4, 1.0f); /* "position_2": read, unused */
-    ((ElementInit *)element)->endVal = ((AseConfigAlt *)config)->value(&sEndTKey);
-    ((ElementInit *)element)->active = 1;
-    ((ElementInit *)element)->finish();
+    ((WorldMorphAseInit *)element)->delay = (int)(sFramesPerSecond * seconds);
+    ((AseConfig *)config)->value(K_POSITION_1, 0.0f); /* read, unused */
+    ((WorldMorphAseInit *)element)->startVal = ((AseConfigAlt *)config)->value(&sStartTKey);
+    ((AseConfig *)config)->value(K_POSITION_2, 1.0f); /* read, unused */
+    ((WorldMorphAseInit *)element)->endVal = ((AseConfigAlt *)config)->value(&sEndTKey);
+    ((WorldMorphAseInit *)element)->active = 1;
+    ((WorldMorphAseInit *)element)->finish();
     return 1;
 }
 #pragma cplusplus reset
