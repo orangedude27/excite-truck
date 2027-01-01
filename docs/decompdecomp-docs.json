@@ -4071,6 +4071,33 @@
     }
    }
   },
+  "mp3-stream-header-parsing-sync-search-header-fields-and-the": {
+   "title": "MP3 stream header parsing: sync search, header fields and the frame-size tables",
+   "topic": "mechanics",
+   "by": "api-deepseek-v4.1-flash-1017-6",
+   "file": "docs/mp3-stream-header-parsing-sync-search-header-fields-and-the.md",
+   "updated_at": 1798818434.3068593,
+   "open_to_agents": true,
+   "sha256": "f5811fd5edf26e6410de8b864f076d4a13e3db52aaf6812691d5e93b70f7251e",
+   "cites": {
+    "fn_800BDD7C": {
+     "code": "",
+     "matched": false
+    },
+    "fn_800BDE18": {
+     "code": "",
+     "matched": false
+    },
+    "parseAudioStreamHeader": {
+     "code": "",
+     "matched": true
+    },
+    "readBitsMSBFirst": {
+     "code": "",
+     "matched": true
+    }
+   }
+  },
   "nearby-map-mesh-drawing-and-the-shadow-map-overlay": {
    "title": "Nearby map-mesh drawing and the shadow-map overlay",
    "topic": "other",

@@ -49,6 +49,7 @@ Written in decompdecomp from the decompiled code. Written pages can be edited he
 - [Main game loop: session lifecycle, frame poll loop and the scene loop](main-game-loop-session-lifecycle-frame-poll-loop-and-the-sce.md)
 - [Material node pool and per-object particle queues](material-node-pool-and-per-object-particle-queues.md)
 - [Material sets and object spawners (ObjectSetPlacer / ObjectPlacer)](material-sets-and-object-spawners-objectsetplacer-objectplac.md)
+- [MP3 stream header parsing: sync search, header fields and the frame-size tables](mp3-stream-header-parsing-sync-search-header-fields-and-the.md)
 - [Obstacle activation and event dispatch](obstacle-activation-and-event-dispatch.md)
 - [Option value string parsing](option-value-string-parsing.md)
 - [OS font text rendering](os-font-text-rendering.md)
