@@ -182,9 +182,13 @@ enum {
      * the target_function-stripping bug ("bad arguments: missing target_function"); get_candidate
             * too. file_status/read_file/edit_file/search_code/docs/list_functions still work.
        * Update (later session): expires_at 1798813876.23 stayed byte-identical across ~12
-       * claim_readable refusals and several get_claims calls spanning many minutes — the
-       * timestamp is evidently in the past yet the server keeps honoring the lease. Polling
-       * cannot clear it; the user must release/clear the lease or fix target_function stripping. */
+                * claim_readable refusals and several get_claims calls spanning many minutes — the
+         * timestamp is evidently in the past yet the server keeps honoring the lease. Polling
+         * cannot clear it; the user must release/clear the lease or fix target_function stripping.
+         * Re-confirmed in a later session: expires_at still 1798813876.235414 (not renewed),
+         * release_function/get_candidate/get_function/propose_change all still strip
+         * target_function; facts_to_write, pages_to_check, claim_mod empty. No work possible
+         * until the user clears the lease and fixes the stripping bug. */
 extern "C" void initCreditsPageItem(void *itemRaw) {
     /* Blank credits-page item: empty-name pointer, type 0x7B, no data, no flags. */
     struct CreditsPageItem {
