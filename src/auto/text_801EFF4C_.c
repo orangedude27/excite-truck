@@ -682,10 +682,7 @@ int initDetachedWheelInstance(int arg0, int arg1) {
     wheel->matrix[11] = zero;
     return arg0;
 }
-/* Destroy a WheelInstance: unregister it from the wheel slot table if still registered, then free it when doDelete > 0; returns the instance pointer. */ int destroyWheelInstance(int wheelInstance, int doDelete) {
-    /* Destroy a WheelInstance: unregister it from the wheel slot table if
-     * still registered (notRegistered == 0), then free the object when
-     * doDelete > 0 (mode 3 via fn_80128668). Returns the instance pointer. */
+/* Destroy a WheelInstance: unregister it from the wheel slot table if still registered, then free it when doDelete > 0 (mode 3 via fn_80128668); returns the instance pointer. */ int destroyWheelInstance(int wheelInstance, int doDelete) {
     WheelInstance *wheel = (WheelInstance *)wheelInstance;
 
     if (wheel != 0) {
