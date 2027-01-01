@@ -1930,7 +1930,7 @@ extern void handleDvdPartitionStatusReset(u32);
 extern void fn_8003801C(void);
 extern void DVDLowOpenPartition(u32, u32, u32, u32, void *, void (*)(u32));
 #pragma dont_inline on
-void fn_80036D24(u32 arg0) {
+void fn_80036D24(u32 errorCode) {
     register s32 enabled;
     register u8 *base = lbl_80376A80;
     s32 value;
@@ -1939,21 +1939,21 @@ void fn_80036D24(u32 arg0) {
 
     enabled = OSDisableInterrupts();
     if (*(volatile u32 *)&errorLogCount == 0)
-        *(u32 *)(__ErrorInfo + 0x78) = arg0;
+        *(u32 *)(__ErrorInfo + 0x78) = errorCode;
     else
-        *(u32 *)(__ErrorInfo + 0x28 + (*(volatile u32 *)&errorLogCount - 1) * 0x14) = arg0;
+        *(u32 *)(__ErrorInfo + 0x28 + (*(volatile u32 *)&errorLogCount - 1) * 0x14) = errorCode;
     OSRestoreInterrupts(enabled);
 
-    if (arg0 == 0x10) {
+    if (errorCode == 0x10) {
         fn_8003A1A0(0x1234568, fn_80035C78);
         return;
     }
-    if (arg0 == 0x20) {
+    if (errorCode == 0x20) {
         fn_8003A1A0(0x1234569, fn_80035C78);
         return;
     }
 
-    if (arg0 & 1) {
+    if (errorCode & 1) {
         s32 idx32;
         u32 *freeEntry = 0;
         s16 index;
