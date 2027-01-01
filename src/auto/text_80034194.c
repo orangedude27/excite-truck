@@ -303,7 +303,9 @@ enum { MOTOR_STATE_WORKING, MOTOR_STATE_PENDING_STOP, MOTOR_STATE_STOPPED };
 
 extern void *lbl_8055D808;
 #define DSPInitFlag lbl_8055D808 // set to 1 once the DSP subsystem has been initialized
-/* Reset the DSP interface, clear its two task queues and register the DSP exception handler. */
+/* Initialise the DSP subsystem once (guarded by DSPInitFlag): register the OS version,
+ * install the DSP interrupt handler on interrupt 7 and unmask it.  Repeat calls only
+ * print the boot banner. */
 void DSPInit(void) {
     s32 interrupts;
 
