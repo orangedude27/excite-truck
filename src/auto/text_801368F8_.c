@@ -52,6 +52,7 @@ typedef struct Proxer {
 #define F(p,o) (*(f32 *)((char *)(p)+(o)))
 #define I(p,o) (*(s32 *)((char *)(p)+(o)))
 #define B(p,o) (*(unsigned char *)((char *)(p)+(o)))
+#define PAIR_AT(p,o) ((ProxPair *)((char *)(p)->pairs + (o)))   /* pair record o bytes into the table */
 extern s32 currentProxer;
 extern s32 defaultProxer;
 extern s32 sProxerAllocTag;     /* the "Proxer" allocation tag passed to operatorNew */
