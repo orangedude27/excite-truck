@@ -108,7 +108,6 @@ void initCarEngineSound(CarEngineSoundState *state, int carIndex)
       src += 4;
       dst += 16;
     }
-
   }
   {
     float ratio;
