@@ -451,7 +451,7 @@ void updateProxerPairPredictions(Proxer *proxer) {
     int nearFlag;
     int rowStride;
     void *pair;
-    void *pair2;
+    void *pair2;                /* the same record reloaded for the dx/dz stores */
     void *__repair_phase_pair;
     void *rowBase;
     leagueRadius = F(getLeagueData(-1), 4);
