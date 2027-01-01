@@ -641,7 +641,7 @@ extern "C" const char sAnimWaitListFullMsg[];
     Abend_Log(sAnimWaitListFullMsg, pendingCount);
 }
 
-extern "C" void fn_8027F288(Fn8027F288Obj *arg0, Fn8027F288Obj *arg1) {
+extern "C" void showCareerRecordPopup(Fn8027F288Obj *arg0, Fn8027F288Obj *arg1) {
     typedef int (*GetInt0)(void *);
     typedef const char *(*GetName0)(void *);
     typedef void *(*GetItemAt)(void *, int);
@@ -4253,7 +4253,7 @@ extern "C" void updateEbiEntryPanel(void *arg0) {
                 }
                 *(unsigned char *)(self + 0x2A) = 1;
                 if (*(unsigned char *)(self + 0x2B) != 0)
-                    ((void (*)(int, int))fn_8027F288)(*(int *)(self + 0x2C), *(int *)(self + 0x30));
+                    ((void (*)(int, int))showCareerRecordPopup)(*(int *)(self + 0x2C), *(int *)(self + 0x30));
                 if (*(unsigned char *)(self + 0x34) != 0)
                     showUnlockMessagePopup(*(int *)(self + 0x38));
                 if (*(unsigned char *)(self + 0x3C) != 0)
