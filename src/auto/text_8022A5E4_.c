@@ -122,7 +122,7 @@ void startUiStyleSubsystem(void) {
     extern unsigned char gUIStyleDefaultRecord[];
     extern void *memset(void *, int, unsigned int);
     extern void loadTextStyleOverrides(void);
-    struct Record74 *out;
+    struct UIStyleRecord *out;
     unsigned char b0;
     volatile int s1C, s18, s14, s10, sC, s30, s2C, s28, s24, s20;
     int v4, v8, vC, v10, v14, v18, v1C, v20, v24, v28, v2C, v30;
