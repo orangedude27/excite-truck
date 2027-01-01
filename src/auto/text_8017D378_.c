@@ -132,7 +132,7 @@ extern float randFloatInRange(int rngSlot, float minValue, float maxValue);
 extern void applyExternalImpulse(void *phob, int sourceId, int mergeKey, float *direction, float *contact, int tag, int contactOverride, void *owner, float magnitude);
 /* The blast's tunables: 1.0f, the minimum squared distance that still reacts,
    the contact-point jitter range, and how far the push is biased downwards. */
-extern float blastMinDistSq, floatOnePointZero, blastJitterMin, blastJitterMax, floatBlastDownBias;
+extern float blastMinDistSq, floatOnePointZero, blastJitterMin, blastJitterMax, blastDownBias;
 #pragma cplusplus on
 /* A physics object (phob) as the blast sees it: only the "can this be pushed?"
    query, which is vtable slot 15, is called. */
@@ -180,7 +180,7 @@ extern "C" void applyRadialBlastAtPoint(float *origin, int sourceObject, float b
     listCount = 5;
     gatherPhobLists(phobLists, &listCount, origin);
     fullFactor = floatOnePointZero;
-    downBias = floatBlastDownBias;
+    downBias = blastDownBias;
     minDistSq = blastMinDistSq;
     listIter = phobLists;
     for (listIndex=0; listIndex<listCount; ) {
