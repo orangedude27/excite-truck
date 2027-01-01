@@ -402,6 +402,10 @@ void initCreditsGateObject(void *obj) {
     *(float *)((char *)obj + 0x20) = riseValue;
 }
 #pragma dont_inline on
+/* Per-frame credits gate/timer update: when the countdown timer (+0x1C) has reached zero
+   request the fade-out and skip the next speaker refresh, then decay the gate (+0x18) and
+   the timer by the frame delta (never below zero), accumulating the credits clock (+0x20)
+   while the gate is open. */
 void updateCreditsTimer(void *obj) {
     extern float s_floatEpsilon[];
     extern float sCreditsZero;
