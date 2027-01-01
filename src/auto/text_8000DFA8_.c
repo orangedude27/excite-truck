@@ -461,7 +461,7 @@ extern "C" void drawRaceCountdown(void)
       {
         f32 fade;
         fade = fadeDist / gFloatZeroPointSeven;
-        alpha = (s32)(((f32)alpha) * fade);
+                  alpha = (s32)(((f32)alpha) * fade); /* fade the text alpha out over the last 0.7s */
       }
       srcText = getLocalizedTextThunk(strPool + 0x1A4);
       dstPtr = msg;
