@@ -1037,7 +1037,6 @@ void runCarCallbacks(void) {
         carCallbacks[i](records, count);
     }
 }
-/* Set the seed of the module's 31-bit LCG random generator (state randomState, advanced by nextRandom). */
 /* Set the seed of the module's 31-bit LCG random generator (state randomState, advanced by nextRandom). */ void setRandomSeed(void* seed) {
     randomState = seed;
 }
