@@ -896,6 +896,10 @@ int getCameraEntryTransform(void *name, void *outCamera, float *outFov) {
 
 #pragma use_lmw_stmw off
 #pragma processor 750
+/* Camera mode 32: refreshes the slot's camera record (the tracked object and the working transform via
+ * the update thunk), then places the camera behind the truck; the pitch follows the truck's vertical
+ * velocity with a ground-clamped blend, and with two players the FOV is widened. When the mode timer is
+ * past the intro the tips view matrix is used instead. */
 void placeCameraMode32(void *arg0, int arg1) {
     struct Mat3 { float m[9]; };
     struct Vec3 { float v[3]; };
