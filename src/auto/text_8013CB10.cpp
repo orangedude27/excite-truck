@@ -2966,7 +2966,7 @@ extern "C" void fn_802A96E8(s32, s32, s32, s32, s32, void *);
 
 extern "C" u8 *getItemRecord(void *, s32);
 extern "C" s32 entryGateAlwaysOpen(void);
-extern "C" s32 ringBufPeek(RingBuf8013D2C4 *, s32);
+extern "C" s32 ringBufPeek(TimeBonusRingBuf *, s32);
 extern "C" void startTimer(void *);
 extern "C" s32 isTimerRunning(void *);
 extern "C" u8 *getCurrentZoneEntry(u8 *);
