@@ -401,8 +401,8 @@ struct CareerObj_8027EE88 {
 extern "C" unsigned char selectionMode2Flag, careerLevelUpSoundPlayed;
 extern "C" const char sUnlockedCareerLevelUpSfx[];
 extern "C" void *getCareerManager(void);
-/* One-shot trigger to play the career level-up unlock sound. */
-/* Once per session in selection mode 2, plays the "unlocked_career_a_levelup.sfx" unlock sound via the career object. */ extern "C" int playCareerLevelUpSound(void) {
+/* Once per session in selection mode 2, plays the "unlocked_career_a_levelup.sfx" unlock sound via the career object. */
+extern "C" int playCareerLevelUpSound(void) {
     if (careerLevelUpSoundPlayed == 0 && selectionMode2Flag != 0) {
         careerLevelUpSoundPlayed = 1;
         CareerObj_8027EE88 *careerObj = (CareerObj_8027EE88 *)getCareerManager();
