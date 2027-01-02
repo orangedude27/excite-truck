@@ -1294,7 +1294,7 @@ extern void transformPoint(void *, void *, void *);
 extern void mat33Mul(void *, void *, void *);
 extern void buildLookAtMatrixCore(f32 *, f32 *, f32 *, f32 *);
 #pragma opt_common_subs off
-void fn_8026DAA8(void *arg0) {
+void applyDebugCameraTransform(void *arg0) {
     typedef struct { u32 v[8]; } Block8;
     typedef struct { u32 v[2]; } Block2;
     void *self = arg0;
@@ -1399,7 +1399,6 @@ extern void Abend_Log(const char *, ...);
 #pragma dont_inline on
 void setCameraMode(s32 arg0) {
     f32 *g;
-    s32 temp;
     if (arg0 == 3 || (s32)gCameraMode == arg0) {
         s32 r23 = getCameraSubject(0);
         if (getRegisteredObject(++lbl_8055F4F0) == 0) lbl_8055F4F0 = 0;
@@ -1408,8 +1407,7 @@ void setCameraMode(s32 arg0) {
         }
         Abend_Log(lbl_80346A70, lbl_8055F4F0, r23);
     }
-    temp = (s32)gCameraMode;
-    if (temp != arg0) {
+    if ((s32)gCameraMode != arg0) {
         if (arg0 == 2) {
             f32 *p;
             g = (f32 *)lbl_8049A168;
@@ -1439,8 +1437,8 @@ void setCameraMode(s32 arg0) {
                 } else {
                     s32 i, j, k;
                     f32 s, inv;
-                    g += 12;
                     i = 0;
+                    g += 12;
                     if (m[1][1] > m[0][0]) i = 1;
                     if (m[2][2] > m[i][i]) i = 2;
                     j = (i + 1) % 3;

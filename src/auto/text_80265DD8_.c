@@ -2231,7 +2231,7 @@ extern void placeCameraMode9(void *);
 extern void placeCameraMode10And16(int, void *);
 extern void applyFlippedTransform(void *);
 extern void fn_8027847C(void *);
-extern void fn_8026DAA8(void *);
+extern void applyDebugCameraTransform(void *);
 extern void placeCameraMode18(void *);
 extern void applyCameraViewMatrix(void *);
 extern void applyCameraBlendTransform(void *);
@@ -2386,7 +2386,7 @@ void updateCameraPerFrame(char *cam, unsigned char *useViewIndex, int camIndex)
         break;
 
       case 17:
-        fn_8026DAA8(cam);
+        applyDebugCameraTransform(cam);
         *useViewIndex = 1;
         break;
 
