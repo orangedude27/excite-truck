@@ -1668,6 +1668,7 @@ extern "C" s32 getShapeMatrix(void *obj) {
     return ((s32 *)obj)[0xC / 4];
 }
 
+#pragma always_inline on
 static inline s32 isCarBody(void *body) {
     if (body != NULL) {
         switch (*(s32 *)((u8 *)body + 0x10)) {
@@ -1680,16 +1681,14 @@ static inline s32 isCarBody(void *body) {
     }
     return 0;
 }
+#pragma always_inline reset
 
 extern f32 lbl_80562340, lbl_80562344, lbl_8055A4C0;
 extern "C" f32 PSVECSquareDistance(const Vec *, const Vec *);
 extern "C" s32 fn_8019BD54(void *arg0, void *arg1, s32 arg2_raw, s32 arg3_raw) {
-    struct Mtx34Local {
-        f32 m[12];
-    };
     const f32 *arg2 = (const f32 *)arg2_raw;
     const f32 *arg3 = (const f32 *)arg3_raw;
-    Mtx34Local mat;
+    f32 mat[12];
     Vec center;
     Vec worldPt;
     Vec localPt;
@@ -1712,16 +1711,32 @@ extern "C" s32 fn_8019BD54(void *arg0, void *arg1, s32 arg2_raw, s32 arg3_raw) {
         const f32 *m = (const f32 *)((Fn8019EA7CDispatch *)arg1)->Get();
         f32 *dst = &center.x;
         if (dst == arg2) {
-            f32 x = arg2[0];
-            f32 y = arg2[1];
-            f32 z = arg2[2];
-            dst[0] = z * m[6] + (x * m[0] + y * m[3]);
-            dst[1] = z * m[7] + (x * m[1] + y * m[4]);
-            dst[2] = z * m[8] + (x * m[2] + y * m[5]);
+            f32 p0 = arg2[1] * m[3];
+            f32 p1 = arg2[1] * m[4];
+            f32 p5 = arg2[1] * m[5];
+            f32 p6 = arg2[2] * m[6];
+            f32 p2 = arg2[0] * m[0];
+            f32 p3 = arg2[0] * m[1];
+            f32 p4 = arg2[0] * m[2];
+            f32 p7 = arg2[2] * m[7];
+            f32 p8 = arg2[2] * m[8];
+            f32 rx = p6 + (p2 + p0);
+            f32 ry = p7 + (p3 + p1);
+            f32 rz = p8 + (p4 + p5);
+            dst[0] = rx; dst[1] = ry; dst[2] = rz;
         } else {
-            dst[0] = arg2[2] * m[6] + (arg2[0] * m[0] + arg2[1] * m[3]);
-            dst[1] = arg2[2] * m[7] + (arg2[0] * m[1] + arg2[1] * m[4]);
-            dst[2] = arg2[2] * m[8] + (arg2[0] * m[2] + arg2[1] * m[5]);
+            {
+                f32 m3 = m[3], m0 = m[0], m6 = m[6];
+                dst[0] = (arg2[2] * m6) + ((arg2[0] * m0) + (arg2[1] * m3));
+            }
+            {
+                f32 m4 = m[4], m1 = m[1], m7 = m[7];
+                dst[1] = (arg2[2] * m7) + ((arg2[0] * m1) + (arg2[1] * m4));
+            }
+            {
+                f32 m5 = m[5], m2 = m[2], m8 = m[8];
+                dst[2] = (arg2[2] * m8) + ((arg2[0] * m2) + (arg2[1] * m5));
+            }
         }
         center.x += m[9];
         center.y += m[10];
@@ -1729,29 +1744,51 @@ extern "C" s32 fn_8019BD54(void *arg0, void *arg1, s32 arg2_raw, s32 arg3_raw) {
         distSq = PSVECSquareDistance((const Vec *)((u8 *)arg0 + 0x34), &center);
     }
 
-    sumR = *(f32 *)((u8 *)arg1 + 0x30) + *(f32 *)((u8 *)arg0 + 0x24);
+    sumR = *(f32 *)((u8 *)arg0 + 0x24) + *(f32 *)((u8 *)arg1 + 0x30);
     if (distSq > sumR * sumR) {
         return 0;
     }
 
-    mat = *(const Mtx34Local *)((Fn8019EA7CDispatch *)arg1)->Get();
+    {
+        const s32 *src = (const s32 *)((Fn8019EA7CDispatch *)arg1)->Get();
+        s32 *dst = (s32 *)mat;
+        dst[0] = src[0]; dst[1] = src[1]; dst[2] = src[2]; dst[3] = src[3];
+        dst[4] = src[4]; dst[5] = src[5]; dst[6] = src[6]; dst[7] = src[7];
+        dst[8] = src[8]; dst[9] = src[9]; dst[10] = src[10]; dst[11] = src[11];
+    }
     if (arg2 != NULL) {
         f32 *dst = &offset.x;
         if (dst == arg2) {
-            f32 x = arg2[0];
-            f32 y = arg2[1];
-            f32 z = arg2[2];
-            dst[0] = z * mat.m[6] + (x * mat.m[0] + y * mat.m[3]);
-            dst[1] = z * mat.m[7] + (x * mat.m[1] + y * mat.m[4]);
-            dst[2] = z * mat.m[8] + (x * mat.m[2] + y * mat.m[5]);
+            f32 p0 = arg2[1] * mat[3];
+            f32 p1 = arg2[1] * mat[4];
+            f32 p5 = arg2[1] * mat[5];
+            f32 p6 = arg2[2] * mat[6];
+            f32 p2 = arg2[0] * mat[0];
+            f32 p3 = arg2[0] * mat[1];
+            f32 p4 = arg2[0] * mat[2];
+            f32 p7 = arg2[2] * mat[7];
+            f32 p8 = arg2[2] * mat[8];
+            f32 rx = p6 + (p2 + p0);
+            f32 ry = p7 + (p3 + p1);
+            f32 rz = p8 + (p4 + p5);
+            dst[0] = rx; dst[1] = ry; dst[2] = rz;
         } else {
-            dst[0] = arg2[2] * mat.m[6] + (arg2[0] * mat.m[0] + arg2[1] * mat.m[3]);
-            dst[1] = arg2[2] * mat.m[7] + (arg2[0] * mat.m[1] + arg2[1] * mat.m[4]);
-            dst[2] = arg2[2] * mat.m[8] + (arg2[0] * mat.m[2] + arg2[1] * mat.m[5]);
+            {
+                f32 m3 = mat[3], m0 = mat[0], m6 = mat[6];
+                dst[0] = (arg2[2] * m6) + ((arg2[0] * m0) + (arg2[1] * m3));
+            }
+            {
+                f32 m4 = mat[4], m1 = mat[1], m7 = mat[7];
+                dst[1] = (arg2[2] * m7) + ((arg2[0] * m1) + (arg2[1] * m4));
+            }
+            {
+                f32 m5 = mat[5], m2 = mat[2], m8 = mat[8];
+                dst[2] = (arg2[2] * m8) + ((arg2[0] * m2) + (arg2[1] * m5));
+            }
         }
-        mat.m[9] += offset.x;
-        mat.m[10] += offset.y;
-        mat.m[11] += offset.z;
+        mat[9] += offset.x;
+        mat[10] += offset.y;
+        mat[11] += offset.z;
     }
 
     void *bodyA = *(void **)((u8 *)arg0 + 4);
@@ -1762,12 +1799,12 @@ extern "C" s32 fn_8019BD54(void *arg0, void *arg1, s32 arg2_raw, s32 arg3_raw) {
     spherePos.y = *(f32 *)((u8 *)arg0 + 0x38);
     spherePos.z = *(f32 *)((u8 *)arg0 + 0x3C);
     {
-        f32 dx = spherePos.x - mat.m[9];
-        f32 dy = spherePos.y - mat.m[10];
-        f32 dz = spherePos.z - mat.m[11];
-        localPt.x = dz * mat.m[2] + (dx * mat.m[0] + dy * mat.m[1]);
-        localPt.y = dz * mat.m[5] + (dx * mat.m[3] + dy * mat.m[4]);
-        localPt.z = dz * mat.m[8] + (dx * mat.m[6] + dy * mat.m[7]);
+        f32 dx = spherePos.x - mat[9];
+        f32 dy = spherePos.y - mat[10];
+        f32 dz = spherePos.z - mat[11];
+        localPt.x = dz * mat[2] + (dx * mat[0] + dy * mat[1]);
+        localPt.y = dz * mat[5] + (dx * mat[3] + dy * mat[4]);
+        localPt.z = dz * mat[8] + (dx * mat[6] + dy * mat[7]);
     }
 
     if (arg3 == NULL || (localPt.x * arg3[0]) > s_floatZero || (f32)__fabs(arg3[1]) > *(f32 *)((u8 *)arg1 + 0x28)) {
@@ -1834,16 +1871,16 @@ extern "C" s32 fn_8019BD54(void *arg0, void *arg1, s32 arg2_raw, s32 arg3_raw) {
         prevPos.x = spherePos.x + relVel.x * lbl_80562340;
         prevPos.y = spherePos.y + relVel.y * lbl_80562340;
         prevPos.z = spherePos.z + relVel.z * lbl_80562340;
-        toBox.x = mat.m[9] - spherePos.x;
-        toBox.y = mat.m[10] - spherePos.y;
-        toBox.z = mat.m[11] - spherePos.z;
+        toBox.x = mat[9] - spherePos.x;
+        toBox.y = mat[10] - spherePos.y;
+        toBox.z = mat[11] - spherePos.z;
         if (PSVECDotProduct(&toBox, &relVel) > lbl_805622D4) {
-            f32 dx = prevPos.x - mat.m[9];
-            f32 dy = prevPos.y - mat.m[10];
-            f32 dz = prevPos.z - mat.m[11];
-            localPt.x = dz * mat.m[2] + (dx * mat.m[0] + dy * mat.m[1]);
-            localPt.y = dz * mat.m[5] + (dx * mat.m[3] + dy * mat.m[4]);
-            localPt.z = dz * mat.m[8] + (dx * mat.m[6] + dy * mat.m[7]);
+            f32 dx = prevPos.x - mat[9];
+            f32 dy = prevPos.y - mat[10];
+            f32 dz = prevPos.z - mat[11];
+            localPt.x = dz * mat[2] + (dx * mat[0] + dy * mat[1]);
+            localPt.y = dz * mat[5] + (dx * mat[3] + dy * mat[4]);
+            localPt.z = dz * mat[8] + (dx * mat[6] + dy * mat[7]);
         }
     }
 
@@ -1851,20 +1888,37 @@ extern "C" s32 fn_8019BD54(void *arg0, void *arg1, s32 arg2_raw, s32 arg3_raw) {
         f32 *dst = &worldPt.x;
         const f32 *src = &localPt.x;
         if (dst == src) {
-            f32 x = src[0];
-            f32 y = src[1];
-            f32 z = src[2];
-            dst[0] = z * mat.m[6] + (x * mat.m[0] + y * mat.m[3]);
-            dst[1] = z * mat.m[7] + (x * mat.m[1] + y * mat.m[4]);
-            dst[2] = z * mat.m[8] + (x * mat.m[2] + y * mat.m[5]);
+            f32 p0 = src[1] * mat[3];
+            f32 p1 = src[1] * mat[4];
+            f32 p5 = src[1] * mat[5];
+            f32 p6 = src[2] * mat[6];
+            f32 p2 = src[0] * mat[0];
+            f32 p3 = src[0] * mat[1];
+            f32 p4 = src[0] * mat[2];
+            f32 p7 = src[2] * mat[7];
+            f32 p8 = src[2] * mat[8];
+            f32 rx = p6 + (p2 + p0);
+            f32 ry = p7 + (p3 + p1);
+            f32 rz = p8 + (p4 + p5);
+            dst[0] = rx; dst[1] = ry; dst[2] = rz;
         } else {
-            dst[0] = src[2] * mat.m[6] + (src[0] * mat.m[0] + src[1] * mat.m[3]);
-            dst[1] = src[2] * mat.m[7] + (src[0] * mat.m[1] + src[1] * mat.m[4]);
-            dst[2] = src[2] * mat.m[8] + (src[0] * mat.m[2] + src[1] * mat.m[5]);
+            f32 p0 = src[1] * mat[3];
+            f32 p1 = src[1] * mat[4];
+            f32 p5 = src[1] * mat[5];
+            f32 p6 = src[2] * mat[6];
+            f32 p2 = src[0] * mat[0];
+            f32 p3 = src[0] * mat[1];
+            f32 p4 = src[0] * mat[2];
+            f32 p7 = src[2] * mat[7];
+            f32 p8 = src[2] * mat[8];
+            f32 rx = p6 + (p2 + p0);
+            f32 ry = p7 + (p3 + p1);
+            f32 rz = p8 + (p4 + p5);
+            dst[0] = rx; dst[1] = ry; dst[2] = rz;
         }
-        worldPt.x += mat.m[9];
-        worldPt.y += mat.m[10];
-        worldPt.z += mat.m[11];
+        worldPt.x += mat[9];
+        worldPt.y += mat[10];
+        worldPt.z += mat[11];
     }
 
     delta.x = worldPt.x - spherePos.x;
@@ -1887,52 +1941,14 @@ extern "C" s32 fn_8019BD54(void *arg0, void *arg1, s32 arg2_raw, s32 arg3_raw) {
         if (bodyB != NULL && bodyA != NULL) {
             s32 f1 = *(s32 *)((u8 *)arg1 + 0x1C);
             s32 f0 = *(s32 *)((u8 *)arg0 + 0x1C);
-            s32 mask = (((((u32)~(f1 ^ f0) >> 2U) & 1) * -1) & 2) | 1;
+            s32 mask = ((f1 & 4) == (f0 & 4)) ? 3 : 1;
             s32 b1 = (f1 & mask) != 0;
             s32 b0 = (f0 & mask) != 0;
-            s32 hit = 0;
-            if (b1) {
-                s32 carA = 0;
-                if (bodyA != NULL) {
-                    switch (*(s32 *)((u8 *)bodyA + 0x10)) {
-                    case 0x4E434152:
-                    case 0x43415220:
-                    case 0x41434152:
-                    case 0x50434152:
-                        carA = 1;
-                        break;
-                    }
-                }
-                if (carA) {
-                    hit = 1;
-                }
-            }
-            if (!hit && b0) {
-                s32 carB = 0;
-                if (bodyB != NULL) {
-                    switch (*(s32 *)((u8 *)bodyB + 0x10)) {
-                    case 0x4E434152:
-                    case 0x43415220:
-                    case 0x41434152:
-                    case 0x50434152:
-                        carB = 1;
-                        break;
-                    }
-                }
-                if (carB) {
-                    hit = 1;
-                }
-            }
-            if (hit) {
+            if ((b1 && isCarBody(bodyA)) || (b0 && isCarBody(bodyB))) {
                 f32 scale = lbl_8055A4C0;
                 f32 t = lbl_80562344 * (PSVECDotProduct((const Vec *)((u8 *)bodyA + 0x54), (const Vec *)((u8 *)bodyB + 0x54)) - fltHalf);
-                f32 clamped = s_floatOne;
-                if (!(clamped < t)) {
-                    clamped = t;
-                }
-                if (!(clamped > s_floatZero)) {
-                    clamped = s_floatZero;
-                }
+                f32 clamped = (s_floatOne < t) ? s_floatOne : t;
+                clamped = (clamped > s_floatZero) ? clamped : s_floatZero;
                 scale *= clamped;
                 if (b0) {
                     f30 = scale;
