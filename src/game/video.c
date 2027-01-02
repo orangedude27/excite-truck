@@ -49,7 +49,7 @@ extern void *gSimpleHeap;
 extern void gxApplyRequestedBlendMode(void);
 extern void GXSetNumIndStages(u8);
 extern void GXSetTevDirect(GXTevStageID);
-extern void fn_80118DC0(void *);
+extern void binkClose(void *);
 extern void freeStoredBufferHandle(void *);
 
 /* SimpleHeap: the small first-fit heap this TU creates in initSimpleHeap.
@@ -913,7 +913,7 @@ if (merged != 0) goto __repair_rows;
 }
 
 /* Close a video object's Bink handle at +4 if loaded: free the subobject at
- * +0x50, close the Bink through fn_80118DC0, then clear the handle. */
+ * +0x50, close the Bink through binkClose, then clear the handle. */
 /* Close the video object's Bink handle at +4 if loaded, freeing its +0x50 subobject and clearing the handle. */ void VideoObject_FreeBink(object)
 void *object;
 {
@@ -922,7 +922,7 @@ void *object;
     binkHandle = (s32 *)((u8 *)object + 4);
     if (*binkHandle != 0) {
         freeStoredBufferHandle((u8 *)object + 0x50);
-        fn_80118DC0((void *)*binkHandle);
+        binkClose((void *)*binkHandle);
         *binkHandle = 0;
     }
 }

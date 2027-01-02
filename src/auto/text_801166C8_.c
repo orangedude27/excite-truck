@@ -1678,7 +1678,7 @@ typedef struct Bink {
 extern s32 binkChangePause(void*, s32);
 extern s32 binkUnregisterTickListeners(s32, s32, s32, s32, s32);
 extern void binkFreeFrameTexture();
-void fn_80118DC0(Bink *bink) {
+void binkClose(Bink *bink) {
     s32 offset;
     s32 i;
     s32 tick;
