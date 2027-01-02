@@ -864,7 +864,7 @@ extern void *memmove(void *, const void *, unsigned int);
 extern int __cntlzw(unsigned int);
 #pragma push
 #pragma cplusplus on
-extern "C" int fn_8024D394(void *arg0, int arg1) {
+extern "C" int handleNameEntryGridInput(void *arg0, int arg1) {
     char *base = lbl_80343F00;
 
     switch (arg1) {
