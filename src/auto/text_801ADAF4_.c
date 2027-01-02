@@ -350,13 +350,19 @@ void *allocNodeFromPool(void) {
     return &chunk->elems[chunk->count++];
 }
  #pragma scheduling on
-/* Creates the empty VehicleNode pool (head = NULL, allocation tag sCornersName)
-   used by allocNodeFromPool to hand out VehicleNode chunks during track-load init. */
+/* Creates the empty node-chunk pool that allocNodeFromPool draws from: an 8-byte
+   {head, tag} record with head = NULL, tagged with the "corners" allocation name,
+   used during track-load init. */
 void initVehicleNodePool(void) {
-    void *pool = (void *)operatorNew(8, &sCornerAllocName);
+    struct NodePool {
+        struct NodeChunk *head;
+        void *tag;
+    } *pool;
+
+    pool = (struct NodePool *)operatorNew(sizeof(struct NodePool), sCornerAllocName);
     if (pool != NULL) {
-        *(s32 *)pool = 0;
-        *(void **)((u8 *)pool + 4) = &sCornersName;
+        pool->head = 0;
+        pool->tag = &sCornersName;
     }
     sNodeListHead = pool;
 }
