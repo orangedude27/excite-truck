@@ -2541,14 +2541,14 @@ void updateCameraPerFrame(Camera *cam, unsigned char *useViewIndex, int camIndex
     now = sCurrentGameTime;
     magScale = CHEER_MAG_SCALE * CROWD_MAG_SCALE;
     request = FLOAT_ONE;
-    request = (request < (((((Camera *) cam)->f1F0[0]) - now) / ((now - CHEER_RAMP) - now))) ? (request) : ((((((Camera *) cam)->f1F0[0]) - now) / ((now - CHEER_RAMP) - now)));
-    request = (request > FLOAT_ZERO) ? (request) : (FLOAT_ZERO);
-    ramp = FLOAT_ZERO + (request * FLOAT_ONE);
-    target = PSVECMag(((char *) ((Camera *) cam)->subjectObject) + 0x26b4);
-    target = target * magScale;
-    request = CHEER_RAMP;
-    request = (request < target) ? (request) : (target);
-    request = ramp * request;
+          request = (request < (((cam->f1F0[0]) - now) / ((now - CHEER_RAMP) - now))) ? (request) : ((((cam->f1F0[0]) - now) / ((now - CHEER_RAMP) - now)));
+      request = (request > FLOAT_ZERO) ? (request) : (FLOAT_ZERO);
+      ramp = FLOAT_ZERO + (request * FLOAT_ONE);
+      target = PSVECMag(((char *) cam->subjectObject) + 0x26b4);
+      target = target * magScale;
+      request = CHEER_RAMP;
+      request = (request < target) ? (request) : (target);
+      request = ramp * request;
     bounded = ((((HALF_SECOND - (now - (((Camera *) cam)->startTime))) / HALF_SECOND) < FLOAT_MINUS_ONE)) ? (FLOAT_MINUS_ONE) : ((((HALF_SECOND - (now - (((Camera *) cam)->startTime))) / HALF_SECOND) > FLOAT_ONE) ? (FLOAT_ONE) : ((((HALF_SECOND - (now - (((Camera *) cam)->startTime))) / HALF_SECOND) > FLOAT_ZERO) ? ((((HALF_SECOND - (now - (((Camera *) cam)->startTime))) / HALF_SECOND) * ((FLOAT_MINUS_TWO * ((HALF_SECOND - (now - (((Camera *) cam)->startTime))) / HALF_SECOND)) * ((HALF_SECOND - (now - (((Camera *) cam)->startTime))) / HALF_SECOND))) + ((FLOAT_THREE * ((HALF_SECOND - (now - (((Camera *) cam)->startTime))) / HALF_SECOND)) * ((HALF_SECOND - (now - (((Camera *) cam)->startTime))) / HALF_SECOND))) : ((((HALF_SECOND - (now - (((Camera *) cam)->startTime))) / HALF_SECOND) * ((FLOAT_MINUS_TWO * ((HALF_SECOND - (now - (((Camera *) cam)->startTime))) / HALF_SECOND)) * ((HALF_SECOND - (now - (((Camera *) cam)->startTime))) / HALF_SECOND))) - ((FLOAT_THREE * ((HALF_SECOND - (now - (((Camera *) cam)->startTime))) / HALF_SECOND)) * ((HALF_SECOND - (now - (((Camera *) cam)->startTime))) / HALF_SECOND)))));
     thresh = (((Camera *) cam)->volume) * bounded;
     if ((request > CHEER_VOL_MIN) && (request > thresh))
