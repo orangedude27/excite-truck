@@ -4511,21 +4511,21 @@ struct Obj8732C {
     virtual void *get();
 };
 #pragma cplusplus on
-extern "C" void *fetchCachedByKey(void *arg0, int arg1) {
+extern "C" void *fetchCachedByKey(void *cache, int key) {
     /* One-slot cache: returns the cached object when its key (+0xC) matches
-     * arg1, otherwise fetches a new one through the owner's get() at +0x4. */
+     * key, otherwise fetches a new one through the owner's get() at +0x4. */
     class Obj {
     public:
         virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
         virtual void *get(int);
     };
-    void *cached = *(void **)((char *)arg0 + 8);
+    void *cached = *(void **)((char *)cache + 8);
     if (cached == 0) goto miss;
-    if (arg1 != *(int *)((char *)arg0 + 12)) goto miss;
+    if (key != *(int *)((char *)cache + 12)) goto miss;
     return cached;
 miss:
-    Obj *obj = *(Obj **)((char *)arg0 + 4);
-    return obj->get(arg1);
+    Obj *obj = *(Obj **)((char *)cache + 4);
+    return obj->get(key);
 }
 #pragma cplusplus off
 /* Empty no-op stub in the title (ebi::title) code; has no effect. */ void noopTitleStub80287360(void) {
