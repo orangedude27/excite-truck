@@ -344,7 +344,7 @@ extern "C" f32 kHalfScalar;
 extern "C" f32 kZeroScalar;
 extern "C" f32 lbl_805614AC;
 extern "C" f32 s_floatEpsilon[];
-extern "C" u8 lbl_8055E1BC; /* sudden-death mode is active */
+extern "C" u8 suddenDeathModeActive; /* sudden-death mode is active */
 extern "C" char lbl_8032CA64[]; /* "sudden_death" object name */
 extern "C" f32 getGameElapsedSeconds(void *);
 extern "C" f32 getCurrentGameTime(void);
@@ -2233,7 +2233,7 @@ extern "C" void DrawList_endMeshPass(void);
 extern "C" void DrawList_RestoreNormalMode(void);
 extern "C" f32 toCenteredScreenX(f32);
 extern "C" f32 layoutYToScreenY(f32);
-extern "C" u8 lbl_8055E1BC;
+extern "C" u8 suddenDeathModeActive;
 extern "C" s32 lbl_8055E1C4;
 extern "C" f32 lbl_8056156C, lbl_80561570, lbl_80561574, lbl_80561578, lbl_8056157C, lbl_80561580;
 extern "C" void fn_8013FDB0(void *arg0, void *arg1, void *arg2) {
@@ -2249,7 +2249,7 @@ s32 *temp;
     struct VStr2 { virtual void d0(); virtual void *lookup(const char *); };
     u8 *a = (u8 *)arg0;
     char *base = (char *)zoneHudLayout;
-    if (lbl_8055E1BC != 0) {
+    if (suddenDeathModeActive != 0) {
         u8 *b = (u8 *)arg2;
         void *node;
         f32 x, y, h, w;
@@ -2575,7 +2575,7 @@ extern "C" void drawZoneHudPlayer(void *hud, int playerIndex) {
         updateScoreHudCountup(hud, playerIndex, (unsigned char *)playerRecord);
         updateQueuedStringItem(hud, (void *)playerIndex, playerRecord);
         checkMissedZoneWindow(hud, (void *)playerIndex, playerRecord);
-        if (lbl_8055E1BC != 0) {
+        if (suddenDeathModeActive != 0) {
             scene = *(void **)((char *)hud + 0x54);
             effect = ((VObj *)scene)->check(lbl_8032CA64);
             if (effect != 0)
@@ -3003,7 +3003,7 @@ extern "C" void initCarEntryFromModel(void *, u8 *);
 extern "C" u8 *findCarNextCheckpoint(u8 *, s32);
 extern "C" f32 getCurrentGameTime(void);
 extern "C" f32 kZeroScalar, kHalfScalar, timeBonusCap, k6Point75Seconds;
-extern "C" u8 lbl_8055E1BC;
+extern "C" u8 suddenDeathModeActive;
 extern "C" u8 lbl_8042FB3C[];
 #pragma scheduling on
 /** Per-frame update of the challenge manager.  Fires the intro flag once the
@@ -3135,7 +3135,7 @@ case 0: break;
                         *(f32 *)(entry + 0x108) = floatMax(spinFloor, *(f32 *)(entry + 0x108) - decayRate);
                         if (suddenDeathAdjustLevel(entry, negTimeBonusDecayPerFrame) == 0 && ((s32 (*)(void *))isSoundObjectPlaying)((void *)*(s32 *)(self + 0x27C)) == 0)
                             invalidateWidget((void *)*(s32 *)(self + 0x27C));
-                        if (lbl_8055E1BC == 0 && isNearlyZero(*(f32 *)(entry + 0x108)) != 0)
+                        if (suddenDeathModeActive == 0 && isNearlyZero(*(f32 *)(entry + 0x108)) != 0)
                             *(f32 *)(entry + 0x94) = zero;
                         if (ringBufPeek((RingBuf8013D2C4 *)(self + 0xC0), 0) != 0) {
                             while (ringBufPeek((RingBuf8013D2C4 *)(self + 0xC0), 0) != 0 &&
@@ -3395,18 +3395,18 @@ extern "C" s32 isNearlyZero(f32 value) {
     return (f32)__fabs((f64)value) <= s_floatEpsilon[0];
 }
 #pragma small_data on
-extern "C" u8 lbl_8055E1BC;
+extern "C" u8 suddenDeathModeActive;
 /* Return the SoundObject's "playing" state byte (+0x19), cleared by initSoundBase
  * and raised while the sound is playing. */
 extern "C" u8 isSoundObjectPlaying(void *soundObject) {
     return *(u8 *)((u8 *)soundObject + 0x19);
 }
 
-extern "C" u8 lbl_8055E1BC;
+extern "C" u8 suddenDeathModeActive;
 extern "C" f32 lbl_8056149C;
 extern "C" f32 kZeroScalar;
 extern "C" f32 lbl_805614AC;
-extern "C" u8 lbl_8055E1BC;
+extern "C" u8 suddenDeathModeActive;
 extern "C" f32 getGameElapsedSeconds(void *);
 extern "C" f32 getCurrentGameTime(void);
 extern "C" void fn_8001DAE8_2(void *, f32);
@@ -3417,7 +3417,7 @@ extern "C" s32 suddenDeathAdjustLevel(void *zone, f32 delta) {
      * level decays back to zero from a nonzero value, flush the zone's pending
      * event counters and return 0; otherwise return 1. */
     s32 stillActive = 1;
-    if (lbl_8055E1BC != 0) {
+    if (suddenDeathModeActive != 0) {
         u8 *base = (u8 *)zone;
         f32 oldLevel = *(f32 *)(base + 0x94);
         f32 newLevel = lbl_805614AC;
@@ -3446,7 +3446,7 @@ extern "C" s32 suddenDeathAdjustLevel(void *zone, f32 delta) {
             if (pendingCount > 0) *(f32 *)(base + 0xD4) = getGameElapsedSeconds(base + 0xD0);
             *(volatile s32 *)(base + 0x100) = 0;
             *(f32 *)(base + 0xAC) = getGameElapsedSeconds(base + 0xA8);
-            if (lbl_8055E1BC == 0) *(u8 *)(base + 0xF8) = 1;
+            if (suddenDeathModeActive == 0) *(u8 *)(base + 0xF8) = 1;
             stillActive = 0;
         }
     }
@@ -3588,7 +3588,7 @@ extern "C" void updateRecordTimeBonus(void *arg0, void *arg1) {
     *(s32 *)(b + 0x10C) += *(s32 *)(b + 0x80);
     *(f32 *)(b + 0x9C) = getGameElapsedSeconds(b + 0x98);
     f32 delta = *(f32 *)(getCurrentZoneEntry(a) + 8);
-    if (lbl_8055E1BC) {
+    if (suddenDeathModeActive) {
         f32 x = *(f32 *)(b + 0x94);
         f32 f = x + delta / lbl_8056149C;
         f = lbl_805614AC < f ? lbl_805614AC : f;
@@ -3614,7 +3614,7 @@ extern "C" void updateRecordTimeBonus(void *arg0, void *arg1) {
                     }
                     *(s32 *)(b + 0x100) = 0;
                     *(f32 *)(b + 0xAC) = getGameElapsedSeconds(b + 0xA8);
-                    if (!lbl_8055E1BC) b[0xF8] = 1;
+                    if (!suddenDeathModeActive) b[0xF8] = 1;
                 }
             }
         }
@@ -3638,7 +3638,7 @@ extern "C" void updateRecordTimeBonus(void *arg0, void *arg1) {
   if ((*((u8 *) (base + 0xF8))) != 0)
   {
     *((u8 *) (base + 0xF8)) = 0;
-    if (lbl_8055E1BC != 0)
+    if (suddenDeathModeActive != 0)
     {
       f32 x = *((f32 *) (base + 0x94));
       f32 progress = lbl_805614AC;
@@ -3676,7 +3676,7 @@ extern "C" void updateRecordTimeBonus(void *arg0, void *arg1) {
             }
             *((s32 *) (base + 0x100)) = 0;
             *((f32 *) (base + 0xAC)) = getGameElapsedSeconds(base + 0xA8);
-            if (!lbl_8055E1BC)
+            if (!suddenDeathModeActive)
             {
               base[0xF8] = 1;
             }
@@ -3796,8 +3796,8 @@ extern "C" void updateCarEntryState(void *arg0) {
     if (*(s32 *)(p + 0x100) > 0)
         *(f32 *)(p + 0xD4) = getGameElapsedSeconds(p + 0xD0);
     *(s32 *)(p + 0x100) = 0;
-    if (lbl_8055E1BC != 0) goto done;
-    if (lbl_8055E1BC == 0) goto done;
+    if (suddenDeathModeActive != 0) goto done;
+    if (suddenDeathModeActive == 0) goto done;
 
     f32 oldValue = *(f32 *)(p + 0x94);
     f32 capped = lbl_805614AC;
@@ -3825,7 +3825,7 @@ extern "C" void updateCarEntryState(void *arg0) {
         *(f32 *)(p + 0xD4) = getGameElapsedSeconds(p + 0xD0);
     *(s32 *)(p + 0x100) = 0;
     *(f32 *)(p + 0xAC) = getGameElapsedSeconds(p + 0xA8);
-    if (lbl_8055E1BC == 0) *(u8 *)(p + 0xF8) = 1;
+    if (suddenDeathModeActive == 0) *(u8 *)(p + 0xF8) = 1;
 done:
     ;
 }
@@ -3977,7 +3977,7 @@ extern "C" void fn_80142D4C(void *arg0)
   volatile f32 padding;
   {
     s32 groupIndex;
-    lbl_8055E1BC = 0;
+    suddenDeathModeActive = 0;
     temp = (u8 *) (self + 0x294);
     *temp = 0;
     *((s32 *) (self + 0x28C)) = 0;
