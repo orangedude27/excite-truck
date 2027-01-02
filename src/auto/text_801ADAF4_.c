@@ -350,12 +350,12 @@ void *fn_801AE180(void) {
 /* Creates the empty VehicleNode pool (head = NULL, allocation tag lbl_8055A8B8)
    used by fn_801AE180 to hand out VehicleNode chunks during track-load init. */
 void initVehicleNodePool(void) {
-    void *result = (void *)operatorNew(8, &lbl_8033596C);
-    if (result != NULL) {
-        *(s32 *)result = 0;
-        *(void **)((u8 *)result + 4) = &lbl_8055A8B8;
+    void *pool = (void *)operatorNew(8, &lbl_8033596C);
+    if (pool != NULL) {
+        *(s32 *)pool = 0;
+        *(void **)((u8 *)pool + 4) = &lbl_8055A8B8;
     }
-    sNodeListHead = result;
+    sNodeListHead = pool;
 }
 
 #pragma scheduling off
