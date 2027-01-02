@@ -1546,7 +1546,7 @@ extern "C" int activateSelectedEntryTrail(void) {
     };
     extern int lbl_8055F68C;                  /* the entry of page 0, the list */
     extern int lbl_8055F690;                  /* the page entry to come back to */
-    extern unsigned char lbl_804B3068[];      /* text shown for the selection */
+    extern unsigned char gShownSelectionText[];      /* text shown for the selection */
     int i;
     int index;
     void *item;
@@ -1574,7 +1574,7 @@ extern "C" int activateSelectedEntryTrail(void) {
 
     {
         index = ItemFinder::indexOf((void *)lbl_8055F68C);
-        lbl_804B3068[0] = 0;                  /* the shown text goes with the selection */
+        gShownSelectionText[0] = 0;                  /* the shown text goes with the selection */
         if (index < 0 || index >= *(volatile int *)&gUiEntryList.count)
             goto clear;
         item = gUiEntryList.items[index];
@@ -1583,7 +1583,7 @@ extern "C" int activateSelectedEntryTrail(void) {
             Object *o = *(Object **)((char *)item + 0x60);
             char *src = o->getText();
             int n = 100;                      /* at most this much of it fits */
-            char *dst = (char *)lbl_804B3068;
+            char *dst = (char *)gShownSelectionText;
             goto copy_test;
             for (;;) {
                 if (--n <= 0) {
@@ -1626,7 +1626,7 @@ done:
     };
     extern int lbl_8055F68C;                  /* the entry of page 0, the list */
     extern int lbl_8055F690;                  /* the page entry to come back to */
-    extern unsigned char lbl_804B3068[];      /* text shown for the selection */
+    extern unsigned char gShownSelectionText[];      /* text shown for the selection */
     int i;
     int index;
     void *item;
@@ -1654,7 +1654,7 @@ done:
 
     {
         index = ItemFinder::indexOf((void *)lbl_8055F690);
-        lbl_804B3068[0] = 0;                  /* the shown text goes with the selection */
+        gShownSelectionText[0] = 0;                  /* the shown text goes with the selection */
         if (index < 0 || index >= *(volatile int *)&gUiEntryList.count)
             goto clear;
         item = gUiEntryList.items[index];
@@ -1663,7 +1663,7 @@ done:
             Object *o = *(Object **)((char *)item + 0x60);
             char *src = o->getText();
             int n = 100;                      /* at most this much of it fits */
-            char *dst = (char *)lbl_804B3068;
+            char *dst = (char *)gShownSelectionText;
             goto copy_test;
             for (;;) {
                 if (--n <= 0) {
@@ -1683,7 +1683,7 @@ done:
     return 0;
 }
 #pragma cplusplus on
-extern unsigned char lbl_804B3068[];
+extern unsigned char gShownSelectionText[];
 typedef unsigned int (*GetKeyFn)(void *);
 typedef char *(*GetTextFn)(void *);
 extern "C" int nextEntryOnPage(void) {
@@ -1731,7 +1731,7 @@ extern "C" int nextEntryOnPage(void) {
     }
     if (index >= gUiEntryList.count)
         goto finish;
-    lbl_804B3068[0] = 0;
+    gShownSelectionText[0] = 0;
     if (index < 0)
         goto clear;
     if (index >= gUiEntryList.count)
@@ -1742,7 +1742,7 @@ extern "C" int nextEntryOnPage(void) {
         Object *selected = *(Object **)((char *)item + 0x60);
         char *sourceText = selected->getText();
         int remaining = 100;
-        char *display = (char *)lbl_804B3068;
+        char *display = (char *)gShownSelectionText;
         goto copy_test;
         for (;;) {
             if (--remaining <= 0) {
@@ -1814,7 +1814,7 @@ extern "C" int prevEntryOnPage(void) {
         }
         if (prevIndex < 0)
             goto finish;
-        *(volatile unsigned char *)lbl_804B3068 = 0;
+        *(volatile unsigned char *)gShownSelectionText = 0;
         if (prevIndex < 0)
             goto clear;
         {
@@ -1827,7 +1827,7 @@ extern "C" int prevEntryOnPage(void) {
                 Object *selectedObject = *(Object **)((char *)item + 0x60);
                 const char *src = selectedObject->getText();
                 int remaining = 100;
-                char *dst = (char *)lbl_804B3068;
+                char *dst = (char *)gShownSelectionText;
                 goto copy_test;
                 for (;;) {
                     if (--remaining <= 0) {
@@ -3261,15 +3261,10 @@ extern "C" float lbl_80564214;
 extern "C" float lbl_80564218;
 extern "C" float sCareerEntryFadeSeconds;
 extern "C" float lbl_8056422C;
-extern unsigned char lbl_804B3068[];
+extern unsigned char gShownSelectionText[];
 #pragma push
 #pragma processor 750
 extern "C" void updateCareerEntryList(void *arg0) {
-    /* Per-frame update of the career entry-list widget: refreshes the active/n
-     * counter, the selected entry's name/value via the career manager, and the
-     * per-entry star fill fades; handles the pending unlock entry handoff.
-     * See docs page "career-menu-the-entry-list-widget-and-its-star-ring". */
-    typedef void (*BE4)(int, int, int, int, int);
     class Item { public:
         virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
         virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
@@ -3279,169 +3274,247 @@ extern "C" void updateCareerEntryList(void *arg0) {
     class Widget { public:
         virtual void v0(); virtual void v1(); virtual int getId(); virtual void v3();
         virtual int count(); virtual Item *get(int); virtual void v6();
-        virtual int ready(int); virtual int isActive();
+        virtual int ready(); virtual int isActive(); virtual void v9();
+        virtual const char *getDesc();
     };
     class Lookup { public:
         virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
         virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-        virtual const char *getName(int); virtual int getValue(int); virtual const char *v10();
+        virtual const char *getName(int); virtual int getValue(int);
     };
-    unsigned char *p = (unsigned char *)arg0;
-    Widget *w;
-    int t, idx, n, active, sel, v;
-    float a, shape, f4, f2, f5, f3;
+    struct CareerEntry {
+        char pad00[4];
+        int x04;
+        int x08;
+        char pad0c[0x10];
+        int group;
+        int state;
+        int prevState;
+        int startX;
+        int startY;
+        int endX;
+        int endY;
+        float speed;
+        float progress;
+        int mode;
+        unsigned char hideWhenDone;
+        char pad45[3];
+        int snapX;
+        int snapY;
+        unsigned char snapFlag;
+        char pad51[3];
+        int moveX;
+        int moveY;
+        unsigned char moveFlag;
+        char pad5d[3];
+        Widget *widget;
+        unsigned char isDummy;
+        char pad65[3];
+        float selFade;
+        char pad6c[4];
+        int selState;
+        char countStr[10];
+        char nameStr[0x32];
+        int value;
+        float starFill[6];
+        unsigned char wasActive;
+        unsigned char visible;
+        bool isDone() const {
+            return progress >= 1.0f;
+        }
+    };
+    struct EntryHelper {
+        static int findIndex(void *a) {
+            for (int i = 0; i < gUiEntryList.count; i++) {
+                if (gUiEntryList.items[i] == a)
+                    return i;
+            }
+            return -1;
+        }
+        static int index(CareerEntry *q) {
+            if (q->isDummy != 0)
+                return 5;
+            for (int i = 0; i < gUiEntryList.count; i++) {
+                if (gUiEntryList.items[i] == (void *)q)
+                    return i;
+            }
+            return -1;
+        }
+    };
+    CareerEntry *p = (CareerEntry *)arg0;
+    int idx, active, n, v;
+    float a, f4, f2, f5, f3, shape;
     const char *name;
     unsigned char ch;
     int room;
     char *dst;
-    if (p[0x64] == 0) {
-        if (*(int *)(p + 0x20) != *(int *)(p + 0x24)) {
-            if (*(int *)(p + 0x20) == 0)
-                showActiveWindowGroup(*(int *)(p + 0x1c));
+
+    if (p->isDummy == 0) {
+        if (p->state != p->prevState) {
+            if (p->state == 0)
+                showActiveWindowGroup(p->group);
             else
-                hideActiveWindowGroup(*(int *)(p + 0x1c));
-            *(int *)(p + 0x24) = *(int *)(p + 0x20);
+                hideActiveWindowGroup(p->group);
+            p->prevState = p->state;
         }
-        if (p[0x50] != 0) {
-            unsigned int x48 = *(int *)(p + 0x48);
-            int x4c = *(int *)(p + 0x4c);
-            *(int *)(p + 0x30) = x48;
-            *(int *)(p + 0x28) = x48;
-            *(int *)(p + 0x34) = x4c;
-            *(int *)(p + 0x2c) = x4c;
-            ((BE4)UIMoveGroup)(*(int *)(p + 0x1c), x48 - *(int *)(p + 4), x4c - *(int *)(p + 8), x4c, x48);
-            *(float *)(p + 0x3c) = lbl_8056420C;
-            p[0x50] = 0;
+        if (p->snapFlag != 0) {
+            int x4c, x48;
+            x48 = p->snapX;
+            x4c = p->snapY;
+            p->endX = x48;
+            p->startX = x48;
+            p->endY = x4c;
+            p->startY = x4c;
+            UIMoveGroup(p->group, x48 - p->x04, x4c - p->x08);
+            p->snapFlag = 0;
+            p->progress = 1.1f;
         }
-        if (p[0x5c] != 0) {
-            *(int *)(p + 0x28) = *(int *)(p + 4);
-            *(int *)(p + 0x2c) = *(int *)(p + 8);
-            *(int *)(p + 0x30) = *(int *)(p + 0x54);
-            *(float *)(p + 0x3c) = sZeroFloat_80564200;
-            *(int *)(p + 0x34) = *(int *)(p + 0x58);
-            p[0x5c] = 0;
+        if (p->moveFlag != 0) {
+            p->startX = p->x04;
+            p->startY = p->x08;
+            p->endX = p->moveX;
+            p->endY = p->moveY;
+            p->progress = 0.0f;
+            p->moveFlag = 0;
         }
-        t = *(int *)(p + 0x40);
-        a = *(float *)(p + 0x3c) + *(float *)(p + 0x38) * getFrameDeltaTime();
-        *(float *)(p + 0x3c) = a;
-        switch (t) {
+        a = p->progress + p->speed * getFrameDeltaTime();
+        p->progress = a;
+        switch (p->mode) {
         case 1:
-            a = (a < sFillComplete) ? a : sFillComplete;
+            a = (a < 1.0f) ? a : 1.0f;
             shape = a * a;
             break;
         case 2:
-            a = (a < sFillComplete) ? a : sFillComplete;
-            shape = (a < lbl_80564210) ? lbl_80564210
-                  : (a > sFillComplete) ? sFillComplete
-                  : (a > sZeroFloat_80564200)
-                        ? a * (lbl_80564214 * a * a) + lbl_80564218 * a * a
-                        : a * (lbl_80564214 * a * a) - lbl_80564218 * a * a;
+            a = (a < 1.0f) ? a : 1.0f;
+            if (a < -1.0f)
+                shape = -1.0f;
+            else if (a > 1.0f)
+                shape = 1.0f;
+            else if (a > 0.0f)
+                shape = a * (-2.0f * a * a) + 3.0f * a * a;
+            else
+                shape = a * (-2.0f * a * a) - 3.0f * a * a;
             break;
         default:
-            shape = (*(float *)(p + 0x3c) < sFillComplete) ? *(float *)(p + 0x3c) : sFillComplete;
+            shape = (p->progress < 1.0f) ? p->progress : 1.0f;
             break;
         }
-        f2 = (float)*(int *)(p + 0x28);
-        f4 = (float)*(int *)(p + 0x30);
-        f3 = (float)*(int *)(p + 0x2c);
-        f5 = (float)*(int *)(p + 0x34);
-        ((BE4)UIMoveGroup)(*(int *)(p + 0x1c), (int)(f2 + shape * (f4 - f2)) - *(int *)(p + 4),
-                    (int)(f3 + shape * (f5 - f3)) - *(int *)(p + 8),
-                    f2, f3);
-        if (p[0x44] != 0) {
-            if (*(float *)(p + 0x3c) >= sFillComplete) {
-                p[0x44] = 0;
-                *(int *)(p + 0x20) = 1;
+        f4 = (float)p->endX;
+        f2 = (float)p->startX;
+        f5 = (float)p->endY;
+        f3 = (float)p->startY;
+        {
+            int ny, nx;
+            nx = (int)(f2 + shape * (f4 - f2));
+            ny = (int)(f3 + shape * (f5 - f3));
+            UIMoveGroup(p->group, nx - p->x04, ny - p->x08);
+        }
+        if (p->hideWhenDone != 0) {
+            if (p->isDone()) {
+                p->hideWhenDone = 0;
+                p->state = 1;
             }
         }
     }
-    w = *(Widget **)(p + 0x60);
-    if (w != 0) {
-        if (w->isActive() != 0 && p[0xcc] == 0) {
-            activateTrailByName(lbl_80348940);
-            addAnimToWaitFor(lbl_80348940);
-        }
-        sel = -((unsigned int)arg0 == (unsigned)gSelectedEntry);
-        *(int *)(p + 0x70) = sel + 7;
-        if (w->ready(sel) != 0 && (w->isActive() == 0 || getTrailStatusByName(lbl_80348940) != 0))
-            p[0xcd] = 1;
-        else
-            p[0xcd] = 0;
-        if (p[0xcd] != 0) {
-            n = w->count();
-            active = 0;
-            for (idx = 0; idx < n; idx++)
-                if (w->get(idx)->active() != 0) active++;
-            boundedSprintf((char *)(p + 0x74), 10, lbl_8055C864, active, n);
-        } else {
-            p[0x74] = 0;
-        }
-        v = w->getId();
-        name = ((Lookup *)((void *(*)(void))getCareerManager)())->getName(v);
-        if (name) {
-            dst = (char *)(p + 0x7e);
-            room = 0x32;
-            for (;;) {
-                ch = (unsigned char)*name++;
-                *dst++ = (char)ch;
-                if ((char)ch == 0) break;
-                if (--room <= 0) { dst[-1] = 0; break; }
+
+    if (p->widget != 0) {
+        if (p->widget != 0) {
+            bool temp;
+            if (p->widget->isActive() != 0 && p->wasActive == 0) {
+                activateTrailByName(lbl_80348940);
+                addAnimToWaitFor(lbl_80348940);
+            }
+            p->selState = (p == (CareerEntry *)gSelectedEntry) ? 6 : 7;
+            temp = (p->widget->ready() != 0 &&
+                    (p->widget->isActive() == 0 ||
+                     getTrailStatusByName(lbl_80348940) != 0));
+            p->visible = temp;
+            if (temp != 0) {
+                n = p->widget->count();
+                active = 0;
+                for (idx = 0; idx < n; idx++) {
+                    if (p->widget->get(idx)->active() != 0)
+                        active++;
+                }
+                boundedSprintf(p->countStr, 10, lbl_8055C864, active, n);
+            } else {
+                p->countStr[0] = 0;
             }
         }
-        *(int *)(p + 0xb0) = ((Lookup *)((void *(*)(void))getCareerManager)())->getValue(v);
-        v = w->getId();
-        if (w->ready(0) != 0) showActiveWindowGroup(0xb);
-        else hideActiveWindowGroup(0xb);
-        if (p[0xcc] != 0) showActiveWindowGroup(0x15);
-        else hideActiveWindowGroup(0x15);
-        p[0xcc] = (unsigned char)w->isActive();
+        name = ((Lookup *)((void *(*)(void))getCareerManager)())->getName(p->widget->getId());
+        if (name != 0) {
+            dst = p->nameStr;
+            room = 0x32;
+            goto copy1;
+        check1:
+            if (--room > 0) goto copy1;
+            dst[-1] = 0;
+            goto done1;
+        copy1:
+            ch = *(unsigned char *)name++;
+            *dst++ = ch;
+            if ((char)ch != 0) goto check1;
+        done1:;
+        }
+        v = p->widget->getId();
+        p->value = ((Lookup *)((void *(*)(void))getCareerManager)())->getValue(v);
+        if (p->widget->ready() != 0)
+            showActiveWindowGroup(EntryHelper::index(p) + 0xb);
+        else
+            hideActiveWindowGroup(EntryHelper::index(p) + 0xb);
+        if (p->wasActive != 0)
+            showActiveWindowGroup(EntryHelper::index(p) + 0x15);
+        else
+            hideActiveWindowGroup(EntryHelper::index(p) + 0x15);
+        p->wasActive = (unsigned char)p->widget->isActive();
         {
-            float *f = (float *)(p + 0xb4);
-            register float half = getFrameDeltaTime() / sCareerEntryFadeSeconds;
-            float mn = sFillComplete, mx = sZeroFloat_80564200;
-            for (idx = 0; idx < w->count(); idx++) {
-                register float delta = w->get(idx)->active() != 0 ? half : -half;
+            float half = getFrameDeltaTime() / 0.5f;
+            float *f = p->starFill;
+            for (int i = 0; i < p->widget->count(); i++) {
+                float delta = p->widget->get(i)->active() != 0 ? half : -half;
                 float val = *f + delta;
-                if (mn > val) val = mn;
-                if (val > (unsigned)mx) val = mx; else val = mx;
+                val = (1.0f < val) ? 1.0f : val;
+                val = (val > 0.0f) ? val : 0.0f;
                 *f++ = val;
             }
         }
         {
-            float dt = getFrameDeltaTime() / lbl_8056422C;
-            if ((unsigned int)arg0 == gSelectedEntry) {
-                float val = *(float *)(p + 0x68) + dt;
-                val = (sFillComplete < val) ? sFillComplete : val;
-                *(float *)(p + 0x68) = val;
+            float dt = getFrameDeltaTime() / 0.1f;
+            if (p == (CareerEntry *)gSelectedEntry) {
+                float val = p->selFade + dt;
+                val = (1.0f < val) ? 1.0f : val;
+                p->selFade = val;
             } else {
-                float val = *(float *)(p + 0x68) - dt;
-                val = (val < sZeroFloat_80564200) ? (int)sZeroFloat_80564200 : val;
-                *(float *)(p + 0x68) = (unsigned)val;
+                float val = p->selFade - dt;
+                val = (0.0f > val) ? 0.0f : val;
+                p->selFade = val;
             }
         }
-        if (gPendingUnlockEntry == arg0) {
+        if (p == (CareerEntry *)gPendingUnlockEntry) {
             char buf[0x1e];
-            boundedSprintf(buf, 0x1e, sUnlockTrailFormat, 1);
+            boundedSprintf(buf, 0x1e, sUnlockTrailFormat, EntryHelper::index(p) + 1);
             if (getTrailStatusByName(buf) == 2) {
-                gPendingUnlockEntry = 0;
                 deactivateTrailByName(buf);
-                lbl_804B3068[0] = 0;
-                idx = -1;
-                for (n = 0; n < gUiEntryList.count; n++)
-                    if ((unsigned int)gUiEntryList.items[n] == (unsigned int)arg0) { idx = n; break; }
-                if ((int)idx >= 0 && idx < gUiEntryList.count) {
-                    register void *next = gUiEntryList.items[idx];
+                gPendingUnlockEntry = 0;
+                idx = EntryHelper::findIndex(p);
+                gShownSelectionText[0] = 0;
+                if (idx >= 0 && idx < *(volatile int *)&gUiEntryList.count) {
+                    CareerEntry *next = (CareerEntry *)gUiEntryList.items[idx];
                     gSelectedEntry = (unsigned int)next;
-                    if (next != 0 && *(void **)((char *)next + 0x60) != 0) {
-                        const char *s = ((Lookup *)((void *(*)(void))getCareerManager)())->v10();
-                        dst = (char *)lbl_804B3068;
+                    if (next != 0 && *(Widget * volatile *)&next->widget != 0) {
+                        const char *s = next->widget->getDesc();
+                        dst = (char *)gShownSelectionText;
                         room = 0x64;
-                        for (;;) {
-                            ch = (unsigned char)*s++;
-                            *dst++ = (char)ch;
-                            if (!ch) break;
-                            if (--room <= 0) { dst[-1] = 0; break; }
-                        }
+                        goto copy2;
+                    check2:
+                        if (--room > 0) goto copy2;
+                        dst[-1] = 0;
+                        goto done2;
+                    copy2:
+                        ch = *(unsigned char *)s++;
+                        *dst++ = ch;
+                        if ((char)ch != 0) goto check2;
+                    done2:;
                     }
                 } else {
                     gSelectedEntry = 0;
@@ -3449,20 +3522,20 @@ extern "C" void updateCareerEntryList(void *arg0) {
             }
         }
     } else {
-        hideActiveWindowGroup(0xb);
-        hideActiveWindowGroup(0x15);
-        hideActiveWindowGroup(1);
+        hideActiveWindowGroup(EntryHelper::index(p) + 0xb);
+        hideActiveWindowGroup(EntryHelper::index(p) + 0x15);
+        hideActiveWindowGroup(EntryHelper::index(p) + 1);
     }
-    idx = -1;
-    for (n = 0; n < gUiEntryList.count; n++)
-        if ((unsigned int)gUiEntryList.items[n] == (unsigned int)arg0) { idx = n; break; }
-    if (idx == 0) {
-        if (gSelectedEntry != 0) {
-            sel = 0;
-            if (*(void **)((char *)(void *)gSelectedEntry + 0x60) != 0 &&
-                (getResetRequestedFlag() != 0 || ((Widget **)((char *)(void *)gSelectedEntry + 0x60))[0]->ready(0) != 0))
-                sel = 1;
-            if (sel) { showActiveWindowGroup(0x1f); return; }
+
+    if (EntryHelper::index(p) == 0) {
+        CareerEntry *selEntry = (CareerEntry *)gSelectedEntry;
+        if (selEntry != 0) {
+            bool ok = (selEntry->widget != 0 &&
+                (getResetRequestedFlag() != 0 || selEntry->widget->ready() != 0));
+            if (ok) {
+                showActiveWindowGroup(0x1f);
+                return;
+            }
         }
         hideActiveWindowGroup(0x1f);
     }
