@@ -1,80 +1,44 @@
 // Camera-move / spline evaluation unit (auto text at 0x801A6370).
-// === STATE (session AA; supersedes all dated logs) ===
-// - Function-scoped tools are still dead (get_candidate, get_assembly, get_function,
-//   find_similar, get_search_brief, polish_function, release_function all answer
-//   "bad arguments: missing target_function"), so there is no assembly view, no judge
-//   and no way to release the held claims. Working: get_claims, claim_readable
-//   (refuses), list_functions, file_status, resolve_addresses, read_file, edit_file,
-//   search_code, docs.
-// - Unit is 15/20 matched (file_status). Open: ticksToSeconds, cameraMoveHasTimeLeft,
-//   evaluateMovePathPosition, startNextCameraMove, slerpCameraMoveRotation.
-// - ticksToSeconds saved best = the plain form below, score 200; residual is 2 rows:
-//   the target schedules `subf r0, r4, r3` (nowTick - startTick) BEFORE
-//   `stwu r1, -0x10(r1)`. UNTESTED next step (needs the judge): vary this function's
-//   `#pragma scheduling 603` (on / another value) - the diff is instruction placement,
-//   not code shape, so the pragma value is the prime suspect.
-// - Tool bug STILL live (get_candidate, release_function fail "missing
-//   target_function"). Held ticksToSeconds lease (token 96a1b9ff80f0d9f8c09bc100,
-//   rev 0a8b7468d39e762c9fef, best score 200 plain form) blocks claim_readable;
-//   release is broken so it must be cleared app-side. Docs queues empty.
-// === PRIOR STATE (session Y) ===
-// - Tool bug STILL live (re-verified this session: get_candidate, get_assembly,
-//   polish_function, make_readable, release_function all fail "bad arguments:
-//   missing target_function"). Working: get_claims, claim_readable,
-//   claim_function, read_file, edit_file, search_code, file_status,
-//   resolve_addresses, docs tools.
-// - The stuck ticksToSeconds lease was CLEARED app-side (get_claims was empty
-//   at session start) and was re-claimed here (token 96a1b9ff80f0d9f8c09bc100,
-//   candidate rev 0a8b7468d39e762c9fef). Do NOT call claim_function while a
-//   lease is held (it RENEWS it); let it lapse or ask for an app-side clear.
-// - Saved best is now the PLAIN form `return secondsPerTick * (float)(nowTick -
-//   startTick);` under #pragma scheduling 603: score 200 (84.6%), every
-//   instruction and relocation matching except 2 rows — the target schedules
-//   `subf r0, r4, r3` (the tick subtraction) BEFORE `stwu r1, -0x10(r1)`, the
-//   candidate emits it after. The union/bias variant notes below the function
-//   are OBSOLETE. This session synced the file body (was a stale temp form) to
-//   the saved best plain form; the guarded build passed.
-//   Untested next step (needs a working judge): the temp form under scheduling
-//   603, or forcing the subtraction one statement earlier, to fix the
-//   subf/stwu order.
-// - file_status .sdata2 still shows this unit pooling 0x4330000080000000, 1.0f
-//   and 0x0 ("> only yours"); it persists through comment-only rebuilds, so it
-//   is live from some construct in this unit (likely the unmatched functions).
-// === PREVIOUS STATE (session E) ===
-// - Harness bug still live (re-verified this session: get_function, get_assembly,
-//   polish_function, release_function all fail "bad arguments: missing
-//   target_function"). Working: get_claims, claim_readable, read_file, edit_file
-//   (this unit is unlinked, so guarded edits pass), rename_symbol, resolve_addresses,
-//   search_code, file_status, docs tools, claim_mod. Never call claim_function
-//   while a lease is held (it RENEWS the lease); poll claim_readable (refusals do
-//   not renew) and let leases expire on their own.
-// - ticksToSeconds: open, best 482, 0 local repairs left. A STUCK CLAIM lease
-//   (token 3653fdbd440e086b45a4989c) blocks claim_readable and release_function
-//   is broken by the tool bug; let it expire or ask for an app-side clear. Do NOT
-//   edit the body blind: first run get_assembly(focus=mismatch) on rev
-//   bcf5962e27109ce6244d. Both the extern-bias union form and the m2c locally-
-//   pooled draft score 482, so the bias form is NOT the residual. The matching
-//   notes in the function's comment are load-bearing: keep the extern
-//   intToDoubleMagic (0x80562420@sda21), the address-taken union, the float-first
-//   form, and `double bias` declared AFTER the union writes in its own block scope.
-// - Remaining unmatched in this unit: cameraMoveHasTimeLeft (35),
-//   evaluateMovePathPosition (136), slerpCameraMoveRotation (179),
-//   startNextCameraMove (310 insns). All matched functions here already carry
-//   names and purpose comments.
-// - OPEN ITEMS (once function tools work):
-//   * getDriverSteeringValue (0x80181498), updateCatchupStatus (0x8013B950),
-//     checkTruckWallContact (0x801A5C4C): source already readable via guarded
-//     edits, matches kept; only the readable flags were never recorded. When
-//     tools work: make_readable(name, <file source byte-for-byte>), then release.
-//   * startNextCameraMove: its sOneConst/sZeroConst extern form (removing this
-//     unit's pooled 1.0f/0.0f) is untested for score; file_status .sdata2 still
-//     shows "> @86 = 1.0f, @87 = 0x0" (only yours) though no such literal remains
-//     here except initCameraFields' matched stores (extern replacement there was
-//     guard-rejected - its literals are required). Re-checked via a guarded
-//     comment-only rebuild of this unlinked unit: the two extra .sdata2 entries
-//     persist, so they are live, not stale - most likely pooled by the unmatched
-//     attempts, not by initCameraFields. Resolve when those functions match.
-// - Docs queues (facts_to_write, pages_to_check) and the mod queue verified EMPTY.
+// How it fits together: see the "move-record-camera-follow" docs page.
+// === STATE ===
+// - 15/20 functions matched (file_status). Every matched function here already has
+//   a real name and a purpose comment; the open five are listed below.
+// - TOOL BUG (live, re-verified this session): every tool that takes a
+//   `target_function` parameter answers "bad arguments for <tool>: missing
+//   target_function", so there is no assembly view, no judge and no way to release
+//   a held claim. Affected: get_candidate, get_assembly, get_function,
+//   find_similar, get_search_brief, polish_function, make_readable,
+//   release_function, compile_and_diff, compile_patch, compile_variants,
+//   try_local_repairs, try_compiler. claim_function DOES receive its argument (it
+//   answers "you already hold ticksToSeconds"), so the argument is stripped only
+//   for that parameter name. File-scoped tools all work and are build-guarded:
+//   read_file, edit_file, rename_symbol, search_code, file_status,
+//   resolve_addresses, read_data, docs/search_docs, facts_to_write,
+//   pages_to_check. Docs and mod queues are empty; every doc page is current.
+// - Leases held and unsettleable: ticksToSeconds (token
+//   ca3270dba0adaf1dd6c93280) and cameraMoveHasTimeLeft (token
+//   f6202d88fc065d04a77e9a98). They block claim_readable and release_function is
+//   broken, so they must be cleared app-side. Do NOT call claim_function while a
+//   lease is held - it RENEWS the lease; claim_readable refusals do not renew.
+// - Unmatched, in candidate order:
+//   * ticksToSeconds: best 200 with the plain form below under
+//     `#pragma scheduling 603`. Only 2 rows differ: the target schedules
+//     `subf r0, r4, r3` (nowTick - startTick) BEFORE `stwu r1, -0x10(r1)` and the
+//     candidate emits it after. The diff is instruction placement, not code
+//     shape, so the pragma value is the prime suspect. The long union /
+//     intToDoubleMagic notes under the function are historical (that variant
+//     scored 482 and is superseded).
+//   * cameraMoveHasTimeLeft: best 400.
+//   * evaluateMovePathPosition, startNextCameraMove, slerpCameraMoveRotation.
+// - This unit's .sdata2 pools an extra 0x4330000080000000, 1.0f and 0x0 ("only
+//   yours"); it survives comment-only rebuilds, so it is live - most likely from
+//   the unmatched attempts, not from initCameraFields (whose literals the guard
+//   requires). Re-check once those five match.
+// - OPEN ITEMS (once function tools work): getDriverSteeringValue (0x80181498),
+//   updateCatchupStatus (0x8013B950) and checkTruckWallContact (0x801A5C4C) were
+//   made readable through guarded edits but their readable flags were never
+//   recorded - make_readable each with its file source, then release.
+// === HISTORY (obsolete logs, superseded by the STATE block above) ===
   //   Session X: blockage re-verified (get_claims works; release_function/
   //   get_candidate/get_function/get_assembly all fail "missing target_function";
   //   claim_readable refuses on the renewed lease, token 9691587dac74ed8fd96f5fe8,
