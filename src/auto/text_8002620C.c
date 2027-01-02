@@ -248,9 +248,9 @@ char *float2str_8002620C(long double num, char *buff, print_format format)
 
         if (dec.sign)
             *--p = '-';
-        else if (format.sign_options == 1)
+        else if (format.sign_options == sign_always)
             *--p = '+';
-        else if (format.sign_options == 2)
+        else if (format.sign_options == space_holder)
             *--p = ' ';
 
         break;
