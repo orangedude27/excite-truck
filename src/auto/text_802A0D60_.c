@@ -17,7 +17,7 @@ extern float lbl_805646E8, lbl_805646EC, lbl_805646F4;
 extern double lbl_805646F8;
 extern void probeGroundSurface(s32, float *);
 extern void blendVertexOrientationThunk(s32, u32, u32, float, float, float, float, float);
-extern void fn_802A9428(void);
+extern void updateZoneLiteSelectionState(void);
 extern s32 sDecalDrawList;
 extern s32 sDecalTextureId;
 extern void DrawList_ResetAndBeginMode2(s32);
@@ -29,61 +29,63 @@ extern void destroyZoneLiteDisplay(void);
 extern void *getTrackRootObject(void);
 extern s32 isChallengeTaskActive(void);
 extern char showGroundSflineOption[];
+#pragma push
+#pragma processor 750
+#pragma use_lmw_stmw off
 void fn_802A0D60(s32 arg0, float *arg1, float *arg2, float *arg3, s32 arg4, float farg0, float farg1) {
-    float sp10[5];
+    float pos[3];
+    Vec2_2A0F7C pt;
     float v;
-    s32 i, c;
-    u32 color;
+    s32 alpha, c, k;
+    u32 color, lo, hi;
     s32 n;
-    float zero;
-    float temp;
-    float temp2;
-    float temp3;
-    if (arg4 != 0 && !((float)__fabs(farg1) <= s_floatEpsilon[0])) {
-        v = lbl_805646E8 * farg1;
-        if (v < lbl_805646F0)
-            v = v - lbl_805646EC;
-        else
-            v = lbl_805646EC + v;
-        i = (s32)v;
-        c = 0xFF;
-        i = i > 0 ? i : 0;
-        if (i < 0xFF)
-            c = i;
-        n = -arg4;
-        {
-            u32 lo, hi;
-            lo = __rlwinm((-arg4), 0, 24, 31);
-            lo = __rlwimi(lo, n, 8, 16, 23);
-            hi = __rlwinm(n, 24, 8, 15);
-            hi = __rlwimi(hi, c, 24, 0, 7);
-            color = lo | hi;
-        }
-        zero = lbl_805646F0;
-        for (i = 0; i < 4; i++) {
-            u32 a = i & 1;
-            u32 b = i & 2;
-            u32 a1 = a ^ 1;
-            u32 a2 = a == 0;
-            u32 b1 = (((u32)i >> 1) & 1) ^ 1;
-            u32 b2 = b == 0;
-            float x, y, u, w;
-            temp = arg2[0];
-            temp2 = arg2[1];
-            temp3 = arg1[1];
-            y = temp3 + temp2 * (farg0 * (float)a2) + arg3[1] * (farg0 * (float)b2);
-            x = arg1[0] + temp * (farg0 * (float)a1) + arg3[0] * (farg0 * (float)b1);
-            sp10[2] = x;
-            sp10[3] = zero;
-            sp10[4] = y;
-            probeGroundSurface(arg0, &sp10[2]);
-            u = a != 0 ? lbl_805646F4 : lbl_805646F0;
-            w = b != 0 ? lbl_805646F4 : lbl_805646F0;
-            blendVertexOrientationThunk(sDecalDrawList, color, (u32)(((i ^ 1) >> 1) - ((i ^ 1) & i)) >> 31, sp10[2], sp10[3], sp10[4], u, w);
-        }
+
+    if (arg4 == 0) {
+        return;
+    }
+    if ((float)__fabs(farg1) <= s_floatEpsilon[0]) {
+        return;
+    }
+
+    v = 255.0f * farg1;
+    if (v < 0.0f) {
+        v = v - 0.5f;
+    } else {
+        v = 0.5f + v;
+    }
+    alpha = (s32)v;
+    c = 0xFF;
+    alpha = alpha > 0 ? alpha : 0;
+    if (alpha < 0xFF) {
+        c = alpha;
+    }
+
+    n = -arg4;
+    lo = ((u32)(n & 0xFF) << 8) | (u32)(n & 0xFF);
+    hi = ((u32)(c & 0xFF) << 24) | ((u32)(n & 0xFF) << 16);
+    color = lo | hi;
+
+    for (k = 0; k < 4; k++) {
+        u32 a = k & 1;
+        float t1x = arg1[0] + arg2[0] * (farg0 * (float)(u32)(a ^ 1));
+        float t1y = arg1[1] + arg2[1] * (farg0 * (float)(u32)(a == 0));
+        u32 b = k & 2;
+        float x = t1x + arg3[0] * (farg0 * (float)(u32)((((u32)k >> 1) & 1) ^ 1));
+        float y = t1y + arg3[1] * (farg0 * (float)(u32)(b == 0));
+        float u, w;
+
+        pt.y = y;
+        pt.x = x;
+        pos[0] = pt.x;
+        pos[1] = 0.0f;
+        pos[2] = pt.y;
+        probeGroundSurface(arg0, pos);
+        u = a != 0 ? 1.0f : 0.0f;
+        w = b != 0 ? 1.0f : 0.0f;
+        blendVertexOrientationThunk(sDecalDrawList, color, k > 1, pos[0], pos[1], pos[2], u, w);
     }
 }
-
+#pragma pop
 float signedPlaneSideDistance(void * __restrict dir, void * __restrict projected, void * __restrict current) {
     volatile float d[2];
     float dotY;
@@ -170,9 +172,9 @@ void *findPlaneCrossingNode(void *plane, void *node, void *startNode) {
     }
 }
 
-/* Per-frame zone-lite display update thunk: forwards to fn_802A9428, which keeps the zone-lite (speed-line) selection state for the current player and pushes the chosen model slot's transform. */ void updateZoneLiteThunk(void) {
-    /* Tail-call wrapper: run the per-frame entry/timing update in fn_802A9428. */
-    fn_802A9428();
+/* Per-frame zone-lite display update thunk: forwards to updateZoneLiteSelectionState, which keeps the zone-lite (speed-line) selection state for the current player and pushes the chosen model slot's transform. */ void updateZoneLiteThunk(void) {
+    /* Tail-call wrapper: run the per-frame entry/timing update in updateZoneLiteSelectionState. */
+    updateZoneLiteSelectionState();
 }
 #pragma scheduling on
 extern void *getSceneCallbackSingleton(void);

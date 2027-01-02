@@ -265,7 +265,7 @@ extern void *getGameStateSub(void *);
 extern void MRModel_SetInstanceTransform(s32, void *);
 #pragma push
 #pragma use_lmw_stmw off
-void fn_802A9428(void)
+void updateZoneLiteSelectionState(void)
 {
   s32 index;
   s32 kind;
@@ -328,7 +328,7 @@ void fn_802A9428(void)
 #pragma push
 #pragma opt_propagation off
 /* Clear gZoneLitePlayerState (the .data pair at 0x804BD790; not the per-frame
- * s_zoneLiteState used by fn_802A9428): for both player slots set
+ * s_zoneLiteState used by updateZoneLiteSelectionState): for both player slots set
  * carKind/displayKind/lastValue to -1 and timeLeft to 0.0f. Called at the end
  * of initZoneLiteDisplay, after the display models are created. */
 void resetZoneLiteDisplay(void) {
