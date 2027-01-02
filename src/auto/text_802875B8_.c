@@ -369,7 +369,7 @@ extern void resetWeatherSystems(void);
 extern void noopEffectSystemInitHook(void);
 extern void initCarEffectEntries(void);
 extern void resetZoneLiteDisplay(void);
-extern void setRandomSeed(void *);
+                                  
 extern void beginParticleUpdatePass(void);
 void beginParticleUpdatePassThunk(void) {
     /* Tail-call thunk over beginParticleUpdatePass (stamps this frame's game time, re-enables particle adds). */
