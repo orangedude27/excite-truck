@@ -9560,6 +9560,11 @@ void btm_read_local_version_complete(UINT8 *p, UINT16 evt_len) {
 
 extern char btmSetAfhChannelsLogStr[];
 extern void btmSecDevReset(void);
+/* HCI Read Local Supported Features complete event: on success caches the
+   controller's feature bytes in btm_cb, recomputes the supported packet-type
+   (btm_cb+0x654) and link-policy/mode (btm_cb+0x656) masks, re-sends the local
+   AFH channel map when the controller supports it, applies the stored
+   inquiry/page-scan types and finally runs the pending "features read" callback. */
 void btm_read_local_features_complete(u8 *features, u16 arg1) {
     register u8 *cb;
     register u8 *strings;
