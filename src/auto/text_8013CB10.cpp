@@ -3067,7 +3067,7 @@ case 0: break;
                                 *(s32 *)(entry + 0x110) = *(s32 *)(entry + 0x110) + 1;
                                 *(s32 *)(entry + 0x10C) = *(s32 *)(entry + 0x10C) + 1;
                                 *(void **)(entry + 0x104) = nextArrayItemWrapped(self, *(void **)(entry + 0x104));
-                                s32 volumeIndex = clampS32(ringBufCount((RingBuf8013D2C4 *)(self + 0xC0)) - 1, 0, 4);
+                                s32 volumeIndex = clampS32(ringBufCount((TimeBonusRingBuf *)(self + 0xC0)) - 1, 0, 4);
                                 setSoundObjectVolume2((void *)*(s32 *)(self + 0x274), *(f32 *)(volumeTable + volumeIndex * 4));
                                 invalidateWidget((void *)*(s32 *)(self + 0x274));
                                 break;
