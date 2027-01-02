@@ -3315,7 +3315,7 @@ s32 deleteTextEntryRecord(s32, s32);
 
 #pragma pop
 #pragma push
-extern f32 sTwoPi, sPiOverSix, sEightSeconds, lbl_805616E8, kNegativeOne;
+extern f32 sTwoPi, sPiOverSix, sEightSeconds, sPi, kNegativeOne;
 extern f32 lbl_805616F8, lbl_80559EC8;
 extern f64 lbl_805616F0;
 extern double sin(double), cos(double), floor(double);
@@ -3461,7 +3461,7 @@ void fn_80150BDC(const void *arg0) {
         }
     }
 
-    f31 = sOneScale; f30 = sZeroShared; f29 = lbl_805616E8;
+    f31 = sOneScale; f30 = sZeroShared; f29 = sPi;
     {
         s32 r22, r29;
         for (r22 = 0, r29 = 0; r22 < *(s32 *)(b + 0x330); r22++, r29 += 4) {
@@ -3487,7 +3487,7 @@ void fn_80150BDC(const void *arg0) {
         }
     }
 
-    f29 = sOneScale; f30 = sZeroShared; f31 = lbl_805616E8;
+    f29 = sOneScale; f30 = sZeroShared; f31 = sPi;
     {
         s32 r22, r29;
         for (r22 = 0, r29 = 0; r22 < *(s32 *)(b + 0x3BC); r22++, r29 += 4) {
