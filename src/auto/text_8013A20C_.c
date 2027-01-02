@@ -8,7 +8,7 @@ extern s32 lbl_8055E140;
 extern u32 lbl_8055E148;
 extern u32 lbl_8055E14C;
 
-void fn_8013A20C(void) {
+void initUnitStateDefaultsA20C(void) {
     fn_8000D838(&lbl_8055E140);
     {
         s32 z = 0;
