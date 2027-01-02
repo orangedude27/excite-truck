@@ -3130,7 +3130,7 @@ extern "C" void buildAndPlaySequenceBuffer(int oldPos, int newPos, void *srcSeq,
 
 extern "C" int getUiCustomControlGroup(void);
 extern "C" int getTrailStatusByName(char *);
-extern "C" char lbl_80348940[];
+extern "C" char sCupPerfectedTrailName[];
 extern "C" char sCountFormat[1];
 extern "C" unsigned int gSelectedEntry;
 extern "C" float sZeroFloat_80564200;
@@ -3188,10 +3188,10 @@ extern "C" void addAnimToWaitFor(char *);
         if (*(Widget **)(p + 0x60) != 0) {
             int sel;
             /* While the list is playing a trail, (re)select the "cup_perfected"
-             * one and queue its name (lbl_80348940 is that name table). */
+             * one and queue its name (sCupPerfectedTrailName is that name table). */
             if ((*(Widget **)(p + 0x60))->isActive() != 0 && p[0xcc] == 0) {
-                activateTrailByName(lbl_80348940);
-                addAnimToWaitFor(lbl_80348940);
+                activateTrailByName(sCupPerfectedTrailName);
+                addAnimToWaitFor(sCupPerfectedTrailName);
             }
             temp = 0;
             /* -1 while this is the widget the menu points at, 0 otherwise. */
@@ -3199,7 +3199,7 @@ extern "C" void addAnimToWaitFor(char *);
             *(int *)(p + 0x70) = sel + 7;
             if ((*(Widget **)(p + 0x60))->ready(sel) != 0) {
                 if ((*(Widget **)(p + 0x60))->isActive() == 0 ||
-                    getTrailStatusByName(lbl_80348940) != 0)
+                    getTrailStatusByName(sCupPerfectedTrailName) != 0)
                     temp = 1;
             }
             p[0xcd] = temp; /* show the readouts? */
@@ -3421,13 +3421,13 @@ extern "C" void updateCareerEntryList(void *arg0) {
         if (p->widget != 0) {
             bool temp;
             if (p->widget->isActive() != 0 && p->wasActive == 0) {
-                activateTrailByName(lbl_80348940);
-                addAnimToWaitFor(lbl_80348940);
+                activateTrailByName(sCupPerfectedTrailName);
+                addAnimToWaitFor(sCupPerfectedTrailName);
             }
             p->selState = (p == (CareerEntry *)gSelectedEntry) ? 6 : 7;
             temp = (p->widget->ready() != 0 &&
                     (p->widget->isActive() == 0 ||
-                     getTrailStatusByName(lbl_80348940) != 0));
+                     getTrailStatusByName(sCupPerfectedTrailName) != 0));
             p->visible = temp;
             if (temp != 0) {
                 n = p->widget->count();
