@@ -10190,6 +10190,18 @@ extern "C" void *__ct__Q36nw4hbm3lyt19ArcResourceAccessorFv(void *);
 extern "C" s32 arcResourceAccessorAttach(void *, void *, const char *);
 extern "C" void *fn_800D6EEC(void *);
 extern "C" char lbl_805597B8[];
+extern "C" char *gameStrcat(char *, const char *);
+extern "C" void *initHomeButtonFrameController(void *);
+extern "C" void *FindGroupByName__Q36nw4hbm3lyt14GroupContainerFPCc(void *, const char *);
+extern "C" u16 animTransformGetFrameSize(void *);
+extern "C" void initValueSpec(void *, s32, f32, f32, f32);
+extern "C" void List_Init__Q26nw4hbm2utFPQ36nw4hbm2ut4ListUs(void *, u16);
+extern "C" void *createRemoteSpk(void *, void *);
+extern "C" void *homeButtonControllerConstructor(void *, s32, void *);
+extern "C" void PSMTXIdentity(f32 (*)[4]);
+extern "C" s32 lbl_802F4528[];
+extern "C" u8 lbl_8031E700[];
+extern "C" s32 gSentinelStateNode;
 void fn_800C6CE8(void *arg0)
 {
   char *p = (char *) arg0;
