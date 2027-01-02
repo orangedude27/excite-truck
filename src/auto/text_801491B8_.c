@@ -1538,7 +1538,7 @@ extern s32 initLocalizedMessage(void *, void *);
 extern s32 isArenaEventSlotInUse(s32);
 extern u8 lbl_8042FCB4[], lbl_8042FCC0[], lbl_8042FCCC[], lbl_8042FCD8[], lbl_8042FCE4[], lbl_8042FCF0[], lbl_8042FCFC[];
 extern u8 lbl_8055E25C, lbl_8055E25D, lbl_8055E25E, lbl_8055E25F, lbl_8055E260, lbl_8055E261, lbl_8055E262;
-extern f32 sFour, sOnePointOne, sZeroPointThree, sTwoFiftyFive, sZeroPointEight, lbl_80561698, lbl_8056169C;
+extern f32 sFour, sOnePointOne, sZeroPointThree, sTwoFiftyFive, sZeroPointEight, sZeroPointSeven, lbl_8056169C;
 extern f64 lbl_805616B0;
 extern u8 lbl_802F9410[];
 extern s32 lbl_802F9458[];
@@ -1757,7 +1757,7 @@ extern "C" s32 fn_8014CA48(s32 a0, s32 a1, s32 a2) {
                         if (count >= 5) {
                             f32 alpha;
                             s32 col2;
-                            f24 = remapRange(sZeroShared, lbl_80561698, sZeroShared, sOneScale, f27);
+                            f24 = remapRange(sZeroShared, sZeroPointSeven, sZeroShared, sOneScale, f27);
                             copyDrawRectDescriptor(&r210, &r1E8);
                             scaleRectAboutCenter(&r210, f29 + f28 * f24);
                             alpha = (f29 - f24) * (f32)(u8)getAlphaChannel(c);
