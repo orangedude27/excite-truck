@@ -184,9 +184,12 @@ void *constructSplinePoint(void *point) {
 }
 #pragma dont_inline off
 
+/* Constructs a NetCar object (the camera-follow object of the "move-record
+ * camera follow" page): runs the shared car base init, installs sNetCarVTable,
+ * default-constructs the four SplinePoints at +0x2708..+0x272C, and creates the
+ * object's netcar task array at +0x2700 - 0x4D elements of 3 words, each
+ * untouched (noopTaskInitializer).  Returns the object. */
 void *constructNetCar(void *netCar) {
-    /* Initialize this object: run base init, set vtable, clear embedded
-     * 0xC-byte entries at +0x2708..+0x272C, and create/store its netcar task. */
     char *endPoint;
     char *point;
     void *taskHandle;
