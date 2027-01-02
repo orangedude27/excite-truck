@@ -47,24 +47,7 @@
 //   updateCatchupStatus (0x8013B950) and checkTruckWallContact (0x801A5C4C) were
 //   made readable through guarded edits but their readable flags were never
 //   recorded - make_readable each with its file source, then release.
-// === HISTORY (obsolete logs, superseded by the STATE block above) ===
-  //   Session X: blockage re-verified (get_claims works; release_function/
-  //   get_candidate/get_function/get_assembly all fail "missing target_function";
-  //   claim_readable refuses on the renewed lease, token 9691587dac74ed8fd96f5fe8,
-  //   expires_at 1798831366). facts_to_write, pages_to_check and claim_mod all
-  //   report empty. No changes outside this comment.
-  // - Sessions F-W (compressed): the same blockage re-verified every session —
- //   the argument-stripping bug hits release_function/get_candidate/get_function/
- //   get_assembly/polish_function/make_readable ("missing target_function"), and
- //   claim_readable refuses on the stuck ticksToSeconds lease. The lease has been
- //   renewed app-side between sessions (three distinct expires_at values seen:
- //   1798823179, 1798823625, 1798831366; current token 9691587dac74ed8fd96f5fe8),
- //   so it will not lapse on its own — an app-side clear is required. Working
- //   tools: get_claims, claim_readable (refuses, does not renew), read_file,
- //   edit_file, search_code, file_status, docs tools. Docs/mod queues empty; the
- //   spline/camera-follow pages exist. No function-body changes in any session.
- //   Required user actions: clear the ticksToSeconds lease and fix the
- //   target_function argument-stripping bug.
+// (Obsolete per-session blockage logs removed; the STATE block above is current.)
 
 extern void constructCarBase(void);
 extern void *constructSplinePoint(void *);
