@@ -218,7 +218,7 @@ extern "C" char sSilverText;
 extern "C" char sGoldText;
 extern "C" char sDiamondText;
 extern "C" char sNormalText;
-extern "C" char lbl_8055C7C0;
+extern "C" char sOutlineText;
 extern "C" void initCareerManager(void) {
     class InitObj {
     public:
@@ -257,7 +257,7 @@ extern "C" void initCareerManager(void) {
     ((InitObj *)gCareerManager)->v1(base+0x120, base+0x110, 1);
     ((InitObj *)gCareerManager)->v1(base+0x130, base+0x140, 6);
     ((InitObj *)gCareerManager)->v2(&sNormalText, base+0x14C);
-    ((InitObj *)gCareerManager)->v2(&lbl_8055C7C0, base+0x158);
+    ((InitObj *)gCareerManager)->v2(&sOutlineText, base+0x158);
     ((InitObj *)gCareerManager)->v3(base+0x164, base+0x174, 1);
     ((InitObj *)gCareerManager)->v3(base+0x180, base+0x190, 0);
     ((InitObj *)gCareerManager)->v3(base+0x1A0, base+0x1AC, 0);
