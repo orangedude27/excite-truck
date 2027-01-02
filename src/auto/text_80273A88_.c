@@ -123,6 +123,9 @@ void initCameraDefRecord(void) {
 
 #pragma push
 #pragma processor 750
+/* Camera mode 0 (chase camera): restores the saved transform, offsets the camera by the followed
+ * object's local offset rotated into its basis, blends the desired point over the ground toward the
+ * camera, rebuilds the orthonormal basis from the current angles and applies the object's yaw. */
 void placeCameraMode0(void *arg0) {
 #pragma opt_common_subs off
     struct MtxWords { unsigned int word[12]; };
