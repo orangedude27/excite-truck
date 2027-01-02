@@ -4600,7 +4600,7 @@ extern s32 findLapNumberElement(s32);
 extern void setLapReadout(s32, s32, s32);
 extern void writeTextNumber(void *, s32, s32);
 extern void *getDifficultySceneType(void);
-extern f32 sEightSeconds, sZeroPointEight, sZeroPointThree, sZeroPointOneFive, sOneScale, sZeroShared, kNegativeOne, lbl_805616BC, lbl_80561674, sZeroPointFive;
+extern f32 sEightSeconds, sZeroPointEight, sZeroPointThree, sZeroPointOneFive, sOneScale, sZeroShared, kNegativeOne, sZeroPointFive;
 #pragma cplusplus off
 extern void hudDrawWidgetPair(s32, void *, void *, s32);
 #pragma cplusplus off
