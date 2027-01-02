@@ -4606,81 +4606,86 @@ extern void hudDrawWidgetPair(s32, void *, void *, s32);
 #pragma cplusplus off
 #pragma cplusplus on
 #pragma use_lmw_stmw off
-extern "C" s32 drawRaceStartInfoPanels(s32 arg0, s32 arg1) {
+/* Draws the race-start HUD info panels on the round clock's timeline: the rank/score panel
+ * (window ends at 8.0 s), the time-diff panel (6.75 s) and the lap-count panel (5.5 s) each
+ * draw while elapsed x is below their window end and fade out on their own sub-window; the
+ * countdown timer draws while x < 4.4 s. Skipped while a challenge sub-task is active.
+ * Always returns 1. */
+extern "C" s32 drawRaceStartInfoPanels(s32 timesBase, s32 playerConfig) {
     struct Dummy { virtual void d0(); virtual s32 method(void *); };
     u8 *strings = hiScoreTargetStrings;
-    u8 buf80[0x20];
-    u8 buf60[0x20];
-    u8 buf40[0x20];
-    u8 buf28[0x18];
-    u8 buf8[0x20];
-    f32 smooth;
-    f32 v1;
-    f32 x;
-    f32 v3;
-    f32 v4;
-    f32 v5;
-    f32 v6;
-    f32 v7;
-    f32 v9;
-    f32 v2;
-    f32 clamped;
-    f32 u;
-    f32 fv;
-    f32 maxv;
-    f32 diff;
-    s32 r28;
-    s32 r27;
-    void *p = getGameStateSub();
-    smooth = sEightSeconds;
-    v1 = smooth - sZeroPointEight;
-    v2 = v1 - sZeroPointThree;
-    v3 = v2 - sZeroPointOneFive;
-    v4 = v3 - sZeroPointEight;
-    v5 = v4 - sZeroPointThree;
-    v6 = v5 - sZeroPointOneFive;
-    v7 = v6 - sZeroPointEight;
-    v9 = v7 - sZeroPointThree;
-    x = *(f32 *)((u8 *)p + 0x10);
-    { s32 obj; if (GetRacerCount() == 2) obj = *(volatile long *)&raceLayout2P; else obj = *(volatile long *)&raceLayout1P; r28 = ((Dummy *)obj)->method(strings + 0xC34); }
-    { s32 obj; if (GetRacerCount() == 2) obj = *(volatile long *)&raceLayout2P; else obj = *(volatile long *)&raceLayout1P; r27 = ((Dummy *)obj)->method(strings + 0xC44); }
-    if (x < v9) drawCountdownTimer();
+    u8 rankText[0x20];
+    u8 scoreRecord[0x20];
+    u8 diffRecord[0x20];
+    u8 lapText[0x18];
+    u8 lapRecord[0x20];
+    f32 fade;
+    f32 fadeCursor;
+    f32 elapsed;
+    f32 diffPanelEnd;
+    f32 diffFadeStart;
+    f32 diffFadeEnd;
+    f32 lapPanelEnd;
+    f32 lapFadeStart;
+    f32 countdownEnd;
+    f32 scoreFadeEnd;
+    f32 progress;
+    f32 rawProgress;
+    f32 scaledProgress;
+    f32 clampedDiff;
+    f32 timeDiff;
+    s32 panelObj;
+    s32 detailObj;
+    void *state = getGameStateSub();
+    fade = sEightSeconds;
+    fadeCursor = fade - sZeroPointEight;
+    scoreFadeEnd = fadeCursor - sZeroPointThree;
+    diffPanelEnd = scoreFadeEnd - sZeroPointOneFive;
+    diffFadeStart = diffPanelEnd - sZeroPointEight;
+    diffFadeEnd = diffFadeStart - sZeroPointThree;
+    lapPanelEnd = diffFadeEnd - sZeroPointOneFive;
+    lapFadeStart = lapPanelEnd - sZeroPointEight;
+    countdownEnd = lapFadeStart - sZeroPointThree;
+    elapsed = *(f32 *)((u8 *)state + 0x10);
+    { s32 obj; if (GetRacerCount() == 2) obj = *(volatile long *)&raceLayout2P; else obj = *(volatile long *)&raceLayout1P; panelObj = ((Dummy *)obj)->method(strings + 0xC34); }
+    { s32 obj; if (GetRacerCount() == 2) obj = *(volatile long *)&raceLayout2P; else obj = *(volatile long *)&raceLayout1P; detailObj = ((Dummy *)obj)->method(strings + 0xC44); }
+    if (elapsed < countdownEnd) drawCountdownTimer();
     if (isChallengeTaskActive() == 0) {
-    if (x < smooth) {
-        s32 panel;
-        s32 detail;
-        clamped = sOneScale;
-        u = (x - v1) / (v2 - v1);
-        clamped = (clamped < u) ? clamped : u;
-        clamped = (clamped > lbl_80561648) ? clamped : lbl_80561648;
-        fv = clamped * sOneScale;
-        v1 = lbl_80561648 + fv;
-        { s32 obj; if (GetRacerCount() == 2) obj = *(volatile long *)&raceLayout2P; else obj = *(volatile long *)&raceLayout1P; panel = ((Dummy *)obj)->method(strings + 0xC54); }
-        { s32 obj; if (GetRacerCount() == 2) obj = *(volatile long *)&raceLayout2P; else obj = *(volatile long *)&raceLayout1P; detail = ((Dummy *)obj)->method(strings + 0xC60); }
-        notifyScoreOverlayUpdate(GetPlayerCarIndex(arg1), 0);
-        if (r28 != 0 && r27 != 0 && panel != 0 && detail != 0) {
-            smooth = (v1 < kNegativeOne) ? kNegativeOne : (v1 > sOneScale) ? sOneScale : (v1 > lbl_80561648) ? (v1 * (-2.0f * v1 * v1) + 3.0f * v1 * v1) : (v1 * (-2.0f * v1 * v1) - 3.0f * v1 * v1);
+    if (elapsed < fade) {
+        s32 scorePanel;
+        s32 scoreDetail;
+        progress = sOneScale;
+        rawProgress = (elapsed - fadeCursor) / (scoreFadeEnd - fadeCursor);
+        progress = (progress < rawProgress) ? progress : rawProgress;
+        progress = (progress > lbl_80561648) ? progress : lbl_80561648;
+        scaledProgress = progress * sOneScale;
+        fadeCursor = lbl_80561648 + scaledProgress;
+        { s32 obj; if (GetRacerCount() == 2) obj = *(volatile long *)&raceLayout2P; else obj = *(volatile long *)&raceLayout1P; scorePanel = ((Dummy *)obj)->method(strings + 0xC54); }
+        { s32 obj; if (GetRacerCount() == 2) obj = *(volatile long *)&raceLayout2P; else obj = *(volatile long *)&raceLayout1P; scoreDetail = ((Dummy *)obj)->method(strings + 0xC60); }
+        notifyScoreOverlayUpdate(GetPlayerCarIndex(playerConfig), 0);
+        if (panelObj != 0 && detailObj != 0 && scorePanel != 0 && scoreDetail != 0) {
+            fade = (fadeCursor < kNegativeOne) ? kNegativeOne : (fadeCursor > sOneScale) ? sOneScale : (fadeCursor > lbl_80561648) ? (fadeCursor * (-2.0f * fadeCursor * fadeCursor) + 3.0f * fadeCursor * fadeCursor) : (fadeCursor * (-2.0f * fadeCursor * fadeCursor) - 3.0f * fadeCursor * fadeCursor);
             GetRacerCount();
-            hudPrintFormatted((void *)r28, r27, getLocalizedText(strings + 0xC74), smooth);
-            formatGroupedInt(buf80, 0x14, getRankStatValue());
-            *(s32 *)(buf60 + 0) = *(s32 *)panel;
-            { s32 w2; s32 w1; w1 = *(volatile s32 *)(panel + 4); w2 = *(volatile s32 *)(panel + 8); *(s32 *)(buf60 + 4) = w1; *(s32 *)(buf60 + 8) = w2; }
-            *(s32 *)(buf60 + 0xC) = *(s32 *)(panel + 0xC);
-            *(f32 *)(buf60 + 0x10) = *(f32 *)(panel + 0x10);
-            *(s32 *)(buf60 + 0x14) = *(s32 *)(panel + 0x14);
-            *(s32 *)(buf60 + 0x18) = *(s32 *)(panel + 0x18);
-            *(s32 *)(buf60 + 0x1C) = *(s32 *)(panel + 0x1C);
+            hudPrintFormatted((void *)panelObj, detailObj, getLocalizedText(strings + 0xC74), fade);
+            formatGroupedInt(rankText, 0x14, getRankStatValue());
+            *(s32 *)(scoreRecord + 0) = *(s32 *)scorePanel;
+            { s32 w2; s32 w1; w1 = *(volatile s32 *)(scorePanel + 4); w2 = *(volatile s32 *)(scorePanel + 8); *(s32 *)(scoreRecord + 4) = w1; *(s32 *)(scoreRecord + 8) = w2; }
+            *(s32 *)(scoreRecord + 0xC) = *(s32 *)(scorePanel + 0xC);
+            *(f32 *)(scoreRecord + 0x10) = *(f32 *)(scorePanel + 0x10);
+            *(s32 *)(scoreRecord + 0x14) = *(s32 *)(scorePanel + 0x14);
+            *(s32 *)(scoreRecord + 0x18) = *(s32 *)(scorePanel + 0x18);
+            *(s32 *)(scoreRecord + 0x1C) = *(s32 *)(scorePanel + 0x1C);
             GetRacerCount();
-            *(f32 *)(buf60 + 4) -= lbl_8056163C * measureStyledTextWidth(buf60, buf80);
-            smooth = (v1 < kNegativeOne) ? kNegativeOne : (v1 > sOneScale) ? sOneScale : (v1 > lbl_80561648) ? (v1 * (-2.0f * v1 * v1) + 3.0f * v1 * v1) : (v1 * (-2.0f * v1 * v1) - 3.0f * v1 * v1);
+            *(f32 *)(scoreRecord + 4) -= lbl_8056163C * measureStyledTextWidth(scoreRecord, rankText);
+            fade = (fadeCursor < kNegativeOne) ? kNegativeOne : (fadeCursor > sOneScale) ? sOneScale : (fadeCursor > lbl_80561648) ? (fadeCursor * (-2.0f * fadeCursor * fadeCursor) + 3.0f * fadeCursor * fadeCursor) : (fadeCursor * (-2.0f * fadeCursor * fadeCursor) - 3.0f * fadeCursor * fadeCursor);
             GetRacerCount();
-            hudPrintFormatted(buf60, detail, buf80, smooth);
+            hudPrintFormatted(scoreRecord, scoreDetail, rankText, fade);
         }
     }
-    if (x < v3) {
+    if (elapsed < diffPanelEnd) {
         s32 diffType;
-        s32 detail;
-        s32 v344;
+        s32 diffDetail;
+        s32 diffTarget;
         diffType = (s32)getDifficultySceneType();
         switch (diffType) {
         case 0: diffType = 1; break;
@@ -4690,57 +4695,57 @@ extern "C" s32 drawRaceStartInfoPanels(s32 arg0, s32 arg1) {
         }
         { s32 obj; if (GetRacerCount() == 2) obj = *(volatile long *)&raceLayout2P; else obj = *(volatile long *)&raceLayout1P; hudDrawWidgetPair(obj, strings + 0x334, strings + 0x228, diffType); }
         { s32 obj; if (GetRacerCount() == 2) obj = *(volatile long *)&raceLayout2P; else obj = *(volatile long *)&raceLayout1P; hudDrawWidgetPair(obj, strings + 0x350, strings + 0x360, 0); }
-        clamped = sOneScale;
-        u = (x - v4) / (v5 - v4);
-        clamped = (clamped < u) ? clamped : u;
-        clamped = (clamped > lbl_80561648) ? clamped : lbl_80561648;
-        fv = clamped * sOneScale;
-        v1 = lbl_80561648 + fv;
-        { s32 obj; if (GetRacerCount() == 2) obj = *(volatile long *)&raceLayout2P; else obj = *(volatile long *)&raceLayout1P; detail = ((Dummy *)obj)->method(strings + 0xC90); }
-        { s32 obj; if (GetRacerCount() == 2) obj = *(volatile long *)&raceLayout2P; else obj = *(volatile long *)&raceLayout1P; v344 = ((Dummy *)obj)->method(strings + 0x344); }
-        if (r28 != 0 && r27 != 0 && detail != 0 && v344 != 0) {
-            diff = *(f32 *)(arg0 + 0x8DC) - *(f32 *)(arg0 + 0x8D4);
-            maxv = lbl_80561648;
-            maxv = (maxv > diff) ? maxv : diff;
-            smooth = (v1 < kNegativeOne) ? kNegativeOne : (v1 > sOneScale) ? sOneScale : (v1 > lbl_80561648) ? (v1 * (-2.0f * v1 * v1) + 3.0f * v1 * v1) : (v1 * (-2.0f * v1 * v1) - 3.0f * v1 * v1);
-            interpolateHudEntry(buf40, detail, v344, smooth);
-            smooth = (v1 < kNegativeOne) ? kNegativeOne : (v1 > sOneScale) ? sOneScale : (v1 > lbl_80561648) ? (v1 * (-2.0f * v1 * v1) + 3.0f * v1 * v1) : (v1 * (-2.0f * v1 * v1) - 3.0f * v1 * v1);
+        progress = sOneScale;
+        rawProgress = (elapsed - diffFadeStart) / (diffFadeEnd - diffFadeStart);
+        progress = (progress < rawProgress) ? progress : rawProgress;
+        progress = (progress > lbl_80561648) ? progress : lbl_80561648;
+        scaledProgress = progress * sOneScale;
+        fadeCursor = lbl_80561648 + scaledProgress;
+        { s32 obj; if (GetRacerCount() == 2) obj = *(volatile long *)&raceLayout2P; else obj = *(volatile long *)&raceLayout1P; diffDetail = ((Dummy *)obj)->method(strings + 0xC90); }
+        { s32 obj; if (GetRacerCount() == 2) obj = *(volatile long *)&raceLayout2P; else obj = *(volatile long *)&raceLayout1P; diffTarget = ((Dummy *)obj)->method(strings + 0x344); }
+        if (panelObj != 0 && detailObj != 0 && diffDetail != 0 && diffTarget != 0) {
+            timeDiff = *(f32 *)(timesBase + 0x8DC) - *(f32 *)(timesBase + 0x8D4);
+            clampedDiff = lbl_80561648;
+            clampedDiff = (clampedDiff > timeDiff) ? clampedDiff : timeDiff;
+            fade = (fadeCursor < kNegativeOne) ? kNegativeOne : (fadeCursor > sOneScale) ? sOneScale : (fadeCursor > lbl_80561648) ? (fadeCursor * (-2.0f * fadeCursor * fadeCursor) + 3.0f * fadeCursor * fadeCursor) : (fadeCursor * (-2.0f * fadeCursor * fadeCursor) - 3.0f * fadeCursor * fadeCursor);
+            interpolateHudEntry(diffRecord, diffDetail, diffTarget, fade);
+            fade = (fadeCursor < kNegativeOne) ? kNegativeOne : (fadeCursor > sOneScale) ? sOneScale : (fadeCursor > lbl_80561648) ? (fadeCursor * (-2.0f * fadeCursor * fadeCursor) + 3.0f * fadeCursor * fadeCursor) : (fadeCursor * (-2.0f * fadeCursor * fadeCursor) - 3.0f * fadeCursor * fadeCursor);
             GetRacerCount();
-            hudPrintFormatted((void *)r28, r27, getLocalizedText(strings + 0xC9C), smooth);
-            ((void (*)(void *, f32))appendTimeToTextEntry)(buf40, maxv);
+            hudPrintFormatted((void *)panelObj, detailObj, getLocalizedText(strings + 0xC9C), fade);
+            ((void (*)(void *, f32))appendTimeToTextEntry)(diffRecord, clampedDiff);
         }
     }
-    if (x < v6) {
-        s32 panel;
-        s32 detail;
-        clamped = sOneScale;
-        u = (x - v7) / (v9 - v7);
-        clamped = (clamped < u) ? clamped : u;
-        clamped = (clamped > lbl_80561648) ? clamped : lbl_80561648;
-        fv = clamped * sOneScale;
-        v1 = lbl_80561648 + fv;
-        panel = (s32)findLapBody0Element(arg1, fv);
-        detail = findLapNumberElement(arg1);
-        if (r27 != 0 && r27 != 0 && panel != 0 && detail != 0) {
+    if (elapsed < lapPanelEnd) {
+        s32 lapPanel;
+        s32 lapDetail;
+        progress = sOneScale;
+        rawProgress = (elapsed - lapFadeStart) / (countdownEnd - lapFadeStart);
+        progress = (progress < rawProgress) ? progress : rawProgress;
+        progress = (progress > lbl_80561648) ? progress : lbl_80561648;
+        scaledProgress = progress * sOneScale;
+        fadeCursor = lbl_80561648 + scaledProgress;
+        lapPanel = (s32)findLapBody0Element(playerConfig, scaledProgress);
+        lapDetail = findLapNumberElement(playerConfig);
+        if (detailObj != 0 && detailObj != 0 && lapPanel != 0 && lapDetail != 0) {
             s32 lapCount;
-            smooth = (v1 < kNegativeOne) ? kNegativeOne : (v1 > sOneScale) ? sOneScale : (v1 > lbl_80561648) ? (v1 * (-2.0f * v1 * v1) + 3.0f * v1 * v1) : (v1 * (-2.0f * v1 * v1) - 3.0f * v1 * v1);
+            fade = (fadeCursor < kNegativeOne) ? kNegativeOne : (fadeCursor > sOneScale) ? sOneScale : (fadeCursor > lbl_80561648) ? (fadeCursor * (-2.0f * fadeCursor * fadeCursor) + 3.0f * fadeCursor * fadeCursor) : (fadeCursor * (-2.0f * fadeCursor * fadeCursor) - 3.0f * fadeCursor * fadeCursor);
             GetRacerCount();
-            hudPrintFormatted((void *)r28, r27, getLocalizedText(strings + 0xCB8), smooth);
+            hudPrintFormatted((void *)panelObj, detailObj, getLocalizedText(strings + 0xCB8), fade);
             lapCount = *(s32 *)((u8 *)getGameStateSub() + 8);
-            writeTextNumber(buf28, 0x14, lapCount);
-            *(s32 *)(buf8 + 0) = *(s32 *)panel;
-            { s32 w2; s32 w1; w1 = *(volatile s32 *)(panel + 4); w2 = *(volatile s32 *)(panel + 8); *(s32 *)(buf8 + 4) = w1; *(s32 *)(buf8 + 8) = w2; }
-            *(s32 *)(buf8 + 0xC) = *(s32 *)(panel + 0xC);
-            *(f32 *)(buf8 + 0x10) = *(f32 *)(panel + 0x10);
-            *(s32 *)(buf8 + 0x14) = *(s32 *)(panel + 0x14);
-            *(s32 *)(buf8 + 0x18) = *(s32 *)(panel + 0x18);
-            *(s32 *)(buf8 + 0x1C) = *(s32 *)(panel + 0x1C);
+            writeTextNumber(lapText, 0x14, lapCount);
+            *(s32 *)(lapRecord + 0) = *(s32 *)lapPanel;
+            { s32 w2; s32 w1; w1 = *(volatile s32 *)(lapPanel + 4); w2 = *(volatile s32 *)(lapPanel + 8); *(s32 *)(lapRecord + 4) = w1; *(s32 *)(lapRecord + 8) = w2; }
+            *(s32 *)(lapRecord + 0xC) = *(s32 *)(lapPanel + 0xC);
+            *(f32 *)(lapRecord + 0x10) = *(f32 *)(lapPanel + 0x10);
+            *(s32 *)(lapRecord + 0x14) = *(s32 *)(lapPanel + 0x14);
+            *(s32 *)(lapRecord + 0x18) = *(s32 *)(lapPanel + 0x18);
+            *(s32 *)(lapRecord + 0x1C) = *(s32 *)(lapPanel + 0x1C);
             GetRacerCount();
-            *(f32 *)(buf8 + 4) -= lbl_8056163C * measureStyledTextWidth(buf8, buf28);
-            smooth = (v1 < kNegativeOne) ? kNegativeOne : (v1 > sOneScale) ? sOneScale : (v1 > lbl_80561648) ? (v1 * (-2.0f * v1 * v1) + 3.0f * v1 * v1) : (v1 * (-2.0f * v1 * v1) - 3.0f * v1 * v1);
+            *(f32 *)(lapRecord + 4) -= lbl_8056163C * measureStyledTextWidth(lapRecord, lapText);
+            fade = (fadeCursor < kNegativeOne) ? kNegativeOne : (fadeCursor > sOneScale) ? sOneScale : (fadeCursor > lbl_80561648) ? (fadeCursor * (-2.0f * fadeCursor * fadeCursor) + 3.0f * fadeCursor * fadeCursor) : (fadeCursor * (-2.0f * fadeCursor * fadeCursor) - 3.0f * fadeCursor * fadeCursor);
             GetRacerCount();
-            hudPrintFormatted(buf8, detail, buf28, smooth);
-            setLapReadout(arg1, 0, lapCount);
+            hudPrintFormatted(lapRecord, lapDetail, lapText, fade);
+            setLapReadout(playerConfig, 0, lapCount);
         }
     }
     }
