@@ -7,7 +7,7 @@ extern void GXSetAlphaCompare(int, unsigned char, int, unsigned char, int);
 extern void bindTextureSlotToUnit(int, int);
 extern void GXSetupCpuLightTevPipeline(void);
 extern void *gCpuLightLastDrawSurf;
-extern unsigned char gCpuLightTwoPassAlpha, gCpuLightClampWrapS, lbl_8055FEBB, gAlphaCompareRef;
+extern unsigned char gCpuLightTwoPassAlpha, gCpuLightClampWrapS, gCpuLightSpriteBatchMode, gAlphaCompareRef;
 extern unsigned char gCpuLightBillboardBatch[];
 extern void gxApplyTransformRecord(int);
 extern void drawFifoTriangles(int, int, int, int);
@@ -782,13 +782,13 @@ extern "C" void fn_802DC71C(int arg0, int arg1) {
     buildViewXform();
     tex1 = gCpuLightTextures[1];
     useAlt = *((unsigned char *)tex1 + 0xCC);
-    *(bool *)&lbl_8055FEBB = (*((unsigned char *)((void *(*)(int))cpuLightLookupIdentityStub)(arg0) + 8) == 0x1D);
+    *(bool *)&gCpuLightSpriteBatchMode = (*((unsigned char *)((void *(*)(int))cpuLightLookupIdentityStub)(arg0) + 8) == 0x1D);
     wrapS = GXGetTexObjWrapS((unsigned char *)gCpuLightTextures[0] + 0x24);
     *(bool *)&gCpuLightClampWrapS = (wrapS == 0x200);
     GXLoadTexObj((unsigned char *)gCpuLightTextures[0] + 0x24, 0);
     GXLoadTexObj((unsigned char *)tex1 + 0x24, 1);
     if (useAlt != 0) GXLoadTexObj((unsigned char *)tex1 + 0x78, 2);
-    if (lbl_8055FEBB != 0) {
+    if (gCpuLightSpriteBatchMode != 0) {
         if (useAlt != 0) GXSetupThreeStageTevPipelineAlt();
         else GXSetupTwoStageTevPipelineNoAlt();
         gCpuLightTwoPassAlpha = 0;
@@ -904,7 +904,7 @@ __repair_literal = 0;
 #pragma pop
 
 #pragma scheduling on
-extern unsigned char gCpuLightTwoPassAlpha, gCpuLightClampWrapS, lbl_8055FEBB;
+extern unsigned char gCpuLightTwoPassAlpha, gCpuLightClampWrapS, gCpuLightSpriteBatchMode;
 extern void *gCpuLightLastDrawSurf;
 extern float lbl_80565040, lbl_80565044, lbl_80565048, lbl_8056504C;
 #pragma push
@@ -935,7 +935,7 @@ void queueLightSprite(void *arg0, void *arg1, float farg0) {
     input = arg1;
     state = arg0;
     alpha = farg0;
-    if (lbl_8055FEBB != 0) {
+    if (gCpuLightSpriteBatchMode != 0) {
         g = gCpuLightBillboardBatch;
         srcWords = (unsigned int *)input;
         first = srcWords[0];
