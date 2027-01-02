@@ -1538,7 +1538,7 @@ extern s32 initLocalizedMessage(void *, void *);
 extern s32 isArenaEventSlotInUse(s32);
 extern u8 lbl_8042FCB4[], lbl_8042FCC0[], lbl_8042FCCC[], lbl_8042FCD8[], lbl_8042FCE4[], lbl_8042FCF0[], lbl_8042FCFC[];
 extern u8 lbl_8055E25C, lbl_8055E25D, lbl_8055E25E, lbl_8055E25F, lbl_8055E260, lbl_8055E261, lbl_8055E262;
-extern f32 sFour, lbl_80561684, sZeroPointThree, lbl_80561690, sZeroPointEight, lbl_80561698, lbl_8056169C;
+extern f32 sFour, sOnePointOne, sZeroPointThree, lbl_80561690, sZeroPointEight, lbl_80561698, lbl_8056169C;
 extern f64 lbl_805616B0;
 extern u8 lbl_802F9410[];
 extern s32 lbl_802F9458[];
@@ -1652,8 +1652,8 @@ extern "C" s32 fn_8014CA48(s32 a0, s32 a1, s32 a2) {
         f25 = getGameTimeSeconds();
         f24 = (getGameFlowState() == 2) ? getGlobalTimeScale() : sOneScale;
         f25 = (f25 - getNodeTimestamp(p8)) * f24;
-        f27 = remapRange(sZeroPointFive, lbl_80561684, sZeroShared, sOneScale, f25);
-        f30 = remapRange(lbl_80561684, sOnePointTwoFive, sZeroShared, sOneScale, f25);
+        f27 = remapRange(sZeroPointFive, sOnePointOne, sZeroShared, sOneScale, f25);
+        f30 = remapRange(sOnePointOne, sOnePointTwoFive, sZeroShared, sOneScale, f25);
         count = roundHalfAwayFromZero(getEventCount(p8));
         if (getEventField108(p8) > 0) {
             Rect *t;
@@ -1669,7 +1669,7 @@ extern "C" s32 fn_8014CA48(s32 a0, s32 a1, s32 a2) {
                     hudPrintFormatted(ta, (s32)tb, &sTextFormatArg, names.c, f24);
             } else {
                 s32 col;
-                f24 = remapRange(sZeroShared, lbl_80561684, sZeroShared, sOneScale, f25);
+                f24 = remapRange(sZeroShared, sOnePointOne, sZeroShared, sOneScale, f25);
                 col = packRGBAColor(0xFF, 0xC1, 0, 0);
                 setFontTemplateWord(packRGBAColor(0xFF, 0xFF, 0xFF, 0xFF));
                 if (f24 < sZeroPointThree) {
