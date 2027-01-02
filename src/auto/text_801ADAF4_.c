@@ -351,7 +351,7 @@ void *allocNodeFromPool(void) {
 }
  #pragma scheduling on
 /* Creates the empty node-chunk pool that allocNodeFromPool draws from: an 8-byte
-   {head, tag} record with head = NULL, tagged with the "corners" allocation name,
+   {head, tag} record with head = NULL, chunks tagged with the "corners" name,
    used during track-load init. */
 void initVehicleNodePool(void) {
     struct NodePool {
