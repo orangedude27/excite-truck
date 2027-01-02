@@ -895,8 +895,6 @@ void destroyCarSnapshotPool(void) {
 }
 #pragma pop
 
-/* No-op subsystem initializer: called last in the global init sequence
- * (startupGameSubsystems); this build leaves it empty. */
 /* Empty no-op step; last call in startupGameSubsystems' init sequence (this build leaves it empty). */ void emptySubsystemInitStub(void) {}
 
 /* qsort comparator for the 16-byte car-distance records of sCarDistanceRecords:
