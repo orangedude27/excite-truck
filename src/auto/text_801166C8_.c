@@ -8680,7 +8680,12 @@ void fn_80125CC8(u8 *dst, s32 dst_stride, s16 *in, s32 quant_idx, u8 *src, s32 s
 #pragma opt_common_subs on
 #pragma opt_lifetimes on
 #pragma scheduling 750
-void decodeCoefficientBlock(void *arg0, BitReader8011 *arg1) {
+/* Decode one block of 64 quantized transform coefficients from the BitReader8011
+   stream `reader`: a 4-bit prefix selects the coding level, then run/escape codes
+   (RDBIT/RDCOEF/RDSIGN macros) place signed magnitudes into coef[], and the result
+   is stored interlaced into the s16 array `coefficients` (2-byte scale at +0x2);
+   the reader's bit position is advanced and written back. */
+void decodeCoefficientBlock(void *coefficients, BitReader8011 *reader) {
     s16 coef[64];
     u8 queue[0x94];
     u32 count;
@@ -8705,9 +8710,9 @@ void decodeCoefficientBlock(void *arg0, BitReader8011 *arg1) {
         zp += 2;
     } while (--i != 0);
 
-    count = arg1->count;
-    next = arg1->next;
-    value = arg1->value;
+    count = reader->count;
+    next = reader->next;
+    value = reader->value;
 
 #define RDBIT(b) do { \
     if (count == 0) { \
@@ -8903,41 +8908,41 @@ void decodeCoefficientBlock(void *arg0, BitReader8011 *arg1) {
         }
     }
 
-    arg1->next = next;
-    arg1->value = value;
-    arg1->count = count;
-    *(s16 *)((u8 *)arg0 + 0x2) = coef[1];
-    *(s32 *)((u8 *)arg0 + 0x4) = *(s32 *)&coef[4];
-    *(s32 *)((u8 *)arg0 + 0x8) = *(s32 *)&coef[8];
-    *(s32 *)((u8 *)arg0 + 0xC) = *(s32 *)&coef[12];
-    *(s32 *)((u8 *)arg0 + 0x10) = *(s32 *)&coef[2];
-    *(s32 *)((u8 *)arg0 + 0x14) = *(s32 *)&coef[6];
-    *(s32 *)((u8 *)arg0 + 0x18) = *(s32 *)&coef[10];
-    *(s32 *)((u8 *)arg0 + 0x1C) = *(s32 *)&coef[14];
-    *(s32 *)((u8 *)arg0 + 0x20) = *(s32 *)&coef[24];
-    *(s32 *)((u8 *)arg0 + 0x24) = *(s32 *)&coef[44];
-    *(s32 *)((u8 *)arg0 + 0x28) = *(s32 *)&coef[16];
-    *(s32 *)((u8 *)arg0 + 0x2C) = *(s32 *)&coef[20];
-    *(s32 *)((u8 *)arg0 + 0x30) = *(s32 *)&coef[26];
-    *(s32 *)((u8 *)arg0 + 0x34) = *(s32 *)&coef[46];
-    *(s32 *)((u8 *)arg0 + 0x38) = *(s32 *)&coef[18];
-    *(s32 *)((u8 *)arg0 + 0x3C) = *(s32 *)&coef[22];
-    *(s32 *)((u8 *)arg0 + 0x40) = *(s32 *)&coef[28];
-    *(s32 *)((u8 *)arg0 + 0x44) = *(s32 *)&coef[32];
-    *(s32 *)((u8 *)arg0 + 0x48) = *(s32 *)&coef[48];
-    *(s32 *)((u8 *)arg0 + 0x4C) = *(s32 *)&coef[52];
-    *(s32 *)((u8 *)arg0 + 0x50) = *(s32 *)&coef[30];
-    *(s32 *)((u8 *)arg0 + 0x54) = *(s32 *)&coef[34];
-    *(s32 *)((u8 *)arg0 + 0x58) = *(s32 *)&coef[50];
-    *(s32 *)((u8 *)arg0 + 0x5C) = *(s32 *)&coef[54];
-    *(s32 *)((u8 *)arg0 + 0x60) = *(s32 *)&coef[36];
-    *(s32 *)((u8 *)arg0 + 0x64) = *(s32 *)&coef[40];
-    *(s32 *)((u8 *)arg0 + 0x68) = *(s32 *)&coef[56];
-    *(s32 *)((u8 *)arg0 + 0x6C) = *(s32 *)&coef[60];
-    *(s32 *)((u8 *)arg0 + 0x70) = *(s32 *)&coef[38];
-    *(s32 *)((u8 *)arg0 + 0x74) = *(s32 *)&coef[42];
-    *(s32 *)((u8 *)arg0 + 0x78) = *(s32 *)&coef[58];
-    *(s32 *)((u8 *)arg0 + 0x7C) = *(s32 *)&coef[62];
+    reader->next = next;
+    reader->value = value;
+    reader->count = count;
+    *(s16 *)((u8 *)coefficients + 0x2) = coef[1];
+    *(s32 *)((u8 *)coefficients + 0x4) = *(s32 *)&coef[4];
+    *(s32 *)((u8 *)coefficients + 0x8) = *(s32 *)&coef[8];
+    *(s32 *)((u8 *)coefficients + 0xC) = *(s32 *)&coef[12];
+    *(s32 *)((u8 *)coefficients + 0x10) = *(s32 *)&coef[2];
+    *(s32 *)((u8 *)coefficients + 0x14) = *(s32 *)&coef[6];
+    *(s32 *)((u8 *)coefficients + 0x18) = *(s32 *)&coef[10];
+    *(s32 *)((u8 *)coefficients + 0x1C) = *(s32 *)&coef[14];
+    *(s32 *)((u8 *)coefficients + 0x20) = *(s32 *)&coef[24];
+    *(s32 *)((u8 *)coefficients + 0x24) = *(s32 *)&coef[44];
+    *(s32 *)((u8 *)coefficients + 0x28) = *(s32 *)&coef[16];
+    *(s32 *)((u8 *)coefficients + 0x2C) = *(s32 *)&coef[20];
+    *(s32 *)((u8 *)coefficients + 0x30) = *(s32 *)&coef[26];
+    *(s32 *)((u8 *)coefficients + 0x34) = *(s32 *)&coef[46];
+    *(s32 *)((u8 *)coefficients + 0x38) = *(s32 *)&coef[18];
+    *(s32 *)((u8 *)coefficients + 0x3C) = *(s32 *)&coef[22];
+    *(s32 *)((u8 *)coefficients + 0x40) = *(s32 *)&coef[28];
+    *(s32 *)((u8 *)coefficients + 0x44) = *(s32 *)&coef[32];
+    *(s32 *)((u8 *)coefficients + 0x48) = *(s32 *)&coef[48];
+    *(s32 *)((u8 *)coefficients + 0x4C) = *(s32 *)&coef[52];
+    *(s32 *)((u8 *)coefficients + 0x50) = *(s32 *)&coef[30];
+    *(s32 *)((u8 *)coefficients + 0x54) = *(s32 *)&coef[34];
+    *(s32 *)((u8 *)coefficients + 0x58) = *(s32 *)&coef[50];
+    *(s32 *)((u8 *)coefficients + 0x5C) = *(s32 *)&coef[54];
+    *(s32 *)((u8 *)coefficients + 0x60) = *(s32 *)&coef[36];
+    *(s32 *)((u8 *)coefficients + 0x64) = *(s32 *)&coef[40];
+    *(s32 *)((u8 *)coefficients + 0x68) = *(s32 *)&coef[56];
+    *(s32 *)((u8 *)coefficients + 0x6C) = *(s32 *)&coef[60];
+    *(s32 *)((u8 *)coefficients + 0x70) = *(s32 *)&coef[38];
+    *(s32 *)((u8 *)coefficients + 0x74) = *(s32 *)&coef[42];
+    *(s32 *)((u8 *)coefficients + 0x78) = *(s32 *)&coef[58];
+    *(s32 *)((u8 *)coefficients + 0x7C) = *(s32 *)&coef[62];
 #undef RDBIT
 #undef RDCOEF
 #undef RDSIGN
