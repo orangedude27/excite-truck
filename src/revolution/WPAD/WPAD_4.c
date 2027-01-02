@@ -6722,10 +6722,9 @@ void decodeInputReport35(s32 chan, u8 *data)
   WPADCLStatus *cl;
   u32 offset;
   u32 format;
-  s16 x;
-  s16 y;
+  s16 deltaX;
+  s16 deltaY;
   s16 v;
-  s32 bits;
   s32 enabled;
   cb = (CBView *) gWPADCBs[(u8) chan];
   buf = (volatile s8 *) cb->rxBufs[cb->rxBufIndex];
@@ -6781,33 +6780,33 @@ void decodeInputReport35(s32 chan, u8 *data)
         cb->extCalib.fs.stickXCenter = fs->fsStickX;
         cb->extCalib.fs.stickYCenter = fs->fsStickY;
       }
-      x = ((u8) fs->fsStickX) - ((u8) cb->extCalib.fs.stickXCenter);
-      y = ((u8) fs->fsStickY) - ((u8) cb->extCalib.fs.stickYCenter);
-      if (x < (-128))
+      deltaX = ((u8) fs->fsStickX) - ((u8) cb->extCalib.fs.stickXCenter);
+      deltaY = ((u8) fs->fsStickY) - ((u8) cb->extCalib.fs.stickYCenter);
+      if (deltaX < (-128))
       {
         fs->fsStickX = -128;
       }
       else
-        if (x > 127)
+        if (deltaX > 127)
       {
         fs->fsStickX = 127;
       }
       else
       {
-        fs->fsStickX = x;
+        fs->fsStickX = deltaX;
       }
-      if (y < (-128))
+      if (deltaY < (-128))
       {
         fs->fsStickY = -128;
       }
       else
-        if (y > 127)
+        if (deltaY > 127)
       {
         fs->fsStickY = 127;
       }
       else
       {
-        fs->fsStickY = y;
+        fs->fsStickY = deltaY;
       }
     }
     else
@@ -6872,79 +6871,79 @@ void decodeInputReport35(s32 chan, u8 *data)
         cb->extCalib.cl.triggerLZero = cl->clTriggerL;
         cb->extCalib.cl.triggerRZero = cl->clTriggerR;
       }
-      x = cl->clLStickX - cb->extCalib.cl.lStickXCenter;
-      y = cl->clLStickY - cb->extCalib.cl.lStickYCenter;
-      if (x < (-1024))
+      deltaX = cl->clLStickX - cb->extCalib.cl.lStickXCenter;
+      deltaY = cl->clLStickY - cb->extCalib.cl.lStickYCenter;
+      if (deltaX < (-1024))
       {
         cl->clLStickX = -1024;
       }
       else
-        if (x > 1023)
+        if (deltaX > 1023)
       {
         cl->clLStickX = 1023;
       }
       else
       {
-        cl->clLStickX = x;
+        cl->clLStickX = deltaX;
       }
-      if (y < (-1024))
+      if (deltaY < (-1024))
       {
         cl->clLStickY = -1024;
       }
       else
-        if (y > 1023)
+        if (deltaY > 1023)
       {
         cl->clLStickY = 1023;
       }
       else
       {
-        cl->clLStickY = y;
+        cl->clLStickY = deltaY;
       }
-      x = cl->clRStickX - cb->extCalib.cl.rStickXCenter;
-      y = cl->clRStickY - cb->extCalib.cl.rStickYCenter;
-      if (x < (-1024))
+      deltaX = cl->clRStickX - cb->extCalib.cl.rStickXCenter;
+      deltaY = cl->clRStickY - cb->extCalib.cl.rStickYCenter;
+      if (deltaX < (-1024))
       {
         cl->clRStickX = -1024;
       }
       else
-        if (x > 1023)
+        if (deltaX > 1023)
       {
         cl->clRStickX = 1023;
       }
       else
       {
-        cl->clRStickX = x;
+        cl->clRStickX = deltaX;
       }
-      if (y < (-1024))
+      if (deltaY < (-1024))
       {
         cl->clRStickY = -1024;
       }
       else
-        if (y > 1023)
+        if (deltaY > 1023)
       {
         cl->clRStickY = 1023;
       }
       else
       {
-        cl->clRStickY = y;
+        cl->clRStickY = deltaY;
       }
-      x = cl->clTriggerL - cb->extCalib.cl.triggerLZero;
-      y = cl->clTriggerR - cb->extCalib.cl.triggerRZero;
-      if (x < 0)
+      deltaX = cl->clTriggerL - cb->extCalib.cl.triggerLZero;
+      deltaY = cl->clTriggerR - cb->extCalib.cl.triggerRZero;
+      if (deltaX < 0)
       {
         cl->clTriggerL = 0;
       }
       else
       {
-        cl->clTriggerL = x;
+        cl->clTriggerL = deltaX;
       }
-      if (y < 0)
+      if (deltaY < 0)
       {
         cl->clTriggerR = 0;
       }
       else
       {
-        cl->clTriggerR = y;
+        cl->clTriggerR = deltaY;
       }
     }
     if ((memcmp(gWPADRawExtScratch, sExtDisconnectedPattern, 0x10) == 0) && (((s8) buf[0x29]) == 0))
