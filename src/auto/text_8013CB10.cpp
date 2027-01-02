@@ -3858,7 +3858,7 @@ done:
 
 /* Return the number of records currently held in the circular ring buffer: the
  * wrapped distance from the read index (tail) to the write index (head) modulo cap. */
-/* Return the number of records currently held in the ring buffer: wrapped distance from read index (tail) to write index (head) modulo capacity. */ extern "C" s32 ringBufCount(RingBuf8013D2C4 *rb) {
+/* Return the number of records currently held in the ring buffer: wrapped distance from read index (tail) to write index (head) modulo capacity. */ extern "C" s32 ringBufCount(TimeBonusRingBuf *rb) {
     s32 capacity = rb->cap;
     return (capacity + (rb->head - rb->tail)) % capacity;
 }
