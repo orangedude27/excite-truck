@@ -2332,29 +2332,29 @@ void updateCameraPerFrame(char *cam, unsigned char *useViewIndex, int camIndex)
     *((unsigned char *) (cam + 0x139)) = 1;
     *((unsigned char *) (cam + 0x138)) = 1;
   }
-  if ((*((unsigned char *) (cam + 0x138))) != 0)
+  if ((((Camera *) cam)->reset) != 0)
   {
-    invalidateIndex((int *) (cam + 0x1ec));
+    invalidateIndex((int *) &((Camera *) cam)->h1EC);
   }
-  *((float *) (cam + 0x40)) = *((float *) (cam + 0xe4));
-  *((float *) (cam + 0x44)) = *((float *) (cam + 0xe8));
-  *((float *) (cam + 0x48)) = *((float *) (cam + 0xec));
+  ((Camera *) cam)->v040.x = ((Camera *) cam)->xform0C0.pos.x;
+  ((Camera *) cam)->v040.y = ((Camera *) cam)->xform0C0.pos.y;
+  ((Camera *) cam)->v040.z = ((Camera *) cam)->xform0C0.pos.z;
   if (isPhysicsReady() == 0)
   {
     /* Shake amount (+0x13C): SHAKE_GAIN times the followed truck's current speed, clamped to 1.
      * While the camera is not being (re)set the value eases toward that target, after a reset it
      * snaps to it. */
-    t = (*((float *) ((*((char **) (cam + 0x140))) + 0x25d4)));
+    t = (*((float *) ((char *) ((Camera *) cam)->subjectObject + 0x25d4)));
     t = SHAKE_GAIN * t;
     f3 = FLOAT_ONE;
     f3 = (f3 < t) ? (f3) : (t);
-    if (((*((unsigned char *) (cam + 0x138))) == 0) && ((*((unsigned char *) (cam + 0x139))) == 0))
+    if ((((Camera *) cam)->reset == 0) && (((Camera *) cam)->b139 == 0))
     {
-      *((float *) (cam + 0x13c)) = (*((float *) (cam + 0x13c))) + (SHAKE_EASE * (f3 - (*((float *) (cam + 0x13c)))));
+      ((Camera *) cam)->f13C = (((Camera *) cam)->f13C) + (SHAKE_EASE * (f3 - (((Camera *) cam)->f13C)));
     }
     else
     {
-      *((float *) (cam + 0x13c)) = f3;
+      ((Camera *) cam)->f13C = f3;
     }
   }
   if (updateArenaEventCamera(cam, camIndex) == 0)
