@@ -1,7 +1,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern int fn_8024CC54(void *, void *, int);
+extern int runIdentSlotSelectDialog(void *, void *, int);
 extern unsigned int runProfileSelectMenu(void);
 extern signed char gProfileDialogOpen;
 int confirmProfileOverwrite(void);
@@ -486,7 +486,7 @@ void updatePlayerSlotGroups(void) {
 
 #pragma scheduling invalid_target
 #pragma dont_inline on
-int fn_8024CC54(void *out, void *arg1, int arg2)
+int runIdentSlotSelectDialog(void *out, void *arg1, int arg2)
 {
     int ret;
   typedef struct 
@@ -643,12 +643,12 @@ int confirmProfileOverwrite(void) {
      * dialog with the overwrite-confirmation prompt (confirmProfileOverwrite, "Do you
      * really want overwrite this profile?") and store the chosen slot in
      * *selectedSlot (0 = cancelled). */
-    fn_8024CC54(selectedSlot, confirmProfileOverwrite, 1);
+    runIdentSlotSelectDialog(selectedSlot, confirmProfileOverwrite, 1);
 }
 #pragma pop
 /* Open the save-slot select dialog (no confirmation callback) for the "Use existing profile" action and write the chosen slot to *selectedSlot (0 = cancelled). */
 int selectSaveSlotForExistingProfile(int *selectedSlot) {
-    fn_8024CC54(selectedSlot, 0, 0);
+    runIdentSlotSelectDialog(selectedSlot, 0, 0);
 }
 
 // Set the gProfileDialogOpen flag, then invoke the runProfileSelectMenu menu dialog (its result becomes the tail-call return).
@@ -657,7 +657,7 @@ int selectSaveSlotForExistingProfile(int *selectedSlot) {
     runProfileSelectMenu();
 }
 
-// Keep pickNewProfileSlot as a call; inlining it substitutes fn_8024CC54 and changes the target sequence.
+// Keep pickNewProfileSlot as a call; inlining it substitutes runIdentSlotSelectDialog and changes the target sequence.
 #pragma dont_inline on
 /* "New profile" action of the player-select menu (runAttractMenu, code -1): ask
  * which slot to use (pickNewProfileSlot confirms first if the slot already holds a
