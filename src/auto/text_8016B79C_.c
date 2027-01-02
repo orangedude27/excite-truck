@@ -2975,13 +2975,10 @@ extern "C" f32 lbl_80561A1C;
 #pragma dont_inline on
 extern "C" __declspec(section ".data") f32 s_floatEpsilon;
 extern "C" void fn_80170414(void *arg0) {
-    void *p;
-    s32 * __repair_hoisted;
-
-    u32 sp8;
+    char sp8[0x1E];
     f32 temp_f0;
     f32 temp_f0_2;
-    register f32 temp_f0_3;
+    f32 temp_f0_3;
     f32 temp_f1;
     f32 temp_f1_2;
     f32 temp_f1_3;
@@ -2994,29 +2991,28 @@ extern "C" void fn_80170414(void *arg0) {
     f32 var_f30;
     f32 var_f4;
     f32 var_f7;
-    s32 temp_r0;
     s32 *temp_r3_4;
+    s32 temp_r0;
     s32 temp_r0_2;
-    register s32 temp_r0_3;
+    s32 temp_r0_3;
     s32 temp_r0_4;
     s32 temp_r0_5;
     s32 temp_r22;
-    s32 temp_r22_2;
     s32 temp_r23;
     s32 temp_r23_2;
     s32 temp_r23_3;
     s32 temp_r24;
     s32 temp_r3_10;
     s32 temp_r3_3;
-    register s32 temp_r3_8;
+    s32 temp_r3_8;
     s32 temp_r3_9;
     s32 temp_r4;
     s32 temp_r4_2;
     s32 temp_r4_6;
     s32 temp_r5;
-    int temp_r5_2;
+    s32 temp_r5_2;
     s32 temp_r6;
-    register s32 temp_r6_2;
+    s32 temp_r6_2;
     s32 temp_r8;
     s32 var_r0;
     s32 var_r26;
@@ -3040,21 +3036,20 @@ extern "C" void fn_80170414(void *arg0) {
     u8 *var_r6_4;
     u8 *var_r6_5;
     u8 *var_r6_6;
-    u8 temp_r3_5;
-    u8 temp_r3_6;
-    u8 temp_r3_7;
-    u8 temp_r4_4;
-    u8 temp_r4_5;
+    u8 byte;
     void *temp_r3;
     void *temp_r3_12;
     void *temp_r3_13;
     void *temp_r3_2;
     void *temp_r4_7;
+    char *strings = gRingChallengeStrings;
 
     temp_f1 = getGreenFlagTimeRemaining();
-    if (((s32) (*(u8 *)((char *)(arg0) + 0xA8)) == 0) && (temp_f1 < lbl_805619A8)) {
+    if (((s32) (*(u8 *)((char *)(arg0) + 0xA8)) == 0) && (temp_f1 < lbl_805619A8))
+    {
         (*(u8 *)((char *)(arg0) + 0xA8)) = 1U;
-        if (((void *) (*(void **)((char *)(arg0) + 0xA4)) != 0) && (isChallengeTaskActive() == 0) && (getRecordPlayerCount() == 1) && (isSceneActive() == 0)) {
+        if (((void *) (*(void **)((char *)(arg0) + 0xA4)) != 0) && (isChallengeTaskActive() == 0) && (getRecordPlayerCount() == 1) && (isSceneActive() == 0))
+        {
             temp_r3 = (*(void **)((char *)(arg0) + 0xA4));
             (*(s8 *)((char *)(temp_r3) + 0x49)) = 1;
             (*(s8 *)((char *)(temp_r3) + 0x4B)) = 0;
@@ -3062,255 +3057,263 @@ extern "C" void fn_80170414(void *arg0) {
         }
     }
     temp_f29 = sCurrentGameTime;
-    __repair_hoisted = (*(s32 **)((char *)(arg0) + 0x4C));
-    if ((temp_f29 > ((TObj4C *)arg0)->d12()) && ((s32) (*(s32 *)((char *)(arg0) + 0x68)) > 0)) {
+    if ((temp_f29 > ((TObj4C *)arg0)->d12()) && ((s32) (*(s32 *)((char *)(arg0) + 0x68)) > 0))
+    {
         var_r26 = 0;
         temp_f29_2 = lbl_80561A14;
         temp_f29 = sZeroScale;
         var_r27 = 0;
-        while (var_r26 < (s32) (*(s32 *)((char *)(arg0) + 8))) {
-            if (((TObj4C *)arg0)->d7() == 0) {
+        while (var_r26 < (s32) (*(s32 *)((char *)(arg0) + 8)))
+        {
+            if (((TObj4C *)arg0)->d7() == 0)
+            {
                 temp_r3_2 = *(void **)(*(u8 **)((u8 *)arg0 + 4) + var_r27);
-                if ((s32) (*(u8 *)((char *)(temp_r3_2) + 8)) != 0) {
+                if ((s32) (*(u8 *)((char *)(temp_r3_2) + 8)) != 0)
+                {
                     (*(f32 *)((char *)(temp_r3_2) + 0xC)) = (f32) ((*(f32 *)((char *)(temp_r3_2) + 0xC)) + temp_f29_2);
                 }
                 temp_r23 = *(s32 *)(*(u8 **)((u8 *)arg0 + 4) + (u32)var_r27);
-                formatRingSetStatusText((u8 *)arg0 + 0x30, &sp8, 0x1E);
-                if ((isRingEntryPassed((void *)temp_r23) == 0) && ((s32) (*(u8 *)((char *)(arg0) + 0x79)) == 0)) {
+                formatRingSetStatusText((u8 *)arg0 + 0x30, sp8, 0x1E);
+                if ((((s32 (*)(void *))isRingEntryPassed)((void *)temp_r23) == 0) && ((s32) (*(u8 *)((char *)(arg0) + 0x79)) == 0))
+                {
                     temp_r22 = getRingEntryObject((void *)temp_r23);
                     temp_f30 = readFloatValue((f32 *)((u8 *)arg0 + 0x38));
-                    *(f32 *)(ringChallengeRecordAddr(__repair_hoisted, (*(s32 *)((char *)(arg0) + 0x5C))) + 3) = temp_f30;
+                    *(f32 *)((u8 *)ringChallengeRecordAddr((*(s32 **)((char *)(arg0) + 0x4C)), (*(s32 *)((char *)(arg0) + 0x5C))) + 0xC) = temp_f30;
                     getCarSlotIndex((void *)temp_r22);
                     temp_r23_2 = activateNearbyRecords();
-                    temp_r3_3 = countGroupEntriesPassed(&sp8, getCarSlotIndex((void *)temp_r22));
-                    if ((temp_r3_3 == 0) && ((s32) (*(u8 *)((char *)(arg0) + 0x7A)) == 0)) {
+                    temp_r3_3 = countGroupEntriesPassed(sp8, getCarSlotIndex((void *)temp_r22));
+                    if ((temp_r3_3 == 0) && ((s32) (*(u8 *)((char *)(arg0) + 0x7A)) == 0))
+                    {
                         (*(u8 *)((char *)(arg0) + 0x7A)) = 1U;
                         resetRingSetModels((u8 *)arg0 + 0x30);
                     }
-                    if (((s32) (*(u8 *)((char *)(arg0) + 0x7A)) != 0) && ((s32) (*(s32 *)((char *)(arg0) + 0x54)) == -1)) {
+                    if (((s32) (*(u8 *)((char *)(arg0) + 0x7A)) != 0) && ((s32) (*(s32 *)((char *)(arg0) + 0x54)) == -1))
+                    {
                         refreshRingSetMapMarker((u8 *)arg0 + 0x30);
                     }
-                    if (((0 < temp_r23_2) || (temp_r3_3 == countMatchingModelEntries(&sp8)) || ((temp_r3_3 > 0) && (getCarStateCounter(temp_r22) > 1))) && ((s32) (*(u8 *)((char *)(arg0) + 0x7A)) != 0)) {
+                    if (((0 < temp_r23_2) || (temp_r3_3 == countMatchingModelEntries(sp8)) || ((temp_r3_3 > 0) && (getCarStateCounter(temp_r22) > 1))) && ((s32) (*(u8 *)((char *)(arg0) + 0x7A)) != 0))
+                    {
                         temp_f30_2 = readCurrentGameTime();
-                        *(f32 *)(ringChallengeRecordAddr((*(s32 **)((char *)(arg0) + 0x4C)), (*(s32 *)((char *)(arg0) + 0x5C))) + 2) = temp_f30_2;
+                        *(f32 *)((u8 *)ringChallengeRecordAddr((*(s32 **)((char *)(arg0) + 0x4C)), (*(s32 *)((char *)(arg0) + 0x5C))) + 8) = temp_f30_2;
                         resetChallengeSetEntry((u8 *)arg0 + 0x30, (*(s32 *)((char *)(arg0) + 0x5C)));
-                        if (temp_r23_2 > 0) {
+                        if (temp_r23_2 > 0)
+                        {
                             *(s8 *)ringChallengeRecordAddr((*(s32 **)((char *)(arg0) + 0x4C)), (*(s32 *)((char *)(arg0) + 0x5C))) = 1;
                             (*(s32 *)((char *)(arg0) + 0x64)) = (s32) (*(s32 *)((char *)(arg0) + 0x60));
-                            temp_r5 = *(s32 *)(ringChallengeRecordAddr((*(s32 **)((char *)(arg0) + 0x4C)), (*(s32 *)((char *)(arg0) + 0x5C))) + 1);
+                            temp_r5 = *(s32 *)((u8 *)ringChallengeRecordAddr((*(s32 **)((char *)(arg0) + 0x4C)), (*(s32 *)((char *)(arg0) + 0x5C))) + 4);
                             temp_r0 = (*(s32 *)((char *)(arg0) + 0x74)) + 1;
                             (*(s32 *)((char *)(arg0) + 0x74)) = temp_r0;
                             (*(s32 *)((char *)(arg0) + 0x60)) = (s32) ((*(s32 *)((char *)(arg0) + 0x60)) + temp_r5);
-                            if (temp_r0 > 2) {
+                            if (temp_r0 > 2)
+                            {
                                 (*(s32 *)((char *)(arg0) + 0x74)) = 2;
                             }
-                            if ((s32) (*(s32 *)((char *)(arg0) + 0x7C)) != 0) {
-                                if (isSoundObjectPlaying() != 0) {
+                            if ((s32) (*(s32 *)((char *)(arg0) + 0x7C)) != 0)
+                            {
+                                if (isSoundObjectPlaying() != 0)
+                                {
                                     resetVoiceState((*(s32 *)((char *)(arg0) + 0x7C)));
                                 }
                                 invalidateWidget((*(s32 *)((char *)(arg0) + 0x7C)));
                             }
-                            if ((s32) (*(s32 *)((char *)(arg0) + 0x80)) != 0) {
-                                if (isSoundObjectPlaying() != 0) {
+                            if ((s32) (*(s32 *)((char *)(arg0) + 0x80)) != 0)
+                            {
+                                if (isSoundObjectPlaying() != 0)
+                                {
                                     resetVoiceState((*(s32 *)((char *)(arg0) + 0x80)));
                                 }
                                 invalidateWidget((*(s32 *)((char *)(arg0) + 0x80)));
                             }
-                            if (((*(s32 *)(ringChallengeRecordAddr((*(s32 **)((char *)(arg0) + 0x4C)), (*(s32 *)((char *)(arg0) + 0x5C))) + 1) == 0xA) || (*(s32 *)(ringChallengeRecordAddr((*(s32 **)((char *)(arg0) + 0x4C)), (*(s32 *)((char *)(arg0) + 0x5C))) + 1) == 0xF)) && ((void *) (*(void **)((char *)(arg0) + 0x84)) != 0)) {
+                            if (((*(s32 *)((u8 *)ringChallengeRecordAddr((*(s32 **)((char *)(arg0) + 0x4C)), (*(s32 *)((char *)(arg0) + 0x5C))) + 4) == 0xA) || (*(s32 *)((u8 *)ringChallengeRecordAddr((*(s32 **)((char *)(arg0) + 0x4C)), (*(s32 *)((char *)(arg0) + 0x5C))) + 4) == 0xF)) && ((void *) (*(void **)((char *)(arg0) + 0x84)) != 0))
+                            {
                                 invalidateWidget((*(s32 *)((char *)(arg0) + 0x84)));
                             }
-                        } else {
+                        }
+                        else
+                        {
                             temp_r0_2 = (*(s32 *)((char *)(arg0) + 0x74)) - 1;
                             (*(s32 *)((char *)(arg0) + 0x74)) = temp_r0_2;
-                            if (0 > temp_r0_2) {
+                            if (0 > temp_r0_2)
+                            {
                                 (*(s32 *)((char *)(arg0) + 0x74)) = 0;
                             }
                         }
                         temp_r4 = (*(s32 *)((char *)(arg0) + 0x5C));
-                        if (temp_r4 < (s32) ((*(s32 *)((char *)(arg0) + 0x68)) - 1)) {
+                        if (temp_r4 < (s32) ((*(s32 *)((char *)(arg0) + 0x68)) - 1))
+                        {
                             (*(u8 *)((char *)(arg0) + 0x7A)) = 0U;
                             (*(s32 *)((char *)(arg0) + 0x5C)) = (s32) (temp_r4 + 1);
                             temp_r24 = ringChallengePointValue((u8 *)arg0 + 0x30);
-                            *(s32 *)(ringChallengeRecordAddr((*(s32 **)((char *)(arg0) + 0x4C)), (*(s32 *)((char *)(arg0) + 0x5C))) + 1) = temp_r24;
+                            *(s32 *)((u8 *)ringChallengeRecordAddr((*(s32 **)((char *)(arg0) + 0x4C)), (*(s32 *)((char *)(arg0) + 0x5C))) + 4) = temp_r24;
                             activateSelectedRingSet((u8 *)arg0 + 0x30);
-                        } else {
+                        }
+                        else
+                        {
                             (*(u8 *)((char *)(arg0) + 0x78)) = 1U;
                             (*(u8 *)((char *)(arg0) + 0x79)) = 1U;
                         }
-                    } else {
+                    }
+                    else
+                    {
                         advanceRouteWaypoint((void *)getRingSetEntry((s32 *)*(void **)((u8 *)arg0 + 0x48), *(s32 *)((u8 *)arg0 + 0x5C)), (void *)temp_r22);
                     }
-                } else if ((s32) (*(s32 *)((char *)(arg0) + 0x54)) != -1) {
+                }
+                else if ((s32) (*(s32 *)((char *)(arg0) + 0x54)) != -1)
+                {
                     releaseSetMapMarkerHandle((u8 *)arg0 + 0x30);
                 }
             }
             temp_r4_2 = (*(s32 *)((char *)(arg0) + 0x64));
             temp_r3_4 = *(s32 **)(*(u8 **)((u8 *)arg0 + 4) + var_r27);
-            if ((s32) *temp_r3_4 != temp_r4_2) {
+            if ((s32) *temp_r3_4 != temp_r4_2)
+            {
                 *temp_r3_4 = temp_r4_2;
             }
-            if (((s32) (*(u8 *)((char *)(arg0) + 0x9C)) != 0) && ((s32) (*(u8 *)((char *)(arg0) + 0x79)) != 0)) {
-                if ((*(f32 *)((char *)(arg0) + 0xA0)) < temp_f29) {
+            if (((s32) (*(u8 *)((char *)(arg0) + 0x9C)) != 0) && ((s32) (*(u8 *)((char *)(arg0) + 0x79)) != 0))
+            {
+                if ((*(f32 *)((char *)(arg0) + 0xA0)) < temp_f29)
+                {
                     (*(f32 *)((char *)(arg0) + 0xA0)) = (f32) sCurrentGameTime;
                 }
-                if ((s32) (*(u8 *)((char *)(arg0) + 0x78)) != 0) {
-        p = arg0;
+                if ((s32) (*(u8 *)((char *)(arg0) + 0x78)) != 0)
+                {
+                    var_r3 = getLocalizedText(strings + 0x744);
+                    var_r6 = (u8 *)arg0 + 0x15E;
                     var_r5 = 0x14;
-                    var_r3 = getLocalizedText(gRingChallengeStrings + 0x744);
-                    var_r6 = (u8 *)p + 0x15E;
-loop_59:
-                    var_r5_2 = *var_r3;
-                    ++var_r3;
-                    *var_r6 = var_r5_2;
-                    var_r6 += 1;
-                    if ((s8) var_r5_2 != 0) {
-                        var_r5 -= 1;
-                        if (var_r5 <= 0) {
-                            (*(s8 *)((char *)(var_r6) + -1)) = 0;
-                        } else {
-                            goto loop_59;
-                        }
+                    goto loop_59;
+                    for (;;) {
+                        if (--var_r5 <= 0) { var_r6[-1] = 0; break; }
+                    loop_59:
+                        byte = *var_r3++;
+                        *var_r6++ = byte;
+                        if ((s8)byte == 0) break;
                     }
-                    var_r3_2 = getLocalizedText(gRingChallengeStrings + 0x768);
+                    var_r3_2 = getLocalizedText(strings + 0x768);
+                    var_r6_2 = (u8 *)arg0 + 0x172;
                     var_r5_2 = 0x14;
-                    var_r6_2 = (u8 *)p + 0x172;
-loop_63:
-                    temp_r4_4 = *var_r3_2;
-                    var_r3_2 += 1;
-                    *var_r6_2 = temp_r4_4;
-                    var_r6_2 += 1;
-                    if ((s8) temp_r4_4 != 0) {
-                        var_r5_2 -= 1;
-                        if (var_r5_2 <= 0) {
-                            (*(s8 *)((char *)(var_r6_2) + -1)) = 0;
-                        } else {
-                            goto loop_63;
-                        }
+                    goto loop_63;
+                    for (;;) {
+                        if (--var_r5_2 <= 0) { var_r6_2[-1] = 0; break; }
+                    loop_63:
+                        byte = *var_r3_2++;
+                        *var_r6_2++ = byte;
+                        if ((s8)byte == 0) break;
                     }
-                    var_r6_3 = (u8 *)p + 0x186;
+                    var_r6_3 = (u8 *)arg0 + 0x186;
                     var_r4 = (u8 *)&lbl_8055A20C;
                     var_r5_3 = 0x14;
-loop_67:
-                    temp_r3_5 = *var_r4;
-                    var_r4 += 1;
-                    *var_r6_3 = temp_r3_5;
-                    var_r6_3 += 1;
-                    if ((s8) temp_r3_5 != 0) {
-                        var_r5_3 -= 1;
-                        if (var_r5_3 <= 0) {
-                            (*(s8 *)((char *)(var_r6_3) + -1)) = 0;
-                        } else {
-                            goto loop_67;
-                        }
-                    }
-                } else {
-        p = arg0;
-                    var_r3_3 = getLocalizedText(gRingChallengeStrings + 0x78C);
-                    var_r5_4 = 0x14;
-                    var_r6_4 = (u8 *)p + 0x186;
-loop_72:
-                    temp_r4_5 = *var_r3_3;
-                    var_r3_3 += 1;
-                    *var_r6_4 = temp_r4_5;
-                    var_r6_4 += 1;
-                    if ((s8) temp_r4_5 != 0) {
-                        var_r5_4 -= 1;
-                        if (var_r5_4 <= 0) {
-                            (*(s8 *)((char *)(var_r6_4) + -1)) = 0;
-                        } else {
-                            goto loop_72;
-                        }
-                    }
-                    var_r6_5 = (u8 *)p + 0x15E;
-                    var_r4_2 = (u8 *)&lbl_8055A20C;
-                    var_r5_5 = 0x14;
-loop_76:
-                    temp_r3_6 = *var_r4_2;
-                    var_r4_2 += 1;
-                    *var_r6_5 = temp_r3_6;
-                    var_r6_5 += 1;
-                    if ((s8) temp_r3_6 != 0) {
-                        var_r5_5 -= 1;
-                        if (var_r5_5 <= 0) {
-                            (*(s8 *)((char *)(var_r6_5) + -1)) = 0;
-                        } else {
-                            goto loop_76;
-                        }
-                    }
-                    var_r6_6 = (u8 *)p + 0x172;
-                    var_r4_3 = (u8 *)&lbl_8055A20C;
-                    var_r5_6 = 0x14;
-loop_80:
-                    temp_r3_7 = *var_r4_3;
-                    var_r4_3 += 1;
-                    *var_r6_6 = temp_r3_7;
-                    var_r6_6 += 1;
-                    if ((s8) temp_r3_7 != 0) {
-                        var_r5_6 -= 1;
-                        if (var_r5_6 <= 0) {
-                            (*(s8 *)((char *)(var_r6_6) + -1)) = 0;
-                        } else {
-                            goto loop_80;
-                        }
+                    goto loop_67;
+                    for (;;) {
+                        if (--var_r5_3 <= 0) { var_r6_3[-1] = 0; break; }
+                    loop_67:
+                        byte = *var_r4++;
+                        *var_r6_3++ = byte;
+                        if ((s8)byte == 0) break;
                     }
                 }
-                temp_f0 = (*(f32 *)((char *)(p) + 0x38));
-                temp_r23_3 = (*(s32 *)((char *)(p) + 0x60));
-                pushAwardIfEnabled(var_r26, temp_r23_3 + (s32) temp_f0, getGradeRank(temp_r23_3 + (s32) temp_f0));
-                pushAwardsRaceTimeIfEnabled(var_r26, 1, (*(f32 *)((char *)(p) + 0x38)));
-                (*(u8 *)((char *)(p) + 0x9C)) = 0U;
+                else
+                {
+                    var_r3_3 = getLocalizedText(strings + 0x78C);
+                    var_r6_4 = (u8 *)arg0 + 0x186;
+                    var_r5_4 = 0x14;
+                    goto loop_72;
+                    for (;;) {
+                        if (--var_r5_4 <= 0) { var_r6_4[-1] = 0; break; }
+                    loop_72:
+                        byte = *var_r3_3++;
+                        *var_r6_4++ = byte;
+                        if ((s8)byte == 0) break;
+                    }
+                    var_r6_5 = (u8 *)arg0 + 0x15E;
+                    var_r4_2 = (u8 *)&lbl_8055A20C;
+                    var_r5_5 = 0x14;
+                    goto loop_76;
+                    for (;;) {
+                        if (--var_r5_5 <= 0) { var_r6_5[-1] = 0; break; }
+                    loop_76:
+                        byte = *var_r4_2++;
+                        *var_r6_5++ = byte;
+                        if ((s8)byte == 0) break;
+                    }
+                    var_r6_6 = (u8 *)arg0 + 0x172;
+                    var_r4_3 = (u8 *)&lbl_8055A20C;
+                    var_r5_6 = 0x14;
+                    goto loop_80;
+                    for (;;) {
+                        if (--var_r5_6 <= 0) { var_r6_6[-1] = 0; break; }
+                    loop_80:
+                        byte = *var_r4_3++;
+                        *var_r6_6++ = byte;
+                        if ((s8)byte == 0) break;
+                    }
+                }
+                temp_r23_3 = (*(s32 *)((char *)(arg0) + 0x60));
+                pushAwardIfEnabled(var_r26, temp_r23_3 + (s32) (*(f32 *)((char *)(arg0) + 0x38)), getGradeRank(temp_r23_3 + (s32) (*(f32 *)((char *)(arg0) + 0x38))));
+                pushAwardsRaceTimeIfEnabled(var_r26, 1, (*(f32 *)((char *)(arg0) + 0x38)));
+                (*(u8 *)((char *)(arg0) + 0x9C)) = 0U;
             }
             var_r27 += 4;
             var_r26 += 1;
         }
-        if ((s32) (*(u8 *)((char *)(arg0) + 0x79)) == 0) {
+        if ((s32) (*(u8 *)((char *)(arg0) + 0x79)) == 0)
+        {
             temp_f1_2 = (*(f32 *)((char *)(arg0) + 0x58)) + lbl_80561A14;
             (*(f32 *)((char *)(arg0) + 0x58)) = temp_f1_2;
-            if (temp_f1_2 > lbl_80561A18) {
+            if (temp_f1_2 > lbl_80561A18)
+            {
                 (*(f32 *)((char *)(arg0) + 0x58)) = (f32) sZeroScale;
             }
-            if (*(f32 *)((u8 *)arg0 + 0x38) <= sZeroScale) {
+            if ((*(f32 *)((u8 *)arg0 + 0x38) <= sZeroScale) != 0)
+            {
                 *(u8 *)((u8 *)arg0 + 0x79) = 1;
-            } else if (!(getGreenFlagTimeRemaining() <= sZeroScale)) {
+            }
+            else if (getGreenFlagTimeRemaining() <= sZeroScale)
+            {
                 *(f32 *)((u8 *)arg0 + 0x38) -= lbl_80561A14;
             }
         }
         temp_r3_8 = (*(s32 *)((char *)(arg0) + 0x5C));
-        if (0 < temp_r3_8) {
-            var_r5_7 = temp_r3_8 - 1;
-            if ((s32) (*(u8 *)((char *)(arg0) + 0x78)) != 0) {
+        if (0 < temp_r3_8)
+        {
+            if ((s32) (*(u8 *)((char *)(arg0) + 0x78)) != 0)
+            {
                 var_r5_7 = temp_r3_8;
+            }
+            else
+            {
+                var_r5_7 = temp_r3_8 - 1;
             }
             temp_r6 = (*(s32 *)((char *)(arg0) + 0x60));
             temp_r4_6 = (*(s32 *)((char *)(arg0) + 0x64));
-            if (temp_r6 > temp_r4_6) {
+            if (temp_r4_6 < temp_r6)
+            {
                 temp_r0_3 = var_r5_7 * 0x10;
                 temp_r3_9 = *(*(s32 **)((char *)(arg0) + 0x4C));
-                if ((s32) *(s32 *)((u8 *)temp_r3_9 + temp_r0_3) != 0) {
+                if (*(u8 *)((u8 *)temp_r3_9 + temp_r0_3) != 0)
+                {
                     temp_r8 = ((s32 (*)[0x4]) (s32)temp_r3_9)[var_r5_7][0x1];
                     var_f7 = lbl_80561984;
                     temp_f2 = lbl_805619B0 + (lbl_805619CC + (lbl_805619C8 * (f32) temp_r8)) + (lbl_805619C8 * (f32) (temp_r8 - (temp_r6 - temp_r4_6)));
                     temp_f0_2 = ((sCurrentGameTime - ((f32 (*)[0x4]) temp_r3_9)[var_r5_7][0x2]) - temp_f2) / ((lbl_805619D0 + temp_f2) - temp_f2);
-                    if (var_f7 < temp_f0_2) {
-                        var_f7 = temp_f0_2;
-                        temp_f0_2 = var_f7;
-                    }
-                    if (var_f7 > sZeroScale) {
-                        var_f7 = sZeroScale;
-                    }
+                    var_f7 = (var_f7 < temp_f0_2) ? var_f7 : temp_f0_2;
+                    var_f7 = (var_f7 > sZeroScale) ? var_f7 : sZeroScale;
                     temp_r3_10 = (s32) (sZeroScale + (var_f7 * lbl_80561984));
-                    if (temp_r3_10 != 0) {
+                    if (temp_r3_10 != 0)
+                    {
                         temp_r4_7 = (*(void **)((char *)(arg0) + 0x88));
                         temp_r3_10 = (*(s32 *)((char *)(arg0) + 0x64)) + temp_r3_10;
                         (*(s32 *)((char *)(arg0) + 0x64)) = temp_r3_10;
-                        if ((temp_r4_7 != 0) && ((s32) (*(u8 *)((char *)(temp_r4_7) + 0x19)) == 0) && (temp_r3_10 != (s32) (*(s32 *)((char *)(arg0) + 0x60)))) {
+                        if ((temp_r4_7 != 0) && ((s32) (*(u8 *)((char *)(temp_r4_7) + 0x19)) == 0) && (temp_r3_10 != (s32) (*(s32 *)((char *)(arg0) + 0x60))))
+                        {
                             (*(s8 *)((char *)(temp_r4_7) + 0x4A)) = 0;
                             (*(s8 *)((char *)(temp_r4_7) + 0x4B)) = 1;
                             (*(s8 *)((char *)(temp_r4_7) + 0x49)) = 1;
                         }
-                        if ((s32) (*(s32 *)((char *)(arg0) + 0x64)) == (s32) (*(s32 *)((char *)(arg0) + 0x60))) {
+                        if ((s32) (*(s32 *)((char *)(arg0) + 0x64)) == (s32) (*(s32 *)((char *)(arg0) + 0x60)))
+                        {
                             temp_r3_12 = (*(void **)((char *)(arg0) + 0x88));
-                            if ((temp_r3_12 != 0) && ((s32) (*(u8 *)((char *)(temp_r3_12) + 0x19)) != 0)) {
+                            if ((temp_r3_12 != 0) && ((s32) (*(u8 *)((char *)(temp_r3_12) + 0x19)) != 0))
+                            {
                                 (*(s8 *)((char *)(temp_r3_12) + 0x4A)) = 1;
                                 (*(s8 *)((char *)(temp_r3_12) + 0x4C)) = 0;
                             }
@@ -3318,14 +3321,17 @@ loop_80:
                     }
                 }
             }
-            if ((void *) (*(void **)((char *)(arg0) + 0x84)) != 0) {
+            if ((void *) (*(void **)((char *)(arg0) + 0x84)) != 0)
+            {
                 var_r5_7 = var_r5_7 * 0x10;
                 temp_r0_4 = *(*(s32 **)((char *)(arg0) + 0x4C));
-                if ((s32) *(s32 *)((u8 *)temp_r0_4 + var_r5_7) != 0) {
+                if (*(u8 *)((u8 *)temp_r0_4 + var_r5_7) != 0)
+                {
                     var_f30 = sZeroScale;
                     temp_r0_5 = (*(s32 *)((char *)(((u8 *)temp_r0_4 + var_r5_7)) + 4));
                     var_f29 = var_f30;
-                    switch (temp_r0_5) {
+                    switch (temp_r0_5)
+                    {
                     case 5:
                         var_r0 = 0;
                         break;
@@ -3336,11 +3342,12 @@ loop_80:
                         var_r0 = 2;
                         break;
                     default:
-                        Abend_Panic(gRingChallengeStrings + 0x7A8);
+                        Abend_Panic(strings + 0x7A8);
                         var_r0 = 0;
                         break;
                     }
-                    switch (var_r0) {
+                    switch (var_r0)
+                    {
                     case 1:
                         var_f30 = lbl_805619AC;
                         var_f29 = lbl_80561984;
@@ -3350,18 +3357,16 @@ loop_80:
                         var_f29 = lbl_805619E0;
                         break;
                     }
-                    if (var_f30 != sZeroScale) {
+                    if (!((f32)__fabs((f64)var_f30) <= s_floatEpsilon))
+                    {
                         var_f4 = lbl_80561984;
                         temp_f0_3 = ((sCurrentGameTime - *(f32 *)((u8 *)*(*(s32 **)((char *)(arg0) + 0x4C)) + var_r5_7 + 8)) - sZeroScale) / (var_f29 - sZeroScale);
-                        if (var_f4 < temp_f0_3) {
-                            var_f4 = temp_f0_3;
-                        }
-                        if (var_f4 > sZeroScale) {
-                            var_f4 = sZeroScale;
-                        }
+                        var_f4 = (var_f4 < temp_f0_3) ? var_f4 : temp_f0_3;
+                        var_f4 = (var_f4 > sZeroScale) ? var_f4 : sZeroScale;
                         temp_r3_13 = (*(void **)((char *)(arg0) + 0x84));
                         temp_f1_3 = var_f30 + (var_f4 * (sZeroScale - var_f30));
-                        if (temp_f1_3 != (*(f32 *)((char *)(temp_r3_13) + 8))) {
+                        if (temp_f1_3 != (*(f32 *)((char *)(temp_r3_13) + 8)))
+                        {
                             (*(s8 *)((char *)(temp_r3_13) + 0x4D)) = 1;
                             (*(f32 *)((char *)(temp_r3_13) + 8)) = temp_f1_3;
                         }
@@ -3370,12 +3375,14 @@ loop_80:
             }
         }
     }
-    if ((((TObj4C *)arg0)->d7() != 0) && !((sCurrentGameTime - (*(f32 *)((char *)(arg0) + 0xA0))) < lbl_80561A1C)) {
+    if ((((TObj4C *)arg0)->d7() != 0) && !((sCurrentGameTime - (*(f32 *)((char *)(arg0) + 0xA0))) < lbl_80561A1C))
+    {
         temp_r5_2 = (*(s32 *)((char *)(arg0) + 0x60));
         temp_r6_2 = (s32) (*(f32 *)((char *)(arg0) + 0x38));
         updateRingChallengeResults((CrushRoundState8016B964 *)((u8 *)arg0 + 0xAC), temp_r5_2 + temp_r6_2, temp_r5_2, temp_r6_2);
     }
 }
+#pragma opt_common_subs on
 #pragma dont_inline reset
 #pragma cplusplus off
 
