@@ -603,6 +603,9 @@ extern "C" f32 lbl_805614A8;
 extern "C" f32 lbl_805614B0;
 extern "C" f32 PSQUATMultiply(void *, void *);
 #pragma processor 750
+/* Predicts whether the car (arg1's registered object) crosses the checkpoint
+ * gate at entry+0x104 this frame: 0 = not crossed, 1 = crossed, 2 = through
+ * the gate centre (only for centre-type gates, obj+0x1E). */
 extern "C" s32 testCheckpointCrossing(void *arg0, s32 arg1) {
 char *__repair_addr;
 
