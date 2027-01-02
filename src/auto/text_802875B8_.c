@@ -58,7 +58,7 @@ extern const f32 sDistanceSortScale;
 extern f32 sUiGroupTimeoutSecondsCopy;
 extern f32 randomMaxFloat;
 #define RNG_SCALE randomMaxFloat /* 0x1FFFF: normalises a 17-bit RNG sample to [0,1] */
-extern double lbl_80564258;
+
 extern u8 sCarSnapshotPool[12];
 extern s32 lbl_804B31E0[];
 extern s32 gCarCallbackCount;
