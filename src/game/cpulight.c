@@ -7,7 +7,7 @@ extern void GXSetAlphaCompare(int, unsigned char, int, unsigned char, int);
 extern void bindTextureSlotToUnit(int, int);
 extern void GXSetupCpuLightTevPipeline(void);
 extern void *gCpuLightLastDrawSurf;
-extern unsigned char gCpuLightTwoPassAlpha, lbl_8055FEB9, lbl_8055FEBB, gAlphaCompareRef;
+extern unsigned char gCpuLightTwoPassAlpha, gCpuLightClampWrapS, lbl_8055FEBB, gAlphaCompareRef;
 extern unsigned char gCpuLightBillboardBatch[];
 extern void gxApplyTransformRecord(int);
 extern void drawFifoTriangles(int, int, int, int);
@@ -784,7 +784,7 @@ extern "C" void fn_802DC71C(int arg0, int arg1) {
     useAlt = *((unsigned char *)tex1 + 0xCC);
     *(bool *)&lbl_8055FEBB = (*((unsigned char *)((void *(*)(int))cpuLightLookupIdentityStub)(arg0) + 8) == 0x1D);
     wrapS = GXGetTexObjWrapS((unsigned char *)gCpuLightTextures[0] + 0x24);
-    *(bool *)&lbl_8055FEB9 = (wrapS == 0x200);
+    *(bool *)&gCpuLightClampWrapS = (wrapS == 0x200);
     GXLoadTexObj((unsigned char *)gCpuLightTextures[0] + 0x24, 0);
     GXLoadTexObj((unsigned char *)tex1 + 0x24, 1);
     if (useAlt != 0) GXLoadTexObj((unsigned char *)tex1 + 0x78, 2);
@@ -793,7 +793,7 @@ extern "C" void fn_802DC71C(int arg0, int arg1) {
         else GXSetupTwoStageTevPipelineNoAlt();
         gCpuLightTwoPassAlpha = 0;
     } else {
-        if (lbl_8055FEB9 != 0) {
+        if (gCpuLightClampWrapS != 0) {
             if (useAlt != 0) GXSetupAltTextureTevPipeline();
             else GXSetupOneStageKColorTevPipelineA();
             validateCpuLightTex();
@@ -904,7 +904,7 @@ __repair_literal = 0;
 #pragma pop
 
 #pragma scheduling on
-extern unsigned char gCpuLightTwoPassAlpha, lbl_8055FEB9, lbl_8055FEBB;
+extern unsigned char gCpuLightTwoPassAlpha, gCpuLightClampWrapS, lbl_8055FEBB;
 extern void *gCpuLightLastDrawSurf;
 extern float lbl_80565040, lbl_80565044, lbl_80565048, lbl_8056504C;
 #pragma push
@@ -1011,7 +1011,7 @@ void queueLightSprite(void *arg0, void *arg1, float farg0) {
             *(void **)(gCpuLightBillboardBatch + 0x214) = 0;
         }
     } else {
-        if (lbl_8055FEB9 != 0) {
+        if (gCpuLightClampWrapS != 0) {
             fn_802DCAE4_GXColor col;
             float t = lbl_80565040 * alpha;
             float rounded;
