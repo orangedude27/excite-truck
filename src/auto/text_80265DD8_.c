@@ -2527,9 +2527,9 @@ void updateCameraPerFrame(char *cam, unsigned char *useViewIndex, int camIndex)
 
   }
   captureCscriptKeyframe(cam);
-  *((int *) (cam + 4)) = *((int *) (cam + 0x10));
-  *((float *) (cam + 0x194)) = *((float *) (cam + 0xbc));
-  if (((isCrowdCheerCameraMode(*((int *) (cam + 0x10))) != 0) && ((*((unsigned char *) (cam + 0x138))) == 0)) && ((*((unsigned char *) (cam + 0x139))) == 0))
+  ((Camera *) cam)->command = ((Camera *) cam)->mode;
+  ((Camera *) cam)->f18C[2] = ((Camera *) cam)->fov;
+  if (((isCrowdCheerCameraMode(((Camera *) cam)->mode) != 0) && ((((Camera *) cam)->reset) == 0)) && ((((Camera *) cam)->b139) == 0))
   {
     float thresh;
     /* Crowd cheer for the crash sound: ramp down from the crash limit (+0x1F0) over CHEER_RAMP,
