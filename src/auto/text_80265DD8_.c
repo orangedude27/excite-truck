@@ -2323,7 +2323,7 @@ void updateCameraPerFrame(Camera *cam, unsigned char *useViewIndex, int camIndex
   cam->xform0C0.pos.z = (cam->xform0C0.pos.z) + rot[2];
   /* A change of mode or of followed subject that is not the specific 4 <-> 0x19 swap asks for a full
    * camera re-init next frame (reset flag +0x138). */
-  if (((((Camera *) cam)->mode != ((Camera *) cam)->command) && ((((Camera *) cam)->mode != 4) || (((Camera *) cam)->command != 0x19))) && ((((Camera *) cam)->command != 4) || (((Camera *) cam)->mode != 0x19)))
+  if (((((Camera *) cam)->mode != ((Camera *) cam)->command) && ((((Camera *) cam)->mode != 4) || (cam->command != 0x19))) && ((((Camera *) cam)->command != 4) || (((Camera *) cam)->mode != 0x19)))
   {
     ((Camera *) cam)->reset = 1;
   }
