@@ -24,13 +24,15 @@
 //   updateCameraImmediately), and constructNetCar/updateCameraImmediately now
 //   carry real block comments above the signature instead of notes inside the
 //   body. Match count unchanged at 15/20.
-// - Lease held and unsettleable: ticksToSeconds (token fd48a2c73233ae5732f8d918,
-//   re-verified live via get_claims; an earlier claim_function call RENEWED the old
-//   205d2be56e446f57bed2794b lease as warned). It blocks claim_readable and
-//   release_function is broken (drops target_function), so it must expire or be
-//   cleared app-side. The cameraMoveHasTimeLeft lease is long gone. Do NOT call
+// - Leases held and unsettleable (release_function is broken): ticksToSeconds
+//   (token fb414f6ba68691be948b5e2c, RENEWED by a claim_function call this
+//   session as warned) and drawBinkMovieQuad at 0x802E1DA4 in src/game/kernel.c
+//   (token 1da515026e5869f672b87d85, from claim_readable; its source has been
+//   fully readable for several sessions - only the flag/lease is stuck). Both
+//   block claim_readable; they must expire or be cleared app-side. Do NOT call
 //   claim_function while a lease is held - it RENEWS the lease; claim_readable
-//   refusals do not renew.
+//   refusals do not renew. Backing the tool-bug proposal via share_knowledge was
+//   refused again ("Finding #1 is no longer active"); needs a user-side refresh.
 // - Unmatched, in candidate order:
 //   * ticksToSeconds: best 200 with the plain form below under
 //     `#pragma scheduling 603`. Only 2 rows differ: the target schedules
