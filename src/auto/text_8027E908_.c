@@ -295,9 +295,9 @@ extern "C" void destroyCareerManager(void) {
 #pragma dont_inline reset
 
 extern int runDescriptorUiFlow(int *, int, int, int, int, int, int, int);
-extern int lbl_802FA848;
+extern int sTitlePopupHeaderWords;
 extern int sMessageItemName;
-__declspec(section ".data") extern int lbl_802FA848;
+__declspec(section ".data") extern int sTitlePopupHeaderWords;
 __declspec(section ".data") extern int gUiMenuState;
 __declspec(section ".data") extern int sMessageItemName;
 __declspec(section ".data") extern int sTitleItemName;
@@ -338,7 +338,7 @@ void showTitleMessagePopup(int arg0, int arg1, int arg2) {
     void *s2 = &sEmptyItemLabel;
     int cm2 = -2;
     int c13 = 13;
-    int *atable = (int *)&lbl_802FA848;
+    int *atable = (int *)&sTitlePopupHeaderWords;
     int *bp = (int *)&gUiMenuState;
     int b0 = bp[0];
     int b1 = bp[1];
@@ -940,7 +940,7 @@ int runEntryPageMenu(int *selection, void *collection) {
     void *object, *item;
     Fn8027F958Widget *widget;
     void **items, **storage;
-    char *const constants = (char *)&lbl_802FA848;
+    char *const constants = (char *)&sTitlePopupHeaderWords;
     char *const state = (char *)&gUiMenuState;
     char *const strings = gCareerUiStrings;
     float defaultValue;
@@ -1917,7 +1917,7 @@ extern "C" FN81138_RET playSelectionAndUnlockTrails(void) {
 #pragma cplusplus on
 extern "C" unsigned char sUiListStateVtable[];
 extern "C" unsigned char gAdvanceSelectionPending;
-extern "C" int lbl_802FA848;
+extern "C" int sTitlePopupHeaderWords;
 extern "C" int gUiMenuState;
 extern "C" float sFiveFloat_80564204, sFillComplete, sZeroFloat_80564200, sThirtyFloat_80564208;
 extern "C" unsigned char sRecordEntryDestructVtable[];
@@ -1971,7 +1971,7 @@ extern "C" int buildEbiRecordListItem(int *arg0, void *arg1, int *arg2, void *ar
     volatile unsigned char frame[0xAB0];
     volatile unsigned char *sp = frame;
     Item *item = (Item *)arg1; List *list = (List *)arg3;
-    char *p24 = (char *)&lbl_802FA848, *p25 = (char *)&gUiMenuState, *p26 = gCareerUiStrings;
+    char *p24 = (char *)&sTitlePopupHeaderWords, *p25 = (char *)&gUiMenuState, *p26 = gCareerUiStrings;
     float f30, f31;
     int selectedIndex;
     void *ret = ((void *(*)(void *))item->vtable[5])(item);
