@@ -29,7 +29,8 @@
 //   claim_function on it, that RENEWS the lease). The drawBinkMovieQuad lease at
 //   0x802E1DA4 in src/game/kernel.c (token 1da515026e5869f672b87d85) no longer
 //   appears in get_claims — cleared/expired. The remaining lease still blocks
-//   claim_readable (refused even past its expiry timestamp, so likely stuck); it
+//   claim_readable (refused even past its expiry timestamp, so likely stuck; still
+//   listed in get_claims and still refused this ninth session); it
 //   must expire or be cleared app-side. Do NOT call
 //   claim_function while a lease is held - it RENEWS the lease; claim_readable
 //   refusals do not renew. Backing the tool-bug proposal via share_knowledge was
