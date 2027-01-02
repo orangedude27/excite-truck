@@ -311,10 +311,10 @@ float getDirtyScaledTruckValue(void *truck) {
     return *((float *)((unsigned char *)truck + 0x2d8)) * factor;
 }
 
-/* Return the truck's field +0x2D0 plus a tuning offset chosen by state: the dirty-table
- * value sDirtyTruckParams[7] when the truck's dirty flag (+0x259D) is set, otherwise the
- * LFO-mode value alternateTruckParams[13] when gLfoModeFlag is set, otherwise
- * normalTruckParams[7]. Callers scale the result by a fixed tuning coefficient. */
+/* Return a truck's baseline speed value (float at +0x2D0) plus the "offset" tuning knob
+ * selected by game state: sDirtyTruckParams[7] while the truck is dirty (+0x259D set),
+ * else alternateTruckParams[13] in LFO mode, else normalTruckParams[7]. Callers multiply
+ * the sum by a fixed tuning coefficient to get the truck's top speed. */
 float getLfoAwareTruckOffset(void *truck) {
     float tuningOffset;
     if (*((unsigned char *)truck + 0x259D) != 0) {
