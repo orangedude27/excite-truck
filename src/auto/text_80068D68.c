@@ -18480,6 +18480,12 @@ static void hidh_l2cif_data_ind(UINT16 l2cap_cid, BT_HDR *p_msg) {
 
 extern UINT8 L2CA_DataWrite(UINT16, BT_HDR *);
 #pragma scheduling 750
+/* Sends a HID report to a device: picks the L2CAP CID and the pool for the transaction
+   type, prefixes the HID header (message type, parameter nibble, report id) and the DATA
+   prefix (1 or 2 bytes), then writes the report in MTU-sized fragments, copying the rest of
+   the caller's buffer into freshly allocated ones as needed.  Returns 0 on success, 3 when a
+   buffer cannot be allocated, 5 for an unsupported transaction type and 8 when the channel
+   is down or the write fails. */
 UINT8 hidh_conn_snd_data(UINT8 dhandle, s32 trans_type, UINT8 param,
                          UINT16 data, UINT8 rpt_id, BT_HDR *buf) {
     u8 hdrOffset;
