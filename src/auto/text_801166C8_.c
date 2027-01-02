@@ -6230,7 +6230,7 @@ void reorderFFT16Result(void *data) {
     groups using the complex twiddles read from `twiddle` (indexed from the table's tail). */
 void fftForwardTransformTail(s32 length, void *samples, void *twiddle) {
     f32 *a = (f32 *)samples;
-    u8 *ab = (u8 *)samples;
+    u8 *ab = (u8 *)samples; /* byte view of the sample buffer */
     f32 *w = (f32 *)twiddle;
     s32 j, j0, j1, j2, j3, k, m, mh;
     s32 off_m, off_m_1, off_m2, off_m2_1, off_m3, off_m3_1;
