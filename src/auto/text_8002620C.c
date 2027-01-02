@@ -53,8 +53,8 @@ char *float2str_8002620C(long double num, char *buff, print_format format)
         return 0;
     }
 
-    form.style = 0;
-    form.digits = 0x20;
+    form.style = (char)decform_style_normal;
+    form.digits = 0x20; // 32 significant digits
     __num2dec(&form, num, &dec);
     p = (char *)dec.sig.text + dec.sig.length;
 
