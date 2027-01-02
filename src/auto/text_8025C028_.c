@@ -295,6 +295,7 @@ scan_check:
 #pragma push
 #pragma processor 750
 #pragma paired_single off
+#pragma scheduling 603
 void fn_8025C204(int arg0, int arg1) {
     char title[0x3E8];
     MenuBody_8025C204 menu;
