@@ -35,6 +35,14 @@ extern unsigned int lbl_8055E0F4;
    do NOT call claim_function/claim_readable while holding it — polling may renew the
    lease; only time releases it. After the harness fix: compile_and_diff from the 406
    baseline (77fb4735b25b) and settle the .ctors word. */
+/* TOOL STATE (this session): the target_function-stripping bug still stands
+   (release_function/get_assembly/claim_readable all fail), so the lease expired
+   on its own and claim_readable was refused while held. edit_file works on this
+   unit (not linked). Docs page unit-ctors-initializers-and-the-static-destructor-chain
+   fact 26 is the same pattern as issue 2 below: an original .ctors slot can hold a
+   DIFFERENT function's ctor pointer (unmapped); there the fix was to drop the
+   extraneous local __declspec .ctors entry. Check the original word at 0x802ED188
+   (needs working get_assembly) before keeping _ctor_fn_80138BB0_0. */
 /* .ctors initializer for this translation unit: registers its static-destructor
    record (lbl_8055E0E8) on the global dtor chain, then seeds the module's two
    state sentinels - STATIC_DTOR_LIST_END at staticDtorListEnd and END_OF_TABLE_SENTINEL
