@@ -649,8 +649,10 @@ extern int isResourceRegistered(void);
 extern int getValueFile(int);
 extern void initEveValueFields(int, int);
 #pragma scheduling invalid_target
-/* Registers an object: if enabled, stores its resolved handle in the global table and initializes it. */
-/* Register a resource object: if the resource is enabled for the current mode, load its value file, append the handle to resourceHandleTable and initialize the entry. */ void registerResourceObject(int object) {
+/* Register a resource object: if the resource is enabled for the current mode,
+ * load its value file, append the handle to resourceHandleTable and initialize the
+ * entry. */
+void registerResourceObject(int object) {
     int count;
     int handle;
     int *table;
