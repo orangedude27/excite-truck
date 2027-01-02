@@ -315,8 +315,8 @@ void fn_802E1DA4(void *arg0, unsigned int arg1, unsigned int arg2, float f0, flo
     extern void GXSetTexCoordGen2(int, int, int, int, int, int);
     extern void GXLoadTexMtxImm(float *, int, int);
     extern void GXBegin(int, int, int);
-    int r31;
-    unsigned char r30;
+    unsigned long r31;
+    register unsigned char r30;
     short p1, p2, p3, p4;
     float s0, t0, s1, t1;
 
@@ -450,8 +450,8 @@ void fn_802E1DA4(void *arg0, unsigned int arg1, unsigned int arg2, float f0, flo
     GXLoadTexMtxImm(lbl_804DB760, 0x24, 1);
     GXLoadTexMtxImm(lbl_802FAE60, 0x27, 1);
     GXBegin(0x80, 0, 4);
-    p1 = (short)f0;
-    p2 = (short)f1;
+    p1 = f0;
+    p2 = f1;
     p3 = (short)(p1 + (int)((float)arg1 * f2));
     p4 = (short)(p2 + (int)((float)arg2 * f3));
     *(volatile short *)0xCC008000 = p1;
@@ -461,10 +461,10 @@ void fn_802E1DA4(void *arg0, unsigned int arg1, unsigned int arg2, float f0, flo
     *(volatile unsigned char *)0xCC008000 = r30;
     *(volatile unsigned char *)0xCC008000 = r30;
     *(volatile unsigned char *)0xCC008000 = r30;
-    *(volatile float *)0xCC008000 = lbl_805650F0;
-    *(volatile float *)0xCC008000 = lbl_805650F0;
-    *(volatile float *)0xCC008000 = lbl_805650F0;
-    *(volatile float *)0xCC008000 = lbl_805650F0;
+    *(volatile float *)0xCC008000 = 0.0f;
+    *(volatile float *)0xCC008000 = 0.0f;
+    *(volatile float *)0xCC008000 = 0.0f;
+    *(volatile float *)0xCC008000 = 0.0f;
     *(volatile short *)0xCC008000 = p3;
     *(volatile short *)0xCC008000 = p2;
     *(volatile short *)0xCC008000 = 0;
@@ -472,10 +472,10 @@ void fn_802E1DA4(void *arg0, unsigned int arg1, unsigned int arg2, float f0, flo
     *(volatile unsigned char *)0xCC008000 = r30;
     *(volatile unsigned char *)0xCC008000 = r30;
     *(volatile unsigned char *)0xCC008000 = r30;
-    *(volatile float *)0xCC008000 = lbl_8056511C;
-    *(volatile float *)0xCC008000 = lbl_805650F0;
-    *(volatile float *)0xCC008000 = lbl_8056511C;
-    *(volatile float *)0xCC008000 = lbl_805650F0;
+    *(volatile float *)0xCC008000 = 1.0f;
+    *(volatile float *)0xCC008000 = 0.0f;
+    *(volatile float *)0xCC008000 = 1.0f;
+    *(volatile float *)0xCC008000 = 0.0f;
     *(volatile short *)0xCC008000 = p3;
     *(volatile short *)0xCC008000 = p4;
     *(volatile short *)0xCC008000 = 0;
@@ -483,10 +483,10 @@ void fn_802E1DA4(void *arg0, unsigned int arg1, unsigned int arg2, float f0, flo
     *(volatile unsigned char *)0xCC008000 = r30;
     *(volatile unsigned char *)0xCC008000 = r30;
     *(volatile unsigned char *)0xCC008000 = r30;
-    *(volatile float *)0xCC008000 = lbl_8056511C;
-    *(volatile float *)0xCC008000 = lbl_8056511C;
-    *(volatile float *)0xCC008000 = lbl_8056511C;
-    *(volatile float *)0xCC008000 = lbl_8056511C;
+    *(volatile float *)0xCC008000 = 1.0f;
+    *(volatile float *)0xCC008000 = 1.0f;
+    *(volatile float *)0xCC008000 = 1.0f;
+    *(volatile float *)0xCC008000 = 1.0f;
     *(volatile short *)0xCC008000 = p1;
     *(volatile short *)0xCC008000 = p4;
     *(volatile short *)0xCC008000 = 0;
@@ -494,10 +494,10 @@ void fn_802E1DA4(void *arg0, unsigned int arg1, unsigned int arg2, float f0, flo
     *(volatile unsigned char *)0xCC008000 = r30;
     *(volatile unsigned char *)0xCC008000 = r30;
     *(volatile unsigned char *)0xCC008000 = r30;
-    *(volatile float *)0xCC008000 = lbl_805650F0;
-    *(volatile float *)0xCC008000 = lbl_8056511C;
-    *(volatile float *)0xCC008000 = lbl_805650F0;
-    *(volatile float *)0xCC008000 = lbl_8056511C;
+    *(volatile float *)0xCC008000 = 0.0f;
+    *(volatile float *)0xCC008000 = 1.0f;
+    *(volatile float *)0xCC008000 = 0.0f;
+    *(volatile float *)0xCC008000 = 1.0f;
 }
 void videoRingFlushSlot(void *ring) {
     /* Write back the current video-ring slot's decoded payload so the GPU can read it: slot index at +0x114, slots at +0x11C (stride 0x30), byte count at +0x17C. */
