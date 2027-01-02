@@ -1346,6 +1346,10 @@ extern double lbl_80564038;
 extern double fmodThunk(float, double);
 extern int probeGroundSurface(void *, float *);
 #pragma processor 750
+/* Orbit camera used by modes 27/28/30: puts the camera on a circle of the given radius around the
+ * followed object's position, spinning at the given rate (angle = rate * game time, kept at +0x15C),
+ * probes the ground for the height (keeping the last good height when the probe fails), adds the given
+ * height, and builds the look-at matrix toward the object with a fixed FOV. */
 void placeOrbitCamera(void *arg0, float farg0, float farg1, float farg2)
 {
   struct Vec3
