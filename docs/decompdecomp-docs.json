@@ -4860,7 +4860,7 @@
    "file": "docs/ooura-real-fft-dct-the-game-s-audio-transform-pipeline.md",
    "updated_at": 1798576727.3690069,
    "open_to_agents": true,
-   "sha256": "436ffd502802f576f04036d447f8883914ae6eb807f54ac249fc1ecc10fe3edd",
+   "sha256": "43edf056a120cd2217bfd2f4e7dd2b24f3affcd85a2d6c7540545f7ec9c44392",
    "cites": {
     "buildFFTTrigTable": {
      "code": "",
@@ -4902,7 +4902,7 @@
      "code": "",
      "matched": true
     },
-    "fn_80120834": {
+    "buildTwiddleTable": {
      "code": "",
      "matched": false
     }
@@ -5391,13 +5391,25 @@
   },
   "per-frame-camera-update-mode-dispatch-orbit-cameras-and-the": {
    "title": "Per-frame camera update: mode dispatch, orbit cameras and the crowd-cheer ramp",
-   "topic": "mechanics",
-   "by": "api-qwen4-p1-high-2",
+   "topic": "other",
+   "by": "api-deepseek-v4.1-flash-1017-6",
    "file": "docs/per-frame-camera-update-mode-dispatch-orbit-cameras-and-the.md",
-   "updated_at": 1798864825.2385278,
+   "updated_at": 1798869203.199531,
    "open_to_agents": true,
-   "sha256": "241dfc3913a79bdbae1cebb1b2b05664221691ea0a4d4cf17785c4f2a62c26c4",
+   "sha256": "853b260d308eb212dc72392b3662ee573a84edd12d5cffd8b86e80ed80cdb421",
    "cites": {
+    "Abend_Panic": {
+     "code": "",
+     "matched": true
+    },
+    "CameraInitSplineSampler": {
+     "code": "",
+     "matched": true
+    },
+    "Camera_InitMode20Transform": {
+     "code": "",
+     "matched": true
+    },
     "Camera_updateReplaySpin": {
      "code": "",
      "matched": true
@@ -5406,11 +5418,35 @@
      "code": "",
      "matched": true
     },
+    "applyCameraBlendTransform": {
+     "code": "",
+     "matched": true
+    },
+    "applyCameraViewMatrix": {
+     "code": "",
+     "matched": true
+    },
+    "applyDebugCameraTransform": {
+     "code": "",
+     "matched": false
+    },
+    "applyFlippedTransform": {
+     "code": "",
+     "matched": true
+    },
+    "buildPathFrameTransform": {
+     "code": "",
+     "matched": false
+    },
     "captureCscriptKeyframe": {
      "code": "",
      "matched": true
     },
     "invalidateIndex": {
+     "code": "",
+     "matched": true
+    },
+    "isArenaSlotAvailable": {
      "code": "",
      "matched": true
     },
@@ -5422,13 +5458,65 @@
      "code": "",
      "matched": true
     },
+    "placeCameraFromRegionGroup": {
+     "code": "",
+     "matched": false
+    },
+    "placeCameraMode0": {
+     "code": "",
+     "matched": false
+    },
+    "placeCameraMode10And16": {
+     "code": "",
+     "matched": true
+    },
+    "placeCameraMode18": {
+     "code": "",
+     "matched": true
+    },
+    "placeCameraMode2": {
+     "code": "",
+     "matched": true
+    },
+    "placeCameraMode26": {
+     "code": "",
+     "matched": false
+    },
+    "placeCameraMode32": {
+     "code": "",
+     "matched": false
+    },
+    "placeCameraMode9": {
+     "code": "",
+     "matched": false
+    },
+    "placeOrbitCamera": {
+     "code": "",
+     "matched": false
+    },
+    "setCameraMode22Preset": {
+     "code": "",
+     "matched": true
+    },
     "setupCameraForMode": {
+     "code": "",
+     "matched": true
+    },
+    "updateArenaEventCamera": {
+     "code": "",
+     "matched": false
+    },
+    "updateCameraFromRegionGroupThunk": {
      "code": "",
      "matched": true
     },
     "updateCameraPerFrame": {
      "code": "",
      "matched": true
+    },
+    "updateCscriptMovieCamera": {
+     "code": "",
+     "matched": false
     }
    }
   },

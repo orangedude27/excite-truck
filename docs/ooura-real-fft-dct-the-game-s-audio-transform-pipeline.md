@@ -17,7 +17,7 @@ Both take an `info` block (the `params` argument): `info[0]` is the twiddle-tabl
 length in words, `info[1]` the cosine-table length, and `info + 8` the bit-reversal
 map passed to the complex stages. The `tables`/`work` argument is a float buffer
 holding the twiddle table first, then the cosine table after it. Tables are rebuilt
-lazily when too small: [fn\_80120834](../src/auto/text_801166C8_.c "[[fn_80120834]]") builds the twiddle table (also writing the
+lazily when too small: [buildTwiddleTable](../src/auto/text_801166C8_.c "[[buildTwiddleTable]]") builds the twiddle table (also writing the
 size back into `info[0]`), and [buildFFTTrigTable](../src/auto/text_801166C8_.c "[[buildFFTTrigTable]]") builds the sine/cosine table
 (`header[1] = n`, `table[0] = cos(pi/4)`, `table[half] = 0.5*cos(pi/4)`, then
 `0.5*cos(angle*i)` entries).
