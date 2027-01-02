@@ -161,6 +161,7 @@ Written in decompdecomp from the decompiled code. Written pages can be edited he
 - [lyt material resource block (mat1): packed counts and the variable-length table chain](lyt-material-resource-block-mat1-packed-counts-and-the-varia.md)
 - [lyt Material: GX memory capacity block and resource loading](lyt-material-gx-memory-capacity-block-and-resource-loading.md)
 - [MetroTRK debug nub: EXI-window handshake and event delivery](metrotrk-debug-nub-exi-window-handshake-and-event-delivery.md)
+- [MSL printf float conversion: the %e/%f/%g pipeline](msl-printf-float-conversion-the-e-f-g-pipeline.md)
 - [Nearby map-mesh drawing and the shadow-map overlay](nearby-map-mesh-drawing-and-the-shadow-map-overlay.md)
 - [nw4hbm lyt ResourceNum accessors: matched from header-inline bodies, with no C of their own](nw4hbm-lyt-resourcenum-accessors-matched-from-header-inline.md)
 - [nw4hbm snd voices: Channel, AxVoice, WavePlayer and the task queue](nw4hbm-snd-voices-channel-axvoice-waveplayer-and-the-task-qu.md)

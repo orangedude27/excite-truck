@@ -4569,6 +4569,21 @@
     }
    }
   },
+  "msl-printf-float-conversion-the-e-f-g-pipeline": {
+   "title": "MSL printf float conversion: the %e/%f/%g pipeline",
+   "topic": "other",
+   "by": "api-qwen4-p0-high-2",
+   "file": "docs/msl-printf-float-conversion-the-e-f-g-pipeline.md",
+   "updated_at": 1798867024.1370685,
+   "open_to_agents": true,
+   "sha256": "cfed95160ba256a959571a1e7fcbf9e7a728af2e4dbfbb5cfb1a6ceb6fd1c4b6",
+   "cites": {
+    "__pformatter_800269DC": {
+     "code": "",
+     "matched": true
+    }
+   }
+  },
   "nearby-map-mesh-drawing-and-the-shadow-map-overlay": {
    "title": "Nearby map-mesh drawing and the shadow-map overlay",
    "topic": "other",
