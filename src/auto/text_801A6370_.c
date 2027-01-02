@@ -138,7 +138,8 @@ float tickGapToTime(int endTick, int startTick) {
 #pragma scheduling on
 #pragma dont_inline off
 
-/* Linearly interpolates three components: out = a + t*(b-a) per component. */ void lerpVec3(void *outVec, void *aVec, void *bVec, void *tVec) {
+/* Linearly interpolates three components: out = a + t*(b-a) per component. */
+void lerpVec3(void *outVec, void *aVec, void *bVec, void *tVec) {
     float *out = (float *)outVec;
     float *a = (float *)aVec;
     float *b = (float *)bVec;
