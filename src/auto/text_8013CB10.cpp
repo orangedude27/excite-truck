@@ -2998,7 +2998,7 @@ extern "C" s32 getTimeBonusScore(void *, void *);
 extern "C" void invalidateWidget(void *);
 extern "C" void setSoundObjectVolume2(void *, f32);
 extern "C" s32 clampS32(s32, s32, s32);
-extern "C" s32 ringBufCount(RingBuf8013D2C4 *);
+extern "C" s32 ringBufCount(TimeBonusRingBuf *);
 extern "C" void *ringBufPushSlot(void *);
 extern "C" void *nextArrayItemWrapped(void *, void *);
 extern "C" void initCarEntryFromModel(void *, u8 *);
