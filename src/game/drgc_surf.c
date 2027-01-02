@@ -1455,7 +1455,7 @@ extern s32 gxRenderStateFlags;
 
 extern void drConvertSurfData(s32, s32);
 extern void Abend_Panic(const char *, ...);
-extern const char lbl_8034C440[];
+extern const char sBadSurfTypeMsg[];
 #pragma scheduling invalid_target
 /* Byte-swap a surface's 4-byte type code in place; if the type is the known
    format convert the surface data, otherwise panic reporting the bad type
@@ -1464,11 +1464,11 @@ void drLoadSurface(u8 *surface, s32 modelBase, s32 name) {
     extern s32 drIsKnownSurfFormat(void *);
     extern void drConvertSurfData(s32, s32);
     extern void Abend_Panic(const char *, ...);
-    extern const char lbl_8034C440[];
+    extern const char sBadSurfTypeMsg[];
 #define IsKnownSurfFormat drIsKnownSurfFormat
 #define ConvertSurfData   drConvertSurfData
 #define Panic             Abend_Panic
-#define kBadSurfTypeMsg   lbl_8034C440 /* "gx: %s has bad surf type %s" */
+#define kBadSurfTypeMsg   sBadSurfTypeMsg /* "gx: %s has bad surf type %s" */
     /* typeCodeBuf holds the surface's 4-byte type code plus a NUL, ready to
        print as the %s in the panic message. */
     union TypeCodeBuf { u32 word; u8 bytes[5]; } typeCodeBuf;
