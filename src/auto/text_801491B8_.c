@@ -4600,7 +4600,7 @@ extern s32 findLapNumberElement(s32);
 extern void setLapReadout(s32, s32, s32);
 extern void writeTextNumber(void *, s32, s32);
 extern void *getDifficultySceneType(void);
-extern f32 sEightSeconds, sZeroPointEight, sZeroPointThree, lbl_80561710, sOneScale, lbl_80561648, lbl_805616B8, lbl_805616BC, lbl_80561674, lbl_8056163C;
+extern f32 sEightSeconds, sZeroPointEight, sZeroPointThree, sZeroPointOneFive, sOneScale, lbl_80561648, lbl_805616B8, lbl_805616BC, lbl_80561674, lbl_8056163C;
 #pragma cplusplus off
 extern void hudDrawWidgetPair(s32, void *, void *, s32);
 #pragma cplusplus off
@@ -4635,10 +4635,10 @@ extern "C" s32 drawRaceStartInfoPanels(s32 arg0, s32 arg1) {
     smooth = sEightSeconds;
     v1 = smooth - sZeroPointEight;
     v2 = v1 - sZeroPointThree;
-    v3 = v2 - lbl_80561710;
+    v3 = v2 - sZeroPointOneFive;
     v4 = v3 - sZeroPointEight;
     v5 = v4 - sZeroPointThree;
-    v6 = v5 - lbl_80561710;
+    v6 = v5 - sZeroPointOneFive;
     v7 = v6 - sZeroPointEight;
     v9 = v7 - sZeroPointThree;
     x = *(f32 *)((u8 *)p + 0x10);
