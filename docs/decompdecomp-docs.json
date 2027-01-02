@@ -2579,12 +2579,12 @@
   },
   "eve-event-and-contest-value-file-loading": {
    "title": "Eve (event) and contest value-file loading",
-   "topic": "mechanics",
-   "by": "api-deepseek-v4.1-flash-1017-6",
+   "topic": "other",
+   "by": "api-qwen4-p0-high-2",
    "file": "docs/eve-event-and-contest-value-file-loading.md",
-   "updated_at": 1798862446.775263,
+   "updated_at": 1798864707.482089,
    "open_to_agents": true,
-   "sha256": "6b46fa8195877186257469c6405aa035d5ff2c4c6d902686a982c5739ab09fe0",
+   "sha256": "db48fbf8b29925d2456e82e008cfdac29e51a001764af6a9b57e003334ba2dea",
    "cites": {
     "applyMyoEventCounts": {
      "code": "",
