@@ -336,7 +336,8 @@ int cameraMoveHasTimeLeft(void *camera) {
 }
 #pragma pop
 extern float sCameraSeedMinusOne;
-/* Mark the attached move running (flag at +0x2704 = 1) and seed the camera up/side vector at +0x11C with -1.0f. */ void setCameraMoveRunning(void *camera) {
+/* Mark the attached move running (flag at +0x2704 = 1) and seed the camera up/side vector at +0x11C with -1.0f. */
+void setCameraMoveRunning(void *camera) {
     float seed = sCameraSeedMinusOne;
     *(int *)((char *)camera + 0x2704) = 1;
     *(float *)((char *)camera + 0x11C) = seed;
