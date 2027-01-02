@@ -524,7 +524,7 @@ extern "C" void showUnlockMessagePopup(int arg0) {
      * title/message fields from the UI menu state, and runs the popup flow. */
     extern void boundedSprintf(char *, int, const char *, ...);
     extern int getLocalizedText(int);
-    extern char lbl_802FA8AC[];
+    extern char sUnlockPopupHeaderWords[];
     extern char gLocalizedTextBuffer[];
     extern int sTitleFieldName;
     extern int sMessageFieldName;
@@ -565,7 +565,7 @@ extern "C" void showUnlockMessagePopup(int arg0) {
     b2 = ((int *)&gUiMenuState)[2];
     b3 = ((int *)&gUiMenuState)[3];
     b4 = ((int *)&gUiMenuState)[4];
-    atable = (int *)lbl_802FA8AC;
+    atable = (int *)sUnlockPopupHeaderWords;
     a0 = *atable++;
     a2 = atable[1];
     a3 = atable[2];
