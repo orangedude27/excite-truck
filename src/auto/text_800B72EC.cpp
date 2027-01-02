@@ -9979,7 +9979,24 @@ extern "C" void HBMBase_setupSoundArchivePlayer(void *, void *, s32);
 #pragma readonly_strings off
 static char s_hbmbase_file[0x4C] = "HBMBase.cpp";
 static char s_hbmbase_assert_msg[0x34] = "NW4HBM:Failed assertion mpMemorySoundArchive";
-static char s_hbmbase_setup_msg[0xC60] = "Cannot setup MemorySoundArchive";
+static char s_hbmbase_setup_msg[0x90] = "Cannot setup MemorySoundArchive";
+static const char *s_hbmbase_cursorLyt[16] = { s_hbmbase_file };
+static const char *s_hbmbase_paneName[48] = { s_hbmbase_file };
+static const char *s_hbmbase_groupName[23] = { s_hbmbase_file };
+static const char *s_hbmbase_anmName[81] = { s_hbmbase_file };
+static const char *s_hbmbase_pairAnmName[68] = { s_hbmbase_file };
+static const char *s_hbmbase_pairGroupName[132] = { s_hbmbase_file };
+static const char *s_hbmbase_grpAnmName[110] = { s_hbmbase_file };
+static const char *s_hbmbase_grpGroupName[103] = { s_hbmbase_file };
+static const char *s_hbmbase_textPaneName[83] = { s_hbmbase_file };
+static char s_hbmbase_msgB70[0x28] = "a";
+static char s_hbmbase_msgB98[0x2C] = "a";
+static char s_hbmbase_msgBC4[0x2C] = "a";
+static char s_hbmbase_msgBF0[0x30] = "a";
+static char s_hbmbase_msgC20[0x30] = "a";
+static char s_hbmbase_msgC50[0x34] = "a";
+static char s_hbmbase_msgC84[0x34] = "a";
+static char s_hbmbase_msgCB8[0x28] = "a";
 static char s_hbmbase_layout_msg[0x28] = "NW4HBM:Failed assertion mpLayoutName";
 static char s_hbmbase_anime_msg[] = "NW4HBM:Failed assertion mpAnimeName";
 /* Home Button sound bring-up (HBMBase.cpp): create the HBM frame heap over heapBuffer
@@ -10271,6 +10288,30 @@ void fn_800C6CE8(void *arg0) {
         u32 pad;
         void *object;
     };
+    struct GroupObj {
+        u8 pad[0x10];
+        Node *head;
+    };
+    struct GroupAnmCtrl {
+        u8 pad[0x20];
+        GroupObj *mpGroup;
+        void *mpAnimRes;
+    };
+    struct LayoutData {
+        u8 pad[0x10];
+        PaneObj *mpRootPane;
+        void *mpGroupContainer;
+    };
+    struct HBInfo {
+        void *layoutBuf;
+        void *spkSeBuf;
+        u8 pad08[0x14];
+        s32 language;
+        s32 backFlag;
+        u8 pad24[4];
+        f32 frameDelta;
+        f32 adjustX;
+    };
     struct Vec2 {
         f32 x;
         f32 y;
@@ -10283,16 +10324,75 @@ void fn_800C6CE8(void *arg0) {
         u8 locationAdjust : 1;
         u8 pad2 : 5;
     };
+    struct HomeButtonObj {
+        u8 pad00[4];
+        HBInfo *mpHBInfo;
+        s32 mButtonNum;
+        s32 mAnmNum;
+        u8 pad10[0x77];
+        u8 mAdjustFlag;
+        u8 pad88[3];
+        u8 mFlag8B;
+        u8 mFlag8C;
+        u8 mFlag8D;
+        u8 pad8E[0x16];
+        const char *mpLayoutName;
+        const char *mpAnmName;
+        u8 padAC[4];
+        const u16 *mpText[10][6];
+        u8 pad1A0[0x40];
+        LayoutData *mpLayout;
+        LayoutData *mpCursorLayout[4];
+        ArcAccessor *mpResAccessor;
+        PaneManagerObj *mpPaneManager;
+        void *mpEventHandler;
+        u8 mDrawInfo[4];
+        Mtx34 mViewMtx;
+        u8 pad234[0x10];
+        Vec2 mLocationAdjustScale;
+        u8 pad24C[4];
+        DrawInfoFlags mDrawInfoFlags;
+        u8 pad251[3];
+        void *mpController[4];
+        void *mpRemoteSpk;
+        GroupAnmCtrl *mpAnmController[12];
+        GroupAnmCtrl *mpGroupAnmController[74];
+        GroupAnmCtrl *mpPairGroupAnmController[15];
+    };
+    struct AnmPair {
+        s32 group;
+        s32 anm;
+    };
+    struct HBMData {
+        char file[0x110];
+        const char *cursorLyt[16];
+        const char *paneName[48];
+        const char *groupName[23];
+        const char *anmName[81];
+        const char *pairAnmName[68];
+        const char *pairGroupName[132];
+        const char *grpAnmName[110];
+        const char *grpGroupName[103];
+        const char *textPaneName[83];
+        char msgB70[0x28];
+        char msgB98[0x2C];
+        char msgBC4[0x2C];
+        char msgBF0[0x30];
+        char msgC20[0x30];
+        char msgC50[0x34];
+        char msgC84[0x34];
+        char msgCB8[0x34];
+    };
 
-    u8 *p = (u8 *)arg0;
-    u8 *strings = lbl_8031D840;
+    HomeButtonObj *self = (HomeButtonObj *)arg0;
+    HBMData *data = (HBMData *)lbl_8031D840;
     char anmName[0x40];
 
-    p[0x8b] = 0;
-    p[0x8c] = 0;
-    p[0x8d] = 0;
-    parseHomeButtonConfig(p);
-    parseQuotedFieldTable(p);
+    self->mFlag8B = 0;
+    self->mFlag8C = 0;
+    self->mFlag8D = 0;
+    parseHomeButtonConfig((u8 *)self);
+    parseQuotedFieldTable(self);
 
     {
         void *acc = MEMAllocFromAllocator(gHomeButtonAllocatorPtr, 0xb0);
@@ -10300,28 +10400,30 @@ void fn_800C6CE8(void *arg0) {
             if (acc != NULL) {
                 acc = __ct__Q36nw4hbm3lyt19ArcResourceAccessorFv(acc);
             }
-            *(void **)(p + 0x1f4) = acc;
+            self->mpResAccessor = (ArcAccessor *)acc;
         }
     }
-    if (*(void **)(p + 0x1f4) == NULL) {
-        Panic__Q26nw4hbm2dbFPCciPCce((const char *)strings, 0x24c, (const char *)(strings + 0xb70));
+    if (*(void * volatile *)&self->mpResAccessor == NULL) {
+        Panic__Q26nw4hbm2dbFPCciPCce((const char *)lbl_8031D840, 0x24c, data->msgB70);
     }
-    arcResourceAccessorAttach(*(void **)(p + 0x1f4), **(void ***)(p + 4), lbl_805597B8);
+    arcResourceAccessorAttach(self->mpResAccessor, self->mpHBInfo->layoutBuf, lbl_805597B8);
 
-    if (*(s32 *)(*(u8 **)(p + 4) + 0x20) == 0) {
-        for (s32 i = 0; i < 4; i++) {
+    if (self->mpHBInfo->backFlag == 0) {
+        u8 *slot = (u8 *)self;
+        const char **lytName = data->cursorLyt;
+        for (s32 i = 0; i < 4; i++, lytName++, slot += 4) {
             void *lyt = MEMAllocFromAllocator(gHomeButtonAllocatorPtr, 0x24);
             if (lyt != NULL) {
                 if (lyt != NULL) {
                     lyt = fn_800D6EEC(lyt);
                 }
-                ((void **)(p + 0x1e4))[i] = lyt;
+                *(LayoutData **)(slot + 0x1e4) = (LayoutData *)lyt;
             }
-            if (((void **)(p + 0x1e4))[i] == NULL) {
-                Panic__Q26nw4hbm2dbFPCciPCce((const char *)strings, 0x258, (const char *)(strings + 0xb98));
+            if (*(LayoutData * volatile *)(slot + 0x1e4) == NULL) {
+                Panic__Q26nw4hbm2dbFPCciPCce(data->file, 0x258, data->msgB98);
             }
-            void *res = ((ArcAccessor *)(*(void **)(p + 0x1f4)))->getResource(0, ((const char **)(strings + 0x110))[i], NULL);
-            ((LayoutObj *)(((void **)(p + 0x1e4))[i]))->build(res, *(void **)(p + 0x1f4));
+            void *res = self->mpResAccessor->getResource(0, *lytName, NULL);
+            ((LayoutObj *)(*(LayoutData **)(slot + 0x1e4)))->build(res, self->mpResAccessor);
         }
     }
 
@@ -10331,147 +10433,164 @@ void fn_800C6CE8(void *arg0) {
             if (mainLyt != NULL) {
                 mainLyt = fn_800D6EEC(mainLyt);
             }
-            *(void **)(p + 0x1e0) = mainLyt;
+            self->mpLayout = (LayoutData *)mainLyt;
         }
     }
     {
-        void *res = ((ArcAccessor *)(*(void **)(p + 0x1f4)))->getResource(0, *(const char **)(p + 0xa4), NULL);
-        ((LayoutObj *)(*(void **)(p + 0x1e0)))->build(res, *(void **)(p + 0x1f4));
+        void *res = self->mpResAccessor->getResource(0, self->mpLayoutName, NULL);
+        ((LayoutObj *)self->mpLayout)->build(res, self->mpResAccessor);
     }
 
-    for (s32 i = 0; i < *(s32 *)(p + 0xc); i++) {
-        strcpy(anmName, *(const char **)(p + 0xa8));
-        gameStrcat(anmName, ((const char **)(strings + 0x26c))[lbl_802F4528[i * 2 + 1]]);
-        void *anmRes = ((ArcAccessor *)(*(void **)(p + 0x1f4)))->getResource(0, anmName, NULL);
-        if (anmRes == NULL) {
-            Panic__Q26nw4hbm2dbFPCciPCce((const char *)strings, 0x276, (const char *)(strings + 0xbc4));
-        }
-        {
-            void *ctrl = MEMAllocFromAllocator(gHomeButtonAllocatorPtr, 0x28);
-            if (ctrl != NULL) {
+    {
+        AnmPair *tbl = (AnmPair *)lbl_802F4528;
+        u8 *slot = (u8 *)self;
+        const char **anmTbl = data->anmName;
+        const char **grpTbl = data->groupName;
+        for (s32 i = 0; i < self->mAnmNum; tbl++, slot += 4, i++) {
+            strcpy(anmName, self->mpAnmName);
+            gameStrcat(anmName, anmTbl[tbl->anm]);
+            void *anmRes = self->mpResAccessor->getResource(0, anmName, NULL);
+            if (anmRes == NULL) {
+                Panic__Q26nw4hbm2dbFPCciPCce(data->file, 0x276, data->msgBC4);
+            }
+            {
+                void *ctrl = MEMAllocFromAllocator(gHomeButtonAllocatorPtr, 0x28);
                 if (ctrl != NULL) {
-                    ctrl = initHomeButtonFrameController(ctrl);
+                    if (ctrl != NULL) {
+                        ctrl = initHomeButtonFrameController(ctrl);
+                    }
+                    *(GroupAnmCtrl **)(slot + 0x268) = (GroupAnmCtrl *)ctrl;
                 }
-                ((void **)(p + 0x268))[i] = ctrl;
             }
-        }
-        if (((void **)(p + 0x268))[i] == NULL) {
-            Panic__Q26nw4hbm2dbFPCciPCce((const char *)strings, 0x27c, (const char *)(strings + 0xbf0));
-        }
-        *(void **)((u8 *)(((void **)(p + 0x268))[i]) + 0x24) =
-            ((LayoutObj *)(*(void **)(p + 0x1e0)))->createAnimTransform(anmRes, *(void **)(p + 0x1f4));
-        *(void **)((u8 *)(((void **)(p + 0x268))[i]) + 0x20) =
-            FindGroupByName__Q36nw4hbm3lyt14GroupContainerFPCc(
-                *(void **)(*(u8 **)(p + 0x1e0) + 0x14),
-                ((const char **)(strings + 0x210))[lbl_802F4528[i * 2]]);
-        {
-            u8 *group = (u8 *)(*(void **)((u8 *)(((void **)(p + 0x268))[i]) + 0x20));
-            Node *node = *(Node **)(group + 0x10);
-            Node *end = (Node *)(group + 0x10);
-            while (node != end) {
-                if (node == NULL) {
-                    Panic__Q26nw4hbm2dbFPCciPCce(lbl_8031E764, 0x23D, lbl_8031E740);
+            if (*(GroupAnmCtrl * volatile *)(slot + 0x268) == NULL) {
+                Panic__Q26nw4hbm2dbFPCciPCce(data->file, 0x27c, data->msgBF0);
+            }
+            (*(GroupAnmCtrl **)(slot + 0x268))->mpAnimRes =
+                ((LayoutObj *)self->mpLayout)->createAnimTransform(anmRes, self->mpResAccessor);
+            (*(GroupAnmCtrl **)(slot + 0x268))->mpGroup =
+                (GroupObj *)FindGroupByName__Q36nw4hbm3lyt14GroupContainerFPCc(
+                    self->mpLayout->mpGroupContainer,
+                    grpTbl[tbl->group]);
+            {
+                GroupObj *group = (*(GroupAnmCtrl **)(slot + 0x268))->mpGroup;
+                Node *node = group->head;
+                Node *end = (Node *)&group->head;
+                while (node != end) {
+                    if (node == NULL) {
+                        Panic__Q26nw4hbm2dbFPCciPCce(lbl_8031E764, 0x23D, lbl_8031E740);
+                    }
+                    ((PaneObj *)node->object)->bindAnimation((*(GroupAnmCtrl **)(slot + 0x268))->mpAnimRes, 0);
+                    node = node->next;
                 }
-                ((PaneObj *)node->object)->bindAnimation(*(void **)((u8 *)(((void **)(p + 0x268))[i]) + 0x24), 0);
-                node = node->next;
             }
+            initValueSpec(
+                *(GroupAnmCtrl **)(slot + 0x268),
+                0,
+                (f32)animTransformGetFrameSize((*(GroupAnmCtrl **)(slot + 0x268))->mpAnimRes),
+                0.0f,
+                self->mpHBInfo->frameDelta);
         }
-        initValueSpec(
-            ((void **)(p + 0x268))[i],
-            0,
-            (f32)animTransformGetFrameSize(*(void **)((u8 *)(((void **)(p + 0x268))[i]) + 0x24)),
-            0.0f,
-            *(f32 *)(*(u8 **)(p + 4) + 0x28));
     }
 
-    for (s32 i = 0; i < 0x4a; i++) {
-        strcpy(anmName, *(const char **)(p + 0xa8));
-        gameStrcat(anmName, ((const char **)(strings + 0x6d0))[lbl_802F4588[i * 2 + 1]]);
-        void *anmRes = ((ArcAccessor *)(*(void **)(p + 0x1f4)))->getResource(0, anmName, NULL);
-        if (anmRes == NULL) {
-            Panic__Q26nw4hbm2dbFPCciPCce((const char *)strings, 0x296, (const char *)(strings + 0xbc4));
-        }
-        {
-            void *ctrl = MEMAllocFromAllocator(gHomeButtonAllocatorPtr, 0x28);
-            if (ctrl != NULL) {
+    {
+        AnmPair *tbl = (AnmPair *)lbl_802F4588;
+        u8 *slot = (u8 *)self;
+        const char **anmTbl = data->grpAnmName;
+        const char **grpTbl = data->grpGroupName;
+        for (s32 i = 0; i < 0x4a; i++, slot += 4, tbl++) {
+            strcpy(anmName, self->mpAnmName);
+            gameStrcat(anmName, anmTbl[tbl->anm]);
+            void *anmRes = self->mpResAccessor->getResource(0, anmName, NULL);
+            if (anmRes == NULL) {
+                Panic__Q26nw4hbm2dbFPCciPCce(data->file, 0x296, data->msgBC4);
+            }
+            {
+                void *ctrl = MEMAllocFromAllocator(gHomeButtonAllocatorPtr, 0x28);
                 if (ctrl != NULL) {
-                    ctrl = initHomeButtonFrameController(ctrl);
+                    if (ctrl != NULL) {
+                        ctrl = initHomeButtonFrameController(ctrl);
+                    }
+                    *(GroupAnmCtrl **)(slot + 0x298) = (GroupAnmCtrl *)ctrl;
                 }
-                ((void **)(p + 0x298))[i] = ctrl;
             }
-        }
-        if (((void **)(p + 0x298))[i] == NULL) {
-            Panic__Q26nw4hbm2dbFPCciPCce((const char *)strings, 0x29c, (const char *)(strings + 0xc20));
-        }
-        *(void **)((u8 *)(((void **)(p + 0x298))[i]) + 0x24) =
-            ((LayoutObj *)(*(void **)(p + 0x1e0)))->createAnimTransform(anmRes, *(void **)(p + 0x1f4));
-        *(void **)((u8 *)(((void **)(p + 0x298))[i]) + 0x20) =
-            FindGroupByName__Q36nw4hbm3lyt14GroupContainerFPCc(
-                *(void **)(*(u8 **)(p + 0x1e0) + 0x14),
-                ((const char **)(strings + 0x888))[lbl_802F4588[i * 2]]);
-        {
-            u8 *group = (u8 *)(*(void **)((u8 *)(((void **)(p + 0x298))[i]) + 0x20));
-            Node *node = *(Node **)(group + 0x10);
-            Node *end = (Node *)(group + 0x10);
-            while (node != end) {
-                if (node == NULL) {
-                    Panic__Q26nw4hbm2dbFPCciPCce(lbl_8031E764, 0x23D, lbl_8031E740);
+            if (*(GroupAnmCtrl * volatile *)(slot + 0x298) == NULL) {
+                Panic__Q26nw4hbm2dbFPCciPCce(data->file, 0x29c, data->msgC20);
+            }
+            (*(GroupAnmCtrl **)(slot + 0x298))->mpAnimRes =
+                ((LayoutObj *)self->mpLayout)->createAnimTransform(anmRes, self->mpResAccessor);
+            (*(GroupAnmCtrl **)(slot + 0x298))->mpGroup =
+                (GroupObj *)FindGroupByName__Q36nw4hbm3lyt14GroupContainerFPCc(
+                    self->mpLayout->mpGroupContainer,
+                    grpTbl[tbl->group]);
+            {
+                GroupObj *group = (*(GroupAnmCtrl **)(slot + 0x298))->mpGroup;
+                Node *node = group->head;
+                Node *end = (Node *)&group->head;
+                while (node != end) {
+                    if (node == NULL) {
+                        Panic__Q26nw4hbm2dbFPCciPCce(lbl_8031E764, 0x23D, lbl_8031E740);
+                    }
+                    ((PaneObj *)node->object)->bindAnimation((*(GroupAnmCtrl **)(slot + 0x298))->mpAnimRes, 0);
+                    node = node->next;
                 }
-                ((PaneObj *)node->object)->bindAnimation(*(void **)((u8 *)(((void **)(p + 0x298))[i]) + 0x24), 0);
-                node = node->next;
             }
+            initValueSpec(
+                *(GroupAnmCtrl **)(slot + 0x298),
+                0,
+                (f32)animTransformGetFrameSize((*(GroupAnmCtrl **)(slot + 0x298))->mpAnimRes),
+                0.0f,
+                self->mpHBInfo->frameDelta);
         }
-        initValueSpec(
-            ((void **)(p + 0x298))[i],
-            0,
-            (f32)animTransformGetFrameSize(*(void **)((u8 *)(((void **)(p + 0x298))[i]) + 0x24)),
-            0.0f,
-            *(f32 *)(*(u8 **)(p + 4) + 0x28));
     }
 
-    for (s32 i = 0; i < 0xf; i++) {
-        strcpy(anmName, *(const char **)(p + 0xa8));
-        gameStrcat(anmName, ((const char **)(strings + 0x3b0))[i]);
-        void *anmRes = ((ArcAccessor *)(*(void **)(p + 0x1f4)))->getResource(0, anmName, NULL);
-        if (anmRes == NULL) {
-            Panic__Q26nw4hbm2dbFPCciPCce((const char *)strings, 0x2b6, (const char *)(strings + 0xbc4));
-        }
-        {
-            void *ctrl = MEMAllocFromAllocator(gHomeButtonAllocatorPtr, 0x28);
-            if (ctrl != NULL) {
+    {
+        u8 *slot = (u8 *)self;
+        const char **anmTbl = data->pairAnmName;
+        const char **grpTbl = data->pairGroupName;
+        for (s32 i = 0; i < 0xf; i++, slot += 4, grpTbl++, anmTbl++) {
+            strcpy(anmName, self->mpAnmName);
+            gameStrcat(anmName, *anmTbl);
+            void *anmRes = self->mpResAccessor->getResource(0, anmName, NULL);
+            if (anmRes == NULL) {
+                Panic__Q26nw4hbm2dbFPCciPCce(data->file, 0x2b6, data->msgBC4);
+            }
+            {
+                void *ctrl = MEMAllocFromAllocator(gHomeButtonAllocatorPtr, 0x28);
                 if (ctrl != NULL) {
-                    ctrl = initHomeButtonFrameController(ctrl);
+                    if (ctrl != NULL) {
+                        ctrl = initHomeButtonFrameController(ctrl);
+                    }
+                    *(GroupAnmCtrl **)(slot + 0x3c0) = (GroupAnmCtrl *)ctrl;
                 }
-                ((void **)(p + 0x3c0))[i] = ctrl;
             }
-        }
-        if (((void **)(p + 0x3c0))[i] == NULL) {
-            Panic__Q26nw4hbm2dbFPCciPCce((const char *)strings, 0x2bc, (const char *)(strings + 0xc50));
-        }
-        *(void **)((u8 *)(((void **)(p + 0x3c0))[i]) + 0x24) =
-            ((LayoutObj *)(*(void **)(p + 0x1e0)))->createAnimTransform(anmRes, *(void **)(p + 0x1f4));
-        *(void **)((u8 *)(((void **)(p + 0x3c0))[i]) + 0x20) =
-            FindGroupByName__Q36nw4hbm3lyt14GroupContainerFPCc(
-                *(void **)(*(u8 **)(p + 0x1e0) + 0x14),
-                ((const char **)(strings + 0x4c0))[i]);
-        {
-            u8 *group = (u8 *)(*(void **)((u8 *)(((void **)(p + 0x3c0))[i]) + 0x20));
-            Node *node = *(Node **)(group + 0x10);
-            Node *end = (Node *)(group + 0x10);
-            while (node != end) {
-                if (node == NULL) {
-                    Panic__Q26nw4hbm2dbFPCciPCce(lbl_8031E764, 0x23D, lbl_8031E740);
+            if (*(GroupAnmCtrl * volatile *)(slot + 0x3c0) == NULL) {
+                Panic__Q26nw4hbm2dbFPCciPCce(data->file, 0x2bc, data->msgC50);
+            }
+            (*(GroupAnmCtrl **)(slot + 0x3c0))->mpAnimRes =
+                ((LayoutObj *)self->mpLayout)->createAnimTransform(anmRes, self->mpResAccessor);
+            (*(GroupAnmCtrl **)(slot + 0x3c0))->mpGroup =
+                (GroupObj *)FindGroupByName__Q36nw4hbm3lyt14GroupContainerFPCc(
+                    self->mpLayout->mpGroupContainer,
+                    *grpTbl);
+            {
+                GroupObj *group = (*(GroupAnmCtrl **)(slot + 0x3c0))->mpGroup;
+                Node *node = group->head;
+                Node *end = (Node *)&group->head;
+                while (node != end) {
+                    if (node == NULL) {
+                        Panic__Q26nw4hbm2dbFPCciPCce(lbl_8031E764, 0x23D, lbl_8031E740);
+                    }
+                    ((PaneObj *)node->object)->bindAnimation((*(GroupAnmCtrl **)(slot + 0x3c0))->mpAnimRes, 0);
+                    node = node->next;
                 }
-                ((PaneObj *)node->object)->bindAnimation(*(void **)((u8 *)(((void **)(p + 0x3c0))[i]) + 0x24), 0);
-                node = node->next;
             }
+            initValueSpec(
+                *(GroupAnmCtrl **)(slot + 0x3c0),
+                0,
+                (f32)animTransformGetFrameSize((*(GroupAnmCtrl **)(slot + 0x3c0))->mpAnimRes),
+                0.0f,
+                self->mpHBInfo->frameDelta);
         }
-        initValueSpec(
-            ((void **)(p + 0x3c0))[i],
-            0,
-            (f32)animTransformGetFrameSize(*(void **)((u8 *)(((void **)(p + 0x3c0))[i]) + 0x24)),
-            0.0f,
-            *(f32 *)(*(u8 **)(p + 4) + 0x28));
     }
 
     {
@@ -10479,23 +10598,24 @@ void fn_800C6CE8(void *arg0) {
         if (eh != NULL) {
             if (eh != NULL) {
                 *(void **)eh = lbl_8031E700;
-                *(void **)((u8 *)eh + 8) = p;
+                *(void **)((u8 *)eh + 8) = self;
             }
-            *(void **)(p + 0x1fc) = eh;
+            self->mpEventHandler = eh;
         }
     }
-    if (*(void **)(p + 0x1fc) == NULL) {
-        Panic__Q26nw4hbm2dbFPCciPCce((const char *)strings, 0x2d3, (const char *)(strings + 0xc84));
+    if (*(void * volatile *)&self->mpEventHandler == NULL) {
+        Panic__Q26nw4hbm2dbFPCciPCce(data->file, 0x2d3, data->msgC84);
     }
 
     {
         void *pm = MEMAllocFromAllocator(gHomeButtonAllocatorPtr, 0x2c);
         if (pm != NULL) {
             if (pm != NULL) {
-                void *ev = *(void **)(p + 0x1fc);
+                void *ev = self->mpEventHandler;
+                void *alloc = gHomeButtonAllocatorPtr;
                 *(const void **)pm = lbl_8031E83C;
                 *(void **)((u8 *)pm + 4) = ev;
-                *(void **)((u8 *)pm + 0x14) = gHomeButtonAllocatorPtr;
+                *(void **)((u8 *)pm + 0x14) = alloc;
                 if (ev != NULL) {
                     ((EventHandlerObj *)ev)->setManager(pm);
                 }
@@ -10504,67 +10624,77 @@ void fn_800C6CE8(void *arg0) {
                 *(s32 *)((u8 *)pm + 0x24) = 0;
                 List_Init__Q26nw4hbm2utFPQ36nw4hbm2ut4ListUs((u8 *)pm + 0x18, 8);
             }
-            *(void **)(p + 0x1f8) = pm;
+            self->mpPaneManager = (PaneManagerObj *)pm;
         }
     }
-    if (*(void **)(p + 0x1f8) == NULL) {
-        Panic__Q26nw4hbm2dbFPCciPCce((const char *)strings, 0x2da, (const char *)(strings + 0xcb8));
+    if (*(void * volatile *)&self->mpPaneManager == NULL) {
+        Panic__Q26nw4hbm2dbFPCciPCce(data->file, 0x2da, data->msgCB8);
     }
 
-    ((PaneManagerObj *)(*(void **)(p + 0x1f8)))->createLayoutScene(*(void **)(p + 0x1e0));
-    ((PaneManagerObj *)(*(void **)(p + 0x1f8)))->setAllTriggerTarget(0);
+    self->mpPaneManager->createLayoutScene(self->mpLayout);
+    self->mpPaneManager->setAllTriggerTarget(0);
 
-    for (s32 i = 0; i < *(s32 *)(p + 8); i++) {
-        void *pane = ((PaneObj *)(*(void **)(*(u8 **)(p + 0x1e0) + 0x10)))->findPaneByName(((const char **)(strings + 0x150))[i], 1);
-        void *comp = ((PaneManagerObj *)(*(void **)(p + 0x1f8)))->getPaneComponentByPane(pane);
-        ((PaneComponentObj *)comp)->setTriggerTarget(1);
+    {
+        const char **paneName = data->paneName;
+        for (s32 i = 0; i < self->mButtonNum; paneName++, i++) {
+            void *pane = self->mpLayout->mpRootPane->findPaneByName(*paneName, 1);
+            void *comp = self->mpPaneManager->getPaneComponentByPane(pane);
+            ((PaneComponentObj *)comp)->setTriggerTarget(1);
+        }
     }
 
     {
         void *spk = MEMAllocFromAllocator(gHomeButtonAllocatorPtr, 0x1f8);
         if (spk != NULL) {
             if (spk != NULL) {
-                spk = createRemoteSpk(spk, *(void **)(*(u8 **)(p + 4) + 4));
+                spk = createRemoteSpk(spk, self->mpHBInfo->spkSeBuf);
             }
-            *(void **)(p + 0x264) = spk;
+            self->mpRemoteSpk = spk;
         }
     }
 
-    for (s32 i = 0; i < 4; i++) {
-        void *ctrl = MEMAllocFromAllocator(gHomeButtonAllocatorPtr, 0x48);
-        if (ctrl != NULL) {
+    {
+        u8 *slot = (u8 *)self;
+        for (s32 i = 0; i < 4; i++, slot += 4) {
+            void *ctrl = MEMAllocFromAllocator(gHomeButtonAllocatorPtr, 0x48);
             if (ctrl != NULL) {
-                ctrl = homeButtonControllerConstructor(ctrl, i, *(void **)(p + 0x264));
+                if (ctrl != NULL) {
+                    ctrl = homeButtonControllerConstructor(ctrl, i, self->mpRemoteSpk);
+                }
+                *(void **)(slot + 0x254) = ctrl;
             }
-            ((void **)(p + 0x254))[i] = ctrl;
         }
     }
 
-    ((PaneManagerObj *)(*(void **)(p + 0x1f8)))->setDrawInfo(p + 0x200);
+    self->mpPaneManager->setDrawInfo(self->mDrawInfo);
     {
         Vec2 scale;
         Mtx34 mtx;
-        scale.x = 1.0f / *(f32 *)(*(u8 **)(p + 4) + 0x2c);
+        scale.x = 1.0f / self->mpHBInfo->adjustX;
         scale.y = 1.0f;
-        ((DrawInfoFlags *)(p + 0x250))->locationAdjust = p[0x87];
-        *(Vec2 *)(p + 0x244) = scale;
+        self->mLocationAdjustScale = scale;
+        self->mDrawInfoFlags.locationAdjust = self->mAdjustFlag;
         PSMTXIdentity(mtx.m);
-        *(Mtx34 *)(p + 0x204) = mtx;
+        {
+            struct U32x2 { u32 a, b; };
+            U32x2 *dst = (U32x2 *)&self->mViewMtx;
+            U32x2 *src = (U32x2 *)&mtx;
+            dst[0] = src[0];
+            dst[1] = src[1];
+            dst[2] = src[2];
+            dst[3] = src[3];
+            dst[4] = src[4];
+            dst[5] = src[5];
+        }
     }
 
-    for (s32 i = 0; i < 3; i++) {
-        void *pane = ((PaneObj *)(*(void **)(*(u8 **)(p + 0x1e0) + 0x10)))->findPaneByName(((const char **)(strings + 0xa24))[i], 1);
-        const void *const *typeInfo = ((PaneObj *)pane)->getRuntimeTypeInfo();
-        s32 isTextBox = 0;
-        while (typeInfo != NULL) {
-            if (typeInfo == (const void *const *)&gSentinelStateNode) {
-                isTextBox = 1;
-                break;
-            }
-            typeInfo = (const void *const *)(*typeInfo);
+    {
+        const char **textPane = data->textPaneName;
+        for (s32 i = 0; i < 3; i++, textPane++) {
+            PaneObj *pane = (PaneObj *)self->mpLayout->mpRootPane->findPaneByName(*textPane, 1);
+            void *textBox = isDerivedFrom_800C6CE8(pane->getRuntimeTypeInfo(), &gSentinelStateNode) ? pane : NULL;
+            ((TextBoxObj *)textBox)->setString(self->mpText[self->mpHBInfo->language][i], 0);
         }
-        void *textBox = isTextBox ? pane : NULL;
-        ((TextBoxObj *)textBox)->setString(*(const u16 **)(p + *(s32 *)(*(u8 **)(p + 4) + 0x1c) * 0x18 + i * 4 + 0xb0), 0);
     }
 }
 #pragma pop
