@@ -150,7 +150,7 @@ static struct Fn80283E28Obj *fn_80283E28_get(struct Fn80283E28List *l, int i) {
     return 0;
 }
 extern char lbl_8034862C[];
-extern int lbl_8055C7E0;
+extern int gSelectedRecordId;
 extern int fn_80128668();
 extern void initCareerManager(void);
 extern char lbl_80348798[];
@@ -2778,16 +2778,16 @@ extern "C" int selectNextEbiRecord(void) {
                         if ((signed char)c == 0) break;
                     }
                 }
-                lbl_8055C7E0 = obj->sub->f8();
+                gSelectedRecordId = obj->sub->f8();
             } else {
                 *(volatile char *)(base + 0x120) = 0;
                 *(volatile char *)(base + 0x100) = 0;
-                lbl_8055C7E0 = -1;
+                gSelectedRecordId = -1;
             }
         } else {
             *(volatile char *)(base + 0x120) = 0;
             *(volatile char *)(base + 0x100) = 0;
-            lbl_8055C7E0 = -1;
+            gSelectedRecordId = -1;
         }
     } else {
         suppressUiKeySound();
@@ -2880,16 +2880,16 @@ extern "C" int selectPreviousEbiRecord(void) {
                         if ((signed char)c == 0) break;
                     }
                 }
-                lbl_8055C7E0 = obj->sub->f8();
+                gSelectedRecordId = obj->sub->f8();
             } else {
                 base[0x120] = 0;
                 base[0x100] = 0;
-                lbl_8055C7E0 = -1;
+                gSelectedRecordId = -1;
             }
         } else {
             base[0x120] = 0;
             base[0x100] = 0;
-            lbl_8055C7E0 = -1;
+            gSelectedRecordId = -1;
         }
     } else {
         suppressUiKeySound();
@@ -4298,12 +4298,12 @@ extern "C" void updateEbiEntryPanel(void *arg0) {
                                 d = base + 0x140;
                                 while ((*d++ = *s++) != 0) { if (--c <= 0) { d[-1] = 0; break; } }
                             }
-                            lbl_8055C7E0 = obj->sub->f8();
+                            gSelectedRecordId = obj->sub->f8();
                         } else {
-                            base[0x120] = 0; base[0x100] = 0; lbl_8055C7E0 = -1;
+                            base[0x120] = 0; base[0x100] = 0; gSelectedRecordId = -1;
                         }
                     } else {
-                        base[0x120] = 0; base[0x100] = 0; lbl_8055C7E0 = -1;
+                        base[0x120] = 0; base[0x100] = 0; gSelectedRecordId = -1;
                     }
                 } else {
                     int idx2 = *(int *)(self + 0x24);
@@ -4336,12 +4336,12 @@ extern "C" void updateEbiEntryPanel(void *arg0) {
                                 d = base + 0x140;
                                 while ((*d++ = *s++) != 0) { if (--c <= 0) { d[-1] = 0; break; } }
                             }
-                            lbl_8055C7E0 = obj->sub->f8();
+                            gSelectedRecordId = obj->sub->f8();
                         } else {
-                            base[0x120] = 0; base[0x100] = 0; lbl_8055C7E0 = -1;
+                            base[0x120] = 0; base[0x100] = 0; gSelectedRecordId = -1;
                         }
                     } else {
-                        base[0x120] = 0; base[0x100] = 0; lbl_8055C7E0 = -1;
+                        base[0x120] = 0; base[0x100] = 0; gSelectedRecordId = -1;
                     }
                 }
                 *(unsigned char *)(self + 0x2A) = 1;
@@ -4396,7 +4396,7 @@ extern char sRankCategoryNameUpper[];
 static inline void fn_80286A34_select(int idx) {
     /* Selects entry `idx` of the EBI list: sets selectedEbiEntry and fills the
      * detail fields (name at +0x100, value string at +0x120, stat time or the
-     * localized "none" text at +0x140, id into lbl_8055C7E0). */
+     * localized "none" text at +0x140, id into gSelectedRecordId). */
     char *base = (char *)&gUiMenuState;
     struct Fn80283E28Obj **items = *(struct Fn80283E28Obj ***)(base + 0xE0);
     struct Fn80283E28Obj *obj;
@@ -4425,12 +4425,12 @@ static inline void fn_80286A34_select(int idx) {
                 d = base + 0x140;
                 for (c = 0x14;;) { char ch = *s++; *d++ = ch; if (ch == 0) break; if (--c <= 0) { d[-1] = 0; break; } }
             }
-            lbl_8055C7E0 = obj->sub->vt->v8(obj->sub);
+            gSelectedRecordId = obj->sub->vt->v8(obj->sub);
         } else {
-            base[0x120] = 0; base[0x100] = 0; lbl_8055C7E0 = -1;
+            base[0x120] = 0; base[0x100] = 0; gSelectedRecordId = -1;
         }
     } else {
-        base[0x120] = 0; base[0x100] = 0; lbl_8055C7E0 = -1;
+        base[0x120] = 0; base[0x100] = 0; gSelectedRecordId = -1;
     }
 }
 
