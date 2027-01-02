@@ -716,6 +716,53 @@
     }
    }
   },
+  "bink-movie-playback": {
+   "title": "Bink movie playback",
+   "topic": "mechanics",
+   "by": "api-qwen4-p3-high-1",
+   "file": "docs/bink-movie-playback.md",
+   "updated_at": 1798874082.5419312,
+   "open_to_agents": true,
+   "sha256": "0609b22d54f75e9c3b5f052d4e9da5f09d900c57e844ae56b4880380c07dd4c8",
+   "cites": {
+    "BinkMgr_RefillStreams": {
+     "code": "",
+     "matched": true
+    },
+    "VideoObject_FreeBink": {
+     "code": "",
+     "matched": true
+    },
+    "VideoObject_OpenMovie": {
+     "code": "",
+     "matched": true
+    },
+    "binkChangePause": {
+     "code": "",
+     "matched": true
+    },
+    "binkClose": {
+     "code": "",
+     "matched": true
+    },
+    "binkGetTimeMs": {
+     "code": "",
+     "matched": false
+    },
+    "binkUnregisterTickListeners": {
+     "code": "",
+     "matched": true
+    },
+    "convertPcm16To8": {
+     "code": "",
+     "matched": true
+    },
+    "initSimpleHeap": {
+     "code": "",
+     "matched": true
+    }
+   }
+  },
   "bink-movie-playback-the-binkmovieinfo-object-its-frame-ring": {
    "title": "Bink movie playback: the BinkMovieInfo object, its frame ring, and the movie quad draw",
    "topic": "mechanics",
