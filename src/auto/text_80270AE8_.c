@@ -2007,6 +2007,9 @@ done:
     }
 }
 
+/* Camera modes 12-15: looks the region-group entry up from the group table (arg1 = 1..4) and places the
+ * camera from it, switching on the region kind (0x22 builds a frame from the entry's point and direction
+ * above the ground; other kinds fall back to the identity/copy paths). */
 void placeCameraFromRegionGroup(void *arg0, s32 arg1)
 {
   extern float PSVECMag(float *);
