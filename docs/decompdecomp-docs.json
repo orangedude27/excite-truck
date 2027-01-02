@@ -2579,20 +2579,56 @@
   },
   "eve-event-and-contest-value-file-loading": {
    "title": "Eve (event) and contest value-file loading",
-   "topic": "formats",
-   "by": "api-qwen4-p3-high-1",
+   "topic": "mechanics",
+   "by": "api-deepseek-v4.1-flash-1017-6",
    "file": "docs/eve-event-and-contest-value-file-loading.md",
-   "updated_at": 1798580439.4680047,
+   "updated_at": 1798862427.725239,
    "open_to_agents": true,
-   "sha256": "285cb55bf15d4f28fb2905328fa58a1a85987f2a63748fb87b4d7696cd93d00e",
+   "sha256": "05a7e4aadac8c303a2488b5e962ac6d741afdc0aa1ed713d1e7351b5c634505a",
    "cites": {
+    "applyMyoEventCounts": {
+     "code": "",
+     "matched": true
+    },
+    "assertEveFieldAbsent": {
+     "code": "",
+     "matched": true
+    },
+    "classifyAboveThreshold": {
+     "code": "",
+     "matched": true
+    },
+    "classifyCurrentEventValue": {
+     "code": "",
+     "matched": true
+    },
+    "compareEveRecords": {
+     "code": "",
+     "matched": true
+    },
     "fieldMatchesCurrentMode": {
      "code": "",
      "matched": true
     },
     "fillEveRecord": {
      "code": "",
-     "matched": false
+     "matched": true
+    },
+    "findRaceEventIndex": {
+     "code": "",
+     "matched": true
+    },
+    "getCarClassTypeByName": {
+     "code": "",
+     "matched": true
+    },
+    "getLeagueData": {
+     "code": "",
+     "matched": true
+    },
+    "getRaceEventDisplayName": {
+     "code": "",
+     "matched": true
     },
     "initEveValueFields": {
      "code": "",

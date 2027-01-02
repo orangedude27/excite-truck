@@ -37,3 +37,46 @@ Per-contest-entry display strings are formatted afterwards with `"%s: %s"`
 
 The struct layouts (`EventRecord`, `ContestEntry`) are documented in the source of the
 unit that reads them (text_8023B764_).
+
+## The eve record, field by field (0x84 bytes)
+
+[fillEveRecord](../src/auto/text_800126CC_.c "[[fillEveRecord]]") writes the record in this order; the offsets are the ones its code
+uses, so a port can read a table slot directly:
+
+| offset | contents |
+| --- | --- |
+| +0x00 | event id — its own index in `eveRecordTable`, or `-1-index` in `myoEveRecordTable` |
+| +0x04 | league enum, resolved from the `league` element against the four league names ([getLeagueData](../src/auto/text_80137950_.c "[[getLeagueData]]")); 0 when the element is absent |
+| +0x08 | track name, 0x20 bytes; panics when [findRaceEventIndex](../src/auto/text_80007D94_.c "[[findRaceEventIndex]]") does not know it |
+| +0x28 | display name, 0x40 bytes — the `name2` element when present, else `name` |
+| +0x68, +0x6C | the two sort keys [compareEveRecords](../src/auto/text_800126CC_.c "[[compareEveRecords]]") orders by (both set to 1 here) |
+| +0x70 | number of contest entries this event appended (max 0x40, and at least 1) |
+| +0x74 | car class from the `car class` element ([getCarClassTypeByName](../src/auto/text_8013C748_.c "[[getCarClassTypeByName]]")); 6 means "no chassis" and panics, absent means 1 |
+| +0x78 | the event value: `kDefaultEveEventValue` (12.0f) |
+| +0x7C | the prize-list node; each prize's chassis class is validated and at most 8 are allowed |
+| +0x80 | the parsed source node (the value-file object) |
+
+The value at +0x78 is the field [classifyCurrentEventValue](../src/auto/text_800126CC_.c "[[classifyCurrentEventValue]]") buckets: it passes it to
+[classifyAboveThreshold](../src/auto/text_800126CC_.c "[[classifyAboveThreshold]]"), which returns 2 when it is above
+`kEventValueClassifyThreshold` (16.0) and 1 otherwise.
+
+## A contest entry (0x28 bytes of `contestEntryTable`)
+
+One entry per `contest` child of an event, appended in child order:
+
+| offset | contents |
+| --- | --- |
+| +0x00 | its index in the table |
+| +0x04 | the owning event's id |
+| +0x08 | the course's own event id (`findEventIdByName` of its `eve` element), which [getRaceEventDisplayName](../src/auto/text_80007D94_.c "[[getRaceEventDisplayName]]") turns into the display name |
+| +0x0C | laps (`laps`, default 0) |
+| +0x10 | the course length/round count read from the `evesValStrings+0x25C` element (default 8, panic above 8) |
+| +0x14 | driver mask: the raw element value, or `1 << (n-1)` when the `evesValStrings+0x250` element gives a driver count, then OR-ed with the event's own mask and cleared by the `evesValStrings+0x3D0` element |
+| +0x18 | rounds (default 1) |
+| +0x1C | purse (default 1000) |
+| +0x20 | the contest's value-file object |
+| +0x24 | in-use flag: 1 while the entry holds a contest, cleared by [applyMyoEventCounts](../src/auto/text_800126CC_.c "[[applyMyoEventCounts]]") |
+
+Both levels assert field absence with [assertEveFieldAbsent](../src/auto/text_800126CC_.c "[[assertEveFieldAbsent]]"), which panics with
+`sEveFieldAbsentPanicMsg` when an element that must not appear (laps, drivers, purse,
+league, date, time at event level; league, date, time at contest level) is present.
