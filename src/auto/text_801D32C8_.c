@@ -79,7 +79,7 @@ extern "C" void Abend_Panic(const char *, ...);
 #pragma cplusplus reset
 
 extern int fn_80128668(void *);
-extern int fn_80179EE8(int);
+extern int destroyStreamObject(int);
 extern char mutablePhobVtable[16];
 extern float lbl_80562AAC;
 extern float lbl_80562AB8;
@@ -309,7 +309,7 @@ int phobTypeFromName(const char *typeName) {
 #pragma scheduling invalid_target
 /* Destructor for a mut_phob physics object (vtable mutablePhobVtable): resets its
    child count (+0x28) and fields at +0x24/+0x2C, invokes the base destructor
-   fn_80179EE8, and optionally frees the object. */
+   destroyStreamObject, and optionally frees the object. */
 /* Destroy a mut_phob physics object: reset its child count and fields, run the base (stream-object) destructor, and free it via the ring heap when shouldFree > 0. */ void *destroyPhobObject(void *thisPtr, int shouldFree) {
     if (thisPtr != 0) {
         float zero = lbl_80562AB8;
@@ -318,7 +318,7 @@ int phobTypeFromName(const char *typeName) {
         *(int *)((char *)thisPtr + 0x24) = 0;
         *(float *)((char *)thisPtr + 0x2C) = zero;
         if (thisPtr != 0)
-            ((void (*)(void *, int))fn_80179EE8)(thisPtr, 0);
+            ((void (*)(void *, int))destroyStreamObject)(thisPtr, 0);
         if (shouldFree > 0)
             fn_80128668(thisPtr);
     }
@@ -603,8 +603,10 @@ void fn_801D3E8C(void *arg0, void *arg1, void *arg2, void *arg3, void *arg4) {
         float z_val;
         float y_val;
         float x_val;
+        float temp;
 
-        x_val = *(float *)arg2;
+        temp = *(float *)arg2;
+        x_val = temp;
         y_val = *(float *)((char *)arg2 + 4);
         z_val = *(float *)((char *)arg2 + 8);
         tmp[0] = x_val;
@@ -630,107 +632,25 @@ void fn_801D3E8C(void *arg0, void *arg1, void *arg2, void *arg3, void *arg4) {
         }
     }
 }
-void fn_801D3FA4(void *arg0, int arg1, int arg2, void *arg3, void *arg4, void *arg5, int arg6)
-{
-  float fa;
-  float fb;
-  float fc;
-  float fd;
-  float fe;
-  int temp_r21;
-  int temp_r22;
-  int temp_r23;
-  int temp_r24;
-  int temp_r25;
-  int temp_r26;
-  int temp_r27;
-  int temp_r12;
-  int temp_r11;
-  int temp_r7;
-  volatile unsigned short temp_r6;
-  int temp_r4;
-  int temp_r4_2;
-  int temp_r5;
-  int temp_r6_2;
-  int r0;
-  int zero;
-  int t0;
-  int t1;
-  int t2;
-  int t3;
-  temp_r27 = ((int *) arg3)[1];
-  temp_r7 = 0;
-  temp_r26 = ((int *) arg3)[2];
-  temp_r25 = ((int *) arg3)[3];
-  temp_r24 = ((int *) arg3)[4];
-  temp_r11 = ((int *) arg3)[0];
-  temp_r22 = ((int *) arg3)[6];
-  temp_r21 = ((int *) arg3)[7];
-  zero = ((int *) arg3)[8];
-  r0 = ((int *) arg3)[9];
-  temp_r23 = ((int *) arg3)[5];
-  temp_r12 = ((int *) arg3)[10];
-  temp_r6 = ((int *) arg3)[11];
-  *((int *) (((char *) arg0) + 0x1EC)) = arg1;
-  temp_r4 = *((int *) (((char *) arg5) + 0x28));
-  *((int *) (((char *) arg0) + 0x1F4)) = temp_r11;
-  fc = *((float *) (((char *) arg5) + 0));
-  *((int *) (((char *) arg0) + 0x1F0)) = arg2;
-  t0 = *((int *) (((char *) arg5) + 0x24));
-  *((int *) (((char *) arg0) + 0x1F8)) = temp_r27;
-  fb = *((float *) (((char *) arg5) + 4));
-  *((int *) (((char *) arg0) + 0x1FC)) = temp_r26;
-  fa = *((float *) (((char *) arg5) + 8));
-  *((int *) (((char *) arg0) + 0x200)) = temp_r25;
-  fd = *((float *) (((char *) arg5) + 0xC));
-  *((int *) (((char *) arg0) + 0x204)) = temp_r24;
-  fe = *((float *) (((char *) arg5) + 0x10));
-  *((int *) (((char *) arg0) + 0x208)) = temp_r23;
-  *((int *) (((char *) arg0) + 0x20C)) = temp_r22;
-  *((int *) (((char *) arg0) + 0x210)) = temp_r21;
-  *((int *) (((char *) arg0) + 0x214)) = zero;
-  *((int *) (((char *) arg0) + 0x218)) = r0;
-  *((int *) (((char *) arg0) + 0x220)) = temp_r6;
-  *((int *) (((char *) arg0) + 0x21C)) = temp_r12;
-  *((float *) (((char *) arg0) + 0x224)) = sCurrentGameTime;
-  *((int *) (((char *) arg0) + 0x228)) = arg6;
-  *((int *) (((char *) arg0) + 0x230)) = temp_r4;
-  *((int *) (((char *) arg0) + 0x22C)) = temp_r7;
-  *((float *) (((char *) arg0) + 0x234)) = fc;
-  *((int *) (((char *) arg0) + 0x238)) = t0;
-  fn_8017B2D0(arg0, fb, fa, fd, fe);
-  fn_801D4294(arg0, arg5);
-  fa = *((float *) (((char *) arg4) + 0));
-  fb = *((float *) (((char *) arg4) + 4));
-  fc = *((float *) (((char *) arg4) + 8));
-  *((float *) (((char *) arg0) + 0x30)) = fa;
-  *((float *) (((char *) arg0) + 0x34)) = fb;
-  *((float *) (((char *) arg0) + 0x38)) = fc;
-  noopStub(arg0);
-  t0 = ((int *) arg3)[0];
-  t1 = temp_r27;
-  temp_r4_2 = ((int *) arg3)[10];
-  temp_r6_2 = ((int *) arg3)[8];
-  temp_r5 = ((int *) arg3)[9];
-  t2 = temp_r26;
-  t3 = temp_r25;
-  zero = ((int *) arg3)[11];
-  temp_r24 = temp_r24;
-  t1 = t1;
-  temp_r4 = temp_r4;
-  *((int *) (((char *) arg0) + 0x40)) = t1;
-  *((int *) (((char *) arg0) + 0x3C)) = t0;
-  *((int *) (((char *) arg0) + 0x44)) = t2;
-  *((int *) (((char *) arg0) + 0x48)) = t3;
-  *((int *) (((char *) arg0) + 0x4C)) = temp_r24;
-  *((int *) (((char *) arg0) + 0x50)) = temp_r23;
-  *((int *) (((char *) arg0) + 0x54)) = temp_r22;
-  *((int *) (((char *) arg0) + 0x58)) = temp_r21;
-  *((int *) (((char *) arg0) + 0x5C)) = temp_r6_2;
-  *((int *) (((char *) arg0) + 0x60)) = temp_r5;
-  *((int *) (((char *) arg0) + 0x64)) = temp_r4_2;
-  *((int *) (((char *) arg0) + 0x68)) = zero;
-  updateNodeTransform(arg0, temp_r4_2, temp_r5, temp_r6_2 & 0xFF, temp_r21, temp_r22, temp_r23, temp_r24);
+void fn_801D3FA4(void *arg0, int arg1, int arg2, const struct Mtx48 *arg3, const struct Vec3 *arg4, const void *arg5, int arg6) {
+    char *self = (char *)arg0;
+    const char *params = (const char *)arg5;
+
+    *(int *)(self + 0x1EC) = arg1;
+    *(int *)(self + 0x1F0) = arg2;
+    *(struct Mtx48 *)(self + 0x1F4) = *arg3;
+    *(float *)(self + 0x224) = sCurrentGameTime;
+    *(int *)(self + 0x228) = arg6;
+    *(int *)(self + 0x22C) = 0;
+    *(int *)(self + 0x230) = *(const int *)(params + 0x28);
+    *(float *)(self + 0x234) = *(const float *)(params + 0x0);
+    *(int *)(self + 0x238) = *(const int *)(params + 0x24);
+    fn_8017B2D0(self, *(const float *)(params + 0x4), *(const float *)(params + 0x8), *(const float *)(params + 0xC), *(const float *)(params + 0x10));
+    fn_801D4294(self, (void *)arg5);
+    *(struct Vec3 *)(self + 0x30) = *arg4;
+    noopStub(self);
+    *(struct Mtx48 *)(self + 0x3C) = *arg3;
+    updateNodeTransform(self);
 }
 
 #pragma push
@@ -886,10 +806,10 @@ extern "C" void fn_801D4294(void * __restrict arg0, void * __restrict arg1) {
     int mode = src->mode;
     switch (mode) {
     case 0: {
-        SphrShape *p = (SphrShape *)self->shape;
         float radius = src->primarySize;
-        self->shapeTag = 0x53504852;
+        { int repair_store_value = 0x53504852; self->shapeTag = repair_store_value; }
         self->boundRadius = radius;
+        SphrShape *p = (SphrShape *)self->shape;
         if (p != 0) {
             p->mtxPtr = self->mtx;
             p->owner = self;
@@ -984,54 +904,44 @@ extern float lbl_80562AAC, lbl_80562AB8, lbl_80562ABC, lbl_80562AC8, lbl_80562AC
 #pragma opt_common_subs off
 void fn_801D4598(void *arg0, float farg0)
 {
-  char *p = (char *) arg0;
-  float sp8[3];
-  float dot;
-  float scale;
-  void *other;
-  dot = PSVECDotProduct(p + 0x54, p + 0x20C);
-  if (((farg0 < ((*((float *) (p + 0x224))) + (*((float *) (p + 0x234))))) || (dot < lbl_80562AC8)) || (((other = *((void **) (p + 0x22C))) != 0) && (PSVECSquareDistance(((char *) other) + 0x60, p + 0x218) < ((lbl_80562AAC + (*((float *) (p + 0x240)))) * (lbl_80562AAC + (*((float *) (p + 0x240))))))))
-  {
-    float f5;
-    float f6;
-    float step;
-    float f7;
-    PSVECCrossProduct(p + 0x54, p + 0x20C, sp8);
-    scale = dot - lbl_80562ACC;
+    char *p = (char *)arg0;
+    float sp8[3];
+    float dot;
+    float scale;
+    void *other;
+    dot = PSVECDotProduct(p + 0x54, p + 0x20C);
+    if (farg0 < (*(float *)(p + 0x224) + *(float *)(p + 0x234)) ||
+        dot < 0.99f ||
+        ((other = *(void **)(p + 0x22C)) != 0 &&
+         PSVECSquareDistance((char *)other + 0x60, p + 0x218) <
+             ((1.0f + *(float *)(p + 0x240)) * (1.0f + *(float *)(p + 0x240)))))
     {
-      float zero = lbl_80562AB8;
-      *((float *) (p + 0x118)) = zero;
-      *((float *) (p + 0x11C)) = zero;
-      *((float *) (p + 0x120)) = zero;
-      zero = (zero < scale) ? (zero) : (scale);
-      scale = lbl_80562AD0 + zero;
+        PSVECCrossProduct(p + 0x54, p + 0x20C, sp8);
+        scale = dot - 0.25f;
+        {
+            float zero = 0.0f;
+            *(float *)(p + 0x118) = zero;
+            *(float *)(p + 0x11C) = zero;
+            *(float *)(p + 0x120) = zero;
+            zero = (zero < scale) ? zero : scale;
+            scale = 0.9f + zero;
+        }
+        scale = (0.0f > scale) ? 0.0f : scale;
+        *(float *)(p + 0x124) *= scale;
+        *(float *)(p + 0x128) *= scale;
+        *(float *)(p + 0x12C) *= scale;
+        *(float *)(p + 0x124) = *(float *)(p + 0x124) + sp8[0] * 0.2f;
+        *(float *)(p + 0x128) = *(float *)(p + 0x128) + sp8[1] * 0.2f;
+        *(float *)(p + 0x12C) = *(float *)(p + 0x12C) + sp8[2] * 0.2f;
+        *(float *)(p + 0x60) = *(float *)(p + 0x218);
+        *(float *)(p + 0x64) = *(float *)(p + 0x21C);
+        *(float *)(p + 0x68) = *(float *)(p + 0x220);
+        updateNodeTransform(arg0);
     }
-    scale = (lbl_80562AB8 > scale) ? (lbl_80562AB8) : (scale);
-    f7 = (*((float *) (p + 0x124))) * scale;
-    f6 = (*((float *) (p + 0x128))) * scale;
-    f5 = (*((float *) (p + 0x12C))) * scale;
-    step = lbl_80562AD4;
-    *((float *) (p + 0x124)) = f7;
-    *((float *) (p + 0x128)) = f6;
-    *((float *) (p + 0x12C)) = f5;
+    else
     {
-      float py = *((float *) (p + 0x21C));
-      float px = *((float *) (p + 0x218));
-      float pz = *((float *) (p + 0x220));
-      *((float *) (p + 0x124)) = f7 + (sp8[0] * step);
-      *((float *) (p + 0x128)) = f6 + (sp8[1] * step);
-      f5 += sp8[2] * step;
-      *((float *) (p + 0x64)) = py;
-      *((float *) (p + 0x60)) = px;
-      *((float *) (p + 0x68)) = pz;
-      *((float *) (p + 0x12C)) = f5;
+        resetPhobMotionState(arg0);
     }
-    updateNodeTransform(arg0);
-  }
-  else
-  {
-    resetPhobMotionState(arg0);
-  }
 }
 #pragma pop
 

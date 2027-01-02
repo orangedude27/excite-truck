@@ -19,7 +19,7 @@ extern int registeredObjects[];
 
 extern long getCountdownWholeUnits(long *);
 extern float animLerpScale;
-void fn_80179EE8(void*, unsigned int);
+void destroyStreamObject(void*, unsigned int);
 void fn_80128668(void*);
 extern unsigned char fourCCScratch;
 extern long operatorNew(long, void *);
@@ -585,11 +585,11 @@ void *createMutablePhob(void) {
 
 #pragma scheduling on
 /* nw4hbm::snd::MemorySoundArchive scalar-deleting destructor: runs the base
- * destructor (fn_80179EE8 with shouldFree=0) and, if deleteFlags > 0, frees
+ * destructor (destroyStreamObject with shouldFree=0) and, if deleteFlags > 0, frees
  * the object storage (fn_80128668). Returns this. */
 long __dt__Q36nw4hbm3snd18MemorySoundArchiveFv_8017831C(long this_, long deleteFlags) {
     if (this_ != 0) {
-        fn_80179EE8((void*)this_, 0);
+        destroyStreamObject((void*)this_, 0);
         if (deleteFlags > 0) {
             fn_80128668((void*)this_);
         }

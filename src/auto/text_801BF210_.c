@@ -690,7 +690,7 @@ int getField5A4(void *object) { return *(int *)((char *)object + 0x5A4); }
 }
 
 extern void destroyTexPatternAnimation(void *, int);
-extern void fn_80179EE8(void *, int);
+extern void destroyStreamObject(void *, int);
 extern void fn_80128668(void *);
 extern int sPanelCount;
 extern char sPanelVtable[];
@@ -702,7 +702,7 @@ extern char sPanelVtable[];
         panelCount = sPanelCount;
         sPanelCount = panelCount - 1;
         destroyTexPatternAnimation(*(void **)((char *)self + 0x214), panelCount);
-        if (self != 0) fn_80179EE8(self, 0);
+        if (self != 0) destroyStreamObject(self, 0);
         if (deleteFlag > 0) fn_80128668(self);
     }
     return self;
@@ -912,13 +912,11 @@ void fn_801C0454(void *arg0) {
                 *(float *)((char *)arg0 + 0x270) = spD0[1];
                 *(float *)((char *)arg0 + 0x274) = spD0[2];
                 updateFenceRopeSim(*(int *)((char *)arg0 + 0x214), pts, &spC, spDC, spD0, spF4, spE8);
-                i = 0;
-                while (i < spC) {
+                for (i = 0; i < (int)spC; i++) {
                     FV3 a = *(FV3 *)&pts[i];
                     FV3 b = a;
                     b.y += lbl_805628F8;
                     noopPtVal(a, b);
-                    i++;
                 }
                 noopMatrixElementInit(&sp100[0]);
                 vec3Copy(&sp100[9], &pts[*(int *)((char *)arg0 + 0x21C)].x);

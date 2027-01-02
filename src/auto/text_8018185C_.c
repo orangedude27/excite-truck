@@ -955,7 +955,7 @@ extern "C" void buildVehicleCollisionGroup(void *arg0) {
 
 extern void endListenerContext(); /* tells every registered object that this one dies */
 extern void releaseCarRenderResources(void *);
-extern void fn_80179EE8(void *, int);
+extern void destroyStreamObject(void *, int);
 extern void releaseCarResource(int);
 #pragma push
 #pragma cplusplus on
@@ -966,7 +966,7 @@ extern void releaseCarResource(int);
    going away (endListenerContext), the three sub-objects owned at +0x257C..+0x2584
    are deleted through their own virtual destructors, the sound/effect objects
    releaseCarRenderResources knows are released, the shared node at +0x26C loses one
-   reference, the instance count drops, the base-class destructor fn_80179EE8
+   reference, the instance count drops, the base-class destructor destroyStreamObject
    runs and the memory itself is freed (fn_80128668, operator delete) when
    deleteFlag is positive. */
 /* Destructor of the car/game object: reset its vtable, notify listeners, delete owned sub-objects, release sound/effect objects, drop instance refs, run the base destructor and free memory when deleteFlag > 0. */ extern "C" void *destroyCarObject(void *object, int deleteFlag) {
@@ -999,7 +999,7 @@ extern void releaseCarResource(int);
         releaseCarResource(*(int *)((char *)object + 0x26C));
         gCarCount--;
         if (object != 0) {
-            fn_80179EE8(object, 0);
+            destroyStreamObject(object, 0);
         }
         if (deleteFlag > 0) {
             ((void (*)(void *))fn_80128668)(object);
@@ -1758,6 +1758,8 @@ extern float lbl_80561EE8, lbl_80561EEC, lbl_80561EF0, lbl_80561EF4;
 #pragma processor 750
 #pragma cplusplus on
 extern "C" void fn_80188A80(void *arg0) {
+char *__repair_addr;
+
 struct ObjArg {
 virtual int v0(); virtual int v1(int); virtual int v2(); virtual int v3();
 virtual int v4(); virtual int v5(); virtual int v6(); virtual int v7();
@@ -1774,6 +1776,7 @@ char *p = (char *)arg0;
 float v[3];
 float s[3];
 float t;
+float temp;
 noopStub(arg0);
 if (*(void **)(p + 0x257C) != 0) {
 int i = ((ObjArg *)*(void **)(p + 0x270))->v12();
@@ -1781,7 +1784,9 @@ int i = ((ObjArg *)*(void **)(p + 0x270))->v12();
 }
 if (*(void **)(p + 0x2580) != 0) ((ObjVoid *)*(void **)(p + 0x2580))->v1();
 if (*(void **)(p + 0x2584) != 0) ((ObjVoid *)*(void **)(p + 0x2584))->v1();
-t = *(float *)(p + 0x269C);
+__repair_addr = (char *)(p + 0x269C);
+
+t = *(float *)(__repair_addr);
 if (t < lbl_80561CDC) {
 *(float *)(p + 0x269C) = t + lbl_80561D9C;
 } else {
@@ -1811,8 +1816,9 @@ float a0 = acc[0], a1 = acc[1], a2 = acc[2];
 float na0 = a0 * kEE8;
 float na1 = a1 * kEE8;
 float v0 = vel[0], v1 = vel[1], v2 = vel[2], v3 = vel[3], v4 = vel[4], v5 = vel[5];
+temp = v0 * kD90;
 s[1] = v[1] + a1 * kE5C;
-s[0] = v[0] + a0 * kE5C + v0 * kD90;
+s[0] = v[0] + a0 * kE5C + temp;
 s[2] = v[2] + a2 * kE5C;
 s[1] = s[1] + v1 * kD90;
 s[2] = s[2] + v2 * kD90;
@@ -2309,6 +2315,7 @@ extern "C" void fn_80189CB4(void *arg0, const void *arg1)
     float f1;
     int index;
     int i;
+    float temp;
 
     *((float *)((char *)arg0 + 0x130)) = 0.0f;
     *((float *)((char *)arg0 + 0x134)) = 0.0f;
@@ -2324,13 +2331,14 @@ extern "C" void fn_80189CB4(void *arg0, const void *arg1)
 
     scale.x = car->offset.x * lbl_80561DE4;
     scale.y = car->offset.y * lbl_80561DE4;
-    scale.z = car->offset.z * lbl_80561DE4;
+    temp = car->offset.z * lbl_80561DE4;
+    scale.z = temp;
 
     {
         const float *m = matrix.rot.m;
         if (&out == &scale) {
-            float tx = scale.y * m[3] + scale.x * m[0];
-            float ty = scale.y * m[4] + scale.x * m[1];
+            float tx = ((scale.y * m[3])) + ((scale.x * m[0]));
+            float ty = (scale.x * m[1]) + (scale.y * m[4]);
             float tz = scale.y * m[5] + scale.x * m[2];
             float x = scale.z * m[6] + tx;
             float y = scale.z * m[7] + ty;

@@ -14,7 +14,7 @@ extern void *sEffectCursor;
 extern u8 lbl_80335A00[];
 extern void constructPhob(void);
 extern void noopStub(void *);
-extern void fn_80179EE8(void *, u32);
+extern void destroyStreamObject(void *, u32);
 extern void fn_80128668(void *);
 extern f32 lbl_80562578;
 extern f32 sCurrentGameTime;
@@ -65,7 +65,7 @@ void *constructWheelPhob(void *self) {
 void *__dt__Q46nw4hbm3snd6detail22DisposeCallbackManagerFv_801AFD70(void *this_, s32 flag) {
     if (this_ != NULL) {
         if (this_ != NULL) {
-            fn_80179EE8(this_, 0);
+            destroyStreamObject(this_, 0);
         }
 
         if (flag > 0) {

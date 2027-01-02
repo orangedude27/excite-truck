@@ -28,7 +28,7 @@ extern float lbl_805624D0;
 extern void constructPhob(void *);
 extern int lbl_8033585C[64];
 extern float sCurrentGameTime;
-extern void fn_80179EE8(void *, unsigned int);
+extern void destroyStreamObject(void *, unsigned int);
 extern void fn_80128668(void *);
 extern void *getCurrentModeObject(void);
 extern void *operatorNew(int, ...);
@@ -92,7 +92,7 @@ void** constructObstacleBase(void** object) {
  * state, then optionally free the object. */
 void *__dt__Q46nw4hbm3snd6detail22DisposeCallbackManagerFv_801A973C(void *self, int shouldDelete) {
     if (self) {
-        if (self != 0) fn_80179EE8(self, 0);
+        if (self != 0) destroyStreamObject(self, 0);
         if (shouldDelete > 0) fn_80128668(self);
     }
     return self;
@@ -1266,7 +1266,7 @@ void *createDynamicObstacle(void) {
     /* Deleting-destructor-like helper: clears global state, runs cleanup on the object if present, frees when deleteFlag > 0, and returns the object. */
     if (object != 0) {
         sObstacleListHead = 0;
-        if (object != 0 && object != 0) fn_80179EE8(object, 0);
+        if (object != 0 && object != 0) destroyStreamObject(object, 0);
         if (deleteFlag > 0) fn_80128668(object);
     }
     return object;
@@ -1318,7 +1318,7 @@ void **destroyFencePost(void **post, int shouldFree) {
         }
         if (post != 0) {
             sObstacleListHead = 0;
-            if (post != 0 && post != 0) fn_80179EE8(post, 0);
+            if (post != 0 && post != 0) destroyStreamObject(post, 0);
         }
         if (shouldFree > 0) fn_80128668(post);
     }
@@ -2142,7 +2142,7 @@ void *destroyDynamicObstacle(void *obstacle, int shouldFree) {
             sObstacleListHead = 0;
             if (obstacle != 0) {
                 if (obstacle != 0) {
-                    fn_80179EE8(obstacle, 0);
+                    destroyStreamObject(obstacle, 0);
                 }
             }
         }

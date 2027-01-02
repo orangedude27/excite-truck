@@ -192,7 +192,7 @@ void noopStreamObjectStub(void) {
 
 }
 
-/* Intended names: fn_80179EE8 is the stream-object destructor (see below),
+/* Intended names: destroyStreamObject is the stream-object destructor (see below),
  * fn_80128668 = freeCppObject (frees a C++ "new" object via MemFreeRing, alloc
  * source 3).  rename_symbol is blocked while the unconfigured review-only file
  * src/game/iy_nw4r_snd.cpp still references the generated names (the tool
@@ -202,7 +202,7 @@ void noopStreamObjectStub(void) {
 
 #pragma dont_inline on
 #pragma cplusplus on
-extern "C" void *fn_80179EE8(void *obj, s32 shouldFree) {
+extern "C" void *destroyStreamObject(void *obj, s32 shouldFree) {
     struct ChildDummy {
         virtual void dispose(s32) = 0;
     };
@@ -604,7 +604,7 @@ void fn_80128668(void*);
 long __dt__Q36nw4hbm3snd18MemorySoundArchiveFv_8017B038(long self, long shouldDelete) {
     /* Deleting destructor: destroy base and optionally free storage. */
     if (self != 0) {
-        fn_80179EE8((void *)self, 0);
+        destroyStreamObject((void *)self, 0);
         if (shouldDelete > 0) {
             fn_80128668((void *)self);
         }

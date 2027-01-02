@@ -342,7 +342,7 @@ extern "C" void applyRadialBlastAtPoint(float *origin, int sourceObject, float b
        runs the base destructor, and optionally frees this object. */
     extern char sBallBodyVtable[];
     extern void removeEntryByValue(void *);
-    extern void fn_80179EE8(void *, int);
+    extern void destroyStreamObject(void *, int);
     extern void fn_80128668(void *);
     class Base0 {
     public:
@@ -372,7 +372,7 @@ extern "C" void applyRadialBlastAtPoint(float *origin, int sourceObject, float b
         if (subobject != 0) {
             if (subobject != 0) ((VObj_8017D93C *)subobject)->d0(1);
         }
-        if (body != 0) fn_80179EE8(body, 0);
+        if (body != 0) destroyStreamObject(body, 0);
         if (deleteFlags > 0) fn_80128668(body);
     }
     return body;
