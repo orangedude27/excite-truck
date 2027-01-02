@@ -1,5 +1,18 @@
 // Camera-move / spline evaluation unit (auto text at 0x801A6370).
-// === STATE (session Z; supersedes all dated logs) ===
+// === STATE (session AA; supersedes all dated logs) ===
+// - Function-scoped tools are still dead (get_candidate, get_assembly, get_function,
+//   find_similar, get_search_brief, polish_function, release_function all answer
+//   "bad arguments: missing target_function"), so there is no assembly view, no judge
+//   and no way to release the held claims. Working: get_claims, claim_readable
+//   (refuses), list_functions, file_status, resolve_addresses, read_file, edit_file,
+//   search_code, docs.
+// - Unit is 15/20 matched (file_status). Open: ticksToSeconds, cameraMoveHasTimeLeft,
+//   evaluateMovePathPosition, startNextCameraMove, slerpCameraMoveRotation.
+// - ticksToSeconds saved best = the plain form below, score 200; residual is 2 rows:
+//   the target schedules `subf r0, r4, r3` (nowTick - startTick) BEFORE
+//   `stwu r1, -0x10(r1)`. UNTESTED next step (needs the judge): vary this function's
+//   `#pragma scheduling 603` (on / another value) - the diff is instruction placement,
+//   not code shape, so the pragma value is the prime suspect.
 // - Tool bug STILL live (get_candidate, release_function fail "missing
 //   target_function"). Held ticksToSeconds lease (token 96a1b9ff80f0d9f8c09bc100,
 //   rev 0a8b7468d39e762c9fef, best score 200 plain form) blocks claim_readable;
