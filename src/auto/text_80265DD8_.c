@@ -2319,6 +2319,8 @@ void updateCameraPerFrame(char *cam, unsigned char *useViewIndex, int camIndex)
   *((float *) (cam + 0xe4)) = (*((float *) (cam + 0xe4))) + rot[0];
   *((float *) (cam + 0xe8)) = (*((float *) (cam + 0xe8))) + rot[1];
   *((float *) (cam + 0xec)) = (*((float *) (cam + 0xec))) + rot[2];
+  /* A change of mode or of followed subject that is not the specific 4 <-> 0x19 swap asks for a full
+   * camera re-init next frame (reset flag +0x138). */
   if ((((*((int *) (cam + 0x10))) != (*((int *) (cam + 4)))) && (((*((int *) (cam + 0x10))) != 4) || ((*((int *) (cam + 4))) != 0x19))) && (((*((int *) (cam + 4))) != 4) || ((*((int *) (cam + 0x10))) != 0x19)))
   {
     *((unsigned char *) (cam + 0x138)) = 1;
