@@ -117,9 +117,8 @@ static inline int sample_tile(int x, int y, float *out_h, int *out_type, void *a
         layer = *(char **)((char *)gGroundDesc + 0x20) + next * 0x810;
         while (layer != 0) {
             GroundLayer *overlay = (GroundLayer *)layer;
-            int weightIndex = overlay->tableIndex;
-            unsigned short heightSample = overlay->samples[remX][remZ];
-            h += terrainWeights[weightIndex] * (overlay->baseHeight + overlay->heightScale * (float)heightSample);
+            float w = terrainWeights[overlay->tableIndex];
+            h += w * (overlay->baseHeight + overlay->heightScale * (float)overlay->samples[remX][remZ]);
             next = overlay->next;
             layer = next >= 0 ? *(char **)((char *)gGroundDesc + 0x20) + next * 0x810 : 0;
         }
