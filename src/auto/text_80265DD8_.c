@@ -2527,6 +2527,10 @@ void updateCameraPerFrame(char *cam, unsigned char *useViewIndex, int camIndex)
   if (((isCrowdCheerCameraMode(*((int *) (cam + 0x10))) != 0) && ((*((unsigned char *) (cam + 0x138))) == 0)) && ((*((unsigned char *) (cam + 0x139))) == 0))
   {
     float thresh;
+    /* Crowd cheer for the crash sound: ramp down from the crash limit (+0x1F0) over CHEER_RAMP,
+     * scale by the followed object's crash magnitude and CROWD_MAG_SCALE, ease the request out over
+     * half a second (cubic in/out, clamped to [-1, 1]) and only ever raise the camera's level
+     * (+0x154) while it beats the current one; that level's timestamp is +0x158. */
     now = sCurrentGameTime;
     magScale = CHEER_MAG_SCALE * CROWD_MAG_SCALE;
     f4 = FLOAT_ONE;
