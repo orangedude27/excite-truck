@@ -24,11 +24,12 @@
 //   updateCameraImmediately), and constructNetCar/updateCameraImmediately now
 //   carry real block comments above the signature instead of notes inside the
 //   body. Match count unchanged at 15/20.
-// - Leases held and unsettleable: ticksToSeconds (token
-//   ca3270dba0adaf1dd6c93280) and cameraMoveHasTimeLeft (token
-//   f6202d88fc065d04a77e9a98). They block claim_readable and release_function is
-//   broken, so they must be cleared app-side. Do NOT call claim_function while a
-//   lease is held - it RENEWS the lease; claim_readable refusals do not renew.
+// - Lease held and unsettleable: ticksToSeconds (token 205d2be56e446f57bed2794b,
+//   re-verified live via get_claims). It blocks claim_readable and release_function
+//   is broken (drops target_function), so it must be cleared app-side. The earlier
+//   cameraMoveHasTimeLeft lease (f6202d88fc065d04a77e9a98) is GONE - get_claims
+//   lists only ticksToSeconds now. Do NOT call claim_function while a lease is
+//   held - it RENEWS the lease; claim_readable refusals do not renew.
 // - Unmatched, in candidate order:
 //   * ticksToSeconds: best 200 with the plain form below under
 //     `#pragma scheduling 603`. Only 2 rows differ: the target schedules
