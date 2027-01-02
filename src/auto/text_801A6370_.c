@@ -3,7 +3,7 @@
 // === STATE ===
 // - 15/20 functions matched (file_status). Every matched function here already has
 //   a real name and a purpose comment; the open five are listed below.
-// - TOOL BUG (live, re-verified across eight sessions incl. latest): every tool that takes a
+// - TOOL BUG (live, re-verified across nine sessions incl. latest): every tool that takes a
 //   `target_function` parameter answers "bad arguments for <tool>: missing
 //   target_function", so there is no assembly view, no judge and no way to release
 //   a held claim. Affected: get_candidate, get_assembly, get_function,
