@@ -75,6 +75,10 @@ static inline void swap16idx(unsigned char *r, int c) {
 }
 extern float interpolateGridHeightAndNormal(float grid[4][4], void *, float, float);
 
+static inline float eval_height(GroundLayer *g, int remX, int remZ) {
+    return g->baseHeight + g->heightScale * (float)g->samples[remX][remZ];
+}
+
 static inline int sample_tile(int x, int y, float *out_h, int *out_type, void *arg4) {
     int tileX, tileZ, remX, remZ, divX, divY;
     char *node;
@@ -93,9 +97,9 @@ static inline int sample_tile(int x, int y, float *out_h, int *out_type, void *a
     divX = x / 32;
     divY = y / 32;
     tileX = divX - gGroundMinX;
-    tileZ = divY - gGroundMinZ;
     remX = x - divX * 32;
     remZ = y - divY * 32;
+    tileZ = divY - gGroundMinZ;
     if (tileX < 0 || tileZ < 0) {
         node = 0;
     } else if (tileX >= 0x60 || tileZ >= 0x60) {
@@ -112,13 +116,12 @@ static inline int sample_tile(int x, int y, float *out_h, int *out_type, void *a
         return 0;
     }
     next = *(int *)(node + 0x890);
-    h = ((GroundLayer *)node)->baseHeight + ((GroundLayer *)node)->heightScale * (float)((GroundLayer *)node)->samples[remX][remZ];
+    h = eval_height((GroundLayer *)node, remX, remZ);
     if (next >= 0) {
         layer = *(char **)((char *)gGroundDesc + 0x20) + next * 0x810;
         while (layer != 0) {
             GroundLayer *overlay = (GroundLayer *)layer;
-            float layerH = overlay->baseHeight + overlay->heightScale * (float)overlay->samples[remX][remZ];
-            h += terrainWeights[overlay->tableIndex] * layerH;
+            h += terrainWeights[overlay->tableIndex] * eval_height(overlay, remX, remZ);
             next = overlay->next;
             layer = next >= 0 ? *(char **)((char *)gGroundDesc + 0x20) + next * 0x810 : 0;
         }
