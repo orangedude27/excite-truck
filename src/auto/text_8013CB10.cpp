@@ -3074,9 +3074,9 @@ case 0: break;
                             }
                         } else {
                             switch (testCheckpointCrossing(entry, i)) {
-case 0: break;
+                              case 0: break;
 
-                            case 1: {
+                              case 1: {
                                 updateCarEntryState(entry);
                                 *(f32 *)(entry + 0x108) = floatMax(floatMin(*(f32 *)(entry + 0x108), timeBonusCap), *(f32 *)(entry + 0x108) - *(f32 *)(bonusParams + 0x34));
                                 *(void **)(entry + 0x104) = nextArrayItemWrapped(self, *(void **)(entry + 0x104));
