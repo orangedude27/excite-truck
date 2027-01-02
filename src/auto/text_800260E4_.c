@@ -3,7 +3,7 @@
 
 #include "MSL/ansi_fp.h"
 
-/* MSL printf/formatFloat helper: round a `decimal`'s significant digit string
+/* MSL printf/float2str helper: round a `decimal`'s significant digit string
    down to `new_length` digits.  A dropped digit rounds the one before it up
    when it is above 5, and when it is exactly 5 a tie is broken to even (up
    only if the last kept digit is odd or a non-zero digit follows the 5).  The
