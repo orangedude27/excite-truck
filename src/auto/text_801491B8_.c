@@ -2978,8 +2978,8 @@ extern "C" void *fn_8015011C(void *arg0, void *arg1) {
     *(const char **)(self + 0xD0) = entry->m8();
     *(void **)(self + 0xC) = findActionSequenceByName(entry->m8());
     {
-        const void *typeKey = &lbl_80559F98;
         const void *typeTable = strings + 0xB38;
+        const void *typeKey = &lbl_80559F98;
         *(s32 *)(self + 0x38) = entry->has(typeKey) ? entry->m54(typeKey, typeTable) : 2;
     }
     *(u8 *)(self + 0xCC) = (u8)entry->m30(&lbl_80559FA0, 1);
@@ -3337,19 +3337,21 @@ static inline void fn_80150BDC_PlaceEffect(void *e, f32 one, f32 zero) {
     (*(SetXf80150BDC *)(*(char **)*(void **)e + 0x28))(*(void **)e, m, trans, scale);
 }
 #pragma dont_inline on
-void fn_80150BDC(void *arg0) {
+void fn_80150BDC(const void *arg0) {
     char *b = (char *)arg0;
     f32 f29 = sTimerStep, f30 = sOneScale, f31 = lbl_80561648;
     f32 f28 = lbl_805616E0, f27 = sTwoPi;
     s32 r30, r31, played;
     void *r25, *r23, *r26;
     f32 f0, f1, f2, f26, f25;
-    s32 tmp;
+    long tmp;
+    void *temp;
 
-    for (r30 = 0, r31 = 0; r30 < *(s32 *)(b + 0x18); r30++, r31 += 4) {
-        r25 = *(void **)(*(char **)(b + 0x14) + r31);
+    for (r30 = 0, r31 = 0; r30 < *(s32 *)(b + 0x18); r31 += 4, r30++) {
+        temp = *(void **)(*(char **)(b + 0x14) + r31);
+        r25 = temp;
         r23 = *(void **)((char *)r25 + 0xB8);
-        if (r23 != 0) {
+        if (r23) {
             f2 = (f32)sin(f27 * (f32)fmodThunk(lbl_80559EC8 * sCurrentGameTime, sOneDouble));
             f26 = f2 * f28 + *(f32 *)((char *)r25 + 0xBC);
             *(f32 *)((char *)r23 + 0x24) = *(f32 *)r25;
@@ -3402,7 +3404,7 @@ void fn_80150BDC(void *arg0) {
     if (*(u8 *)(b + 0x8E4) == 0 && f29 <= lbl_80561648 && isChallengeTaskActive() == 0) {
         void *p = *(void **)(b + 0x8E8);
         *(u8 *)(b + 0x8E4) = 1;
-        if (p != 0) {
+        if (p) {
             *(s8 *)((char *)p + 0x4A) = 1;
             *(s8 *)((char *)p + 0x4C) = 0;
         }
@@ -3416,7 +3418,7 @@ void fn_80150BDC(void *arg0) {
         for (r29 = 0; r29 < gCarCount; r29++, r28 += 0xC0, r31p += 0x1C) {
             fn_80149F2C(r28, b + 0x14, b + 0x220);
             if (isDeitySlotFinished(r29) == 0) {
-                s32 over = *(f32 *)(b + 0x8D4) > *(f32 *)(b + 0x8DC);
+                long over = *(f32 *)(b + 0x8D4) > *(f32 *)(b + 0x8DC);
                 if (over) {
                     if (*(u8 *)(r28 + 0xA0) == 0) latchCarFinish(r28);
                 } else if (*(s32 *)((char *)getRegisteredObject(r29) + 0x1F0) == 0x50) {
@@ -3437,14 +3439,15 @@ void fn_80150BDC(void *arg0) {
                         if (*(s32 *)(r23p + 0x454) == 2 && getRecordPlayerCount() > 1) {
                             s32 flag;
                             s32 lt = *(f32 *)(b + 0x8DC) - *(f32 *)(b + 0x8D4) < *(f32 *)(b + 0x8D8);
-                            if (lt) {
-                                flag = 0;
-                            } else {
+                            if (!(lt)) {
                                 *(f32 *)(b + 0x8DC) = *(f32 *)(b + 0x8D4) + *(f32 *)(b + 0x8D8);
                                 flag = 1;
+                            } else {
+                                flag = 0;
                             }
-                            if (flag != 0) {
-                                if (*(f32 *)(r28 + 0x98) < ff30) *(f32 *)(r28 + 0x98) = *(f32 *)(b + 0x8D4);
+                            if (flag) {
+                                f32 t = *(f32 *)(b + 0x8D4);
+                                if (*(f32 *)(r28 + 0x98) < ff30) *(f32 *)(r28 + 0x98) = t;
                             } else {
                                 f1 = *(f32 *)(b + 0x8DC) - *(f32 *)(b + 0x8D4);
                                 if (ff30 > f1) f1 = ff30;
@@ -3464,7 +3467,7 @@ void fn_80150BDC(void *arg0) {
         for (r22 = 0, r29 = 0; r22 < *(s32 *)(b + 0x330); r22++, r29 += 4) {
             void *e = *(void **)(*(char **)(b + 0x32C) + r29);
             if (*(u8 *)((char *)e + 4) != 0) {
-                f32 m[12], w[3], q[3];
+                f32 m[12], q[3], w[3];
                 m[0]=f31; m[1]=f30; m[2]=f30; m[3]=f30; m[4]=f31; m[5]=f30; m[6]=f30; m[7]=f30; m[8]=f31; m[9]=f30; m[10]=f30; m[11]=f30;
                 m[9]=*(f32 *)((char *)e + 8); m[10]=*(f32 *)((char *)e + 0xC); m[11]=*(f32 *)((char *)e + 0x10);
                 f25 = (f32)fmodThunk(f29 * sCurrentGameTime, lbl_805616F0);
@@ -3472,14 +3475,14 @@ void fn_80150BDC(void *arg0) {
                 m[0]=f26; m[1]=f30; m[3]=f30; m[2]=-f1; m[4]=f31; m[5]=f30; m[6]=f1; m[7]=f30; m[8]=f26;
                 if (*(u32 *)((char *)getSceneState() + 0x10) & 2) { m[0]=-m[0]; m[1]=-m[1]; m[2]=-m[2]; }
                 q[0]=f30; q[1]=f30; q[2]=f30; w[0]=f30; w[1]=f30; w[2]=f30;
-                { void **vp = *(void ***)((char *)e + 0); void *vt = *vp; ((SetXf80150BDC)*(void **)((char *)vt + 0x28))(vp, m, w, q); }
-            } else if (((GetFn80150BDC)*(void **)((char *)*(void **)((char *)e + 0x18) + 8))(e) != 0 && sCurrentGameTime > *(f32 *)((char *)e + 0x14)) {
-                f32 m[12], w[3], q[3];
+                (*(SetXf80150BDC *)(*(char **)*(void **)e + 0x28))(*(void **)e, m, w, q);
+            } else if ((*(GetFn80150BDC *)(*(char **)((char *)e + 0x18) + 8))(e) != 0 && sCurrentGameTime > *(f32 *)((char *)e + 0x14)) {
+                f32 m[12], q[3], w[3];
                 *(u8 *)((char *)e + 4) = 1;
                 m[0]=f31; m[1]=f30; m[2]=f30; m[3]=f30; m[4]=f31; m[5]=f30; m[6]=f30; m[7]=f30; m[8]=f31; m[9]=f30; m[10]=f30; m[11]=f30;
                 m[9]=*(f32 *)((char *)e + 8); m[10]=*(f32 *)((char *)e + 0xC); m[11]=*(f32 *)((char *)e + 0x10);
                 q[0]=f30; q[1]=f30; q[2]=f30; w[0]=f30; w[1]=f30; w[2]=f30;
-                { void **vp = *(void ***)((char *)e + 0); void *vt = *vp; ((SetXf80150BDC)*(void **)((char *)vt + 0x28))(vp, m, w, q); }
+                (*(SetXf80150BDC *)(*(char **)*(void **)e + 0x28))(*(void **)e, m, w, q);
             }
         }
     }
@@ -3490,7 +3493,7 @@ void fn_80150BDC(void *arg0) {
         for (r22 = 0, r29 = 0; r22 < *(s32 *)(b + 0x3BC); r22++, r29 += 4) {
             void *e = *(void **)(*(char **)(b + 0x3B8) + r29);
             if (*(u8 *)((char *)e + 4) != 0) {
-                f32 m[12], w[3], q[3];
+                f32 m[12], q[3], w[3];
                 m[0]=f29; m[1]=f30; m[2]=f30; m[3]=f30; m[4]=f29; m[5]=f30; m[6]=f30; m[7]=f30; m[8]=f29; m[9]=f30; m[10]=f30; m[11]=f30;
                 m[9]=*(f32 *)((char *)e + 8); m[10]=*(f32 *)((char *)e + 0xC); m[11]=*(f32 *)((char *)e + 0x10);
                 f25 = (f32)fmodThunk(f31 * sCurrentGameTime, lbl_805616F0);
@@ -3498,14 +3501,14 @@ void fn_80150BDC(void *arg0) {
                 m[0]=f26; m[1]=f30; m[3]=f30; m[2]=-f1; m[4]=f29; m[5]=f30; m[6]=f1; m[7]=f30; m[8]=f26;
                 if (*(u32 *)((char *)getSceneState() + 0x10) & 2) { m[0]=-m[0]; m[1]=-m[1]; m[2]=-m[2]; }
                 q[0]=f30; q[1]=f30; q[2]=f30; w[0]=f30; w[1]=f30; w[2]=f30;
-                { void **vp = *(void ***)((char *)e + 0); void *vt = *vp; ((SetXf80150BDC)*(void **)((char *)vt + 0x28))(vp, m, w, q); }
-            } else if (((GetFn80150BDC)*(void **)((char *)*(void **)((char *)e + 0x18) + 8))(e) != 0 && sCurrentGameTime > *(f32 *)((char *)e + 0x14)) {
-                f32 m[12], w[3], q[3];
+                (*(SetXf80150BDC *)(*(char **)*(void **)e + 0x28))(*(void **)e, m, w, q);
+            } else if ((*(GetFn80150BDC *)(*(char **)((char *)e + 0x18) + 8))(e) != 0 && sCurrentGameTime > *(f32 *)((char *)e + 0x14)) {
+                f32 m[12], q[3], w[3];
                 *(u8 *)((char *)e + 4) = 1;
                 m[0]=f29; m[1]=f30; m[2]=f30; m[3]=f30; m[4]=f29; m[5]=f30; m[6]=f30; m[7]=f30; m[8]=f29; m[9]=f30; m[10]=f30; m[11]=f30;
                 m[9]=*(f32 *)((char *)e + 8); m[10]=*(f32 *)((char *)e + 0xC); m[11]=*(f32 *)((char *)e + 0x10);
                 q[0]=f30; q[1]=f30; q[2]=f30; w[0]=f30; w[1]=f30; w[2]=f30;
-                { void **vp = *(void ***)((char *)e + 0); void *vt = *vp; ((SetXf80150BDC)*(void **)((char *)vt + 0x28))(vp, m, w, q); }
+                (*(SetXf80150BDC *)(*(char **)*(void **)e + 0x28))(*(void **)e, m, w, q);
             }
         }
     }
@@ -3522,8 +3525,8 @@ void fn_80150BDC(void *arg0) {
         if (p != 0) { *(s8 *)((char *)p + 0x4A) = 1; *(s8 *)((char *)p + 0x4C) = 0; }
     }
     if (*(u8 *)(b + 0x8E4) != 0) {
+        int done;
         void *p, *r4;
-        s32 done;
         f0 = *(f32 *)(b + 0x8D4) + sTimerStep;
         *(f32 *)(b + 0x8D4) = f0;
         done = f0 > *(f32 *)(b + 0x8DC);
@@ -3545,9 +3548,9 @@ void fn_80150BDC(void *arg0) {
             }
         }
     }
-    if (played != 0) {
+    if (played) {
         f0 = *(f32 *)(b + 0x8DC) - *(f32 *)(b + 0x8D4);
-        warnPlayerCannotFinish(lbl_80561648 > f0 ? lbl_80561648 : f0);
+        warnPlayerCannotFinish((lbl_80561648 > f0) ? lbl_80561648 : f0);
     }
 }
 /* Constant-zero stub: always reports false / no value (likely a registered callback). */
@@ -4603,7 +4606,7 @@ extern void hudDrawWidgetPair(s32, void *, void *, s32);
 #pragma cplusplus off
 #pragma cplusplus on
 #pragma use_lmw_stmw off
-extern "C" s32 fn_80153D00(s32 arg0, s32 arg1) {
+extern "C" s32 drawRaceStartInfoPanels(s32 arg0, s32 arg1) {
     struct Dummy { virtual void d0(); virtual s32 method(void *); };
     u8 *strings = hiScoreTargetStrings;
     u8 buf80[0x20];
@@ -5901,663 +5904,151 @@ extern void *fn_80131234(void *);
 extern s32 fn_80207848(void *, s32);
 extern s32 addAnimByName(s32, void *, void *);
 void fn_8014F194(void *arg0) {
-    s32 sp3BC, sp3B8, sp3B4, sp3B0;
-    void *sp3AC;
-    s32 sp3A8;
-    void *sp3A4, *sp3A0;
-    s32 sp39C, sp398;
-    void *sp394;
-    s32 sp390, sp38C;
-    void *sp388;
-    s32 sp384, sp380;
-    void *sp37C;
-    s32 sp378, sp374;
-    void *sp370;
-    s32 sp36C, sp368;
-    void *sp364;
-    s32 sp360, sp35C;
-    void *sp358;
-    s32 sp354, sp350;
-    void *sp34C;
-    s32 sp348, sp344;
-    void *sp340;
-    s32 sp33C, sp338;
-    void *sp334;
-    s32 sp330, sp32C;
-    void *sp328;
-    s32 sp324, sp320;
-    void *sp31C;
-    s32 sp318, sp314;
-    void *sp310;
-    s32 sp30C, sp308;
-    void *sp304;
-    s32 sp300, sp2FC;
-    void *sp2F8;
-    s32 sp2F4, sp2F0;
-    void *sp2EC;
-    s32 sp2E8, sp2E4;
-    void *sp2E0;
-    s32 sp2DC, sp2D8;
-    void *sp2D4;
-    s32 sp2D0, sp2CC;
-    void *sp2C8;
-    s32 sp2C4, sp2C0;
-    void *sp2BC;
-    s32 sp2B8, sp2B4;
-    void *sp2B0;
-    s32 sp2AC;
-    void *sp2A8, *sp2A4;
-    s32 sp2A0;
-    void *sp29C, *sp298;
-    s32 sp294, sp290;
-    void *sp28C;
-    s32 sp288, sp284;
-    void *sp280;
-    s32 sp27C, sp278;
-    void *sp274;
-    s32 sp270, sp26C;
-    void *sp268;
-    s32 sp264;
-    void *sp260, *sp25C;
-    s32 sp258;
-    void *sp254, *sp250;
-    s32 sp24C;
-    void *sp248, *sp244;
-    s32 sp240;
-    void *sp23C, *sp238;
-    s32 sp234;
-    void *sp230, *sp22C;
-    s32 sp228;
-    void *sp224, *sp220;
-    s32 sp21C;
-    void *sp218, *sp214;
-    s32 sp210;
-    void *sp20C, *sp208;
-    s32 sp204, sp200;
-    void *sp1FC;
-    s32 sp1F8, sp1F4;
-    void *sp1F0;
-    s32 sp1EC;
-    void *sp1E8, *sp1E4;
-    s32 sp1E0, sp1DC;
-    void *sp1D8, *sp1D4;
-    s32 sp1D0, sp1CC;
-    void *sp1C8;
-    s32 sp1C4, sp1C0;
-    void *sp1BC;
-    s32 sp1B8;
-    void *sp1B4, *sp1B0;
-    s32 sp1AC;
-    void *sp1A8, *sp1A4;
-    s32 sp1A0;
-    void *sp19C, *sp198;
-    s32 sp194;
-    void *sp190, *sp18C;
-    s32 sp188;
-    void *sp184, *sp180;
-    s32 sp17C;
-    void *sp178, *sp174;
-    s32 sp170;
-    void *sp16C, *sp168;
-    s32 sp164;
-    void *sp160, *sp15C;
-    s32 sp158, sp154;
-    void *sp150;
-    s32 sp14C, sp148;
-    void *sp144;
-    s32 sp140, sp13C;
-    void *sp138;
-    s32 sp134, sp130;
-    void *sp12C;
-    s32 sp128;
-    void *sp124, *sp120;
-    s32 sp11C;
-    void *sp118, *sp114;
-    s32 sp110, sp10C;
-    void *sp108;
-    s32 sp104, sp100;
-    void *spFC;
-    s32 spF8, spF4;
-    void *spF0;
-    s32 spEC, spE8;
-    void *spE4;
-    s32 spE0, spDC;
-    void *spD8;
-    s32 spD4, spD0;
-    void *spCC;
-    s32 spC8, spC4;
-    void *spC0;
-    s32 spBC, spB8;
-    void *spB4;
-    s32 spB0, spAC;
-    void *spA8;
-    s32 spA4, spA0;
-    void *sp9C;
-    s32 sp98, sp94;
-    void *sp90;
-    s32 sp8C, sp88;
-    void *sp84;
-    s32 sp80, sp7C;
-    void *sp78;
-    s32 sp74, sp70;
-    void *sp6C;
-    s32 sp68, sp64;
-    void *sp60;
-    s32 sp5C, sp58;
-    void *sp54;
-    s32 sp50, sp4C;
-    void *sp48;
-    s32 sp44, sp40;
-    void *sp3C;
-    s32 sp38, sp34;
-    void *sp30;
-    s32 sp2C, sp28;
-    void *sp24;
-    s32 sp20;
-    void *sp1C, *sp18;
-    s32 sp14, sp10;
-    void *spC;
-    s32 sp8;
-    s32 temp_r0, temp_r0_2, temp_r0_4, temp_r0_6, temp_r0_7;
-    s32 temp_r3, temp_r3_2, temp_r4, temp_r4_2, temp_r5;
-    s32 temp_r5_6, temp_r5_7, temp_r5_8, temp_r9_2, temp_r9_3;
-    s32 temp_r8_3, temp_r8_4, temp_r7_2, temp_r7_3, temp_r6_4, temp_r6_5;
-    s32 temp_r4_3, temp_r4_4, temp_r4_5, temp_r4_6, temp_r3_4, temp_r3_5;
-    s32 var_r0, var_r0_2, var_r0_3, var_r0_4, var_r0_5, var_r0_6, var_r0_7;
-    s32 var_r11, var_ctr, var_ctr_2, var_r12;
-    s32 var_r5_2, var_r5_3, var_r5_4, var_r5_5, var_r5_6, var_r5_7, var_r5_8;
-    s32 var_r6_12, var_r6_13;
-    u32 temp_r30;
-    s32 *var_r4;
+    struct ParamEntry {
+        u32 kind;
+        const char *name;
+        void *ptr;
+    };
     u8 *p = (u8 *)arg0;
-    u8 *temp_r8, *temp_r6, *temp_r10, *temp_r10_2, *temp_r10_3, *temp_r11;
-    u8 *temp_r12, *temp_r12_2, *temp_r12_3;
-    u8 *temp_r23, *temp_r23_2, *temp_r24, *temp_r24_2, *temp_r25, *temp_r25_2;
-    u8 *temp_r26, *temp_r26_2, *temp_r27, *temp_r27_2, *temp_r28, *temp_r28_2;
-    u8 *temp_r0_3, *temp_r0_5, *temp_r0_8;
-    u8 *temp_r5_2, *temp_r5_3, *temp_r5_4, *temp_r5_5;
-    u8 *temp_r3_3, *temp_r3_6;
-    u8 *temp_r6_2, *temp_r6_3, *temp_r6_6, *temp_r6_7;
-    u8 *temp_r7, *temp_r7_4, *temp_r8_2, *temp_r8_5, *temp_r9, *temp_r9_4, *temp_r5_9;
-    u8 *var_r11_2, *var_r3, *var_r4_2;
-    u8 *var_r6, *var_r6_2, *var_r6_3, *var_r6_4, *var_r7, *var_r7_2, *var_r7_3, *var_r10;
-    u8 *var_r23, *var_r5, *var_r4_3, *var_r4_4, *var_r4_5, *var_r4_6, *var_r4_7;
-    u8 *var_r6_5, *var_r6_6, *var_r6_7, *var_r6_8, *var_r6_9, *var_r6_10, *var_r6_11;
-    u8 *var_r7_4, *var_r7_5, *var_r8, *var_r9, *var_r5_9, *var_r5_10, *var_r3_2, *var_r3_3;
+    u8 *const base = hiScoreTargetStrings;
+    s32 isMulti = (getRecordPlayerCount() > 1);
+    s32 isWide = isWidescreenMode();
+    union {
+        struct ParamEntry table[40];
+        double _align;
+    } u = { 0 };
+    struct ParamEntry e0, e1, e2, e3, e4, e5, e6, e7, e8, e9;
+    struct ParamEntry e10, e11, e12, e13, e14, e15, e16, e17, e18, e19;
+    struct ParamEntry e20, e21, e22, e23, e24, e25, e26, e27, e28, e29;
+    struct ParamEntry e30, e31, e32, e33, e34, e35, e36, e37, e38;
+    void *tmp;
+    s32 i;
+    u8 *pA;
+    u8 *pB;
 
-    temp_r3 = getRecordPlayerCount();
-    temp_r0 = temp_r3 ^ 1;
-    temp_r4 = temp_r0 >> 1;
-    temp_r30 = (u32)(temp_r4 - (temp_r0 & temp_r3)) >> 0x1FU;
-    temp_r3_2 = isWidescreenMode();
-    var_ctr = 0x3C;
-    var_r4 = &sp1DC;
-    do {
-        var_r4[1] = 0;
-        var_r4[2] = 0;
-        var_r4 += 2;
-        var_ctr -= 1;
-    } while (var_ctr != 0);
-    temp_r8 = hiScoreTargetStrings + 0x4D8;
-    sp1D0 = 3;
-    temp_r6 = p + 0x20;
-    temp_r4_2 = (s32)(p + 0x24);
-    sp1D4 = temp_r8;
-    temp_r10 = hiScoreTargetStrings + 0x7F4;
-    sp1D8 = temp_r6;
-    temp_r5 = temp_r30 == 0;
-    temp_r0_2 = (s32)(p + 0x28);
-    sp1E0 = 3;
-    var_r11 = 0;
-    sp1E4 = temp_r8;
-    sp1E8 = temp_r6;
-    sp1C4 = 3;
-    sp1C8 = &lbl_80559F54;
-    sp1CC = temp_r4_2;
-    sp1EC = 3;
-    sp1F0 = &lbl_80559F54;
-    sp1F4 = temp_r4_2;
-    sp1B8 = 3;
-    sp1BC = temp_r10;
-    sp1C0 = temp_r0_2;
-    sp1F8 = 3;
-    sp1FC = temp_r10;
-    sp200 = temp_r0_2;
-    if ((temp_r5 != 0) && (temp_r3_2 == 0)) {
-        var_r11 = 1;
+    e0.name = (const char *)(base + 0x4D8); e0.ptr = p + 0x20; e0.kind = 3;
+    u.table[0] = e0;
+    e1.name = (const char *)&lbl_80559F54; e1.ptr = p + 0x24; e1.kind = 3;
+    u.table[1] = e1;
+    e2.name = (const char *)(base + 0x7F4); e2.ptr = p + 0x28; e2.kind = 3;
+    u.table[2] = e2;
+
+    tmp = (!isMulti && !isWide) ? (void *)(p + 0x2C) : (void *)sEmptyText;
+    e3.name = (const char *)&lbl_80559F5C; e3.ptr = tmp; e3.kind = 1;
+    u.table[3] = e3;
+    tmp = (!isMulti && !isWide) ? (void *)(p + 0x40) : (void *)sEmptyText;
+    e4.name = (const char *)(base + 0x800); e4.ptr = tmp; e4.kind = 1;
+    u.table[4] = e4;
+    tmp = (!isMulti && isWide) ? (void *)(p + 0x2C) : (void *)sEmptyText;
+    e5.name = (const char *)(base + 0x810); e5.ptr = tmp; e5.kind = 1;
+    u.table[5] = e5;
+    tmp = (!isMulti && isWide) ? (void *)(p + 0x40) : (void *)sEmptyText;
+    e6.name = (const char *)(base + 0x820); e6.ptr = tmp; e6.kind = 1;
+    u.table[6] = e6;
+    tmp = (isMulti && !isWide) ? (void *)(p + 0x2C) : (void *)sEmptyText;
+    e7.name = (const char *)(base + 0x830); e7.ptr = tmp; e7.kind = 1;
+    u.table[7] = e7;
+    tmp = (isMulti && !isWide) ? (void *)(p + 0x40) : (void *)sEmptyText;
+    e8.name = (const char *)(base + 0x840); e8.ptr = tmp; e8.kind = 1;
+    u.table[8] = e8;
+    tmp = (isMulti && isWide) ? (void *)(p + 0x2C) : (void *)sEmptyText;
+    e9.name = (const char *)(base + 0x850); e9.ptr = tmp; e9.kind = 1;
+    u.table[9] = e9;
+    tmp = (isMulti && isWide) ? (void *)(p + 0x40) : (void *)sEmptyText;
+    e10.name = (const char *)(base + 0x85C); e10.ptr = tmp; e10.kind = 1;
+    u.table[10] = e10;
+
+    e11.name = (const char *)(base + 0x4D8); e11.ptr = p + 0x45; e11.kind = 1;
+    u.table[11] = e11;
+    e12.name = (const char *)(base + 0x870); e12.ptr = p + 0x59; e12.kind = 1;
+    u.table[12] = e12;
+    e13.name = (const char *)(base + 0x7F4); e13.ptr = p + 0x6D; e13.kind = 1;
+    u.table[13] = e13;
+    e14.name = (const char *)(base + 0x888); e14.ptr = p + 0x81; e14.kind = 1;
+    u.table[14] = e14;
+
+    tmp = isMulti ? (void *)sEmptyText : (void *)(p + 0x8B);
+    e15.name = (const char *)&lbl_80559F54; e15.ptr = tmp; e15.kind = 1;
+    u.table[15] = e15;
+    tmp = isMulti ? (void *)sEmptyText : (void *)getLocalizedText(base + 0x898);
+    e16.name = (const char *)(base + 0x8B0); e16.ptr = tmp; e16.kind = 1;
+    u.table[16] = e16;
+
+    e17.name = (const char *)(base + 0x8BC); e17.ptr = p + 0x95; e17.kind = 1;
+    u.table[17] = e17;
+    e18.name = (const char *)(base + 0x8CC); e18.ptr = p + 0x149; e18.kind = 1;
+    u.table[18] = e18;
+    e19.name = (const char *)(base + 0x8DC); e19.ptr = p + 0xA9; e19.kind = 1;
+    u.table[19] = e19;
+    e20.name = (const char *)(base + 0x8EC); e20.ptr = p + 0x15D; e20.kind = 1;
+    u.table[20] = e20;
+    e21.name = (const char *)(base + 0x8FC); e21.ptr = p + 0xBD; e21.kind = 1;
+    u.table[21] = e21;
+    e22.name = (const char *)(base + 0x90C); e22.ptr = p + 0x171; e22.kind = 1;
+    u.table[22] = e22;
+    e23.name = (const char *)(base + 0x91C); e23.ptr = p + 0xD1; e23.kind = 1;
+    u.table[23] = e23;
+    e24.name = (const char *)(base + 0x92C); e24.ptr = p + 0x185; e24.kind = 1;
+    u.table[24] = e24;
+    e25.name = (const char *)(base + 0x93C); e25.ptr = p + 0xE5; e25.kind = 1;
+    u.table[25] = e25;
+    e26.name = (const char *)(base + 0x94C); e26.ptr = p + 0x199; e26.kind = 1;
+    u.table[26] = e26;
+    e27.name = (const char *)(base + 0x95C); e27.ptr = p + 0xF9; e27.kind = 1;
+    u.table[27] = e27;
+    e28.name = (const char *)(base + 0x96C); e28.ptr = p + 0x1AD; e28.kind = 1;
+    u.table[28] = e28;
+    e29.name = (const char *)(base + 0x97C); e29.ptr = p + 0x10D; e29.kind = 1;
+    u.table[29] = e29;
+    e30.name = (const char *)(base + 0x98C); e30.ptr = p + 0x1C1; e30.kind = 1;
+    u.table[30] = e30;
+    e31.name = (const char *)(base + 0x99C); e31.ptr = p + 0x121; e31.kind = 1;
+    u.table[31] = e31;
+    e32.name = (const char *)(base + 0x9AC); e32.ptr = p + 0x1D5; e32.kind = 1;
+    u.table[32] = e32;
+    e33.name = (const char *)(base + 0x9BC); e33.ptr = p + 0x135; e33.kind = 1;
+    u.table[33] = e33;
+    e34.name = (const char *)(base + 0x9CC); e34.ptr = p + 0x1E9; e34.kind = 1;
+    u.table[34] = e34;
+
+    e35.name = (const char *)(base + 0x9DC); e35.ptr = p + 0x225; e35.kind = 1;
+    u.table[35] = e35;
+    e36.name = (const char *)(base + 0x9F0); e36.ptr = p + 0x1FD; e36.kind = 1;
+    u.table[36] = e36;
+    e37.kind = 4; e37.name = (const char *)(base + 0xA04);
+    tmp = (void *)(base + 0xA24);
+    if (isMulti) {
+        tmp = (void *)(base + 0xA14);
     }
-    if (var_r11 != 0) {
-        var_r7 = p + 0x2C;
-    } else {
-        var_r7 = sEmptyText;
+    e37.ptr = tmp;
+    u.table[37] = e37;
+    e38.name = (const char *)(base + 0xA30); e38.ptr = p + 0x23C; e38.kind = 2;
+    u.table[38] = e38;
+    u.table[39] = *(const struct ParamEntry *)lbl_802FAA40;
+
+    strCopyNTerminated(p + 0x2C, &lbl_80559F64, 0x14);
+    strCopyNTerminated(p + 0x40, &lbl_80559F68, 5);
+    strCopyNTerminated(p + 0x45, &lbl_80559F6C, 0x14);
+    strCopyNTerminated(p + 0x59, &lbl_80559F70, 0x14);
+    strCopyNTerminated(p + 0x6D, &lbl_80559F74, 0x14);
+    strCopyNTerminated(p + 0x81, __AXGetStackHead(3), 0xA);
+    strCopyNTerminated(p + 0x8B, __AXGetStackHead(2), 0xA);
+    strCopyNTerminated(p + 0x1FD, base + 0xA44, 0x28);
+
+    pA = p + 0x95;
+    pB = p + 0x149;
+    for (i = 0; i < 9; i++) {
+        strCopyNTerminated(pA, base + 0xA50, 0x14);
+        strCopyNTerminated(pB, &lbl_80559F78, 0x14);
+        pA += 0x14;
+        pB += 0x14;
     }
-    sp1B4 = var_r7;
-    sp1AC = 1;
-    var_r0 = 0;
-    sp1B0 = &lbl_80559F5C;
-    sp204 = 1;
-    sp208 = &lbl_80559F5C;
-    sp20C = var_r7;
-    if ((temp_r5 != 0) && (temp_r3_2 == 0)) {
-        var_r0 = 1;
-    }
-    if (var_r0 != 0) {
-        var_r7_2 = p + 0x40;
-    } else {
-        var_r7_2 = sEmptyText;
-    }
-    temp_r6_2 = hiScoreTargetStrings + 0x800;
-    sp1A8 = var_r7_2;
-    sp1A0 = 1;
-    var_r0_2 = 0;
-    sp1A4 = temp_r6_2;
-    sp210 = 1;
-    sp214 = temp_r6_2;
-    sp218 = var_r7_2;
-    if ((temp_r5 != 0) && (temp_r3_2 != 0)) {
-        var_r0_2 = 1;
-    }
-    if (var_r0_2 != 0) {
-        var_r7_3 = p + 0x2C;
-    } else {
-        var_r7_3 = sEmptyText;
-    }
-    temp_r6_3 = hiScoreTargetStrings + 0x810;
-    sp19C = var_r7_3;
-    sp194 = 1;
-    var_r0_3 = 0;
-    sp198 = temp_r6_3;
-    sp21C = 1;
-    sp220 = temp_r6_3;
-    sp224 = var_r7_3;
-    if ((temp_r5 != 0) && (temp_r3_2 != 0)) {
-        var_r0_3 = 1;
-    }
-    if (var_r0_3 != 0) {
-        var_r6 = p + 0x40;
-    } else {
-        var_r6 = sEmptyText;
-    }
-    temp_r5_2 = hiScoreTargetStrings + 0x820;
-    sp190 = var_r6;
-    sp188 = 1;
-    var_r0_4 = 0;
-    sp18C = temp_r5_2;
-    sp228 = 1;
-    sp22C = temp_r5_2;
-    sp230 = var_r6;
-    if (((s32)temp_r30 != 0) && (temp_r3_2 == 0)) {
-        var_r0_4 = 1;
-    }
-    if (var_r0_4 != 0) {
-        var_r6_2 = p + 0x2C;
-    } else {
-        var_r6_2 = sEmptyText;
-    }
-    temp_r5_3 = hiScoreTargetStrings + 0x830;
-    sp184 = var_r6_2;
-    sp17C = 1;
-    var_r0_5 = 0;
-    sp180 = temp_r5_3;
-    sp234 = 1;
-    sp238 = temp_r5_3;
-    sp23C = var_r6_2;
-    if (((s32)temp_r30 != 0) && (temp_r3_2 == 0)) {
-        var_r0_5 = 1;
-    }
-    if (var_r0_5 != 0) {
-        var_r6_3 = p + 0x40;
-    } else {
-        var_r6_3 = sEmptyText;
-    }
-    temp_r5_4 = hiScoreTargetStrings + 0x840;
-    sp178 = var_r6_3;
-    sp170 = 1;
-    var_r0_6 = 0;
-    sp174 = temp_r5_4;
-    sp240 = 1;
-    sp244 = temp_r5_4;
-    sp248 = var_r6_3;
-    if (((s32)temp_r30 != 0) && (temp_r3_2 != 0)) {
-        var_r0_6 = 1;
-    }
-    if (var_r0_6 != 0) {
-        var_r6_4 = p + 0x2C;
-    } else {
-        var_r6_4 = sEmptyText;
-    }
-    temp_r5_5 = hiScoreTargetStrings + 0x850;
-    sp16C = var_r6_4;
-    sp164 = 1;
-    var_r0_7 = 0;
-    sp168 = temp_r5_5;
-    sp24C = 1;
-    sp250 = temp_r5_5;
-    sp254 = var_r6_4;
-    if (((s32)temp_r30 != 0) && (temp_r3_2 != 0)) {
-        var_r0_7 = 1;
-    }
-    if (var_r0_7 != 0) {
-        var_r11_2 = p + 0x40;
-    } else {
-        var_r11_2 = sEmptyText;
-    }
-    temp_r0_3 = hiScoreTargetStrings + 0x85C;
-    sp160 = var_r11_2;
-    temp_r7 = hiScoreTargetStrings + 0x4D8;
-    sp15C = temp_r0_3;
-    temp_r5_6 = (s32)(p + 0x45);
-    temp_r8_2 = hiScoreTargetStrings + 0x870;
-    sp25C = temp_r0_3;
-    temp_r4_3 = (s32)(p + 0x59);
-    temp_r9 = hiScoreTargetStrings + 0x7F4;
-    sp158 = 1;
-    temp_r3_3 = p + 0x6D;
-    temp_r10_2 = hiScoreTargetStrings + 0x888;
-    sp258 = 1;
-    temp_r0_4 = (s32)(p + 0x81);
-    sp260 = var_r11_2;
-    sp14C = 1;
-    sp150 = temp_r7;
-    sp154 = temp_r5_6;
-    sp264 = 1;
-    sp268 = temp_r7;
-    sp26C = temp_r5_6;
-    sp140 = 1;
-    sp144 = temp_r8_2;
-    sp148 = temp_r4_3;
-    sp270 = 1;
-    sp274 = temp_r8_2;
-    sp278 = temp_r4_3;
-    sp134 = 1;
-    sp138 = temp_r9;
-    sp13C = (s32)temp_r3_3;
-    sp27C = 1;
-    sp280 = temp_r9;
-    sp284 = (s32)temp_r3_3;
-    sp128 = 1;
-    sp12C = temp_r10_2;
-    sp130 = temp_r0_4;
-    sp288 = 1;
-    sp28C = temp_r10_2;
-    sp290 = temp_r0_4;
-    if ((s32)temp_r30 != 0) {
-        var_r4_2 = sEmptyText;
-    } else {
-        var_r4_2 = p + 0x8B;
-    }
-    sp124 = var_r4_2;
-    sp11C = 1;
-    sp120 = &lbl_80559F54;
-    sp294 = 1;
-    sp298 = &lbl_80559F54;
-    sp29C = var_r4_2;
-    if ((s32)temp_r30 != 0) {
-        var_r3 = sEmptyText;
-    } else {
-        var_r3 = getLocalizedText(hiScoreTargetStrings + 0x898);
-    }
-    temp_r0_5 = hiScoreTargetStrings + 0x8B0;
-    sp118 = var_r3;
-    temp_r10_3 = hiScoreTargetStrings + 0x8BC;
-    sp2A8 = var_r3;
-    temp_r9_2 = (s32)(p + 0x95);
-    temp_r12 = hiScoreTargetStrings + 0x8CC;
-    sp114 = temp_r0_5;
-    temp_r8_3 = (s32)(p + 0x149);
-    temp_r28 = hiScoreTargetStrings + 0x8DC;
-    sp2A4 = temp_r0_5;
-    temp_r7_2 = (s32)(p + 0xA9);
-    temp_r27 = hiScoreTargetStrings + 0x8EC;
-    sp110 = 1;
-    temp_r6_4 = (s32)(p + 0x15D);
-    temp_r26 = hiScoreTargetStrings + 0x8FC;
-    sp2A0 = 1;
-    temp_r5_7 = (s32)(p + 0xBD);
-    temp_r25 = hiScoreTargetStrings + 0x90C;
-    sp104 = 1;
-    temp_r4_4 = (s32)(p + 0x171);
-    temp_r24 = hiScoreTargetStrings + 0x91C;
-    sp108 = temp_r10_3;
-    temp_r3_4 = (s32)(p + 0xD1);
-    temp_r23 = hiScoreTargetStrings + 0x92C;
-    sp10C = temp_r9_2;
-    temp_r0_6 = (s32)(p + 0x185);
-    sp2AC = 1;
-    sp2B0 = temp_r10_3;
-    sp2B4 = temp_r9_2;
-    spF8 = 1;
-    spFC = temp_r12;
-    sp100 = temp_r8_3;
-    sp2B8 = 1;
-    sp2BC = temp_r12;
-    sp2C0 = temp_r8_3;
-    spEC = 1;
-    spF0 = temp_r28;
-    spF4 = temp_r7_2;
-    sp2C4 = 1;
-    sp2C8 = temp_r28;
-    sp2CC = temp_r7_2;
-    spE0 = 1;
-    spE4 = temp_r27;
-    spE8 = temp_r6_4;
-    sp2D0 = 1;
-    sp2D4 = temp_r27;
-    sp2D8 = temp_r6_4;
-    spD4 = 1;
-    spD8 = temp_r26;
-    spDC = temp_r5_7;
-    sp2DC = 1;
-    sp2E0 = temp_r26;
-    sp2E4 = temp_r5_7;
-    spC8 = 1;
-    spCC = temp_r25;
-    spD0 = temp_r4_4;
-    sp2E8 = 1;
-    sp2EC = temp_r25;
-    sp2F0 = temp_r4_4;
-    spBC = 1;
-    spC0 = temp_r24;
-    spC4 = temp_r3_4;
-    sp2F4 = 1;
-    sp2F8 = temp_r24;
-    sp2FC = temp_r3_4;
-    spB0 = 1;
-    spB4 = temp_r23;
-    spB8 = temp_r0_6;
-    temp_r12_2 = hiScoreTargetStrings + 0x93C;
-    sp304 = temp_r23;
-    temp_r9_3 = (s32)(p + 0xE5);
-    sp308 = temp_r0_6;
-    temp_r23_2 = hiScoreTargetStrings + 0x94C;
-    temp_r8_4 = (s32)(p + 0x199);
-    spA8 = temp_r12_2;
-    temp_r24_2 = hiScoreTargetStrings + 0x95C;
-    temp_r7_3 = (s32)(p + 0xF9);
-    sp310 = temp_r12_2;
-    temp_r25_2 = hiScoreTargetStrings + 0x96C;
-    temp_r6_5 = (s32)(p + 0x1AD);
-    sp300 = 1;
-    temp_r26_2 = hiScoreTargetStrings + 0x97C;
-    temp_r5_8 = (s32)(p + 0x10D);
-    spA4 = 1;
-    temp_r27_2 = hiScoreTargetStrings + 0x98C;
-    temp_r4_5 = (s32)(p + 0x1C1);
-    spAC = temp_r9_3;
-    temp_r28_2 = hiScoreTargetStrings + 0x99C;
-    temp_r3_5 = (s32)(p + 0x121);
-    sp30C = 1;
-    temp_r12_3 = hiScoreTargetStrings + 0x9AC;
-    temp_r0_7 = (s32)(p + 0x1D5);
-    sp314 = temp_r9_3;
-    sp98 = 1;
-    sp9C = temp_r23_2;
-    spA0 = temp_r8_4;
-    sp318 = 1;
-    sp31C = temp_r23_2;
-    sp320 = temp_r8_4;
-    sp8C = 1;
-    sp90 = temp_r24_2;
-    sp94 = temp_r7_3;
-    sp324 = 1;
-    sp328 = temp_r24_2;
-    sp32C = temp_r7_3;
-    sp80 = 1;
-    sp84 = temp_r25_2;
-    sp88 = temp_r6_5;
-    sp330 = 1;
-    sp334 = temp_r25_2;
-    sp338 = temp_r6_5;
-    sp74 = 1;
-    sp78 = temp_r26_2;
-    sp7C = temp_r5_8;
-    sp33C = 1;
-    sp340 = temp_r26_2;
-    sp344 = temp_r5_8;
-    sp68 = 1;
-    sp6C = temp_r27_2;
-    sp70 = temp_r4_5;
-    sp348 = 1;
-    sp34C = temp_r27_2;
-    sp350 = temp_r4_5;
-    sp5C = 1;
-    sp60 = temp_r28_2;
-    sp64 = temp_r3_5;
-    sp354 = 1;
-    sp358 = temp_r28_2;
-    sp35C = temp_r3_5;
-    sp50 = 1;
-    sp54 = temp_r12_3;
-    sp58 = temp_r0_7;
-    sp360 = 1;
-    sp364 = temp_r12_3;
-    sp368 = temp_r0_7;
-    temp_r0_8 = hiScoreTargetStrings + 0x9BC;
-    sp44 = 1;
-    temp_r6_6 = p + 0x135;
-    temp_r7_4 = hiScoreTargetStrings + 0x9CC;
-    sp48 = temp_r0_8;
-    temp_r5_9 = p + 0x1E9;
-    temp_r8_5 = hiScoreTargetStrings + 0x9DC;
-    sp370 = temp_r0_8;
-    temp_r4_6 = (s32)(p + 0x225);
-    temp_r9_4 = hiScoreTargetStrings + 0x9F0;
-    sp4C = (s32)temp_r6_6;
-    temp_r3_6 = p + 0x1FD;
-    sp36C = 1;
-    sp374 = (s32)temp_r6_6;
-    var_r10 = hiScoreTargetStrings + 0xA24;
-    sp38 = 1;
-    sp3C = temp_r7_4;
-    sp40 = (s32)temp_r5_9;
-    sp378 = 1;
-    sp37C = temp_r7_4;
-    sp380 = (s32)temp_r5_9;
-    sp2C = 1;
-    sp30 = temp_r8_5;
-    sp34 = temp_r4_6;
-    sp384 = 1;
-    sp388 = temp_r8_5;
-    sp38C = temp_r4_6;
-    sp20 = 1;
-    sp24 = temp_r9_4;
-    sp28 = (s32)temp_r3_6;
-    sp390 = 1;
-    sp394 = temp_r9_4;
-    sp398 = (s32)temp_r3_6;
-    sp14 = 4;
-    sp18 = hiScoreTargetStrings + 0xA04;
-    if ((s32)temp_r30 != 0) {
-        var_r10 = hiScoreTargetStrings + 0xA14;
-    }
-    temp_r11 = hiScoreTargetStrings + 0xA30;
-    temp_r6_7 = p + 0x23C;
-    sp1C = var_r10;
-    var_r23 = p + 0x2C;
-    var_r5 = &lbl_80559F64;
-    sp39C = sp14;
-    var_r12 = 0x14;
-    sp3A0 = sp18;
-    sp3A4 = var_r10;
-    sp8 = 2;
-    spC = temp_r11;
-    sp10 = (s32)temp_r6_7;
-    sp3A8 = 2;
-    sp3AC = temp_r11;
-    sp3B0 = (s32)temp_r6_7;
-    sp3B4 = lbl_802FAA40[0];
-    sp3B8 = lbl_802FAA40[1];
-    sp3BC = lbl_802FAA40[2];
-    while ((s8)(*var_r23++ = *var_r5++) != 0) {
-        if (--var_r12 <= 0) { var_r23[-1] = 0; break; }
-    }
-    var_r6_5 = p + 0x40;
-    var_r4_3 = &lbl_80559F68;
-    var_r5_2 = 5;
-    while ((s8)(*var_r6_5++ = *var_r4_3++) != 0) {
-        if (--var_r5_2 <= 0) { var_r6_5[-1] = 0; break; }
-    }
-    var_r6_6 = p + 0x45;
-    var_r4_4 = &lbl_80559F6C;
-    var_r5_3 = 0x14;
-    while ((s8)(*var_r6_6++ = *var_r4_4++) != 0) {
-        if (--var_r5_3 <= 0) { var_r6_6[-1] = 0; break; }
-    }
-    var_r6_7 = p + 0x59;
-    var_r4_5 = &lbl_80559F70;
-    var_r5_4 = 0x14;
-    while ((s8)(*var_r6_7++ = *var_r4_5++) != 0) {
-        if (--var_r5_4 <= 0) { var_r6_7[-1] = 0; break; }
-    }
-    var_r6_8 = p + 0x6D;
-    var_r4_6 = &lbl_80559F74;
-    var_r5_5 = 0x14;
-    while ((s8)(*var_r6_8++ = *var_r4_6++) != 0) {
-        if (--var_r5_5 <= 0) { var_r6_8[-1] = 0; break; }
-    }
-    var_r3_2 = __AXGetStackHead(3);
-    var_r6_9 = p + 0x81;
-    var_r5_6 = 0xA;
-    while ((s8)(*var_r6_9++ = *var_r3_2++) != 0) {
-        if (--var_r5_6 <= 0) { var_r6_9[-1] = 0; break; }
-    }
-    var_r3_3 = __AXGetStackHead(2);
-    var_r6_10 = p + 0x8B;
-    var_r5_7 = 0xA;
-    while ((s8)(*var_r6_10++ = *var_r3_3++) != 0) {
-        if (--var_r5_7 <= 0) { var_r6_10[-1] = 0; break; }
-    }
-    var_r4_7 = hiScoreTargetStrings + 0xA44;
-    var_r6_11 = p + 0x1FD;
-    var_r5_8 = 0x28;
-    while ((s8)(*var_r6_11++ = *var_r4_7++) != 0) {
-        if (--var_r5_8 <= 0) { var_r6_11[-1] = 0; break; }
-    }
-    var_ctr_2 = 9;
-    var_r8 = p + 0x95;
-    var_r9 = p + 0x149;
-    do {
-        var_r7_4 = var_r8;
-        var_r5_9 = hiScoreTargetStrings + 0xA50;
-        var_r6_12 = 0x14;
-        while ((s8)(*var_r7_4++ = *var_r5_9++) != 0) {
-            if (--var_r6_12 <= 0) { var_r7_4[-1] = 0; break; }
-        }
-        var_r7_5 = var_r9;
-        var_r5_10 = &lbl_80559F78;
-        var_r6_13 = 0x14;
-        while ((s8)(*var_r7_5++ = *var_r5_10++) != 0) {
-            if (--var_r6_13 <= 0) { var_r7_5[-1] = 0; break; }
-        }
-        var_r8 += 0x14;
-        var_r9 += 0x14;
-        var_ctr_2 -= 1;
-    } while (var_ctr_2 != 0);
+
     *(s32 *)(p + 0x23C) = (s32)getDifficultySceneType() + 1;
-    *(s32 *)(p + 0x1C) = addAnimByName(*(s32 *)(p + 8), hiScoreTargetStrings + 0xA60, &sp1E0);
-    *(s32 *)(p + 0x10) = (s32)createSoundObject(hiScoreTargetStrings + 0xA74, 1);
-    *(s32 *)(p + 0x14) = (s32)createSoundObject(hiScoreTargetStrings + 0xA84, 1);
-    *(s32 *)(p + 0x18) = (s32)createSoundObject(hiScoreTargetStrings + 0xA9C, 1);
+    *(s32 *)(p + 0x1C) = addAnimByName(*(s32 *)(p + 8), base + 0xA60, u.table);
+    *(s32 *)(p + 0x10) = (s32)createSoundObject(base + 0xA74, 1);
+    *(s32 *)(p + 0x14) = (s32)createSoundObject(base + 0xA84, 1);
+    *(s32 *)(p + 0x18) = (s32)createSoundObject(base + 0xA9C, 1);
 }
 
 #pragma scheduling 603
