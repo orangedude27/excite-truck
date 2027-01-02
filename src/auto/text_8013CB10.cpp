@@ -3693,6 +3693,8 @@ extern "C" void updateRecordTimeBonus(void *arg0, void *arg1) {
   extern "C" f32 lbl_8042FB3C_arr[8];
 #pragma push
 #pragma processor 750
+/* Rounded time-bonus score for the zone entry at index arg1:
+ * bonusX * entry[0x10] * entry[0xC], rounded with the +-0.5 epsilon rule. */
 extern "C" s32 getZoneEntryBonusScore(void *arg0, s32 arg1)
 {
   u8 *table;
