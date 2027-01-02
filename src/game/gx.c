@@ -333,7 +333,7 @@ void gxDrawDoneCallback(void) {
     extern unsigned long long KERNEL_GetTimeUs(void);
     extern float int64ToFloat(unsigned int, unsigned int);
     extern void resolveZQueries(void);
-    extern char lbl_8034BE20[];
+    extern char sUnhandledDrawSyncTokenMsg[];
     extern float lbl_8055D0B0, sNinetyNineFloat;
     extern unsigned int lbl_8055FD10, lbl_8055FD14;
     extern char gGxSyncDone;
@@ -358,7 +358,7 @@ void gxDrawDoneCallback(void) {
         resolveZQueries();
         break;
     default:
-        Abend_Panic(lbl_8034BE20, syncToken);
+        Abend_Panic(sUnhandledDrawSyncTokenMsg, syncToken);
         break;
     }
 }
