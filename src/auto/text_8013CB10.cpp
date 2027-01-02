@@ -323,7 +323,7 @@ extern "C" f32 lbl_80561594;
 extern "C" f32 lbl_80561598;
 extern "C" f32 lbl_8056159C;
 extern "C" f32 getTimerFraction(f32 *);
-extern "C" u8 lbl_8042FB3C[];
+extern "C" u8 gTimeBonusParams[];
 extern "C" char lbl_8032C96C[];
 extern "C" void destroyEntrySetHolder(int, int);
 extern "C" void setFloatField(void *, f32);
@@ -952,7 +952,7 @@ extern "C" void *fn_8013D2C4(void *arg0, void *arg1) {
         if (docB != 0 && ((V08_10 *)docB)->v10(&sConfigStr) != 0) {
             attr = ((V08_10 *)docB)->v08(&sConfigStr);
         }
-        initTimeBonusParams(lbl_8042FB3C, attr);
+        initTimeBonusParams(gTimeBonusParams, attr);
         void **p64 = operatorNew(8, (void *)(base + 0xC0));
         if (p64 != 0) {
             p64 = (void **)loadPathGroups(p64, (TPathDocument *)docA);
@@ -966,10 +966,10 @@ extern "C" void *fn_8013D2C4(void *arg0, void *arg1) {
         Abend_Panic(base + 0xCC, buf);
         *(s32 *)(self + 0x64) = 0;
     }
-    addFloatSliderRow(base + 0xE8, lbl_8042FB3C + 0x24, kHalfScalar, lbl_805614C8, lbl_805614CC);
-    addFloatSliderRow(base + 0xFC, lbl_8042FB3C + 0x20, lbl_805614CC, lbl_805614C4, lbl_805614CC);
-    addFloatSliderRow(base + 0x110, lbl_8042FB3C + 0x1C, lbl_805614CC, lbl_805614D0, lbl_805614CC);
-    addFloatSliderRow(base + 0x120, lbl_8042FB3C + 0x18, lbl_805614C4, lbl_805614D4, lbl_805614C4);
+    addFloatSliderRow(base + 0xE8, gTimeBonusParams + 0x24, kHalfScalar, lbl_805614C8, lbl_805614CC);
+    addFloatSliderRow(base + 0xFC, gTimeBonusParams + 0x20, lbl_805614CC, lbl_805614C4, lbl_805614CC);
+    addFloatSliderRow(base + 0x110, gTimeBonusParams + 0x1C, lbl_805614CC, lbl_805614D0, lbl_805614CC);
+    addFloatSliderRow(base + 0x120, gTimeBonusParams + 0x18, lbl_805614C4, lbl_805614D4, lbl_805614C4);
     *(f32 *)(self + 0x268) = lbl_805614AC;
     ((void (*)(s32, const char *, void *))LoadFloatOption)(4, base + 0x12C, self + 0x268);
     const char *s1 = base + 0x13C;
@@ -1422,7 +1422,7 @@ extern "C" f64 mslSqrt(f32);
 }
 
 /* The game's one global time-bonus / race-rule block (the .bss block
- * lbl_8042FB3C, 0x3C bytes).  initTimeBonusParams fills it from the zone's attribute
+ * gTimeBonusParams, 0x3C bytes).  initTimeBonusParams fills it from the zone's attribute
  * set; the HUD, the path-following code and the scoring code read it back.
  * The four fields the debug menu exposes carry the names at
  * zoneHudLayout+0xE8 ("Time-Bonus Freeze"), +0xFC ("Time-Bonus Fadeout"),
@@ -1448,7 +1448,7 @@ struct TimeBonusParams {
 };
 
 /* The one global instance of that block, filled by initTimeBonusParams. */
-#define gTimeBonus (*(TimeBonusParams *)lbl_8042FB3C)
+#define gTimeBonus (*(TimeBonusParams *)gTimeBonusParams)
 
 #pragma scheduling invalid_target
 // Fill the game's one TimeBonusParams block from the zone's attribute set
@@ -1664,7 +1664,7 @@ extern "C" void fn_8013EB30(void *arg0) {
     u8 *item = *(u8 **)(obj + 0x104);
     if (item != 0) {
         s32 idx = *(s32 *)(obj + 0xE8);
-        s32 total = *(s32 *)(lbl_8042FB3C + 4);
+        s32 total = *(s32 *)(gTimeBonusParams + 4);
         if (total - idx < 3) {
             Vec3 a;
             if (item[0x1E] != 0) {
@@ -1702,7 +1702,7 @@ extern "C" void fn_8013EB30(void *arg0) {
                 a.f[1] = y;
                 r7 = 0;
                 r9 = 0x48;
-                if (groupIdx == *(s32 *)(lbl_8042FB3C + 0x14) - 1) {
+                if (groupIdx == *(s32 *)(gTimeBonusParams + 0x14) - 1) {
                     r7 = 0x48;
                     r9 = 0x72;
                 }
@@ -1962,10 +1962,10 @@ extern "C" void drawZoneHudGauge(const void *hudObj, const void *arg1, const voi
             scale = 1.0f;
         }
         delta = getCurrentGameTime() - *(f32 *)(hudBytes + 0x84);
-        delta -= *(f32 *)(lbl_8042FB3C + 0x24);
+        delta -= *(f32 *)(gTimeBonusParams + 0x24);
         {
             f32 zero = kZeroScalar;
-            f32 span = *(f32 *)(lbl_8042FB3C + 0x20);
+            f32 span = *(f32 *)(gTimeBonusParams + 0x20);
             f32 value = lbl_805614AC;
             delta -= zero;
             f32 ratio = delta / (span - zero);
@@ -2165,10 +2165,10 @@ extern "C" void fn_8013F918(void *arg0, void *arg1, void *arg2)
     ((void (*)(s32, s32, void *, f32, f32, f32, ...)) drawScaledText)(col, 0xC, &lbl_8032C96C, res, kZeroScalar, layoutYToScreenY(outA[1]));
   }
   f32 x = *((f32 *) (b + 0x94));
-  temp = *((f32 *) (lbl_8042FB3C + 8));
+  temp = *((f32 *) (gTimeBonusParams + 8));
   if (x < temp)
   {
-    f32 q = x / (*((f32 *) (lbl_8042FB3C + 8)));
+    f32 q = x / (*((f32 *) (gTimeBonusParams + 8)));
     f32 one = 1.0f;
     f32 diff = one - q;
     f32 alpha = 255.0f * diff;
@@ -3004,7 +3004,7 @@ extern "C" u8 *findCarNextCheckpoint(u8 *, s32);
 extern "C" f32 getCurrentGameTime(void);
 extern "C" f32 kZeroScalar, kHalfScalar, timeBonusCap, k6Point75Seconds;
 extern "C" u8 suddenDeathModeActive;
-extern "C" u8 lbl_8042FB3C[];
+extern "C" u8 gTimeBonusParams[];
 #pragma scheduling on
 /** Per-frame update of the challenge manager.  Fires the intro flag once the
  * green-flag countdown drops below the threshold, then - while the manager's
@@ -3035,7 +3035,7 @@ extern "C" void updateChallengeManager(char *manager) {
         f32 zero = kZeroScalar;
         f32 now;
         f32 decayRate = timeBonusDecayPerFrame;
-        bonusParams = lbl_8042FB3C;
+        bonusParams = gTimeBonusParams;
         volumeTable = lbl_802F93B0;
         for (i = 0; i < *(s32 *)(self + 0xBC); i++) {
             entry = getItemRecord(self, i);
@@ -3494,7 +3494,7 @@ done:
 }
 
 extern "C" f32 getCurrentGameTime(void);
-extern "C" u8 lbl_8042FB3C[];
+extern "C" u8 gTimeBonusParams[];
 #pragma scheduling on
 /* Recomputes a challenge record's time-bonus rank from the current game time
  * and the zone entry's bonus fields: sets the record's state word at +0 to
@@ -3510,18 +3510,18 @@ extern "C" void updateRecordTimeBonus(void *arg0, void *arg1) {
     temp = (f32 *)(b + 0xB4);
     *temp = getGameElapsedSeconds(b + 0xB0);
     f32 time = getCurrentGameTime() - *(f32 *)(b + 0x84);
-    time -= *(f32 *)(lbl_8042FB3C + 0x24);
+    time -= *(f32 *)(gTimeBonusParams + 0x24);
     f32 one = kZeroScalar;
-    f32 span = *(f32 *)(lbl_8042FB3C + 0x20);
+    f32 span = *(f32 *)(gTimeBonusParams + 0x20);
     f32 value = lbl_805614AC;
-    f32 position = *(f32 *)(lbl_8042FB3C + 0x1C);
+    f32 position = *(f32 *)(gTimeBonusParams + 0x1C);
     time -= one;
     f32 ratio = time / (span - one);
     value = value < ratio ? value : ratio;
     value = value > kZeroScalar ? value : kZeroScalar;
     f32 result = position + value * (kZeroScalar - position);
     if (result > kZeroScalar) {
-        f32 current = *(f32 *)(lbl_8042FB3C + 0x1C);
+        f32 current = *(f32 *)(gTimeBonusParams + 0x1C);
         f32 rounded;
         if (!(current < kZeroScalar)) {
             rounded = kHalfScalar + current;
@@ -3552,24 +3552,24 @@ extern "C" void updateRecordTimeBonus(void *arg0, void *arg1) {
     *(s32 *)(b + 0x5C) = *(s32 *)(getCurrentZoneEntry(a) + 0x10);
     *(s32 *)(b + (s32)0x48) = *(s32 *)(getCurrentZoneEntry(a) + 0xC);
     *(s32 *)(b + 0x4C) = 1;
-    if (*(s32 *)(b + 0x100) == *(s32 *)(lbl_8042FB3C + 4))
-        *(s32 *)(b + 0x58) = (*(s32 *)(a + 0x68) + 1) * *(s32 *)(lbl_8042FB3C + 0x2C);
+    if (*(s32 *)(b + 0x100) == *(s32 *)(gTimeBonusParams + 4))
+        *(s32 *)(b + 0x58) = (*(s32 *)(a + 0x68) + 1) * *(s32 *)(gTimeBonusParams + 0x2C);
     else *(s32 *)(b + 0x58) = 0;
     *(s32 *)(b + 0x50) = 1;
     *(s32 *)(b + 0x54) = *(s32 *)b;
     time = getCurrentGameTime() - *(f32 *)(b + 0x84);
-    time -= *(f32 *)(lbl_8042FB3C + 0x24);
+    time -= *(f32 *)(gTimeBonusParams + 0x24);
     one = kZeroScalar;
-    span = *(f32 *)(lbl_8042FB3C + 0x20);
+    span = *(f32 *)(gTimeBonusParams + 0x20);
     value = lbl_805614AC;
-    position = *(f32 *)(lbl_8042FB3C + 0x1C);
+    position = *(f32 *)(gTimeBonusParams + 0x1C);
     time -= one;
     ratio = time / (span - one);
     value = value < ratio ? value : ratio;
     value = value > kZeroScalar ? value : kZeroScalar;
     result = position + value * (kZeroScalar - position);
     if (result > kZeroScalar) {
-        f32 current = *(f32 *)(lbl_8042FB3C + 0x1C);
+        f32 current = *(f32 *)(gTimeBonusParams + 0x1C);
         f32 rounded;
         if (!(current < kZeroScalar)) {
             rounded = kHalfScalar + current;
@@ -3623,7 +3623,7 @@ extern "C" void updateRecordTimeBonus(void *arg0, void *arg1) {
 }
   extern "C" f32 __fabsf(f32);
 #pragma scheduling invalid_target
-/* Per-checkpoint car-entry update: bump the checkpoint counter (+0xE4), keep its peak (+0xE0) and running total (+0xE8); if the one-shot flag (+0xF8) is set, clear it and advance the +0x94 accumulator toward the lbl_805614AC cap while snapshotting pending counts/timers (as in updateCarEntryState); every time the counter hits a multiple of the config interval at lbl_8042FB3C+0xC, record the +0xB8 timer elapsed into +0xBC. */ extern "C" void recordCarEntryCheckpoint(void *arg0)
+/* Per-checkpoint car-entry update: bump the checkpoint counter (+0xE4), keep its peak (+0xE0) and running total (+0xE8); if the one-shot flag (+0xF8) is set, clear it and advance the +0x94 accumulator toward the lbl_805614AC cap while snapshotting pending counts/timers (as in updateCarEntryState); every time the counter hits a multiple of the config interval at gTimeBonusParams+0xC, record the +0xB8 timer elapsed into +0xBC. */ extern "C" void recordCarEntryCheckpoint(void *arg0)
 {
   u8 *base = (u8 *) arg0;
   s32 tmp5 = (*((s32 *) (base + 0xE4))) + 1;
@@ -3685,7 +3685,7 @@ extern "C" void updateRecordTimeBonus(void *arg0, void *arg1) {
       }
     }
   }
-  if (((*((s32 *) (base + 0xE4))) % (*((s32 *) (lbl_8042FB3C + 0xC)))) == 0)
+  if (((*((s32 *) (base + 0xE4))) % (*((s32 *) (gTimeBonusParams + 0xC)))) == 0)
   {
     *((f32 *) (base + 0xBC)) = getGameElapsedSeconds(base + 0xB8);
   }
@@ -3706,7 +3706,7 @@ extern "C" s32 getZoneEntryBonusScore(void *arg0, s32 arg1)
   f32 value;
   f32 out;
   table = *((u8 **) (((u8 *) arg0) + 0x64));
-  scale = *((f32 *) (lbl_8042FB3C + 0x1C));
+  scale = *((f32 *) (gTimeBonusParams + 0x1C));
   items = *((u8 **) (table + 4));
   __repair_rows: { item = items + (arg1 * 0x14); }
 if (0) goto __repair_rows;
@@ -4087,7 +4087,7 @@ extern "C" void fn_80142D4C(void *arg0)
       *((f32 *) (p + 0xF0)) = -999.9f;
       *((s32 *) (p + 0x100)) = 0;
       *((s32 *) (p + 0xFC)) = 0;
-      *((f32 *) (p + 0x108)) = *((f32 *) (lbl_8042FB3C + 0x18));
+      *((f32 *) (p + 0x108)) = *((f32 *) (gTimeBonusParams + 0x18));
       *((u8 *) (p + 0x92)) = 0;
       *((u8 *) (p + 0x91)) = 0;
       *((u8 *) (p + 0x90)) = 0;
