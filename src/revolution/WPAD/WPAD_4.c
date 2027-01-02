@@ -6960,7 +6960,14 @@ void decodeInputReport35(s32 chan, u8 *data)
 /* Empty WPAD stub: the original ROM has only blr here. */ void noopWpadStub(void) {
 }
 
-// WPADiDecodeReport: WPAD data processing
+/**
+ * Decode one 35-byte WPAD report into the channel's double-buffered status struct:
+ * button/status bits, the accelerometer axes minus their zero-g offsets, four IR
+ * objects (x==0x3FF or y==0x2FF marks "no object"), then the decrypted extension
+ * bytes -- FightSit stick or Classic Control in CL mode 1-3 -- recording first-run
+ * calibration centers and clamping sticks/triggers; finally the RX buffer index is
+ * flipped with interrupts disabled.
+ */
 void WPADiDecodeReport(s32 chan, u8 *data)
 {
   typedef struct 
@@ -6968,7 +6975,7 @@ void WPADiDecodeReport(s32 chan, u8 *data)
     u8 _head[0xA0];
     u8 rxBufs[2][RX_BUFFER_SIZE];
     u8 _gap160[0x780 - 0x160];
-    u32 UNK_0x780;
+    u32 extConnected;
     u8 _gap784[0x788 - 0x784];
     u32 extDisconnected;
     u8 _gap78C[0x7B4 - 0x78C];
@@ -6982,106 +6989,106 @@ void WPADiDecodeReport(s32 chan, u8 *data)
     s32 status;
     u8 _gap800;
     u8 extType;
-    u8 UNK_0x802;
+    u8 clMode;
     u8 _gap803;
     u16 dpdSize;
     u8 rxBufIndex;
     u8 _gap807[0x851 - 0x807];
-    u8 UNK_0x851;
+    u8 calibrated;
   } CBView;
   CBView *cb;
-  volatile s8 *buf;
-  WPADStatus *st;
+  volatile s8 *statusBuf;
+  WPADStatus *status;
   WPADFSStatus *fs;
   WPADCLStatus *cl;
-  u32 offset;
-  s16 x;
-  s16 y;
+  u32 i;
+  s16 deltaX;
+  s16 deltaY;
   s16 v;
-  s32 enabled;
+  s32 irqState;
 
   cb = (CBView *) gWPADCBs[(u8) chan];
-  buf = (volatile s8 *) cb->rxBufs[cb->rxBufIndex];
-  for (offset = 0; offset < 96; offset++)
+  statusBuf = (volatile s8 *) cb->rxBufs[cb->rxBufIndex];
+  for (i = 0; i < 96; i++)
   {
-    buf[offset] = 0;
+    statusBuf[i] = 0;
   }
 
-  st = (WPADStatus *) buf;
-  *((u16 *) buf) = ((((u16) data[2]) << 8) | data[1]) & 0x9F1F;
+  status = (WPADStatus *) statusBuf;
+  *((u16 *) statusBuf) = ((((u16) data[2]) << 8) | data[1]) & 0x9F1F;
   if (cb->dataFormat <= 8U)
   {
-    buf[0x29] = cb->status;
+    statusBuf[0x29] = cb->status;
   }
   else if (cb->status == 0)
   {
-    buf[0x29] = -4;
+    statusBuf[0x29] = -4;
   }
-  buf[0x28] = cb->extType;
+  statusBuf[0x28] = cb->extType;
   cb->extDisconnected = (s32) (data[1] & 0x80) >> 7;
-  st->accX = (s16)((s16)((s16)(data[3] << 2) & ~3) | ((s16)(data[1] >> 5) & 3)) - cb->accX0g;
-  st->accY = (s16)((s16)((s16)(data[4] << 2) & ~3) | (s16)((s16)(data[2] >> 4) & 2)) - cb->accY0g;
-  st->accZ = (s16)((s16)((s16)(data[5] << 2) & ~3) | (s16)((s16)(data[2] >> 5) & 2)) - cb->accZ0g;
+  status->accX = (s16)((s16)((s16)(data[3] << 2) & ~3) | ((s16)(data[1] >> 5) & 3)) - cb->accX0g;
+  status->accY = (s16)((s16)((s16)(data[4] << 2) & ~3) | (s16)((s16)(data[2] >> 4) & 2)) - cb->accY0g;
+  status->accZ = (s16)((s16)((s16)(data[5] << 2) & ~3) | (s16)((s16)(data[2] >> 5) & 2)) - cb->accZ0g;
 
-  st->obj[0].x = (s16) (u16) data[6] | ((data[8] << 4) & 0x300);
-  st->obj[0].y = 0x2FF - (s16) ((s16) (u16) data[7] | ((data[8] << 2) & 0x300));
-  if (st->obj[0].x == 0x3FF || st->obj[0].y == 0x2FF)
+  status->obj[0].x = (s16) (u16) data[6] | ((data[8] << 4) & 0x300);
+  status->obj[0].y = 0x2FF - (s16) ((s16) (u16) data[7] | ((data[8] << 2) & 0x300));
+  if (status->obj[0].x == 0x3FF || status->obj[0].y == 0x2FF)
   {
-    st->obj[0].x = 0;
-    st->obj[0].y = 0x2FF;
-    st->obj[0].size = 0;
+    status->obj[0].x = 0;
+    status->obj[0].y = 0x2FF;
+    status->obj[0].size = 0;
   }
   else
   {
-    st->obj[0].size = cb->dpdSize;
+    status->obj[0].size = cb->dpdSize;
   }
-  st->obj[0].traceId = 0;
+  status->obj[0].traceId = 0;
 
-  st->obj[1].x = (s16) (u16) data[9] | ((data[8] & 3) << 8);
-  st->obj[1].y = 0x2FF - (s16) ((s16) (u16) data[10] | ((data[8] << 6) & 0x300));
-  if (st->obj[1].x == 0x3FF || st->obj[1].y == 0x2FF)
+  status->obj[1].x = (s16) (u16) data[9] | ((data[8] & 3) << 8);
+  status->obj[1].y = 0x2FF - (s16) ((s16) (u16) data[10] | ((data[8] << 6) & 0x300));
+  if (status->obj[1].x == 0x3FF || status->obj[1].y == 0x2FF)
   {
-    st->obj[1].x = 0;
-    st->obj[1].y = 0x2FF;
-    st->obj[1].size = 0;
+    status->obj[1].x = 0;
+    status->obj[1].y = 0x2FF;
+    status->obj[1].size = 0;
   }
   else
   {
-    st->obj[1].size = cb->dpdSize;
+    status->obj[1].size = cb->dpdSize;
   }
-  st->obj[1].traceId = 1;
+  status->obj[1].traceId = 1;
 
-  st->obj[2].x = (s16) (u16) data[11] | ((data[13] << 4) & 0x300);
-  st->obj[2].y = 0x2FF - (s16) ((s16) (u16) data[12] | ((data[13] << 2) & 0x300));
-  if (st->obj[2].x == 0x3FF || st->obj[2].y == 0x2FF)
+  status->obj[2].x = (s16) (u16) data[11] | ((data[13] << 4) & 0x300);
+  status->obj[2].y = 0x2FF - (s16) ((s16) (u16) data[12] | ((data[13] << 2) & 0x300));
+  if (status->obj[2].x == 0x3FF || status->obj[2].y == 0x2FF)
   {
-    st->obj[2].x = 0;
-    st->obj[2].y = 0x2FF;
-    st->obj[2].size = 0;
+    status->obj[2].x = 0;
+    status->obj[2].y = 0x2FF;
+    status->obj[2].size = 0;
   }
   else
   {
-    st->obj[2].size = cb->dpdSize;
+    status->obj[2].size = cb->dpdSize;
   }
-  st->obj[2].traceId = 2;
+  status->obj[2].traceId = 2;
 
-  st->obj[3].x = (s16) (u16) data[14] | ((data[13] << 8) & 0xC00);
-  st->obj[3].y = 0x2FF - (s16) ((s16) (u16) data[15] | ((data[13] << 6) & 0x300));
-  if (st->obj[3].x == 0x3FF || st->obj[3].y == 0x2FF)
+  status->obj[3].x = (s16) (u16) data[14] | ((data[13] << 8) & 0xC00);
+  status->obj[3].y = 0x2FF - (s16) ((s16) (u16) data[15] | ((data[13] << 6) & 0x300));
+  if (status->obj[3].x == 0x3FF || status->obj[3].y == 0x2FF)
   {
-    st->obj[3].x = 0;
-    st->obj[3].y = 0x2FF;
-    st->obj[3].size = 0;
+    status->obj[3].x = 0;
+    status->obj[3].y = 0x2FF;
+    status->obj[3].size = 0;
   }
   else
   {
-    st->obj[3].size = cb->dpdSize;
+    status->obj[3].size = cb->dpdSize;
   }
-  st->obj[3].traceId = 3;
+  status->obj[3].traceId = 3;
 
   memcpy(gWPADRawExtScratch, data + 16, 6);
   WPADiDecode(chan, data + 16, 6, 0);
-  if (cb->UNK_0x780 != 0)
+  if (cb->extConnected != 0)
   {
     if (cb->extType == 1)
     {
@@ -7092,42 +7099,42 @@ void WPADiDecodeReport(s32 chan, u8 *data)
       fs->fsAccY = (s16) (((s16) (((s16) (((s16) (data[19] << 2)) & (~3))) | (((s16) (data[21] >> 4)) & 3))) - cb->extCalib.fs.accY0g);
       fs->fsAccZ = (s16) (((s16) (((s16) (((s16) (data[20] << 2)) & (~3))) | (data[21] >> 6))) - cb->extCalib.fs.accZ0g);
       fs->button |= ((~data[21]) & 3) << 13;
-      if (cb->UNK_0x851 == 0)
+      if (cb->calibrated == 0)
       {
-        cb->UNK_0x851 = 1;
+        cb->calibrated = 1;
         cb->extCalib.fs.stickXCenter = fs->fsStickX;
         cb->extCalib.fs.stickYCenter = fs->fsStickY;
       }
-      x = ((u8) fs->fsStickX) - ((u8) cb->extCalib.fs.stickXCenter);
-      y = ((u8) fs->fsStickY) - ((u8) cb->extCalib.fs.stickYCenter);
-      if (x < (-128))
+      deltaX = ((u8) fs->fsStickX) - ((u8) cb->extCalib.fs.stickXCenter);
+      deltaY = ((u8) fs->fsStickY) - ((u8) cb->extCalib.fs.stickYCenter);
+      if (deltaX < (-128))
       {
         fs->fsStickX = -128;
       }
-      else if (x > 127)
+      else if (deltaX > 127)
       {
         fs->fsStickX = 127;
       }
       else
       {
-        fs->fsStickX = x;
+        fs->fsStickX = deltaX;
       }
-      if (y < (-128))
+      if (deltaY < (-128))
       {
         fs->fsStickY = -128;
       }
-      else if (y > 127)
+      else if (deltaY > 127)
       {
         fs->fsStickY = 127;
       }
       else
       {
-        fs->fsStickY = y;
+        fs->fsStickY = deltaY;
       }
     }
     else if (cb->extType == 2)
     {
-      switch (cb->UNK_0x802)
+      switch (cb->clMode)
       {
         case 1:
           cl = (WPADCLStatus *) cb->rxBufs[cb->rxBufIndex];
@@ -7166,9 +7173,9 @@ void WPADiDecodeReport(s32 chan, u8 *data)
           break;
       }
 
-      if (cb->UNK_0x851 == 0)
+      if (cb->calibrated == 0)
       {
-        cb->UNK_0x851 = 1;
+        cb->calibrated = 1;
         cb->extCalib.cl.lStickXCenter = cl->clLStickX;
         cb->extCalib.cl.lStickYCenter = cl->clLStickY;
         cb->extCalib.cl.rStickXCenter = cl->clRStickX;
@@ -7176,85 +7183,85 @@ void WPADiDecodeReport(s32 chan, u8 *data)
         cb->extCalib.cl.triggerLZero = cl->clTriggerL;
         cb->extCalib.cl.triggerRZero = cl->clTriggerR;
       }
-      x = cl->clLStickX - cb->extCalib.cl.lStickXCenter;
-      y = cl->clLStickY - cb->extCalib.cl.lStickYCenter;
-      if (x < (-1024))
+      deltaX = cl->clLStickX - cb->extCalib.cl.lStickXCenter;
+      deltaY = cl->clLStickY - cb->extCalib.cl.lStickYCenter;
+      if (deltaX < (-1024))
       {
         cl->clLStickX = -1024;
       }
-      else if (x > 1023)
+      else if (deltaX > 1023)
       {
         cl->clLStickX = 1023;
       }
       else
       {
-        cl->clLStickX = x;
+        cl->clLStickX = deltaX;
       }
-      if (y < (-1024))
+      if (deltaY < (-1024))
       {
         cl->clLStickY = -1024;
       }
-      else if (y > 1023)
+      else if (deltaY > 1023)
       {
         cl->clLStickY = 1023;
       }
       else
       {
-        cl->clLStickY = y;
+        cl->clLStickY = deltaY;
       }
-      x = cl->clRStickX - cb->extCalib.cl.rStickXCenter;
-      y = cl->clRStickY - cb->extCalib.cl.rStickYCenter;
-      if (x < (-1024))
+      deltaX = cl->clRStickX - cb->extCalib.cl.rStickXCenter;
+      deltaY = cl->clRStickY - cb->extCalib.cl.rStickYCenter;
+      if (deltaX < (-1024))
       {
         cl->clRStickX = -1024;
       }
-      else if (x > 1023)
+      else if (deltaX > 1023)
       {
         cl->clRStickX = 1023;
       }
       else
       {
-        cl->clRStickX = x;
+        cl->clRStickX = deltaX;
       }
-      if (y < (-1024))
+      if (deltaY < (-1024))
       {
         cl->clRStickY = -1024;
       }
-      else if (y > 1023)
+      else if (deltaY > 1023)
       {
         cl->clRStickY = 1023;
       }
       else
       {
-        cl->clRStickY = y;
+        cl->clRStickY = deltaY;
       }
-      x = cl->clTriggerL - cb->extCalib.cl.triggerLZero;
-      y = cl->clTriggerR - cb->extCalib.cl.triggerRZero;
-      if (x < 0)
+      deltaX = cl->clTriggerL - cb->extCalib.cl.triggerLZero;
+      deltaY = cl->clTriggerR - cb->extCalib.cl.triggerRZero;
+      if (deltaX < 0)
       {
         cl->clTriggerL = 0;
       }
       else
       {
-        cl->clTriggerL = x;
+        cl->clTriggerL = deltaX;
       }
-      if (y < 0)
+      if (deltaY < 0)
       {
         cl->clTriggerR = 0;
       }
       else
       {
-        cl->clTriggerR = y;
+        cl->clTriggerR = deltaY;
       }
     }
-    if ((memcmp(gWPADRawExtScratch, sExtDisconnectedPattern, 6) == 0) && (((s8) buf[0x29]) == 0))
+    if ((memcmp(gWPADRawExtScratch, sExtDisconnectedPattern, 6) == 0) && (((s8) statusBuf[0x29]) == 0))
     {
-      buf[0x29] = -7;
+      statusBuf[0x29] = -7;
     }
   }
-  enabled = OSDisableInterrupts();
+  irqState = OSDisableInterrupts();
   cb->rxBufIndex = !cb->rxBufIndex;
-  OSRestoreInterrupts(enabled);
+  OSRestoreInterrupts(irqState);
 }
 
 // Empty placeholder: this WPAD function has no body in the original.
