@@ -36,7 +36,7 @@ struct Fmt { char f0; char f1; char f2; char f3; char lenCode; char conv; char f
 extern char *parse_format_80025258();
 extern char *longlong2str_80025A7C();
 extern char *long2str_80025854();
-extern char *float2str();
+extern char *float2str_8002620C();
 extern char *double2hex_80025D1C();
 
 static const char *volatile force_pool[] = {
