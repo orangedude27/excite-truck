@@ -540,11 +540,13 @@ void fn_80266388(int unused, int mode, float *matrix, void *pos, void *owner) {
     float t9, t11, tq0, tq2;
     if (mode == 0) {
         VObj_80266388 *camobj = *(VObj_80266388 **)((char *)owner + 0x270);
+        float temp;
         cam = camobj->vt->m18(camobj);
-        t11 = matrix[11]; t9 = matrix[9];
+        temp = matrix[11];
+        t11 = temp; t9 = matrix[9];
         p2[0] = t9; p2[1] = t11;
         samplePathAtPoint((Res_80266388 *)&r, cam, p2);
-        base = (r.p[7] + r.p[6] * r.f) + lbl_8055C4CC;
+        base = lbl_8055C4CC + (r.p[7] + r.p[6] * r.f);
         count = ((int (*)(void))getRealCarRecordCountAlias)();
         best = lbl_8055F49C;
         zero = lbl_80563C20;
@@ -626,11 +628,18 @@ void fn_80266388(int unused, int mode, float *matrix, void *pos, void *owner) {
     }
 }
 
-#pragma push
-#pragma processor 750
-#pragma use_lmw_stmw off
-void fn_80266A0C(float *fs, int unused, void *pos)
+#pragma cplusplus on
+extern "C" void fn_80266A0C(float *fs, int unused, void *pos)
 {
+  struct VObjCpp_80266A0C {
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void *m18();
+    virtual void v5();
+    virtual void *m20();
+  };
   typedef struct { float *p; float f; int pad; } Res12_80266A0C;
   typedef float (*FltFn_80266A0C)(int, float, float);
   float *opos;
@@ -663,8 +672,9 @@ void fn_80266A0C(float *fs, int unused, void *pos)
   fn_80274F74();
   if (isPhysicsReady() == 0)
   {
-    VObj_80266388 *camobj = *(VObj_80266388 **)(*(char **)((char *)fs + 0x140) + 0x270);
-    cam = camobj->vt->m18(camobj);
+    char *sel;
+    VObjCpp_80266A0C *camobj = *(VObjCpp_80266A0C **)(*(char **)((char *)fs + 0x140) + 0x270);
+    cam = camobj->m18();
     t11 = fs[0x84 / 4];
     t9 = fs[0x7C / 4];
     p2[0] = t9;
@@ -677,8 +687,8 @@ void fn_80266A0C(float *fs, int unused, void *pos)
     sel = 0;
     for (i = 0; i < count; i++)
     {
-      VObj_80266388 *ob = (VObj_80266388 *)getDeitySlot(i);
-      o = (char *)ob->vt->m20(ob);
+      VObjCpp_80266A0C *ob = (VObjCpp_80266A0C *)getDeitySlot(i);
+      o = (char *)ob->m20();
       opos = (float *)(o + 0x60);
       tq2 = opos[2];
       tq0 = opos[0];
@@ -709,9 +719,9 @@ void fn_80266A0C(float *fs, int unused, void *pos)
       a = lbl_80563C2C;
       ac = (a < t) ? a : t;
       a = (ac > lbl_80563C20) ? ac : lbl_80563C20;
+      b = lbl_80563C2C;
       ka = lbl_80563C20 + a * lbl_80563C2C;
       u = (best - lbl_8055F49C) / (lbl_80563C20 - lbl_8055F49C);
-      b = lbl_80563C2C;
       bc = (b < u) ? b : u;
       b = (bc > lbl_80563C20) ? bc : lbl_80563C20;
       kb = lbl_80563C20 + b * lbl_80563C2C;
@@ -814,7 +824,7 @@ void fn_80266A0C(float *fs, int unused, void *pos)
     }
   }
 }
-#pragma pop
+#pragma cplusplus reset
 
 #pragma pop
 
@@ -2211,7 +2221,7 @@ void fn_80268E94(void *arg0, int arg1)
   }
 }
 
-extern float lbl_80563CBC, lbl_80563CA0, lbl_80563CC0, lbl_80563CC4, lbl_80563CC8, lbl_80563CCC, lbl_80563CD0, lbl_80563CD4, lbl_80563CD8, lbl_80563CDC, lbl_80563CE0, lbl_80563CE4, lbl_80563CE8, lbl_80563CEC, lbl_80563CF0, lbl_8055C4B0;
+extern float SHAKE_GAIN, lbl_80563CA0, lbl_80563CC0, lbl_80563CC4, lbl_80563CC8, lbl_80563CCC, lbl_80563CD0, lbl_80563CD4, lbl_80563CD8, lbl_80563CDC, lbl_80563CE0, lbl_80563CE4, lbl_80563CE8, lbl_80563CEC, lbl_80563CF0, lbl_8055C4B0;
 extern char lbl_80346848[];
 extern void advanceRegionGroupCursor(void *);
 extern int fn_8026A698(void *, int);
@@ -2234,7 +2244,7 @@ extern void fn_80275B9C(void *, float, float, float);
 extern void fn_80277A14(void *, int);
 extern void Abend_Panic(char *, ...);
 extern int isCrowdCheerCameraMode(int);
-extern float lbl_80563CBC, lbl_80563CA0, lbl_80563CC0, lbl_80563CC4, lbl_80563CC8, lbl_80563CCC, lbl_80563CD0, lbl_80563CD4, lbl_80563CD8, lbl_80563CDC, lbl_80563CE0, lbl_80563CE4, lbl_80563CE8, lbl_80563CEC, lbl_80563CF0, lbl_8055C4B0, lbl_80563CA4;
+extern float SHAKE_GAIN, lbl_80563CA0, lbl_80563CC0, lbl_80563CC4, lbl_80563CC8, lbl_80563CCC, lbl_80563CD0, lbl_80563CD4, lbl_80563CD8, lbl_80563CDC, lbl_80563CE0, lbl_80563CE4, lbl_80563CE8, lbl_80563CEC, lbl_80563CF0, lbl_8055C4B0, lbl_80563CA4;
 #pragma scheduling invalid_target
 void updateCameraPerFrame(char *p, unsigned char *flag, int arg)
 {
@@ -2305,7 +2315,7 @@ void updateCameraPerFrame(char *p, unsigned char *flag, int arg)
   if (isPhysicsReady() == 0)
   {
     t = (*((float *) ((*((char **) (p + 0x140))) + 0x25d4)));
-    t = lbl_80563CBC * t;
+    t = SHAKE_GAIN * t;
     f3 = lbl_80563C2C;
     f3 = (f3 < t) ? (f3) : (t);
     if (((*((unsigned char *) (p + 0x138))) == 0) && ((*((unsigned char *) (p + 0x139))) == 0))
@@ -2675,7 +2685,7 @@ void *getCameraRecord();
     return lbl_8055F488;
 }
 
-extern float lbl_80563CBC, lbl_80563C2C, lbl_80563C20, sCurrentGameTime;
+extern float SHAKE_GAIN, lbl_80563C2C, lbl_80563C20, sCurrentGameTime;
 #pragma push
 #pragma scheduling on
 /* After a truck respawns, snap the state of the camera following it: arm the
