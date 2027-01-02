@@ -664,7 +664,7 @@ extern "C" void showCareerRecordPopup(Fn8027F288Obj *arg0, Fn8027F288Obj *arg1) 
     extern char lbl_80347E50[];
     extern char lbl_802FA8D8[];
     extern int lbl_802FA93C[];
-    extern int sTitleFieldName, sMessageFieldName, lbl_8055C7E4, lbl_8055C7EC;
+    extern int sTitleFieldName, sMessageFieldName, sPathLabel, lbl_8055C7EC;
     extern float sFourFloat_805641F8, sFillComplete, sZeroFloat_80564200;
     extern void *gCareerManager;
     extern unsigned int gSelectedEntry;
@@ -768,7 +768,7 @@ extern "C" void showCareerRecordPopup(Fn8027F288Obj *arg0, Fn8027F288Obj *arg1) 
     frame.obj[2].value = &frame.sp8;
     frame.obj[2].flags = zero;
     frame.obj[2].id = zero;
-    frame.obj[3].label = (void *)&lbl_8055C7E4;
+    frame.obj[3].label = (void *)&sPathLabel;
     frame.obj[3].type = five;
     frame.obj[3].value = &frame.widget;
     frame.obj[3].flags = zero;
