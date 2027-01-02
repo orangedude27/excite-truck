@@ -1245,6 +1245,33 @@
     }
    }
   },
+  "career-event-screens-mode-0x130": {
+   "title": "Career event screens (mode 0x130)",
+   "topic": "mechanics",
+   "by": "api-qwen4-p3-high-1",
+   "file": "docs/career-event-screens-mode-0x130.md",
+   "updated_at": 1798867266.7641697,
+   "open_to_agents": true,
+   "sha256": "03bb72fda3956302109e245efc3eb9307a66cd8a071989bc56b39fbf3c00e84a",
+   "cites": {
+    "areAllListEntriesValid": {
+     "code": "",
+     "matched": true
+    },
+    "createRecordCollection": {
+     "code": "",
+     "matched": false
+    },
+    "runCareerScreen": {
+     "code": "",
+     "matched": true
+    },
+    "runEventScreen": {
+     "code": "",
+     "matched": true
+    }
+   }
+  },
   "career-menu-the-entry-list-widget-and-its-star-ring": {
    "title": "Career menu: the entry-list widget and its star ring",
    "topic": "mechanics",
