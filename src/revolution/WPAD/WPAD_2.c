@@ -3635,7 +3635,7 @@ void wpadSetSyncSimpleCallbackThunk(WUDSyncDeviceCallback pCallback) {
 }
 
 void fn_8005EEC4(s32 chan, s32 result) {
-    u16 val16;
+    s16 val16;
     u32 val32;
     u32 word;
     u32 w;
@@ -6911,8 +6911,8 @@ void decodeInputReport35(s32 chan, u8 *data)
 void noopWpadStub(void) {
 }
 
-// fn_80066EB0: WPAD data processing
-void fn_80066EB0(s32 arg0, u8 *arg1) {
+// WPADiDecodeReport: WPAD data processing
+void WPADiDecodeReport(s32 arg0, u8 *arg1) {
     s32 enabled;
     s16 temp_r0;
     s16 temp_r0_10;

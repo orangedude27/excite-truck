@@ -6972,8 +6972,8 @@ void decodeInputReport35(s32 chan, u8 *data)
 void noopWpadStub(void) {
 }
 
-// fn_80066EB0: WPAD data processing
-void fn_80066EB0(s32 arg0, u8 *arg1) {
+// WPADiDecodeReport: WPAD data processing
+void WPADiDecodeReport(s32 arg0, u8 *arg1) {
     s32 enabled;
     s16 temp_r0;
     s16 temp_r0_10;
