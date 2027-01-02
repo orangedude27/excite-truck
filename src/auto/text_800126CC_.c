@@ -690,9 +690,9 @@ void registerResourceObject(int object) {
 }
 #pragma cplusplus reset
 #pragma scheduling invalid_target
-/* qsort comparator: order records by the primary value at +0x68, breaking ties
+/* qsort comparator: order eve records by the primary value at +0x68, breaking ties
  * with the secondary value at +0x6C. */
-/* qsort comparator: order eve records by the primary value at +0x68, breaking ties with the secondary value at +0x6C. */ int compareEveRecords(void *lhs, void *rhs) {
+int compareEveRecords(void *lhs, void *rhs) {
     int rhsPrimary = ((int *)rhs)[0x1A];
     int lhsPrimary = ((int *)lhs)[0x1A];
     if (lhsPrimary == rhsPrimary) {
