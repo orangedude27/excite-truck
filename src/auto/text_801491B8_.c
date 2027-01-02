@@ -250,7 +250,7 @@ extern u8 hiScoreTargetStrings[];
 extern void *getValueFile(void *);
 extern void releaseValueFile(void *);
 extern void *operatorNewArray(s32, void *);
-extern f32 sZeroPointFive, sOneScale, sTwo, lbl_805616C8;
+extern f32 sZeroPointFive, sOneScale, sTwo, sZeroPointTwoFive;
 extern f64 sOneDouble;
 extern f64 fmodThunk(f64, f64);
 extern s32 hudDrawWidgetArt(void *, void *, void *, s32);
@@ -1951,7 +1951,7 @@ extern "C" void fn_8014D918(void *arg0, s32 arg1, s32 arg2) {
     if (a != 0 && b != 0) {
         time = (f32)fmodThunk(rate, sOneDouble);
         if (time < sZeroPointFive) {
-            f32 x = (time - sZeroShared) / lbl_805616C8;
+            f32 x = (time - sZeroShared) / sZeroPointTwoFive;
             v = *a;
             x = (sOneScale < x) ? sOneScale : x;
             x = (x > sZeroShared) ? x : sZeroShared;
