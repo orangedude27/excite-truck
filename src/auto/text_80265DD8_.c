@@ -2339,7 +2339,7 @@ void updateCameraPerFrame(Camera *cam, unsigned char *useViewIndex, int camIndex
     invalidateIndex((int *) &((Camera *) cam)->h1EC);
   }
   cam->v040.x = cam->xform0C0.pos.x;
-  ((Camera *) cam)->v040.y = ((Camera *) cam)->xform0C0.pos.y;
+  cam->v040.y = cam->xform0C0.pos.y;
   ((Camera *) cam)->v040.z = ((Camera *) cam)->xform0C0.pos.z;
   if (isPhysicsReady() == 0)
   {
