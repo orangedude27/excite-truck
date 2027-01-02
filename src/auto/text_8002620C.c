@@ -1,5 +1,16 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
+// OPEN ITEM (name only): float2str_8002620C at 0x8002620C is otherwise fully
+// readable (block comment, named params/locals, MSL decimal/decform/print_format
+// types, MAX_FLOAT_PRECISION) and its symbols.txt name is already float2str.
+// The generated C name cannot be renamed: edit_file renames of the definition are
+// rejected ("breaks 1 matched function: float2str_8002620C" - the guard keys the
+// record by its saved C name), rename_symbol only touches symbols.txt/MSL files,
+// and the record-name/readable-flag tools (polish_function, make_readable,
+// compile_and_diff, release_function) drop target_function. Callers in
+// src/auto/text_800269DC.c (extern, prototype, call site) must be renamed in the
+// same guarded step once the tool layer is fixed; rename them together with the
+// definition or the game will not link.
 #include "types.h"
 #include <ansi_fp.h>
 #include <locale.h>
