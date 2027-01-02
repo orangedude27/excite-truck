@@ -318,15 +318,22 @@ extern void fillEveRecord(void *, int, void *, void *);
 #define H3(o, k, v) ((int (*)(void *, char *, int))*(void **)((char *)*(void **)(o) + 0xC))((o), (k), (v))
 #pragma cplusplus on
 /**
- * Fills one event (Eve) record slot: zeroes the 0x84-byte record, stores the event
- * id, resolves the league enum from the league list, copies the track name and
- * panics if findRaceEventIndex doesn't know it, then pulls the event name, car
- * class, prize list and contest children through the source node's virtuals,
- * adding each "Contest" child to contestEntryTable (lap/round/purse/driver-mask
- * validation included). `record` is the output slot, `eventId` its index,
- * `srcNode` the parsed event node, `panicStr` a context string for the panics.
+ * Fills one event (Eve) record slot while parsing eves.val.  The 0x84-byte record
+ * is zeroed first, then: +0 event id, +4 league enum, +8 track name (0x20 bytes,
+ * panics when findRaceEventIndex does not know it), +0x28 event name (0x40 bytes),
+ * +0x68/+0x6C version flags (both 1), +0x70 number of contest children, +0x74 car
+ * class (6 = "no chassis", panics), +0x78 a default 12.0f, +0x7C the prize list
+ * node and +0x80 the parsed source node.
+ *
+ * Everything else comes through the source node's virtuals: the event name (the
+ * "name2" override when present), the car class by name, the prize list (each
+ * entry's chassis class is validated, at most 8 prizes) and the child nodes.
+ * Every "Contest" child is appended to contestEntryTable with lap/round/purse/
+ * driver-mask validation, and the record must end up with at least one child.
+ * `record` is the output slot, `eventId` its index, `srcNode` the parsed event
+ * node, `panicStr` a context string for the panics.
  */
-extern "C" void fillEveRecord(void *arg0, int arg1, void *arg2, void *arg3)
+extern "C" void fillEveRecord(void *record, int eventId, void *srcNode, void *panicStr)
 {
   struct EveVT {
     virtual char *v08();
@@ -359,191 +366,191 @@ extern "C" void fillEveRecord(void *arg0, int arg1, void *arg2, void *arg3)
       return 0;
     }
   };
-  char *obj = (char *)arg0;
-  register char *base = evesValStrings;
-  char spD0[0x100];
-  char buf10[0xC0];
-  EveVT *ch;
-  int spC;
-  int sp8;
-  char c;
-  int i;
-  char *s;
-  int n;
-  int idx;
-  int childIdx;
-  int temp;
-  int cnt;
-  char *d;
-  memset(arg0, 0, 0x84);
-  *((int *)arg0) = arg1;
-  clearStringList(spD0, 0x100);
-  i = 0;
+  char *rec = (char *)record;
+  register char *eveStrings = evesValStrings;
+  char leagueList[0x100];
+  char contestLabel[0xC0];
+  EveVT *child;
+  int carClassId;
+  int unusedOut;
+  char copyChar;
+  int leagueIndex;
+  char *text;
+  int remaining;
+  int prizeIndex;
+  int childIndex;
+  int enumValue;
+  int eventMask;
+  char *dest;
+  memset(record, 0, 0x84);
+  *((int *)record) = eventId;
+  clearStringList(leagueList, 0x100);
+  leagueIndex = 0;
   do
   {
-    int x = getLeagueData(i) + 8;
-    appendSuffixToStringList(spD0, 0x100, x);
-    i++;
+    int leagueNameAddr = getLeagueData(leagueIndex) + 8;
+    appendSuffixToStringList(leagueList, 0x100, leagueNameAddr);
+    leagueIndex++;
   }
-  while (i < 4);
+  while (leagueIndex < 4);
   {
     register char *leagueKey;
-    *((int *)(obj + 4)) = ((EveVT *)arg2)->v0C(leagueKey = strEveFieldLeague) ? ((EveVT *)arg2)->v54(leagueKey, spD0) : 0;
+    *((int *)(rec + 4)) = ((EveVT *)srcNode)->v0C(leagueKey = strEveFieldLeague) ? ((EveVT *)srcNode)->v54(leagueKey, leagueList) : 0;
   }
-  s = ((EveVT *)arg2)->v14(strEveFieldTrack);
-  d = obj + 8;
-  n = 0x20;
+  text = ((EveVT *)srcNode)->v14(strEveFieldTrack);
+  dest = rec + 8;
+  remaining = 0x20;
   goto copy_body;
   copy_dec:
-  if ((--n) > 0)
+  if ((--remaining) > 0)
   {
     goto copy_body;
   }
-  *(--d) = 0;
+  *(--dest) = 0;
   goto copy_done;
   copy_body:
-  c = *(s++);
-  *(d++) = c;
-  if (((signed char)c) != 0)
+  copyChar = *(text++);
+  *(dest++) = copyChar;
+  if (((signed char)copyChar) != 0)
   {
     goto copy_dec;
   }
   copy_done:
-  if (findRaceEventIndex(obj + 8) == (-1))
+  if (findRaceEventIndex(rec + 8) == (-1))
   {
-    Abend_Panic(base + 0x168, arg3, obj + 8);
+    Abend_Panic(eveStrings + 0x168, panicStr, rec + 8);
   }
-  *((int *)(obj + 0x6C)) = 1;
-  *((int *)(obj + 0x68)) = 1;
-  if (((EveVT *)arg2)->v0C(strEveFieldName2) != 0)
+  *((int *)(rec + 0x6C)) = 1;
+  *((int *)(rec + 0x68)) = 1;
+  if (((EveVT *)srcNode)->v0C(strEveFieldName2) != 0)
   {
-    s = ((EveVT *)arg2)->v14(strEveFieldName2);
+    text = ((EveVT *)srcNode)->v14(strEveFieldName2);
   }
   else
   {
-    s = ((EveVT *)arg2)->v14(strEveFieldName);
+    text = ((EveVT *)srcNode)->v14(strEveFieldName);
   }
-  strncpy(obj + 0x28, s, 0x40);
-  obj[0x67] = 0;
-  if (((EveVT *)arg2)->v0C(base + 0x18C) != 0)
+  strncpy(rec + 0x28, text, 0x40);
+  rec[0x67] = 0;
+  if (((EveVT *)srcNode)->v0C(eveStrings + 0x18C) != 0)
   {
-    temp = ((int (*)(char *))getCarClassTypeByName)(((EveVT *)arg2)->v14(base + 0x18C));
-    *((int *)(obj + 0x74)) = temp;
-    if (temp == 6)
+    enumValue = ((int (*)(char *))getCarClassTypeByName)(((EveVT *)srcNode)->v14(eveStrings + 0x18C));
+    *((int *)(rec + 0x74)) = enumValue;
+    if (enumValue == 6)
     {
-      Abend_Panic(base + 0x198, arg3, obj + 0x28);
+      Abend_Panic(eveStrings + 0x198, panicStr, rec + 0x28);
     }
   }
   else
   {
-    *((int *)(obj + 0x74)) = 1;
+    *((int *)(rec + 0x74)) = 1;
   }
-  *((float *)(obj + 0x78)) = lbl_8056035C;
-  *((void **)(obj + 0x7C)) = ((EveVT *)arg2)->v5C(base + 0x1C8);
-  if ((*((void **)(obj + 0x7C))) != 0)
+  *((float *)(rec + 0x78)) = lbl_8056035C;
+  *((void **)(rec + 0x7C)) = ((EveVT *)srcNode)->v5C(eveStrings + 0x1C8);
+  if ((*((void **)(rec + 0x7C))) != 0)
   {
-    idx = 0;
-    while (((EveVT *)(*((void **)(obj + 0x7C))))->v10(idx, &spC, &sp8) != 0)
+    prizeIndex = 0;
+    while (((EveVT *)(*((void **)(rec + 0x7C))))->v10(prizeIndex, &carClassId, &unusedOut) != 0)
     {
-      if (findChassisClassType(spC) == 6)
+      if (findChassisClassType(carClassId) == 6)
       {
-        Abend_Panic(base + 0x1D8, obj + 0x28, spC);
+        Abend_Panic(eveStrings + 0x1D8, rec + 0x28, carClassId);
       }
-      idx++;
+      prizeIndex++;
     }
-    if (idx > 7)
+    if (prizeIndex > 7)
     {
-      Abend_Panic(base + 0x208, obj + 0x28, idx, 7);
+      Abend_Panic(eveStrings + 0x208, rec + 0x28, prizeIndex, 7);
     }
   }
-  *((void **)(obj + 0x80)) = arg2;
-  assertEveFieldAbsent(base + 0x244, arg2, obj + 0x28);
-  assertEveFieldAbsent(strEveFieldLaps, arg2, obj + 0x28);
-  assertEveFieldAbsent(strEveFieldDrivers, arg2, obj + 0x28);
-  assertEveFieldAbsent(base + 0x250, arg2, obj + 0x28);
-  assertEveFieldAbsent(base + 0x25C, arg2, obj + 0x28);
-  assertEveFieldAbsent(strEveFieldPurse, arg2, obj + 0x28);
-  if (((((EveVT *)arg2)->v0C(base + 0x268) != 0) || (((EveVT *)arg2)->v0C(base + 0x278) != 0)) && ((((EveVT *)arg2)->v0C(base + 0x268) == 0) || (((EveVT *)arg2)->v0C(base + 0x278) == 0)))
+  *((void **)(rec + 0x80)) = srcNode;
+  assertEveFieldAbsent(eveStrings + 0x244, srcNode, rec + 0x28);
+  assertEveFieldAbsent(strEveFieldLaps, srcNode, rec + 0x28);
+  assertEveFieldAbsent(strEveFieldDrivers, srcNode, rec + 0x28);
+  assertEveFieldAbsent(eveStrings + 0x250, srcNode, rec + 0x28);
+  assertEveFieldAbsent(eveStrings + 0x25C, srcNode, rec + 0x28);
+  assertEveFieldAbsent(strEveFieldPurse, srcNode, rec + 0x28);
+  if (((((EveVT *)srcNode)->v0C(eveStrings + 0x268) != 0) || (((EveVT *)srcNode)->v0C(eveStrings + 0x278) != 0)) && ((((EveVT *)srcNode)->v0C(eveStrings + 0x268) == 0) || (((EveVT *)srcNode)->v0C(eveStrings + 0x278) == 0)))
   {
-    Abend_Panic(base + 0x284, obj + 0x28);
+    Abend_Panic(eveStrings + 0x284, rec + 0x28);
   }
-  cnt = ((EveVT *)arg2)->v20(base + 0x2C8, 0);
-  childIdx = 0;
-  while ((ch = (EveVT *)((EveVT *)arg2)->v60(childIdx)) != 0)
+  eventMask = ((EveVT *)srcNode)->v20(eveStrings + 0x2C8, 0);
+  childIndex = 0;
+  while ((child = (EveVT *)((EveVT *)srcNode)->v60(childIndex)) != 0)
   {
-    if (stricmp(ch->v08(), strEveFieldContest) == 0)
+    if (stricmp(child->v08(), strEveFieldContest) == 0)
     {
-      char *entry;
+      char *contest;
       if (contestEntryCount >= 0xFA)
       {
-        Abend_Panic(base + 0x2D8, contestEntryCount);
+        Abend_Panic(eveStrings + 0x2D8, contestEntryCount);
       }
-      if ((*((int *)(obj + 0x70))) >= 0x40)
+      if ((*((int *)(rec + 0x70))) >= 0x40)
       {
-        Abend_Panic(base + 0x31C, obj + 0x28, *((int *)(obj + 0x70)));
+        Abend_Panic(eveStrings + 0x31C, rec + 0x28, *((int *)(rec + 0x70)));
       }
-      entry = &contestEntryTable[contestEntryCount * 0x28];
-      *((int *)entry) = contestEntryCount;
-      *((int *)(entry + 4)) = *((int *)obj);
-      entry[0x24] = 1;
-      if (ch->v0C(base + 0x244) != 0)
+      contest = &contestEntryTable[contestEntryCount * 0x28];
+      *((int *)contest) = contestEntryCount;
+      *((int *)(contest + 4)) = *((int *)rec);
+      contest[0x24] = 1;
+      if (child->v0C(eveStrings + 0x244) != 0)
       {
-        temp = ((int (*)(char *))findEventIdByName)(ch->v14(base + 0x244));
-        *((int *)(entry + 8)) = temp;
-        if (temp == 0)
+        enumValue = ((int (*)(char *))findEventIdByName)(child->v14(eveStrings + 0x244));
+        *((int *)(contest + 8)) = enumValue;
+        if (enumValue == 0)
         {
-          Abend_Panic(base + 0x360, obj + 0x28, contestEntryCount + 1);
+          Abend_Panic(eveStrings + 0x360, rec + 0x28, contestEntryCount + 1);
         }
       }
       else
       {
-        Abend_Panic(base + 0x388, obj + 0x28, contestEntryCount + 1);
+        Abend_Panic(eveStrings + 0x388, rec + 0x28, contestEntryCount + 1);
       }
-      sprintf(buf10, strColonSpaceFormat, obj + 0x28, getRaceEventDisplayName(*((int *)(entry + 8))));
-      *((int *)(entry + 0xC)) = ch->v20(strEveFieldLaps, 0);
-      *((int *)(entry + 0x10)) = ch->v20(base + 0x25C, 8);
-      if ((*((int *)(entry + 0x10))) > 8)
+      sprintf(contestLabel, strColonSpaceFormat, rec + 0x28, getRaceEventDisplayName(*((int *)(contest + 8))));
+      *((int *)(contest + 0xC)) = child->v20(strEveFieldLaps, 0);
+      *((int *)(contest + 0x10)) = child->v20(eveStrings + 0x25C, 8);
+      if ((*((int *)(contest + 0x10))) > 8)
       {
-        Abend_Panic(base + 0x3B0, buf10, *((int *)(entry + 0x10)), 8);
+        Abend_Panic(eveStrings + 0x3B0, contestLabel, *((int *)(contest + 0x10)), 8);
       }
-      temp = ch->v20(base + 0x2C8, -1);
-      *((int *)(entry + 0x14)) = temp;
-      if (((unsigned int)(temp + 0x10000)) == 0xffffU)
+      enumValue = child->v20(eveStrings + 0x2C8, -1);
+      *((int *)(contest + 0x14)) = enumValue;
+      if (((unsigned int)(enumValue + 0x10000)) == 0xffffU)
       {
-        int t2 = ch->v20(base + 0x250, 0);
-        if (t2 != 0)
+        int maskBits = child->v20(eveStrings + 0x250, 0);
+        if (maskBits != 0)
         {
-          *((int *)(entry + 0x14)) = 1 << (t2 - 1);
+          *((int *)(contest + 0x14)) = 1 << (maskBits - 1);
         }
         else
         {
-          *((int *)(entry + 0x14)) = 0;
+          *((int *)(contest + 0x14)) = 0;
         }
       }
-      *((int *)(entry + 0x14)) |= cnt;
-      *((int *)(entry + 0x14)) &= ~ch->v20(base + 0x3D0, 0);
-      *((int *)(entry + 0x18)) = ch->v20(strEveFieldRounds, 1);
-      *((int *)(entry + 0x1C)) = ch->v20(strEveFieldPurse, 0x3E8);
-      *((void **)(entry + 0x20)) = ch;
-      assertEveFieldAbsent(strEveFieldLeague, ch, buf10);
-      assertEveFieldAbsent(strEveFieldDate, ch, buf10);
-      assertEveFieldAbsent(strEveFieldTime, ch, buf10);
-      if (((ch->v0C(base + 0x268) != 0) || (ch->v0C(base + 0x278) != 0)) && ((ch->v0C(base + 0x268) == 0) || (ch->v0C(base + 0x278) == 0)))
+      *((int *)(contest + 0x14)) |= eventMask;
+      *((int *)(contest + 0x14)) &= ~child->v20(eveStrings + 0x3D0, 0);
+      *((int *)(contest + 0x18)) = child->v20(strEveFieldRounds, 1);
+      *((int *)(contest + 0x1C)) = child->v20(strEveFieldPurse, 0x3E8);
+      *((void **)(contest + 0x20)) = child;
+      assertEveFieldAbsent(strEveFieldLeague, child, contestLabel);
+      assertEveFieldAbsent(strEveFieldDate, child, contestLabel);
+      assertEveFieldAbsent(strEveFieldTime, child, contestLabel);
+      if (((child->v0C(eveStrings + 0x268) != 0) || (child->v0C(eveStrings + 0x278) != 0)) && ((child->v0C(eveStrings + 0x268) == 0) || (child->v0C(eveStrings + 0x278) == 0)))
       {
-        Abend_Panic(base + 0x3E8, buf10);
+        Abend_Panic(eveStrings + 0x3E8, contestLabel);
       }
-      if ((((*((int *)(entry + 8))) & 0x400) != 0) && (((*((int *)(entry + 0x10))) * 2) > 8))
+      if ((((*((int *)(contest + 8))) & 0x400) != 0) && (((*((int *)(contest + 0x10))) * 2) > 8))
       {
-        Abend_Panic(base + 0x428, buf10, *((int *)(entry + 0x10)), *((int *)(entry + 0x10)), 8);
+        Abend_Panic(eveStrings + 0x428, contestLabel, *((int *)(contest + 0x10)), *((int *)(contest + 0x10)), 8);
       }
       contestEntryCount++;
-      *((int *)(obj + 0x70)) += 1;
+      *((int *)(rec + 0x70)) += 1;
     }
-    childIdx++;
+    childIndex++;
   }
-  if ((*((int *)(obj + 0x70))) <= 0)
+  if ((*((int *)(rec + 0x70))) <= 0)
   {
-    Abend_Panic(base + 0x468, obj + 0x28);
+    Abend_Panic(eveStrings + 0x468, rec + 0x28);
   }
 }
 /* Value lookup through a virtual interface (same shape as getVirtualValue): when the
