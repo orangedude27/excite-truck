@@ -35,7 +35,7 @@ extern void *destroyPlayerGroup(void *, int);
 extern int getGameMode(void);
 extern void unloadModeResources(void);
 extern void loadModeResourcesThunk(int);
-extern void fn_8027E0C8(void *, int);
+extern void runEventScreen(void *, int);
 extern unsigned char lbl_8055F66C;
 extern void getPlayerGroupSlot(void);
 
@@ -656,11 +656,11 @@ extern "C" void *createRecordCollection(int arg0)
   return obj;
 }
 #pragma cplusplus off
-/* Runs fn_8027E0C8's task under "career" mode: switches the current game mode
+/* Runs runEventScreen's task under "career" mode: switches the current game mode
  * to career (loading it if a different one is active), invokes the task with
  * getPlayerGroupSlot as its data-block callback for the given screen, then restores
  * the mode that was active on entry if the task left a different one. */
-/* Run a career screen (fn_8027E0C8's task with getPlayerGroupSlot) under career mode, restoring the entry game mode afterwards. */ void runCareerScreen(int screenIndex) {
+/* Run a career screen (runEventScreen's task with getPlayerGroupSlot) under career mode, restoring the entry game mode afterwards. */ void runCareerScreen(int screenIndex) {
     int prevMode;
     int currentMode;
 
@@ -670,7 +670,7 @@ extern "C" void *createRecordCollection(int arg0)
         if (prevMode != MODE_NONE) unloadModeResources();
         loadModeResourcesThunk(MODE_CAREER);
     }
-    fn_8027E0C8(getPlayerGroupSlot, screenIndex);
+    runEventScreen(getPlayerGroupSlot, screenIndex);
     gModeSwitchBusy = 0;
     currentMode = getGameMode();
     if (prevMode != currentMode) {
@@ -874,7 +874,7 @@ extern void saveGameNow(void);
  * run the contest event (runContestEvent), refresh career results, show newly unlocked
  * vehicle/achievement banners, write the changed entry states into the options buffer for
  * the next menu pass, and save the game. Repeats until the menu is cancelled. */
-extern "C" void fn_8027E0C8(void *listBuilder, int screenIndex)
+extern "C" void runEventScreen(void *listBuilder, int screenIndex)
 {
   class Sub {
   public:
