@@ -190,7 +190,8 @@ void selectPlayerSession(s32 playerIdx) {
 }
 #pragma push
 #pragma dont_inline on
-/* Call uiFrameNoopHook() only while the per-frame UI hook gate flag sUiFrameHookFlag is set. */ void callUiFrameHookIfEnabled(void) {
+/* Call uiFrameNoopHook() only while the per-frame UI hook gate flag sUiFrameHookFlag is set. */
+void callUiFrameHookIfEnabled(void) {
     if (sUiFrameHookFlag == 0) {
         return;
     }
