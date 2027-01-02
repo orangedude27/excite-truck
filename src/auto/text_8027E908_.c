@@ -421,7 +421,7 @@ extern "C" void showCareerDifficultyUnlockPopup(int arg0) {
      * text, and runs the title/message descriptor popup flow. */
     extern void boundedSprintf(char *, int, const char *, ...);
     extern int getLocalizedText(int);
-    extern int lbl_802FA85C[];
+    extern int sDifficultyPopupHeaderWords[];
     extern int lbl_802FA898[];
     extern char sCareerDifficultyUnlockedEventPath[];
     extern char sEventPathCongratulationsText[];
@@ -461,7 +461,7 @@ extern "C" void showCareerDifficultyUnlockPopup(int arg0) {
     objects[1][2] = arg0;
     objects[1][4] = zero;
     hash2 = getLocalizedText((int)buffer);
-    atable = (int *)lbl_802FA85C;
+    atable = (int *)sDifficultyPopupHeaderWords;
     arr[0] = *atable++;
     arr[2] = atable[1];
     arr[1] = atable[0];
