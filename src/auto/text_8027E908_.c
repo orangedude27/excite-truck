@@ -370,7 +370,7 @@ void showTitleMessagePopup(int arg0, int arg1, int arg2) {
 }
 /* Set the one-shot career level-up flag when `selection` is 2, then refresh
  * the menu; the flag drives playCareerLevelUpSound's unlock sound. */
-/* Set the selection-mode-2 flag when selection is 2, then request the uiAnime value refresh. */ void setSelectionMode2Flag(int selection) {
+void setSelectionMode2Flag(int selection) {
     extern unsigned char selectionMode2Flag;
     extern int uiAnimeScriptGetSetValue(void);
     *(signed char*)&selectionMode2Flag = (selection == 2);
