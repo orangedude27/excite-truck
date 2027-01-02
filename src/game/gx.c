@@ -3536,21 +3536,21 @@ typedef struct { FifoVec3 pos; unsigned int color; float u, v; } FifoVtx;
 extern void drawFifoTriangles(FifoVtx *, int, unsigned short *, int);
 #pragma push
 #pragma processor 750
-void drawBillboardQuad(float *arg0, float *arg1, float *arg2, float *arg3, unsigned int arg4, float scale, unsigned int arg_sp0)
+void drawBillboardQuad(float *light, float *pos, float *axisA, float *axisB, unsigned int color, float scale, unsigned int unused)
 {
-  float p0 = arg1[0];
+  float p0 = pos[0];
   FifoVtx verts[4];
   unsigned short indices[6];
-  float p2 = arg1[2];
-  float p1 = arg1[1];
-  float b2 = arg3[2];
-  float a1 = arg2[1];
-  float a2 = arg2[2];
-  float b0 = arg3[0];
-  float b1 = arg3[1];
-  unsigned int alpha = (((short) arg4) & 0xFFFFFF) | (((unsigned int) ((int) (arg0[5] * ((float) ((arg4 >> 9) >> 15))))) << 24);
+  float p2 = pos[2];
+  float p1 = pos[1];
+  float b2 = axisB[2];
+  float a1 = axisA[1];
+  float a2 = axisA[2];
+  float b0 = axisB[0];
+  float b1 = axisB[1];
+  unsigned int alpha = (((short) color) & 0xFFFFFF) | (((unsigned int) ((int) (light[5] * ((float) ((color >> 9) >> 15))))) << 24);
   float neg;
-  float a0 = arg2[0];
+  float a0 = axisA[0];
   indices[0] = lbl_802FACC8[0];
   if (1)
   {
