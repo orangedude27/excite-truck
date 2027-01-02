@@ -272,7 +272,7 @@ extern s32 getRecordEntryCount(void);
 extern f32 getGameTimeSeconds(void);
 extern void applyEffectTimeline(void *);
 extern void __array_delete(void *, void *, s32, s32);
-extern f32 sZeroShared, lbl_80561688, lbl_805616C0, lbl_805616C4;
+extern f32 sZeroShared, sOnePointFive, lbl_805616C0, lbl_805616C4;
 extern u8 lbl_8032E190[];
 extern s32 freeObjectIfRequested(s32, s32);
 extern void fn_80128668(void *);
@@ -1658,7 +1658,7 @@ extern "C" s32 fn_8014CA48(s32 a0, s32 a1, s32 a2) {
         if (getEventField108(p8) > 0) {
             Rect *t;
             f24 = clampFloat(f27, sZeroShared, sOneScale);
-            f28 = remapRange(sZeroShared, sOneScale, sOneScale, lbl_80561688, f24);
+            f28 = remapRange(sZeroShared, sOneScale, sOneScale, sOnePointFive, f24);
             names = *(LabelNames_8014CA48 *)lbl_802F9458;
             names.c = (count >= 5) ? getLabelAddr14((s32)p8) : getLabelAddr64((s32)p8);
             if (count < 5) {
@@ -1734,7 +1734,7 @@ extern "C" s32 fn_8014CA48(s32 a0, s32 a1, s32 a2) {
                 } else {
                     Rect *found2 = (Rect *)mgr->rect(strings + 0x20c);
                     if (found2 != 0) {
-                        f24 = remapRange(sZeroShared, sOneScale, lbl_80561688, sOneScale, f30);
+                        f24 = remapRange(sZeroShared, sOneScale, sOnePointFive, sOneScale, f30);
                         copyDrawRectDescriptor(&r1C0, t);
                         copyDrawDesc(&r170, found2);
                         r170.w = f24 * lerpFloat(r1C0.w, r170.w, f30);
@@ -1847,7 +1847,7 @@ extern "C" void showTargetScorePanel(void *context, s32 param) {
         if (getRecordEntryCount() == 2) {
             void *target = *(void **)((u8 *)slotState + 8);
             f32 values[4];
-            values[0] = lbl_80561688; /* 1.5 */
+            values[0] = sOnePointFive; /* 1.5 */
             values[1] = lbl_805616C0; /* 8.5 */
             values[2] = lbl_805616C4; /* 39.0 */
             values[3] = sZeroShared; /* 0.0 */
@@ -2366,15 +2366,15 @@ extern s32 tryShowPopup(s32, s32);
             savedValue = eventValue;
             switch (eventType) {
             case 8:
-                *(f32 *)(entry + 0x4C) = lbl_80561688;
+                *(f32 *)(entry + 0x4C) = sOnePointFive;
                 break;
             case 1:
-                *(f32 *)(entry + 0x44) = lbl_80561688;
+                *(f32 *)(entry + 0x44) = sOnePointFive;
                 if (*(s32 *)((u8 *)getRegisteredObject(playerIndex) + 0x1F0) == 0x50)
                     tryShowPopup(1, 1);
                 break;
             case 6:
-                *(f32 *)(entry + 0x48) = lbl_80561688;
+                *(f32 *)(entry + 0x48) = sOnePointFive;
                 break;
             case 0: case 2: case 3: case 4: case 5: case 7: case 9:
                 break;
@@ -3663,7 +3663,7 @@ extern "C" void resetParticleEntry(s32 arg0, void *arg1) {
         resetObj = *(u8 **)(particle + 0x10);
         ((VNode *)resetObj)->m2();
         if (*(s32 *)(particle + 0x34) > 1)
-            *(f32 *)(particle + 0x40) = lbl_80561688;
+            *(f32 *)(particle + 0x40) = sOnePointFive;
         lifeCount = *(s32 *)(particle + 0x34) - 1;
         remainingLife = lifeCount > 1 ? lifeCount : 1;
         *(s32 *)(particle + 0x34) = remainingLife;
@@ -4005,7 +4005,7 @@ void drawTargetModelInstances(void *positionPtr, s32 useTexture, s32 useRealtime
         time = getGameTimeSeconds();
     }
 
-    angleFast = sTwoPi * (f32)fmodThunk(lbl_80561688 * time, sOneDouble);
+    angleFast = sTwoPi * (f32)fmodThunk(sOnePointFive * time, sOneDouble);
     angleSlow = sTwoPi * (f32)fmodThunk(sZeroPointFive * time, sOneDouble);
     scaleSize = lbl_805616FC;
 
