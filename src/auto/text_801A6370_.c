@@ -144,7 +144,7 @@ extern void slerpQuat(int, void *, void *, float);
          declarations): bias-above-union hoists the lfd wrong; bias-below-union
          matches byte for byte. */
 float ticksToSeconds(int nowTick, int startTick) {
-	return secondsPerTick * (float)(nowTick - startTick);
+    return secondsPerTick * (float)(nowTick - startTick);
 }
 #pragma pop
 
