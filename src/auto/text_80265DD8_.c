@@ -2326,9 +2326,9 @@ void updateCameraPerFrame(char *cam, unsigned char *useViewIndex, int camIndex)
     *((unsigned char *) (cam + 0x138)) = 1;
   }
   advanceRegionGroupCursor(cam);
-  if ((*((unsigned int *) (cam + 0x144))) != (*((unsigned int *) (cam + 0x140))))
+  if ((*((unsigned int *) &((Camera *) cam)->w144)) != (*((unsigned int *) &((Camera *) cam)->subjectObject)))
   {
-    *((int *) (cam + 0x144)) = *((int *) (cam + 0x140));
+    *((int *) &((Camera *) cam)->w144) = *((int *) &((Camera *) cam)->subjectObject);
     *((unsigned char *) (cam + 0x139)) = 1;
     *((unsigned char *) (cam + 0x138)) = 1;
   }
