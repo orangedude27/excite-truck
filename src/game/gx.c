@@ -12,7 +12,7 @@ extern void GXLoadTexObj(void *, int);
 #pragma dont_inline gxMarkAllStateDirty
 #pragma dont_inline gxEnablePerformanceMetrics
 #pragma dont_inline gxResetAlphaCompare
-extern char lbl_8034BF80[];
+extern char sGxDiskPoweredDownMsg[];
 extern void DCInvalidateRange(void *, unsigned long);
 extern void *memcpy(void *, const void *, unsigned long);
 extern unsigned long lbl_8055FD44;
@@ -544,7 +544,7 @@ void viPreRetraceCallback(void)
   gxWatchForHang();
   if (((int) lbl_8055FD44) == 0xFA0)
   {
-    OSReport(lbl_8034BF80);
+    OSReport(sGxDiskPoweredDownMsg);
   }
   st = (ScreenCapture *) gScreenCaptureBuf;
   lbl_8055FD44++;
