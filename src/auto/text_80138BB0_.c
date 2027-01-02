@@ -35,7 +35,10 @@ extern unsigned int lbl_8055E0F4;
    do NOT call claim_function/claim_readable while holding it — polling may renew the
    lease; only time releases it. After the harness fix: compile_and_diff from the 406
    baseline (77fb4735b25b) and settle the .ctors word. */
-/* TOOL STATE (this session): the target_function-stripping bug still stands
+/* TOOL STATE (re-verified next session): release_function(move_on) still fails
+   with "bad arguments: missing target_function"; claim_readable is refused while
+   the lease is held and does NOT renew it (expires_at unchanged across polls), so
+   only waiting for expires_at releases the lease. The target_function-stripping bug still stands
    (release_function/get_assembly/claim_readable all fail), so the lease expired
    on its own and claim_readable was refused while held. edit_file works on this
    unit (not linked). Docs page unit-ctors-initializers-and-the-static-destructor-chain
