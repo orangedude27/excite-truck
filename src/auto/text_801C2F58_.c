@@ -2130,12 +2130,16 @@ static inline void sndvec_copy(Vec *dst, Vec *src) {
 
 #pragma push
 #pragma opt_propagation on
-/* Debug-menu item callback (id 0x11): copy the debug reference position into the
- * position slot and the saved debug position, set the position flag (sDebugPosFlag),
- * install saveDebugReferencePosition as the menu action and return it. Mirror of
+/**
+ * Debug-menu item callback (id 0x11). Copies the debug reference position into the
+ * menu position slot and into the saved debug position, sets sDebugPosFlag, installs
+ * saveDebugReferencePosition as the active menu action and returns it. Mirror of
  * resetDebugPosition (id 0x12), which resets the slot and clears the flag.
- * The file-local statics below stand in for data slots the original never named
- * (the pad array keeps their relative offsets), so their order and sizes must stay. */
+ *
+ * The file-local statics below stand in for data slots the original never named:
+ * pad_238 reserves the preceding slots and debugRefSlot.pad the trailing ones, so
+ * their order and sizes are load-bearing and must not be changed.
+ */
 funcptr_t setDebugPositionToReference(void) {
     static char pad_238[0x4D4 - 0x238];
     static Vec savedPosSlot;
