@@ -563,28 +563,39 @@ extern "C" void buildHudOverlays(void) {
 #pragma pop
 #pragma scheduling on
 #pragma cplusplus reset
-/* CodeWarrior delete-destructor helper: when the object is non-null and shouldDestroy is positive, free it via fn_80128668 (operator delete, MemFreeRing mode 3), then return it. */ s32 freeObjectWhenFlagged(s32 object, s32 shouldDestroy) {
+/* CodeWarrior delete-destructor helper: when the object is non-null and
+ * shouldDestroy is positive, free it via fn_80128668 (operator delete, MemFreeRing
+ * mode 3), then return it. */
+s32 freeObjectWhenFlagged(s32 object, s32 shouldDestroy) {
     if (object != 0 && shouldDestroy > 0) {
         fn_80128668();
     }
     return object;
 }
 
-/* CodeWarrior delete-destructor helper: when the object is non-null and deleteFlag is positive, free it via fn_80128668 (operator delete, MemFreeRing mode 3), then return it. */ s32 deleteObjectWhenFlagged(s32 object, s32 deleteFlag) {
+/* CodeWarrior delete-destructor helper: when the object is non-null and deleteFlag
+ * is positive, free it via fn_80128668 (operator delete, MemFreeRing mode 3), then
+ * return it. */
+s32 deleteObjectWhenFlagged(s32 object, s32 deleteFlag) {
     if (object != 0 && deleteFlag > 0) {
         fn_80128668();
     }
     return object;
 }
 
-/* CodeWarrior delete-destructor helper: when the object is non-null and shouldDestroy is positive, free it via fn_80128668 (operator delete, MemFreeRing mode 3), then return it. */ s32 destroyObjectIfFlagged(s32 object, s32 shouldDestroy) {
+/* CodeWarrior delete-destructor helper: when the object is non-null and
+ * shouldDestroy is positive, free it via fn_80128668 (operator delete, MemFreeRing
+ * mode 3), then return it. */
+s32 destroyObjectIfFlagged(s32 object, s32 shouldDestroy) {
     if (object != 0 && shouldDestroy > 0) {
         fn_80128668();
     }
     return object;
 }
 
-/* ResultsOverlay reset callback (vtable slot 0x1C): clear the init flag and the overlay's state word at +0x8. */ void resetResultsOverlayState(void *overlay) {
+/* ResultsOverlay reset callback (vtable slot 0x1C): clear the init flag and the
+ * overlay's state word at +0x8. */
+void resetResultsOverlayState(void *overlay) {
     /* Clear the DSP-initialized flag (gDspModeConfig[1]) and reset the object's field at +0x8. */
     gDspModeConfig[1] = 0;
     ((s32 *)overlay)[2] = 0;
