@@ -876,7 +876,7 @@ extern void saveGameNow(void);
  * the next menu pass, and save the game. Repeats until the menu is cancelled. */
 extern "C" void runEventScreen(void *listBuilder, int screenIndex)
 {
-  class Sub {
+  class EventSubEntry {
   public:
     virtual void v0();
     virtual void v1();
@@ -896,26 +896,26 @@ extern "C" void runEventScreen(void *listBuilder, int screenIndex)
     virtual void v15();
     virtual int flag48();
   };
-  class Item {
+  class EventItem {
   public:
     virtual void v0();
     virtual void v1();
     virtual void v2();
     virtual void v3();
     virtual int getSubCount();
-    virtual Sub *getSub(int idx);
+    virtual EventSubEntry *getSub(int idx);
     virtual int valid();
     virtual void v7();
     virtual int state();
   };
-  class List {
+  class EventEntryList {
   public:
     virtual void v0();
     virtual int getCount();
-    virtual Item *getItem(int idx);
+    virtual EventItem *getItem(int idx);
     virtual int vfunc_14();
   };
-  class Handle {
+  class RecordHandle {
   public:
     virtual void release(int flag);
     virtual void add(int a, int b, int c);
@@ -925,18 +925,18 @@ extern "C" void runEventScreen(void *listBuilder, int screenIndex)
 
   int loopIndex;
   int afterValid;
-      int afterFlag48;
-    int afterFlag40;
-    int unlockInfo;
-    int __repair_phase_bab1;
-    List *eventList;
+  int afterFlag48;
+  int afterFlag40;
+  int unlockInfo;
+  int __repair_phase_bab1;
+  EventEntryList *eventList;
   int beforeFlag40;
   int beforeFlag48;
   int beforeValid;
   int beforeState;
   int allValidBefore;
   int unlockBusyFlag;
-  Item *item;
+  EventItem *item;
   int itemIndex;
   int driverId;
   unsigned char resultBuf[0xB0];
@@ -948,14 +948,14 @@ extern "C" void runEventScreen(void *listBuilder, int screenIndex)
   void *builder;
   int selValue;
   int subLoop;
-  Sub *sub;
+  EventSubEntry *sub;
   int unlockableBefore;
   int unlockableAfter;
-  Handle *recordList;
+  RecordHandle *recordList;
   int stateDiff;
   int quitNew;
-  Item *tmpItem;
-  Sub *tmpSub;
+  EventItem *tmpItem;
+  EventSubEntry *tmpSub;
   int stateBefore;
   int stateAfter;
   int recordFlagClear;
@@ -970,7 +970,7 @@ extern "C" void runEventScreen(void *listBuilder, int screenIndex)
   driverId = *((int *) (((char *) getCarDef(0)) + 4));
   vehicleParam = *((int *) (((char *) getVehicleByIndex(*((void **) (((char *) getCarDef(0)) + 0x4C)))) + 4));
   trackParam = *((int *) (((char *) getCarDef(0)) + 0x50));
-  eventList = ((List *(*)(int)) builder)(screenIndex);
+  eventList = ((EventEntryList *(*)(int)) builder)(screenIndex);
   initCareerManagerThunk();
   memset(options, 0, 0x14);
   while (selectMenuItemValue(&menuValue, eventList, options) != 0)
@@ -1048,7 +1048,7 @@ extern "C" void runEventScreen(void *listBuilder, int screenIndex)
       gRankOverride = (void *) (-1);
       resetPlayerDriver(0);
       setExcitePointsCapped(0);
-      eventList = ((List *(*)(int)) builder)(screenIndex);
+      eventList = ((EventEntryList *(*)(int)) builder)(screenIndex);
       initCareerManagerThunk();
       if (((int *) resultBuf)[2] > 0)
       {
@@ -1065,7 +1065,7 @@ extern "C" void runEventScreen(void *listBuilder, int screenIndex)
         achievements[1] = 0;
         achievements[2] = 0;
         fillAchievementCounterValuesThunk(achievements);
-        recordList = (Handle *) constructChassisList(2);
+        recordList = (RecordHandle *) constructChassisList(2);
         if ((unlockableBefore == 0) && (unlockableAfter != 0))
         {
           recordList->add(getUnlockableValue((char *) (unlockInfo + 0x2C)), 1, 0);
