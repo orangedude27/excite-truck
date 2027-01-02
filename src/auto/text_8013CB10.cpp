@@ -327,7 +327,7 @@ extern "C" u8 lbl_8042FB3C[];
 extern "C" char lbl_8032C96C[];
 extern "C" void destroyEntrySetHolder(int, int);
 extern "C" void setFloatField(void *, f32);
-extern "C" f32 lbl_805614FC;
+extern "C" f32 timeBonusCap;
 extern "C" f32 lbl_80561500;
 extern "C" f32 s_floatEpsilon[];
 extern "C" f32 kZeroScalar;
@@ -1836,7 +1836,7 @@ extern f32 lbl_80561538;
 extern f32 kHudAlphaMax;
 extern f32 kHudAlphaSlope;
 extern f32 lbl_80561498;
-extern f32 lbl_805614FC;
+extern f32 timeBonusCap;
 extern f32 lbl_80561500;
 extern "C" void setFloatField(void *, f32);
 /* Returns kScreenCenterY (240.0f) minus value: the reflected distance fed to the
@@ -3002,7 +3002,7 @@ extern "C" void *nextArrayItemWrapped(void *, void *);
 extern "C" void initCarEntryFromModel(void *, u8 *);
 extern "C" u8 *findCarNextCheckpoint(u8 *, s32);
 extern "C" f32 getCurrentGameTime(void);
-extern "C" f32 kZeroScalar, lbl_80561498, lbl_805614FC, lbl_80561588;
+extern "C" f32 kZeroScalar, lbl_80561498, timeBonusCap, lbl_80561588;
 extern "C" u8 lbl_8055E1BC;
 extern "C" u8 lbl_8042FB3C[];
 #pragma scheduling on
@@ -3077,7 +3077,7 @@ case 0: break;
 
                             case 1: {
                                 updateCarEntryState(entry);
-                                *(f32 *)(entry + 0x108) = floatMax(floatMin(*(f32 *)(entry + 0x108), lbl_805614FC), *(f32 *)(entry + 0x108) - *(f32 *)(bonusParams + 0x34));
+                                *(f32 *)(entry + 0x108) = floatMax(floatMin(*(f32 *)(entry + 0x108), timeBonusCap), *(f32 *)(entry + 0x108) - *(f32 *)(bonusParams + 0x34));
                                 *(void **)(entry + 0x104) = nextArrayItemWrapped(self, *(void **)(entry + 0x104));
                                 s32 passCount = *(s32 *)(entry + 0xC);
                                 *(s32 *)(entry + 0xC) = passCount + 1;
