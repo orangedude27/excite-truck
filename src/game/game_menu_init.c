@@ -216,7 +216,6 @@ struct GameVirtualObject {
     }
 }
 #pragma scheduling on
-/* Handle one init-table entry: when it matches the special winky id, run the per-language init. */
 /* Handles one init-table entry: when it matches the locale entry id, runs the per-language init. */ void handleInitTableLocaleEntry(u32 entryId) DECOMP_DONT_INLINE {
     if (entryId == localeEntryId) {
         getLocaleNameForCurrentLanguage();
