@@ -50,6 +50,9 @@
 //   yours"); it survives comment-only rebuilds, so it is live - most likely from
 //   the unmatched attempts, not from initCameraFields (whose literals the guard
 //   requires). Re-check once those five match.
+// - Thirteenth session: tool bug re-verified (get_assembly/polish_function/release_function
+//   "missing target_function"); the ticksToSeconds lease (expires_at 1798873757) still
+//   blocks claim_readable past expiry; docs/mod/fact queues empty; no file polish left.
 // - OPEN ITEMS (once function tools work): getDriverSteeringValue (0x80181498),
 //   updateCatchupStatus (0x8013B950) and checkTruckWallContact (0x801A5C4C) were
 //   made readable through guarded edits but their readable flags were never
