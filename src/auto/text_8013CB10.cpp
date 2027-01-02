@@ -3015,13 +3015,13 @@ extern "C" u8 gTimeBonusParams[];
  * timer and finishes records that ran out of time, passed the last zone or
  * were skipped, with the award and results-overlay texts.  Otherwise it counts
  * the results-overlay delay (+0x250) down and refreshes its row at zero. */
-extern "C" void updateChallengeManager(char *manager) {
+extern "C" void updateChallengeManager(char *challengeManager) {
     u8 *volumeTable;
     u8 *bonusParams;
     s32 noZonesLeft;
     u8 *entry;
     s32 i;
-    u8 *self = (u8 *)manager;
+    u8 *self = (u8 *)challengeManager;
     f32 greenFlagTime = getGreenFlagTimeRemaining();
     if (*(u8 *)(self + 0x258) == 0 && greenFlagTime < k6Point75Seconds) {
         *(u8 *)(self + 0x258) = 1;
