@@ -3144,7 +3144,7 @@ case 0: break;
                                    hasElapsedAtLeastOneSecond((f32 *)ringBufPeek((TimeBonusRingBuf *)(self + 0xC0), 0), now) != 0) {
                                 f32 bonusAdd = *(f32 *)((u8 *)ringBufPeek((TimeBonusRingBuf *)(self + 0xC0), 0) + 4);
                                 *(f32 *)(self + 0x94) = *(f32 *)(self + 0x94) + bonusAdd;
-                                ringBufPop((RingBuf8013D2C4 *)(self + 0xC0));
+                                ringBufPop((TimeBonusRingBuf *)(self + 0xC0));
                             }
                             if (*(f32 *)(self + 0x94) > zero)
                                 startTimer(self + 0x8C);
