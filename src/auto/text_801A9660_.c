@@ -98,7 +98,7 @@ void *__dt__Q46nw4hbm3snd6detail22DisposeCallbackManagerFv_801A973C(void *self, 
     return self;
 }
 
-extern void *fn_801AE180(void);
+extern void *allocNodeFromPool(void);
 extern f32 lbl_80562478, sZeroF32;
 
 /* One entry of the box-corner list at object+0xD0: the corner position, its w
@@ -111,7 +111,7 @@ struct BoxCornerNode {
 /* Allocate a corner node holding position v and w, and push it onto the head of the
  * object's corner list. */
 static inline void addBoxCorner(void *object, const Vec *v, f32 w) {
-    struct BoxCornerNode *node = (struct BoxCornerNode *)fn_801AE180();
+    struct BoxCornerNode *node = (struct BoxCornerNode *)allocNodeFromPool();
     node->values[0] = v->x;
     node->values[1] = v->y;
     node->values[2] = v->z;
@@ -375,37 +375,37 @@ void initObstacleBody(void *self, void *cfg) {
             stack.v1b8[0] = nx;
             stack.v1b8[1] = ny;
             stack.v1b8[2] = nz;
-            node = (struct PushNode *)fn_801AE180();
+            node = (struct PushNode *)allocNodeFromPool();
             node->values[0] = nx; node->values[1] = ny; node->values[2] = nz; node->values[3] = f29;
             node->values[4] = 0.5f; node->values[5] = 0.0f; node->values[6] = 0.0f;
             node->values[7] = 0.0f; node->values[8] = 0.0f;
             node->next = *(void **)(p + 0xD0); *(void **)(p + 0xD0) = node;
-            node = (struct PushNode *)fn_801AE180();
+            node = (struct PushNode *)allocNodeFromPool();
             node->values[0] = -nx; node->values[1] = ny; node->values[2] = nz; node->values[3] = f29;
             node->values[4] = 0.5f; node->values[5] = 0.0f; node->values[6] = 0.0f;
             node->values[7] = 0.0f; node->values[8] = 0.0f;
             node->next = *(void **)(p + 0xD0); *(void **)(p + 0xD0) = node;
-            node = (struct PushNode *)fn_801AE180();
+            node = (struct PushNode *)allocNodeFromPool();
             node->values[0] = nx; node->values[1] = -ny; node->values[2] = nz; node->values[3] = f29;
             node->values[4] = 0.5f; node->values[5] = 0.0f; node->values[6] = 0.0f;
             node->values[7] = 0.0f; node->values[8] = 0.0f;
             node->next = *(void **)(p + 0xD0); *(void **)(p + 0xD0) = node;
-            node = (struct PushNode *)fn_801AE180();
+            node = (struct PushNode *)allocNodeFromPool();
             node->values[0] = nx; node->values[1] = ny; node->values[2] = -nz; node->values[3] = f29;
             node->values[4] = 0.5f; node->values[5] = 0.0f; node->values[6] = 0.0f;
             node->values[7] = 0.0f; node->values[8] = 0.0f;
             node->next = *(void **)(p + 0xD0); *(void **)(p + 0xD0) = node;
-            node = (struct PushNode *)fn_801AE180();
+            node = (struct PushNode *)allocNodeFromPool();
             node->values[0] = -nx; node->values[1] = -ny; node->values[2] = nz; node->values[3] = f29;
             node->values[4] = 0.5f; node->values[5] = 0.0f; node->values[6] = 0.0f;
             node->values[7] = 0.0f; node->values[8] = 0.0f;
             node->next = *(void **)(p + 0xD0); *(void **)(p + 0xD0) = node;
-            node = (struct PushNode *)fn_801AE180();
+            node = (struct PushNode *)allocNodeFromPool();
             node->values[0] = nx; node->values[1] = -ny; node->values[2] = -nz; node->values[3] = f29;
             node->values[4] = 0.5f; node->values[5] = 0.0f; node->values[6] = 0.0f;
             node->values[7] = 0.0f; node->values[8] = 0.0f;
             node->next = *(void **)(p + 0xD0); *(void **)(p + 0xD0) = node;
-            node = (struct PushNode *)fn_801AE180();
+            node = (struct PushNode *)allocNodeFromPool();
             node->values[0] = -nx; node->values[1] = -ny; node->values[2] = -nz; node->values[3] = f29;
             node->values[4] = 0.5f; node->values[5] = 0.0f; node->values[6] = 0.0f;
             node->values[7] = 0.0f; node->values[8] = 0.0f;
@@ -426,7 +426,7 @@ void initObstacleBody(void *self, void *cfg) {
             vx = x;
             vy = -z * 0.5f;
             vz = x;
-            node = (struct PushNode *)fn_801AE180();
+            node = (struct PushNode *)allocNodeFromPool();
             node->values[0] = vx; node->values[1] = vy; node->values[2] = vz;
             node->values[3] = f29; node->values[4] = 0.5f;
             node->values[5] = 0.0f; node->values[6] = 0.0f;
@@ -438,7 +438,7 @@ void initObstacleBody(void *self, void *cfg) {
             vy = vy * 1.0f;
             vz = -vx * s0 + vz * c0;
             vx = q0;
-            node = (struct PushNode *)fn_801AE180();
+            node = (struct PushNode *)allocNodeFromPool();
             node->values[0] = vx; node->values[1] = vy; node->values[2] = vz;
             node->values[3] = f29; node->values[4] = 0.5f;
             node->values[5] = 0.0f; node->values[6] = 0.0f;
@@ -448,7 +448,7 @@ void initObstacleBody(void *self, void *cfg) {
             vy = vy * 1.0f;
             vz = -vx * s0 + vz * c0;
             vx = q0;
-            node = (struct PushNode *)fn_801AE180();
+            node = (struct PushNode *)allocNodeFromPool();
             node->values[0] = vx; node->values[1] = vy; node->values[2] = vz;
             node->values[3] = f29; node->values[4] = 0.5f;
             node->values[5] = 0.0f; node->values[6] = 0.0f;
@@ -458,7 +458,7 @@ void initObstacleBody(void *self, void *cfg) {
             vy = vy * 1.0f;
             vz = -vx * s0 + vz * c0;
             vx = q0;
-            node = (struct PushNode *)fn_801AE180();
+            node = (struct PushNode *)allocNodeFromPool();
             node->values[0] = vx; node->values[1] = vy; node->values[2] = vz;
             node->values[3] = f29; node->values[4] = 0.5f;
             node->values[5] = 0.0f; node->values[6] = 0.0f;
@@ -468,7 +468,7 @@ void initObstacleBody(void *self, void *cfg) {
             vy = vy * 1.0f;
             vz = -vx * s0 + vz * c0;
             vx = q0;
-            node = (struct PushNode *)fn_801AE180();
+            node = (struct PushNode *)allocNodeFromPool();
             node->values[0] = vx; node->values[1] = vy; node->values[2] = vz;
             node->values[3] = f29; node->values[4] = 0.5f;
             node->values[5] = 0.0f; node->values[6] = 0.0f;
@@ -478,7 +478,7 @@ void initObstacleBody(void *self, void *cfg) {
             vy = vy * 1.0f;
             vz = -vx * s0 + vz * c0;
             vx = q0;
-            node = (struct PushNode *)fn_801AE180();
+            node = (struct PushNode *)allocNodeFromPool();
             node->values[0] = vx; node->values[1] = vy; node->values[2] = vz;
             node->values[3] = f29; node->values[4] = 0.5f;
             node->values[5] = 0.0f; node->values[6] = 0.0f;
@@ -488,7 +488,7 @@ void initObstacleBody(void *self, void *cfg) {
             vy = vy * 1.0f;
             vz = -vx * s0 + vz * c0;
             vx = q0;
-            node = (struct PushNode *)fn_801AE180();
+            node = (struct PushNode *)allocNodeFromPool();
             node->values[0] = vx; node->values[1] = vy; node->values[2] = vz;
             node->values[3] = f29; node->values[4] = 0.5f;
             node->values[5] = 0.0f; node->values[6] = 0.0f;
@@ -498,7 +498,7 @@ void initObstacleBody(void *self, void *cfg) {
             vy = vy * 1.0f;
             vz = -vx * s0 + vz * c0;
             vx = q0;
-            node = (struct PushNode *)fn_801AE180();
+            node = (struct PushNode *)allocNodeFromPool();
             node->values[0] = vx; node->values[1] = vy; node->values[2] = vz;
             node->values[3] = f29; node->values[4] = 0.5f;
             node->values[5] = 0.0f; node->values[6] = 0.0f;
@@ -582,37 +582,37 @@ void initObstacleBody(void *self, void *cfg) {
             float nx = x * 0.5f;
             float ny = y * 0.5f;
             float nz = z * 0.5f;
-            node = (struct PushNode *)fn_801AE180();
+            node = (struct PushNode *)allocNodeFromPool();
             node->values[0] = nx; node->values[1] = ny; node->values[2] = nz; node->values[3] = f29;
             node->values[4] = 0.5f; node->values[5] = 0.0f; node->values[6] = 0.0f;
             node->values[7] = 0.0f; node->values[8] = 0.0f;
             node->next = *(void **)(p + 0xD0); *(void **)(p + 0xD0) = node;
-            node = (struct PushNode *)fn_801AE180();
+            node = (struct PushNode *)allocNodeFromPool();
             node->values[0] = -nx; node->values[1] = ny; node->values[2] = nz; node->values[3] = f29;
             node->values[4] = 0.5f; node->values[5] = 0.0f; node->values[6] = 0.0f;
             node->values[7] = 0.0f; node->values[8] = 0.0f;
             node->next = *(void **)(p + 0xD0); *(void **)(p + 0xD0) = node;
-            node = (struct PushNode *)fn_801AE180();
+            node = (struct PushNode *)allocNodeFromPool();
             node->values[0] = nx; node->values[1] = -ny; node->values[2] = nz; node->values[3] = f29;
             node->values[4] = 0.5f; node->values[5] = 0.0f; node->values[6] = 0.0f;
             node->values[7] = 0.0f; node->values[8] = 0.0f;
             node->next = *(void **)(p + 0xD0); *(void **)(p + 0xD0) = node;
-            node = (struct PushNode *)fn_801AE180();
+            node = (struct PushNode *)allocNodeFromPool();
             node->values[0] = nx; node->values[1] = ny; node->values[2] = -nz; node->values[3] = f29;
             node->values[4] = 0.5f; node->values[5] = 0.0f; node->values[6] = 0.0f;
             node->values[7] = 0.0f; node->values[8] = 0.0f;
             node->next = *(void **)(p + 0xD0); *(void **)(p + 0xD0) = node;
-            node = (struct PushNode *)fn_801AE180();
+            node = (struct PushNode *)allocNodeFromPool();
             node->values[0] = -nx; node->values[1] = -ny; node->values[2] = nz; node->values[3] = f29;
             node->values[4] = 0.5f; node->values[5] = 0.0f; node->values[6] = 0.0f;
             node->values[7] = 0.0f; node->values[8] = 0.0f;
             node->next = *(void **)(p + 0xD0); *(void **)(p + 0xD0) = node;
-            node = (struct PushNode *)fn_801AE180();
+            node = (struct PushNode *)allocNodeFromPool();
             node->values[0] = nx; node->values[1] = -ny; node->values[2] = -nz; node->values[3] = f29;
             node->values[4] = 0.5f; node->values[5] = 0.0f; node->values[6] = 0.0f;
             node->values[7] = 0.0f; node->values[8] = 0.0f;
             node->next = *(void **)(p + 0xD0); *(void **)(p + 0xD0) = node;
-            node = (struct PushNode *)fn_801AE180();
+            node = (struct PushNode *)allocNodeFromPool();
             node->values[0] = -nx; node->values[1] = -ny; node->values[2] = -nz; node->values[3] = f29;
             node->values[4] = 0.5f; node->values[5] = 0.0f; node->values[6] = 0.0f;
             node->values[7] = 0.0f; node->values[8] = 0.0f;
@@ -667,17 +667,17 @@ void initObstacleBody(void *self, void *cfg) {
             }
             {
                 struct PushNode { void *next; float values[9]; };
-                struct PushNode *node = (struct PushNode *)fn_801AE180();
+                struct PushNode *node = (struct PushNode *)allocNodeFromPool();
                 node->values[0] = x; node->values[1] = y; node->values[2] = z; node->values[3] = f29;
                 node->values[4] = 0.5f; node->values[5] = 0.0f; node->values[6] = 0.0f;
                 node->values[7] = 0.0f; node->values[8] = 0.0f;
                 node->next = *(void **)(p + 0xD0); *(void **)(p + 0xD0) = node;
-                node = (struct PushNode *)fn_801AE180();
+                node = (struct PushNode *)allocNodeFromPool();
                 node->values[0] = -x; node->values[1] = y; node->values[2] = z; node->values[3] = f29;
                 node->values[4] = 0.5f; node->values[5] = 0.0f; node->values[6] = 0.0f;
                 node->values[7] = 0.0f; node->values[8] = 0.0f;
                 node->next = *(void **)(p + 0xD0); *(void **)(p + 0xD0) = node;
-                node = (struct PushNode *)fn_801AE180();
+                node = (struct PushNode *)allocNodeFromPool();
                 node->values[0] = x; node->values[1] = -y; node->values[2] = z; node->values[3] = f29;
                 node->values[4] = 0.5f; node->values[5] = 0.0f; node->values[6] = 0.0f;
                 node->values[7] = 0.0f; node->values[8] = 0.0f;
@@ -715,7 +715,7 @@ void initObstacleBody(void *self, void *cfg) {
         }
         {
             struct PushNode { void *next; float values[9]; };
-            struct PushNode *node = (struct PushNode *)fn_801AE180();
+            struct PushNode *node = (struct PushNode *)allocNodeFromPool();
             node->values[0] = x; node->values[1] = y; node->values[2] = z; node->values[3] = f29;
             node->values[4] = 0.5f; node->values[5] = 0.0f; node->values[6] = 0.0f;
             node->values[7] = 0.0f; node->values[8] = 0.0f;
@@ -765,7 +765,7 @@ void initObstacleBody(void *self, void *cfg) {
                     unsigned int inner = 0;
                     struct Record *point = record;
                     while (inner < record->count) {
-                        struct PushNode *node = (struct PushNode *)fn_801AE180();
+                        struct PushNode *node = (struct PushNode *)allocNodeFromPool();
                         node->values[0] = point->point[0];
                         node->values[1] = point->point[1];
                         node->values[2] = point->point[2];

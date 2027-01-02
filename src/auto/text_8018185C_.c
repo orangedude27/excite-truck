@@ -765,7 +765,7 @@ extern void MRModel_GetBoundingBox(void *, float *, float *, float *, float *, f
 extern void *createModelHandle(void *, const char *, int);
 extern float *getModelHandlePosition(void *);
 extern void destroyModelHandle(void *);
-extern void *fn_801AE180(void);
+extern void *allocNodeFromPool(void);
 extern void *initCollisionGroup(void *, void *, void *);
 extern void fn_801A0258(void *, V3 *, V3 *, float, float, float, float, float);
 extern void *initBoxShapeFromBounds(void *, void *, V3 *, void *, float, float, float, float, float);
@@ -829,7 +829,7 @@ extern "C" void buildVehicleCollisionGroup(void *arg0) {
         nodeA.z = v[2];
         nodeA.x = v[0];
         nodeA.y = 0.1016f + (maxY + self->pos.y);
-        node = (PushNode *)fn_801AE180();
+        node = (PushNode *)allocNodeFromPool();
         node->values[0] = nodeA.x;
         node->values[1] = nodeA.y;
         node->values[2] = nodeA.z;
@@ -841,7 +841,7 @@ extern "C" void buildVehicleCollisionGroup(void *arg0) {
         nodeB.z = v[2];
         nodeB.y = 0.1016f + (maxY + self->pos.y);
         nodeB.x = -v[0];
-        node = (PushNode *)fn_801AE180();
+        node = (PushNode *)allocNodeFromPool();
         node->values[0] = nodeB.x;
         node->values[1] = nodeB.y;
         node->values[2] = nodeB.z;

@@ -306,7 +306,7 @@ extern "C" void updateVehicleNodeForces(VehicleNode *node, VehicleBody *veh) {
     *(f32 *)((u8 *)obj + 0x24) = zeroVec.z;
 }
 
-void *fn_801AE180(void) {
+void *allocNodeFromPool(void) {
     struct NodePool {
         struct NodeChunk {
             struct NodeChunk *next;
@@ -348,7 +348,7 @@ void *fn_801AE180(void) {
 }
  #pragma scheduling on
 /* Creates the empty VehicleNode pool (head = NULL, allocation tag lbl_8055A8B8)
-   used by fn_801AE180 to hand out VehicleNode chunks during track-load init. */
+   used by allocNodeFromPool to hand out VehicleNode chunks during track-load init. */
 void initVehicleNodePool(void) {
     void *pool = (void *)operatorNew(8, &lbl_8033596C);
     if (pool != NULL) {
