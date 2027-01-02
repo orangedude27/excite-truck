@@ -11,8 +11,8 @@ extern void fn_8000D838(void *);
 #pragma scheduling 603
 #pragma opt_propagation off
 #pragma opt_dead_assignments off
-void fn_80156128(void) {
-    int v;
+void initUnitStateDefaults6128(void) {
+    unsigned int v;
     int *p;
     fn_8000D838(&lbl_8055E228);
     p = lbl_8042FC70 + 1;
@@ -23,7 +23,7 @@ void fn_80156128(void) {
     lbl_8042FC70[2] = 0;
     lbl_8042FC70[3] = 0;
     lbl_8042FC70[4] = 0;
-    *(volatile int *)&targetModelHandle = -1;
+    targetModelHandle = -1;
     lbl_8055E234 = 0x7F000000;
 }
 #pragma opt_dead_assignments reset
