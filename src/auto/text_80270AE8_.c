@@ -767,7 +767,7 @@ extern "C" void updateCameraFromRegionGroup(int mode, void *arg1)
   };
   struct Table
   {
-    struct 
+    struct
     {
       int f0;
       int f4;
@@ -826,9 +826,12 @@ extern "C" void updateCameraFromRegionGroup(int mode, void *arg1)
         {
           Rec *rec;
           *((int *) (o + 0x150)) = idx;
-          rec = &tbl->recs[idx];
-          *((int *) (o + 0x148)) = rec->choice[randomIntInRange(6, 0, rec->count)];
+          {
+            char *recBase = (char *)tbl + 0x4B70;
+            rec = (Rec *)(recBase + idx * 0x60);
+          }
           changed = 1;
+          *((int *) (o + 0x148)) = rec->choice[randomIntInRange(6, 0, rec->count)];
         }
       }
     }
@@ -838,18 +841,19 @@ extern "C" void updateCameraFromRegionGroup(int mode, void *arg1)
     }
     if (idx >= 0)
     {
+      float vec[3];
+      float d[3];
       e = &tbl->ents[*((int *) (o + 0x148))];
       if (e->active != 0)
       {
+        Zone *z = &tbl->zones[idx];
         if (cameraDebugFlag != 0)
         {
-          Zone *z = &tbl->zones[idx];
           float a = z->a0;
           float b = z->b0;
           float t = lbl_80563F48;
           float v = cameraPeriod;
           float r;
-float __repair_r_1;
           if (a >= b)
           {
             if (v >= a)
@@ -889,13 +893,11 @@ float __repair_r_1;
           {
             r = lbl_80563F44;
           }
-          else
-            if (t > lbl_80563F50)
+          else if (t > lbl_80563F50)
           {
-            __repair_r_1 = lbl_80563F50;
+            r = lbl_80563F50;
           }
-          else
-            if (t > lbl_80563F48)
+          else if (t > lbl_80563F48)
           {
             float temp2;
             temp = lbl_80563F54 * t;
@@ -904,13 +906,16 @@ float __repair_r_1;
           }
           else
           {
-            r = (t * ((lbl_80563F54 * t) * t)) - ((lbl_80563F58 * t) * t);
+            float temp2;
+            temp = lbl_80563F54 * t;
+            temp2 = lbl_80563F58 * t;
+            r = (t * (temp * t)) - (temp2 * t);
           }
           {
             float p[3];
             float q[3];
             p[1] = e->from[1] + (r * (e->to[1] - e->from[1]));
-            p[2] = e->from[2] + (r * (e->to[2] - ((float) e->from[2])));
+            p[2] = e->from[2] + (r * (e->to[2] - e->from[2]));
             p[0] = e->from[0] + (r * (e->to[0] - e->from[0]));
             e->cur[0] = p[0];
             e->cur[1] = p[1];
@@ -936,10 +941,11 @@ float __repair_r_1;
         }
       }
       {
-        float zero = lbl_80563F48;
+        float zero;
         *((float *) (o + 0x7C)) = e->cur[0];
         *((float *) (o + 0x80)) = e->cur[1];
         *((float *) (o + 0x84)) = e->cur[2];
+        zero = 0.0f;
         *((float *) (o + 0x120)) = zero;
         *((float *) (o + 0x124)) = zero;
         *((float *) (o + 0x128)) = zero;
@@ -963,21 +969,25 @@ float __repair_r_1;
       if (e->flags & 1)
       {
         s = isPhysicsReady();
+        float diff;
         float v;
         SplineCursor_Advance(o + 0x178, KERNEL_GetTimeMs(), s, changed, *((float *) (o + 0xBC)));
-        v = (*((float *) (o + 0x180))) + ((*((float *) (o + 0x184))) * ((*((float *) (o + 0xBC))) - ((0, *((float *) (o + 0x180))))));
+        diff = (*((float *) (o + 0xBC))) - (*((float *) (o + 0x180)));
+        v = (*((float *) (o + 0x180))) + ((*((float *) (o + 0x184))) * diff);
         *((float *) (o + 0x194)) = v;
         *((float *) (o + 0xBC)) = v;
       }
       switch (e->mode)
       {
         case 1:
-          fn_80274730(o, degToRadScale * e->curC, lbl_80563F44, lbl_80563F44, lbl_80563F48);
+        {
+          float c = e->curC;
+          fn_80274730(o, degToRadScale * c, lbl_80563F44, lbl_80563F44, lbl_80563F48);
           break;
+        }
 
         case 5:
         {
-          float vec[3];
           lbl_8055F480 = 1;
           vec[0] = lbl_80563F5C;
           vec[1] = lbl_80563F50;
@@ -1061,10 +1071,9 @@ float __repair_r_1;
       }
       if (e->flags & 8)
       {
-        float d[3];
         float dot;
         d[0] = (*((float *) (o + 0xE4))) - (*((float *) (o + 0x7C)));
-        d[1 ^ 0] = (*((float *) (o + 0xE8))) - (*((float *) (o + 0x80)));
+        d[1] = (*((float *) (o + 0xE8))) - (*((float *) (o + 0x80)));
         d[2] = (*((float *) (o + 0xEC))) - (*((float *) (o + 0x84)));
         dot = PSVECDotProduct(d, (float *) (o + 0x70));
         dot = (lbl_8055C598 < lbl_80563F48) ? (dot) : (lbl_8055C598);
@@ -1072,41 +1081,39 @@ float __repair_r_1;
         *((float *) (o + 0x1A0)) = dot;
       }
     }
-    else
-      if (idx != (-10))
+    else if (idx != (-10))
     {
-      float a[3];
-      float m[9];
-      int w;
-      a[0] = lbl_80563F48;
-      a[1] = lbl_80563F6C;
-      a[2] = lbl_80563F48;
-      m[0] = lbl_80563F50;
-      m[1] = lbl_80563F48;
-      m[2] = lbl_80563F48;
-      m[3] = lbl_80563F48;
-      m[4] = lbl_80563F48;
-      m[5] = lbl_80563F50;
-      m[6] = lbl_80563F48;
-      m[7] = lbl_80563F44;
-      m[8] = lbl_80563F48;
-      transformPoint(o + 0x7C, a, o + 0xC0);
-      mat33Mul(o + 0x58, m, o + 0xC0);
-      for (w = 0; w < 12; w++)
-      {
-        ((int *) sCurrentDebugMatrix)[w] = ((int *) (o + 0x58))[w];
-      }
-
+      struct {
+        float m[9];
+        float a[3];
+      } tr;
+      tr.a[0] = lbl_80563F48;
+      tr.a[1] = lbl_80563F6C;
+      tr.a[2] = lbl_80563F48;
+      tr.m[0] = lbl_80563F50;
+      tr.m[1] = lbl_80563F48;
+      tr.m[2] = lbl_80563F48;
+      tr.m[3] = lbl_80563F48;
+      tr.m[4] = lbl_80563F48;
+      tr.m[5] = lbl_80563F50;
+      tr.m[6] = lbl_80563F48;
+      tr.m[7] = lbl_80563F44;
+      tr.m[8] = lbl_80563F48;
+      transformPoint(o + 0x7C, tr.a, o + 0xC0);
+      mat33Mul(o + 0x58, tr.m, o + 0xC0);
+      copyMat33_721(sCurrentDebugMatrix, o + 0x58);
+      copyVec3_721(sCurrentDebugMatrix + 9, o + 0x7C);
     }
   }
   else
   {
+    float x = *((float *) (o + 0xE4));
+    float z = *((float *) (o + 0xEC));
     float k = lbl_80563F70;
     float h = lbl_80563F74;
     float c = lbl_80563F40;
-    int w;
-    *((float *) (o + 0x7C)) = k * (((float) ((int) (c + (h + ((*((float *) (o + 0xE4))) / k))))) - h);
-    *((float *) (o + 0x84)) = k * (((float) ((int) (c + (h + ((*((float *) (o + 0xEC))) / k))))) - h);
+    *((float *) (o + 0x7C)) = k * (((float) ((int) (c + (h + (x / k))))) - h);
+    *((float *) (o + 0x84)) = k * (((float) ((int) (c + (h + (z / k))))) - h);
     invalidateIndex(o + 0x1EC);
     if (probeGroundSurface(o + 0x1EC, o + 0x7C) == 0)
     {
@@ -1114,11 +1121,8 @@ float __repair_r_1;
     }
     *((float *) (o + 0x80)) += lbl_80563F78;
     updateCameraIdle(o);
-    for (w = 0; w < 12; w++)
-    {
-      ((int *) sCurrentDebugMatrix)[w] = ((int *) (o + 0x58))[w];
-    }
-
+    copyMat33_721(sCurrentDebugMatrix, o + 0x58);
+    copyVec3_721(sCurrentDebugMatrix + 9, o + 0x7C);
   }
 }
 #pragma dont_inline on
@@ -2013,7 +2017,7 @@ void fn_80273604(void *arg0, s32 arg1)
   extern void updateCarChaseCameraThunk();
   extern void setupCameraForMode(s32, void *);
   extern s32 eventTypeToRegionGroup(s32);
-  extern void fn_80273BD0(void);
+  extern void placeCameraMode0(void);
   extern void fn_80274268(void);
   extern void Abend_Log(const char *, ...);
   extern unsigned char gRegionGroups[];
@@ -2118,7 +2122,7 @@ void fn_80273604(void *arg0, s32 arg1)
     }
 
     case 0:
-      fn_80273BD0();
+      placeCameraMode0();
       return;
 
     case 2:

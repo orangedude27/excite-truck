@@ -123,98 +123,172 @@ void initCameraDefRecord(void) {
 
 #pragma push
 #pragma processor 750
-void fn_80273BD0(void *arg0) {
+void placeCameraMode0(void *arg0) {
 #pragma opt_common_subs off
-    struct { int sp8; float spC[3]; float sp18[3]; float sp24[3]; float sp30[3]; float sp3C[3]; float sp48[3]; float sp54[3]; float sp60[3]; float sp6C[3]; float sp78[9]; float sp9C[9]; } local;
-    struct Words12 { unsigned int w[12]; };
+    struct MtxWords { unsigned int word[12]; };
+    struct TransformObj {
+        unsigned char pad0[0x58];
+        struct MtxWords mtx;
+        unsigned char pad1[0x38];
+        struct MtxWords srcMtx;
+    };
+    struct {
+        int sp8;
+        float spC[3];
+        float sp18[3];
+        float sp24[3];
+        float sp30[3];
+        float sp3C[3];
+        float sp48[3];
+        float sp54[3];
+        float sp60[3];
+        float sp6C[3];
+        float sp78[9];
+        float sp9C[9];
+    } local;
     char *cam;
     float *r4;
     float f, g, h, var_f5, var_f3, temp_f0_3;
-    double d30, d31, d1;
+    float f30, f31, f1;
+
     if (*(unsigned char *)((char *)arg0 + 0x138) != 0) {
-        float zero = lbl_80563FAC;
-        float one = lbl_80563FB0;
-        *(float *)((char *)arg0 + 0x28) = one;
-        *(float *)((char *)arg0 + 0x2C) = zero;
-        *(float *)((char *)arg0 + 0x30) = one;
-        *(float *)((char *)arg0 + 0x34) = one;
-        *(float *)((char *)arg0 + 0x38) = one;
-        *(float *)((char *)arg0 + 0x3C) = one;
+        *(float *)((char *)arg0 + 0x28) = 0.0f;
+        *(float *)((char *)arg0 + 0x2C) = 1.0f;
+        *(float *)((char *)arg0 + 0x30) = 0.0f;
+        *(float *)((char *)arg0 + 0x34) = 0.0f;
+        *(float *)((char *)arg0 + 0x38) = 0.0f;
+        *(float *)((char *)arg0 + 0x3C) = 0.0f;
     }
-    *(struct Words12 *)((char *)arg0 + 0x58) = *(struct Words12 *)((char *)arg0 + 0xC0);
+
+    ((struct TransformObj *)arg0)->mtx = ((struct TransformObj *)arg0)->srcMtx;
+
     cam = *(char **)((char *)arg0 + 0x140);
     if (*(unsigned char *)(cam + 0x260C) != 0) r4 = (float *)(cam + 0x5D0);
     else r4 = (float *)(cam + 0x5C4);
-    if (&local.sp30[0] == r4) {
-        float t6 = r4[1], t0 = r4[0], t7 = r4[2];
-        local.sp30[0] = t7 * *(float *)((char *)arg0 + 0x70) + (t0 * *(float *)((char *)arg0 + 0x58) + t6 * *(float *)((char *)arg0 + 0x64));
-        local.sp30[1] = t7 * *(float *)((char *)arg0 + 0x74) + (t0 * *(float *)((char *)arg0 + 0x5C) + t6 * *(float *)((char *)arg0 + 0x68));
-        local.sp30[2] = t7 * *(float *)((char *)arg0 + 0x78) + (t0 * *(float *)((char *)arg0 + 0x60) + t6 * *(float *)((char *)arg0 + 0x6C));
-    } else {
-        local.sp30[0] = r4[2] * *(float *)((char *)arg0 + 0x70) + (r4[0] * *(float *)((char *)arg0 + 0x58) + r4[1] * *(float *)((char *)arg0 + 0x64));
-        local.sp30[1] = r4[2] * *(float *)((char *)arg0 + 0x74) + (r4[0] * *(float *)((char *)arg0 + 0x5C) + r4[1] * *(float *)((char *)arg0 + 0x68));
-        local.sp30[2] = r4[2] * *(float *)((char *)arg0 + 0x78) + (r4[0] * *(float *)((char *)arg0 + 0x60) + r4[1] * *(float *)((char *)arg0 + 0x6C));
+    {
+        float *result = &local.sp30[0];
+        float *vector = r4;
+        if (result == vector) {
+            float m00, m01, m02, m10, m11, m20, m21, m12, m22;
+            float o0, o1, o2;
+            m10 = *(float *)((char *)arg0 + 0x64);
+            m00 = *(float *)((char *)arg0 + 0x58);
+            m11 = *(float *)((char *)arg0 + 0x68);
+            m01 = *(float *)((char *)arg0 + 0x5C);
+            m12 = *(float *)((char *)arg0 + 0x6C);
+            m02 = *(float *)((char *)arg0 + 0x60);
+            m20 = *(float *)((char *)arg0 + 0x70);
+            m21 = *(float *)((char *)arg0 + 0x74);
+            m22 = *(float *)((char *)arg0 + 0x78);
+            o0 = vector[2] * m20 + (vector[0] * m00 + vector[1] * m10);
+            o1 = vector[2] * m21 + (vector[0] * m01 + vector[1] * m11);
+            o2 = vector[2] * m22 + (vector[0] * m02 + vector[1] * m12);
+            result[0] = o0;
+            result[1] = o1;
+            result[2] = o2;
+        } else {
+            float m00, m01, m02, m10, m11, m12, m20, m21, m22;
+            m10 = *(float *)((char *)arg0 + 0x64);
+            m00 = *(float *)((char *)arg0 + 0x58);
+            m20 = *(float *)((char *)arg0 + 0x70);
+            result[0] = vector[2] * m20 + (vector[0] * m00 + vector[1] * m10);
+            m11 = *(float *)((char *)arg0 + 0x68);
+            m01 = *(float *)((char *)arg0 + 0x5C);
+            m21 = *(float *)((char *)arg0 + 0x74);
+            result[1] = vector[2] * m21 + (vector[0] * m01 + vector[1] * m11);
+            m12 = *(float *)((char *)arg0 + 0x6C);
+            m02 = *(float *)((char *)arg0 + 0x60);
+            m22 = *(float *)((char *)arg0 + 0x78);
+            result[2] = vector[2] * m22 + (vector[0] * m02 + vector[1] * m12);
+        }
     }
-    *(float *)((char *)arg0 + 0x7C) = *(float *)((char *)arg0 + 0x7C) + local.sp30[0];
-    *(float *)((char *)arg0 + 0x80) = *(float *)((char *)arg0 + 0x80) + local.sp30[1];
-    *(float *)((char *)arg0 + 0x84) = *(float *)((char *)arg0 + 0x84) + local.sp30[2];
+
+    *(float *)((char *)arg0 + 0x7C) += local.sp30[0];
+    *(float *)((char *)arg0 + 0x80) += local.sp30[1];
+    *(float *)((char *)arg0 + 0x84) += local.sp30[2];
+
     local.sp8 = 0;
     if ((signed char)lbl_8055F57C == 0) {
         f = (float)cos(lbl_80563FB8);
         lbl_8055F57C = 1;
         lbl_8055F578 = f;
     }
+
     if (queryGroundPosAtXZ(*(char **)((char *)arg0 + 0x140) + 0x6C, local.sp60, local.sp6C, &local.sp8, *(float *)((char *)arg0 + 0xE4), *(float *)((char *)arg0 + 0xEC)) == 0) {
         local.sp6C[0] = *(float *)((char *)arg0 + 0xCC);
         local.sp6C[1] = *(float *)((char *)arg0 + 0xD0);
         local.sp6C[2] = *(float *)((char *)arg0 + 0xD4);
     } else {
-        temp_f0_3 = (PSVECDotProduct(local.sp6C, (float *)((unsigned int)arg0 + 0xCC)) - lbl_8055F578) / (lbl_80563FAC - lbl_8055F578);
-        var_f5 = lbl_80563FB0;
-        var_f5 = (var_f5 > temp_f0_3) ? var_f5 : temp_f0_3;
+        float t1;
+        temp_f0_3 = (PSVECDotProduct(local.sp6C, (float *)((char *)arg0 + 0xCC)) - lbl_8055F578) / (1.0f - lbl_8055F578);
+        var_f5 = 0.0f;
+        if (temp_f0_3 > var_f5) var_f5 = temp_f0_3;
         f = local.sp6C[0] * var_f5;
         g = local.sp6C[1] * var_f5;
         h = local.sp6C[2] * var_f5;
         local.sp6C[0] = f;
+        t1 = 1.0f - var_f5;
         local.sp6C[1] = g;
         local.sp6C[2] = h;
-        var_f3 = lbl_80563FAC - var_f5;
-        local.sp6C[0] = f + *(float *)((char *)arg0 + 0xCC) * var_f3;
-        local.sp6C[1] = g + *(float *)((char *)arg0 + 0xD0) * var_f3;
-        local.sp6C[2] = h + *(float *)((char *)arg0 + 0xD4) * var_f3;
+        local.sp6C[0] = f + (*(float *)((char *)arg0 + 0xCC) * t1);
+        local.sp6C[1] = g + (*(float *)((char *)arg0 + 0xD0) * t1);
+        local.sp6C[2] = h + (*(float *)((char *)arg0 + 0xD4) * t1);
     }
-    if (*(unsigned char *)((char *)arg0 + 0x138) != 0) var_f3 = lbl_80563FB0;
-    else var_f3 = lbl_80563FC0;
+
+    if (*(unsigned char *)((char *)arg0 + 0x138) != 0) {
+        var_f3 = 0.0f;
+    } else {
+        var_f3 = 0.95f;
+    }
     {
         float a = *(float *)((char *)arg0 + 0x28) * var_f3;
         float b = *(float *)((char *)arg0 + 0x2C) * var_f3;
         float c = *(float *)((char *)arg0 + 0x30) * var_f3;
-        float k = lbl_80563FAC - var_f3;
         *(float *)((char *)arg0 + 0x28) = a;
+        var_f3 = 1.0f - var_f3;
         *(float *)((char *)arg0 + 0x2C) = b;
         *(float *)((char *)arg0 + 0x30) = c;
-        a = a + local.sp6C[0] * k;
+        a = a + (local.sp6C[0] * var_f3);
         *(float *)((char *)arg0 + 0x28) = a;
-        b = b + local.sp6C[1] * k;
+        b = b + (local.sp6C[1] * var_f3);
         *(float *)((char *)arg0 + 0x2C) = b;
-        *(float *)((char *)arg0 + 0x64) = a * lbl_80563FC4 + *(float *)((char *)arg0 + 0xCC) * lbl_80563FC4;
-        *(float *)((char *)arg0 + 0x68) = b * lbl_80563FC4 + *(float *)((char *)arg0 + 0xD0) * lbl_80563FC4;
-        c = c + local.sp6C[2] * k;
-        *(float *)((char *)arg0 + 0x30) = c;
-        *(float *)((char *)arg0 + 0x6C) = c * lbl_80563FC4 + *(float *)((char *)arg0 + 0xD4) * lbl_80563FC4;
+        {
+            float c_add = local.sp6C[2] * var_f3;
+            *(float *)((char *)arg0 + 0x64) = (a / 2.0f) + (*(float *)((char *)arg0 + 0xCC) / 2.0f);
+            *(float *)((char *)arg0 + 0x68) = (b / 2.0f) + (*(float *)((char *)arg0 + 0xD0) / 2.0f);
+            c = c + c_add;
+            *(float *)((char *)arg0 + 0x30) = c;
+            *(float *)((char *)arg0 + 0x6C) = (c / 2.0f) + (*(float *)((char *)arg0 + 0xD4) / 2.0f);
+        }
     }
-    PSVECCrossProduct((char *)((char *)arg0 + 0x64), (char *)((char *)arg0 + 0x70), (char *)((char *)arg0 + 0x58));
-    PSVECCrossProduct((void *)((unsigned int)arg0 + 0x58), (void *)((unsigned int)arg0 + 0x64), (void *)((unsigned int)arg0 + 0x70));
-    local.spC[0] = *(float *)((char *)arg0 + 0x58);
-    local.spC[1] = *(float *)((char *)arg0 + 0x5C);
-    local.spC[2] = *(float *)((char *)arg0 + 0x60);
-    local.sp24[0] = *(float *)((char *)arg0 + 0x70);
-    local.sp24[1] = *(float *)((char *)arg0 + 0x74);
-    local.sp24[2] = *(float *)((char *)arg0 + 0x78);
+
+    PSVECCrossProduct((char *)arg0 + 0x64, (char *)arg0 + 0x70, (char *)arg0 + 0x58);
+    PSVECCrossProduct((char *)arg0 + 0x58, (char *)arg0 + 0x64, (char *)arg0 + 0x70);
+
+    {
+        float x, y, z;
+        z = *(float *)((char *)arg0 + 0x60);
+        y = *(float *)((char *)arg0 + 0x5C);
+        x = *(float *)((char *)arg0 + 0x58);
+        local.spC[0] = x;
+        local.spC[1] = y;
+        local.spC[2] = z;
+    }
+    {
+        float x2, y2, z2;
+        z2 = *(float *)((char *)arg0 + 0x78);
+        y2 = *(float *)((char *)arg0 + 0x74);
+        x2 = *(float *)((char *)arg0 + 0x70);
+        local.sp24[0] = x2;
+        local.sp24[1] = y2;
+        local.sp24[2] = z2;
+    }
+
     PSVECCrossProduct(local.sp24, local.spC, local.sp18);
     PSVECNormalize(local.spC, local.spC);
     PSVECNormalize(local.sp18, local.sp18);
     PSVECCrossProduct(local.spC, local.sp18, local.sp24);
+
     *(float *)((char *)arg0 + 0x58) = local.spC[0];
     *(float *)((char *)arg0 + 0x5C) = local.spC[1];
     *(float *)((char *)arg0 + 0x60) = local.spC[2];
@@ -224,54 +298,52 @@ void fn_80273BD0(void *arg0) {
     *(float *)((char *)arg0 + 0x70) = local.sp24[0];
     *(float *)((char *)arg0 + 0x74) = local.sp24[1];
     *(float *)((char *)arg0 + 0x78) = local.sp24[2];
+
     if (*(unsigned char *)((char *)arg0 + 0x138) == 0) {
-        float s = lbl_80563FC8;
-        float x = *(float *)((char *)arg0 + 0x34) * s;
-        float y = *(float *)((char *)arg0 + 0x38) * s;
-        float z = *(float *)((char *)arg0 + 0x3C) * s;
-        *(float *)((char *)arg0 + 0x34) = x;
-        *(float *)((char *)arg0 + 0x38) = y;
-        *(float *)((char *)arg0 + 0x3C) = z;
-        d30 = getDefaultOffsetZ(*(void **)((char *)arg0 + 0x140));
-        d31 = returnConstantZero_8018AE44(*(void **)((char *)arg0 + 0x140));
-        d1 = getDefaultOffsetX(*(void **)((char *)arg0 + 0x140));
+        *(float *)((char *)arg0 + 0x34) *= 0.96f;
+        *(float *)((char *)arg0 + 0x38) *= 0.96f;
+        *(float *)((char *)arg0 + 0x3C) *= 0.96f;
+        f30 = getDefaultOffsetZ(*(void **)((char *)arg0 + 0x140));
+        f31 = returnConstantZero_8018AE44(*(void **)((char *)arg0 + 0x140));
+        f1 = getDefaultOffsetX(*(void **)((char *)arg0 + 0x140));
         {
-            float k = lbl_80563FCC;
-            float f3 = (float)d1 * k;
-            float f4 = (float)d31 * k;
-            float f2 = (float)d30 * k;
-            local.sp54[0] = (float)d1;
-            local.sp54[1] = (float)d31;
-            local.sp54[2] = (float)d30;
-            *(float *)((char *)arg0 + 0x34) = *(float *)((char *)arg0 + 0x34) + f3;
-            *(float *)((char *)arg0 + 0x38) = *(float *)((char *)arg0 + 0x38) + f4;
-            *(float *)((char *)arg0 + 0x3C) = *(float *)((char *)arg0 + 0x3C) + f2;
+            float k = 1.0f - 0.96f;
+            float a0 = *(float *)((char *)arg0 + 0x34) + (float)(double)f1 * k;
+            float a1 = *(float *)((char *)arg0 + 0x38) + (float)(double)f31 * k;
+            float a2 = *(float *)((char *)arg0 + 0x3C) + (float)(double)f30 * k;
+            local.sp54[0] = f1;
+            local.sp54[1] = f31;
+            local.sp54[2] = f30;
+            *(float *)((char *)arg0 + 0x34) = a0;
+            *(float *)((char *)arg0 + 0x38) = a1;
+            *(float *)((char *)arg0 + 0x3C) = a2;
         }
         {
-            float f6 = lbl_80563FD0 * (lbl_80563FD4 * (float)getDefaultOffsetZ(*(void **)((char *)arg0 + 0x140)));
-            *(float *)((char *)arg0 + 0x7C) = *(float *)((char *)arg0 + 0x7C) + *(float *)((char *)arg0 + 0xD8) * f6;
-            *(float *)((char *)arg0 + 0x80) = *(float *)((char *)arg0 + 0x80) + *(float *)((char *)arg0 + 0xDC) * f6;
-            *(float *)((char *)arg0 + 0x84) = *(float *)((char *)arg0 + 0x84) + *(float *)((char *)arg0 + 0xE0) * f6;
+            float f6 = 5.0f * (-0.005f * getDefaultOffsetZ(*(void **)((char *)arg0 + 0x140)));
+            *(float *)((char *)arg0 + 0x7C) += *(float *)((char *)arg0 + 0xD8) * f6;
+            *(float *)((char *)arg0 + 0x80) += *(float *)((char *)arg0 + 0xDC) * f6;
+            *(float *)((char *)arg0 + 0x84) += *(float *)((char *)arg0 + 0xE0) * f6;
         }
         {
-            float f8 = lbl_80563FD4 * ((float)returnConstantZero_8018AE44(*(void **)((char *)arg0 + 0x140)) - lbl_80563FDC * *(float *)((char *)arg0 + 0x38));
-            float f7 = lbl_80563FD8 * (lbl_80563FD0 * f8);
-            *(float *)((char *)arg0 + 0x7C) = *(float *)((char *)arg0 + 0x7C) + *(float *)((char *)arg0 + 0xCC) * f7;
-            *(float *)((char *)arg0 + 0x80) = *(float *)((char *)arg0 + 0x80) + *(float *)((char *)arg0 + 0xD0) * f7;
-            *(float *)((char *)arg0 + 0x84) = *(float *)((char *)arg0 + 0x84) + *(float *)((char *)arg0 + 0xD4) * f7;
+            float f8 = -0.005f * (returnConstantZero_8018AE44(*(void **)((char *)arg0 + 0x140)) - 0.9f * *(float *)((char *)arg0 + 0x38));
+            float f7 = 2.0f * (5.0f * f8);
+            *(float *)((char *)arg0 + 0x7C) += *(float *)((char *)arg0 + 0xCC) * f7;
+            *(float *)((char *)arg0 + 0x80) += *(float *)((char *)arg0 + 0xD0) * f7;
+            *(float *)((char *)arg0 + 0x84) += *(float *)((char *)arg0 + 0xD4) * f7;
         }
     }
+
     applyLinkedYawRotation(arg0);
     local.sp48[0] = *(float *)(*(char **)((char *)arg0 + 0x140) + 0x5C0);
-    local.sp48[1] = lbl_80563FB0;
-    local.sp48[2] = lbl_80563FB0;
-    buildEulerRotationMatrix(local.sp9C, local.sp48, local.sp48[0], lbl_80563FB0);
+    local.sp48[1] = 0.0f;
+    local.sp48[2] = 0.0f;
+    ((void (*)(void *, float *))buildEulerRotationMatrix)(local.sp9C, local.sp48);
     mat33Mul((char *)arg0 + 0x58, local.sp9C, (char *)arg0 + 0x58);
     if (*(unsigned char *)(*(char **)((char *)arg0 + 0x140) + 0x260C) != 0) {
-        local.sp3C[0] = lbl_80563FB0;
-        local.sp3C[1] = lbl_80563FE0;
-        local.sp3C[2] = lbl_80563FB0;
-        buildEulerRotationMatrix(local.sp78, local.sp3C, lbl_80563FB0, lbl_80563FB0);
+        local.sp3C[0] = 0.0f;
+        local.sp3C[1] = 3.14159265f;
+        local.sp3C[2] = 0.0f;
+        ((void (*)(void *, float *))buildEulerRotationMatrix)(local.sp78, local.sp3C);
         mat33Mul((char *)arg0 + 0x58, local.sp78, (char *)arg0 + 0x58);
     }
 }
