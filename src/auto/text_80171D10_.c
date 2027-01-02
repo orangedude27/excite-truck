@@ -1775,7 +1775,7 @@ __declspec(section ".sdata") extern const char lbl_8055A2EC[4];
 #pragma cplusplus on
 extern "C" int GetPlayerCarIndex(int);
 extern "C" int isPadAction12Pressed(int);
-extern "C" void fn_80139318(void *, int, int, float);
+extern "C" void drawCarRadarPanel(void *, int, int, float);
 extern "C" void hudDrawWidgetArt(void *, void *, void *, int);
 extern "C" void formatTenthsTime(void *, int, float);
 extern "C" void setUiTextRaw(void *, void *, void *, void *, ...);
@@ -1851,7 +1851,7 @@ extern "C" void fn_80174918(const void *arg0, int arg1)
         char tmpBuf[0x20];
         if (flag != 0) {
             if (((CrushVtable *)arg0)->f6(idx) != 0) {
-                ((void (*)(float, void *, int, int))fn_80139318)(140.0f, *(void **)((unsigned char *)arg0 + 0x1A8), *(int *)((unsigned char *)arg0 + 0x198), idx);
+                ((void (*)(float, void *, int, int))drawCarRadarPanel)(140.0f, *(void **)((unsigned char *)arg0 + 0x1A8), *(int *)((unsigned char *)arg0 + 0x198), idx);
             }
         }
 

@@ -35,7 +35,7 @@ extern "C" void fn_801390B0(void *arg0, float *arg1, float *arg2, int arg3, floa
     obj = ((Obj390 *)arg0)->v2(tbl);
     temp = farg0 * *(float *)(obj + 0x14);
     f3 = temp * lbl_805613E8;
-    f4 = (float)(farg0 * *(float *)(obj + 0x10)) * lbl_805613E8;
+    f4 = lbl_805613E8 * (farg0 * *(float *)(obj + 0x10));
     d[2] = arg2[0] * f3;
     d[3] = arg2[1] * f3;
     d[0] = arg2[1] * f4;
@@ -98,7 +98,7 @@ extern double __fabs(double);
 #pragma use_lmw_stmw off
 #pragma scheduling 603
 #pragma cplusplus on
-extern "C" void fn_80139318(void *arg0, int arg1, int arg2, float farg0) {
+extern "C" void drawCarRadarPanel(void *arg0, int arg1, int arg2, float farg0) {
     struct Obj390 {
         virtual void v0() = 0;
         virtual void v1() = 0;
@@ -106,6 +106,8 @@ extern "C" void fn_80139318(void *arg0, int arg1, int arg2, float farg0) {
     };
     struct Vec2 {
         float x, y;
+        Vec2() {}
+        Vec2(float a, float b) : x(a), y(b) {}
     };
     struct Vec3 {
         float x, y, z;
@@ -115,16 +117,16 @@ extern "C" void fn_80139318(void *arg0, int arg1, int arg2, float farg0) {
         Vec3 origin;
         inline void transform(Vec3 *dst, const Vec3 *src) const {
             if (dst == src) {
-                float x = src->z * m[0][2] + (src->x * m[0][0] + src->y * m[0][1]);
-                float y = src->z * m[1][2] + (src->x * m[1][0] + src->y * m[1][1]);
-                float z = src->z * m[2][2] + (src->x * m[2][0] + src->y * m[2][1]);
+                float x = m[0][2] * src->z + (m[0][0] * src->x + m[0][1] * src->y);
+                float y = m[1][2] * src->z + (m[1][0] * src->x + m[1][1] * src->y);
+                float z = m[2][2] * src->z + (m[2][0] * src->x + m[2][1] * src->y);
                 dst->x = x;
                 dst->y = y;
                 dst->z = z;
             } else {
-                dst->x = src->z * m[0][2] + (src->x * m[0][0] + src->y * m[0][1]);
-                dst->y = src->z * m[1][2] + (src->x * m[1][0] + src->y * m[1][1]);
-                dst->z = src->z * m[2][2] + (src->x * m[2][0] + src->y * m[2][1]);
+                dst->x = m[0][2] * src->z + (m[0][0] * src->x + m[0][1] * src->y);
+                dst->y = m[1][2] * src->z + (m[1][0] * src->x + m[1][1] * src->y);
+                dst->z = m[2][2] * src->z + (m[2][0] * src->x + m[2][1] * src->y);
             }
         }
         inline void transformInPlace(Vec3 *v) const {
