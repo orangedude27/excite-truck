@@ -9320,10 +9320,10 @@ success:
     return 0;
 }
 
-void btm_dev_timeout(struct _tle *arg0) {
+void btm_dev_timeout(struct _tle *p_tle) {
     extern void btsndHcicReadBufferSize(void *);
     extern void btsndHcicWriteClassOfDevice(void *, void *);
-    if (*(u32 *)((u8 *)arg0 + 0x10) == 1) {
+    if (*(u32 *)((u8 *)p_tle + 0x10) == 1) {
         switch (btmControlBlock[0x64E]) {
         case 0:
             btmControlBlock[0x64E] = 0;
@@ -9405,7 +9405,7 @@ void btm_dev_timeout(struct _tle *arg0) {
         }
         return;
     }
-    if (*(u32 *)((u8 *)arg0 + 0x10) == 2) {
+    if (*(u32 *)((u8 *)p_tle + 0x10) == 2) {
         void (*callback)(void *) = *(void (**)(void *))(btmControlBlock + 0x5A8);
         *(void (**)(void *))(btmControlBlock + 0x5A8) = NULL;
         if (callback) callback(NULL);
