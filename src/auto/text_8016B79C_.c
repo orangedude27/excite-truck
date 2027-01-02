@@ -2973,6 +2973,7 @@ extern "C" f32 lbl_80561A18;
 extern "C" f32 lbl_80561A1C;
 #pragma cplusplus on
 #pragma dont_inline on
+#pragma opt_common_subs off
 extern "C" __declspec(section ".data") f32 s_floatEpsilon;
 extern "C" void fn_80170414(void *arg0) {
     char sp8[0x1E];
