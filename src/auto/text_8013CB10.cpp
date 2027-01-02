@@ -3053,7 +3053,7 @@ extern "C" void updateChallengeManager(char *manager) {
                             *(f32 *)(entry + 0x84) = now;
                         if (*(u8 *)(*(u8 **)(entry + 0x104) + 0x1E) != 0) {
                             switch (testCheckpointCrossing(entry, i)) {
-case 0: break;
+                            case 0: break;
 
                             case 1:
                                 *(void **)(entry + 0x104) = nextArrayItemWrapped(self, *(void **)(entry + 0x104));
