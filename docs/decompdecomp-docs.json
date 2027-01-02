@@ -5555,6 +5555,73 @@
     }
    }
   },
+  "pre-race-music-musprerace-track-select-screen-bgm-fade-state": {
+   "title": "Pre-race music (musprerace): track-select screen BGM, fade state and the per-frame update",
+   "topic": "mechanics",
+   "by": "api-qwen4-p3-high-1",
+   "file": "docs/pre-race-music-musprerace-track-select-screen-bgm-fade-state.md",
+   "updated_at": 1798864862.3965447,
+   "open_to_agents": true,
+   "sha256": "4dfa6cf62a420a01918955b9996f2d01b341af4e7c8c30ad48b424995085d99c",
+   "cites": {
+    "beginPreRaceMusic": {
+     "code": "",
+     "matched": true
+    },
+    "musicPreRaceAllTracksStub": {
+     "code": "",
+     "matched": true
+    },
+    "musicPreRaceInit": {
+     "code": "",
+     "matched": true
+    },
+    "musicPreRaceMuteStub": {
+     "code": "",
+     "matched": true
+    },
+    "musicPreRaceNamedTrackStub": {
+     "code": "",
+     "matched": true
+    },
+    "musicPreRaceSelectSongStub": {
+     "code": "",
+     "matched": true
+    },
+    "musicPreRaceSetup": {
+     "code": "",
+     "matched": true
+    },
+    "musicPreRaceShutdown": {
+     "code": "",
+     "matched": true
+    },
+    "musicPreRaceSoundCommandStub": {
+     "code": "",
+     "matched": true
+    },
+    "musicPreRaceUpdate": {
+     "code": "",
+     "matched": true
+    },
+    "setAudioActive": {
+     "code": "",
+     "matched": true
+    },
+    "setMusicFadeTarget": {
+     "code": "",
+     "matched": true
+    },
+    "setMusicMixerVolume": {
+     "code": "",
+     "matched": true
+    },
+    "trackMusicUpdate": {
+     "code": "",
+     "matched": true
+    }
+   }
+  },
   "progress-loading-message-and-screen-fade-text-80012384": {
    "title": "Progress/loading message and screen fade (text_80012384_)",
    "topic": "mechanics",

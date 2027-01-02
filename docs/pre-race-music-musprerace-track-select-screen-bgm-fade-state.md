@@ -1,0 +1,27 @@
+# Pre-race music (musprerace): track-select screen BGM, fade state and the per-frame update
+
+The music that plays on the track-selection / pre-race screens lives in `src/game/musprerace.c` (recovered window 0x8020C140..0x8020CA28, unit main/game/musprerace; 13 of 15 functions matched — the two open ones, fn_8020C140 and fn_8020C2AC, are near-duplicates of the source's `reapplyPreRaceTrackVolumes` / `loadPreRaceSongSounds` helpers, pending config renames). It is distinct from the in-race TrackMusic system ([Track music: song list, shuffle order, context slots and the TrkMusDash menu](track-music-song-list-shuffle-order-context-slots-and-the-tr.md "[[page:track-music-song-list-shuffle-order-context-slots-and-the-tr]]")).
+
+## Track table and state
+
+`sPreRaceTrackTable` (.bss 0x80489BE0) holds three 0x24-byte entries; each entry's +0x20 is a sound-object handle (0 = not created yet). The three songs are named by `sPreRaceSongName` (the player's selected song), `sPreRaceSngName` and `sPostRaceSngName`, with per-slot ready flags `gSelectedSongReady`, `gPreRaceSngReady`, `gPostRaceSngReady`.
+
+Module state (all `lbl_8055EE..` globals): `lbl_8055EE40` audio-active flag ([setAudioActive](../src/game/musprerace.c "[[setAudioActive]]")), `lbl_8055EE44` featured-track-active, `lbl_8055EE48` master volume ([setMusicMixerVolume](../src/game/musprerace.c "[[setMusicMixerVolume]]")), `lbl_8055EE4C` master fade, `lbl_8055EE50` fade target ([setMusicFadeTarget](../src/game/musprerace.c "[[setMusicFadeTarget]]")), `lbl_8055EE54` start-volume ramp, `lbl_8055EE58` audio-mode flag, `lbl_8055EE3C` track-start time, plus `gTrackSelectionIndex` / `gTrackSelectionLock`. Constants in .sdata2: `lbl_805632F0` = 1.0 (full volume), `lbl_805632DC` = 0.0, `lbl_805632D8` = per-frame fade step, `lbl_805632F4/F8/FC` ramp constants.
+
+## Setup and loading
+
+[musicPreRaceSetup](../src/game/musprerace.c "[[musicPreRaceSetup]]") (songId) formats the three song names from the `sPreRaceMusicStrings` format table with `boundedSprintf` and queues their resource-set TOC loads. The source's `loadPreRaceSongSounds` resets the fade state (master volume = saved setting via `getMusicVolumeSetting`, fade/target/start = 1.0), then for each slot whose resource set is registered but not yet ready: `WaitForNamedResource`, `notifyMixerOfResource`, `createSoundObject` for the slot (when the entry names one), stamps the initial volume `lbl_805632DC` into the object's +0x64/+0x68 fields with the +0x6C/+0x6D changed flags, marks the slot ready, and finishes by reapplying the track volumes. While waiting it toggles the heap-verbose flag off unless `isSaveStateClear`.
+
+## Volume distribution
+
+`reapplyPreRaceTrackVolumes` computes master = `lbl_8055EE48 * lbl_8055EE4C`. With the audio-mode flag (`lbl_8055EE58`) set it pushes 0.0 (`lbl_805632DC`) to each object's +8 (with the +0x4D changed flag), scaling by `lbl_805632D8` while audio is active. Otherwise the start-volume ramp (`lbl_8055EE54`, further scaled by the overlay fade `getOverlayFadeValue` while the track selection is locked) is the object volume, scaled by `lbl_805632D8` while audio is active, and written the same way.
+
+## Per-frame update
+
+[musicPreRaceUpdate](../src/game/musprerace.c "[[musicPreRaceUpdate]]") picks the featured track each frame: the selected song (index 1) when a track was chosen, else the cached post-race song (index 2) when the arena event is over and no scene is active; the tips overlay can force "no featured track" (-1). When a featured track starts it records `KERNEL_GetTimeMs()` in `lbl_8055EE3C`; for ~0xFA0 ms after that the "start" volume ramps 0→1 (`lbl_8055EE54 = 1 + clamp(...) * lbl_805632F8`) and the ramp track (index 2) is held silent so the ramped one is heard. The master fade `lbl_8055EE4C` then lerps toward its target by at most `lbl_805632D8` per frame, clamped 0..1, before the volumes are reapplied; finally each object gets its play/fade/loop flags (+0x49/+0x4A/+0x4B/+0x4C) and the featured track's volume (+4, changed flag +0x4E) set to 1.0, and [trackMusicUpdate](../src/game/trackmusic.c "[[trackMusicUpdate]]") (0) is called.
+
+## Lifecycle and stubs
+
+[beginPreRaceMusic](../src/game/musprerace.c "[[beginPreRaceMusic]]") initializes the track music, creates the goalline SFX (`gGoallineSound`) and clears the selection state; [musicPreRaceInit](../src/game/musprerace.c "[[musicPreRaceInit]]") resets fade/volume/selection state; [musicPreRaceShutdown](../src/game/musprerace.c "[[musicPreRaceShutdown]]") releases the goalline SFX and each track object (fade-out flag +0x4A, loop flag +0x4C), releases the three resource sets and clears the ready flags. The debug action timeline's sound command (fn_801C4CE8), `checkSecretKeyCodes` and `runKioskDemoSelection` call five empty hooks in this build — [musicPreRaceNamedTrackStub](../src/game/musprerace.c "[[musicPreRaceNamedTrackStub]]"), [musicPreRaceAllTracksStub](../src/game/musprerace.c "[[musicPreRaceAllTracksStub]]"), [musicPreRaceSoundCommandStub](../src/game/musprerace.c "[[musicPreRaceSoundCommandStub]]"), [musicPreRaceMuteStub](../src/game/musprerace.c "[[musicPreRaceMuteStub]]"), [musicPreRaceSelectSongStub](../src/game/musprerace.c "[[musicPreRaceSelectSongStub]]") — which do nothing retail.
+
+Sound-object field offsets (+4 volume, +8 volume, +0x49..+0x4E flags, +0x64..+0x6D) are read straight from the code; the owning class layout is not asserted here.
