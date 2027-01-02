@@ -1414,9 +1414,9 @@ extern float lbl_80564FC0;
 extern void PSVECCrossProduct(float *, float *, float *);
 extern float PSVECMag();
 #pragma use_lmw_stmw off
-void applyViewMatrixRecord(register float *arg0, float arg1)
+void applyViewMatrixRecord(register float *matrix, float arg1)
 {
-  unsigned long *src = (unsigned long *) arg0;
+  unsigned long *src = (unsigned long *) matrix;
   
   long t9;
   unsigned long t8;
@@ -1446,7 +1446,7 @@ void applyViewMatrixRecord(register float *arg0, float arg1)
   lbl_804C56C0[4] = t4; lbl_804C56C0[5] = t5; lbl_804C56C0[6] = t6; lbl_804C56C0[7] = t7;
   lbl_804C56C0[8] = t8; lbl_804C56C0[9] = t9; lbl_804C56C0[11] = t11; lbl_804C56C0[10] = t0;
   sp[0] = 0.0f; sp[1] = 1.0f; sp[2] = 0.0f;
-  PSVECCrossProduct(sp, arg0 + 6, lbl_804C56F0);
+  PSVECCrossProduct(sp, matrix + 6, lbl_804C56F0);
   mag = PSVECMag(lbl_804C56F0);
   mag = (mag > 0.05f) ? (mag) : (0.05f);
   scale = 1.0f / mag;
