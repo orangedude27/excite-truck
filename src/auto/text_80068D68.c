@@ -2,14 +2,9 @@ static unsigned char s_wudRegHidDesc[0x1A0] = { 1 };
 static unsigned char s_wudRegCntName[0x438] = { 1 };
 static char s_wudRegFmt1[0x18] = " ";
 static char s_wudRegFmt2[0x10] = " ";
-static struct {
-    unsigned char cb[0x6C8];
-    unsigned char alarm[0x30];
-    unsigned char scArray[0x468];
-} s_wudCB_bss_blk;
-#define s_wudCB_bss (s_wudCB_bss_blk.cb)
-#define s_wudAlarm_bss (s_wudCB_bss_blk.alarm)
-#define s_wudScArray_bss (s_wudCB_bss_blk.scArray)
+static unsigned char s_wudCB_bss[0x6C8];
+static unsigned char s_wudAlarm_bss[0x30];
+static unsigned char s_wudScArray_bss[0x468];
 static unsigned char s_wudDiscResp_bss[0x108];
 static unsigned char s_wudWork_bss[0x60];
 static struct {
