@@ -177,7 +177,8 @@ typedef struct {
 } SplinePoint;
 
 #pragma dont_inline on
-/* Default-construct one SplinePoint: zero its x/y/z and return the point. */ void *constructSplinePoint(void *point) {
+/* Default-construct one SplinePoint: zero its x/y/z and return the point. */
+void *constructSplinePoint(void *point) {
     memset(point, 0, sizeof(SplinePoint));
     return point;
 }
