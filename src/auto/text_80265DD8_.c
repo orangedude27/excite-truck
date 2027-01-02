@@ -2696,7 +2696,7 @@ extern float SHAKE_GAIN, lbl_80563C2C, lbl_80563C20, sCurrentGameTime;
 /* After a truck respawns, snap the state of the camera following it: arm the
  * one-shot reset flags, clamp the speed-based shake to the truck's current
  * speed, clear the crash-sound level and snapshot the transform and FOV. */
-/* After a truck respawns, snap the state of the camera following it: arm the one-shot reset flags, clamp the speed-based shake to the truck's current speed, clear the crash-sound level and snapshot the transform and FOV. */ void resetCameraFollowState(void *subject) {
+void resetCameraFollowState(void *subject) {
     int cameraIndex = 0;
     while (cameraIndex < CAMERA_COUNT) {
         Camera *cam = (Camera *)getCameraRecord(cameraIndex);
