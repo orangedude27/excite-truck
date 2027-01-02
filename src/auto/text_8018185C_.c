@@ -332,13 +332,11 @@ float getLfoAwareTruckTuningValue(void) {
     return normalTruckParams[2];
 }
 
-/* Return the truck speed tuning coefficient (alternateTruckParams[15] or normalTruckParams[3]) chosen by the LFO mode flag. */ float getLfoAwareTruckSpeedScale(void) {
-#define alternateParams alternateTruckParams
-#define normalParams    normalTruckParams
-    if (gLfoModeFlag) return alternateParams[15];
-    return normalParams[3];
-#undef normalParams
-#undef alternateParams
+/* Return the truck speed tuning coefficient chosen by the LFO mode flag:
+ * alternateTruckParams[15] in LFO mode, otherwise normalTruckParams[3]. */
+float getLfoAwareTruckSpeedScale(void) {
+    if (gLfoModeFlag) return alternateTruckParams[15];
+    return normalTruckParams[3];
 }
 
 #pragma dont_inline getDirtyTruckBaseScale
