@@ -2482,9 +2482,9 @@ void updateCameraPerFrame(Camera *cam, unsigned char *useViewIndex, int camIndex
 
               case 20:
           {
-            R9_80267EF8 *preset = (R9_80267EF8 *) sMode20Transform;
-            *((R9_80267EF8 *) ((Camera *) cam)->transform.m) = *preset;
-            ((Camera *) cam)->transform.pos = *((V3_80267EF8 *) ((char *) preset + 0x24));
+                          R9_80267EF8 *preset = (R9_80267EF8 *) sMode20Transform;
+              *((R9_80267EF8 *) cam->transform.m) = *preset;
+              cam->transform.pos = *((V3_80267EF8 *) ((char *) preset + 0x24));
           }
         break;
 
