@@ -927,9 +927,8 @@ extern "C" void runEventScreen(void *listBuilder, int screenIndex)
   int afterValid;
   int afterFlag48;
   int afterFlag40;
-  int unlockInfo;
-  int unusedVar;
-  int __repair_phase_bab1;
+      int unlockInfo;
+    int __repair_phase_bab1;
   List *eventList;
   int beforeFlag40;
   int beforeFlag48;
