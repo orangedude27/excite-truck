@@ -1630,7 +1630,7 @@ extern "C" s32 lbl_8055E1C0;
             obj=*(VObj **)(self+0x160);
             if (obj != 0) { if (obj != 0) obj->destroy(1); *(VObj **)(self+0x160)=0; }
         }
-        if ((u32)self+0xC0 != 0) { if ((u32)self+0xC0 != 0) *(s32 *)(self+0xC0)=0; }  /* ~RingBuf8013D2C4() */
+        if ((u32)self+0xC0 != 0) { if ((u32)self+0xC0 != 0) *(s32 *)(self+0xC0)=0; }  /* ~TimeBonusRingBuf() */
         if ((u32)self+8 != 0) {  /* ~SubArray8013D2C4(): the loaded-object array */
             if ((u32)self+8 != 0) {
                 if ((u32)self+8 != 0) {
