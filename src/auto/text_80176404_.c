@@ -16,7 +16,7 @@ extern volatile s32 lbl_8055E398;
 extern volatile s32 lbl_8055E39C;
 extern volatile s32 lbl_8055E3A0;
 
-void fn_80176404(void) {
+void initUnitStateDefaults6404(void) {
     s32 zero;
     s32 v;
     s32 *p;

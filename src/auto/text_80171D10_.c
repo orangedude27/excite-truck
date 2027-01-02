@@ -242,39 +242,39 @@ extern float lbl_80561A3C, fltOne;
 #pragma processor 750
 #pragma use_lmw_stmw off
 int fn_80171EF8(const void *arg0, const void *arg1) {
-    struct Frame {
-        float coords[2];
-        volatile float savedX;
-        volatile float savedY;
-        double point;
-    } f;
-    float dx;
-    float dy;
-    float sum;
+    struct Vec2 {
+        float x;
+        float y;
+    };
+    const struct Vec2 *a = (const struct Vec2 *)arg0;
+    const struct Vec2 *b = (const struct Vec2 *)arg1;
+    double point;
+    struct Vec2 diff;
     float distance;
     float limit;
     float step;
     float t;
-    dy = ((const float *)arg0)[1] - ((const float *)arg1)[1];
-    dx = ((const float *)arg0)[0] - ((const float *)arg1)[0];
-    sum = dx * dx + dy * dy;
-    f.savedY = dy;
-    f.savedX = dx;
-    distance = (float)mslSqrt(sum);
+
+    diff.y = a->y - b->y;
+    diff.x = a->x - b->x;
+    distance = (float)mslSqrt(diff.x * diff.x + diff.y * diff.y);
     step = lbl_80561A3C / distance;
     limit = fltOne - step;
     t = step;
-    goto check;
-    do {
-        f.coords[1] = ((const float *)arg0)[1] + (((const float *)arg1)[1] - ((const float *)arg0)[1]) * t;
-        f.coords[0] = ((const float *)arg0)[0] + (((const float *)arg1)[0] - ((const float *)arg0)[0]) * t;
-        f.point = *(double *)f.coords;
-        if (isPositionClear(&f.point) == 0)
+    while (t < limit) {
+        struct Vec2 sample;
+        float dy = b->y - a->y;
+        float dx = b->x - a->x;
+        float temp;
+        temp = a->y + t * dy;
+        sample.y = temp;
+        sample.x = a->x + t * dx;
+        point = *(double *)&sample;
+        if (isPositionClear(&point) == 0) {
             return 0;
+        }
         t += step;
-    check:
-        ;
-    } while (t < limit);
+    }
     return 1;
 }
 
@@ -295,21 +295,19 @@ unsigned long long fn_80171FF0(void *arg0, int arg1, float angle, float step)
 
   while (arg1-- > 0)
   {
-    float newY, newX, bx, by;
+    float y;
     off[0] = angle;
     off[1] = 0.0f;
     rad = randFloatInRange(3, 0.0f, 6.2831855f);
     x = off[0];
     c = (float)cos(rad);
     s = (float)sin(rad);
-    newY = off[1] * c + x * s;
-    newX = off[0] * c - off[1] * s;
-    off[1] = newY;
-    off[0] = newX;
-    bx = ((float *)arg0)[0];
-    by = ((float *)arg0)[1];
-    pos[0] = bx + off[0];
-    pos[1] = by + off[1];
+    pos[0] = ((float *)arg0)[0];
+    y = off[1];
+    off[1] = x * s + y * c;
+    off[0] = off[0] * c - y * s;
+    pos[1] = ((float *)arg0)[1] + off[1];
+    pos[0] = pos[0] + off[0];
     if (isPositionClear(pos) != 0)
     {
       break;
@@ -1230,8 +1228,8 @@ extern "C" void fn_80173ACC(void *arg0) {
     extern float s_floatEpsilon[];
     struct Dummy { virtual void f0(); virtual void f1(); virtual void f2(); virtual void f3(); virtual void f4(); virtual void f5(); virtual void f6(); virtual int f7(); };
     int i, n;
-    char *e;
     char *base = sSubtaskMgrStrings;
+    char *e;
     float one = sCurrentGameTime, big, zero;
     float x;
     char *p = (char *)arg0;
@@ -1259,8 +1257,8 @@ extern "C" void fn_80173ACC(void *arg0) {
         }
     }
     if (((Dummy *)p)->f7() == 0) {
-        e = p;
         n = 0;
+        e = p;
         for (i = 0; i < *(int *)(p + 0x170); i++, e += 0x1C) {
             if (*(unsigned char *)(e + 0x91) == 0 && *(unsigned char *)(e + 0x90) != 0) n++;
         }
@@ -1801,7 +1799,7 @@ extern "C" float fltOne;
 extern "C" float fltNegOne;
 extern "C" float lbl_80561A3C;
 extern "C" float lbl_80561ADC;
-extern "C" void fn_80174918(void *arg0, int arg1)
+extern "C" void fn_80174918(const void *arg0, int arg1)
 {
     struct Vec2 {
         float x;
@@ -1843,11 +1841,13 @@ extern "C" void fn_80174918(void *arg0, int arg1)
     char * const base = sSubtaskMgrStrings;
     int idx = GetPlayerCarIndex(arg1);
     int flag = 1;
+    void *temp;
     if ((*((unsigned char *)sCrushConfig + 0x10) == 0) && (isPadAction12Pressed(arg1) == 0)) {
         flag = 0;
     }
 
-    if (*(void **)((unsigned char *)arg0 + 0x1A8) != 0) {
+    temp = *(void **)((unsigned char *)arg0 + 0x1A8);
+    if (temp != 0) {
         char tmpBuf[0x20];
         if (flag != 0) {
             if (((CrushVtable *)arg0)->f6(idx) != 0) {
@@ -1869,8 +1869,7 @@ extern "C" void fn_80174918(void *arg0, int arg1)
             HudTextEntry entry;
             WidgetArt widget;
             widget.f00 = v1->f00;
-            *(int *)&widget.pos.x = *(int *)&v1->pos.x;
-            *(int *)&widget.pos.y = *(int *)&v1->pos.y;
+            *(Fn8017431CV2 *)&widget.pos = *(Fn8017431CV2 *)&v1->pos;
             widget.f0C = v1->f0C;
             widget.w = v1->w;
             widget.h = v1->h;
@@ -1891,8 +1890,7 @@ extern "C" void fn_80174918(void *arg0, int arg1)
             int pts = active ? *(int *)((unsigned char *)sCrushConfig + 0x14) * (p[i + 0x10] + 1) : 0;
             if (pts != 0) {
                 entry.f00 = v3->f00;
-                *(int *)&entry.pos.x = *(int *)&v3->pos.x;
-                *(int *)&entry.pos.y = *(int *)&v3->pos.y;
+                *(Fn8017431CV2 *)&entry.pos = *(Fn8017431CV2 *)&v3->pos;
                 entry.f0C = v3->f0C;
                 entry.f10 = v3->f10;
                 entry.f14 = v3->f14;
@@ -1930,14 +1928,41 @@ extern "C" void fn_80174918(void *arg0, int arg1)
             hudDrawWidgetPair(*(void **)((unsigned char *)arg0 + 0x1A8), base + 0x500, base + 0x510, 0);
         }
 
+        struct Timer {
+            float duration;
+            float start;
+        };
+        struct CrushPlayer {
+            unsigned char active;
+            unsigned char dead;
+            unsigned char pad[6];
+            int f08;
+            int f0C;
+            unsigned char flags[12];
+        };
+        struct CrushState {
+            unsigned char pad00[0x90];
+            CrushPlayer players[8];
+            int playerCount;
+            Timer timer3;
+            Timer timer1;
+            Timer timer0;
+            Timer timer2;
+            int pad194;
+            int f198;
+            float endTime;
+            int pad1A0[2];
+            void *hud;
+        };
+        const CrushState *self = (const CrushState *)arg0;
         {
-            float x = getGameElapsedSeconds((unsigned char *)arg0 + 0x184) - *(float *)((unsigned char *)arg0 + 0x188);
+            float x = getGameElapsedSeconds((void *)&self->timer0) - self->timer0.start;
             int ok = 0;
-            if ((x >= 0.0f) && (x < *(float *)((unsigned char *)arg0 + 0x184))) {
+            if ((x >= 0.0f) && (x < self->timer0.duration)) {
                 ok = 1;
             }
             if (ok != 0) {
-                float y = getTimerFraction((unsigned char *)arg0 + 0x184);
+                float y = getTimerFraction((void *)&self->timer0);
                 float val;
                 if (y < -1.0f) {
                     val = -1.0f;
@@ -1948,17 +1973,17 @@ extern "C" void fn_80174918(void *arg0, int arg1)
                 } else {
                     val = y * (-2.0f * y * y) - (3.0f * y * y);
                 }
-                buildMessageEntry(*(void ***)((unsigned char *)arg0 + 0x1A8), (int)(base + 0x528), (int)(base + 0x538), 0, (double)val);
+                buildMessageEntry((void **)self->hud, (int)(base + 0x528), (int)(base + 0x538), 0, (double)val);
             }
         }
         {
-            float x = getGameElapsedSeconds((unsigned char *)arg0 + 0x17C) - *(float *)((unsigned char *)arg0 + 0x180);
+            float x = getGameElapsedSeconds((void *)&self->timer1) - self->timer1.start;
             int ok = 0;
-            if ((x >= 0.0f) && (x < *(float *)((unsigned char *)arg0 + 0x17C))) {
+            if ((x >= 0.0f) && (x < self->timer1.duration)) {
                 ok = 1;
             }
             if (ok != 0) {
-                float y = getTimerFraction((unsigned char *)arg0 + 0x17C);
+                float y = getTimerFraction((void *)&self->timer1);
                 float val;
                 if (y < -1.0f) {
                     val = -1.0f;
@@ -1969,17 +1994,17 @@ extern "C" void fn_80174918(void *arg0, int arg1)
                 } else {
                     val = y * (-2.0f * y * y) - (3.0f * y * y);
                 }
-                buildMessageEntry(*(void ***)((unsigned char *)arg0 + 0x1A8), (int)(base + 0x548), (int)(base + 0x554), 0, (double)val);
+                buildMessageEntry((void **)self->hud, (int)(base + 0x548), (int)(base + 0x554), 0, (double)val);
             }
         }
         {
-            float x = getGameElapsedSeconds((unsigned char *)arg0 + 0x18C) - *(float *)((unsigned char *)arg0 + 0x190);
+            float x = getGameElapsedSeconds((void *)&self->timer2) - self->timer2.start;
             int ok = 0;
-            if ((x >= 0.0f) && (x < *(float *)((unsigned char *)arg0 + 0x18C))) {
+            if ((x >= 0.0f) && (x < self->timer2.duration)) {
                 ok = 1;
             }
             if (ok != 0) {
-                float y = getTimerFraction((unsigned char *)arg0 + 0x18C);
+                float y = getTimerFraction((void *)&self->timer2);
                 float val;
                 if (y < -1.0f) {
                     val = -1.0f;
@@ -1990,17 +2015,17 @@ extern "C" void fn_80174918(void *arg0, int arg1)
                 } else {
                     val = y * (-2.0f * y * y) - (3.0f * y * y);
                 }
-                buildMessageEntry(*(void ***)((unsigned char *)arg0 + 0x1A8), (int)(base + 0x560), (int)(base + 0x574), 0, (double)val);
+                buildMessageEntry((void **)self->hud, (int)(base + 0x560), (int)(base + 0x574), 0, (double)val);
             }
         }
         {
-            float x = getGameElapsedSeconds((unsigned char *)arg0 + 0x174) - *(float *)((unsigned char *)arg0 + 0x178);
+            float x = getGameElapsedSeconds((void *)&self->timer3) - self->timer3.start;
             int ok = 0;
-            if ((x >= 0.0f) && (x < *(float *)((unsigned char *)arg0 + 0x174))) {
+            if ((x >= 0.0f) && (x < self->timer3.duration)) {
                 ok = 1;
             }
             if (ok != 0) {
-                float y = getTimerFraction((unsigned char *)arg0 + 0x174);
+                float y = getTimerFraction((void *)&self->timer3);
                 float val;
                 if (y < -1.0f) {
                     val = -1.0f;
@@ -2011,15 +2036,30 @@ extern "C" void fn_80174918(void *arg0, int arg1)
                 } else {
                     val = y * (-2.0f * y * y) - (3.0f * y * y);
                 }
-                buildMessageEntry(*(void ***)((unsigned char *)arg0 + 0x1A8), (int)(base + 0x588), (int)(base + 0x5A0), 0, (double)val);
+                buildMessageEntry((void **)self->hud, (int)(base + 0x588), (int)(base + 0x5A0), 0, (double)val);
             }
         }
     }
 
-    notifyScoreOverlayUpdate(
-        GetPlayerCarIndex(arg1),
-        *(int *)((unsigned char *)sCrushConfig + 0x14) *
-            (*(int *)((unsigned char *)arg0 + idx * 0x1C + 0x9C) + *(int *)((unsigned char *)arg0 + idx * 0x1C + 0x98)));
+    {
+        struct CrushPlayer {
+            unsigned char active;
+            unsigned char dead;
+            unsigned char pad[6];
+            int f08;
+            int f0C;
+            unsigned char flags[12];
+        };
+        struct CrushStateTail {
+            unsigned char pad00[0x90];
+            CrushPlayer players[8];
+        };
+        const CrushStateTail *self = (const CrushStateTail *)arg0;
+        notifyScoreOverlayUpdate(
+            GetPlayerCarIndex(arg1),
+            *(int *)((unsigned char *)sCrushConfig + 0x14) *
+                (self->players[idx].f0C + self->players[idx].f08));
+    }
 }
 #pragma cplusplus reset
 
@@ -2646,30 +2686,30 @@ extern "C" void fn_80176040(char *self, int a, int b)
     if (n == 2)
     {
       Vec3f sp20;
-      float sp14[3];
-      float sp8[3];
+      Vec3f sp14;
+      Vec3f sp8;
       o->f190 = getGameElapsedSeconds(&o->f18C);
       char *p = (char *)getRegisteredObject(a);
-      sp8[0] = (*(float *)(p + 0x60)) + ((*(float *)(p + 0x54)) * fltAheadScale);
-      sp8[1] = (*(float *)(p + 0x64)) + ((*(float *)(p + 0x58)) * fltAheadScale);
-      sp8[2] = (*(float *)(p + 0x68)) + ((*(float *)(p + 0x5C)) * fltAheadScale);
+      sp8.a[0] = (*(float *)(p + 0x60)) + ((*(float *)(p + 0x54)) * fltAheadScale);
+      sp8.a[1] = (*(float *)(p + 0x64)) + ((*(float *)(p + 0x58)) * fltAheadScale);
+      sp8.a[2] = (*(float *)(p + 0x68)) + ((*(float *)(p + 0x5C)) * fltAheadScale);
       char *q = (char *)getRegisteredObject(c);
-      sp14[0] = sp8[0] - (*(float *)(q + 0x60));
-      sp14[1] = sp8[1] - (*(float *)(q + 0x64));
-      sp14[2] = sp8[2] - (*(float *)(q + 0x68));
-      float mag = PSVECMag(sp14);
+      sp14.a[0] = sp8.a[0] - (*(float *)(q + 0x60));
+      sp14.a[1] = sp8.a[1] - (*(float *)(q + 0x64));
+      sp14.a[2] = sp8.a[2] - (*(float *)(q + 0x68));
+      float mag = PSVECMag(sp14.a);
       float inv = fltOne / ((fltMinDist > mag) ? fltMinDist : mag);
-      sp14[0] *= inv;
-      sp14[1] *= inv;
-      sp14[2] *= inv;
+      sp14.a[0] *= inv;
+      sp14.a[1] *= inv;
+      sp14.a[2] *= inv;
       float scale = (lbl_80561A78 * (*(float *)(q + 0xD4))) / lbl_80561B10;
-      sp14[0] *= scale;
-      sp14[1] *= scale;
-      sp14[2] *= scale;
-      sp14[1] = (lbl_80561B0C * (*(float *)(q + 0xD4))) / lbl_80561B10;
+      sp14.a[0] *= scale;
+      sp14.a[1] *= scale;
+      sp14.a[2] *= scale;
+      sp14.a[1] = (lbl_80561B0C * (*(float *)(q + 0xD4))) / lbl_80561B10;
       sp20 = *(Vec3f *)(q + 0x60);
       sp20.a[1] += lbl_80561A54;
-      applyForceAtPoint(q, sp14, sp20.a);
+      applyForceAtPoint(q, sp14.a, sp20.a);
       buildSceneLights(q);
     }
   }
@@ -2689,7 +2729,7 @@ extern "C" void fn_80176040(char *self, int a, int b)
 }
 #pragma cplusplus reset
 /* No-op placeholder. */
-/* Empty reserved slot (a bare blr) placed immediately ahead of fn_80176404, the .ctors initializer that resets the global config struct lbl_80430378 and its companion words in lbl_8055E398..; no decompiled code calls it, so this build leaves it without a body. */ void noopReservedInitStub(void) {
+/* Empty reserved slot (a bare blr) placed immediately ahead of initUnitStateDefaults6404, the .ctors initializer that resets the global config struct lbl_80430378 and its companion words in lbl_8055E398..; no decompiled code calls it, so this build leaves it without a body. */ void noopReservedInitStub(void) {
 }
 
 /* Configuration setup at 0x80173058. Vtable offsets and the 64-bit pair return
