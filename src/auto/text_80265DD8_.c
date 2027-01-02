@@ -2542,22 +2542,22 @@ void updateCameraPerFrame(char *cam, unsigned char *useViewIndex, int camIndex)
     f4 = (f4 < (((((Camera *) cam)->f1F0[0]) - now) / ((now - CHEER_RAMP) - now))) ? (f4) : ((((((Camera *) cam)->f1F0[0]) - now) / ((now - CHEER_RAMP) - now)));
     f4 = (f4 > FLOAT_ZERO) ? (f4) : (FLOAT_ZERO);
     ramp = FLOAT_ZERO + (f4 * FLOAT_ONE);
-    t = PSVECMag((*((char **) (cam + 0x140))) + 0x26b4);
+    t = PSVECMag(((char *) ((Camera *) cam)->subjectObject) + 0x26b4);
     t = t * magScale;
     f4 = CHEER_RAMP;
     f4 = (f4 < t) ? (f4) : (t);
     f4 = ramp * f4;
-    f3 = ((((HALF_SECOND - (now - (*((float *) (cam + 0x158))))) / HALF_SECOND) < FLOAT_MINUS_ONE)) ? (FLOAT_MINUS_ONE) : ((((HALF_SECOND - (now - (*((float *) (cam + 0x158))))) / HALF_SECOND) > FLOAT_ONE) ? (FLOAT_ONE) : ((((HALF_SECOND - (now - (*((float *) (cam + 0x158))))) / HALF_SECOND) > FLOAT_ZERO) ? ((((HALF_SECOND - (now - (*((float *) (cam + 0x158))))) / HALF_SECOND) * ((FLOAT_MINUS_TWO * ((HALF_SECOND - (now - (*((float *) (cam + 0x158))))) / HALF_SECOND)) * ((HALF_SECOND - (now - (*((float *) (cam + 0x158))))) / HALF_SECOND))) + ((FLOAT_THREE * ((HALF_SECOND - (now - (*((float *) (cam + 0x158))))) / HALF_SECOND)) * ((HALF_SECOND - (now - (*((float *) (cam + 0x158))))) / HALF_SECOND))) : ((((HALF_SECOND - (now - (*((float *) (cam + 0x158))))) / HALF_SECOND) * ((FLOAT_MINUS_TWO * ((HALF_SECOND - (now - (*((float *) (cam + 0x158))))) / HALF_SECOND)) * ((HALF_SECOND - (now - (*((float *) (cam + 0x158))))) / HALF_SECOND))) - ((FLOAT_THREE * ((HALF_SECOND - (now - (*((float *) (cam + 0x158))))) / HALF_SECOND)) * ((HALF_SECOND - (now - (*((float *) (cam + 0x158))))) / HALF_SECOND)))));
-    thresh = (*((float *) (cam + 0x154))) * f3;
+    f3 = ((((HALF_SECOND - (now - (((Camera *) cam)->startTime))) / HALF_SECOND) < FLOAT_MINUS_ONE)) ? (FLOAT_MINUS_ONE) : ((((HALF_SECOND - (now - (((Camera *) cam)->startTime))) / HALF_SECOND) > FLOAT_ONE) ? (FLOAT_ONE) : ((((HALF_SECOND - (now - (((Camera *) cam)->startTime))) / HALF_SECOND) > FLOAT_ZERO) ? ((((HALF_SECOND - (now - (((Camera *) cam)->startTime))) / HALF_SECOND) * ((FLOAT_MINUS_TWO * ((HALF_SECOND - (now - (((Camera *) cam)->startTime))) / HALF_SECOND)) * ((HALF_SECOND - (now - (((Camera *) cam)->startTime))) / HALF_SECOND))) + ((FLOAT_THREE * ((HALF_SECOND - (now - (((Camera *) cam)->startTime))) / HALF_SECOND)) * ((HALF_SECOND - (now - (((Camera *) cam)->startTime))) / HALF_SECOND))) : ((((HALF_SECOND - (now - (((Camera *) cam)->startTime))) / HALF_SECOND) * ((FLOAT_MINUS_TWO * ((HALF_SECOND - (now - (((Camera *) cam)->startTime))) / HALF_SECOND)) * ((HALF_SECOND - (now - (((Camera *) cam)->startTime))) / HALF_SECOND))) - ((FLOAT_THREE * ((HALF_SECOND - (now - (((Camera *) cam)->startTime))) / HALF_SECOND)) * ((HALF_SECOND - (now - (((Camera *) cam)->startTime))) / HALF_SECOND)))));
+    thresh = (((Camera *) cam)->volume) * f3;
     if ((f4 > CHEER_VOL_MIN) && (f4 > thresh))
     {
-      *((float *) (cam + 0x158)) = now;
-      *((float *) (cam + 0x154)) = f4;
+      ((Camera *) cam)->startTime = now;
+      ((Camera *) cam)->volume = f4;
     }
   }
   else
   {
-    *((float *) (cam + 0x154)) = *((float *) (cam + 0x158)) = FLOAT_ZERO;
+    ((Camera *) cam)->volume = ((Camera *) cam)->startTime = FLOAT_ZERO;
   }
 }
 void computeCameraTransformForMode(int idx, unsigned int sel, int *out, float *outf) {
