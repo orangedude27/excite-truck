@@ -6489,10 +6489,10 @@ void fftForwardTransformTail(s32 length, void *samples, void *twiddle) {
 
 extern f32 lbl_80561218;
 extern f32 lbl_80561230;
-/* Inverse twin of fftForwardTransformTail: the same tail stage of the forward
-   radix-4 FFT run over `length` floats in `samples` with the imaginary sign
-   conjugated (the inverse-direction butterflies), twiddles read from `twiddle`
-   (indexed from the table's tail). */
+/** Inverse twin of fftForwardTransformTail: the same tail stage of the forward
+    radix-4 FFT run over `length` floats in `samples` with the imaginary sign
+    conjugated (the inverse-direction butterflies), twiddles read from `twiddle`
+    (indexed from the table's tail). */
 void fftInverseTransformTail(s32 length, u8 *samples, void *twiddle) {
     f32 *a = (f32 *)samples;
     u8 *sampleBytes = samples;
