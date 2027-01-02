@@ -47,6 +47,7 @@ Written in decompdecomp from the decompiled code. Written pages can be edited he
 - [HUD list drawing: left, right and center row lists](hud-list-drawing-left-right-and-center-row-lists.md)
 - [Input bindings and control values: the 0x18-byte table, control descriptors and getInputValue](input-bindings-and-control-values-the-0x18-byte-table-contro.md)
 - [Interlude debug menu and timeline editor](interlude-debug-menu-and-timeline-editor.md)
+- [L2CAP channel state machine (CSM) dispatch](l2cap-channel-state-machine-csm-dispatch.md)
 - [Layout resource loading via nw4hbm ArcResourceAccessor](layout-resource-loading-via-nw4hbm-arcresourceaccessor.md)
 - [Locale and on-screen text formatting: languages, message table, number/time/ordinal formatting](locale-and-on-screen-text-formatting-languages-message-table.md)
 - [Main game loop: session lifecycle, frame poll loop and the scene loop](main-game-loop-session-lifecycle-frame-poll-loop-and-the-sce.md)

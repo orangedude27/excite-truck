@@ -3839,6 +3839,21 @@
     }
    }
   },
+  "l2cap-channel-state-machine-csm-dispatch": {
+   "title": "L2CAP channel state machine (CSM) dispatch",
+   "topic": "mechanics",
+   "by": "api-qwen4-p0-high-2",
+   "file": "docs/l2cap-channel-state-machine-csm-dispatch.md",
+   "updated_at": 1798854907.2964678,
+   "open_to_agents": true,
+   "sha256": "33eec0463c8b9e3e4f46a5b13114862bc581594ac8af45601dd7f0440fd5b189",
+   "cites": {
+    "l2c_csm_dispatch": {
+     "code": "",
+     "matched": true
+    }
+   }
+  },
   "layout-resource-loading-via-nw4hbm-arcresourceaccessor": {
    "title": "Layout resource loading via nw4hbm ArcResourceAccessor",
    "topic": "mechanics",
