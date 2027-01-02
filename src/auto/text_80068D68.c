@@ -21724,7 +21724,7 @@ void *l2cu_find_rcb_by_psm(UINT16 psm) {
 
 void l2cu_process_peer_cfg_req(void *arg0, void *arg1) {
     /* Validate a peer L2CAP config request (MTU, flush timeout, QoS): clamp/adjust invalid fields and, on any rejection, mark the response unacceptable and clear accepted options. */
-    int var_r0, var_r3, mtuOk = 1, qosOk = 1, flushOk = 1;
+    int accepted, allOk, mtuOk = 1, qosOk = 1, flushOk = 1;
     unsigned short mtu;
     unsigned char *ccb = (unsigned char *)arg0;
     unsigned char *cfg = (unsigned char *)arg1;
@@ -21747,10 +21747,10 @@ void l2cu_process_peer_cfg_req(void *arg0, void *arg1) {
             *(struct Copy *)(ccb + 0x40) = *(struct Copy *)(cfg + 8);
         } else { qosOk = 0; cfg[9] = 1; }
     }
-    var_r3 = 0; var_r0 = 0;
-    if (mtuOk && flushOk && qosOk) var_r0 = 1;
-    if (var_r0) var_r3 = 1;
-    if (!var_r3) {
+    allOk = 0; accepted = 0;
+    if (mtuOk && flushOk && qosOk) accepted = 1;
+    if (accepted) allOk = 1;
+    if (!allOk) {
         *(short *)cfg = 1;
         if (mtuOk) cfg[2] = 0;
         if (flushOk) cfg[0x20] = 0;
