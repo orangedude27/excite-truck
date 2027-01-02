@@ -3467,6 +3467,7 @@ extern "C" void updateCareerEntryList(void *arg0) {
         hideActiveWindowGroup(0x1f);
     }
 }
+#pragma pop
 #pragma push
 #pragma processor 750
 /* Draws the career menu's entry-icon ring. The icons of the widget's entry list
