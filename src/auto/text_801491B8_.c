@@ -1790,6 +1790,8 @@ extern "C" s32 fn_8014CA48(s32 a0, s32 a1, s32 a2) {
 }
 
 #pragma cplusplus on
+#pragma push
+#pragma dont_inline on
 extern "C" void showTargetScorePanel(void *context, s32 param) {
     /* Show a racer's target-score panel: clear the pending flag of the panel's data object
      * (context+0xC), notify the target-list object (context+0x10) via vcall slot 16, then
@@ -1833,6 +1835,7 @@ extern "C" void showTargetScorePanel(void *context, s32 param) {
     }
     updateTargetScorePanel(param, (void *)((u8 *)context + 0x6C), *(void **)((u8 *)context + 0xC), tableValue);
 }
+#pragma pop
 
 #pragma push
 /* Race-result overlay: applies mode-specific effect-timeline parameters to the player slot's HUD target while the entry is inactive. */ extern "C" void applyRaceResultSlotEffect(void *state, void *slotState) {
