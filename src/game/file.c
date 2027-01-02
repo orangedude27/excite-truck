@@ -10,7 +10,7 @@ extern char sBadFileIdPanicMsg[];
 extern char sFileNotInUsePanicMsg[];
 extern char gOpenFileTable[];
 extern char sNandPathPrefix[];
-extern s32 lbl_8055FF20;
+extern s32 gNandFileSystem;
 extern s32 IsNandPath(const char *);
 extern s32 IsSdPath(s32);
 extern s32 getFileSystemForPath(s32);
@@ -52,12 +52,12 @@ __declspec(section ".sdata") extern char sSdPathPrefix[];
 }
 
 #pragma dont_inline on
-/* Returns the file system handle for the given path: NAND (lbl_8055FF20) for
+/* Returns the file system handle for the given path: NAND (gNandFileSystem) for
    paths matching the "nand:" prefix, SD card (gSDFileSystem) for paths matching
    the "sd:" prefix, or 0 if no matching file system is available. */
 /* Return the NAND or SD-card file-system handle selected by the path prefix, or 0 when none matches. */ s32 getFileSystemForPath(s32 path) {
-    if (path != 0 && IsNandPath((const char *)path) != 0 && lbl_8055FF20 != 0) {
-        return lbl_8055FF20;
+    if (path != 0 && IsNandPath((const char *)path) != 0 && gNandFileSystem != 0) {
+        return gNandFileSystem;
     }
     if (path != 0 && IsSdPath(path) != 0 && (s32)gSDFileSystem != 0) {
         return (s32)gSDFileSystem;
