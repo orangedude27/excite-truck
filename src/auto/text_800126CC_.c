@@ -168,6 +168,8 @@ extern char *getEveRecord(int);
 extern const char *getRaceEventDisplayName(int);
 extern int classifyAboveThreshold(float);
 extern volatile float kEventValueClassifyThreshold;
+/* Look up the display name for the current contest slot entry's event type
+ * (field +0x8 of the contestEntryTable entry); the lookup logs unknown ids. */
 void getCurrentEventName(void) {
     getRaceEventDisplayName(*(int *)((char *)getContestSlotEntry() + 8));
 }
