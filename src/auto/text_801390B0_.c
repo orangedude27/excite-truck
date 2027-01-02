@@ -18,7 +18,7 @@ static inline float ScaleF390(float v, float s) { return v * s; }
 #pragma processor 750
 #pragma scheduling invalid_target
 #pragma cplusplus on
-extern "C" void fn_801390B0(void *arg0, float *arg1, float *arg2, int arg3, float farg0, float farg1) {
+extern "C" void drawCarRadarBlip(void *arg0, float *arg1, float *arg2, int arg3, float farg0, float farg1) {
     struct Obj390 {
         virtual void v0() = 0;
         virtual void v1() = 0;
@@ -92,7 +92,7 @@ extern void DrawList_ResetAndBeginMode2(int);
 extern int beginDrawListPass(int);
 extern void DrawList_endMeshPass(void);
 extern void DrawList_RestoreNormalMode(void);
-extern void fn_801390B0(void *, float *, float *, int, float, float);
+extern void drawCarRadarBlip(void *, float *, float *, int, float, float);
 extern double __fabs(double);
 #pragma processor 750
 #pragma use_lmw_stmw off
@@ -233,7 +233,7 @@ extern "C" void drawCarRadarPanel(void *arg0, int arg1, int arg2, float farg0) {
 
                     screenPos.x = Helper::remapClamp(relPos.x, -farg0, farg0, rectMin.x, rectMax.x);
                     screenPos.y = Helper::remapClamp(relPos.z, farg0, -farg0, rectMin.y, rectMax.y);
-                    fn_801390B0(arg0, &screenPos.x, &heading2D.x, n == arg2, scale, alpha);
+                    drawCarRadarBlip(arg0, &screenPos.x, &heading2D.x, n == arg2, scale, alpha);
                 }
             }
             DrawList_endMeshPass();
