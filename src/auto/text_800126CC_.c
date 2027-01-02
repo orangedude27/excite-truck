@@ -9,7 +9,7 @@ extern char modeInfoTable[];
 extern char modeNotFoundMsg[];
 extern char contestEntryTable[];
 extern char evesValStrings[];
-extern char lbl_802FCB50[];
+extern char sEveFieldAbsentPanicMsg[];
 extern int lbl_8055D51C;
 extern int savedEveCount;
 extern int savedContestCount;
@@ -641,7 +641,7 @@ extern "C" void assertEveFieldAbsent(char *fieldName, void *fieldChecker, char *
         virtual int Matches(char *);
     };
     if (((FieldCheckerVTable *)fieldChecker)->Matches(fieldName) != 0)
-        Abend_Panic(lbl_802FCB50, ownerName, fieldName);
+        Abend_Panic(sEveFieldAbsentPanicMsg, ownerName, fieldName);
 }
 #pragma cplusplus reset
 extern char lbl_802FCB74[];
