@@ -199,7 +199,7 @@ extern float lbl_80563C34;
 extern float FLOAT_MINUS_TWO_POINT_FIVE;
 extern float FLOAT_EIGHT_TENTHS;
 extern float lbl_80563C98;
-extern char lbl_80499920[];
+extern char sMode19Transform[];
 extern float lbl_8055C4E0;
 extern float lbl_8055C4E4;
 extern int lbl_8055C4E8;
@@ -1899,7 +1899,7 @@ void placeCameraMode26(void *arg0) {
 #undef sSearchHint
 }
 
-extern char lbl_80499920[];
+extern char sMode19Transform[];
 extern float lbl_80563C44, lbl_80563C48, lbl_80563C2C, lbl_80563C34, FLOAT_MINUS_TWO_POINT_FIVE, FLOAT_EIGHT_TENTHS;
 extern float lbl_80563C98;
 extern int getActiveRacerCount(void);
@@ -1981,7 +1981,7 @@ void fn_80268BD4(void *out, int arg1, float t, float angle)
   PSVECCrossProduct(((char *) out) + 0xC, ((char *) out) + 0x18, out);
 }
 #pragma pop
-/* Initialize a temporary object, apply fn_80268BD4 using lbl_80499920 and the context value at +0x1C
+/* Initialize a temporary object, apply fn_80268BD4 using sMode19Transform and the context value at +0x1C
    with constant parameters lbl_80563C20/lbl_80563C98, then release its resource and destroy the object. */
 /* Camera boot helper: init a temporary line sampler, build a spline frame basis with fn_80268BD4 from the path data and the sampler's +0x1C parameter, then release its resource and destroy it. */ void CameraInitSplineSampler(void) {
     struct Object {
@@ -1993,7 +1993,7 @@ void fn_80268BD4(void *out, int arg1, float t, float angle)
         int field58;
     } object;
     initLineSampler(&object, 0, 0);
-    fn_80268BD4(lbl_80499920, *(int *)((char *)object.context + 0x1C), lbl_80563C20, lbl_80563C98);
+    fn_80268BD4(sMode19Transform, *(int *)((char *)object.context + 0x1C), lbl_80563C20, lbl_80563C98);
     if (object.resource != 0) {
         ((void (*)(int))freeNewArrayBlock)(object.resource);
     }
@@ -2447,7 +2447,7 @@ void updateCameraPerFrame(char *cam, unsigned char *useViewIndex, int camIndex)
 
       case 19:
         {
-          R9_80267EF8 *s = (R9_80267EF8 *) lbl_80499920;
+          R9_80267EF8 *s = (R9_80267EF8 *) sMode19Transform;
           *((R9_80267EF8 *) (cam + 0x58)) = *s;
           *((V3_80267EF8 *) (cam + 0x7c)) = *((V3_80267EF8 *) ((char *) s + 0x24));
         }
