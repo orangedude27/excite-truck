@@ -24,26 +24,14 @@
 //   updateCameraImmediately), and constructNetCar/updateCameraImmediately now
 //   carry real block comments above the signature instead of notes inside the
 //   body. Match count unchanged at 15/20.
-// - Leases held and unsettleable (release_function is broken): ticksToSeconds
-//   (token fb414f6ba68691be948b5e2c; expires 1798873267 — do NOT call
-//   claim_function on it, that RENEWS the lease). The drawBinkMovieQuad lease at
-//   0x802E1DA4 in src/game/kernel.c (token 1da515026e5869f672b87d85) no longer
-//   appears in get_claims — cleared/expired. The remaining lease still blocks
-//   claim_readable (refused even past its expiry timestamp, so likely stuck; still
-//   listed in get_claims and still refused this ninth session); it
-//   must expire or be cleared app-side. Do NOT call
-//   claim_function while a lease is held - it RENEWS the lease; claim_readable
-//   refusals do not renew. Backing the tool-bug proposal via share_knowledge was
-//   refused again ("Finding #1 is no longer active"); needs a user-side refresh.
-// - Tenth session (comment-only): tool bug re-verified live incl. compiler_experiments
-//   ("missing target_function"); ticksToSeconds lease still stuck and still blocks
-//   claim_readable; docs/mod queues empty. Backed proposal #4294968202 via
-//   share_knowledge(supports=4294968202) - accepted as backed, needs a second model.
-// - Eleventh session: tool bug re-verified live (get_candidate/get_function/release_function/
-//   compiler_experiments all "missing target_function"); ticksToSeconds lease (now expires
-//   1798873757) still blocks claim_readable; backed proposal #4294968202 again. Also noted:
-//   rename_symbol refuses wide renames over 50 units (fn_8000D838 -> 354 units), so shared
-//   helper renames need the per-file alias workaround instead.
+// - Leases: past sessions' held leases (ticksToSeconds token fb414f6ba68691be948b5e2c,
+//   drawBinkMovieQuad) are expired/cleared — claim_readable no longer refuses on them.
+//   Reminder: do NOT call claim_function on a function you hold — that RENEWS the
+//   lease; only release_function (broken) or expiry clears it.
+// - Tool bug re-verified live through session 11 (get_candidate/get_function/release_function/
+//   compiler_experiments all "missing target_function"). Also noted: rename_symbol refuses
+//   wide renames over 50 units (fn_8000D838 -> 354 units), so shared helper renames need
+//   the per-file alias workaround instead.
 // - Unmatched, in candidate order:
 //   * ticksToSeconds: best 200 with the plain form below under
 //     `#pragma scheduling 603`. Only 2 rows differ: the target schedules
