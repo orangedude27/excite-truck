@@ -27,11 +27,11 @@ enum IdealResExtType {
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
 #pragma cplusplus on
-/* Reorders the bytes of one node of the 0x38-byte structure loaded by fn_801381B4:
+/* Reorders the bytes of one node of the 0x38-byte structure loaded by byteSwapIdealLineResource:
  * first the four bytes of each 32-bit word are reversed (0x00..0x2F), then the
  * 0x10..0x33 region is byte-swapped with its mirrored counterpart in a fixed
  * pattern (0x10<->0x29, 0x11<->0x2C, ... 0x28<->0x2B). */
-/* Fix the byte order of one 0x38-byte node loaded by fn_801381B4: reverse the four bytes of every word in 0x00..0x2F, then swap the 0x10..0x33 region with its mirrored counterpart in a fixed pattern. */ extern "C" void byteSwapLoadedNode(void *arg0, int arg_sp0) {
+/* Fix the byte order of one 0x38-byte node loaded by byteSwapIdealLineResource: reverse the four bytes of every word in 0x00..0x2F, then swap the 0x10..0x33 region with its mirrored counterpart in a fixed pattern. */ extern "C" void byteSwapLoadedNode(void *arg0, int arg_sp0) {
     volatile int sp18, sp14, sp10, spC, sp8;
     volatile unsigned char *bytes = (volatile unsigned char *)arg0;
     register unsigned int temp_r0, temp_r0_2, temp_r0_4, temp_r0_5, temp_r0_3;
@@ -274,7 +274,7 @@ extern void noopIdealLineSwap();
 #pragma opt_loop_invariants off
 #pragma opt_common_subs off
 #pragma scheduling invalid_target
-void fn_801381B4(void *arg0)
+void byteSwapIdealLineResource(void *arg0)
 {
   volatile unsigned char *v = (volatile unsigned char *) arg0;
   unsigned char *base = (unsigned char *) arg0;
@@ -283,6 +283,7 @@ void fn_801381B4(void *arg0)
   unsigned char *r;
   unsigned char *node;
   unsigned char t0;
+    unsigned char __repair_t0_1;
   unsigned char t1;
   unsigned char t2;
   unsigned char t3;
@@ -312,10 +313,10 @@ void fn_801381B4(void *arg0)
   v[7] = t4;
   v[5] = t6;
   v[6] = t5;
-  t0 = v[8];
+  __repair_t0_1 = v[8];
   t1 = v[0xb];
   v[8] = t1;
-  v[0xb] = t0;
+  v[0xb] = __repair_t0_1;
   t0 = v[9];
   t1 = v[0xa];
   v[9] = t1;
@@ -758,7 +759,7 @@ int fn_801388F4(void *arg0) {
     v.y = t;
     sum = prod1 + prod2;
     result = 0;
-    if (sum < lbl_805613A4) result = 1;
+    if (sum < 0.0f) result = 1;
     return result;
 }
 #pragma pop
@@ -794,7 +795,7 @@ typedef struct IdealResLoadInfo {
 
 extern void *getResourceData(int, int, unsigned int *, int *, void **, unsigned char *);
 extern void releaseResource(void *);
-extern void fn_801381B4(void *);
+extern void byteSwapIdealLineResource(void *);
 extern void deformIdealLineExtPoints(void *);
 extern int lookupLineInfo(int resourceName);
 extern void Abend_Log(char *, ...);
@@ -831,7 +832,7 @@ extern char lbl_8032BF70[];
                 }
                 if (info.header.ilsegSize == IDEAL_RES_ILSEG_SIZE && info.header.resSize == IDEAL_RES_RES_SIZE) {
                     if (info.swapEndian) {
-                        fn_801381B4(res);
+                        byteSwapIdealLineResource(res);
                         deformIdealLineExtPoints(res);
                     }
                     *(int *)((char *)res + 0x28) = lookupLineInfo(resourceName);
