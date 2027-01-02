@@ -7,7 +7,7 @@ typedef int M2C_UNK;
 typedef struct { void *pad[6]; void (*call)(void *, f32); } Vtbl18_80149F2C;
 extern f32 lbl_80561654, lbl_80561658, sOnePointTwoFive, lbl_80561660, lbl_80561664;
 extern f32 lbl_80561668, lbl_8056166C, lbl_80561670, lbl_80561674, lbl_80561678, lbl_8056167C;
-extern f32 lbl_80561648, sOneScale, sTimerStep;
+extern f32 sZeroShared, sOneScale, sTimerStep;
 extern f32 lbl_80559EB8;
 extern void fn_801683F4(void *, s32);
 extern f32 floorFloat(f32);
@@ -153,7 +153,7 @@ static inline void Transform801533E8(f32 *dst, const f32 *src, const f32 *m) {
 }
 
 extern s32 lbl_8032E1A0[];
-extern f32 lbl_80561648;
+extern f32 sZeroShared;
 extern f32 lbl_8056171C;
 extern f32 lbl_805616CC;
 extern s32 lbl_8055E244;
@@ -272,7 +272,7 @@ extern s32 getRecordEntryCount(void);
 extern f32 getGameTimeSeconds(void);
 extern void applyEffectTimeline(void *);
 extern void __array_delete(void *, void *, s32, s32);
-extern f32 lbl_80561648, lbl_80561688, lbl_805616C0, lbl_805616C4;
+extern f32 sZeroShared, lbl_80561688, lbl_805616C0, lbl_805616C4;
 extern u8 lbl_8032E190[];
 extern s32 freeObjectIfRequested(s32, s32);
 extern void fn_80128668(void *);
@@ -508,7 +508,7 @@ extern void hudSetEntryTextRaw(s32 arg0, s32 *arg1, void *arg2);
 extern s32 sTextFormatArg;
 extern void *getRegisteredObject(s32 arg0);
 extern void updateSoundDebugReadout(void *arg0, void *arg1, s32 arg2);
-extern f32 lbl_80561648;
+extern f32 sZeroShared;
 /* Getter for the adapter sub-object's "Resize" label text: returns the address of the static string. */
 unsigned long *getResizeMenuLabel(void) { return &sResizeMenuLabel; }
 
@@ -570,7 +570,7 @@ extern f64 sin(f64);
  * stays in f1.  Drives light/HUD colour pulses. */
 void getOneSecondSineBlend(void) { getFrameSineWave(0x40); }
 
-#define sZero lbl_80561648 /* 0.0f, shared sdata2 zero constant */
+#define sZero sZeroShared /* 0.0f, shared sdata2 zero constant */
 #define sHalf sZeroPointFive /* 0.5f, shared sdata2 half constant */
 
 u32 updateTargetScorePanel(s32 panel, void *paramRec, void *targetList, s32 unused) {
@@ -753,7 +753,7 @@ extern s32 getGradeRank(s32);
     if (*(u8 *)((char *)state + 0x34) != 0) index = 0;
     else {
         f32 frame = *(f32 *)((char *)sound + 0x14);
-        index = (int)(frame < lbl_80561648 ? frame - sZeroPointFive : sZeroPointFive + frame);
+        index = (int)(frame < sZeroShared ? frame - sZeroPointFive : sZeroPointFive + frame);
     }
     words[0] = index;
     if (getRecordPlayerCount() > 1) {
@@ -787,7 +787,7 @@ extern s32 getGradeRank(s32);
         f32 bottom, top, threshold, difference;
         top = *(f32 *)((char *)obj + 0x8DC);
         bottom = *(f32 *)((char *)obj + 0x8D4);
-        threshold = lbl_80561648;
+        threshold = sZeroShared;
         difference = top - bottom;
         extent = threshold > difference ? threshold : difference;
     }
@@ -796,7 +796,7 @@ extern s32 getGradeRank(s32);
     *(int *)((char *)state + 0x30) = getGradeRank(*(int *)((char *)state + 0x24));
 }
 
-#define SOUND_DBG_ZERO lbl_80561648 /* 0.0f, the shared sound-debug zero constant */
+#define SOUND_DBG_ZERO sZeroShared /* 0.0f, the shared sound-debug zero constant */
 /* Returns a non-negative amount: the sound's lower extent (sub-object at +0x68,
  * float at +0x8D4) minus the state's position at +0x2C, clamped to zero; a
  * negative position also yields zero. */
@@ -844,22 +844,22 @@ void fn_80149F2C(void *arg0, void *arg1, void *arg2)
       c50 = d68;
       c58 = d70;
       c60 = d78;
-      if (lbl_80561648 < (f0 = *((f32 *) (r30 + 8))))
+      if (sZeroShared < (f0 = *((f32 *) (r30 + 8))))
       {
         *((f32 *) (r30 + 8)) = f0 - sTimerStep;
       }
       f0 = *((f32 *) (r30 + 0xC));
-      if (lbl_80561648 < f0)
+      if (sZeroShared < f0)
       {
         *((f32 *) (r30 + 0xC)) = f0 - sTimerStep;
       }
       f0 = *((f32 *) (r30 + 0x10));
-      if (lbl_80561648 < f0)
+      if (sZeroShared < f0)
       {
         *((f32 *) ((r30 + 8) + 8)) = f0 - sTimerStep;
       }
       f0 = *((f32 *) ((r30 + 8) + 0xC));
-      if (lbl_80561648 < f0)
+      if (sZeroShared < f0)
       {
         *((f32 *) ((r30 + 8) + 0xC)) = f0 - sTimerStep;
       }
@@ -882,7 +882,7 @@ void fn_80149F2C(void *arg0, void *arg1, void *arg2)
   {
     u8 it[0x20];
     u8 *r24 = *((u8 **) (base + 8));
-    f32 f30 = lbl_80561648;
+    f32 f30 = sZeroShared;
     initChildListIterator(it, r24 + 0x124C, 0);
     while (iterGetCurrentNodeB(it) != 0)
     {
@@ -956,33 +956,33 @@ void fn_80149F2C(void *arg0, void *arg1, void *arg2)
     f32 v;
     f32 __repair_v_1;
     v = (*((f32 *) (base + 0x40))) - sTimerStep;
-    if (v < lbl_80561648)
+    if (v < sZeroShared)
     {
-      __repair_v_1 = lbl_80561648;
+      __repair_v_1 = sZeroShared;
     }
     *((f32 *) (base + 0x40)) = __repair_v_1;
     v = (*((f32 *) (base + 0x44))) - sTimerStep;
-    if (v < lbl_80561648)
+    if (v < sZeroShared)
     {
-      v = lbl_80561648;
+      v = sZeroShared;
     }
     *((f32 *) (base + 0x44)) = v;
     v = (*((f32 *) (base + 0x48))) - sTimerStep;
-    if (v < lbl_80561648)
+    if (v < sZeroShared)
     {
-      v = lbl_80561648;
+      v = sZeroShared;
     }
     *((f32 *) (base + 0x48)) = v;
     v = (*((f32 *) (base + 0x4C))) - sTimerStep;
-    if ((v + 1) < (lbl_80561648 + 1))
+    if ((v + 1) < (sZeroShared + 1))
     {
-      v = lbl_80561648;
+      v = sZeroShared;
     }
     *((f32 *) (base + 0x4C)) = v;
     v = (*((f32 *) (base + 0x50))) - sTimerStep;
-    if ((lbl_80561648 - 1) >= v)
+    if ((sZeroShared - 1) >= v)
     {
-      v = lbl_80561648;
+      v = sZeroShared;
     }
     *((f32 *) (base + 0x50)) = v;
   }
@@ -1258,7 +1258,7 @@ s32 fn_8014AFD4(void *arg0, void *arg1, s32 arg2) {
     second = ((void *(*)(void *))(*(void ***)object)[6])(object);
     frame = *(f32 *)((u8 *)arg0 + 0x18);
     flag = (*(u32 *)first >> 2) & 1;
-    if (frame >= lbl_80561648) frame = sZeroPointFive + frame;
+    if (frame >= sZeroShared) frame = sZeroPointFive + frame;
     else frame = frame - sZeroPointFive;
     frameIndex = (s32)frame;
     value = getGradeRank(frameIndex);
@@ -1417,12 +1417,12 @@ extern float fabsf(float);
     return (f32)absDifference <= s_floatEpsilon[0];
 }
 
-/* Remap value from [inMin,inMax] to [outMin,outMax]: normalize, clamp t to [0,1] (sOneScale/lbl_80561648 = 1.0/0.0), then lerp. */ f32 remapRange(f32 inMin, f32 inMax, f32 outMin, f32 outMax, f32 value) {
+/* Remap value from [inMin,inMax] to [outMin,outMax]: normalize, clamp t to [0,1] (sOneScale/sZeroShared = 1.0/0.0), then lerp. */ f32 remapRange(f32 inMin, f32 inMax, f32 outMin, f32 outMax, f32 value) {
     /* Normalize value from [inMin, inMax] into [0, 1], clamp to that range,
      * then linearly interpolate between outMin and outMax. */
     f32 t = (value - inMin) / (inMax - inMin);
     t = (sOneScale < t) ? sOneScale : t;
-    t = (t > lbl_80561648) ? t : lbl_80561648;
+    t = (t > sZeroShared) ? t : sZeroShared;
     return outMin + t * (outMax - outMin);
 }
 
@@ -1533,7 +1533,7 @@ void initTreeIterator(void *dst, void *container, s32 useSecond) {
     *(s32 *)((u8 *)dst + 8) = 0;
 }
 
-extern f32 lbl_80561648, sZeroPointFive;
+extern f32 sZeroShared, sZeroPointFive;
 extern s32 initLocalizedMessage(void *, void *);
 extern s32 isArenaEventSlotInUse(s32);
 extern u8 lbl_8042FCB4[], lbl_8042FCC0[], lbl_8042FCCC[], lbl_8042FCD8[], lbl_8042FCE4[], lbl_8042FCF0[], lbl_8042FCFC[];
@@ -1588,7 +1588,7 @@ extern "C" s32 fn_8014CA48(s32 a0, s32 a1, s32 a2) {
     s64 lerp18, lerp10;
     u8 shown[6];
 
-    frameInt = (s32)((f < lbl_80561648) ? f - sZeroPointFive : sZeroPointFive + f);
+    frameInt = (s32)((f < sZeroShared) ? f - sZeroPointFive : sZeroPointFive + f);
     bcVal = *(s32 *)(o + 0xbc);
     p8 = *(u8 **)(o + 8);
     mgr->load(strings + 0x164);
@@ -1626,10 +1626,10 @@ extern "C" s32 fn_8014CA48(s32 a0, s32 a1, s32 a2) {
                             t80.color = (result != 0) ? 0x70FFFF00 : 0xFFFFFF00;
                             drawEntryText(&t80);
                         }
-                        for (f28 = lbl_80561648; f28 <= getEventCount((void *)iterGetCurrentNodeD(it)); f28 += f24) {
-                            f27 = clampFloat(getEventCount((void *)iterGetCurrentNodeD(it)) - f28, lbl_80561648, sOneScale);
+                        for (f28 = sZeroShared; f28 <= getEventCount((void *)iterGetCurrentNodeD(it)); f28 += f24) {
+                            f27 = clampFloat(getEventCount((void *)iterGetCurrentNodeD(it)) - f28, sZeroShared, sOneScale);
                             copyDrawRectDescriptor(&r148, &r120);
-                            scaleRectAboutCenter(&r148, remapRange(lbl_80561648, sOneScale, lbl_80561674, sOneScale, f27));
+                            scaleRectAboutCenter(&r148, remapRange(sZeroShared, sOneScale, lbl_80561674, sOneScale, f27));
                             r148.mode = 2;
                             ((s32 (*)(s32, s32, f32))lerpPackedColor)(0xFFFFFF, 0x7FFFFFFF, f27);
                             if (floatEqualEpsilon(f27, sOneScale) != 0) {
@@ -1652,13 +1652,13 @@ extern "C" s32 fn_8014CA48(s32 a0, s32 a1, s32 a2) {
         f25 = getGameTimeSeconds();
         f24 = (getGameFlowState() == 2) ? getGlobalTimeScale() : sOneScale;
         f25 = (f25 - getNodeTimestamp(p8)) * f24;
-        f27 = remapRange(sZeroPointFive, lbl_80561684, lbl_80561648, sOneScale, f25);
-        f30 = remapRange(lbl_80561684, sOnePointTwoFive, lbl_80561648, sOneScale, f25);
+        f27 = remapRange(sZeroPointFive, lbl_80561684, sZeroShared, sOneScale, f25);
+        f30 = remapRange(lbl_80561684, sOnePointTwoFive, sZeroShared, sOneScale, f25);
         count = roundHalfAwayFromZero(getEventCount(p8));
         if (getEventField108(p8) > 0) {
             Rect *t;
-            f24 = clampFloat(f27, lbl_80561648, sOneScale);
-            f28 = remapRange(lbl_80561648, sOneScale, sOneScale, lbl_80561688, f24);
+            f24 = clampFloat(f27, sZeroShared, sOneScale);
+            f28 = remapRange(sZeroShared, sOneScale, sOneScale, lbl_80561688, f24);
             names = *(LabelNames_8014CA48 *)lbl_802F9458;
             names.c = (count >= 5) ? getLabelAddr14((s32)p8) : getLabelAddr64((s32)p8);
             if (count < 5) {
@@ -1669,24 +1669,24 @@ extern "C" s32 fn_8014CA48(s32 a0, s32 a1, s32 a2) {
                     hudPrintFormatted(ta, (s32)tb, &sTextFormatArg, names.c, f24);
             } else {
                 s32 col;
-                f24 = remapRange(lbl_80561648, lbl_80561684, lbl_80561648, sOneScale, f25);
+                f24 = remapRange(sZeroShared, lbl_80561684, sZeroShared, sOneScale, f25);
                 col = packRGBAColor(0xFF, 0xC1, 0, 0);
                 setFontTemplateWord(packRGBAColor(0xFF, 0xFF, 0xFF, 0xFF));
                 if (f24 < sZeroPointThree) {
                     Text *tx;
-                    f24 = remapRange(lbl_80561648, sZeroPointThree, lbl_80561648, sOneScale, f24);
+                    f24 = remapRange(sZeroShared, sZeroPointThree, sZeroShared, sOneScale, f24);
                     tx = (Text *)mgr->text(((Strings *)strings)->s0);
                     if (tx != 0) {
                         CopyTextEntry(&tA0, tx);
-                        tA0.scale = remapRange(lbl_80561648, sOneScale, lbl_80561674 * tA0.scale, tA0.scale, f24);
-                        f24 = lerpFloat(lbl_80561648, sOneScale, f24);
+                        tA0.scale = remapRange(sZeroShared, sOneScale, lbl_80561674 * tA0.scale, tA0.scale, f24);
+                        f24 = lerpFloat(sZeroShared, sOneScale, f24);
                         tA0.color = packRGBAColor((u8)(lbl_80561690 * f24),
                             ((u8 (*)(s32))getRedChannelBits16)(col), ((u8 (*)(s32))getGreenChannel)(col), ((u8 (*)(s32))getRedChannel)(col));
                         hudSetEntryText(&tA0, &sTextFormatArg, getLabelAddr14((s32)p8));
                     }
                 } else {
                     Text *ta, *tb;
-                    f24 = remapRange(sZeroPointEight, sOneScale, lbl_80561648, sOneScale, f24);
+                    f24 = remapRange(sZeroPointEight, sOneScale, sZeroShared, sOneScale, f24);
                     ta = (Text *)mgr->text((void *)names.a);
                     tb = (Text *)mgr->text((void *)names.b);
                     if (ta != 0 && tb != 0) {
@@ -1706,7 +1706,7 @@ extern "C" s32 fn_8014CA48(s32 a0, s32 a1, s32 a2) {
                 namedItemNoDestructor(&r170);
                 if (isNearlyZero(f30) != 0) {
                     Rect *found;
-                    f24 = remapRange(lbl_80561648, lbl_80561658, lbl_80561648, sOneScale, f25);
+                    f24 = remapRange(sZeroShared, lbl_80561658, sZeroShared, sOneScale, f25);
                     found = 0;
                     for (k = 0; k < 6; k++) {
                         if (idMatchesEntry(&((Slot *)lbl_802F9410)[k].id, getEventType(p8)) != 0) {
@@ -1734,7 +1734,7 @@ extern "C" s32 fn_8014CA48(s32 a0, s32 a1, s32 a2) {
                 } else {
                     Rect *found2 = (Rect *)mgr->rect(strings + 0x20c);
                     if (found2 != 0) {
-                        f24 = remapRange(lbl_80561648, sOneScale, lbl_80561688, sOneScale, f30);
+                        f24 = remapRange(sZeroShared, sOneScale, lbl_80561688, sOneScale, f30);
                         copyDrawRectDescriptor(&r1C0, t);
                         copyDrawDesc(&r170, found2);
                         r170.w = f24 * lerpFloat(r1C0.w, r170.w, f30);
@@ -1757,7 +1757,7 @@ extern "C" s32 fn_8014CA48(s32 a0, s32 a1, s32 a2) {
                         if (count >= 5) {
                             f32 alpha;
                             s32 col2;
-                            f24 = remapRange(lbl_80561648, lbl_80561698, lbl_80561648, sOneScale, f27);
+                            f24 = remapRange(sZeroShared, lbl_80561698, sZeroShared, sOneScale, f27);
                             copyDrawRectDescriptor(&r210, &r1E8);
                             scaleRectAboutCenter(&r210, f29 + f28 * f24);
                             alpha = (f29 - f24) * (f32)(u8)getAlphaChannel(c);
@@ -1850,7 +1850,7 @@ extern "C" void showTargetScorePanel(void *context, s32 param) {
             values[0] = lbl_80561688; /* 1.5 */
             values[1] = lbl_805616C0; /* 8.5 */
             values[2] = lbl_805616C4; /* 39.0 */
-            values[3] = lbl_80561648; /* 0.0 */
+            values[3] = sZeroShared; /* 0.0 */
             if (target != 0) {
                 ((void (*)(void *, void *))applyEffectTimeline)(target, values);
             }
@@ -1860,7 +1860,7 @@ extern "C" void showTargetScorePanel(void *context, s32 param) {
                 ((void (*)(void *, void *))applyEffectTimeline)(target, 0);
             }
         }
-        if (*(f32 *)((u8 *)state + 0x64) >= lbl_80561648) {
+        if (*(f32 *)((u8 *)state + 0x64) >= sZeroShared) {
             return;
         }
     }
@@ -1937,7 +1937,7 @@ extern "C" void fn_8014D918(void *arg0, s32 arg1, s32 arg2) {
     void *temp;
     temp = *(void **)((u8 *)arg0 + 0x68);
     obj = temp;
-    t = lbl_80561648;
+    t = sZeroShared;
     {
         f32 d = *(f32 *)((u8 *)obj + 0x8DC) - *(f32 *)((u8 *)obj + 0x8D4);
         t = (t > d) ? t : d;
@@ -1951,11 +1951,11 @@ extern "C" void fn_8014D918(void *arg0, s32 arg1, s32 arg2) {
     if (a != 0 && b != 0) {
         time = (f32)fmodThunk(rate, sOneDouble);
         if (time < sZeroPointFive) {
-            f32 x = (time - lbl_80561648) / lbl_805616C8;
+            f32 x = (time - sZeroShared) / lbl_805616C8;
             v = *a;
             x = (sOneScale < x) ? sOneScale : x;
-            x = (x > lbl_80561648) ? x : lbl_80561648;
-            v.w6 = ((s32 (*)(s32, s32, f32))lerpPackedColor)(v.w6 & 0xFFFFFF, v.w6, lbl_80561648 + x * sOneScale);
+            x = (x > sZeroShared) ? x : sZeroShared;
+            v.w6 = ((s32 (*)(s32, s32, f32))lerpPackedColor)(v.w6 & 0xFFFFFF, v.w6, sZeroShared + x * sOneScale);
         } else {
             f32 *pa = (f32 *)a, *pb = (f32 *)b, *pv = (f32 *)&v;
             f32 x = lbl_80561670 * time - sOneScale;
@@ -1985,7 +1985,7 @@ void latchCarFinish(void *car) {
     *(u8 *)((u8 *)car + 0xA0) = 1;
     refreshSoundDebugState((u8 *)car + 0x6C, car);
     raceState = *(void **)((u8 *)car + 0x68);
-    zero = lbl_80561648;
+    zero = sZeroShared;
     clampedLength = *(f32 *)((u8 *)raceState + 0x8DC) - *(f32 *)((u8 *)raceState + 0x8D4);
     if (zero > clampedLength) clampedLength = zero; else clampedLength = clampedLength;
     pushAwardsRaceTimeIfEnabled(*(void **)car, 0, *(f32 *)((u8 *)raceState + 0x8DC) - clampedLength);
@@ -2011,7 +2011,7 @@ extern int pushAwardsRaceTimeIfEnabled();
     void *state;
     ((Callback *)*(void **)((char *)owner + 0x10))->call();
     *listp = *(Lists **)((char *)owner + 8);
-    elapsed = lbl_80561648;
+    elapsed = sZeroShared;
     pending = (*listp)->pending;
     if (pending) {
         int duration = pending->duration;
@@ -2051,7 +2051,7 @@ extern int pushAwardsRaceTimeIfEnabled();
         ((void (*)(const char *, ...))Abend_Log)(lbl_8032D704, *(void **)owner, a);
         pushAwardIfEnabled(*(void **)owner, a, b);
         state = *(void **)((char *)owner + 0x68);
-        elapsed = lbl_80561648;
+        elapsed = sZeroShared;
         timeGap = *(float *)((char *)state + 0x8DC) - *(float *)((char *)state + 0x8D4);
         elapsed = elapsed > timeGap ? elapsed : timeGap;
         ((void (*)(void *, int, float))pushAwardsRaceTimeIfEnabled)(*(void **)owner, 1, *(float *)((char *)state + 0x8DC) - elapsed);
@@ -2136,7 +2136,7 @@ extern "C" void *createBetamaster(void) {
         *(f32 *)(obj + 0x8D8) = getDifficultySettingFloat(strings + 0x3E0);
         *(void * *)(obj + 0x8E8) = createSoundObject(strings + 0x3F0, 1);
         *(void * *)(obj + 0x8EC) = createSoundObject(strings + 0x400, 1);
-        *(f32 *)(obj + 0x8D4) = lbl_80561648;
+        *(f32 *)(obj + 0x8D4) = sZeroShared;
         obj[0x8E4] = 0;
         u8 *res = *(u8 * *)(obj + 0x8E8);
         if (res) { res[0x4A] = 1; res[0x4C] = 0; }
@@ -3339,7 +3339,7 @@ static inline void fn_80150BDC_PlaceEffect(void *e, f32 one, f32 zero) {
 #pragma dont_inline on
 void fn_80150BDC(const void *arg0) {
     char *b = (char *)arg0;
-    f32 f29 = sTimerStep, f30 = sOneScale, f31 = lbl_80561648;
+    f32 f29 = sTimerStep, f30 = sOneScale, f31 = sZeroShared;
     f32 f28 = lbl_805616E0, f27 = sTwoPi;
     s32 r30, r31, played;
     void *r25, *r23, *r26;
@@ -3401,7 +3401,7 @@ void fn_80150BDC(const void *arg0) {
             *(s8 *)((char *)p + 0x4A) = 0;
         }
     }
-    if (*(u8 *)(b + 0x8E4) == 0 && f29 <= lbl_80561648 && isChallengeTaskActive() == 0) {
+    if (*(u8 *)(b + 0x8E4) == 0 && f29 <= sZeroShared && isChallengeTaskActive() == 0) {
         void *p = *(void **)(b + 0x8E8);
         *(u8 *)(b + 0x8E4) = 1;
         if (p) {
@@ -3414,7 +3414,7 @@ void fn_80150BDC(const void *arg0) {
     {
         char *r28 = b + 0x9E4, *r31p = b;
         s32 r29, r22;
-        f32 ff30 = lbl_80561648, ff29 = lbl_8056166C;
+        f32 ff30 = sZeroShared, ff29 = lbl_8056166C;
         for (r29 = 0; r29 < gCarCount; r29++, r28 += 0xC0, r31p += 0x1C) {
             fn_80149F2C(r28, b + 0x14, b + 0x220);
             if (isDeitySlotFinished(r29) == 0) {
@@ -3461,7 +3461,7 @@ void fn_80150BDC(const void *arg0) {
         }
     }
 
-    f31 = sOneScale; f30 = lbl_80561648; f29 = lbl_805616E8;
+    f31 = sOneScale; f30 = sZeroShared; f29 = lbl_805616E8;
     {
         s32 r22, r29;
         for (r22 = 0, r29 = 0; r22 < *(s32 *)(b + 0x330); r22++, r29 += 4) {
@@ -3487,7 +3487,7 @@ void fn_80150BDC(const void *arg0) {
         }
     }
 
-    f29 = sOneScale; f30 = lbl_80561648; f31 = lbl_805616E8;
+    f29 = sOneScale; f30 = sZeroShared; f31 = lbl_805616E8;
     {
         s32 r22, r29;
         for (r22 = 0, r29 = 0; r22 < *(s32 *)(b + 0x3BC); r22++, r29 += 4) {
@@ -3514,7 +3514,7 @@ void fn_80150BDC(const void *arg0) {
     }
 
     f1 = *(f32 *)(b + 0x10);
-    if (f1 > lbl_80561648 && sCurrentGameTime > f1) {
+    if (f1 > sZeroShared && sCurrentGameTime > f1) {
         *(u8 *)(b + 0x8E4) = 1;
         *(f32 *)(b + 0x10) = kNegativeOne;
         *(f32 *)(b + 0x8D4) = *(f32 *)(b + 0x8DC) - lbl_805616F8;
@@ -3550,7 +3550,7 @@ void fn_80150BDC(const void *arg0) {
     }
     if (played) {
         f0 = *(f32 *)(b + 0x8DC) - *(f32 *)(b + 0x8D4);
-        warnPlayerCannotFinish((lbl_80561648 > f0) ? lbl_80561648 : f0);
+        warnPlayerCannotFinish((sZeroShared > f0) ? sZeroShared : f0);
     }
 }
 /* Constant-zero stub: always reports false / no value (likely a registered callback). */
@@ -3625,7 +3625,7 @@ extern "C" void resetParticleEntry(s32 arg0, void *arg1) {
     s32 remainingLife;
     particle = (u8 *)(arg0 + *(s32 *)((u8 *)arg1 + 0x1EC) * 0xC0 + 0x9E4);
     if (particle != 0) {
-        zeroDelta = lbl_80561648;
+        zeroDelta = sZeroShared;
         zeroInt = 0;
         halfSpeed = sZeroPointFive;
         *(volatile f32 *)(particle + 0x3C) = zeroDelta;
@@ -3667,7 +3667,7 @@ extern "C" void resetParticleEntry(s32 arg0, void *arg1) {
         lifeCount = *(s32 *)(particle + 0x34) - 1;
         remainingLife = lifeCount > 1 ? lifeCount : 1;
         *(s32 *)(particle + 0x34) = remainingLife;
-        zero = lbl_80561648;
+        zero = sZeroShared;
         *(f32 *)(particle + 0x50) = zero;
         *(f32 *)(particle + 0x4C) = zero;
         *(f32 *)(particle + 0x48) = zero;
@@ -4012,13 +4012,13 @@ void drawTargetModelInstances(void *positionPtr, s32 useTexture, s32 useRealtime
     handlePtr = &targetModelHandle;
 
     scale[0] = scaleSize;
-    scale[1] = lbl_80561648;
-    scale[2] = lbl_80561648;
-    scale[3] = lbl_80561648;
+    scale[1] = sZeroShared;
+    scale[2] = sZeroShared;
+    scale[3] = sZeroShared;
     scale[4] = scaleSize;
-    scale[5] = lbl_80561648;
-    scale[6] = lbl_80561648;
-    scale[7] = lbl_80561648;
+    scale[5] = sZeroShared;
+    scale[6] = sZeroShared;
+    scale[7] = sZeroShared;
     scale[8] = scaleSize;
 
     a[9] = position[0];
@@ -4034,26 +4034,26 @@ void drawTargetModelInstances(void *positionPtr, s32 useTexture, s32 useRealtime
     altMatrix = b;
 
     a[0] = c;
-    a[1] = lbl_80561648;
-    a[3] = lbl_80561648;
+    a[1] = sZeroShared;
+    a[3] = sZeroShared;
     a[2] = -s;
     a[4] = sOneScale;
-    a[5] = lbl_80561648;
+    a[5] = sZeroShared;
     a[6] = s;
-    a[7] = lbl_80561648;
+    a[7] = sZeroShared;
     a[8] = c;
 
     c = (f32)cos(angleSlow);
     s = (f32)sin(angleSlow);
 
     b[0] = c;
-    b[1] = lbl_80561648;
-    b[3] = lbl_80561648;
+    b[1] = sZeroShared;
+    b[3] = sZeroShared;
     b[2] = -s;
     b[4] = sOneScale;
-    b[5] = lbl_80561648;
+    b[5] = sZeroShared;
     b[6] = s;
-    b[7] = lbl_80561648;
+    b[7] = sZeroShared;
     b[8] = c;
 
     if (useTexture != 0) {
@@ -4078,12 +4078,12 @@ void drawTargetModelInstances(void *positionPtr, s32 useTexture, s32 useRealtime
     s = (f32)sin(angleFast);
 
     a[0] = sOneScale;
-    a[1] = lbl_80561648;
-    a[2] = lbl_80561648;
-    a[3] = lbl_80561648;
+    a[1] = sZeroShared;
+    a[2] = sZeroShared;
+    a[3] = sZeroShared;
     a[4] = c;
     a[5] = s;
-    a[6] = lbl_80561648;
+    a[6] = sZeroShared;
     a[7] = -s;
     a[8] = c;
 
@@ -4094,23 +4094,23 @@ void drawTargetModelInstances(void *positionPtr, s32 useTexture, s32 useRealtime
     scaleSize *= lbl_805616FC;
 
     altMatrix[0] = sOneScale;
-    altMatrix[1] = lbl_80561648;
-    altMatrix[2] = lbl_80561648;
-    altMatrix[3] = lbl_80561648;
+    altMatrix[1] = sZeroShared;
+    altMatrix[2] = sZeroShared;
+    altMatrix[3] = sZeroShared;
     altMatrix[4] = c;
     altMatrix[5] = s;
-    altMatrix[6] = lbl_80561648;
+    altMatrix[6] = sZeroShared;
     altMatrix[7] = -s;
     altMatrix[8] = c;
 
     scale[0] = scaleSize;
-    scale[1] = lbl_80561648;
-    scale[2] = lbl_80561648;
-    scale[3] = lbl_80561648;
+    scale[1] = sZeroShared;
+    scale[2] = sZeroShared;
+    scale[3] = sZeroShared;
     scale[4] = scaleSize;
-    scale[5] = lbl_80561648;
-    scale[6] = lbl_80561648;
-    scale[7] = lbl_80561648;
+    scale[5] = sZeroShared;
+    scale[6] = sZeroShared;
+    scale[7] = sZeroShared;
     scale[8] = scaleSize;
 
     {
@@ -4121,14 +4121,14 @@ void drawTargetModelInstances(void *positionPtr, s32 useTexture, s32 useRealtime
 
     scaleSize *= lbl_805616FC;
 
-    scale[1] = lbl_80561648;
+    scale[1] = sZeroShared;
     scale[0] = scaleSize;
-    scale[2] = lbl_80561648;
-    scale[3] = lbl_80561648;
+    scale[2] = sZeroShared;
+    scale[3] = sZeroShared;
     scale[4] = scaleSize;
-    scale[5] = lbl_80561648;
-    scale[6] = lbl_80561648;
-    scale[7] = lbl_80561648;
+    scale[5] = sZeroShared;
+    scale[6] = sZeroShared;
+    scale[7] = sZeroShared;
     scale[8] = scaleSize;
 
     {
@@ -4154,13 +4154,13 @@ void drawTargetModelInstances(void *positionPtr, s32 useTexture, s32 useRealtime
     s = (f32)sin(lbl_80561708);
 
     altMatrix[0] = c;
-    altMatrix[1] = lbl_80561648;
+    altMatrix[1] = sZeroShared;
     altMatrix[2] = -s;
-    altMatrix[3] = lbl_80561648;
+    altMatrix[3] = sZeroShared;
     altMatrix[4] = sOneScale;
-    altMatrix[5] = lbl_80561648;
+    altMatrix[5] = sZeroShared;
     altMatrix[6] = s;
-    altMatrix[7] = lbl_80561648;
+    altMatrix[7] = sZeroShared;
     altMatrix[8] = c;
 
     MatrixMul80151E60(a, altMatrix, a);
@@ -4172,14 +4172,14 @@ void drawTargetModelInstances(void *positionPtr, s32 useTexture, s32 useRealtime
 
     scaleSize *= lbl_805616FC;
 
-    scale[1] = lbl_80561648;
+    scale[1] = sZeroShared;
     scale[0] = scaleSize;
-    scale[2] = lbl_80561648;
-    scale[3] = lbl_80561648;
+    scale[2] = sZeroShared;
+    scale[3] = sZeroShared;
     scale[4] = scaleSize;
-    scale[5] = lbl_80561648;
-    scale[6] = lbl_80561648;
-    scale[7] = lbl_80561648;
+    scale[5] = sZeroShared;
+    scale[6] = sZeroShared;
+    scale[7] = sZeroShared;
     scale[8] = scaleSize;
 
     {
@@ -4190,14 +4190,14 @@ void drawTargetModelInstances(void *positionPtr, s32 useTexture, s32 useRealtime
 
     scaleSize *= lbl_805616FC;
 
-    scale[1] = lbl_80561648;
+    scale[1] = sZeroShared;
     scale[0] = scaleSize;
-    scale[2] = lbl_80561648;
-    scale[3] = lbl_80561648;
+    scale[2] = sZeroShared;
+    scale[3] = sZeroShared;
     scale[4] = scaleSize;
-    scale[5] = lbl_80561648;
-    scale[6] = lbl_80561648;
-    scale[7] = lbl_80561648;
+    scale[5] = sZeroShared;
+    scale[6] = sZeroShared;
+    scale[7] = sZeroShared;
     scale[8] = scaleSize;
 
     {
@@ -4225,7 +4225,7 @@ extern "C" void MRModel_SetInstanceTransform(s32, f32 *);
 extern "C" void *getSceneState(void);
 #pragma cplusplus off
 extern s32 lbl_80559ED4, lbl_80559ED8;
-extern f32 sZeroPointFive, lbl_80561648, sOneScale, kNegativeOne;
+extern f32 sZeroPointFive, sZeroShared, sOneScale, kNegativeOne;
 #pragma push
 #pragma inline_depth(8)
 #pragma dont_inline off
@@ -4277,8 +4277,8 @@ void orientTargetModelInstances(void *arg0, f32 *arg1) {
     Transform801533E8(out, out, mat.m);
     mat.m[9] = (mat.m[9] + out[0]) + center[0];
     mat.m[11] = (mat.m[11] + out[2]) + center[2];
-    mat.m[10] = ((mat.m[10] + out[1]) + center[1]) + lbl_80561648;
-    values.m[10] += lbl_80561648;
+    mat.m[10] = ((mat.m[10] + out[1]) + center[1]) + sZeroShared;
+    values.m[10] += sZeroShared;
     t0 = mat.m[0] * (f32)sOneScale;
     t1 = mat.m[1] * (f32)sOneScale;
     t2 = mat.m[2] * (f32)sOneScale;
@@ -4600,7 +4600,7 @@ extern s32 findLapNumberElement(s32);
 extern void setLapReadout(s32, s32, s32);
 extern void writeTextNumber(void *, s32, s32);
 extern void *getDifficultySceneType(void);
-extern f32 sEightSeconds, sZeroPointEight, sZeroPointThree, sZeroPointOneFive, sOneScale, lbl_80561648, kNegativeOne, lbl_805616BC, lbl_80561674, sZeroPointFive;
+extern f32 sEightSeconds, sZeroPointEight, sZeroPointThree, sZeroPointOneFive, sOneScale, sZeroShared, kNegativeOne, lbl_805616BC, lbl_80561674, sZeroPointFive;
 #pragma cplusplus off
 extern void hudDrawWidgetPair(s32, void *, void *, s32);
 #pragma cplusplus off
@@ -4657,14 +4657,14 @@ extern "C" s32 drawRaceStartInfoPanels(s32 timesBase, s32 playerConfig) {
         progress = sOneScale;
         rawProgress = (elapsed - fadeCursor) / (scoreFadeEnd - fadeCursor);
         progress = (progress < rawProgress) ? progress : rawProgress;
-        progress = (progress > lbl_80561648) ? progress : lbl_80561648;
+        progress = (progress > sZeroShared) ? progress : sZeroShared;
         scaledProgress = progress * sOneScale;
-        fadeCursor = lbl_80561648 + scaledProgress;
+        fadeCursor = sZeroShared + scaledProgress;
         { s32 obj; if (GetRacerCount() == 2) obj = *(volatile long *)&raceLayout2P; else obj = *(volatile long *)&raceLayout1P; scorePanel = ((Dummy *)obj)->method(strings + 0xC54); }
         { s32 obj; if (GetRacerCount() == 2) obj = *(volatile long *)&raceLayout2P; else obj = *(volatile long *)&raceLayout1P; scoreDetail = ((Dummy *)obj)->method(strings + 0xC60); }
         notifyScoreOverlayUpdate(GetPlayerCarIndex(playerConfig), 0);
         if (panelObj != 0 && detailObj != 0 && scorePanel != 0 && scoreDetail != 0) {
-            fade = (fadeCursor < kNegativeOne) ? kNegativeOne : (fadeCursor > sOneScale) ? sOneScale : (fadeCursor > lbl_80561648) ? (fadeCursor * (-2.0f * fadeCursor * fadeCursor) + 3.0f * fadeCursor * fadeCursor) : (fadeCursor * (-2.0f * fadeCursor * fadeCursor) - 3.0f * fadeCursor * fadeCursor);
+            fade = (fadeCursor < kNegativeOne) ? kNegativeOne : (fadeCursor > sOneScale) ? sOneScale : (fadeCursor > sZeroShared) ? (fadeCursor * (-2.0f * fadeCursor * fadeCursor) + 3.0f * fadeCursor * fadeCursor) : (fadeCursor * (-2.0f * fadeCursor * fadeCursor) - 3.0f * fadeCursor * fadeCursor);
             GetRacerCount();
             hudPrintFormatted((void *)panelObj, detailObj, getLocalizedText(strings + 0xC74), fade);
             formatGroupedInt(rankText, 0x14, getRankStatValue());
@@ -4677,7 +4677,7 @@ extern "C" s32 drawRaceStartInfoPanels(s32 timesBase, s32 playerConfig) {
             *(s32 *)(scoreRecord + 0x1C) = *(s32 *)(scorePanel + 0x1C);
             GetRacerCount();
             *(f32 *)(scoreRecord + 4) -= sZeroPointFive * measureStyledTextWidth(scoreRecord, rankText);
-            fade = (fadeCursor < kNegativeOne) ? kNegativeOne : (fadeCursor > sOneScale) ? sOneScale : (fadeCursor > lbl_80561648) ? (fadeCursor * (-2.0f * fadeCursor * fadeCursor) + 3.0f * fadeCursor * fadeCursor) : (fadeCursor * (-2.0f * fadeCursor * fadeCursor) - 3.0f * fadeCursor * fadeCursor);
+            fade = (fadeCursor < kNegativeOne) ? kNegativeOne : (fadeCursor > sOneScale) ? sOneScale : (fadeCursor > sZeroShared) ? (fadeCursor * (-2.0f * fadeCursor * fadeCursor) + 3.0f * fadeCursor * fadeCursor) : (fadeCursor * (-2.0f * fadeCursor * fadeCursor) - 3.0f * fadeCursor * fadeCursor);
             GetRacerCount();
             hudPrintFormatted(scoreRecord, scoreDetail, rankText, fade);
         }
@@ -4698,18 +4698,18 @@ extern "C" s32 drawRaceStartInfoPanels(s32 timesBase, s32 playerConfig) {
         progress = sOneScale;
         rawProgress = (elapsed - diffFadeStart) / (diffFadeEnd - diffFadeStart);
         progress = (progress < rawProgress) ? progress : rawProgress;
-        progress = (progress > lbl_80561648) ? progress : lbl_80561648;
+        progress = (progress > sZeroShared) ? progress : sZeroShared;
         scaledProgress = progress * sOneScale;
-        fadeCursor = lbl_80561648 + scaledProgress;
+        fadeCursor = sZeroShared + scaledProgress;
         { s32 obj; if (GetRacerCount() == 2) obj = *(volatile long *)&raceLayout2P; else obj = *(volatile long *)&raceLayout1P; diffDetail = ((Dummy *)obj)->method(strings + 0xC90); }
         { s32 obj; if (GetRacerCount() == 2) obj = *(volatile long *)&raceLayout2P; else obj = *(volatile long *)&raceLayout1P; diffTarget = ((Dummy *)obj)->method(strings + 0x344); }
         if (panelObj != 0 && detailObj != 0 && diffDetail != 0 && diffTarget != 0) {
             timeDiff = *(f32 *)(timesBase + 0x8DC) - *(f32 *)(timesBase + 0x8D4);
-            clampedDiff = lbl_80561648;
+            clampedDiff = sZeroShared;
             clampedDiff = (clampedDiff > timeDiff) ? clampedDiff : timeDiff;
-            fade = (fadeCursor < kNegativeOne) ? kNegativeOne : (fadeCursor > sOneScale) ? sOneScale : (fadeCursor > lbl_80561648) ? (fadeCursor * (-2.0f * fadeCursor * fadeCursor) + 3.0f * fadeCursor * fadeCursor) : (fadeCursor * (-2.0f * fadeCursor * fadeCursor) - 3.0f * fadeCursor * fadeCursor);
+            fade = (fadeCursor < kNegativeOne) ? kNegativeOne : (fadeCursor > sOneScale) ? sOneScale : (fadeCursor > sZeroShared) ? (fadeCursor * (-2.0f * fadeCursor * fadeCursor) + 3.0f * fadeCursor * fadeCursor) : (fadeCursor * (-2.0f * fadeCursor * fadeCursor) - 3.0f * fadeCursor * fadeCursor);
             interpolateHudEntry(diffRecord, diffDetail, diffTarget, fade);
-            fade = (fadeCursor < kNegativeOne) ? kNegativeOne : (fadeCursor > sOneScale) ? sOneScale : (fadeCursor > lbl_80561648) ? (fadeCursor * (-2.0f * fadeCursor * fadeCursor) + 3.0f * fadeCursor * fadeCursor) : (fadeCursor * (-2.0f * fadeCursor * fadeCursor) - 3.0f * fadeCursor * fadeCursor);
+            fade = (fadeCursor < kNegativeOne) ? kNegativeOne : (fadeCursor > sOneScale) ? sOneScale : (fadeCursor > sZeroShared) ? (fadeCursor * (-2.0f * fadeCursor * fadeCursor) + 3.0f * fadeCursor * fadeCursor) : (fadeCursor * (-2.0f * fadeCursor * fadeCursor) - 3.0f * fadeCursor * fadeCursor);
             GetRacerCount();
             hudPrintFormatted((void *)panelObj, detailObj, getLocalizedText(strings + 0xC9C), fade);
             ((void (*)(void *, f32))appendTimeToTextEntry)(diffRecord, clampedDiff);
@@ -4721,14 +4721,14 @@ extern "C" s32 drawRaceStartInfoPanels(s32 timesBase, s32 playerConfig) {
         progress = sOneScale;
         rawProgress = (elapsed - lapFadeStart) / (countdownEnd - lapFadeStart);
         progress = (progress < rawProgress) ? progress : rawProgress;
-        progress = (progress > lbl_80561648) ? progress : lbl_80561648;
+        progress = (progress > sZeroShared) ? progress : sZeroShared;
         scaledProgress = progress * sOneScale;
-        fadeCursor = lbl_80561648 + scaledProgress;
+        fadeCursor = sZeroShared + scaledProgress;
         lapPanel = (s32)findLapBody0Element(playerConfig, scaledProgress);
         lapDetail = findLapNumberElement(playerConfig);
         if (detailObj != 0 && detailObj != 0 && lapPanel != 0 && lapDetail != 0) {
             s32 lapCount;
-            fade = (fadeCursor < kNegativeOne) ? kNegativeOne : (fadeCursor > sOneScale) ? sOneScale : (fadeCursor > lbl_80561648) ? (fadeCursor * (-2.0f * fadeCursor * fadeCursor) + 3.0f * fadeCursor * fadeCursor) : (fadeCursor * (-2.0f * fadeCursor * fadeCursor) - 3.0f * fadeCursor * fadeCursor);
+            fade = (fadeCursor < kNegativeOne) ? kNegativeOne : (fadeCursor > sOneScale) ? sOneScale : (fadeCursor > sZeroShared) ? (fadeCursor * (-2.0f * fadeCursor * fadeCursor) + 3.0f * fadeCursor * fadeCursor) : (fadeCursor * (-2.0f * fadeCursor * fadeCursor) - 3.0f * fadeCursor * fadeCursor);
             GetRacerCount();
             hudPrintFormatted((void *)panelObj, detailObj, getLocalizedText(strings + 0xCB8), fade);
             lapCount = *(s32 *)((u8 *)getGameStateSub() + 8);
@@ -4742,7 +4742,7 @@ extern "C" s32 drawRaceStartInfoPanels(s32 timesBase, s32 playerConfig) {
             *(s32 *)(lapRecord + 0x1C) = *(s32 *)(lapPanel + 0x1C);
             GetRacerCount();
             *(f32 *)(lapRecord + 4) -= sZeroPointFive * measureStyledTextWidth(lapRecord, lapText);
-            fade = (fadeCursor < kNegativeOne) ? kNegativeOne : (fadeCursor > sOneScale) ? sOneScale : (fadeCursor > lbl_80561648) ? (fadeCursor * (-2.0f * fadeCursor * fadeCursor) + 3.0f * fadeCursor * fadeCursor) : (fadeCursor * (-2.0f * fadeCursor * fadeCursor) - 3.0f * fadeCursor * fadeCursor);
+            fade = (fadeCursor < kNegativeOne) ? kNegativeOne : (fadeCursor > sOneScale) ? sOneScale : (fadeCursor > sZeroShared) ? (fadeCursor * (-2.0f * fadeCursor * fadeCursor) + 3.0f * fadeCursor * fadeCursor) : (fadeCursor * (-2.0f * fadeCursor * fadeCursor) - 3.0f * fadeCursor * fadeCursor);
             GetRacerCount();
             hudPrintFormatted(lapRecord, lapDetail, lapText, fade);
             setLapReadout(playerConfig, 0, lapCount);
@@ -5521,7 +5521,7 @@ extern "C" void fn_80155700(void *arg0, void *arg1, s32 index) {
     if (k.player && (f32)__fabs(*(f32 *)(k.player+0x2690)) <= s_floatEpsilon[0] &&
         ((VArg0 *)k.self)->v6(k.index) &&
         isSubTaskChallengeOver() == 0 && *(s32 *)(k.player+0x1F0) == 0x50) {
-        one=sOneScale; zero=lbl_80561648; height=lbl_8056172C; duration=lbl_80561730; threshold=sZeroPointFive;
+        one=sOneScale; zero=sZeroShared; height=lbl_8056172C; duration=lbl_80561730; threshold=sZeroPointFive;
         k.slot = k.self + k.index * 0xC0;
         first=mat1;
         for (i = 0; i < *(s32 *)(k.self+0x330); i++) {
@@ -5541,7 +5541,7 @@ extern "C" void fn_80155700(void *arg0, void *arg1, s32 index) {
                 *(f32 *)(entry+0x14)=duration+sCurrentGameTime;
                 obj=*(VObj **)entry;
                 value=obj->v0()->v8(lbl_80559FB8,lbl_80561730);
-            } else value=lbl_80561648;
+            } else value=sZeroShared;
             if (value > threshold) {
                 manager=*(u8 **)(k.self+0x444);
                 if (manager) {
@@ -5553,7 +5553,7 @@ extern "C" void fn_80155700(void *arg0, void *arg1, s32 index) {
             }
         }
         {
-        f32 one2=sOneScale, zero2=lbl_80561648, height2=lbl_8056172C, duration2=lbl_80561730;
+        f32 one2=sOneScale, zero2=sZeroShared, height2=lbl_8056172C, duration2=lbl_80561730;
         second=mat2;
         for (i = 0; i < *(s32 *)(k.self+0x3BC); i++) {
             entry=(*(u8 ***)(k.self+0x3B8))[i];
