@@ -9,7 +9,7 @@
 extern void Abend_Panic(const char *, ...);
 extern s32 getBoneHandleAllocStatus(void);
 extern void drApplySurfStateCommand(void *);
-extern const char lbl_8034C2F8[];
+extern const char sDxlNoMatrixMsg[];
 extern const char lbl_8034C334[];
 typedef struct CacheEntry {
     u32 id;
@@ -1099,7 +1099,7 @@ void drDrawSurfVertexFormat(const void *surf) {
     case 12: drDrawSurfLayout22(surface); break;
     case 15: drDrawSurfLayout25(surface); break;
     case 13: drDrawSurfLayout23(surface); break;
-    case 19: Abend_Panic(lbl_8034C2F8); break;
+    case 19: Abend_Panic(sDxlNoMatrixMsg); break;
     case 20: drDrawSurfLayout30(surface); break;
     default: Abend_Panic(lbl_8034C334, layout); break;
     }
@@ -1542,266 +1542,299 @@ void drSetSurfAngleTableEntry(int index, float value) {
  * SurfXformQueue entry's light-direction displacement, then stream any pending
  * position rebuilds through the L2 cache in 0x100-vertex chunks (double-buffered
  * LCLoadData/LCStoreData) so the GPU never waits on a full rebuild. */
-void drRunDeferredSurfTransforms(void) {
-    extern f32 gSurfAngleTable[];
-    extern f32 cpuLightParams[];
-    extern f32 lbl_804C56F0[];
-    extern void LCLoadData(void*, const void*, unsigned long);
-    extern void LCStoreData(void*, const void*, unsigned long);
-    extern void LCQueueWait(unsigned long);
-    unsigned char *g = (unsigned char *)gSurfAngleTable;
+void drRunDeferredSurfTransforms(void)
+{
+  extern f32 gSurfAngleTable[];
+  extern f32 cpuLightParams[];
+  extern f32 lbl_804C56F0[];
+  extern void LCLoadData(void *, const void *, unsigned long);
+  extern void LCStoreData(void *, const void *, unsigned long);
+  extern void LCQueueWait(unsigned long);
+  unsigned char *g = (unsigned char *) gSurfAngleTable;
+  unsigned char *gHi = g + 0x10000;
+  f32 temp;
+  s32 i;
+  {
+    struct SurfXformQueue *q = (struct SurfXformQueue *) (g + 0x930);
+    struct SurfXform *e = q->entry;
+    for (i = 0; i < q->queued; e++, i++)
     {
-        unsigned char *base = g + 0x930;
-        unsigned char *e = base;
-        s32 i;
-        for (i = 0; i < *(s32 *)(base + 0x4000); i++, e += 0x10) {
-            s32 k;
-            s32 count = *(s32 *)e;
-            for (k = 0; k < count; k++) {
-                unsigned char *s = *(unsigned char **)(e + 4) + k * 0x10;
-                f32 *d = *(f32 **)(e + 8) + k * 3;
-                f32 w1 = (1.0f / 255.0f) * (f32)s[0xE];
-                f32 *db = (f32 *)((unsigned char *)cpuLightParams + s[0xC] * 0xC);
-                f32 w2 = (1.0f / 255.0f) * (f32)s[0xF];
-                unsigned char c = s[0xD];
-                f32 *dc;
-                f32 x, y, z;
-                x = *(f32 *)(s + 0x0) + db[0] * w1;
-                d[0] = x;
-                y = *(f32 *)(s + 0x4) + db[1] * w1;
-                d[1] = y;
-                z = *(f32 *)(s + 0x8) + db[2] * w1;
-                d[2] = z;
-                dc = (f32 *)((unsigned char *)cpuLightParams + c * 0xC);
-                d[0] = x + dc[0] * w2;
-                d[1] = y + dc[1] * w2;
-                d[2] = z + dc[2] * w2;
-            }
-        }
-        *(s32 *)(base + 0x4000) = 0;
+      s32 k;
+      s32 count = e->count;
+      for (k = 0; k < count; k++)
+      {
+        unsigned char *s = ((unsigned char *) e->src) + (k * 0x10);
+        f32 *d = ((f32 *) e->dst) + (k * 3);
+        f32 *db = (f32 *) (((unsigned char *) cpuLightParams) + (s[0xC] * 0xC));
+        f32 w1 = (1.0f / 255.0f) * ((f32) s[0xE]);
+        f32 w2 = (1.0f / 255.0f) * ((f32) s[0xF]);
+        unsigned char c = s[0xD];
+        f32 *dc;
+        f32 x;
+        f32 y;
+        f32 z;
+        x = (*((f32 *) (s + 0x0))) + (db[0] * w1);
+        d[0] = x;
+        temp = (*((f32 *) (s + 0x4))) + (db[1] * w1);
+        y = temp;
+        d[1] = y;
+        z = (*((f32 *) (s + 0x8))) + (db[2] * w1);
+        d[2] = z;
+        dc = (f32 *) (((unsigned char *) cpuLightParams) + (c * 0xC));
+        d[0] = x + (dc[0] * w2);
+        d[1] = y + (dc[1] * w2);
+        d[2] = z + (dc[2] * w2);
+      }
     }
-    OSSetGQR6(7, 8);
-    OSSetGQR6(7, 8);
-    if (*(s32 *)(g + 0x8938 + 0x4000) != 0) {
-        s32 chunkLeft;
-        unsigned char *chunk;
-        s32 rest;
-        unsigned char *src;
-        float *dst;
-        s32 cur;
-        void *lc;
-        s32 toggle;
-        s32 n;
-        float *storedst;
-        float *lcbuf;
-        rest = *(s32 *)(g + 0x8938 + 0x0);
-        chunkLeft = *(s32 *)(g + 0x8938 + 0x4000) - 1;
-        src = *(unsigned char **)(g + 0x8938 + 0x4);
-        chunk = g + 0x8938 + 0x10;
-        dst = *(float **)(g + 0x8938 + 0x8);
-        cur = rest <= 0x100 ? rest : 0x100;
-        lc = (void *)0xE0000000;
-        toggle = 1;
-        LCLoadData((void *)0xE0000000, src, (unsigned long)(cur * 0x14));
-        rest -= cur;
-        src += cur * 0x14;
-        n = 0;
-        storedst = 0;
-        lcbuf = 0;
-        for (;;) {
-            float *out;
-            LCQueueWait(0);
-            if (n > 0) LCStoreData(storedst, lcbuf, (unsigned long)(((n * 12) + 0x1F) & ~0x1F));
-            storedst = dst;
-            n = cur;
-            lcbuf = (float *)lc;
-            dst += cur * 3;
-            if (rest == 0 && chunkLeft > 0) {
-                rest = *(s32 *)(chunk + 0x0);
-                chunkLeft--;
-                src = *(unsigned char **)(chunk + 0x4);
-                dst = *(float **)(chunk + 0x8);
-                chunk += 0x10;
-            }
-            cur = rest <= 0x100 ? rest : 0x100;
-            if (rest > 0) {
-                void *nlc = (void *)((toggle << 13) + 0xE0000000);
-                toggle = 1 - toggle;
-                LCLoadData(nlc, src, (unsigned long)(((cur * 0x14) + 0x1F) & ~0x1F));
-                src += cur * 0x14;
-                rest -= cur;
-                lc = nlc;
-            }
-            if (n == 0) break;
-            out = (float *)((toggle << 13) + 0xE0001400);
-            {
-                s32 j;
-                f32 *s = lcbuf;
-                f32 *d = out;
-                lcbuf = out;
-                for (j = 0; j < n; j++) {
-                    f32 z = s[2];
-                    f32 y = s[1];
-                    f32 x = s[0];
-                    d[0] = x;
-                    d[1] = y;
-                    d[2] = z;
-                    s += 5; d += 3;
-                }
-            }
-        }
+    q->queued = 0;
+  }
+  OSSetGQR6(7, 8);
+  OSSetGQR6(7, 8);
+  {
+    struct SurfXformQueue *q = (struct SurfXformQueue *) (gHi - 0x76C8);
+    if (q->queued != 0)
+    {
+      s32 rest = q->entry[0].count;
+      s32 chunkLeft = q->queued - 1;
+      unsigned char *src = (unsigned char *) q->entry[0].src;
+      struct SurfXform *chunk = &q->entry[1];
+      float *dst = (float *) q->entry[0].dst;
+      s32 cur = (rest <= 0x100) ? rest : 0x100;
+      void *lc = (void *) 0xE0000000;
+      s32 toggle = 1;
+      s32 n;
+      float *storedst;
+      float *lcbuf;
+      LCLoadData((void *) 0xE0000000, src, ((u32) cur) * 0x14);
+      rest -= cur;
+      src += cur * 0x14;
+      n = 0;
+      storedst = 0;
+      lcbuf = 0;
+      for (;;)
+      {
+        float *out;
         LCQueueWait(0);
-        *(s32 *)(g + 0x8938 + 0x4000) = 0;
-    }
-    OSSetGQR6(7, 8);
-    if (*(s32 *)(g + 0xC93C + 0x4000) != 0) {
-        s32 chunkLeft;
-        unsigned char *chunk;
-        s32 rest;
-        unsigned char *src;
-        float *dst;
-        s32 cur;
-        void *lc;
-        s32 toggle;
-        s32 n;
-        float *storedst;
-        float *lcbuf;
-        rest = *(s32 *)(g + 0xC93C + 0x0);
-        chunkLeft = *(s32 *)(g + 0xC93C + 0x4000) - 1;
-        src = *(unsigned char **)(g + 0xC93C + 0x4);
-        chunk = g + 0xC93C + 0x10;
-        dst = *(float **)(g + 0xC93C + 0x8);
-        cur = rest <= 0xE0 ? rest : 0xE0;
-        lc = (void *)0xE0000000;
-        toggle = 1;
-        LCLoadData((void *)0xE0000000, src, (unsigned long)(cur * 0x18));
-        rest -= cur;
-        src += cur * 0x18;
-        n = 0;
-        storedst = 0;
-        lcbuf = 0;
-        for (;;) {
-            float *out;
-            LCQueueWait(0);
-            if (n > 0) LCStoreData(storedst, lcbuf, (unsigned long)(((n * 12) + 0x1F) & ~0x1F));
-            storedst = dst;
-            n = cur;
-            lcbuf = (float *)lc;
-            dst += cur * 3;
-            if (rest == 0 && chunkLeft > 0) {
-                rest = *(s32 *)(chunk + 0x0);
-                chunkLeft--;
-                src = *(unsigned char **)(chunk + 0x4);
-                dst = *(float **)(chunk + 0x8);
-                chunk += 0x10;
-            }
-            cur = rest <= 0xE0 ? rest : 0xE0;
-            if (rest > 0) {
-                void *nlc = (void *)((toggle << 13) + 0xE0000000);
-                toggle = 1 - toggle;
-                LCLoadData(nlc, src, (unsigned long)(((cur * 0x18) + 0x1F) & ~0x1F));
-                src += cur * 0x18;
-                rest -= cur;
-                lc = nlc;
-            }
-            if (n == 0) break;
-            out = (float *)((toggle << 13) + 0xE0001500);
-            {
-                s32 j;
-                unsigned char *s = (unsigned char *)lcbuf;
-                float *d = out;
-                lcbuf = out;
-                for (j = 0; j < n; j++) {
-                    f32 w1 = (1.0f / 255.0f) * (f32)*(s16 *)(s + 0x10);
-                    f32 w2 = (1.0f / 255.0f) * (f32)*(s16 *)(s + 0x12);
-                    FifoVec3 sc = *(FifoVec3 *)lbl_804C56F0;
-                    f32 gg = *(f32 *)(s + 0xC);
-                    FifoVec3 t;
-                    t.x = *(f32 *)(s + 0x0) + sc.x * gg;
-                    t.y = *(f32 *)(s + 0x4) + sc.y * gg;
-                    t.z = *(f32 *)(s + 0x8) + sc.z * gg;
-                    d[0] = t.x;
-                    d[1] = t.y + w1 * ((f32 *)g)[s[0x14]] + w2 * ((f32 *)g)[s[0x15]];
-                    d[2] = t.z;
-                    s += 0x18; d += 3;
-                }
-            }
+        if (n > 0)
+        {
+          LCStoreData(storedst, lcbuf, (unsigned long) (((n * 12) + 0x1F) & (~0x1F)));
         }
-        LCQueueWait(0);
-        *(s32 *)(g + 0xC93C + 0x4000) = 0;
-    }
-    OSSetGQR6(7, 8);
-    if (*(s32 *)(g + 0x4934 + 0x4000) != 0) {
-        s32 chunkLeft;
-        unsigned char *chunk;
-        s32 rest;
-        unsigned char *src;
-        float *dst;
-        s32 cur;
-        void *lc;
-        s32 toggle;
-        s32 n;
-        float *storedst;
-        float *lcbuf;
-        rest = *(s32 *)(g + 0x4934 + 0x0);
-        chunkLeft = *(s32 *)(g + 0x4934 + 0x4000) - 1;
-        src = *(unsigned char **)(g + 0x4934 + 0x4);
-        chunk = g + 0x4934 + 0x10;
-        dst = *(float **)(g + 0x4934 + 0x8);
-        cur = rest <= 0x100 ? rest : 0x100;
-        lc = (void *)0xE0000000;
-        toggle = 1;
-        LCLoadData((void *)0xE0000000, src, (unsigned long)(cur * 0x10));
-        rest -= cur;
-        src += cur * 0x10;
-        n = 0;
-        storedst = 0;
-        lcbuf = 0;
-        for (;;) {
-            float *out;
-            LCQueueWait(0);
-            if (n > 0) LCStoreData(storedst, lcbuf, (unsigned long)(((n * 12) + 0x1F) & ~0x1F));
-            storedst = dst;
-            n = cur;
-            lcbuf = (float *)lc;
-            dst += cur * 3;
-            if (rest == 0 && chunkLeft > 0) {
-                rest = *(s32 *)(chunk + 0x0);
-                chunkLeft--;
-                src = *(unsigned char **)(chunk + 0x4);
-                dst = *(float **)(chunk + 0x8);
-                chunk += 0x10;
-            }
-            cur = rest <= 0x100 ? rest : 0x100;
-            if (rest > 0) {
-                void *nlc = (void *)((toggle << 13) + 0xE0000000);
-                toggle = 1 - toggle;
-                LCLoadData(nlc, src, (unsigned long)(((cur * 0x10) + 0x1F) & ~0x1F));
-                src += cur * 0x10;
-                rest -= cur;
-                lc = nlc;
-            }
-            if (n == 0) break;
-            out = (float *)((toggle << 13) + 0xE0001000);
-            {
-                s32 j;
-                f32 *s = lcbuf;
-                f32 *d = out;
-                lcbuf = out;
-                for (j = 0; j < n; j++) {
-                    f32 z = s[2];
-                    f32 y = s[1];
-                    f32 x = s[0];
-                    d[0] = x;
-                    d[1] = y;
-                    d[2] = z;
-                    s += 4; d += 3;
-                }
-            }
+        storedst = dst;
+        n = cur;
+        lcbuf = (float *) lc;
+        dst += cur * 3;
+        if ((rest == 0) && (chunkLeft > 0))
+        {
+          rest = chunk->count;
+          chunkLeft--;
+          src = (unsigned char *) chunk->src;
+          dst = (float *) chunk->dst;
+          chunk++;
         }
-        LCQueueWait(0);
-        *(s32 *)(g + 0x4934 + 0x4000) = 0;
+        cur = (rest <= 0x100) ? rest : 0x100;
+        if (rest > 0)
+        {
+          void *nlc = (void *) ((toggle << 13) + 0xE0000000);
+          toggle = 1 - toggle;
+          LCLoadData(nlc, src, ((((u32) cur) * 0x14) + 0x1F) & (~0x1F));
+          src += cur * 0x14;
+          rest -= cur;
+          lc = nlc;
+        }
+        if (n == 0)
+        {
+          break;
+        }
+        out = (float *) ((toggle << 13) + 0xE0001400);
+        {
+          s32 j;
+          f32 *s = lcbuf;
+          f32 *d = out;
+          lcbuf = out;
+          for (j = 0; j < n; j++)
+          {
+            f32 z = s[2];
+            f32 y = s[1];
+            f32 x = s[0];
+            d[0] = x;
+            d[1] = y;
+            d[2] = z;
+            s += 5;
+            d += 3;
+          }
+        }
+      }
+      LCQueueWait(0);
+      q->queued = 0;
     }
+  }
+  OSSetGQR6(7, 8);
+  {
+    struct SurfXformQueue *q = (struct SurfXformQueue *) (gHi - 0x36C4);
+    if (q->queued != 0)
+    {
+      s32 rest = q->entry[0].count;
+      s32 chunkLeft = q->queued - 1;
+      unsigned char *src = (unsigned char *) q->entry[0].src;
+      struct SurfXform *chunk = &q->entry[1];
+      float *dst = (float *) q->entry[0].dst;
+      s32 cur = (rest <= 0xE0) ? rest : 0xE0;
+      void *lc = (void *) 0xE0000000;
+      s32 toggle = 1;
+      s32 n;
+      float *storedst;
+      float *lcbuf;
+      LCLoadData((void *) 0xE0000000, src, ((u32) cur) * 0x18);
+      rest -= cur;
+      src += cur * 0x18;
+      n = 0;
+      storedst = 0;
+      lcbuf = 0;
+      for (;;)
+      {
+        float *out;
+        LCQueueWait(0);
+        if (n > 0)
+        {
+          LCStoreData(storedst, lcbuf, (unsigned long) (((n * 12) + 0x1F) & (~0x1F)));
+        }
+        storedst = dst;
+        n = cur;
+        lcbuf = (float *) lc;
+        dst += cur * 3;
+        if ((rest == 0) && (chunkLeft > 0))
+        {
+          rest = chunk->count;
+          chunkLeft--;
+          src = (unsigned char *) chunk->src;
+          dst = (float *) chunk->dst;
+          chunk++;
+        }
+        cur = (rest <= 0xE0) ? rest : 0xE0;
+        if (rest > 0)
+        {
+          void *nlc = (void *) ((toggle << 13) + 0xE0000000);
+          toggle = 1 - toggle;
+          LCLoadData(nlc, src, ((((u32) cur) * 0x18) + 0x1F) & (~0x1F));
+          src += cur * 0x18;
+          rest -= cur;
+          lc = nlc;
+        }
+        if (n == 0)
+        {
+          break;
+        }
+        out = (float *) ((toggle << 13) + 0xE0001500);
+        {
+          s32 j;
+          unsigned char *s = (unsigned char *) lcbuf;
+          float *d = out;
+          lcbuf = out;
+          for (j = 0; j < n; j++)
+          {
+            s16 h0 = *((s16 *) (s + 0x10));
+            s16 h1 = *((s16 *) (s + 0x12));
+            f32 w1 = (1.0f / 255.0f) * ((f32) h0);
+            f32 w2 = (1.0f / 255.0f) * ((f32) h1);
+            f32 gg = *((f32 *) (s + 0xC));
+            FifoVec3 sc = *((FifoVec3 *) lbl_804C56F0);
+            FifoVec3 t;
+            f32 d1;
+            t.y = (*((f32 *) (s + 0x4))) + (sc.y * gg);
+            d1 = w1 * ((f32 *) g)[s[0x14]];
+            t.x = (*((f32 *) (s + 0x0))) + (sc.x * gg);
+            t.z = (*((f32 *) (s + 0x8))) + (sc.z * gg);
+            d[0] = t.x;
+            d[1] = (t.y + d1) + (w2 * ((f32 *) g)[s[0x15]]);
+            d[2] = t.z;
+            s += 0x18;
+            d += 3;
+          }
+        }
+      }
+      LCQueueWait(0);
+      q->queued = 0;
+    }
+  }
+  OSSetGQR6(7, 8);
+  {
+    struct SurfXformQueue *q = (struct SurfXformQueue *) (g + 0x4934);
+    if (q->queued != 0)
+    {
+      s32 rest = q->entry[0].count;
+      s32 chunkLeft = q->queued - 1;
+      unsigned char *src = (unsigned char *) q->entry[0].src;
+      struct SurfXform *chunk = &q->entry[1];
+      float *dst = (float *) q->entry[0].dst;
+      s32 cur = (rest <= 0x100) ? rest : 0x100;
+      void *lc = (void *) 0xE0000000;
+      s32 toggle = 1;
+      s32 n;
+      float *storedst;
+      float *lcbuf;
+      LCLoadData((void *) 0xE0000000, src, ((u32) cur) * 0x10);
+      rest -= cur;
+      src += cur * 0x10;
+      n = 0;
+      storedst = 0;
+      lcbuf = 0;
+      for (;;)
+      {
+        float *out;
+        LCQueueWait(0);
+        if (n > 0)
+        {
+          LCStoreData(storedst, lcbuf, (unsigned long) (((n * 12) + 0x1F) & (~0x1F)));
+        }
+        storedst = dst;
+        n = cur;
+        lcbuf = (float *) lc;
+        dst += cur * 3;
+        if ((rest == 0) && (chunkLeft > 0))
+        {
+          rest = chunk->count;
+          chunkLeft--;
+          src = (unsigned char *) chunk->src;
+          dst = (float *) chunk->dst;
+          chunk++;
+        }
+        cur = (rest <= 0x100) ? rest : 0x100;
+        if (rest > 0)
+        {
+          void *nlc = (void *) ((toggle << 13) + 0xE0000000);
+          toggle = 1 - toggle;
+          LCLoadData(nlc, src, ((((u32) cur) * 0x10) + 0x1F) & (~0x1F));
+          src += cur * 0x10;
+          rest -= cur;
+          lc = nlc;
+        }
+        if (n == 0)
+        {
+          break;
+        }
+        out = (float *) ((toggle << 13) + 0xE0001000);
+        {
+          s32 j;
+          f32 *s = lcbuf;
+          f32 *d = out;
+          lcbuf = out;
+          for (j = 0; j < n; j++)
+          {
+            f32 z = s[2];
+            f32 y = s[1];
+            f32 x = s[0];
+            d[0] = x;
+            d[1] = y;
+            d[2] = z;
+            s += 4;
+            d += 3;
+          }
+        }
+      }
+      LCQueueWait(0);
+      q->queued = 0;
+    }
+  }
 }
 /* Set the global flag that swaps the two GX cull modes used when drawing surf surfaces. */
 /* Set the global flag that swaps the two GX cull modes used when drawing surf surfaces. */ void drSetCullModeSwap(u8 value) {
