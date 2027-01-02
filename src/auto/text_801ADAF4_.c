@@ -347,7 +347,7 @@ void *fn_801AE180(void) {
     return &chunk->elems[chunk->count++];
 }
  #pragma scheduling on
-void fn_801AE4C4(void) {
+void initVehicleNodePool(void) {
     void *result = (void *)operatorNew(8, &lbl_8033596C);
     if (result != NULL) {
         *(s32 *)result = 0;

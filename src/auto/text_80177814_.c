@@ -55,7 +55,7 @@ void fn_80177814(int * __restrict arg0)
 {
   arg0[0] = (KERNEL_GetTimeMs() + lbl_8055E464) % 30000;
   lbl_8055E464 += 0x9947;
-  arg0[1] = (lbl_8055E464 + KERNEL_GetTimeMs()) % 30000;
+  *(volatile int *)&arg0[1] = (KERNEL_GetTimeMs() + lbl_8055E464) % 30000;
   lbl_8055E464 += 0x2F1CD;
 }
 #pragma pop
@@ -1110,7 +1110,7 @@ extern void createCarelemgrPair(void);
 extern void initVehicleAndAudioState(void);
 extern void initTrackMesh(void);
 extern void buildFenceRopeThunk(void);
-extern void fn_801AE4C4(void);
+extern void initVehicleNodePool(void);
 extern void initTireListTable(void);
 extern void noopStartupInitHook(void);
 extern void initDeitySlots(void);
@@ -1243,7 +1243,7 @@ void fn_80178DD4(int arg0)
   s_vec1Init[0] = 0;
   s_vec2Init[0] = 0;
   stream = MemStreamPtr_create(arg0);
-  fn_801AE4C4();
+  initVehicleNodePool();
   PumpSystemTasks();
   for (pass = 0; pass < 3; pass++)
   {
@@ -1263,11 +1263,12 @@ void fn_80178DD4(int arg0)
   PumpSystemTasks();
   initExtImpTabPool(0x200);
   {
+    int n = (int) sRecordPlayerCount;
     int count = 1;
     raceStepCount = 0;
-    if ((int) sRecordPlayerCount > 1)
+    if (n > 1)
     {
-      count = (int) sRecordPlayerCount;
+      count = n;
     }
     raceCarCount = count;
     gActiveRacerCount = (void *) count;
