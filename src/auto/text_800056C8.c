@@ -627,7 +627,7 @@ void resetSoundParams(void *params) {
 void noopDspSoundModeHook(void) {
 }
 
-/* Set the sound-mode flags in the DSP init config, then signal DSP init and start the DSP. */ void setDspSoundMode(u8 mode2, u8 mode1) {
+void setDspSoundMode(u8 mode2, u8 mode1) {
 #define gDspInitConfig gDspModeConfig
 #define SignalDspInit __AXDSPInitCallback_801769E0
 #define StartDsp startDspIfIdle
