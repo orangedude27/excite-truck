@@ -289,7 +289,7 @@ fail:
  * corner; scaleX/scaleY the per-axis size factors; globalAlpha the 0..1 opacity
  * clamped to a byte for the vertex colors. */
 void drawBinkMovieQuad(void *movie, unsigned int frameWidth, unsigned int frameHeight, float x0, float y0, float scaleX, float scaleY, float globalAlpha) {
-    extern float alphaClampMax, alphaClampMin, alphaBias, alphaScale, lbl_8056511C;
+    extern float alphaClampMax, alphaClampMin, alphaBias, alphaScale;
     extern int sIndTexMatrix[];
     extern float sIdentityTexMatrix[], sTexMatrix0[], sTexMatrix1[];
     extern unsigned short tevColor0, tevColor1, tevColor2, tevColor3;
