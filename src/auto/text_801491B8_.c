@@ -3327,17 +3327,35 @@ extern void *getSceneState(void);
 typedef void (*SetXf80150BDC)(void *, f32 *, f32 *, f32 *);
 typedef s32 (*GetFn80150BDC)(void *);
 
-/* Place an effect object at its stored position with an identity rotation
- * (vtable slot +0x28 of the object's model). */
-static inline void fn_80150BDC_PlaceEffect(void *e, f32 one, f32 zero) {
-    f32 m[12], scale[3], trans[3];
-    m[0]=one; m[1]=zero; m[2]=zero; m[3]=zero; m[4]=one; m[5]=zero; m[6]=zero; m[7]=zero; m[8]=one; m[9]=zero; m[10]=zero; m[11]=zero;
-    m[9]=*(f32 *)((char *)e + 8); m[10]=*(f32 *)((char *)e + 0xC); m[11]=*(f32 *)((char *)e + 0x10);
-    scale[0]=zero; scale[1]=zero; scale[2]=zero; trans[0]=zero; trans[1]=zero; trans[2]=zero;
-    (*(SetXf80150BDC *)(*(char **)*(void **)e + 0x28))(*(void **)e, m, trans, scale);
-}
+#pragma cplusplus on
+extern "C" s32 getSequenceTriggerResetsThunk(s32);
+extern "C" s32 isActionSequenceInLapGap(s32);
+extern "C" s32 isActionSequenceIdle(s32);
+
+struct EffectV_80150BDC {
+    virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3();
+    virtual void d4(); virtual void d5(); virtual void d6(); virtual void d7();
+    virtual void setXf(f32 *, f32 *, f32 *);
+};
+struct EntryBase_80150BDC {
+    void *obj;
+    u8 active;
+    u8 pad[3];
+    f32 x, y, z;
+    f32 time;
+};
+struct EntryV_80150BDC : EntryBase_80150BDC {
+    virtual s32 canActivate();
+    inline void place(f32 one, f32 zero) {
+        f32 m[12], q[3], w[3];
+        m[0]=one; m[1]=zero; m[2]=zero; m[3]=zero; m[4]=one; m[5]=zero; m[6]=zero; m[7]=zero; m[8]=one; m[9]=zero; m[10]=zero; m[11]=zero;
+        m[9]=x; m[10]=y; m[11]=z;
+        q[0]=zero; q[1]=zero; q[2]=zero; w[0]=zero; w[1]=zero; w[2]=zero;
+        ((EffectV_80150BDC *)obj)->setXf(m, w, q);
+    }
+};
 #pragma dont_inline on
-void fn_80150BDC(const void *arg0) {
+extern "C" void fn_80150BDC(const void *arg0) {
     char *b = (char *)arg0;
     f32 f29 = sTimerStep, f30 = sOneScale, f31 = sZeroShared;
     f32 f28 = sPiOverSix, f27 = sTwoPi;
