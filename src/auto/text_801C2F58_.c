@@ -746,8 +746,6 @@ __declspec(section ".sdata") extern char lbl_8055AA48[];
 #pragma push
 #pragma use_lmw_stmw off
 void fn_801C4CE8(void) {
-int __repair_literal;
-
     struct Mtx33 { f32 m[9]; };
     struct Mtx34 { struct Mtx33 rot; Vec trans; };
     struct Placement { struct Mtx34 m; Vec pos; u32 unk3c; s16 id; };
@@ -764,10 +762,10 @@ int __repair_literal;
     f32 pos2[2];
     f32 t;
     u8 *rec;
+    s32 n;
     s32 wait;
     s32 j;
-    s32 n;
-    u8 *p;
+    register u8 *p;
     f32 lift;
     f32 x;
     f32 z;
@@ -802,20 +800,18 @@ int __repair_literal;
         lbl_8055E7E8 = (getOverlayFadeValue() != 0);
     }
     wait = 0;
-__repair_literal = 4;
-
-    if ((u8)lbl_8055E7FC != 0 && lbl_8055E800 > __repair_literal && countLoadingModPoolEntries() == 0) {
+    if ((u8)lbl_8055E7FC != 0 && lbl_8055E800 > 4 && countLoadingModPoolEntries() == 0) {
         Abend_Log(str + 0x2cc);
         lbl_8055E7FC = 0;
     }
     if ((u8)lbl_8055E7FC != 0) {
         sEventTimeBase = -sCurrentGameTime;
     }
-    pl = &place;
     liftBase = lbl_805629B0;
-    one = sOneFloat;
     minDot = lbl_805629AC;
-    while (wait == 0 && lbl_8055E7F4 < sTimelineEntryCount) {
+    pl = &place;
+    one = sOneFloat;
+    while (wait == 0 && (int)lbl_8055E7F4 < sTimelineEntryCount) {
         rec = (u8 *)sTimelineEntryTable + lbl_8055E7F4 * 0x30c;
         if (!(t >= *(f32 *)rec)) return;
         lbl_8055E7F4++;
@@ -893,10 +889,10 @@ __repair_literal = 4;
                 break;
             }
             break;
-        case 4:
+        case 4: {
             n = 0;
             for (j = 0; j < sPlayerCount; j++) {
-                if (((s32 (*)(s32, s32))isPlayerInMask)(*(s32 *)(rec + 0xc), j) == 0) continue;
+                if (((s32 (*)(s32, s32))isPlayerInMask)(*(s32 *)(rec + 0xc), (int)j) == 0) continue;
                 if (carTypeIsReal(*(s32 *)(getRegisteredObject(j) + 0x1f0), 0) == 0) continue;
                 p = getRegisteredObject(j);
                 if (p == 0) break;
@@ -942,7 +938,7 @@ __repair_literal = 4;
                         place.unk3c = xf.place.unk3c;
                         place.id = xf.place.id;
                     } else if (getRaceStateBlock()[1] & 0x100) {
-                        u8 *obj;
+                        register u8 *obj;
                         lift = liftBase + (*(f32 *)(getLeagueData(-1) + 4) + getAIGapDistance());
                         obj = (u8 *)getDeitySlotThunk(j);
                         applyPathSampleMode0(pl, (*(s32 (**)(void *))(*(u8 **)obj + 0x18))(obj), lbl_80562970,
@@ -950,19 +946,19 @@ __repair_literal = 4;
                     } else {
                         mtx.rot = ((struct Mtx34 *)(p + 0x274))->rot;
                         mtx.trans = ((struct Mtx34 *)(p + 0x274))->trans;
-                        euler[0] = lbl_80562970;
                         euler[1] = *(f32 *)(rec + 0x220);
+                        euler[0] = lbl_80562970;
                         euler[2] = lbl_80562970;
                         buildEulerRotationMatrix(rot, euler);
                         mat33Mul((s32)&mtx, rot, (s32)&mtx);
                         x = xz[0];
-                        mtx.trans.x += mtx.rot.m[0] * x;
                         mtx.trans.y += mtx.rot.m[1] * x;
+                        mtx.trans.x += mtx.rot.m[0] * x;
                         mtx.trans.z += mtx.rot.m[2] * x;
-                        z = xz[1];
-                        mtx.trans.x += mtx.rot.m[6] * z;
-                        mtx.trans.y += mtx.rot.m[7] * z;
-                        mtx.trans.z += mtx.rot.m[8] * z;
+                        
+                        mtx.trans.y += mtx.rot.m[7] * (xz[1]);
+                        mtx.trans.x += mtx.rot.m[6] * (xz[1]);
+                        mtx.trans.z += (xz[1]) * mtx.rot.m[8];
                         angle = atan2Thunk(mtx.rot.m[6], mtx.rot.m[8]);
                         pos2[1] = mtx.trans.z;
                         pos2[0] = mtx.trans.x;
@@ -983,7 +979,8 @@ __repair_literal = 4;
                 }
                 n++;
             }
-            break;
+            
+            }break;
         case 5: {
             u8 *slot = dst + 0xa8;
             for (j = 0; j < sPlayerCount; j++) {
@@ -1007,7 +1004,7 @@ __repair_literal = 4;
             Abend_Log(str + 0x22c, *(u32 *)(rec + 8));
             break;
         }
-        if (wait != 0) {
+        if (wait) {
             sEventTimeBase = sEventTimeBase - (t - *(f32 *)rec);
             lbl_8055E7F4--;
             return;
@@ -2136,7 +2133,9 @@ static inline void sndvec_copy(Vec *dst, Vec *src) {
 /* Debug-menu item callback (id 0x11): copy the debug reference position into the
  * position slot and the saved debug position, set the position flag (sDebugPosFlag),
  * install saveDebugReferencePosition as the menu action and return it. Mirror of
- * resetDebugPosition (id 0x12), which resets the slot and clears the flag. */
+ * resetDebugPosition (id 0x12), which resets the slot and clears the flag.
+ * The file-local statics below stand in for data slots the original never named
+ * (the pad array keeps their relative offsets), so their order and sizes must stay. */
 funcptr_t setDebugPositionToReference(void) {
     static char pad_238[0x4D4 - 0x238];
     static Vec savedPosSlot;
@@ -3826,18 +3825,21 @@ void fn_801CA67C(void)
     f32 quat[4];
     f32 angle;
     f32 sinAngle;
-    f32 scale;
     f32 timeNow;
+    f32 scale;
     f32 spanEnd;
     s32 lineHeight;
-    s32 rowHeight;
+    const char *strBase;
+    f32 *q;
+    f32 *rot;
     s32 prod;
+    s32 rowHeight;
     s32 i;
-    s32 x;
+    s32 base;
     s32 y;
+    s32 x;
     s32 colorCode;
     s32 index;
-    s32 base;
     s32 bgColor;
     s16 groundIndex0;
     s16 groundIndex1;
@@ -3846,9 +3848,7 @@ void fn_801CA67C(void)
     DebugTimelineEntry copy;
     u8 *panel;
     u8 *item;
-    const char *strBase;
     int temp;
-    f32 *rot;
     f32 trace;
     f32 root;
     f32 halfRoot;
@@ -3869,10 +3869,10 @@ void fn_801CA67C(void)
         quat[2] = halfRoot * (rot[1] - rot[3]);
     } else {
         f32 (*m)[3] = (f32 (*)[3]) rot;
-        f32 *q = quat;
         s32 ii = 0;
         s32 jj, kk;
-        if (m[1][1] > m[0][0]) ii = 1;
+        q = quat;
+        if (*(volatile f32 *) &m[1][1] > *(volatile f32 *) &m[0][0]) ii = 1;
         if (m[2][2] > m[ii][ii]) ii = 2;
         jj = (ii + 1) % 3;
         kk = (jj + 1) % 3;
@@ -3927,30 +3927,28 @@ void fn_801CA67C(void)
         sprintf(buffer, strBase + 0xed4, sCurrentFov / lbl_8056299C);
         drawOverlayTextUp3(0xc8, 0x41, buffer, -0x100);
         if (sTimelineEntryCount != 0) {
-            f32 half;
             s32 offset;
             drawScreenRect(0xa, 0x5a, 0x104, 0x69, 0x40000000);
             spanEnd = lbl_8055A958 > lbl_805629D0 ? lbl_8055A958 : lbl_805629D0;
-            half = lbl_80562974;
             scale = lbl_805629D8 / spanEnd;
-            offset = 0;
-            for (i = 0; i < sTimelineEntryCount; i++, offset += 0x30c) {
+            i = 0;
+            for (offset = 0; offset < sTimelineEntryCount; i += 0x30c, offset++) {
                 u8 *table = (u8 *) (s32) sTimelineEntryTable;
-                s32 near = floatsNearlyEqual(*(f32 *) (table + offset),
+                s32 near = floatsNearlyEqual(*(f32 *) (table + i),
                                              *(f32 *) (table + lbl_8055E828 * 0x30c));
                 colorCode = 0xff000000;
                 if (near != 0) {
                     colorCode = -1;
                 }
-                x = (s32) (half + *(f32 *) (table + offset) * scale) + 0xa;
+                x = (s32) (0.5f + *(f32 *) (table + i) * scale) + 0xa;
                 x = x > 0x104 ? 0x104 : x;
                 drawScreenRect(x, 0x5a, x + 1, 0x69, colorCode);
             }
-            x = ((s32) (lbl_80562974 + timeNow * scale) + 0xa) > 0x104 ? 0x104 : ((s32) (lbl_80562974 + timeNow * scale) + 0xa);
+            x = ((s32) (0.5f + timeNow * scale) + 0xa) > 0x104 ? 0x104 : ((s32) (0.5f + timeNow * scale) + 0xa);
             drawScreenRect(x, 0x5a, x + 1, 0x69, -0x100);
         }
         panel = (u8 *) sDebugMenuTable + gDebugMenuIndex * 0x10;
-        ((void (*)(s32, s32, s32, s32, s32)) drawScreenRectThunk)(0x18e, 8, 0x258, rowHeight * (*(s32 *) (panel + 8) + 1) + 0xa, bgColor);
+        ((void (*)(s32, s32, s32, s32, s32)) drawScreenRectThunk)(0x18e, 8, 0x258, 0xa + rowHeight * (*(s32 *) (panel + 8) + 1), bgColor);
         ((void (*)(s32, s32, s32, s32, s32)) drawScreenRectThunk)(0x18e, 8, 0x258, lineHeight + 0xa, 0x32000000);
         ((void (*)(s32, s32, char *, s32)) drawOverlayTextUp3Alias)(0x190, 0xa, *(char **) (panel + 4), -1);
         y = rowHeight + 0xa;
@@ -4022,8 +4020,10 @@ void fn_801CA67C(void)
                 y += lineHeight;
             }
             if (base < sTimelineEntryCount - 0xa) {
+                s32 nextY;
                 ((void (*)(s32, s32, char *, s32)) drawOverlayTextUp3Alias)(0xa, y, lbl_8055AB2C, -1);
-                ((void (*)(s32, s32, char *, s32)) drawOverlayTextUp3Alias)(0xa, y + lineHeight - 0xa, lbl_8055AB2C, -1);
+                nextY = y + lineHeight;
+                ((void (*)(s32, s32, char *, s32)) drawOverlayTextUp3Alias)(0xa, nextY - 0xa, lbl_8055AB2C, -1);
             }
         }
         drawTimelineSelectionDetails();
@@ -4040,20 +4040,24 @@ void fn_801CA67C(void)
             break;
         case 4:
             if (copy.submode == 0) {
+                f32 z;
                 invalidateIndex(&groundIndex0);
-                vecA[2] = copy.field21C;
+                z = copy.field21C;
                 vecA[0] = copy.field218;
                 vecA[1] = lbl_80562970;
+                vecA[2] = z;
                 vecA[1] = getGroundHeightAt(&groundIndex0, vecA[0], vecA[2]);
                 drawSphereAt(vecA, 0xff0000ff, lbl_805629BC);
             }
             break;
         case 5:
             if (copy.submode == 2) {
+                f32 z;
                 invalidateIndex(&groundIndex1);
-                vecB[2] = copy.field220;
+                z = copy.field220;
                 vecB[0] = copy.field21C;
                 vecB[1] = lbl_80562970;
+                vecB[2] = z;
                 vecB[1] = getGroundHeightAt(&groundIndex1, vecB[0], vecB[2]);
                 drawSphereAt(vecB, 0xff00ff00, lbl_805629BC);
             }
