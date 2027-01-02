@@ -3131,7 +3131,7 @@ extern "C" void buildAndPlaySequenceBuffer(int oldPos, int newPos, void *srcSeq,
 extern "C" int getUiCustomControlGroup(void);
 extern "C" int getTrailStatusByName(char *);
 extern "C" char lbl_80348940[];
-extern "C" char lbl_8055C864[1];
+extern "C" char sCountFormat[1];
 extern "C" unsigned int gSelectedEntry;
 extern "C" float sZeroFloat_80564200;
 extern "C" void boundedSprintf(char *, int, const char *, ...);
@@ -3212,7 +3212,7 @@ extern "C" void addAnimToWaitFor(char *);
                     if ((*(Widget **)(p + 0x60))->get(temp)->active() != 0)
                         active++;
                 }
-                boundedSprintf((char *)(p + 0x74), 10, lbl_8055C864, active, n);
+                boundedSprintf((char *)(p + 0x74), 10, sCountFormat, active, n);
             } else {
                 p[0x74] = 0;
             }
@@ -3436,7 +3436,7 @@ extern "C" void updateCareerEntryList(void *arg0) {
                     if (p->widget->get(idx)->active() != 0)
                         active++;
                 }
-                boundedSprintf(p->countStr, 10, lbl_8055C864, active, n);
+                boundedSprintf(p->countStr, 10, sCountFormat, active, n);
             } else {
                 p->countStr[0] = 0;
             }
