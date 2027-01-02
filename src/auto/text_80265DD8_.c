@@ -2336,6 +2336,9 @@ void updateCameraPerFrame(char *cam, unsigned char *useViewIndex, int camIndex)
   *((float *) (cam + 0x48)) = *((float *) (cam + 0xec));
   if (isPhysicsReady() == 0)
   {
+    /* Shake amount (+0x13C): SHAKE_GAIN times the followed truck's current speed, clamped to 1.
+     * While the camera is not being (re)set the value eases toward that target, after a reset it
+     * snaps to it. */
     t = (*((float *) ((*((char **) (cam + 0x140))) + 0x25d4)));
     t = SHAKE_GAIN * t;
     f3 = FLOAT_ONE;
