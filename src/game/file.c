@@ -18,7 +18,7 @@ extern s32 gDefaultFileSystem;
 extern s32 gSecondaryFileSystem;
 
 extern char kFileSourceName[];
-extern char lbl_8034D000[];
+extern char sFileFindCloseUnsupportedMsg[];
 extern s32 validateFileHandle(s32, const char *, s32);
 
 // Code of main that had no source file yet: decomp.wtf gave it this one.
@@ -502,7 +502,7 @@ extern "C" void FileFind_Close(s32 findHandle) {
     if (fileSubsystem != 0) {
         ((FileFindSubsystem *)fileSubsystem)->close(findHandle);
     } else {
-        Abend_Panic(lbl_8034D000);
+        Abend_Panic(sFileFindCloseUnsupportedMsg);
     }
 }
 #pragma cplusplus off
