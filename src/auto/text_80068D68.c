@@ -18482,28 +18482,28 @@ extern UINT8 L2CA_DataWrite(UINT16, BT_HDR *);
 #pragma scheduling 750
 UINT8 hidh_conn_snd_data(UINT8 dhandle, s32 trans_type, UINT8 param,
                          UINT16 data, UINT8 rpt_id, BT_HDR *buf) {
-    u8 var_r31;
-    u8 var_r29;
-    u8 var_r28;
-    u8 var_r30;
-    register u8 *temp_r27;
-    register BT_HDR *var_r26;
-    register u16 var_r25;
-    register u16 var_r24;
-    register u16 var_r23;
-    register s32 var_r22;
-    register int var_r21;
-    register s32 var_r20;
-    s32 var_r4;
-    void *temp_r3_2;
-    void *temp_r3;
-    u8 *temp_r3_3;
-    u8 *temp_r3_4;
+    u8 hdrOffset;
+    u8 dataLow;
+    u8 dataHigh;
+    u8 paramNibble;
+    register u8 *dev;
+    register BT_HDR *pkt;
+    register u16 chunkLen;
+    register u16 remaining;
+    register u16 cid;
+    register s32 poolId;
+    register int extraBytes;
+    register s32 fragPending;
+    s32 copyOld;
+    void *newBufAlt;
+    void *newBuf;
+    u8 *hdr;
+    u8 *payload;
 
-    temp_r27 = hidHostCb + (dhandle * 0x34);
-    var_r21 = 0;
-    var_r20 = 0;
-    if (temp_r27[0x11] & 0x20) {
+    dev = hidHostCb + (dhandle * 0x34);
+    extraBytes = 0;
+    fragPending = 0;
+    if (dev[0x11] & 0x20) {
         if (buf != NULL) GKI_freebuf(buf);
         return 8;
     }
@@ -18517,86 +18517,86 @@ UINT8 hidh_conn_snd_data(UINT8 dhandle, s32 trans_type, UINT8 param,
     }
     goto block_10;
 block_9:
-    var_r23 = *(u16 *)(temp_r27 + 0x14);
-    var_r22 = 2;
+    cid = *(u16 *)(dev + 0x14);
+    poolId = 2;
     goto block_12;
 block_10:
-    var_r23 = *(u16 *)(temp_r27 + 0x16);
-    var_r22 = 2;
+    cid = *(u16 *)(dev + 0x16);
+    poolId = 2;
     goto block_12;
 block_11:
     return 5;
 block_12:
     if ((u32)trans_type == 9U) {
-        var_r21 = 1;
+        extraBytes = 1;
     } else if ((u32)trans_type == 4U && (param & 8)) {
-        var_r21 = 2;
+        extraBytes = 2;
     }
-    var_r30 = param & 0xF;
-    var_r29 = (u8)data;
-    var_r28 = (u8)(data >> 8);
-    var_r31 = 9;
+    paramNibble = param & 0xF;
+    dataLow = (u8)data;
+    dataHigh = (u8)(data >> 8);
+    hdrOffset = 9;
 loop_18:
-    if (buf == NULL || var_r20 != 0) {
+    if (buf == NULL || fragPending != 0) {
 allocate_new:
-        temp_r3 = GKI_getpoolbuf(var_r22);
-        var_r26 = (BT_HDR *)temp_r3;
-        if (temp_r3 == NULL) return 3;
-        var_r26->offset = var_r31;
-        var_r4 = 0;
-        var_r24 = 0;
-        var_r25 = 0;
-        var_r20 = 0;
+        newBuf = GKI_getpoolbuf(poolId);
+        pkt = (BT_HDR *)newBuf;
+        if (newBuf == NULL) return 3;
+        pkt->offset = hdrOffset;
+        copyOld = 0;
+        remaining = 0;
+        chunkLen = 0;
+        fragPending = 0;
         goto block_28;
     }
 use_existing:
-    var_r24 = buf->len;
-    if ((s32)var_r24 > (s32)(*(u16 *)(temp_r27 + 0x18) - 1)) {
-        temp_r3_2 = GKI_getpoolbuf(var_r22);
-        var_r26 = (BT_HDR *)temp_r3_2;
-        if (temp_r3_2 == NULL) return 3;
-        var_r26->offset = var_r31;
-        var_r4 = 1;
-        var_r24 = buf->len;
-        var_r25 = *(u16 *)(temp_r27 + 0x18) - 1;
+    remaining = buf->len;
+    if ((s32)remaining > (s32)(*(u16 *)(dev + 0x18) - 1)) {
+        newBufAlt = GKI_getpoolbuf(poolId);
+        pkt = (BT_HDR *)newBufAlt;
+        if (newBufAlt == NULL) return 3;
+        pkt->offset = hdrOffset;
+        copyOld = 1;
+        remaining = buf->len;
+        chunkLen = *(u16 *)(dev + 0x18) - 1;
         goto block_28;
     }
-    var_r26 = buf;
-    var_r25 = var_r24;
-    var_r4 = 0;
+    pkt = buf;
+    chunkLen = remaining;
+    copyOld = 0;
     buf->offset--;
 block_28:
-    temp_r3_3 = (u8 *)var_r26 + var_r26->offset;
-    temp_r3_3[8] = (u8)(((trans_type * 0x10) & 0xFF0) | var_r30);
-    temp_r3_4 = temp_r3_3 + 9;
+    hdr = (u8 *)pkt + pkt->offset;
+    hdr[8] = (u8)(((trans_type * 0x10) & 0xFF0) | paramNibble);
+    payload = hdr + 9;
     if ((u32)trans_type == 4U && rpt_id != 0) {
-        temp_r3_4[0] = rpt_id;
-        var_r25 = 1;
-        var_r24 = 1;
+        payload[0] = rpt_id;
+        chunkLen = 1;
+        remaining = 1;
     }
-    if (var_r4 != 0) {
-        memcpy(temp_r3_4, (u8 *)buf + buf->offset + 8, var_r25);
-        buf->offset += var_r25;
-        buf->len -= var_r25;
-    } else if ((u32)var_r21 == 1U) {
-        temp_r3_4[var_r25] = var_r29;
-    } else if ((u32)var_r21 == 2U) {
-        u8 *write_ptr = temp_r3_4 + var_r25;
-        *write_ptr++ = var_r29;
-        *write_ptr = var_r28;
+    if (copyOld != 0) {
+        memcpy(payload, (u8 *)buf + buf->offset + 8, chunkLen);
+        buf->offset += chunkLen;
+        buf->len -= chunkLen;
+    } else if ((u32)extraBytes == 1U) {
+        payload[chunkLen] = dataLow;
+    } else if ((u32)extraBytes == 2U) {
+        u8 *write_ptr = payload + chunkLen;
+        *write_ptr++ = dataLow;
+        *write_ptr = dataHigh;
     }
-    var_r24 -= var_r25;
-    var_r26->len = var_r25 + var_r21 + 1;
-    if ((temp_r27[0x11] & 0x20) || L2CA_DataWrite(var_r23, var_r26) == 0) return 8;
-    if (var_r24 != 0) {
+    remaining -= chunkLen;
+    pkt->len = chunkLen + extraBytes + 1;
+    if ((dev[0x11] & 0x20) || L2CA_DataWrite(cid, pkt) == 0) return 8;
+    if (remaining != 0) {
         trans_type = 0xB;
         goto loop_18;
     }
-    if ((s32)var_r25 == (s32)(*(u16 *)(temp_r27 + 0x18) - 1)) {
+    if ((s32)chunkLen == (s32)(*(u16 *)(dev + 0x18) - 1)) {
         trans_type = 0xB;
-        var_r20 = 1;
+        fragPending = 1;
     }
-    if ((u16)var_r24 != 0 || var_r20 != 0) goto loop_18;
+    if ((u16)remaining != 0 || fragPending != 0) goto loop_18;
     return 0;
 }
 u8 hidh_conn_initiate(u32 dev_handle) {
