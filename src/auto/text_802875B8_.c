@@ -50,7 +50,6 @@ extern void CarSnapshotPool_rebuild(void);
 extern void *randomState;
 typedef signed int s32;
 typedef unsigned char u8;
-typedef unsigned char u8;
 typedef float f32;
 extern void emptySubsystemInitStub(void);
 extern void sortCarsByPlayerDistance(void);
