@@ -3263,8 +3263,7 @@ extern "C" float sCareerEntryFadeSeconds;
 extern "C" float lbl_8056422C;
 extern unsigned char lbl_804B3068[];
 #pragma push
-#pragma paired off
-#pragma paired_single off
+#pragma processor 750
 extern "C" void updateCareerEntryList(void *arg0) {
     /* Per-frame update of the career entry-list widget: refreshes the active/n
      * counter, the selected entry's name/value via the career manager, and the
@@ -3731,8 +3730,6 @@ static inline void fn_80285CB8_post(void *entry, const char *name) {
 #pragma auto_inline off
 void updateEbiEntry(void *arg0) {
     extern unsigned int ebiEntryList[];
-    extern float lbl_8056420C, lbl_80564210, lbl_80564214, lbl_80564218,
-                 lbl_8056422C, lbl_80564244;
     extern int showActiveWindowGroup(int);
     extern int hideActiveWindowGroup(int);
     extern float getFrameDeltaTime(void);
@@ -3746,13 +3743,13 @@ void updateEbiEntry(void *arg0) {
     extern char lbl_80347E50[];
     unsigned char *b = (unsigned char *)arg0;
     char *base = lbl_80347E50;
-    float alpha, shape;
-    float f4, f2, f5, f3, dt;
+    float alpha;
+    float f4, f2, f5, f3, shape, dt;
     double lim;
-    int v7;
-    int count;
-    char *d;
     const char *s;
+    int count;
+    register char *d;
+    int v7;
     char other[0x14];
 
     if (*(int *)(b + 0x20) != *(int *)(b + 0x24)) {
@@ -3772,46 +3769,48 @@ void updateEbiEntry(void *arg0) {
         *(int *)(b + 0x2C) = x4C;
         UIMoveGroup(*(int *)(b + 0x1C), x48 - *(int *)(b + 0x04),
                     x4C - *(int *)(b + 0x08));
-        alpha = lbl_8056420C;
         b[0x50] = 0;
-        *(float *)(b + 0x3C) = alpha;
+        *(float *)(b + 0x3C) = 1.1f;
     }
     if (b[0x5C] != 0) {
-        alpha = sZeroFloat_80564200;
         *(int *)(b + 0x28) = *(int *)(b + 0x04);
         *(int *)(b + 0x2C) = *(int *)(b + 0x08);
         *(int *)(b + 0x30) = *(int *)(b + 0x54);
         *(int *)(b + 0x34) = *(int *)(b + 0x58);
-        *(float *)(b + 0x3C) = alpha;
+        *(float *)(b + 0x3C) = 0.0f;
         b[0x5C] = 0;
     }
     alpha = *(float *)(b + 0x3C) + *(float *)(b + 0x38) * getFrameDeltaTime();
     *(float *)(b + 0x3C) = alpha;
     switch (*(int *)(b + 0x40)) {
     case 1:
-        alpha = (alpha < sFillComplete) ? alpha : sFillComplete;
+        alpha = (alpha < 1.0f) ? alpha : 1.0f;
         shape = alpha * alpha;
         break;
     case 2:
-        alpha = (alpha < sFillComplete) ? alpha : sFillComplete;
-        shape = (alpha < lbl_80564210) ? lbl_80564210
-              : (alpha > sFillComplete) ? sFillComplete
-              : (alpha > sZeroFloat_80564200)
-                    ? alpha * (lbl_80564214 * alpha * alpha) + lbl_80564218 * alpha * alpha
-                    : alpha * (lbl_80564214 * alpha * alpha) - lbl_80564218 * alpha * alpha;
+        alpha = (alpha < 1.0f) ? alpha : 1.0f;
+        shape = (alpha < -1.0f) ? -1.0f
+              : (alpha > 1.0f) ? 1.0f
+              : (alpha > 0.0f)
+                    ? alpha * (-2.0f * alpha * alpha) + 3.0f * alpha * alpha
+                    : alpha * (-2.0f * alpha * alpha) - 3.0f * alpha * alpha;
         break;
     default:
-        shape = (*(float *)(b + 0x3C) < sFillComplete) ? *(float *)(b + 0x3C) : sFillComplete;
+        shape = (*(float *)(b + 0x3C) < 1.0f) ? *(float *)(b + 0x3C) : 1.0f;
         break;
     }
     f4 = (float)*(int *)(b + 0x30);
     f2 = (float)*(int *)(b + 0x28);
     f5 = (float)*(int *)(b + 0x34);
     f3 = (float)*(int *)(b + 0x2C);
-    UIMoveGroup(*(int *)(b + 0x1C), (int)(f2 + shape * (f4 - f2)) - *(int *)(b + 0x04),
-                (int)(f3 + shape * (f5 - f3)) - *(int *)(b + 0x08));
+    {
+        int nx = (int)(f2 + shape * (f4 - f2));
+        int ny = (int)(f3 + shape * (f5 - f3));
+        UIMoveGroup(*(int *)(b + 0x1C), nx - *(int *)(b + 0x04),
+                    ny - *(int *)(b + 0x08));
+    }
     if (b[0x44] != 0) {
-        int done = *(float *)(b + 0x3C) >= sFillComplete;
+        register int done = *(float *)(b + 0x3C) >= 1.0f;
         if (done) {
             b[0x44] = 0;
             *(int *)(b + 0x20) = 1;
@@ -3835,14 +3834,14 @@ void updateEbiEntry(void *arg0) {
             virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
             virtual void use(const char *);
         };
-        int mode;
         char *stack;
+        int mode;
         int v28;
         if (*(void **)(b + 0x60) != 0) {
             formatGroupedInt((char *)(b + 0x6C), 0x1E, (*(Child **)(b + 0x60))->text());
-            d = (char *)(b + 0x6C);
-            count = 0x1E;
             s = lbl_8055C818;
+            count = 0x1E;
+            d = (char *)(b + 0x6C);
             while (*d != 0) { count--; d++; }
             if (count > 0) {
                 while ((*d++ = *s++) != 0) {
@@ -3853,7 +3852,7 @@ void updateEbiEntry(void *arg0) {
             d = (char *)(b + 0x6C);
             count = 0x1E;
             while (*d != 0) { count--; d++; }
-            if (count > 0) {
+            if (0 < count) {
                 s = other + 1;
                 while ((*d++ = *s++) != 0) {
                     if (--count <= 0) { d[-1] = 0; break; }
@@ -3895,19 +3894,18 @@ void updateEbiEntry(void *arg0) {
             b[0x98] = 0;
             b[0x99] = 0;
         }
-        v28 = (int)(lbl_80564244 * *(float *)(b + 0x64));
-        dt = getFrameDeltaTime() / lbl_8056422C;
+        v28 = (int)(-27.0f * *(float *)(b + 0x64));
+        dt = getFrameDeltaTime() / 0.1f;
         dt = ((void *)b == selectedEbiEntry) ? dt : -dt;
         lim = *(float *)(b + 0x64) + dt;
         lim = (sFillComplete < lim) ? sFillComplete : lim;
         lim = (lim > sZeroFloat_80564200) ? lim : sZeroFloat_80564200;
+        v7 = (int)(-27.0f * (float)lim);
         *(int *)(b + 0x4C) = *(int *)(b + 0x08);
         b[0x50] = 1;
         *(float *)(b + 0x64) = lim;
-        v7 = (int)(lbl_80564244 * (float)lim);
         *(int *)(b + 0x48) = *(int *)(b + 0x68) + v7;
-        v28 = v7 - v28;
-        UIMoveGroup(fn_80283814_find((void **)ebiEntryList[0], b, ebiEntryList[1]) + 0x0B, v28, 0);
+        UIMoveGroup(fn_80283814_find((void **)ebiEntryList[0], b, ebiEntryList[1]) + 0x0B, (v28 = v7 - v28), 0);
         UIMoveGroup(fn_80283814_find((void **)ebiEntryList[0], b, ebiEntryList[1]) + 0x15, v28, 0);
         if (b[0x98] != 0)
             showActiveWindowGroup(fn_80283814_find((void **)ebiEntryList[0], b, ebiEntryList[1]) + 0x0B);
