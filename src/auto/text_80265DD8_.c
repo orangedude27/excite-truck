@@ -2246,110 +2246,115 @@ extern void Abend_Panic(char *, ...);
 extern int isCrowdCheerCameraMode(int);
 extern float SHAKE_GAIN, SHAKE_EASE, ORBIT_A_RADIUS, ORBIT_A_HEIGHT, ORBIT_SPIN_RATE, ORBIT_C_RATE, ORBIT_C_RATE_SLOPE, ORBIT_C_HEIGHT, ORBIT_C_HEIGHT_SLOPE, ORBIT_C_RADIUS, ORBIT_C_RADIUS_SLOPE, ORBIT_B_HEIGHT, CHEER_MAG_SCALE, CHEER_RAMP, CHEER_VOL_MIN, CROWD_MAG_SCALE, ORBIT_B_RADIUS;
 #pragma scheduling invalid_target
-void updateCameraPerFrame(char *p, unsigned char *flag, int arg)
+/** Per-frame update of one camera record: rebuilds the working transform from
+ * the followed subject's rotation and offset, flags mode/subject resets, eases
+ * the shake amount, dispatches the camera-mode handler, captures a cscript
+ * keyframe and runs the crowd-cheer volume ramp.  useViewIndex is set when the
+ * camera's own view index should reach the renderer; camIndex is the slot. */
+void updateCameraPerFrame(char *cam, unsigned char *useViewIndex, int camIndex)
 {
-  char *ent = *((char **) (p + 0x140));
-  float v[3];
-  float *d = (float *) (ent + 0x30);
+  char *subject = *((char **) (cam + 0x140));
+  float rot[3];
+  float *offVec = (float *) (subject + 0x30);
   float t;
   float f3;
   float f4;
-  float f30;
-  float f31;
-  float f29;
-  float m;
+  float ramp;
+  float now;
+  float magScale;
+  float zero;
   float gz;
   float gy;
   float gx;
-  *((R9_80267EF8 *) (p + 0xc0)) = *((R9_80267EF8 *) (ent + 0x3c));
-  *((V3_80267EF8 *) (p + 0xe4)) = *((V3_80267EF8 *) (ent + 0x60));
-  gx = *((float *) (ent + 0x118));
-  *((float *) (p + 0x12c)) = gx;
-  gy = *((float *) (ent + 0x11c));
-  *((float *) (p + 0x130)) = gy;
-  gz = *((float *) (ent + 0x120));
-  *((float *) (p + 0x134)) = gz;
-  *((float *) (p + 0x120)) = gx;
-  *((float *) (p + 0x124)) = gy;
-  *((float *) (p + 0x128)) = gz;
+  *((R9_80267EF8 *) (cam + 0xc0)) = *((R9_80267EF8 *) (subject + 0x3c));
+  *((V3_80267EF8 *) (cam + 0xe4)) = *((V3_80267EF8 *) (subject + 0x60));
+  gx = *((float *) (subject + 0x118));
+  *((float *) (cam + 0x12c)) = gx;
+  gy = *((float *) (subject + 0x11c));
+  *((float *) (cam + 0x130)) = gy;
+  gz = *((float *) (subject + 0x120));
+  *((float *) (cam + 0x134)) = gz;
+  *((float *) (cam + 0x120)) = gx;
+  *((float *) (cam + 0x124)) = gy;
+  *((float *) (cam + 0x128)) = gz;
   {
-    float *mm = (float *) (p + 0xc0);
-    if (v == d)
+    float *mtx = (float *) (cam + 0xc0);
+    if (rot == offVec)
     {
       float x, y, z;
       float m00, m10, m20, m01, m11, m21, m02, m12, m22;
-      m10 = mm[3]; m11 = mm[4]; m12 = mm[5]; m00 = mm[0]; m01 = mm[1]; m02 = mm[2]; m20 = mm[6]; m21 = mm[7]; m22 = mm[8];
-      x = d[0]; y = d[1]; z = d[2];
-      v[0] = (z * m20) + ((x * m00) + (y * m10));
-      v[1] = (z * m21) + ((x * m01) + (y * m11));
-      v[2] = (z * m22) + ((x * m02) + (y * m12));
+      m10 = mtx[3]; m11 = mtx[4]; m12 = mtx[5]; m00 = mtx[0]; m01 = mtx[1]; m02 = mtx[2]; m20 = mtx[6]; m21 = mtx[7]; m22 = mtx[8];
+      x = offVec[0]; y = offVec[1]; z = offVec[2];
+      rot[0] = (z * m20) + ((x * m00) + (y * m10));
+      rot[1] = (z * m21) + ((x * m01) + (y * m11));
+      rot[2] = (z * m22) + ((x * m02) + (y * m12));
     }
     else
     {
-      { float y, x, m0, m3, m6, z; m3 = mm[3]; y = d[1]; m0 = mm[0]; x = d[0]; m6 = mm[6]; z = d[2]; v[0] = (z * m6) + ((x * m0) + (y * m3)); }
-      { float y, x, m1, m4, m7, z; m4 = mm[4]; y = d[1]; m1 = mm[1]; x = d[0]; m7 = mm[7]; z = d[2]; v[1] = (z * m7) + ((x * m1) + (y * m4)); }
-      { float y, x, m2, m5, m8, z; m5 = mm[5]; y = d[1]; m2 = mm[2]; x = d[0]; m8 = mm[8]; z = d[2]; v[2] = (z * m8) + ((x * m2) + (y * m5)); }
+      { float y, x, m0, m3, m6, z; m3 = mtx[3]; y = offVec[1]; m0 = mtx[0]; x = offVec[0]; m6 = mtx[6]; z = offVec[2]; rot[0] = (z * m6) + ((x * m0) + (y * m3)); }
+      { float y, x, m1, m4, m7, z; m4 = mtx[4]; y = offVec[1]; m1 = mtx[1]; x = offVec[0]; m7 = mtx[7]; z = offVec[2]; rot[1] = (z * m7) + ((x * m1) + (y * m4)); }
+      { float y, x, m2, m5, m8, z; m5 = mtx[5]; y = offVec[1]; m2 = mtx[2]; x = offVec[0]; m8 = mtx[8]; z = offVec[2]; rot[2] = (z * m8) + ((x * m2) + (y * m5)); }
     }
   }
-  *((float *) (p + 0xe4)) = (*((float *) (p + 0xe4))) + v[0];
-  *((float *) (p + 0xe8)) = (*((float *) (p + 0xe8))) + v[1];
-  *((float *) (p + 0xec)) = (*((float *) (p + 0xec))) + v[2];
-  if ((((*((int *) (p + 0x10))) != (*((int *) (p + 4)))) && (((*((int *) (p + 0x10))) != 4) || ((*((int *) (p + 4))) != 0x19))) && (((*((int *) (p + 4))) != 4) || ((*((int *) (p + 0x10))) != 0x19)))
+  *((float *) (cam + 0xe4)) = (*((float *) (cam + 0xe4))) + rot[0];
+  *((float *) (cam + 0xe8)) = (*((float *) (cam + 0xe8))) + rot[1];
+  *((float *) (cam + 0xec)) = (*((float *) (cam + 0xec))) + rot[2];
+  if ((((*((int *) (cam + 0x10))) != (*((int *) (cam + 4)))) && (((*((int *) (cam + 0x10))) != 4) || ((*((int *) (cam + 4))) != 0x19))) && (((*((int *) (cam + 4))) != 4) || ((*((int *) (cam + 0x10))) != 0x19)))
   {
-    *((unsigned char *) (p + 0x138)) = 1;
+    *((unsigned char *) (cam + 0x138)) = 1;
   }
-  advanceRegionGroupCursor(p);
-  if ((*((unsigned int *) (p + 0x144))) != (*((unsigned int *) (p + 0x140))))
+  advanceRegionGroupCursor(cam);
+  if ((*((unsigned int *) (cam + 0x144))) != (*((unsigned int *) (cam + 0x140))))
   {
-    *((int *) (p + 0x144)) = *((int *) (p + 0x140));
-    *((unsigned char *) (p + 0x139)) = 1;
-    *((unsigned char *) (p + 0x138)) = 1;
+    *((int *) (cam + 0x144)) = *((int *) (cam + 0x140));
+    *((unsigned char *) (cam + 0x139)) = 1;
+    *((unsigned char *) (cam + 0x138)) = 1;
   }
-  if ((*((unsigned char *) (p + 0x138))) != 0)
+  if ((*((unsigned char *) (cam + 0x138))) != 0)
   {
-    invalidateIndex((int *) (p + 0x1ec));
+    invalidateIndex((int *) (cam + 0x1ec));
   }
-  *((float *) (p + 0x40)) = *((float *) (p + 0xe4));
-  *((float *) (p + 0x44)) = *((float *) (p + 0xe8));
-  *((float *) (p + 0x48)) = *((float *) (p + 0xec));
+  *((float *) (cam + 0x40)) = *((float *) (cam + 0xe4));
+  *((float *) (cam + 0x44)) = *((float *) (cam + 0xe8));
+  *((float *) (cam + 0x48)) = *((float *) (cam + 0xec));
   if (isPhysicsReady() == 0)
   {
-    t = (*((float *) ((*((char **) (p + 0x140))) + 0x25d4)));
+    t = (*((float *) ((*((char **) (cam + 0x140))) + 0x25d4)));
     t = SHAKE_GAIN * t;
-    f3 = lbl_80563C2C;
+    f3 = FLOAT_ONE;
     f3 = (f3 < t) ? (f3) : (t);
-    if (((*((unsigned char *) (p + 0x138))) == 0) && ((*((unsigned char *) (p + 0x139))) == 0))
+    if (((*((unsigned char *) (cam + 0x138))) == 0) && ((*((unsigned char *) (cam + 0x139))) == 0))
     {
-      *((float *) (p + 0x13c)) = (*((float *) (p + 0x13c))) + (SHAKE_EASE * (f3 - (*((float *) (p + 0x13c)))));
+      *((float *) (cam + 0x13c)) = (*((float *) (cam + 0x13c))) + (SHAKE_EASE * (f3 - (*((float *) (cam + 0x13c)))));
     }
     else
     {
-      *((float *) (p + 0x13c)) = f3;
+      *((float *) (cam + 0x13c)) = f3;
     }
   }
-  if (fn_8026A698(p, arg) == 0)
+  if (fn_8026A698(cam, camIndex) == 0)
   {
-    int mode = *((int *) (p + 0x10));
+    int mode = *((int *) (cam + 0x10));
     switch (mode)
     {
       case 0:
-        fn_80273BD0(p);
+        fn_80273BD0(cam);
         break;
 
       case 1:
-        placeCameraMode2Thunk(p);
+        placeCameraMode2Thunk(cam);
         break;
 
       case 2:
-        placeCameraMode2(p);
+        placeCameraMode2(cam);
         break;
 
       case 3:
-        applyFlippedTransform(p);
+        applyFlippedTransform(cam);
         break;
 
       case 24:
-        fn_8027847C(p);
+        fn_8027847C(cam);
         break;
 
       case 4:
@@ -2363,167 +2368,167 @@ void updateCameraPerFrame(char *p, unsigned char *flag, int arg)
       case 8:
 
       case 23:
-        setupCameraForMode(mode, p);
-        if ((*((unsigned char *) (&lbl_8055F488))) != 0)
-      {
-        Camera_updateReplaySpin(p);
-      }
+        setupCameraForMode(mode, cam);
+        if ((*((unsigned char *) (&sSpinActive))) != 0)
+        {
+          Camera_updateReplaySpin(cam);
+        }
         break;
 
       case 9:
-        fn_802704E4(p);
+        fn_802704E4(cam);
         break;
 
       case 10:
 
       case 16:
-        placeCameraMode10And16(mode, p);
+        placeCameraMode10And16(mode, cam);
         break;
 
       case 17:
-        fn_8026DAA8(p);
-        *flag = 1;
+        fn_8026DAA8(cam);
+        *useViewIndex = 1;
         break;
 
       case 18:
-        placeCameraMode18(p);
-        *flag = 1;
+        placeCameraMode18(cam);
+        *useViewIndex = 1;
         break;
 
       case 21:
-        applyCameraViewMatrix(p);
-        m = lbl_80563C20;
-        *((float *) (p + 0x120)) = m;
-        *((float *) (p + 0x124)) = m;
-        *((float *) (p + 0x128)) = m;
-        *flag = 1;
+        applyCameraViewMatrix(cam);
+        zero = FLOAT_ZERO;
+        *((float *) (cam + 0x120)) = zero;
+        *((float *) (cam + 0x124)) = zero;
+        *((float *) (cam + 0x128)) = zero;
+        *useViewIndex = 1;
         break;
 
       case 25:
-        applyCameraBlendTransform(p);
-        *flag = 1;
+        applyCameraBlendTransform(cam);
+        *useViewIndex = 1;
         break;
 
       case 22:
-        setCameraMode22Preset(p);
+        setCameraMode22Preset(cam);
         break;
 
       case 26:
         if ((getActivePhysicsCommandFlags() >> 8) & 1)
-      {
-        fn_80268358(p);
-      }
-      else
-      {
-        placeCameraMode2Thunk(p);
-      }
+        {
+          fn_80268358(cam);
+        }
+        else
+        {
+          placeCameraMode2Thunk(cam);
+        }
         break;
 
       case 11:
-        updateCameraFromRegionGroupThunk(mode, p);
-        *flag = 1;
+        updateCameraFromRegionGroupThunk(mode, cam);
+        *useViewIndex = 1;
         break;
 
       case 12:
-        fn_80273604(p, 1);
+        fn_80273604(cam, 1);
         break;
 
       case 13:
-        fn_80273604(p, 2);
+        fn_80273604(cam, 2);
         break;
 
       case 14:
-        fn_80273604(p, 3);
+        fn_80273604(cam, 3);
         break;
 
       case 15:
-        fn_80273604(p, 4);
+        fn_80273604(cam, 4);
         break;
 
       case 19:
-      {
-        R9_80267EF8 *s = (R9_80267EF8 *) lbl_80499920;
-        *((R9_80267EF8 *) (p + 0x58)) = *s;
-        *((V3_80267EF8 *) (p + 0x7c)) = *((V3_80267EF8 *) ((char *) s + 0x24));
-      }
+        {
+          R9_80267EF8 *s = (R9_80267EF8 *) lbl_80499920;
+          *((R9_80267EF8 *) (cam + 0x58)) = *s;
+          *((V3_80267EF8 *) (cam + 0x7c)) = *((V3_80267EF8 *) ((char *) s + 0x24));
+        }
         break;
 
       case 20:
-      {
-        R9_80267EF8 *s = (R9_80267EF8 *) sMode20Transform;
-        *((R9_80267EF8 *) (p + 0x58)) = *s;
-        *((V3_80267EF8 *) (p + 0x7c)) = *((V3_80267EF8 *) ((char *) s + 0x24));
-      }
+        {
+          R9_80267EF8 *s = (R9_80267EF8 *) sMode20Transform;
+          *((R9_80267EF8 *) (cam + 0x58)) = *s;
+          *((V3_80267EF8 *) (cam + 0x7c)) = *((V3_80267EF8 *) ((char *) s + 0x24));
+        }
         break;
 
       case 27:
-        fn_80275B9C(p, ORBIT_A_RADIUS, ORBIT_A_HEIGHT, ORBIT_SPIN_RATE);
+        fn_80275B9C(cam, ORBIT_A_RADIUS, ORBIT_A_HEIGHT, ORBIT_SPIN_RATE);
         break;
 
       case 28:
-      {
-        float a, b, c;
-        m = lbl_80563C20;
-        c = ORBIT_C_RATE + (m * ORBIT_C_RATE_SLOPE);
-        b = ORBIT_C_HEIGHT + (m * ORBIT_C_HEIGHT_SLOPE);
-        a = ORBIT_C_RADIUS + (m * ORBIT_C_RADIUS_SLOPE);
-        fn_80275B9C(p, a, b, c);
-      }
+        {
+          float a, b, c;
+          zero = FLOAT_ZERO;
+          c = ORBIT_C_RATE + (zero * ORBIT_C_RATE_SLOPE);
+          b = ORBIT_C_HEIGHT + (zero * ORBIT_C_HEIGHT_SLOPE);
+          a = ORBIT_C_RADIUS + (zero * ORBIT_C_RADIUS_SLOPE);
+          fn_80275B9C(cam, a, b, c);
+        }
         break;
 
       case 29:
-        setupCameraForMode(7, p);
+        setupCameraForMode(7, cam);
         break;
 
       case 30:
-        fn_80275B9C(p, ORBIT_B_RADIUS, ORBIT_B_HEIGHT, ORBIT_SPIN_RATE);
+        fn_80275B9C(cam, ORBIT_B_RADIUS, ORBIT_B_HEIGHT, ORBIT_SPIN_RATE);
         break;
 
       case 31:
-        setupCameraForMode(7, p);
+        setupCameraForMode(7, cam);
         break;
 
       case 32:
-        fn_80277A14(p, arg);
+        fn_80277A14(cam, camIndex);
         break;
 
       case 33:
 
       default:
-        Abend_Panic(lbl_80346848, mode, arg);
+        Abend_Panic(lbl_80346848, mode, camIndex);
         break;
 
     }
 
   }
-  captureCscriptKeyframe(p);
-  *((int *) (p + 4)) = *((int *) (p + 0x10));
-  *((float *) (p + 0x194)) = *((float *) (p + 0xbc));
-  if (((isCrowdCheerCameraMode(*((int *) (p + 0x10))) != 0) && ((*((unsigned char *) (p + 0x138))) == 0)) && ((*((unsigned char *) (p + 0x139))) == 0))
+  captureCscriptKeyframe(cam);
+  *((int *) (cam + 4)) = *((int *) (cam + 0x10));
+  *((float *) (cam + 0x194)) = *((float *) (cam + 0xbc));
+  if (((isCrowdCheerCameraMode(*((int *) (cam + 0x10))) != 0) && ((*((unsigned char *) (cam + 0x138))) == 0)) && ((*((unsigned char *) (cam + 0x139))) == 0))
   {
     float thresh;
-    f31 = sCurrentGameTime;
-    f29 = CHEER_MAG_SCALE * CROWD_MAG_SCALE;
-    f4 = lbl_80563C2C;
-    f4 = (f4 < (((*((float *) (p + 0x1f0))) - f31) / ((f31 - CHEER_RAMP) - f31))) ? (f4) : ((((*((float *) (p + 0x1f0))) - f31) / ((f31 - CHEER_RAMP) - f31)));
-    f4 = (f4 > lbl_80563C20) ? (f4) : (lbl_80563C20);
-    f30 = lbl_80563C20 + (f4 * lbl_80563C2C);
-    t = PSVECMag((*((char **) (p + 0x140))) + 0x26b4);
-    t = t * f29;
+    now = sCurrentGameTime;
+    magScale = CHEER_MAG_SCALE * CROWD_MAG_SCALE;
+    f4 = FLOAT_ONE;
+    f4 = (f4 < (((*((float *) (cam + 0x1f0))) - now) / ((now - CHEER_RAMP) - now))) ? (f4) : ((((*((float *) (cam + 0x1f0))) - now) / ((now - CHEER_RAMP) - now)));
+    f4 = (f4 > FLOAT_ZERO) ? (f4) : (FLOAT_ZERO);
+    ramp = FLOAT_ZERO + (f4 * FLOAT_ONE);
+    t = PSVECMag((*((char **) (cam + 0x140))) + 0x26b4);
+    t = t * magScale;
     f4 = CHEER_RAMP;
     f4 = (f4 < t) ? (f4) : (t);
-    f4 = f30 * f4;
-    f3 = ((((lbl_80563C6C - (f31 - (*((float *) (p + 0x158))))) / lbl_80563C6C) < lbl_80563C28)) ? (lbl_80563C28) : ((((lbl_80563C6C - (f31 - (*((float *) (p + 0x158))))) / lbl_80563C6C) > lbl_80563C2C) ? (lbl_80563C2C) : ((((lbl_80563C6C - (f31 - (*((float *) (p + 0x158))))) / lbl_80563C6C) > lbl_80563C20) ? ((((lbl_80563C6C - (f31 - (*((float *) (p + 0x158))))) / lbl_80563C6C) * ((lbl_80563C30 * ((lbl_80563C6C - (f31 - (*((float *) (p + 0x158))))) / lbl_80563C6C)) * ((lbl_80563C6C - (f31 - (*((float *) (p + 0x158))))) / lbl_80563C6C))) + ((lbl_80563C34 * ((lbl_80563C6C - (f31 - (*((float *) (p + 0x158))))) / lbl_80563C6C)) * ((lbl_80563C6C - (f31 - (*((float *) (p + 0x158))))) / lbl_80563C6C))) : ((((lbl_80563C6C - (f31 - (*((float *) (p + 0x158))))) / lbl_80563C6C) * ((lbl_80563C30 * ((lbl_80563C6C - (f31 - (*((float *) (p + 0x158))))) / lbl_80563C6C)) * ((lbl_80563C6C - (f31 - (*((float *) (p + 0x158))))) / lbl_80563C6C))) - ((lbl_80563C34 * ((lbl_80563C6C - (f31 - (*((float *) (p + 0x158))))) / lbl_80563C6C)) * ((lbl_80563C6C - (f31 - (*((float *) (p + 0x158))))) / lbl_80563C6C)))));
-    thresh = (*((float *) (p + 0x154))) * f3;
+    f4 = ramp * f4;
+    f3 = ((((HALF_SECOND - (now - (*((float *) (cam + 0x158))))) / HALF_SECOND) < FLOAT_MINUS_ONE)) ? (FLOAT_MINUS_ONE) : ((((HALF_SECOND - (now - (*((float *) (cam + 0x158))))) / HALF_SECOND) > FLOAT_ONE) ? (FLOAT_ONE) : ((((HALF_SECOND - (now - (*((float *) (cam + 0x158))))) / HALF_SECOND) > FLOAT_ZERO) ? ((((HALF_SECOND - (now - (*((float *) (cam + 0x158))))) / HALF_SECOND) * ((FLOAT_MINUS_TWO * ((HALF_SECOND - (now - (*((float *) (cam + 0x158))))) / HALF_SECOND)) * ((HALF_SECOND - (now - (*((float *) (cam + 0x158))))) / HALF_SECOND))) + ((FLOAT_THREE * ((HALF_SECOND - (now - (*((float *) (cam + 0x158))))) / HALF_SECOND)) * ((HALF_SECOND - (now - (*((float *) (cam + 0x158))))) / HALF_SECOND))) : ((((HALF_SECOND - (now - (*((float *) (cam + 0x158))))) / HALF_SECOND) * ((FLOAT_MINUS_TWO * ((HALF_SECOND - (now - (*((float *) (cam + 0x158))))) / HALF_SECOND)) * ((HALF_SECOND - (now - (*((float *) (cam + 0x158))))) / HALF_SECOND))) - ((FLOAT_THREE * ((HALF_SECOND - (now - (*((float *) (cam + 0x158))))) / HALF_SECOND)) * ((HALF_SECOND - (now - (*((float *) (cam + 0x158))))) / HALF_SECOND)))));
+    thresh = (*((float *) (cam + 0x154))) * f3;
     if ((f4 > CHEER_VOL_MIN) && (f4 > thresh))
     {
-      *((float *) (p + 0x158)) = f31;
-      *((float *) (p + 0x154)) = f4;
+      *((float *) (cam + 0x158)) = now;
+      *((float *) (cam + 0x154)) = f4;
     }
   }
   else
   {
-    *((float *) (p + 0x154)) = *((float *) (p + 0x158)) = lbl_80563C20;
+    *((float *) (cam + 0x154)) = *((float *) (cam + 0x158)) = FLOAT_ZERO;
   }
 }
 void computeCameraTransformForMode(int idx, unsigned int sel, int *out, float *outf) {
