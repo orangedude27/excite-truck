@@ -1,4 +1,10 @@
 #include "decomp.h"
+// OPEN ITEM (readable flag never recorded): fillEveRecord at 0x80012B50 is already
+// fully readable C (block comment, named params/locals/globals, EveVT struct with
+// vslot meanings) and matches byte-for-byte, but make_readable/polish_function are
+// broken (drop target_function), so the flag was never set and claim_readable keeps
+// returning it. Its claim expired on its own; once the tool layer is fixed, only the
+// readable flag is needed - no source change.
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 /* Global table of registered resource handles: up to 32 handles followed by the count. */
