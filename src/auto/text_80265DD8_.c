@@ -2295,6 +2295,9 @@ void updateCameraPerFrame(char *cam, unsigned char *useViewIndex, int camIndex)
   *((float *) (cam + 0x124)) = gy;
   *((float *) (cam + 0x128)) = gz;
   {
+    /* rot = (matrix at +0xC0) * (followed object's offset vector); the two branches are the
+     * aliasing-safe and plain forms of the inlined 3x3-by-vector multiply (same shape as
+     * Mtx3MultVec). rot and offVec never alias here, so the else form is the one that runs. */
     float *mtx = (float *) (cam + 0xc0);
     if (rot == offVec)
     {
