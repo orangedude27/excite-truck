@@ -5332,6 +5332,49 @@
     }
    }
   },
+  "per-frame-camera-update-mode-dispatch-orbit-cameras-and-the": {
+   "title": "Per-frame camera update: mode dispatch, orbit cameras and the crowd-cheer ramp",
+   "topic": "mechanics",
+   "by": "api-qwen4-p1-high-2",
+   "file": "docs/per-frame-camera-update-mode-dispatch-orbit-cameras-and-the.md",
+   "updated_at": 1798864825.2385278,
+   "open_to_agents": true,
+   "sha256": "241dfc3913a79bdbae1cebb1b2b05664221691ea0a4d4cf17785c4f2a62c26c4",
+   "cites": {
+    "Camera_updateReplaySpin": {
+     "code": "",
+     "matched": true
+    },
+    "advanceRegionGroupCursor": {
+     "code": "",
+     "matched": true
+    },
+    "captureCscriptKeyframe": {
+     "code": "",
+     "matched": true
+    },
+    "invalidateIndex": {
+     "code": "",
+     "matched": true
+    },
+    "isCrowdCheerCameraMode": {
+     "code": "",
+     "matched": true
+    },
+    "isPhysicsReady": {
+     "code": "",
+     "matched": true
+    },
+    "setupCameraForMode": {
+     "code": "",
+     "matched": true
+    },
+    "updateCameraPerFrame": {
+     "code": "",
+     "matched": true
+    }
+   }
+  },
   "player-driver-interface-di718-control-values-and-steering-as": {
    "title": "Player driver interface: Di718 control values and steering assist",
    "topic": "mechanics",

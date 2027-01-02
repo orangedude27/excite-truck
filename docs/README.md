@@ -64,6 +64,7 @@ Written in decompdecomp from the decompiled code. Written pages can be edited he
 - [Path followers and center lines](path-followers-and-center-lines.md)
 - [PathMan: path groups and path followers](pathman-path-groups-and-path-followers.md)
 - [Per-car callbacks: the per-frame near-object list and the callback registry](per-car-callbacks-the-per-frame-near-object-list-and-the-cal.md)
+- [Per-frame camera update: mode dispatch, orbit cameras and the crowd-cheer ramp](per-frame-camera-update-mode-dispatch-orbit-cameras-and-the.md)
 - [Player driver interface: Di718 control values and steering assist](player-driver-interface-di718-control-values-and-steering-as.md)
 - [Popup queue, queued popups and the tutorial results banner](popup-queue-queued-popups-and-the-tutorial-results-banner.md)
 - [Popups: the nine-row popup table, the queued popup and the pushPopup queue](popups-the-nine-row-popup-table-the-queued-popup-and-the-pus.md)
