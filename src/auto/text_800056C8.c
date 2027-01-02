@@ -943,7 +943,7 @@ extern f32 constFloatZero, constFloatOne, constFloatHalf;
 extern f32 dimQuadLeft, dimQuadTop, dimQuadWidth, dimQuadHeight;
 extern f32 pulseFrequency, msToSeconds, menuAnimFadeSeconds, menuAnimClockWindow;
 extern f32 menuSlideStartY, menuSlideDeltaY, menuSlideDelay2, menuSlideDelay3;
-extern u32 lbl_802ED6A8[];
+extern u32 sMenuSlideTableTemplate[];
 extern void updateUiAnimationClock(s32);
 extern void computeHighlightPulse(u8 *, f32 *, u32 *, s32);
 extern void hudDrawWidgetArt(void *, void *, void *, s32, ...);
@@ -1001,7 +1001,7 @@ extern "C" void drawSelectionMenu(void *menu) {
     f = temp;
     if (f < menuAnimClockWindow) updateUiAnimationClock(1);
     t0 = (f - constFloatZero) / menuAnimFadeSeconds;
-    *(struct Table *)table = *(struct Table *)lbl_802ED6A8;
+    *(struct Table *)table = *(struct Table *)sMenuSlideTableTemplate;
     t0 = constFloatOne < t0 ? constFloatOne : t0;
     t0 = t0 > constFloatZero ? t0 : constFloatZero;
     temp2 = menuSlideStartY + t0 * menuSlideDeltaY;
