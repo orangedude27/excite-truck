@@ -2007,9 +2007,11 @@ done:
     }
 }
 
-/* Camera modes 12-15: looks the region-group entry up from the group table (arg1 = 1..4) and places the
- * camera from it, switching on the region kind (0x22 builds a frame from the entry's point and direction
- * above the ground; other kinds fall back to the identity/copy paths). */
+/* Camera modes 12-15: resolves the region-group table entry for arg1 (1..4) and places the camera from
+ * the region found there, switching on the region's kind: 0x22 builds a frame at the region's point
+ * along its direction, above the ground, and derives the FOV from its angle; 0/2 delegate to
+ * placeCameraMode0 / fn_80274268; 4/5/7 run the car chase camera toward the neighbouring region (or the
+ * group's previous region when there is none); anything else logs and falls back to setupCameraForMode(4). */
 void placeCameraFromRegionGroup(void *arg0, s32 arg1)
 {
   extern float PSVECMag(float *);
