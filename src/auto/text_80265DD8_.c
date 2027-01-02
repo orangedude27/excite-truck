@@ -2539,7 +2539,7 @@ void updateCameraPerFrame(char *cam, unsigned char *useViewIndex, int camIndex)
     now = sCurrentGameTime;
     magScale = CHEER_MAG_SCALE * CROWD_MAG_SCALE;
     f4 = FLOAT_ONE;
-    f4 = (f4 < (((*((float *) (cam + 0x1f0))) - now) / ((now - CHEER_RAMP) - now))) ? (f4) : ((((*((float *) (cam + 0x1f0))) - now) / ((now - CHEER_RAMP) - now)));
+    f4 = (f4 < (((((Camera *) cam)->f1F0[0]) - now) / ((now - CHEER_RAMP) - now))) ? (f4) : ((((((Camera *) cam)->f1F0[0]) - now) / ((now - CHEER_RAMP) - now)));
     f4 = (f4 > FLOAT_ZERO) ? (f4) : (FLOAT_ZERO);
     ramp = FLOAT_ZERO + (f4 * FLOAT_ONE);
     t = PSVECMag((*((char **) (cam + 0x140))) + 0x26b4);
