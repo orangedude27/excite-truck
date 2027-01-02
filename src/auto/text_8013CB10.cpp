@@ -3073,8 +3073,8 @@ extern "C" void updateChallengeManager(char *manager) {
                                 }
                             }
                         } else {
-                            switch (testCheckpointCrossing(entry, i)) {
-                                                            case 0: break;
+                                switch (testCheckpointCrossing(entry, i)) {
+                                case 0: break;
 
                               case 1: {
                                 updateCarEntryState(entry);
