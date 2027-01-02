@@ -27,7 +27,7 @@ The constructor `fn_802A95B4` (`src/auto/text_802A95B4_.c`) points `gZoneLiteDis
 
 ## Orientation
 
-[fn\_802A9090](../src/auto/text_802A8F94_.c "[[fn_802A9090]]") (aliased as a tail-call thunk [zoneLiteOrientationUpdateThunk](../src/auto/text_802A8F94_.c "[[zoneLiteOrientationUpdateThunk]]"), also called directly by gate/decal objects in `src/auto/text_80160C8C_.c` with the object's crossing point and normal):
+[updateZoneLiteOrientation](../src/auto/text_802A8F94_.c "[[updateZoneLiteOrientation]]") (aliased as a tail-call thunk [zoneLiteOrientationUpdateThunk](../src/auto/text_802A8F94_.c "[[zoneLiteOrientationUpdateThunk]]"), also called directly by gate/decal objects in `src/auto/text_80160C8C_.c` with the object's crossing point and normal):
 - rotates the incoming direction 90 degrees ((dx,dy) -> (dy,-dx));
 - takes the model bounding-box half-extent (`MRModel_GetBoundingBoxArray`, slot 0x4C of `gZoneLiteDisplay`), falling back to 20.0 (`sZoneLiteDefaultExtent`) when no box;
 - projects the two span endpoints (pos +/- extent along the rotated direction) onto the terrain with `projectPointToGround` ([queryGroundHeight](../src/auto/text_801E9C80_.c "[[queryGroundHeight]]"));
@@ -35,7 +35,7 @@ The constructor `fn_802A95B4` (`src/auto/text_802A95B4_.c`) points `gZoneLiteDis
 
 ## Per-frame slot selection
 
-[fn\_802A9428](../src/auto/text_802A8F94_.c "[[fn_802A9428]]") (run per frame through [updateZoneLiteThunk](../src/auto/text_802A0D60_.c "[[updateZoneLiteThunk]]") in the decal unit) keeps a per-player state record (`s_zoneLiteState`, two 16-byte `ZoneLitePlayerState` entries {carKind, displayKind, lastValue, timeLeft}):
+[updateZoneLiteSelectionState](../src/auto/text_802A8F94_.c "[[updateZoneLiteSelectionState]]") (run per frame through [updateZoneLiteThunk](../src/auto/text_802A0D60_.c "[[updateZoneLiteThunk]]") in the decal unit) keeps a per-player state record (`s_zoneLiteState`, two 16-byte `ZoneLitePlayerState` entries {carKind, displayKind, lastValue, timeLeft}):
 - on car-kind change or a new minimum car value (`value < lastValue`), `timeLeft` resets to 0.0 and the record is updated;
 - when the value changes without being a new minimum, `lastValue` records it and the hold timer `timeLeft` is set to 3.0 s (`sZoneLiteTimeReset`) and counts down by `readFrameTime()` until it reaches 0.001 (`sZoneLiteTimeEpsilon`); below the epsilon `displayKind` stays pinned to `lastValue`;
 - the chosen slot is the current "kind" index (`displayKind`, from `getGameStateSub` state), forced to slot 3 (finish) when `gZoneLiteForceSlot` is set (by gate objects via [setZoneLiteForceSlot](../src/auto/text_802A8F94_.c "[[setZoneLiteForceSlot]]")) or kind >= limit;
