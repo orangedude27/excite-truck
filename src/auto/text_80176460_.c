@@ -170,7 +170,7 @@ typedef struct PhysicsCommand {
 #define sPendingCommand     lbl_804303D4 /* the PhysicsCommand waiting its turn */
 #define STR_PHYS_FADER_ACTIVE lbl_803316B4 /* "physics: hey, phys-fader was active! (new race mode)" */
 
-void fn_80176460(void *arg0, const char *arg1, s32 *arg2)
+void startPhysicsModule(void *arg0, const char *arg1, s32 *arg2)
 {
   s32 v0 = arg2[0];
   s32 p2 = ((s32 *) arg0)[2];
@@ -416,7 +416,7 @@ extern u8 sActivePhysicsCommand[12];
 
 extern void *sRequestedPhysicsMode;
 /* Return the requested post-race physics mode global (set by restartPhysicsPostRace, tested by callers for mode 2). */ void* getRequestedPhysicsMode(void) {
-    /* sRequestedPhysicsMode is the requested post-race physics mode: fn_80176460 clears
+    /* sRequestedPhysicsMode is the requested post-race physics mode: startPhysicsModule clears
      * it on init, restartPhysicsPostRace sets it, and callers such as syncCarStateEntry test it
      * for mode 2. */
     return sRequestedPhysicsMode;
@@ -430,9 +430,9 @@ void *getRaceStateBlock(void) {
     #undef s_lfoSinTable
 }
 
-/* Return a pointer to the configured car/vehicle count (saved from fn_80176460's
+/* Return a pointer to the configured car/vehicle count (saved from startPhysicsModule's
  * arg2[0] and copied into activeCarCount when the race arrays are built). */
-/* Return a pointer to the configured car count (saved from fn_80176460's arg2[0], copied into activeCarCount). */ u32 *getConfiguredCarCount(void) {
+/* Return a pointer to the configured car count (saved from startPhysicsModule's arg2[0], copied into activeCarCount). */ u32 *getConfiguredCarCount(void) {
     #define sCarCount lbl_8055E3F8
     return &sCarCount;
     #undef sCarCount
