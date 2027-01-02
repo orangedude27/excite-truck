@@ -711,7 +711,7 @@ extern "C" void fn_802751AC(void *);
 extern "C" void fn_80275410(void *);
 extern "C" void fn_802756A4(void *);
 extern "C" void fn_80275938(void *);
-extern "C" void fn_80275B9C(void *, float, float, float);
+extern "C" void placeOrbitCamera(void *, float, float, float);
 extern "C" void fn_80275D0C(void *);
 extern "C" void Abend_Panic(const char *, ...);
 extern "C" void transformPoint(void *, float *, void *);
@@ -1047,7 +1047,7 @@ extern "C" void updateCameraFromRegionGroup(int mode, void *arg1)
           break;
 
         case 6:
-          fn_80275B9C(o, lbl_80563F60, lbl_80563F64, lbl_80563F50);
+          placeOrbitCamera(o, lbl_80563F60, lbl_80563F64, lbl_80563F50);
           break;
 
         case 10:

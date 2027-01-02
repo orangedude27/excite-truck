@@ -1343,7 +1343,7 @@ extern double lbl_80564038;
 extern double fmodThunk(float, double);
 extern int probeGroundSurface(void *, float *);
 #pragma processor 750
-void fn_80275B9C(void *arg0, float farg0, float farg1, float farg2)
+void placeOrbitCamera(void *arg0, float farg0, float farg1, float farg2)
 {
   struct Vec3
   {

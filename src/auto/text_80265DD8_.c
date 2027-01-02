@@ -2240,7 +2240,7 @@ extern int getActivePhysicsCommandFlags(void);
 extern void placeCameraMode26(void *);
 extern void updateCameraFromRegionGroupThunk(int, void *);
 extern void placeCameraFromRegionGroup(void *, int);
-extern void fn_80275B9C(void *, float, float, float);
+extern void placeOrbitCamera(void *, float, float, float);
 extern void fn_80277A14(void *, int);
 extern void Abend_Panic(char *, ...);
 extern int isCrowdCheerCameraMode(int);
@@ -2462,7 +2462,7 @@ void updateCameraPerFrame(char *cam, unsigned char *useViewIndex, int camIndex)
         break;
 
       case 27:
-        fn_80275B9C(cam, ORBIT_A_RADIUS, ORBIT_A_HEIGHT, ORBIT_SPIN_RATE);
+        placeOrbitCamera(cam, ORBIT_A_RADIUS, ORBIT_A_HEIGHT, ORBIT_SPIN_RATE);
         break;
 
       case 28:
@@ -2472,7 +2472,7 @@ void updateCameraPerFrame(char *cam, unsigned char *useViewIndex, int camIndex)
           c = ORBIT_C_RATE + (zero * ORBIT_C_RATE_SLOPE);
           b = ORBIT_C_HEIGHT + (zero * ORBIT_C_HEIGHT_SLOPE);
           a = ORBIT_C_RADIUS + (zero * ORBIT_C_RADIUS_SLOPE);
-          fn_80275B9C(cam, a, b, c);
+          placeOrbitCamera(cam, a, b, c);
         }
         break;
 
@@ -2481,7 +2481,7 @@ void updateCameraPerFrame(char *cam, unsigned char *useViewIndex, int camIndex)
         break;
 
       case 30:
-        fn_80275B9C(cam, ORBIT_B_RADIUS, ORBIT_B_HEIGHT, ORBIT_SPIN_RATE);
+        placeOrbitCamera(cam, ORBIT_B_RADIUS, ORBIT_B_HEIGHT, ORBIT_SPIN_RATE);
         break;
 
       case 31:
