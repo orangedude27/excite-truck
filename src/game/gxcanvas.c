@@ -950,7 +950,9 @@ void gxCanvasAlphaBlitWhole(GxCanvas *canvas, s32 dstX, s32 dstY) {
 
 #pragma push
 #pragma scheduling on
-void gxCanvasAlphaBlit16to16(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7)
+/** Alpha-blit a 16-bit canvas rectangle (srcLeft,srcTop)-(srcRight,srcBottom) of srcCanvas
+ * onto dstCanvas at (dstLeft,dstTop), mixing in each source pixel's alpha. */
+void gxCanvasAlphaBlit16to16(s32 srcCanvas, s32 srcLeft, s32 srcTop, s32 srcRight, s32 srcBottom, s32 dstCanvas, s32 dstLeft, s32 dstTop)
 {
   s32 sp1C;
   s32 sp18;
@@ -972,22 +974,22 @@ void gxCanvasAlphaBlit16to16(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s
   s32 r;
   s32 st0;
   s32 st1;
-  sp8 = arg1;
-  spC = arg2;
-  sp10 = arg6;
-  sp14 = arg7;
-  sp1C = arg3 - arg1;
-  sp18 = arg4 - arg2;
-  if (gxCanvasClipBlitRect((void *) arg5, &sp10, &sp14, &sp8, &spC, &sp1C, &sp18) != 0)
+  sp8 = srcLeft;
+  spC = srcTop;
+  sp10 = dstLeft;
+  sp14 = dstTop;
+  sp1C = srcRight - srcLeft;
+  sp18 = srcBottom - srcTop;
+  if (gxCanvasClipBlitRect((void *) dstCanvas, &sp10, &sp14, &sp8, &spC, &sp1C, &sp18) != 0)
   {
     u8 fmt;
-    src = (u16 *) gxCanvasGetPixelAddr((void *) arg0, sp8, spC);
-    dst = (u16 *) gxCanvasGetPixelAddr((void *) arg5, sp10, sp14);
-    st0 = *((s32 *) (((u8 *) arg0) + 0x10));
-    st1 = *((s32 *) (((u8 *) arg5) + 0x10));
+    src = (u16 *) gxCanvasGetPixelAddr((void *) srcCanvas, sp8, spC);
+    dst = (u16 *) gxCanvasGetPixelAddr((void *) dstCanvas, sp10, sp14);
+    st0 = *((s32 *) (((u8 *) srcCanvas) + 0x10));
+    st1 = *((s32 *) (((u8 *) dstCanvas) + 0x10));
     skipSrc = (st0 - (sp1C * 2)) / 2;
     skipDst = (st1 - (sp1C * 2)) / 2;
-    fmt = *((u8 *) arg5);
+    fmt = *((u8 *) dstCanvas);
     if (((s8) fmt) == 3)
     {
       do
