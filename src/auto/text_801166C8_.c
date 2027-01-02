@@ -5870,7 +5870,7 @@ extern void bitReverseConjugateFFT(s32, s32 *, f32 *);
 extern void reorderFFT32Result(void *);
 extern void reorderFFT16Result(void *);
 extern void fftInverseFixed8(void *);
-extern void fn_80122518(s32, u8 *, void *);
+extern void fftInverseTransformTail(s32, u8 *, void *);
 /* Run one inverse radix-4 complex FFT stage over count floats, recursing or using fixed-size butterflies, then permute into natural order. */ void fftInverseRadix4Core(register s32 count, register void *data, register s32 bitReverseTable, register s32 twiddleLen, register void *twiddles) {
     /* Inverse-direction half of the recursive radix-4 complex FFT (Ooura-style)
      * that ddct/dcdft run on n floats in `a`, i.e. n/2 re/im samples.  `w` is the
@@ -5879,7 +5879,7 @@ extern void fn_80122518(s32, u8 *, void *);
      * forward twin; each helper used here has the forward-sign partner that one
      * calls instead.
      *
-     * n > 32: one twiddled butterfly stage over the whole array (fn_80122518,
+     * n > 32: one twiddled butterfly stage over the whole array (fftInverseTransformTail,
      * taking its twiddles from w + nw - n/4), then the four quarters of n/4
      * floats transformed -- recursively through fftSplitRecursive/fftSplitRecursiveMirror while
      * n > 512, by the flat loops fftSplitFlatLoops once n/4 > 32 and fftSplitCore below
@@ -5893,7 +5893,7 @@ extern void fn_80122518(s32, u8 *, void *);
     register s32 m;
     if (count > 0x20) {
         m = count >> 2;
-        fn_80122518(count, (u8 *)data, (u8 *)twiddles + (twiddleLen - m) * 4);
+        fftInverseTransformTail(count, (u8 *)data, (u8 *)twiddles + (twiddleLen - m) * 4);
         if (count > 0x200) {
             fftSplitRecursive(m, data, twiddleLen, twiddles);
             fftSplitRecursiveMirror(m, (u8 *)data + m * 4, twiddleLen, twiddles);
@@ -6481,7 +6481,7 @@ void fftForwardTransformTail(s32 length, void *samples, void *twiddle) {
 
 extern f32 lbl_80561218;
 extern f32 lbl_80561230;
-void fn_80122518(s32 n, u8 *arg1, void *arg2) {
+void fftInverseTransformTail(s32 n, u8 *arg1, void *arg2) {
     f32 *a = (f32 *)arg1;
     u8 *ab = (u8 *)arg1;
     f32 *w = (f32 *)arg2;
