@@ -895,7 +895,8 @@ void destroyCarSnapshotPool(void) {
 }
 #pragma pop
 
-/* Empty no-op step; last call in startupGameSubsystems' init sequence (this build leaves it empty). */ void emptySubsystemInitStub(void) {}
+/* Empty no-op step; last call in startupGameSubsystems' init sequence (this build leaves it empty). */
+void emptySubsystemInitStub(void) {}
 
 /* qsort comparator for the 16-byte car-distance records of sCarDistanceRecords:
  * orders records by the speed-scaled squared distance stored at +8 (the record's
