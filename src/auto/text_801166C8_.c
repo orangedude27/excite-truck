@@ -8304,7 +8304,7 @@ void idct8x8Block(void *outp, void *stridep, void *inp, void *quantp) {
 
 #pragma push
 #pragma use_lmw_stmw on
-void fn_80125960(void *arg0, s32 arg1, void *arg2, void *arg3) {
+void idct8x8BlockAlt(void *arg0, s32 arg1, void *arg2, void *arg3) {
     s32 sp8[64];
     s32 *var_r12;
     s32 *var_r4;
@@ -8541,12 +8541,12 @@ extern void idct8x8Block(void *p0, void *p1, void *p2, void *p3);
     idct8x8Block(pixels, rowStride, coefficients, (u8 *)&lbl_802F6A40 + (tableIndex << 8));
 }
 
-extern void fn_80125960(void *p0, s32 p1, void *p2, void *p3);
+extern void idct8x8BlockAlt(void *p0, s32 p1, void *p2, void *p3);
 /* IDCT block decode: dequantize the 8x8 coefficients in `coeffs` with the
    quantization table indexed by `quantTable` (each 0x100-byte slice of
    lbl_802F6A40 is one table) and write rows `stride` bytes apart to `dst`. */
-/* Tail-calls the IDCT block decoder (fn_80125960) with the quantization table selected by index from lbl_802F6A40 (0x100-byte slices). */ void decodeIdctBlock(void *dst, void *stride, void *coeffs, s32 quantTable) {
-    fn_80125960(dst, (s32)stride, coeffs, (u8 *)&lbl_802F6A40 + (quantTable << 8));
+/* Tail-calls the IDCT block decoder (idct8x8BlockAlt) with the quantization table selected by index from lbl_802F6A40 (0x100-byte slices). */ void decodeIdctBlock(void *dst, void *stride, void *coeffs, s32 quantTable) {
+    idct8x8BlockAlt(dst, (s32)stride, coeffs, (u8 *)&lbl_802F6A40 + (quantTable << 8));
 }
 
 extern u8 lbl_802F7A40[];
