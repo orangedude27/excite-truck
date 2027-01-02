@@ -4455,7 +4455,7 @@ typedef struct TallyPanel {
 void startScoreUpTally(void *tally) {
     extern float sZeroFloat_80564200; // 0.0f
     extern float sFillComplete; // 1.0f
-    extern char lbl_80347FB4[]; // "scoreup_tally"
+    extern char sScoreupTallyName[]; // "scoreup_tally"
     extern int hideActiveWindowGroup(int);
     extern void *getCareerManager(void);
     TallyPanel *panel = (TallyPanel *)tally;
@@ -4466,7 +4466,7 @@ void startScoreUpTally(void *tally) {
         panel->flag2A = 0;
 #pragma cplusplus on
         panel->style = (unsigned char)((struct Fn87238A *)tally)->v14();
-        ((struct Fn87238B *)getCareerManager())->v12(lbl_80347FB4);
+        ((struct Fn87238B *)getCareerManager())->v12(sScoreupTallyName);
 #pragma cplusplus reset
         hideActiveWindowGroup(0x1f);
         panel->barValue = sFillComplete;
