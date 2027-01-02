@@ -664,7 +664,7 @@ extern "C" void showCareerRecordPopup(Fn8027F288Obj *arg0, Fn8027F288Obj *arg1) 
     extern char lbl_80347E50[];
     extern char lbl_802FA8D8[];
     extern int lbl_802FA93C[];
-    extern int sTitleFieldName, sMessageFieldName, sPathLabel, lbl_8055C7EC;
+    extern int sTitleFieldName, sMessageFieldName, sPathLabel, sBlankText;
     extern float sFourFloat_805641F8, sFillComplete, sZeroFloat_80564200;
     extern void *gCareerManager;
     extern unsigned int gSelectedEntry;
@@ -778,7 +778,7 @@ extern "C" void showCareerRecordPopup(Fn8027F288Obj *arg0, Fn8027F288Obj *arg1) 
     frame.obj[4].type = three;
     frame.obj[4].value = frame.widget.object != 0
         ? ((GetString0)(*(void ***)frame.widget.object)[3])(frame.widget.object)
-        : (void *)&lbl_8055C7EC;
+        : (void *)&sBlankText;
     frame.obj[4].flags = zero;
     frame.obj[4].id = zero;
     frame.obj[5].label = (void *)(strings + 0x4FC);
@@ -922,7 +922,7 @@ int runEntryPageMenu(int *selection, void *collection) {
         struct Fn8027F834List list;
     };
     extern char lbl_80347E50[];
-    extern int dbgEmptyLabel, sEmptyLabel, lbl_8055C7EC;
+    extern int dbgEmptyLabel, sEmptyLabel, sBlankText;
     extern int lbl_8055C7F0, lbl_8055C7F8, lbl_8055C800, lbl_8055C808, lbl_8055C810;
     extern int lbl_8055F68C, lbl_8055F690;
     extern void *gPendingUnlockEntry;
@@ -1094,7 +1094,7 @@ int runEntryPageMenu(int *selection, void *collection) {
     stack.menu.entries[3].flags = (int)(0);
     stack.menu.entries[3].id = (int)(0);
     object = stack.widgets[0].object;
-    stack.menu.entries[4].value = object != 0 ? ((GetString)(*(void ***)object)[3])(object) : (char *)&lbl_8055C7EC;
+    stack.menu.entries[4].value = object != 0 ? ((GetString)(*(void ***)object)[3])(object) : (char *)&sBlankText;
     stack.menu.entries[4].label = (void *)(strings + 0x530);
     stack.menu.entries[4].type = (int)(3);
     stack.menu.entries[4].flags = (int)(0);
@@ -1115,7 +1115,7 @@ int runEntryPageMenu(int *selection, void *collection) {
     stack.menu.entries[7].flags = (int)(0);
     stack.menu.entries[7].id = (int)(0);
     object = stack.widgets[1].object;
-    stack.menu.entries[8].value = object != 0 ? ((GetString)(*(void ***)object)[3])(object) : (char *)&lbl_8055C7EC;
+    stack.menu.entries[8].value = object != 0 ? ((GetString)(*(void ***)object)[3])(object) : (char *)&sBlankText;
     stack.menu.entries[8].label = (void *)(strings + 0x55C);
     stack.menu.entries[8].type = (int)(3);
     stack.menu.entries[8].flags = (int)(0);
@@ -1136,7 +1136,7 @@ int runEntryPageMenu(int *selection, void *collection) {
     stack.menu.entries[11].flags = (int)(0);
     stack.menu.entries[11].id = (int)(0);
     object = stack.widgets[2].object;
-    stack.menu.entries[12].value = object != 0 ? ((GetString)(*(void ***)object)[3])(object) : (char *)&lbl_8055C7EC;
+    stack.menu.entries[12].value = object != 0 ? ((GetString)(*(void ***)object)[3])(object) : (char *)&sBlankText;
     stack.menu.entries[12].label = (void *)(strings + 0x588);
     stack.menu.entries[12].type = (int)(3);
     stack.menu.entries[12].flags = (int)(0);
@@ -1157,7 +1157,7 @@ int runEntryPageMenu(int *selection, void *collection) {
     stack.menu.entries[15].flags = (int)(0);
     stack.menu.entries[15].id = (int)(0);
     object = stack.widgets[3].object;
-    stack.menu.entries[16].value = object != 0 ? ((GetString)(*(void ***)object)[3])(object) : (char *)&lbl_8055C7EC;
+    stack.menu.entries[16].value = object != 0 ? ((GetString)(*(void ***)object)[3])(object) : (char *)&sBlankText;
     stack.menu.entries[16].label = (void *)(strings + 0x5B4);
     stack.menu.entries[16].type = (int)(3);
     stack.menu.entries[16].flags = (int)(0);
@@ -1189,7 +1189,7 @@ int runEntryPageMenu(int *selection, void *collection) {
     stack.menu.entries[20].type = (int)(3);
     stack.menu.entries[20].label = (void *)(strings + 0x5E0);
     object = stack.widgets[4].object;
-    stack.menu.entries[20].value = object != 0 ? ((GetString)(*(void ***)object)[3])(object) : (char *)&lbl_8055C7EC;
+    stack.menu.entries[20].value = object != 0 ? ((GetString)(*(void ***)object)[3])(object) : (char *)&sBlankText;
     stack.menu.entries[20].flags = (int)(0);
     stack.menu.entries[20].id = (int)(0);
     stack.menu.entries[21].type = (int)(3);
