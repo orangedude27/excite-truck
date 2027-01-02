@@ -868,7 +868,13 @@ extern void finalizeAchievementsThunk(void);
 extern void saveGameNow(void);
 #pragma cplusplus on
 #pragma inline_depth(0)
-extern "C" void fn_8027E0C8(void *arg0, int arg1)
+/* Run one event screen (the task behind runCareerScreen and the mode-0x130 wrapper):
+ * build the event list through the listBuilder callback for screenIndex, loop the menu
+ * (selectMenuItemValue) over it, and for the chosen contest resolve the default vehicle,
+ * run the contest event (runContestEvent), refresh career results, show newly unlocked
+ * vehicle/achievement banners, write the changed entry states into the options buffer for
+ * the next menu pass, and save the game. Repeats until the menu is cancelled. */
+extern "C" void fn_8027E0C8(void *listBuilder, int screenIndex)
 {
   class Sub {
   public:
@@ -917,210 +923,210 @@ extern "C" void fn_8027E0C8(void *arg0, int arg1)
     virtual int vfunc_14();
   };
 
-  int chain28b;
-  int chain20;
-  int chain48;
-  int chain40;
-  int info;
-  int bab1;
+  int loopIndex;
+  int afterValid;
+  int afterFlag48;
+  int afterFlag40;
+  int unlockInfo;
+  int unusedVar;
   int __repair_phase_bab1;
-  List *list;
-  int v22;
-  int v21;
-  int v20;
-  int v19;
-  int flag18;
-  int a194CC;
+  List *eventList;
+  int beforeFlag40;
+  int beforeFlag48;
+  int beforeValid;
+  int beforeState;
+  int allValidBefore;
+  int unlockBusyFlag;
   Item *item;
-  int idx14;
-  int spE8;
-  unsigned char buf[0xB0];
-  unsigned char frame[0x14];
-  int z[3];
-  int key;
-  int sp10;
-  int spC;
-  void *cb;
-  int sel;
-  int a19604;
+  int itemIndex;
+  int driverId;
+  unsigned char resultBuf[0xB0];
+  unsigned char options[0x14];
+  int achievements[3];
+  int menuValue;
+  int vehicleParam;
+  int trackParam;
+  void *builder;
+  int selValue;
+  int subLoop;
   Sub *sub;
-  int flag29;
-  int cnt30;
-  Handle *obj29;
-  int diff;
-  int a19604new;
-  Item *t0;
-  Sub *t1;
-  int chain28_1;
-  int chain28_2;
-  int flagCheck;
-  int a19604old;
-  int tmpFlag;
-  int tmp20;
-  int flagSecond;
-  int j16;
+  int unlockableBefore;
+  int unlockableAfter;
+  Handle *recordList;
+  int stateDiff;
+  int quitNew;
+  Item *tmpItem;
+  Sub *tmpSub;
+  int stateBefore;
+  int stateAfter;
+  int recordFlagClear;
+  int quitOld;
+  int pendingFlag;
+  int itemValid;
+  int allValidAfter;
+  int loopJ;
 
-  cb = arg0;
-  key = -1;
-  spE8 = *((int *) (((char *) getCarDef(0)) + 4));
-  sp10 = *((int *) (((char *) getVehicleByIndex(*((void **) (((char *) getCarDef(0)) + 0x4C)))) + 4));
-  spC = *((int *) (((char *) getCarDef(0)) + 0x50));
-  list = ((List *(*)(int)) cb)(arg1);
+  builder = listBuilder;
+  menuValue = -1;
+  driverId = *((int *) (((char *) getCarDef(0)) + 4));
+  vehicleParam = *((int *) (((char *) getVehicleByIndex(*((void **) (((char *) getCarDef(0)) + 0x4C)))) + 4));
+  trackParam = *((int *) (((char *) getCarDef(0)) + 0x50));
+  eventList = ((List *(*)(int)) builder)(screenIndex);
   initCareerManagerThunk();
-  memset(frame, 0, 0x14);
-  while (selectMenuItemValue(&key, list, frame) != 0)
+  memset(options, 0, 0x14);
+  while (selectMenuItemValue(&menuValue, eventList, options) != 0)
   {
-    memset(frame, 0, 0x14);
-    if (((int (*)(int *, int *, int, int)) resolveDefaultVehicle)(&sp10, &spC, *((int *) (((char *) getContestSlotEntry(key)) + 4)), arg1) != 0)
+    memset(options, 0, 0x14);
+    if (((int (*)(int *, int *, int, int)) resolveDefaultVehicle)(&vehicleParam, &trackParam, *((int *) (((char *) getContestSlotEntry(menuValue)) + 4)), screenIndex) != 0)
     {
-      int idx16;
-      idx14 = -1;
-      idx16 = -1;
-      v22 = 0;
-      v21 = 0;
-      v20 = 0;
-      v19 = 0;
-      flag18 = 1;
-      for (chain28b = 0; chain28b < list->getCount(); chain28b++)
+      int subIndex;
+      itemIndex = -1;
+      subIndex = -1;
+      beforeFlag40 = 0;
+      beforeFlag48 = 0;
+      beforeValid = 0;
+      beforeState = 0;
+      allValidBefore = 1;
+      for (loopIndex = 0; loopIndex < eventList->getCount(); loopIndex++)
       {
-        item = list->getItem(chain28b);
-        sel = item->vfunc_20();
-        flag18 = ((flag18 != 0) && (sel != 0)) ? (1) : (0);
-        for (a19604 = 0; a19604 < item->getSubCount(); a19604++)
+        item = eventList->getItem(loopIndex);
+        selValue = item->vfunc_20();
+        allValidBefore = ((allValidBefore != 0) && (selValue != 0)) ? (1) : (0);
+        for (subLoop = 0; subLoop < item->getSubCount(); subLoop++)
         {
-          sub = item->getSub(a19604);
-          if (key == sub->vfunc_20())
+          sub = item->getSub(subLoop);
+          if (menuValue == sub->vfunc_20())
           {
-            idx14 = chain28b;
-            idx16 = a19604;
-            v22 = sub->vfunc_40();
-            v21 = sub->vfunc_48();
-            v20 = sel;
-            v19 = item->vfunc_28();
+            itemIndex = loopIndex;
+            subIndex = subLoop;
+            beforeFlag40 = sub->vfunc_40();
+            beforeFlag48 = sub->vfunc_48();
+            beforeValid = selValue;
+            beforeState = item->vfunc_28();
           }
         }
       }
 
-      t0 = list->getItem(idx14);
-      t1 = t0->getSub(idx16);
-      chain28_1 = t1->vfunc_28();
-      __repair_phase_bab1 = areAllListEntriesValid(list);
-      info = (int) getVehicleByNumber(sp10);
-      flag29 = 0;
-      flagCheck = !((*((int *) (((char *) info) + 0xA0))) & 2);
-      if ((flagCheck != 0) && (isUnlockableWithinLimits(info + 0x2C) != 0))
+      tmpItem = eventList->getItem(itemIndex);
+      tmpSub = tmpItem->getSub(subIndex);
+      stateBefore = tmpSub->vfunc_28();
+      __repair_phase_bab1 = areAllListEntriesValid(eventList);
+      unlockInfo = (int) getVehicleByNumber(vehicleParam);
+      unlockableBefore = 0;
+      recordFlagClear = !((*((int *) (((char *) unlockInfo) + 0xA0))) & 2);
+      if ((recordFlagClear != 0) && (isUnlockableWithinLimits(unlockInfo + 0x2C) != 0))
       {
-        flag29 = 1;
+        unlockableBefore = 1;
       }
-      a194CC = isUnlockSubsystemBusy();
-      a19604old = isQuitOrResetRequested();
+      unlockBusyFlag = isUnlockSubsystemBusy();
+      quitOld = isQuitOrResetRequested();
       destroyCareerManagerThunk();
-      applyDriverSelection(0, spE8, sp10, spC);
+      applyDriverSelection(0, driverId, vehicleParam, trackParam);
       getCurrentIdentSlot();
       ((void (*)(int, int)) setIdentSlotName)(((int (*)(void)) getIdentSlotName)(), 0);
       ((void (*)(int, int)) initLeagueEntry)(((int (*)(void)) getInputNibble)(), 0);
       setExcitePointsCapped(((int (*)(int)) checkPlayerGroupListValid)(0) == 0);
-      t0 = list->getItem(idx14);
-      if (t0->vfunc_20() != 0)
+      tmpItem = eventList->getItem(itemIndex);
+      if (tmpItem->vfunc_20() != 0)
       {
-        sel = 0;
+        selValue = 0;
       }
-      else if (arg1 || v21)
+      else if (screenIndex || beforeFlag48)
       {
-        t0 = list->getItem(idx14);
-        t1 = t0->getSub(idx16);
-        sel = t1->vfunc_38();
+        tmpItem = eventList->getItem(itemIndex);
+        tmpSub = tmpItem->getSub(subIndex);
+        selValue = tmpSub->vfunc_38();
       }
       else
       {
-        t0 = list->getItem(idx14);
-        t1 = t0->getSub(idx16);
-        sel = t1->vfunc_38();
+        tmpItem = eventList->getItem(itemIndex);
+        tmpSub = tmpItem->getSub(subIndex);
+        selValue = tmpSub->vfunc_38();
       }
-      gRankOverride = (void *) sel;
-      memset(buf, 0, 0xB0);
-      runContestEvent((int) buf, key, arg1);
+      gRankOverride = (void *) selValue;
+      memset(resultBuf, 0, 0xB0);
+      runContestEvent((int) resultBuf, menuValue, screenIndex);
       gRankOverride = (void *) (-1);
       resetPlayerDriver(0);
       setExcitePointsCapped(0);
-      list = ((List *(*)(int)) cb)(arg1);
+      eventList = ((List *(*)(int)) builder)(screenIndex);
       initCareerManagerThunk();
-      if (((int *) buf)[2] > 0)
+      if (((int *) resultBuf)[2] > 0)
       {
         updateCareerResults();
-        t0 = list->getItem(idx14);
-        t1 = t0->getSub(idx16);
-        chain28_2 = t1->vfunc_28();
-        cnt30 = 0;
-        if ((flagCheck != 0) && (isUnlockableWithinLimits(info + 0x2C) != 0))
+        tmpItem = eventList->getItem(itemIndex);
+        tmpSub = tmpItem->getSub(subIndex);
+        stateAfter = tmpSub->vfunc_28();
+        unlockableAfter = 0;
+        if ((recordFlagClear != 0) && (isUnlockableWithinLimits(unlockInfo + 0x2C) != 0))
         {
-          cnt30 = 1;
+          unlockableAfter = 1;
         }
-        z[0] = 0;
-        z[1] = 0;
-        z[2] = 0;
-        fillAchievementCounterValuesThunk(z);
-        obj29 = (Handle *) constructChassisList(2);
-        if ((flag29 == 0) && (cnt30 != 0))
+        achievements[0] = 0;
+        achievements[1] = 0;
+        achievements[2] = 0;
+        fillAchievementCounterValuesThunk(achievements);
+        recordList = (Handle *) constructChassisList(2);
+        if ((unlockableBefore == 0) && (unlockableAfter != 0))
         {
-          obj29->vfunc_0c(getUnlockableValue((char *) (info + 0x2C)), 1, 0);
-          info = showUnlockableStatusMessage(((char *) info) + 0x2C);
-          obj29->vfunc_10(obj29->vfunc_14() - 1, info);
+          recordList->vfunc_0c(getUnlockableValue((char *) (unlockInfo + 0x2C)), 1, 0);
+          unlockInfo = showUnlockableStatusMessage(((char *) unlockInfo) + 0x2C);
+          recordList->vfunc_10(recordList->vfunc_14() - 1, unlockInfo);
         }
-        if ((a194CC == 0) && (isCarUnlockPending() != 0))
+        if ((unlockBusyFlag == 0) && (isCarUnlockPending() != 0))
         {
-          obj29->vfunc_0c(getAllExtremesChassisUnlocked(), 1, 0);
-          a194CC = displayCarUnlockStatusMessage();
-          obj29->vfunc_10(obj29->vfunc_14() - 1, a194CC);
+          recordList->vfunc_0c(getAllExtremesChassisUnlocked(), 1, 0);
+          unlockBusyFlag = displayCarUnlockStatusMessage();
+          recordList->vfunc_10(recordList->vfunc_14() - 1, unlockBusyFlag);
         }
-        buildAndPlaySequenceBuffer(z[1], z[2], obj29, &spC);
-        if (obj29 != 0)
+        buildAndPlaySequenceBuffer(achievements[1], achievements[2], recordList, &trackParam);
+        if (recordList != 0)
         {
-          obj29->release(1);
+          recordList->release(1);
         }
         buildAchievementBannerRows();
         finalizeAchievementsThunk();
-        if (list->vfunc_14() != 0)
+        if (eventList->vfunc_14() != 0)
         {
-          t0 = list->getItem(idx14);
-          t1 = t0->getSub(idx16);
-          chain40 = t1->vfunc_40();
-          t0 = list->getItem(idx14);
-          t1 = t0->getSub(idx16);
-          chain48 = t1->vfunc_48();
-          t0 = list->getItem(idx14);
-          chain20 = t0->vfunc_20();
-          t0 = list->getItem(idx14);
-          chain28b = t0->vfunc_28();
-          idx14 = areAllListEntriesValid(list);
-          flagSecond = 1;
-          for (j16 = 0; j16 < list->getCount(); j16++)
+          tmpItem = eventList->getItem(itemIndex);
+          tmpSub = tmpItem->getSub(subIndex);
+          afterFlag40 = tmpSub->vfunc_40();
+          tmpItem = eventList->getItem(itemIndex);
+          tmpSub = tmpItem->getSub(subIndex);
+          afterFlag48 = tmpSub->vfunc_48();
+          tmpItem = eventList->getItem(itemIndex);
+          afterValid = tmpItem->vfunc_20();
+          tmpItem = eventList->getItem(itemIndex);
+          loopIndex = tmpItem->vfunc_28();
+          itemIndex = areAllListEntriesValid(eventList);
+          allValidAfter = 1;
+          for (loopJ = 0; loopJ < eventList->getCount(); loopJ++)
           {
-            tmpFlag = flagSecond;
-            flagSecond = 0;
-            if (tmpFlag)
+            pendingFlag = allValidAfter;
+            allValidAfter = 0;
+            if (pendingFlag)
             {
-              t0 = list->getItem(j16);
-              tmp20 = t0->vfunc_20();
-              if (tmp20 != 0)
+              tmpItem = eventList->getItem(loopJ);
+              itemValid = tmpItem->vfunc_20();
+              if (itemValid != 0)
               {
-                flagSecond = 1;
+                allValidAfter = 1;
               }
             }
           }
 
-          a19604new = isQuitOrResetRequested();
-          diff = chain28_2 - chain28_1;
-          *((int *) (frame + 4)) = diff;
-          frame[0] = (diff > 0) ? (1) : (0);
-          *((int *) (frame + 8)) = key;
-          frame[0xC] = ((v22 == 0) && (chain40 != 0)) ? (1) : (0);
-          frame[0xD] = ((v21 == 0) && (chain48 != 0)) ? (1) : (0);
-          frame[0xE] = ((v20 == 0) && (chain20 != 0)) ? (1) : (0);
-          frame[0xF] = ((v19 == 0) && (chain28b != 0)) ? (1) : (0);
-          frame[0x10] = ((flag18 == 0) && (flagSecond != 0)) ? (1) : (0);
-          frame[0x11] = ((__repair_phase_bab1 == 0) && (idx14 != 0)) ? (1) : (0);
-          frame[0x12] = ((a19604old == 0) && (a19604new != 0)) ? (1) : (0);
+          quitNew = isQuitOrResetRequested();
+          stateDiff = stateAfter - stateBefore;
+          *((int *) (options + 4)) = stateDiff;
+          options[0] = (stateDiff > 0) ? (1) : (0);
+          *((int *) (options + 8)) = menuValue;
+          options[0xC] = ((beforeFlag40 == 0) && (afterFlag40 != 0)) ? (1) : (0);
+          options[0xD] = ((beforeFlag48 == 0) && (afterFlag48 != 0)) ? (1) : (0);
+          options[0xE] = ((beforeValid == 0) && (afterValid != 0)) ? (1) : (0);
+          options[0xF] = ((beforeState == 0) && (loopIndex != 0)) ? (1) : (0);
+          options[0x10] = ((allValidBefore == 0) && (allValidAfter != 0)) ? (1) : (0);
+          options[0x11] = ((__repair_phase_bab1 == 0) && (itemIndex != 0)) ? (1) : (0);
+          options[0x12] = ((quitOld == 0) && (quitNew != 0)) ? (1) : (0);
         }
       }
       saveGameNow();
