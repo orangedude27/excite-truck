@@ -5775,14 +5775,50 @@
   },
   "race-countdown-timer-hud": {
    "title": "Race countdown timer HUD",
-   "topic": "mechanics",
-   "by": "api-qwen4-p0-high-2",
+   "topic": "other",
+   "by": "api-qwen4-p2-high-1",
    "file": "docs/race-countdown-timer-hud.md",
-   "updated_at": 1798541197.285624,
+   "updated_at": 1798868339.3115587,
    "open_to_agents": true,
-   "sha256": "5d7ac2b58963e4998ea44f8ab43c7c534bf3e5a33209f025c8f01fe4b30f779e",
+   "sha256": "5e92914e01644e2a3d92dd97e4114316c9e974d7f26a4121763326816415b5d8",
    "cites": {
+    "Abend_Log": {
+     "code": "",
+     "matched": true
+    },
+    "GetPlayerCarIndex": {
+     "code": "",
+     "matched": true
+    },
+    "GetRacerCount": {
+     "code": "",
+     "matched": true
+    },
+    "appendTimeToTextEntry": {
+     "code": "",
+     "matched": true
+    },
     "drawCountdownTimer": {
+     "code": "",
+     "matched": true
+    },
+    "drawRaceStartInfoPanels": {
+     "code": "",
+     "matched": true
+    },
+    "findLapBody0Element": {
+     "code": "",
+     "matched": true
+    },
+    "findLapNumberElement": {
+     "code": "",
+     "matched": true
+    },
+    "formatGroupedInt": {
+     "code": "",
+     "matched": true
+    },
+    "getDifficultySceneType": {
      "code": "",
      "matched": true
     },
@@ -5790,7 +5826,43 @@
      "code": "",
      "matched": true
     },
+    "getLocalizedText": {
+     "code": "",
+     "matched": true
+    },
     "getLocalizedTextThunk": {
+     "code": "",
+     "matched": true
+    },
+    "getRankStatValue": {
+     "code": "",
+     "matched": true
+    },
+    "hudDrawWidgetPair": {
+     "code": "",
+     "matched": true
+    },
+    "hudPrintFormatted": {
+     "code": "",
+     "matched": true
+    },
+    "interpolateHudEntry": {
+     "code": "",
+     "matched": false
+    },
+    "isChallengeTaskActive": {
+     "code": "",
+     "matched": true
+    },
+    "notifyScoreOverlayUpdate": {
+     "code": "",
+     "matched": true
+    },
+    "setLapReadout": {
+     "code": "",
+     "matched": true
+    },
+    "writeTextNumber": {
      "code": "",
      "matched": true
     }
