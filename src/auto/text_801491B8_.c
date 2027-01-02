@@ -3346,6 +3346,7 @@ struct EntryBase_80150BDC {
 };
 struct EntryV_80150BDC : EntryBase_80150BDC {
     virtual s32 canActivate();
+#pragma always_inline on
     inline void place(f32 one, f32 zero) {
         f32 m[12], q[3], w[3];
         m[0]=one; m[1]=zero; m[2]=zero; m[3]=zero; m[4]=one; m[5]=zero; m[6]=zero; m[7]=zero; m[8]=one; m[9]=zero; m[10]=zero; m[11]=zero;
@@ -3353,6 +3354,7 @@ struct EntryV_80150BDC : EntryBase_80150BDC {
         q[0]=zero; q[1]=zero; q[2]=zero; w[0]=zero; w[1]=zero; w[2]=zero;
         ((EffectV_80150BDC *)obj)->setXf(m, w, q);
     }
+#pragma always_inline off
 };
 #pragma dont_inline on
 extern "C" void fn_80150BDC(const void *arg0) {
