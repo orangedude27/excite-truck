@@ -5,7 +5,7 @@ extern unsigned char lbl_8055E118;
 extern unsigned int lbl_8042F7A8[5];
 extern unsigned int lbl_8055E120, lbl_8055E124, lbl_8055E128;
 
-void fn_801398B0(void) {
+void initUnitStateDefaults98B0(void) {
     register unsigned int v;
     register unsigned int *p;
     fn_8000D838(&lbl_8055E118);
