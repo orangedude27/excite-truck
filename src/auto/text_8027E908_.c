@@ -212,7 +212,7 @@ extern void *gCareerManager;
 extern "C" void *createUIObjects(void);
 extern "C" const char *getEventNameById(unsigned int);
 extern "C" void *gCareerManager;
-extern "C" char lbl_80347E50[];
+extern "C" char gCareerUiStrings[];
 extern "C" char sBronzeText;
 extern "C" char sSilverText;
 extern "C" char sGoldText;
@@ -230,7 +230,7 @@ extern "C" void initCareerManager(void) {
         virtual void v5();
     };
     #pragma opt_propagation off
-    const char *base = lbl_80347E50;
+    const char *base = gCareerUiStrings;
     const char *idName;
     gCareerManager = ((void *(*)(void))createUIObjects)();
     ((InitObj *)gCareerManager)->v1(base, base+0x14, 4);
@@ -533,7 +533,7 @@ extern "C" void showUnlockMessagePopup(int arg0) {
         char buffer[0x64];
         char pad[8];
     } local;
-    register const char *base = lbl_80347E50;
+    register const char *base = gCareerUiStrings;
     register int result1;
     int result2;
     int *atable;
@@ -661,7 +661,7 @@ extern "C" void showCareerRecordPopup(Fn8027F288Obj *arg0, Fn8027F288Obj *arg1) 
     extern int getPrimaryUiGroup();
     extern int hideActiveWindowGroup(int);
     extern int showActiveWindowGroup(int);
-    extern char lbl_80347E50[];
+    extern char gCareerUiStrings[];
     extern char lbl_802FA8D8[];
     extern int lbl_802FA93C[];
     extern int sTitleFieldName, sMessageFieldName, sPathLabel, sBlankText;
@@ -680,7 +680,7 @@ extern "C" void showCareerRecordPopup(Fn8027F288Obj *arg0, Fn8027F288Obj *arg1) 
         int pad1c4;
         Fn8027F958Widget widget;
     } frame;
-    register char *strings = lbl_80347E50;
+    register char *strings = gCareerUiStrings;
     register char *state = (char *)&gUiMenuState;
     register struct Fn8027F834List *lst = (struct Fn8027F834List *)(state + 0x50);
     register int zero = 0, two = 2, three = 3, five = 5;
@@ -921,7 +921,7 @@ int runEntryPageMenu(int *selection, void *collection) {
         char pad[0x50];
         struct Fn8027F834List list;
     };
-    extern char lbl_80347E50[];
+    extern char gCareerUiStrings[];
     extern int dbgEmptyLabel, sEmptyLabel, sBlankText;
     extern int sPath1Label, sPath2Label, sPath3Label, sPath4Label, sPath5Label;
     extern int lbl_8055F68C, lbl_8055F690;
@@ -942,7 +942,7 @@ int runEntryPageMenu(int *selection, void *collection) {
     void **items, **storage;
     char *const constants = (char *)&lbl_802FA848;
     char *const state = (char *)&gUiMenuState;
-    char *const strings = lbl_80347E50;
+    char *const strings = gCareerUiStrings;
     float defaultValue;
     float defaultScale;
     void *widgetVtable;
@@ -1971,7 +1971,7 @@ extern "C" int buildEbiRecordListItem(int *arg0, void *arg1, int *arg2, void *ar
     volatile unsigned char frame[0xAB0];
     volatile unsigned char *sp = frame;
     Item *item = (Item *)arg1; List *list = (List *)arg3;
-    char *p24 = (char *)&lbl_802FA848, *p25 = (char *)&gUiMenuState, *p26 = lbl_80347E50;
+    char *p24 = (char *)&lbl_802FA848, *p25 = (char *)&gUiMenuState, *p26 = gCareerUiStrings;
     float f30, f31;
     int selectedIndex;
     void *ret = ((void *(*)(void *))item->vtable[5])(item);
@@ -3653,8 +3653,8 @@ static inline void fn_802857A8_post(void *entry, const char *name) {
 void setupEbiEntry(void *arg0) {
     extern char lbl_8055C86C;
     extern unsigned int ebiEntryList[];
-    extern char lbl_80347E50[];
-    char *base = lbl_80347E50;
+    extern char gCareerUiStrings[];
+    char *base = gCareerUiStrings;
     unsigned char *p = (unsigned char *)arg0;
     register void *obj;
     int b, a;
@@ -3814,9 +3814,9 @@ void updateEbiEntry(void *arg0) {
     extern int stricmp(const char *, ...);
     extern void *selectedEbiEntry;
     extern char lbl_8055C818[8];
-    extern char lbl_80347E50[];
+    extern char gCareerUiStrings[];
     unsigned char *b = (unsigned char *)arg0;
-    char *base = lbl_80347E50;
+    char *base = gCareerUiStrings;
     float alpha;
     float f4, f2, f5, f3, shape, dt;
     double lim;
@@ -4237,7 +4237,7 @@ extern "C" void updateEbiEntryPanel(void *arg0) {
         }
     };
     struct StatKey { char buf[0x24]; };
-    char *strs = (char *)lbl_80347E50;
+    char *strs = (char *)gCareerUiStrings;
     char *base = (char *)&gUiMenuState;
     char *self = (char *)arg0;
     Span *st = *(Span **)(self + 0x20);
