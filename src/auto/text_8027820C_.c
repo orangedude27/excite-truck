@@ -186,6 +186,10 @@ reportOnce:
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
+/* Camera mode 24 (cscript movie playback): finds the two captured keyframes around the current frame,
+ * eases the camera transform and FOV between them, then drives the movie recorder — logs the start and
+ * end of playback and, while playing, requests one screenshot per two frames if the frame-range,
+ * tick and %2 checks all pass. */
 void updateCscriptMovieCamera(void *arg0) {
     struct Key { float mat[12]; float value; int frame; };
     register const char *base = lbl_80347580;
