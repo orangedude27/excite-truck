@@ -589,6 +589,41 @@
     }
    }
   },
+  "bluetooth-bte-data-paths-in-text-80068d68-hci-h2-transport-h": {
+   "title": "Bluetooth (BTE) data paths in text_80068D68_: HCI H2 transport, HID reports, RFCOMM frames",
+   "topic": "other",
+   "by": "api-deepseek-v4.1-flash-1017-6",
+   "file": "docs/bluetooth-bte-data-paths-in-text-80068d68-hci-h2-transport-h.md",
+   "updated_at": 1798854674.8125758,
+   "open_to_agents": true,
+   "sha256": "df01aa9780f4d51f62d76f1f5729d7a1136815ddd16381fb4a8b43e1a8a78661",
+   "cites": {
+    "BTM_GetHCIConnHandle": {
+     "code": "",
+     "matched": true
+    },
+    "RFCOMM_DisconnectInd": {
+     "code": "",
+     "matched": true
+    },
+    "hcisu_h2_receive_msg": {
+     "code": "",
+     "matched": true
+    },
+    "hcisu_h2_send_msg_now": {
+     "code": "",
+     "matched": true
+    },
+    "hidh_conn_snd_data": {
+     "code": "",
+     "matched": true
+    },
+    "rfc_parse_data": {
+     "code": "",
+     "matched": true
+    }
+   }
+  },
   "boat-models-on-the-stage": {
    "title": "Boat Models on the Stage",
    "topic": "mechanics",
