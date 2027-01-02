@@ -1926,7 +1926,7 @@ extern "C" void *selectedEbiEntry;
 extern "C" void formatGroupedInt(char *, int, const char *);
 extern "C" void *__AXGetStackHead(void);
 extern "C" void *operatorNew(int, const char *);
-extern "C" char lbl_8055C820[];
+extern "C" char sCareerPrefixText[];
 extern "C" void constructDynoTexPool(void *, int, int);
 extern "C" int Difficulty_ReadBool(void *, int, int);
 extern "C" int buildEbiRecordListItem(int *arg0, void *arg1, int *arg2, void *arg3) {
