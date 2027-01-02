@@ -8185,7 +8185,7 @@ void fftRealPairFold(s32 binCount, f32 *spectrum, s32 cosTableLen, f32 *cosTable
     spectrum[halfCount] *= cosTable[0];
 }
 #pragma pop
-void fn_80125664(void *outp, void *stridep, void *inp, void *quantp) {
+void idct8x8Block(void *outp, void *stridep, void *inp, void *quantp) {
     u8 *out = outp;
     s32 stride = (s32)stridep;
     s16 *in = inp;
@@ -8530,11 +8530,11 @@ s32 __repair_phase_temp_r24;
 }
 #pragma pop
 
-extern void fn_80125664(void *p0, void *p1, void *p2, void *p3);
-/* Run the inverse DCT (fn_80125664) on the coefficients into dst, selecting a
+extern void idct8x8Block(void *p0, void *p1, void *p2, void *p3);
+/* Run the inverse DCT (idct8x8Block) on the coefficients into dst, selecting a
  * 256-byte quantization table from lbl_802F6A40 by index. */
 /* Dequantized 8x8 inverse-DCT of `coefficients` into `pixels` (rows `rowStride` bytes apart), using quant table `tableIndex` (0x100-byte slice of the table bank at lbl_802F6A40). */ void runIdct8x8WithQuantTable(void *pixels, void *rowStride, void *coefficients, s32 tableIndex) {
-    fn_80125664(pixels, rowStride, coefficients, (u8 *)&lbl_802F6A40 + (tableIndex << 8));
+    idct8x8Block(pixels, rowStride, coefficients, (u8 *)&lbl_802F6A40 + (tableIndex << 8));
 }
 
 extern void fn_80125960(void *p0, s32 p1, void *p2, void *p3);
