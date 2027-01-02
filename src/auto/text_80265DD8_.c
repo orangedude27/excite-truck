@@ -1632,7 +1632,7 @@ void placeCameraMode18(void *arg0) {
 #pragma processor 750
 #pragma ppc_psq_save off
 #pragma use_lmw_stmw off
-void fn_80268358(void *arg0) {
+void placeCameraMode26(void *arg0) {
     struct Obj {
         int w0;
         void *ptr;
@@ -2237,7 +2237,7 @@ extern void applyCameraViewMatrix(void *);
 extern void applyCameraBlendTransform(void *);
 extern void setCameraMode22Preset(void *);
 extern int getActivePhysicsCommandFlags(void);
-extern void fn_80268358(void *);
+extern void placeCameraMode26(void *);
 extern void updateCameraFromRegionGroupThunk(int, void *);
 extern void fn_80273604(void *, int);
 extern void fn_80275B9C(void *, float, float, float);
@@ -2416,7 +2416,7 @@ void updateCameraPerFrame(char *cam, unsigned char *useViewIndex, int camIndex)
       case 26:
         if ((getActivePhysicsCommandFlags() >> 8) & 1)
         {
-          fn_80268358(cam);
+          placeCameraMode26(cam);
         }
         else
         {
