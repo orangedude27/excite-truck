@@ -6,7 +6,7 @@
 extern void GXSetAlphaCompare(int, unsigned char, int, unsigned char, int);
 extern void bindTextureSlotToUnit(int, int);
 extern void GXSetupCpuLightTevPipeline(void);
-extern void *lbl_8055FEB4;
+extern void *gCpuLightLastDrawSurf;
 extern unsigned char gCpuLightTwoPassAlpha, lbl_8055FEB9, lbl_8055FEBB, gAlphaCompareRef;
 extern unsigned char gCpuLightBillboardBatch[];
 extern void gxApplyTransformRecord(int);
@@ -774,20 +774,18 @@ extern int __cntlzw(unsigned int);
 extern "C" void fn_802DC71C(int arg0, int arg1) {
     extern void GXLoadTexObj(void *, int);
     int useAlt;
-    void **base;
     void *tex1;
     int wrapS;
     cpulightResetGxCache();
-    lbl_8055FEB4 = 0;
+    gCpuLightLastDrawSurf = 0;
     bindTextureSlotToUnit(arg1, 1);
     buildViewXform();
-    base = gCpuLightTextures;
-    tex1 = base[1];
+    tex1 = gCpuLightTextures[1];
     useAlt = *((unsigned char *)tex1 + 0xCC);
     *(bool *)&lbl_8055FEBB = (*((unsigned char *)((void *(*)(int))cpuLightLookupIdentityStub)(arg0) + 8) == 0x1D);
-    wrapS = GXGetTexObjWrapS((unsigned char *)base[0] + 0x24);
+    wrapS = GXGetTexObjWrapS((unsigned char *)gCpuLightTextures[0] + 0x24);
     *(bool *)&lbl_8055FEB9 = (wrapS == 0x200);
-    GXLoadTexObj((unsigned char *)base[0] + 0x24, 0);
+    GXLoadTexObj((unsigned char *)gCpuLightTextures[0] + 0x24, 0);
     GXLoadTexObj((unsigned char *)tex1 + 0x24, 1);
     if (useAlt != 0) GXLoadTexObj((unsigned char *)tex1 + 0x78, 2);
     if (lbl_8055FEBB != 0) {
@@ -907,7 +905,7 @@ __repair_literal = 0;
 
 #pragma scheduling on
 extern unsigned char gCpuLightTwoPassAlpha, lbl_8055FEB9, lbl_8055FEBB;
-extern void *lbl_8055FEB4;
+extern void *gCpuLightLastDrawSurf;
 extern float lbl_80565040, lbl_80565044, lbl_80565048, lbl_8056504C;
 #pragma push
 #pragma small_data off
@@ -1073,8 +1071,8 @@ void queueLightSprite(void *arg0, void *arg1, float farg0) {
             }
         }
         gxLoadPrimaryLightPosMtx((int)input);
-        if (lbl_8055FEB4 != state) {
-            lbl_8055FEB4 = state;
+        if (gCpuLightLastDrawSurf != state) {
+            gCpuLightLastDrawSurf = state;
             if (gCpuLightTwoPassAlpha != 0) {
                 drDrawSurfCpuLitThunk(state);
                 return;
