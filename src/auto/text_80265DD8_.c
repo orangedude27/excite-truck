@@ -2270,7 +2270,7 @@ extern float SHAKE_GAIN, SHAKE_EASE, ORBIT_A_RADIUS, ORBIT_A_HEIGHT, ORBIT_SPIN_
  * itself (slow-motion event camera) when it returns nonzero. */
 void updateCameraPerFrame(char *cam, unsigned char *useViewIndex, int camIndex)
 {
-  char *subject = *((char **) (cam + 0x140));
+  char *subject = (char *) ((Camera *) cam)->subjectObject;
   float rot[3];
   float *offVec = (float *) (subject + 0x30);
   float t;
