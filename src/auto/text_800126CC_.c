@@ -338,6 +338,12 @@ extern void fillEveRecord(void *, int, void *, void *);
  */
 extern "C" void fillEveRecord(void *record, int eventId, void *srcNode, void *panicStr)
 {
+  /* The parsed parameter-table object (text_8023B764_.c's "table object" vtable):
+   * v08 = the entry's identifier string; v0C = hasElement (nonzero when the table
+   * holds that element); v14 = getString; v20 = getInt(element, default);
+   * v54 = getEnum(element string -> index in a string list);
+   * v5C = the named child list node (the prize list); v60 = child(i), 0 past the end;
+   * v10 = list entry i -> two int outputs, nonzero while entries remain. */
   struct EveVT {
     virtual char *v08();
     virtual int v0C(char *);
