@@ -421,6 +421,133 @@
     }
    }
   },
+  "audio-dsp-transforms-fft-dct-and-block-decoders-in-text-8011": {
+   "title": "Audio DSP transforms: FFT, DCT and block decoders in text_801166C8_",
+   "topic": "mechanics",
+   "by": "api-qwen4-p1-high-2",
+   "file": "docs/audio-dsp-transforms-fft-dct-and-block-decoders-in-text-8011.md",
+   "updated_at": 1798870368.8296382,
+   "open_to_agents": true,
+   "sha256": "4f3959f5307b2094ba500e5798c9e4e4977d891a03062bf589c917f53b30abf1",
+   "cites": {
+    "axfxAllocBlock": {
+     "code": "",
+     "matched": true
+    },
+    "axfxAllocBufferBlock": {
+     "code": "",
+     "matched": true
+    },
+    "axfxFreeBlock": {
+     "code": "",
+     "matched": true
+    },
+    "axfxRegisterSubBuffer": {
+     "code": "",
+     "matched": false
+    },
+    "bitReverseConjugateFFT": {
+     "code": "",
+     "matched": true
+    },
+    "buildFFTTrigTable": {
+     "code": "",
+     "matched": true
+    },
+    "buildTwiddleTable": {
+     "code": "",
+     "matched": false
+    },
+    "decodeBandBlock": {
+     "code": "",
+     "matched": true
+    },
+    "decodeCoefficientBlock": {
+     "code": "",
+     "matched": false
+    },
+    "decodeHuffmanBandBlock": {
+     "code": "",
+     "matched": true
+    },
+    "decodeIdctBlock": {
+     "code": "",
+     "matched": true
+    },
+    "fft32Butterfly": {
+     "code": "",
+     "matched": true
+    },
+    "fftDct": {
+     "code": "",
+     "matched": true
+    },
+    "fftFinalCombine": {
+     "code": "",
+     "matched": true
+    },
+    "fftForwardTransform": {
+     "code": "",
+     "matched": true
+    },
+    "fftForwardTransformTail": {
+     "code": "",
+     "matched": true
+    },
+    "fftInverseRadix4Core": {
+     "code": "",
+     "matched": true
+    },
+    "fftInverseTransformTail": {
+     "code": "",
+     "matched": true
+    },
+    "fftReal": {
+     "code": "",
+     "matched": true
+    },
+    "fftRealForwardFold": {
+     "code": "",
+     "matched": true
+    },
+    "fftSplitCore": {
+     "code": "",
+     "matched": true
+    },
+    "fftSplitCoreMirror": {
+     "code": "",
+     "matched": true
+    },
+    "fftSplitDirectKernel": {
+     "code": "",
+     "matched": true
+    },
+    "fftSplitMirrorKernel": {
+     "code": "",
+     "matched": false
+    },
+    "fftSplitRecursive": {
+     "code": "",
+     "matched": true
+    },
+    "fftSplitRecursiveMirror": {
+     "code": "",
+     "matched": true
+    },
+    "fftSplitSwapKernel": {
+     "code": "",
+     "matched": true
+    },
+    "idct8x8Block": {
+     "code": "",
+     "matched": false
+    },
+    "idct8x8BlockAlt": {
+     "code": "",
+     "matched": false
+    }
+   }
+  },
   "audio-effect-gain-ramps-threshold-envelopes-ramp-steps-and-t": {
    "title": "Audio effect gain ramps: threshold envelopes, ramp steps and the 12.20 ramp tables",
    "topic": "mechanics",
