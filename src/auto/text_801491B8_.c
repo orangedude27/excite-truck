@@ -3972,7 +3972,7 @@ extern f32 dotProduct3(f32,f32,f32,f32,f32,f32);
 extern s32 KERNEL_GetTimeMs(void);
 extern void MRModel_SetInstanceTransform(s32,f32*), MRModel_SubmitInstanceWithTexture(s32,f32*,s32);
 extern s32 targetModelTexture, targetModelHandle;
-extern f32 sTwoPi,sZeroPointFive,sOneScale,sZeroPointSevenFive,lbl_80561700;
+extern f32 sTwoPi,sZeroPointFive,sOneScale,sZeroPointSevenFive,sZeroPointZeroZeroOne;
 extern f64 sOneDouble,lbl_80561708;
 #pragma push
 #pragma dont_inline off
@@ -4000,7 +4000,7 @@ void drawTargetModelInstances(void *positionPtr, s32 useTexture, s32 useRealtime
     position[2] = p2;
 
     if (useRealtimeClock != 0) {
-        time = lbl_80561700 * (f32)KERNEL_GetTimeMs();
+        time = sZeroPointZeroZeroOne * (f32)KERNEL_GetTimeMs();
     } else {
         time = getGameTimeSeconds();
     }
