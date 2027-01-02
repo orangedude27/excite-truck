@@ -2283,22 +2283,24 @@ void updateCameraPerFrame(Camera *cam, unsigned char *useViewIndex, int camIndex
   float gz;
   float gy;
   float gx;
-  *((R9_80267EF8 *) ((Camera *) cam)->xform0C0.m) = *((R9_80267EF8 *) (subject + 0x3c));
-  ((Camera *) cam)->xform0C0.pos = *((V3_80267EF8 *) (subject + 0x60));
+  /* the working transform starts as a copy of the followed object's rotation and origin */
+  *((R9_80267EF8 *) cam->xform0C0.m) = *((R9_80267EF8 *) (subject + 0x3c));
+  cam->xform0C0.pos = *((V3_80267EF8 *) (subject + 0x60));
+  /* the same listener vector goes to both sound slots below */
   gx = *((float *) (subject + 0x118));
-  ((Camera *) cam)->v120[3] = gx;
+  cam->v120[3] = gx;
   gy = *((float *) (subject + 0x11c));
-  ((Camera *) cam)->v120[4] = gy;
+  cam->v120[4] = gy;
   gz = *((float *) (subject + 0x120));
-  ((Camera *) cam)->v120[5] = gz;
-  ((Camera *) cam)->v120[0] = gx;
-  ((Camera *) cam)->v120[1] = gy;
-  ((Camera *) cam)->v120[2] = gz;
+  cam->v120[5] = gz;
+  cam->v120[0] = gx;
+  cam->v120[1] = gy;
+  cam->v120[2] = gz;
   {
     /* rot = (matrix at +0xC0) * (followed object's offset vector); the two branches are the
      * aliasing-safe and plain forms of the inlined 3x3-by-vector multiply (same shape as
      * Mtx3MultVec). rot and offVec never alias here, so the else form is the one that runs. */
-    float *mtx = ((Camera *) cam)->xform0C0.m;
+    float *mtx = cam->xform0C0.m;
     if (rot == offVec)
     {
       float x, y, z;
@@ -2316,9 +2318,9 @@ void updateCameraPerFrame(Camera *cam, unsigned char *useViewIndex, int camIndex
       { float y, x, m2, m5, m8, z; m5 = mtx[5]; y = offVec[1]; m2 = mtx[2]; x = offVec[0]; m8 = mtx[8]; z = offVec[2]; rot[2] = (z * m8) + ((x * m2) + (y * m5)); }
     }
   }
-  ((Camera *) cam)->xform0C0.pos.x = (((Camera *) cam)->xform0C0.pos.x) + rot[0];
-  ((Camera *) cam)->xform0C0.pos.y = (((Camera *) cam)->xform0C0.pos.y) + rot[1];
-  ((Camera *) cam)->xform0C0.pos.z = (((Camera *) cam)->xform0C0.pos.z) + rot[2];
+  cam->xform0C0.pos.x = (cam->xform0C0.pos.x) + rot[0];
+  cam->xform0C0.pos.y = (cam->xform0C0.pos.y) + rot[1];
+  cam->xform0C0.pos.z = (cam->xform0C0.pos.z) + rot[2];
   /* A change of mode or of followed subject that is not the specific 4 <-> 0x19 swap asks for a full
    * camera re-init next frame (reset flag +0x138). */
   if (((((Camera *) cam)->mode != ((Camera *) cam)->command) && ((((Camera *) cam)->mode != 4) || (((Camera *) cam)->command != 0x19))) && ((((Camera *) cam)->command != 4) || (((Camera *) cam)->mode != 0x19)))
