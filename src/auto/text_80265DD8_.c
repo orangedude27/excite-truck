@@ -1632,7 +1632,7 @@ void placeCameraMode18(void *arg0) {
 #pragma processor 750
 #pragma ppc_psq_save off
 #pragma use_lmw_stmw off
-/* Camera mode 26 (rails/ path camera): samples two camera-path keyframes, builds a ground-aligned frame
+/* Camera mode 26 (rails path camera): samples two camera-path keyframes, builds a ground-aligned frame
  * for each, averages their points and bases with an eased blend weight, interpolates the FOV between the
  * two keyframes and builds the look-at matrix into the camera. */
 void placeCameraMode26(void *arg0) {
