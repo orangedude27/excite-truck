@@ -3140,7 +3140,7 @@ case 0: break;
                         if (suddenDeathModeActive == 0 && isNearlyZero(*(f32 *)(entry + 0x108)) != 0)
                             *(f32 *)(entry + 0x94) = zero;
                         if (ringBufPeek((TimeBonusRingBuf *)(self + 0xC0), 0) != 0) {
-                            while (ringBufPeek((RingBuf8013D2C4 *)(self + 0xC0), 0) != 0 &&
+                            while (ringBufPeek((TimeBonusRingBuf *)(self + 0xC0), 0) != 0 &&
                                    hasElapsedAtLeastOneSecond((f32 *)ringBufPeek((RingBuf8013D2C4 *)(self + 0xC0), 0), now) != 0) {
                                 f32 bonusAdd = *(f32 *)((u8 *)ringBufPeek((RingBuf8013D2C4 *)(self + 0xC0), 0) + 4);
                                 *(f32 *)(self + 0x94) = *(f32 *)(self + 0x94) + bonusAdd;
