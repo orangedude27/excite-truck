@@ -7602,9 +7602,12 @@ extern void fftSplitSwapKernel(void *, void *);
 #pragma opt_lifetimes on
 #pragma opt_dead_code on
 #pragma opt_common_subs on
-void fftSplitMirrorKernel(void *arg0, void *arg1) {
-    f32 *a = (f32 *)arg0;
-    f32 *w = (f32 *)arg1;
+/* Mirror-branch butterfly kernel over 32 floats (16 complex samples): a two-level
+   split butterfly with twiddles read from `twiddles` (w[1], w[4..9]); fftSplitCoreMirror
+   uses it for quarters 1 and 3 where the forward branch uses fft32Butterfly. */
+void fftSplitMirrorKernel(void *data, void *twiddles) {
+    f32 *a = (f32 *)data;
+    f32 *w = (f32 *)twiddles;
     f32 wn4r, wk1r, wk1i, wk2r, wk2i, wk3r, wk3i;
     f32 x0r, x0i, x1r, x1i, x2r, x2i;
     f32 y0r, y0i, y1r, y1i, y2r, y2i, y3r, y3i, y4r, y4i, y5r, y5i;
