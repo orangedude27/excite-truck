@@ -62,7 +62,7 @@ void installBaseVtable(void **object) {
 #pragma push
 #pragma processor 750
 #pragma opt_propagation off
-void fn_8014452C(f32 *m, f32 ax, f32 ay, f32 az)
+void rotateMatrixByEuler(f32 *m, f32 ax, f32 ay, f32 az)
 {
   f32 b[9];
   f32 new_var;

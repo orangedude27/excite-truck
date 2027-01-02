@@ -9,7 +9,7 @@ extern void *getRaceStateBlock();
 extern void buildEulerRotationMatrix(void *, void *);
 extern void mat33Mul(float *, int *, float *);
 extern int randomInt(int, int);
-extern void fn_8014452C(int *, float, float, float);
+extern void rotateMatrixByEuler(int *, float, float, float);
 extern void velocityAtPoint(void *, float *, float *, float, float);
 extern void velocityAtPointSecondary(void *, float *, float *);
 extern void composeTransform34(void *, float *, int *, int, float, float);
@@ -723,7 +723,7 @@ void fn_8018CB3C(char *arg0) {
                 }
             }
             matVecS_8018((Vec_8018 *)rotated2, (float *)M2C_FIELD(var_r20, char **, 0), (Vec_8018 *)scaled2);
-            fn_8014452C((int *)&rotation2, rotated2[1], rotated2[0], rotated2[2]);
+            rotateMatrixByEuler((int *)&rotation2, rotated2[1], rotated2[0], rotated2[2]);
             ((Transform8018 *)(var_r20 + 0x48))->rot = ((Transform8018 *)(var_r20 + 0x18))->rot;
             ((Transform8018 *)(var_r20 + 0x48))->pos = ((Transform8018 *)(var_r20 + 0x18))->pos;
             ((void (*)(void *, float *, int *))composeTransform34)(var_r20 + 0x18, (float *)(arg0 + 0x70), (int *)&rotation2);
@@ -768,7 +768,7 @@ void fn_8018CB3C(char *arg0) {
                 }
             }
             matVecS_8018((Vec_8018 *)rotated4, (float *)M2C_FIELD(var_r20, char **, 0), (Vec_8018 *)scaled4);
-            fn_8014452C((int *)&rotation4, rotated4[1], rotated4[0], rotated4[2]);
+            rotateMatrixByEuler((int *)&rotation4, rotated4[1], rotated4[0], rotated4[2]);
             ((Transform8018 *)(var_r20 + 0x48))->rot = ((Transform8018 *)(var_r20 + 0x18))->rot;
             ((Transform8018 *)(var_r20 + 0x48))->pos = ((Transform8018 *)(var_r20 + 0x18))->pos;
             if (M2C_FIELD(((void *(*)(void))getRaceStateBlock)(), int *, 0x10) & 2) {
@@ -812,12 +812,11 @@ void fn_8018DA5C(char *arg0, char *arg1)
   float rx;
   float ry;
   float rz;
-  float smooth = 0.8f;
   for (n_b = 0; n_b < (*((int *) (((char *) arg0) + 0x5f8))); n_b++)
   {
-    rx = (*((float *) (((char *) p) + 0xd94))) * smooth;
-    ry = (*((float *) (((char *) p) + 0xd98))) * smooth;
-    rz = (*((float *) (((char *) p) + 0xd9c))) * smooth;
+    rx = (*((float *) (((char *) p) + 0xd94))) * 0.8f;
+    ry = (*((float *) (((char *) p) + 0xd98))) * 0.8f;
+    rz = (*((float *) (((char *) p) + 0xd9c))) * 0.8f;
     *((float *) (((char *) p) + 0xd94)) = rx + ((1.0f - 0.8f) * (*((float *) (((char *) p) + 0x5fc))));
     *((float *) (((char *) p) + 0xd98)) = ry + ((1.0f - 0.8f) * (*((float *) (((char *) p) + 0x600))));
     *((float *) (((char *) p) + 0xd9c)) = rz + ((1.0f - 0.8f) * (*((float *) (((char *) p) + 0x604))));
@@ -873,7 +872,6 @@ void fn_8018DA5C(char *arg0, char *arg1)
     typedef struct { float m[9]; } Mtx33_8018;
     typedef struct { Mtx33_8018 rot; Vec_8018 pos; } Transform8018;
     float blend = animLerpFraction;
-    float one = 1.0f;
     char *table = (char *) gBodyPartDefs;
     char *entry = arg0 + 0x152c;
     int i;
@@ -899,25 +897,26 @@ void fn_8018DA5C(char *arg0, char *arg1)
       {
         int index = (*((int *) (((char *) arg1) + 0xa78)))++;
         char *dest = (arg1 + (index * 0x34)) + 0xa7c;
-        if (((float) fabs(blend - one)) <= s_floatEpsilon)
+        if (((float) fabs(blend - 1.0f)) <= s_floatEpsilon)
         {
           ((Transform8018 *) dest)->rot = ((Transform8018 *) (((char *) entry) + 0x18))->rot;
           ((Transform8018 *) dest)->pos = ((Transform8018 *) (((char *) entry) + 0x18))->pos;
         }
         else
         {
-          float tmp[12];
-          float *b = (float *) (entry + 0x48);
+          Transform8018 tmp;
+          float *d = tmp.rot.m;
           float *a = (float *) (entry + 0x18);
+          float *b = (float *) (entry + 0x48);
           int k;
           for (k = 0; k < 12; k++)
           {
             float t1 = a[k], t0 = b[k];
-            tmp[k] = t0 + (blend * (t1 - t0));
+            d[k] = t0 + (blend * (t1 - t0));
           }
 
-          ((Transform8018 *) dest)->rot = ((Transform8018 *) tmp)->rot;
-          ((Transform8018 *) dest)->pos = ((Transform8018 *) tmp)->pos;
+          ((Transform8018 *) dest)->rot = tmp.rot;
+          ((Transform8018 *) dest)->pos = tmp.pos;
         }
         *((int *) (((char *) ((arg1 + (index * 0x34)) + 0xa7c)) + 0x30)) = 1 << (*((int *) (((char *) table) + 8)));
       }
@@ -1848,49 +1847,86 @@ loop_80:
     }
 }
 
-void fn_8018F2C0(void *arg0, void *arg1) {
-    unsigned char *p = (unsigned char *)arg1;
-    char *s = (char *)arg1;
-    char *d = (char *)arg0;
+void fn_8018F2C0(void *__restrict arg0, const void *__restrict arg1) {
+    struct ColorByte {
+        unsigned char r, g, b, a;
+    };
+    struct CarState {
+        struct ColorByte colors[164];
+        float f290;
+        float f294;
+        int f298;
+        int f29C;
+        unsigned char partFlags[17];
+    };
+    struct CarPart {
+        unsigned char dirty;
+        unsigned char pad[3];
+        int state;
+        unsigned char pad2[0x78];
+    };
+    struct Car {
+        unsigned char pad0[0x5F8];
+        int colorCount;
+        struct { float x, y, z; } colors[162];
+        struct { float x, y, z; } colorsCopy[162];
+        unsigned char pad1[0x78];
+        struct CarPart parts[17];
+        unsigned char pad2[0x18];
+        int f1E3C;
+        unsigned char pad3[0x84C];
+        int f268C;
+        float f2690;
+        float f2694;
+        float f2698;
+    };
+    struct Car *__restrict car = (struct Car *__restrict)arg0;
+    const struct CarState *__restrict state = (const struct CarState *__restrict)arg1;
     int i;
-    float f = *(float *)(s + 0x290);
-    *(float *)(d + 0x2690) = f;
-    *(float *)(d + 0x2694) = f;
-    *(int *)(d + 0x268C) = *(int *)(s + 0x298);
-    *(float *)(d + 0x2698) = *(float *)(s + 0x294);
-    for (i = 0; i < *(int *)((char *)arg0 + 0x5F8); i++) {
-        float r, g, b;
-        r = Chan_8018F2C0(p[0]);
-        *(float *)(d + 0x5FC) = r;
-        g = Chan_8018F2C0(p[1]);
-        *(float *)(d + 0x600) = g;
-        b = Chan_8018F2C0(p[2]);
-        *(float *)(d + 0x604) = b;
-        *(float *)(d + 0xD94) = *(float *)(d + 0x5FC);
-        *(float *)(d + 0xD98) = *(float *)(d + 0x600);
-        *(float *)(d + 0xD9C) = b;
-        p += 4;
-        d += 0xC;
+    float t;
+    float f;
+    float rangeMin;
+    float rangeSpan;
+    float byteScale;
+    float fZero;
+    float fOne;
+
+    f = state->f290;
+    car->f2690 = f;
+    car->f2694 = f;
+    car->f2698 = state->f294;
+    car->f268C = state->f298;
+
+    rangeMin = -0.508f;
+    rangeSpan = 1.016f;
+    byteScale = 255.0f;
+    fZero = 0.0f;
+    fOne = 1.0f;
+
+    for (i = 0; i < car->colorCount; i++) {
+        t = (fOne < (((float)state->colors[i].r - fZero) / byteScale)) ? fOne : (((float)state->colors[i].r - fZero) / byteScale);
+        t = (t > fZero) ? t : fZero;
+        car->colors[i].x = rangeMin + t * rangeSpan;
+
+        t = (fOne < (((float)state->colors[i].g - fZero) / byteScale)) ? fOne : (((float)state->colors[i].g - fZero) / byteScale);
+        t = (t > fZero) ? t : fZero;
+        car->colors[i].y = rangeMin + t * rangeSpan;
+
+        t = (fOne < (((float)state->colors[i].b - fZero) / byteScale)) ? fOne : (((float)state->colors[i].b - fZero) / byteScale);
+        t = (t > fZero) ? t : fZero;
+        t = rangeMin + t * rangeSpan;
+        car->colors[i].z = t;
+
+        car->colorsCopy[i].x = car->colors[i].x;
+        car->colorsCopy[i].y = car->colors[i].y;
+        car->colorsCopy[i].z = t;
     }
-    d = (char *)arg0;
-    *(int *)(d + 0x15A8) = ((unsigned char *)s)[0x2A0]; *(char *)(d + 0x15A4) = 0;
-    *(int *)(d + 0x1628) = ((unsigned char *)s)[0x2A1]; *(char *)(d + 0x1624) = 0;
-    *(int *)(d + 0x16A8) = ((unsigned char *)s)[0x2A2]; *(char *)(d + 0x16A4) = 0;
-    *(int *)(d + 0x1728) = ((unsigned char *)s)[0x2A3]; *(char *)(d + 0x1724) = 0;
-    *(int *)(d + 0x17A8) = ((unsigned char *)s)[0x2A4]; *(char *)(d + 0x17A4) = 0;
-    *(int *)(d + 0x1828) = ((unsigned char *)s)[0x2A5]; *(char *)(d + 0x1824) = 0;
-    *(int *)(d + 0x18A8) = ((unsigned char *)s)[0x2A6]; *(char *)(d + 0x18A4) = 0;
-    *(int *)(d + 0x1928) = ((unsigned char *)s)[0x2A7]; *(char *)(d + 0x1924) = 0;
-    *(int *)(d + 0x19A8) = ((unsigned char *)s)[0x2A8]; *(char *)(d + 0x19A4) = 0;
-    *(int *)(d + 0x1A28) = ((unsigned char *)s)[0x2A9]; *(char *)(d + 0x1A24) = 0;
-    *(int *)(d + 0x1AA8) = ((unsigned char *)s)[0x2AA]; *(char *)(d + 0x1AA4) = 0;
-    *(int *)(d + 0x1B28) = ((unsigned char *)s)[0x2AB]; *(char *)(d + 0x1B24) = 0;
-    *(int *)(d + 0x1BA8) = ((unsigned char *)s)[0x2AC]; *(char *)(d + 0x1BA4) = 0;
-    *(int *)(d + 0x1C28) = ((unsigned char *)s)[0x2AD]; *(char *)(d + 0x1C24) = 0;
-    *(int *)(d + 0x1CA8) = ((unsigned char *)s)[0x2AE]; *(char *)(d + 0x1CA4) = 0;
-    *(int *)(d + 0x1D28) = ((unsigned char *)s)[0x2AF]; *(char *)(d + 0x1D24) = 0;
-    *(int *)(d + 0x1DA8) = ((unsigned char *)s)[0x2B0]; *(char *)(d + 0x1DA4) = 0;
-    *(int *)(d + 0x1E3C) = *(int *)(s + 0x29C);
+
+    for (i = 0; i < 17; i++) {
+        car->parts[i].state = state->partFlags[i];
+        car->parts[i].dirty = 0;
+    }
+    car->f1E3C = state->f29C;
 }
 extern float lbl_80561F88;
 extern float lbl_80562038;
