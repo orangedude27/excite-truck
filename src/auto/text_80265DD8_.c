@@ -189,7 +189,7 @@ extern float lbl_80499980[8];
 extern float lbl_80563C6C;
 extern float lbl_80563C20;
 typedef struct { int w[12]; } W12_802693F4;
-void updateCameraPerFrame();
+void updateCameraPerFrame(Camera *cam, unsigned char *useViewIndex, int camIndex);
 extern void NoiseWalk_Reset(void*);
 extern float lbl_80563C24;
 extern float lbl_80563C44;
