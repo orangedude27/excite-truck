@@ -10189,7 +10189,16 @@ extern "C" void parseQuotedFieldTable(void *);
 extern "C" void *__ct__Q36nw4hbm3lyt19ArcResourceAccessorFv(void *);
 extern "C" s32 arcResourceAccessorAttach(void *, void *, const char *);
 extern "C" void *fn_800D6EEC(void *);
-extern "C" char lbl_805597B8[];
+extern "C" { __declspec(section ".sdata") extern char lbl_805597B8[]; }
+static inline bool isDerivedFrom_800C6CE8(const void *const *typeInfo, const void *target) {
+    while (typeInfo != NULL) {
+        if (typeInfo == target) {
+            return true;
+        }
+        typeInfo = (const void *const *)(*typeInfo);
+    }
+    return false;
+}
 extern "C" char *gameStrcat(char *, const char *);
 extern "C" void *initHomeButtonFrameController(void *);
 extern "C" void *FindGroupByName__Q36nw4hbm3lyt14GroupContainerFPCc(void *, const char *);
@@ -10202,66 +10211,363 @@ extern "C" void PSMTXIdentity(f32 (*)[4]);
 extern "C" s32 lbl_802F4528[];
 extern "C" u8 lbl_8031E700[];
 extern "C" s32 gSentinelStateNode;
-void fn_800C6CE8(void *arg0)
-{
-  char *p = (char *) arg0;
-  register u8 *strings = lbl_8031D840;
-  register void *acc;
-  register void *container;
-  register void *r;
-  register volatile int i;
-  unsigned char *temp;
-  ((char *) arg0)[0x8b] = 0;
-  p[0x8c] = 0;
-  p[0x8d] = 0;
-  temp = (unsigned char *) arg0;
-  parseHomeButtonConfig(temp);
-  parseQuotedFieldTable(arg0);
-  acc = MEMAllocFromAllocator(gHomeButtonAllocatorPtr, 0xb0);
-  if (acc != 0)
-  {
-    acc = __ct__Q36nw4hbm3lyt19ArcResourceAccessorFv(acc);
-  }
-  *((void **) (p + 0x1f4)) = acc;
-  if (acc == 0)
-  {
-    Panic__Q26nw4hbm2dbFPCciPCce((const char *) strings, 0x24c, (const char *) (strings + 0xb70));
-  }
-  arcResourceAccessorAttach(acc, *((void **) (p + 4)), lbl_805597B8);
-  if ((*((int *) ((*((char **) (p + 4))) + 0x20))) == 0)
-  {
-    register char *pane;
-    pane = p + 0x1e4;
-    i = 0;
-    loop_goto_1:
-    if (i < 4)
+#pragma push
+#pragma optimize_for_size on
+void fn_800C6CE8(void *arg0) {
+    struct ArcAccessor {
+        virtual void v0();
+        virtual void *getResource(u32, const char *, u32 *);
+    };
+    struct LayoutObj {
+        virtual void v0();
+        virtual void build(const void *, void *);
+        virtual void *createAnimTransform(const void *, void *);
+    };
+    struct PaneObj {
+        virtual void v0();
+        virtual const void *const *getRuntimeTypeInfo();
+        virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5();
+        virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9();
+        virtual void v10(); virtual void v11(); virtual void v12();
+        virtual void *findPaneByName(const char *, s32);
+        virtual void v14();
+        virtual void bindAnimation(void *, s32);
+    };
+    struct TextBoxObj {
+        virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+        virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+        virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+        virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+        virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+        virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
+        virtual void v24();
+        virtual void setString(const u16 *, u16);
+    };
+    struct EventHandlerObj {
+        virtual void v0();
+        virtual void setManager(void *);
+    };
+    struct PaneManagerObj {
+        virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+        virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+        virtual void v8(); virtual void v9(); virtual void v10();
+        virtual void setAllTriggerTarget(s32);
+        virtual void v12();
+        virtual void createLayoutScene(void *);
+        virtual void *getPaneComponentByPane(void *);
+        virtual void v15();
+        virtual void setDrawInfo(void *);
+    };
+    struct PaneComponentObj {
+        virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+        virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+        virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+        virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+        virtual void v16(); virtual void v17();
+        virtual void setTriggerTarget(s32);
+    };
+    struct Node {
+        Node *next;
+        u32 pad;
+        void *object;
+    };
+    struct Vec2 {
+        f32 x;
+        f32 y;
+    };
+    struct Mtx34 {
+        f32 m[3][4];
+    };
+    struct DrawInfoFlags {
+        u8 pad : 2;
+        u8 locationAdjust : 1;
+        u8 pad2 : 5;
+    };
+
+    u8 *p = (u8 *)arg0;
+    u8 *strings = lbl_8031D840;
+    char anmName[0x40];
+
+    p[0x8b] = 0;
+    p[0x8c] = 0;
+    p[0x8d] = 0;
+    parseHomeButtonConfig(p);
+    parseQuotedFieldTable(p);
+
     {
-      void *q = MEMAllocFromAllocator(gHomeButtonAllocatorPtr, 0x24);
-      if (q != 0)
-      {
-        q = fn_800D6EEC(q);
-      }
-      *((void **) pane) = q;
-      pane += 4;
-      if (q == 0)
-      {
-        Panic__Q26nw4hbm2dbFPCciPCce((const char *) strings, 0x258, (const char *) (strings + 0xb98));
-      }
-      i++;
-      goto loop_goto_1;
+        void *acc = MEMAllocFromAllocator(gHomeButtonAllocatorPtr, 0xb0);
+        if (acc != NULL) {
+            if (acc != NULL) {
+                acc = __ct__Q36nw4hbm3lyt19ArcResourceAccessorFv(acc);
+            }
+            *(void **)(p + 0x1f4) = acc;
+        }
+    }
+    if (*(void **)(p + 0x1f4) == NULL) {
+        Panic__Q26nw4hbm2dbFPCciPCce((const char *)strings, 0x24c, (const char *)(strings + 0xb70));
+    }
+    arcResourceAccessorAttach(*(void **)(p + 0x1f4), **(void ***)(p + 4), lbl_805597B8);
+
+    if (*(s32 *)(*(u8 **)(p + 4) + 0x20) == 0) {
+        for (s32 i = 0; i < 4; i++) {
+            void *lyt = MEMAllocFromAllocator(gHomeButtonAllocatorPtr, 0x24);
+            if (lyt != NULL) {
+                if (lyt != NULL) {
+                    lyt = fn_800D6EEC(lyt);
+                }
+                ((void **)(p + 0x1e4))[i] = lyt;
+            }
+            if (((void **)(p + 0x1e4))[i] == NULL) {
+                Panic__Q26nw4hbm2dbFPCciPCce((const char *)strings, 0x258, (const char *)(strings + 0xb98));
+            }
+            void *res = ((ArcAccessor *)(*(void **)(p + 0x1f4)))->getResource(0, ((const char **)(strings + 0x110))[i], NULL);
+            ((LayoutObj *)(((void **)(p + 0x1e4))[i]))->build(res, *(void **)(p + 0x1f4));
+        }
     }
 
-  }
-  container = MEMAllocFromAllocator(gHomeButtonAllocatorPtr, 0x24);
-  if (container != 0)
-  {
-    container = fn_800D6EEC(container);
-  }
-  *((void **) (p + 0x1e0)) = container;
-  r = ((void *(*)(void *, void *, void *, void *)) ((void ***) acc)[0][3])(acc, 0, p + 0xa4, 0);
-  ((void *(*)(void *, void *, void *, void *)) ((void ***) container)[0][3])(container, r, acc, 0);
-}
+    {
+        void *mainLyt = MEMAllocFromAllocator(gHomeButtonAllocatorPtr, 0x24);
+        if (mainLyt != NULL) {
+            if (mainLyt != NULL) {
+                mainLyt = fn_800D6EEC(mainLyt);
+            }
+            *(void **)(p + 0x1e0) = mainLyt;
+        }
+    }
+    {
+        void *res = ((ArcAccessor *)(*(void **)(p + 0x1f4)))->getResource(0, *(const char **)(p + 0xa4), NULL);
+        ((LayoutObj *)(*(void **)(p + 0x1e0)))->build(res, *(void **)(p + 0x1f4));
+    }
 
+    for (s32 i = 0; i < *(s32 *)(p + 0xc); i++) {
+        strcpy(anmName, *(const char **)(p + 0xa8));
+        gameStrcat(anmName, ((const char **)(strings + 0x26c))[lbl_802F4528[i * 2 + 1]]);
+        void *anmRes = ((ArcAccessor *)(*(void **)(p + 0x1f4)))->getResource(0, anmName, NULL);
+        if (anmRes == NULL) {
+            Panic__Q26nw4hbm2dbFPCciPCce((const char *)strings, 0x276, (const char *)(strings + 0xbc4));
+        }
+        {
+            void *ctrl = MEMAllocFromAllocator(gHomeButtonAllocatorPtr, 0x28);
+            if (ctrl != NULL) {
+                if (ctrl != NULL) {
+                    ctrl = initHomeButtonFrameController(ctrl);
+                }
+                ((void **)(p + 0x268))[i] = ctrl;
+            }
+        }
+        if (((void **)(p + 0x268))[i] == NULL) {
+            Panic__Q26nw4hbm2dbFPCciPCce((const char *)strings, 0x27c, (const char *)(strings + 0xbf0));
+        }
+        *(void **)((u8 *)(((void **)(p + 0x268))[i]) + 0x24) =
+            ((LayoutObj *)(*(void **)(p + 0x1e0)))->createAnimTransform(anmRes, *(void **)(p + 0x1f4));
+        *(void **)((u8 *)(((void **)(p + 0x268))[i]) + 0x20) =
+            FindGroupByName__Q36nw4hbm3lyt14GroupContainerFPCc(
+                *(void **)(*(u8 **)(p + 0x1e0) + 0x14),
+                ((const char **)(strings + 0x210))[lbl_802F4528[i * 2]]);
+        {
+            u8 *group = (u8 *)(*(void **)((u8 *)(((void **)(p + 0x268))[i]) + 0x20));
+            Node *node = *(Node **)(group + 0x10);
+            Node *end = (Node *)(group + 0x10);
+            while (node != end) {
+                if (node == NULL) {
+                    Panic__Q26nw4hbm2dbFPCciPCce(lbl_8031E764, 0x23D, lbl_8031E740);
+                }
+                ((PaneObj *)node->object)->bindAnimation(*(void **)((u8 *)(((void **)(p + 0x268))[i]) + 0x24), 0);
+                node = node->next;
+            }
+        }
+        initValueSpec(
+            ((void **)(p + 0x268))[i],
+            0,
+            (f32)animTransformGetFrameSize(*(void **)((u8 *)(((void **)(p + 0x268))[i]) + 0x24)),
+            0.0f,
+            *(f32 *)(*(u8 **)(p + 4) + 0x28));
+    }
+
+    for (s32 i = 0; i < 0x4a; i++) {
+        strcpy(anmName, *(const char **)(p + 0xa8));
+        gameStrcat(anmName, ((const char **)(strings + 0x6d0))[lbl_802F4588[i * 2 + 1]]);
+        void *anmRes = ((ArcAccessor *)(*(void **)(p + 0x1f4)))->getResource(0, anmName, NULL);
+        if (anmRes == NULL) {
+            Panic__Q26nw4hbm2dbFPCciPCce((const char *)strings, 0x296, (const char *)(strings + 0xbc4));
+        }
+        {
+            void *ctrl = MEMAllocFromAllocator(gHomeButtonAllocatorPtr, 0x28);
+            if (ctrl != NULL) {
+                if (ctrl != NULL) {
+                    ctrl = initHomeButtonFrameController(ctrl);
+                }
+                ((void **)(p + 0x298))[i] = ctrl;
+            }
+        }
+        if (((void **)(p + 0x298))[i] == NULL) {
+            Panic__Q26nw4hbm2dbFPCciPCce((const char *)strings, 0x29c, (const char *)(strings + 0xc20));
+        }
+        *(void **)((u8 *)(((void **)(p + 0x298))[i]) + 0x24) =
+            ((LayoutObj *)(*(void **)(p + 0x1e0)))->createAnimTransform(anmRes, *(void **)(p + 0x1f4));
+        *(void **)((u8 *)(((void **)(p + 0x298))[i]) + 0x20) =
+            FindGroupByName__Q36nw4hbm3lyt14GroupContainerFPCc(
+                *(void **)(*(u8 **)(p + 0x1e0) + 0x14),
+                ((const char **)(strings + 0x888))[lbl_802F4588[i * 2]]);
+        {
+            u8 *group = (u8 *)(*(void **)((u8 *)(((void **)(p + 0x298))[i]) + 0x20));
+            Node *node = *(Node **)(group + 0x10);
+            Node *end = (Node *)(group + 0x10);
+            while (node != end) {
+                if (node == NULL) {
+                    Panic__Q26nw4hbm2dbFPCciPCce(lbl_8031E764, 0x23D, lbl_8031E740);
+                }
+                ((PaneObj *)node->object)->bindAnimation(*(void **)((u8 *)(((void **)(p + 0x298))[i]) + 0x24), 0);
+                node = node->next;
+            }
+        }
+        initValueSpec(
+            ((void **)(p + 0x298))[i],
+            0,
+            (f32)animTransformGetFrameSize(*(void **)((u8 *)(((void **)(p + 0x298))[i]) + 0x24)),
+            0.0f,
+            *(f32 *)(*(u8 **)(p + 4) + 0x28));
+    }
+
+    for (s32 i = 0; i < 0xf; i++) {
+        strcpy(anmName, *(const char **)(p + 0xa8));
+        gameStrcat(anmName, ((const char **)(strings + 0x3b0))[i]);
+        void *anmRes = ((ArcAccessor *)(*(void **)(p + 0x1f4)))->getResource(0, anmName, NULL);
+        if (anmRes == NULL) {
+            Panic__Q26nw4hbm2dbFPCciPCce((const char *)strings, 0x2b6, (const char *)(strings + 0xbc4));
+        }
+        {
+            void *ctrl = MEMAllocFromAllocator(gHomeButtonAllocatorPtr, 0x28);
+            if (ctrl != NULL) {
+                if (ctrl != NULL) {
+                    ctrl = initHomeButtonFrameController(ctrl);
+                }
+                ((void **)(p + 0x3c0))[i] = ctrl;
+            }
+        }
+        if (((void **)(p + 0x3c0))[i] == NULL) {
+            Panic__Q26nw4hbm2dbFPCciPCce((const char *)strings, 0x2bc, (const char *)(strings + 0xc50));
+        }
+        *(void **)((u8 *)(((void **)(p + 0x3c0))[i]) + 0x24) =
+            ((LayoutObj *)(*(void **)(p + 0x1e0)))->createAnimTransform(anmRes, *(void **)(p + 0x1f4));
+        *(void **)((u8 *)(((void **)(p + 0x3c0))[i]) + 0x20) =
+            FindGroupByName__Q36nw4hbm3lyt14GroupContainerFPCc(
+                *(void **)(*(u8 **)(p + 0x1e0) + 0x14),
+                ((const char **)(strings + 0x4c0))[i]);
+        {
+            u8 *group = (u8 *)(*(void **)((u8 *)(((void **)(p + 0x3c0))[i]) + 0x20));
+            Node *node = *(Node **)(group + 0x10);
+            Node *end = (Node *)(group + 0x10);
+            while (node != end) {
+                if (node == NULL) {
+                    Panic__Q26nw4hbm2dbFPCciPCce(lbl_8031E764, 0x23D, lbl_8031E740);
+                }
+                ((PaneObj *)node->object)->bindAnimation(*(void **)((u8 *)(((void **)(p + 0x3c0))[i]) + 0x24), 0);
+                node = node->next;
+            }
+        }
+        initValueSpec(
+            ((void **)(p + 0x3c0))[i],
+            0,
+            (f32)animTransformGetFrameSize(*(void **)((u8 *)(((void **)(p + 0x3c0))[i]) + 0x24)),
+            0.0f,
+            *(f32 *)(*(u8 **)(p + 4) + 0x28));
+    }
+
+    {
+        void *eh = MEMAllocFromAllocator(gHomeButtonAllocatorPtr, 0xc);
+        if (eh != NULL) {
+            if (eh != NULL) {
+                *(void **)eh = lbl_8031E700;
+                *(void **)((u8 *)eh + 8) = p;
+            }
+            *(void **)(p + 0x1fc) = eh;
+        }
+    }
+    if (*(void **)(p + 0x1fc) == NULL) {
+        Panic__Q26nw4hbm2dbFPCciPCce((const char *)strings, 0x2d3, (const char *)(strings + 0xc84));
+    }
+
+    {
+        void *pm = MEMAllocFromAllocator(gHomeButtonAllocatorPtr, 0x2c);
+        if (pm != NULL) {
+            if (pm != NULL) {
+                void *ev = *(void **)(p + 0x1fc);
+                *(const void **)pm = lbl_8031E83C;
+                *(void **)((u8 *)pm + 4) = ev;
+                *(void **)((u8 *)pm + 0x14) = gHomeButtonAllocatorPtr;
+                if (ev != NULL) {
+                    ((EventHandlerObj *)ev)->setManager(pm);
+                }
+                List_Init__Q26nw4hbm2utFPQ36nw4hbm2ut4ListUs((u8 *)pm + 8, 8);
+                *(const void **)pm = lbl_8031E7E8;
+                *(s32 *)((u8 *)pm + 0x24) = 0;
+                List_Init__Q26nw4hbm2utFPQ36nw4hbm2ut4ListUs((u8 *)pm + 0x18, 8);
+            }
+            *(void **)(p + 0x1f8) = pm;
+        }
+    }
+    if (*(void **)(p + 0x1f8) == NULL) {
+        Panic__Q26nw4hbm2dbFPCciPCce((const char *)strings, 0x2da, (const char *)(strings + 0xcb8));
+    }
+
+    ((PaneManagerObj *)(*(void **)(p + 0x1f8)))->createLayoutScene(*(void **)(p + 0x1e0));
+    ((PaneManagerObj *)(*(void **)(p + 0x1f8)))->setAllTriggerTarget(0);
+
+    for (s32 i = 0; i < *(s32 *)(p + 8); i++) {
+        void *pane = ((PaneObj *)(*(void **)(*(u8 **)(p + 0x1e0) + 0x10)))->findPaneByName(((const char **)(strings + 0x150))[i], 1);
+        void *comp = ((PaneManagerObj *)(*(void **)(p + 0x1f8)))->getPaneComponentByPane(pane);
+        ((PaneComponentObj *)comp)->setTriggerTarget(1);
+    }
+
+    {
+        void *spk = MEMAllocFromAllocator(gHomeButtonAllocatorPtr, 0x1f8);
+        if (spk != NULL) {
+            if (spk != NULL) {
+                spk = createRemoteSpk(spk, *(void **)(*(u8 **)(p + 4) + 4));
+            }
+            *(void **)(p + 0x264) = spk;
+        }
+    }
+
+    for (s32 i = 0; i < 4; i++) {
+        void *ctrl = MEMAllocFromAllocator(gHomeButtonAllocatorPtr, 0x48);
+        if (ctrl != NULL) {
+            if (ctrl != NULL) {
+                ctrl = homeButtonControllerConstructor(ctrl, i, *(void **)(p + 0x264));
+            }
+            ((void **)(p + 0x254))[i] = ctrl;
+        }
+    }
+
+    ((PaneManagerObj *)(*(void **)(p + 0x1f8)))->setDrawInfo(p + 0x200);
+    {
+        Vec2 scale;
+        Mtx34 mtx;
+        scale.x = 1.0f / *(f32 *)(*(u8 **)(p + 4) + 0x2c);
+        scale.y = 1.0f;
+        ((DrawInfoFlags *)(p + 0x250))->locationAdjust = p[0x87];
+        *(Vec2 *)(p + 0x244) = scale;
+        PSMTXIdentity(mtx.m);
+        *(Mtx34 *)(p + 0x204) = mtx;
+    }
+
+    for (s32 i = 0; i < 3; i++) {
+        void *pane = ((PaneObj *)(*(void **)(*(u8 **)(p + 0x1e0) + 0x10)))->findPaneByName(((const char **)(strings + 0xa24))[i], 1);
+        const void *const *typeInfo = ((PaneObj *)pane)->getRuntimeTypeInfo();
+        s32 isTextBox = 0;
+        while (typeInfo != NULL) {
+            if (typeInfo == (const void *const *)&gSentinelStateNode) {
+                isTextBox = 1;
+                break;
+            }
+            typeInfo = (const void *const *)(*typeInfo);
+        }
+        void *textBox = isTextBox ? pane : NULL;
+        ((TextBoxObj *)textBox)->setString(*(const u16 **)(p + *(s32 *)(*(u8 **)(p + 4) + 0x1c) * 0x18 + i * 4 + 0xb0), 0);
+    }
+}
+#pragma pop
 /* CodeWarrior deleting-destructor helper copy: frees the object through fn_80128668 when deleteFlag > 0, then returns the object pointer. */ extern "C" s32 deleteObjectIfDeleting2(s32 object, s32 deleteFlag) {
     /* CodeWarrior deleting-destructor helper: free the object with MemFree when deleting, then return it. */
     if (object != 0 && deleteFlag > 0) {
