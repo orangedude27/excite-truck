@@ -8185,6 +8185,10 @@ void fftRealPairFold(s32 binCount, f32 *spectrum, s32 cosTableLen, f32 *cosTable
     spectrum[halfCount] *= cosTable[0];
 }
 #pragma pop
+/* Decode one 8x8 IDCT block: dequantize the s16 coefficients `inp` with `quantp`
+   (products shifted >>11), run the row-wise 1D inverse DCT into a temporary array,
+   then the column-wise pass, writing rounded 8-bit pixels to `outp` at `stridep`
+   byte intervals. */
 void idct8x8Block(void *outp, void *stridep, void *inp, void *quantp) {
     u8 *out = outp;
     s32 stride = (s32)stridep;
