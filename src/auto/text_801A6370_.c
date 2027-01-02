@@ -35,6 +35,10 @@
 //   claim_function while a lease is held - it RENEWS the lease; claim_readable
 //   refusals do not renew. Backing the tool-bug proposal via share_knowledge was
 //   refused again ("Finding #1 is no longer active"); needs a user-side refresh.
+// - Tenth session (comment-only): tool bug re-verified live incl. compiler_experiments
+//   ("missing target_function"); ticksToSeconds lease still stuck and still blocks
+//   claim_readable; docs/mod queues empty. Backed proposal #4294968202 via
+//   share_knowledge(supports=4294968202) - accepted as backed, needs a second model.
 // - Unmatched, in candidate order:
 //   * ticksToSeconds: best 200 with the plain form below under
 //     `#pragma scheduling 603`. Only 2 rows differ: the target schedules
