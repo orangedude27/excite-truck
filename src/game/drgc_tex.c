@@ -733,7 +733,7 @@ void prepareC4TextureForGx(void *textureSource, int formatTag) {
   freeNewArrayBlock(tmp);
 }
 #pragma unroll reset
-extern char lbl_8034C5AC[];
+extern char sPal8TmpName[];
 /* Prepares an 8-bit paletted (C8) drgc source texture for GX in place: byte-swaps the
    256-entry RGBA8888 palette, then rewrites the linear image into GX 4x8 tiled order
    through a temporary copy. formatTag is unused (shared C4/C8 dispatch signature). */
@@ -759,7 +759,7 @@ void prepareC8TextureForGx(void *textureSource, int formatTag)
   }
 
   setHeapPendingSize(0x20);
-  linearImage = (unsigned char *) operatorNewArray((void *) (width * height), lbl_8034C5AC);
+  linearImage = (unsigned char *) operatorNewArray((void *) (width * height), sPal8TmpName);
   memcpy(linearImage, imageData, width * height);
   for (i = 0; i < height; i++)
   {
