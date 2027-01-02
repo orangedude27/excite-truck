@@ -3315,7 +3315,7 @@ s32 deleteTextEntryRecord(s32, s32);
 
 #pragma pop
 #pragma push
-extern f32 sTwoPi, lbl_805616E0, sEightSeconds, lbl_805616E8, lbl_805616B8;
+extern f32 sTwoPi, lbl_805616E0, sEightSeconds, lbl_805616E8, kNegativeOne;
 extern f32 lbl_805616F8, lbl_80559EC8;
 extern f64 lbl_805616F0;
 extern double sin(double), cos(double), floor(double);
@@ -3516,7 +3516,7 @@ void fn_80150BDC(const void *arg0) {
     f1 = *(f32 *)(b + 0x10);
     if (f1 > lbl_80561648 && sCurrentGameTime > f1) {
         *(u8 *)(b + 0x8E4) = 1;
-        *(f32 *)(b + 0x10) = lbl_805616B8;
+        *(f32 *)(b + 0x10) = kNegativeOne;
         *(f32 *)(b + 0x8D4) = *(f32 *)(b + 0x8DC) - lbl_805616F8;
     }
     if (played == 0) {
@@ -4225,7 +4225,7 @@ extern "C" void MRModel_SetInstanceTransform(s32, f32 *);
 extern "C" void *getSceneState(void);
 #pragma cplusplus off
 extern s32 lbl_80559ED4, lbl_80559ED8;
-extern f32 lbl_8056163C, lbl_80561648, sOneScale, lbl_805616B8;
+extern f32 lbl_8056163C, lbl_80561648, sOneScale, kNegativeOne;
 #pragma push
 #pragma inline_depth(8)
 #pragma dont_inline off
@@ -4271,9 +4271,9 @@ void orientTargetModelInstances(void *arg0, f32 *arg1) {
     center[2] = bounds[4] + (bounds[5] - bounds[4]) * lbl_8056163C;
     center[1] = bounds[2] + (bounds[3] - bounds[2]) * lbl_8056163C;
     center[0] = bounds[0] + (bounds[1] - bounds[0]) * lbl_8056163C;
-    out[2] = lbl_805616B8 * center[2];
-    out[1] = lbl_805616B8 * center[1];
-    out[0] = lbl_805616B8 * center[0];
+    out[2] = kNegativeOne * center[2];
+    out[1] = kNegativeOne * center[1];
+    out[0] = kNegativeOne * center[0];
     Transform801533E8(out, out, mat.m);
     mat.m[9] = (mat.m[9] + out[0]) + center[0];
     mat.m[11] = (mat.m[11] + out[2]) + center[2];
@@ -4600,7 +4600,7 @@ extern s32 findLapNumberElement(s32);
 extern void setLapReadout(s32, s32, s32);
 extern void writeTextNumber(void *, s32, s32);
 extern void *getDifficultySceneType(void);
-extern f32 sEightSeconds, sZeroPointEight, sZeroPointThree, sZeroPointOneFive, sOneScale, lbl_80561648, lbl_805616B8, lbl_805616BC, lbl_80561674, lbl_8056163C;
+extern f32 sEightSeconds, sZeroPointEight, sZeroPointThree, sZeroPointOneFive, sOneScale, lbl_80561648, kNegativeOne, lbl_805616BC, lbl_80561674, lbl_8056163C;
 #pragma cplusplus off
 extern void hudDrawWidgetPair(s32, void *, void *, s32);
 #pragma cplusplus off
@@ -4659,7 +4659,7 @@ extern "C" s32 drawRaceStartInfoPanels(s32 arg0, s32 arg1) {
         { s32 obj; if (GetRacerCount() == 2) obj = *(volatile long *)&raceLayout2P; else obj = *(volatile long *)&raceLayout1P; detail = ((Dummy *)obj)->method(strings + 0xC60); }
         notifyScoreOverlayUpdate(GetPlayerCarIndex(arg1), 0);
         if (r28 != 0 && r27 != 0 && panel != 0 && detail != 0) {
-            smooth = (v1 < lbl_805616B8) ? lbl_805616B8 : (v1 > sOneScale) ? sOneScale : (v1 > lbl_80561648) ? (v1 * (-2.0f * v1 * v1) + 3.0f * v1 * v1) : (v1 * (-2.0f * v1 * v1) - 3.0f * v1 * v1);
+            smooth = (v1 < kNegativeOne) ? kNegativeOne : (v1 > sOneScale) ? sOneScale : (v1 > lbl_80561648) ? (v1 * (-2.0f * v1 * v1) + 3.0f * v1 * v1) : (v1 * (-2.0f * v1 * v1) - 3.0f * v1 * v1);
             GetRacerCount();
             hudPrintFormatted((void *)r28, r27, getLocalizedText(strings + 0xC74), smooth);
             formatGroupedInt(buf80, 0x14, getRankStatValue());
@@ -4672,7 +4672,7 @@ extern "C" s32 drawRaceStartInfoPanels(s32 arg0, s32 arg1) {
             *(s32 *)(buf60 + 0x1C) = *(s32 *)(panel + 0x1C);
             GetRacerCount();
             *(f32 *)(buf60 + 4) -= lbl_8056163C * measureStyledTextWidth(buf60, buf80);
-            smooth = (v1 < lbl_805616B8) ? lbl_805616B8 : (v1 > sOneScale) ? sOneScale : (v1 > lbl_80561648) ? (v1 * (-2.0f * v1 * v1) + 3.0f * v1 * v1) : (v1 * (-2.0f * v1 * v1) - 3.0f * v1 * v1);
+            smooth = (v1 < kNegativeOne) ? kNegativeOne : (v1 > sOneScale) ? sOneScale : (v1 > lbl_80561648) ? (v1 * (-2.0f * v1 * v1) + 3.0f * v1 * v1) : (v1 * (-2.0f * v1 * v1) - 3.0f * v1 * v1);
             GetRacerCount();
             hudPrintFormatted(buf60, detail, buf80, smooth);
         }
@@ -4702,9 +4702,9 @@ extern "C" s32 drawRaceStartInfoPanels(s32 arg0, s32 arg1) {
             diff = *(f32 *)(arg0 + 0x8DC) - *(f32 *)(arg0 + 0x8D4);
             maxv = lbl_80561648;
             maxv = (maxv > diff) ? maxv : diff;
-            smooth = (v1 < lbl_805616B8) ? lbl_805616B8 : (v1 > sOneScale) ? sOneScale : (v1 > lbl_80561648) ? (v1 * (-2.0f * v1 * v1) + 3.0f * v1 * v1) : (v1 * (-2.0f * v1 * v1) - 3.0f * v1 * v1);
+            smooth = (v1 < kNegativeOne) ? kNegativeOne : (v1 > sOneScale) ? sOneScale : (v1 > lbl_80561648) ? (v1 * (-2.0f * v1 * v1) + 3.0f * v1 * v1) : (v1 * (-2.0f * v1 * v1) - 3.0f * v1 * v1);
             interpolateHudEntry(buf40, detail, v344, smooth);
-            smooth = (v1 < lbl_805616B8) ? lbl_805616B8 : (v1 > sOneScale) ? sOneScale : (v1 > lbl_80561648) ? (v1 * (-2.0f * v1 * v1) + 3.0f * v1 * v1) : (v1 * (-2.0f * v1 * v1) - 3.0f * v1 * v1);
+            smooth = (v1 < kNegativeOne) ? kNegativeOne : (v1 > sOneScale) ? sOneScale : (v1 > lbl_80561648) ? (v1 * (-2.0f * v1 * v1) + 3.0f * v1 * v1) : (v1 * (-2.0f * v1 * v1) - 3.0f * v1 * v1);
             GetRacerCount();
             hudPrintFormatted((void *)r28, r27, getLocalizedText(strings + 0xC9C), smooth);
             ((void (*)(void *, f32))appendTimeToTextEntry)(buf40, maxv);
@@ -4723,7 +4723,7 @@ extern "C" s32 drawRaceStartInfoPanels(s32 arg0, s32 arg1) {
         detail = findLapNumberElement(arg1);
         if (r27 != 0 && r27 != 0 && panel != 0 && detail != 0) {
             s32 lapCount;
-            smooth = (v1 < lbl_805616B8) ? lbl_805616B8 : (v1 > sOneScale) ? sOneScale : (v1 > lbl_80561648) ? (v1 * (-2.0f * v1 * v1) + 3.0f * v1 * v1) : (v1 * (-2.0f * v1 * v1) - 3.0f * v1 * v1);
+            smooth = (v1 < kNegativeOne) ? kNegativeOne : (v1 > sOneScale) ? sOneScale : (v1 > lbl_80561648) ? (v1 * (-2.0f * v1 * v1) + 3.0f * v1 * v1) : (v1 * (-2.0f * v1 * v1) - 3.0f * v1 * v1);
             GetRacerCount();
             hudPrintFormatted((void *)r28, r27, getLocalizedText(strings + 0xCB8), smooth);
             lapCount = *(s32 *)((u8 *)getGameStateSub() + 8);
@@ -4737,7 +4737,7 @@ extern "C" s32 drawRaceStartInfoPanels(s32 arg0, s32 arg1) {
             *(s32 *)(buf8 + 0x1C) = *(s32 *)(panel + 0x1C);
             GetRacerCount();
             *(f32 *)(buf8 + 4) -= lbl_8056163C * measureStyledTextWidth(buf8, buf28);
-            smooth = (v1 < lbl_805616B8) ? lbl_805616B8 : (v1 > sOneScale) ? sOneScale : (v1 > lbl_80561648) ? (v1 * (-2.0f * v1 * v1) + 3.0f * v1 * v1) : (v1 * (-2.0f * v1 * v1) - 3.0f * v1 * v1);
+            smooth = (v1 < kNegativeOne) ? kNegativeOne : (v1 > sOneScale) ? sOneScale : (v1 > lbl_80561648) ? (v1 * (-2.0f * v1 * v1) + 3.0f * v1 * v1) : (v1 * (-2.0f * v1 * v1) - 3.0f * v1 * v1);
             GetRacerCount();
             hudPrintFormatted(buf8, detail, buf28, smooth);
             setLapReadout(arg1, 0, lapCount);
