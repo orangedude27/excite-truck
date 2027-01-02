@@ -7,7 +7,7 @@ extern s32 operatorNew(s32, void *);
 extern void fn_80128668(void *);
 extern void *gCornerNodePool;
 extern char gCornerAllocLabel[];
-extern void *sCornersName;
+extern void *gCornersTag;
 extern const f32 floatZeroPointZero;
 extern const f32 lbl_8056254C;
 extern const f32 lbl_80562550;
@@ -362,7 +362,7 @@ void initVehicleNodePool(void) {
     pool = (struct NodePool *)operatorNew(sizeof(struct NodePool), gCornerAllocLabel);
     if (pool != NULL) {
         pool->head = 0;
-        pool->tag = &sCornersName;
+        pool->tag = &gCornersTag;
     }
     gCornerNodePool = pool;
 }
