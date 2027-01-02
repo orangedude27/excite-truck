@@ -617,7 +617,9 @@ void resetSoundParams(void *params) {
     *(float *)((u8 *)params + 0x18) = defaultValue;
 }
 
-/* No-op companion hook to setDspSoundMode: reserved callback slot with no work in this build. */ void noopDspSoundModeHook(void) {
+/* No-op companion hook to setDspSoundMode: reserved callback slot with no work in
+ * this build. */
+void noopDspSoundModeHook(void) {
 }
 
 /* Set the sound-mode flags in the DSP init config, then signal DSP init and start the DSP. */ void setDspSoundMode(u8 mode2, u8 mode1) {
