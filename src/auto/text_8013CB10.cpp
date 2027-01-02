@@ -12,7 +12,7 @@ extern "C" s32 isSceneActive(void);
 extern "C" s32 getVehicleSlotIndex(s32);
 extern "C" void pushAwardIfEnabled(s32, s32, s32);
 extern "C" void pushAwardsRaceTimeIfEnabled(s32, s32, f32);
-extern "C" f32 timeBonusDecayPerFrame, lbl_80561590;
+extern "C" f32 timeBonusDecayPerFrame, negTimeBonusDecayPerFrame;
 extern "C" f32 s_floatEpsilon[];
 extern "C" u8 lbl_802F93B0[];
 struct SubArray8013D2C4 {
@@ -3133,7 +3133,7 @@ case 0: break;
                         }
                         f32 spinFloor = isSpinning((u8 *)getRegisteredObject(i)) != 0 ? lbl_80561498 : kZeroScalar;
                         *(f32 *)(entry + 0x108) = floatMax(spinFloor, *(f32 *)(entry + 0x108) - decayRate);
-                        if (suddenDeathAdjustLevel(entry, lbl_80561590) == 0 && ((s32 (*)(void *))isSoundObjectPlaying)((void *)*(s32 *)(self + 0x27C)) == 0)
+                        if (suddenDeathAdjustLevel(entry, negTimeBonusDecayPerFrame) == 0 && ((s32 (*)(void *))isSoundObjectPlaying)((void *)*(s32 *)(self + 0x27C)) == 0)
                             invalidateWidget((void *)*(s32 *)(self + 0x27C));
                         if (lbl_8055E1BC == 0 && isNearlyZero(*(f32 *)(entry + 0x108)) != 0)
                             *(f32 *)(entry + 0x94) = zero;
