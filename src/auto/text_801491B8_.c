@@ -3553,6 +3553,7 @@ void fn_80150BDC(const void *arg0) {
         warnPlayerCannotFinish((sZeroShared > f0) ? sZeroShared : f0);
     }
 }
+#pragma cplusplus off
 /* Constant-zero stub: always reports false / no value (likely a registered callback). */
 /* Constant-zero stub (li r3,0; blr); no direct C callers, so it is only reachable through a registered callback/table. */ s32 alwaysFalseHook(void) { return 0; }
 
