@@ -411,7 +411,7 @@ extern "C" void fillEveRecord(void *record, int eventId, void *srcNode, void *pa
   char contestLabel[0xC0];
   EveVT *child;
   int carClassId;
-  int unusedOut;
+  int unusedOut; /* second output of the prize list's v10 entry read; the prize's chassis class (carClassId) is all that matters */
   char copyChar;
   int leagueIndex;
   char *text;
