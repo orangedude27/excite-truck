@@ -3384,6 +3384,7 @@ extern "C" void fn_80170414(void *arg0) {
         updateRingChallengeResults((CrushRoundState8016B964 *)((u8 *)arg0 + 0xAC), temp_r5_2 + temp_r6_2, temp_r5_2, temp_r6_2);
     }
 }
+#pragma opt_strength_reduction reset
 #pragma opt_common_subs on
 #pragma dont_inline reset
 #pragma cplusplus off
