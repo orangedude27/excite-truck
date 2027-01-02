@@ -2250,7 +2250,21 @@ extern float SHAKE_GAIN, SHAKE_EASE, ORBIT_A_RADIUS, ORBIT_A_HEIGHT, ORBIT_SPIN_
  * the followed subject's rotation and offset, flags mode/subject resets, eases
  * the shake amount, dispatches the camera-mode handler, captures a cscript
  * keyframe and runs the crowd-cheer volume ramp.  useViewIndex is set when the
- * camera's own view index should reach the renderer; camIndex is the slot. */
+ * camera's own view index should reach the renderer; camIndex is the slot.
+ *
+ * Mode dispatch on the camera's mode (+0x10): 0 placeCameraMode0, 1
+ * placeCameraMode2Thunk, 2 placeCameraMode2, 3 applyFlippedTransform, 4-8 and
+ * 23 setupCameraForMode (car chase camera, plus the replay spin), 9
+ * placeCameraMode9, 10/16 placeCameraMode10And16, 11
+ * updateCameraFromRegionGroupThunk, 12-15 placeCameraFromRegionGroup(1..4), 17
+ * applyDebugCameraTransform, 18 placeCameraMode18, 19/20 copy the prebuilt
+ * sMode19Transform/sMode20Transform, 21 applyCameraViewMatrix, 22
+ * setCameraMode22Preset, 24 updateCscriptMovieCamera, 25
+ * applyCameraBlendTransform, 26 placeCameraMode26 (mode 2 when the physics
+ * command bit is clear), 27/28/30 placeOrbitCamera, 29/31
+ * setupCameraForMode(7), 32 placeCameraMode32; anything else panics.
+ * updateArenaEventCamera runs before the dispatch and keeps the frame for
+ * itself (slow-motion event camera) when it returns nonzero. */
 void updateCameraPerFrame(char *cam, unsigned char *useViewIndex, int camIndex)
 {
   char *subject = *((char **) (cam + 0x140));
