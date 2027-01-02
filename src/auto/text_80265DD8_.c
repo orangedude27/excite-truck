@@ -2230,7 +2230,7 @@ extern void Camera_updateReplaySpin(void *);
 extern void placeCameraMode9(void *);
 extern void placeCameraMode10And16(int, void *);
 extern void applyFlippedTransform(void *);
-extern void fn_8027847C(void *);
+extern void updateCscriptMovieCamera(void *);
 extern void applyDebugCameraTransform(void *);
 extern void placeCameraMode18(void *);
 extern void applyCameraViewMatrix(void *);
@@ -2354,7 +2354,7 @@ void updateCameraPerFrame(char *cam, unsigned char *useViewIndex, int camIndex)
         break;
 
       case 24:
-        fn_8027847C(cam);
+        updateCscriptMovieCamera(cam);
         break;
 
       case 4:

@@ -186,7 +186,7 @@ reportOnce:
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
-void fn_8027847C(void *arg0) {
+void updateCscriptMovieCamera(void *arg0) {
     struct Key { float mat[12]; float value; int frame; };
     register const char *base = lbl_80347580;
     register char *obj = (char *)arg0;
@@ -224,12 +224,12 @@ void fn_8027847C(void *arg0) {
             moviePlayingBack=0;
             Abend_Log(base+0x90);
         }
-        if (*(unsigned char *)&moviePlayingBack && gFrameCount!=lbl_8055F5C4) {
-            lbl_8055F5C4=gFrameCount;
-            frame=gFrameCount-playStartTick;
-            if (frame>=0) {
-                int diff = playEndTick - playStartTick;
-                if (frame <= diff && playStartTick <= playEndTick && frame % 2 == 0) {
+        if (*(unsigned char *)&moviePlayingBack) {
+            int cur = gFrameCount;
+            if (cur != lbl_8055F5C4) {
+                lbl_8055F5C4 = cur;
+                frame = cur - playStartTick;
+                if (frame>=0 && frame<=playEndTick-playStartTick && playStartTick<=playEndTick && frame%2==0) {
                     Abend_Log(base+0xa8,frame);
                     boundedSprintf(buffer,256,base+0xd0,sPendingMovieName,frame/2);
                     gxSetTileGrid(2,2,1);
