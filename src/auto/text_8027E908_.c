@@ -663,7 +663,7 @@ extern "C" void showCareerRecordPopup(Fn8027F288Obj *arg0, Fn8027F288Obj *arg1) 
     extern int showActiveWindowGroup(int);
     extern char gCareerUiStrings[];
     extern char sNocupUnlockTitle[];
-    extern int lbl_802FA93C[];
+    extern int sCareerRecordHeaderWords[];
     extern int sTitleFieldName, sMessageFieldName, sPathLabel, sBlankText;
     extern float sFourFloat_805641F8, sFillComplete, sZeroFloat_80564200;
     extern void *gCareerManager;
@@ -819,15 +819,15 @@ extern "C" void showCareerRecordPopup(Fn8027F288Obj *arg0, Fn8027F288Obj *arg1) 
     frame.footer[2] = b2;
     frame.footer[3] = b3;
     frame.footer[4] = b4;
-    frame.spC = lbl_802FA93C[0];
-    frame.sp14 = lbl_802FA93C[2];
-    frame.sp18 = lbl_802FA93C[3];
-    frame.sp1C = lbl_802FA93C[4];
+    frame.spC = sCareerRecordHeaderWords[0];
+    frame.sp14 = sCareerRecordHeaderWords[2];
+    frame.sp18 = sCareerRecordHeaderWords[3];
+    frame.sp1C = sCareerRecordHeaderWords[4];
     frame.sp10 = (int *)&frame.obj[0];
 
     ((Draw8)(*(void ***)gCareerManager)[14])(gCareerManager,
         (void *)(strings + 0x1F8),
-        lbl_802FA93C[4], lbl_802FA93C[3], lbl_802FA93C[2], lbl_802FA93C[0],
+        sCareerRecordHeaderWords[4], sCareerRecordHeaderWords[3], sCareerRecordHeaderWords[2], sCareerRecordHeaderWords[0],
         b4, b3);
     ((void (*)(void *, int, int, int))runDescriptorUiFlow)(&frame.spC, -999, -999, 1);
 
