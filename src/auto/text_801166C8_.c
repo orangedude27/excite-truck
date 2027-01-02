@@ -820,7 +820,7 @@ extern u32 lbl_8041D608[0x100];
 #define lbl_8041D608 lbl_8041D608[0]
 extern u32 lbl_8055DED8;
 extern u8 lbl_802F6528[];
-extern void fn_8011FE20(u32 **, u32);
+extern void axfxRegisterSubBuffer(u32 **, u32);
 extern void binkInitPlaneSizes(void *, u32);
 extern void memset(void *, int, unsigned int);
 extern s32 fn_8011ACC4(void *, void *, s32);
@@ -1015,31 +1015,31 @@ err_close:
     *(u32 *)(local.state + 0x2E4) = roundedHeight_2 >> 2;
     *(u32 *)(local.state + 0x2AC) = __repair_phase_magic;
     if (!__repair_phase_magic) *(u32 *)(local.state + 0x2AC) = 1;
-    fn_8011FE20((u32 **)(local.state + 0xBC), *(u32 *)(local.state + 0xC4) + 0x10);
-    fn_8011FE20((u32 **)(local.state + 0x2B4), (*(u32 *)(local.state + 0x2AC)) * 4);
-    fn_8011FE20((u32 **)(local.state + 0x2B8), (*(u32 *)(local.state + 0x2AC)) * 4);
-    fn_8011FE20((u32 **)(local.state + 0x2BC), (*(u32 *)(local.state + 0x2AC)) * 4);
-    fn_8011FE20((u32 **)(local.state + 0x2C0), (*(u32 *)(local.state + 0x2AC)) * 4);
-    fn_8011FE20((u32 **)(local.state + 0x2C4), (*(u32 *)(local.state + 0x2AC)) * 4);
-    fn_8011FE20((u32 **)(local.state + 0x2C8), (*(u32 *)(local.state + 0x2AC)) * 4);
-    fn_8011FE20((u32 **)(local.state + 0x2CC), (*(u32 *)(local.state + 0x2AC)) * 4);
-    fn_8011FE20((u32 **)(local.state + 0x2F0), (lbl_80559944 ? lbl_80559944 : 1) * 0x17C);
-    fn_8011FE20((u32 **)(local.state + 0x244), lbl_80559944 * 4);
+    axfxRegisterSubBuffer((u32 **)(local.state + 0xBC), *(u32 *)(local.state + 0xC4) + 0x10);
+    axfxRegisterSubBuffer((u32 **)(local.state + 0x2B4), (*(u32 *)(local.state + 0x2AC)) * 4);
+    axfxRegisterSubBuffer((u32 **)(local.state + 0x2B8), (*(u32 *)(local.state + 0x2AC)) * 4);
+    axfxRegisterSubBuffer((u32 **)(local.state + 0x2BC), (*(u32 *)(local.state + 0x2AC)) * 4);
+    axfxRegisterSubBuffer((u32 **)(local.state + 0x2C0), (*(u32 *)(local.state + 0x2AC)) * 4);
+    axfxRegisterSubBuffer((u32 **)(local.state + 0x2C4), (*(u32 *)(local.state + 0x2AC)) * 4);
+    axfxRegisterSubBuffer((u32 **)(local.state + 0x2C8), (*(u32 *)(local.state + 0x2AC)) * 4);
+    axfxRegisterSubBuffer((u32 **)(local.state + 0x2CC), (*(u32 *)(local.state + 0x2AC)) * 4);
+    axfxRegisterSubBuffer((u32 **)(local.state + 0x2F0), (lbl_80559944 ? lbl_80559944 : 1) * 0x17C);
+    axfxRegisterSubBuffer((u32 **)(local.state + 0x244), lbl_80559944 * 4);
     binkInitPlaneSizes(local.state + 0x300, (*(u32 *)(local.state + 0) + 15) & ~15);
-    fn_8011FE20((u32 **)(local.state + 0x300), *(u32 *)(local.state + 0x300));
-    fn_8011FE20((u32 **)(local.state + 0x304), *(u32 *)(local.state + 0x304));
-    fn_8011FE20((u32 **)(local.state + 0x308), *(u32 *)(local.state + 0x308));
-    fn_8011FE20((u32 **)(local.state + 0x30C), *(u32 *)(local.state + 0x30C));
-    fn_8011FE20((u32 **)(local.state + 0x310), *(u32 *)(local.state + 0x310));
-    fn_8011FE20((u32 **)(local.state + 0x314), *(u32 *)(local.state + 0x314));
-    fn_8011FE20((u32 **)(local.state + 0x318), *(u32 *)(local.state + 0x318));
-    fn_8011FE20((u32 **)(local.state + 0x31C), *(u32 *)(local.state + 0x31C));
-    fn_8011FE20((u32 **)(local.state + 0x320), *(u32 *)(local.state + 0x320));
+    axfxRegisterSubBuffer((u32 **)(local.state + 0x300), *(u32 *)(local.state + 0x300));
+    axfxRegisterSubBuffer((u32 **)(local.state + 0x304), *(u32 *)(local.state + 0x304));
+    axfxRegisterSubBuffer((u32 **)(local.state + 0x308), *(u32 *)(local.state + 0x308));
+    axfxRegisterSubBuffer((u32 **)(local.state + 0x30C), *(u32 *)(local.state + 0x30C));
+    axfxRegisterSubBuffer((u32 **)(local.state + 0x310), *(u32 *)(local.state + 0x310));
+    axfxRegisterSubBuffer((u32 **)(local.state + 0x314), *(u32 *)(local.state + 0x314));
+    axfxRegisterSubBuffer((u32 **)(local.state + 0x318), *(u32 *)(local.state + 0x318));
+    axfxRegisterSubBuffer((u32 **)(local.state + 0x31C), *(u32 *)(local.state + 0x31C));
+    axfxRegisterSubBuffer((u32 **)(local.state + 0x320), *(u32 *)(local.state + 0x320));
     if ((arg1 & 0x04000000) == 0) {
-        fn_8011FE20((u32 **)(local.state + 0xEC), (*(u32 *)(local.state + 0xCC) + 1) * 4);
-        fn_8011FE20((u32 **)(local.state + 0x248), *(u32 *)(local.state + 0xD0) * 4);
-        fn_8011FE20((u32 **)(local.state + 0x24C), *(u32 *)(local.state + 0xD0) * 4);
-        fn_8011FE20((u32 **)(local.state + 0x250), *(u32 *)(local.state + 0xD0) * 4);
+        axfxRegisterSubBuffer((u32 **)(local.state + 0xEC), (*(u32 *)(local.state + 0xCC) + 1) * 4);
+        axfxRegisterSubBuffer((u32 **)(local.state + 0x248), *(u32 *)(local.state + 0xD0) * 4);
+        axfxRegisterSubBuffer((u32 **)(local.state + 0x24C), *(u32 *)(local.state + 0xD0) * 4);
+        axfxRegisterSubBuffer((u32 **)(local.state + 0x250), *(u32 *)(local.state + 0xD0) * 4);
     }
     {
         allocated = ((struct BinkObj *(*)(void *, s32))BinkMgr_AllocMem)(local.state, 0x388);
@@ -1102,23 +1102,23 @@ err_oom:
             for (metadataIndex = 0; metadataIndex < *(s32 *)local.metadata; metadataIndex++) {
                 alignedRows = (*(u32 *)(local.metadata + 0x0C) + 15) & ~15;
                 if (*(u32 *)(record + 0x18) != 0) {
-                    fn_8011FE20((u32 **)outA, *(u32 *)(local.metadata + 0x04) *
+                    axfxRegisterSubBuffer((u32 **)outA, *(u32 *)(local.metadata + 0x04) *
                                                 *(u32 *)(local.metadata + 0x08));
                     *(u32 *)(record + 0x20) = *(u32 *)(local.metadata + 0x04);
                     needsCopy = 1;
                 }
                 if (*(u32 *)(record + 0x24) != 0) {
-                    fn_8011FE20((u32 **)outB, alignedRows * *(u32 *)(local.metadata + 0x10));
+                    axfxRegisterSubBuffer((u32 **)outB, alignedRows * *(u32 *)(local.metadata + 0x10));
                     *(u32 *)(record + 0x2C) = alignedRows;
                     needsCopy = 1;
                 }
                 if (*(u32 *)(record + 0x30) != 0) {
-                    fn_8011FE20((u32 **)outC, alignedRows * *(u32 *)(local.metadata + 0x10));
+                    axfxRegisterSubBuffer((u32 **)outC, alignedRows * *(u32 *)(local.metadata + 0x10));
                     *(u32 *)(record + 0x38) = alignedRows;
                     needsCopy = 1;
                 }
                 if (*(u32 *)(record + 0x3C) != 0) {
-                    fn_8011FE20((u32 **)outD, *(u32 *)(local.metadata + 0x04) *
+                    axfxRegisterSubBuffer((u32 **)outD, *(u32 *)(local.metadata + 0x04) *
                                                 *(u32 *)(local.metadata + 0x08));
                     *(u32 *)(record + 0x44) = *(u32 *)(local.metadata + 0x04);
                     needsCopy = 1;
@@ -1201,7 +1201,7 @@ err_free_alloc:
                 ((void (*)(void *))allocated->file5)(&allocated->file0);
                 allocated->field_124 = 0;
             } else {
-                fn_8011FE20(&allocated->field_E4,
+                axfxRegisterSubBuffer(&allocated->field_E4,
                             allocated->field_C8);
                 buffer = ((void *(*)(void *, s32))BinkMgr_AllocMem)(
                     allocated, allocated->field_238);
@@ -3632,7 +3632,7 @@ extern f64 lbl_80561200;
         tableCursor += 5;
         numDelayLines++;
     }
-    fn_8011FE20(&delayLines, (numDelayLines + 1) * 4);
+    axfxRegisterSubBuffer(&delayLines, (numDelayLines + 1) * 4);
     if ((f32) halfBufSize > 0.0f) {
         g = __frsqrte((f32) halfBufSize);
         g = (0.5 * g) * (3.0 - (f64)(f32)halfBufSize * (g * g));
@@ -3642,14 +3642,14 @@ extern f64 lbl_80561200;
     } else {
         sqrtHalfBuf = (f32) halfBufSize;
     }
-    fn_8011FE20(&sqrtLengths, ((s32) sqrtHalfBuf + 2) * 4);
+    axfxRegisterSubBuffer(&sqrtLengths, ((s32) sqrtHalfBuf + 2) * 4);
     if (stereo != 0) {
-        fn_8011FE20(&scratch, (u32) (bufSize * 0x14) >> 2U);
+        axfxRegisterSubBuffer(&scratch, (u32) (bufSize * 0x14) >> 2U);
     } else {
-        fn_8011FE20(&scratch, (halfBufSize * 4) - 1);
+        axfxRegisterSubBuffer(&scratch, (halfBufSize * 4) - 1);
     }
-    fn_8011FE20(&delayBufferHalf, totalSize >> 1U);
-    fn_8011FE20(&delayBuffer, totalSize);
+    axfxRegisterSubBuffer(&delayBufferHalf, totalSize >> 1U);
+    axfxRegisterSubBuffer(&delayBuffer, totalSize);
     effect = axfxAllocBufferBlock(0x34);
     if (effect == NULL) {
         return NULL;
@@ -5483,7 +5483,7 @@ typedef struct { u32 old; u32 cur; } Idx8011FC2C;
     return result;
 }
 
-void fn_8011FE20(u32 **arg0, u32 arg1) {
+void axfxRegisterSubBuffer(u32 **arg0, u32 arg1) {
     void *newBuffer;
     void *newSizes;
     if (gAxfxBufferCapacity == gAxfxBufferCount) {
