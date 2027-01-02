@@ -1538,7 +1538,7 @@ extern s32 initLocalizedMessage(void *, void *);
 extern s32 isArenaEventSlotInUse(s32);
 extern u8 lbl_8042FCB4[], lbl_8042FCC0[], lbl_8042FCCC[], lbl_8042FCD8[], lbl_8042FCE4[], lbl_8042FCF0[], lbl_8042FCFC[];
 extern u8 lbl_8055E25C, lbl_8055E25D, lbl_8055E25E, lbl_8055E25F, lbl_8055E260, lbl_8055E261, lbl_8055E262;
-extern f32 sFour, sOnePointOne, sZeroPointThree, sTwoFiftyFive, sZeroPointEight, sZeroPointSeven, lbl_8056169C;
+extern f32 sFour, sOnePointOne, sZeroPointThree, sTwoFiftyFive, sZeroPointEight, sZeroPointSeven, sSix;
 extern f64 lbl_805616B0;
 extern u8 lbl_802F9410[];
 extern s32 lbl_802F9458[];
@@ -1750,7 +1750,7 @@ extern "C" s32 fn_8014CA48(s32 a0, s32 a1, s32 a2) {
                     u32 c = ((Text *)mgr->text(strings + 0x1ec))->color;
                     f29 = sOneScale;
                     f26 = f29 - f30;
-                    f28 = lbl_8056169C;
+                    f28 = sSix;
                     f25 = sZeroPointFive;
                     for (i = 0; i < count; i++) {
                         ((void (*)(void *, u32, s32))drawArtPanel)(&r1E8, c, bcVal);
