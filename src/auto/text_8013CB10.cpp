@@ -4,6 +4,7 @@
  * (+0x10 gives the object it finds, +0x0C the same kind of lookup, unused). */
 struct V9_8013FAC4 { virtual void d0(); virtual void d1(); virtual void m0(); virtual void m1(); virtual void m2(); virtual void m3(); virtual void m4(); virtual void *v9(int); };
 struct ZoneV9_80141574 { virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3(); virtual void d4(); virtual void d5(); virtual void d6(); virtual s32 v9(); };
+typedef struct ZoneV9_80141574 ChallengeManagerVTable;
 struct V10_8013FAC4 { virtual void d0(); virtual void d1(); virtual void *v10(void *); };
 struct VC_8013FAC4 { virtual void d0(); virtual void vC(void *); };
 extern "C" void *memset(void *, s32, u32);
