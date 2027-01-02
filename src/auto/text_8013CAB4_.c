@@ -8,7 +8,7 @@ extern s32 lbl_8042FB10[];
 extern s32 lbl_8055E198;
 extern s32 lbl_8055E19C;
 extern s32 lbl_8055E1A0;
-void fn_8013CAB4(void) {
+void initUnitStateDefaultsCAB4(void) {
     fn_8000D838(lbl_8055E190);
     lbl_8042FB10[0] = 0;
     lbl_8042FB10[1] = 0x7B;
