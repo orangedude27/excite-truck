@@ -553,10 +553,9 @@ extern "C" void fillEveRecord(void *record, int eventId, void *srcNode, void *pa
     Abend_Panic(eveStrings + 0x468, rec + 0x28);
   }
 }
-/* Value lookup through a virtual interface (same shape as getVirtualValue): when the
-   object's +0xC predicate passes, return what its +0x1C method gives for
-   `argument`; otherwise return the caller's `fallback`. */
-/* Virtual lookup: when the object's isReady predicate passes, return its getValue(argument); otherwise the caller's fallback. */ extern "C" int getVirtualValueWithFallback(void *object, int argument, int fallback) {
+/* Virtual lookup: when the object's isReady predicate (+0xC) passes, return what
+ * its getValue(argument) (+0x1C) gives; otherwise return the caller's fallback. */
+extern "C" int getVirtualValueWithFallback(void *object, int argument, int fallback) {
     struct VirtualObject {
         virtual int _08();
         virtual int isReady();
