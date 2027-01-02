@@ -47,7 +47,7 @@ extern void *gCpuLightCachedPositionArray;
 extern void *gCpuLightCachedVertexCount;
 extern void GXLoadTexMtxImm(float *, unsigned int, unsigned char);
 extern void GXLoadTexObj(void *, int);
-extern float lbl_8055D148;
+extern float gCpuLightTexScale;
 extern float lbl_80565040, lbl_80565044, lbl_80565048, lbl_8056504C;
 extern unsigned char cpuLightParams[];
 extern unsigned char lbl_802FACF8[];
@@ -165,8 +165,8 @@ void loadCpuLightTexMtxScaled(void) {
     GXLoadTexMtxImm((float *)texMtx, 0x1e, 1);
 }
 #pragma scheduling on
-/* Load texture matrix 0x1E (GX_MTX2x4) from the lbl_802FACF8 template (translation 0.5, 0.5), setting X/Y scale to lbl_8055D148 (1.0f). */
-/* Load texture matrix 0x1E (GX_MTX2x4) from the lbl_802FACF8 template (translation 0.5, 0.5), setting X/Y scale to lbl_8055D148 (1.0f). */ void CpuLight_LoadTexMtx0(void) {
+/* Load texture matrix 0x1E (GX_MTX2x4) from the lbl_802FACF8 template (translation 0.5, 0.5), setting X/Y scale to gCpuLightTexScale (1.0f). */
+/* Load texture matrix 0x1E (GX_MTX2x4) from the lbl_802FACF8 template (translation 0.5, 0.5), setting X/Y scale to gCpuLightTexScale (1.0f). */ void CpuLight_LoadTexMtx0(void) {
     int texMtx[8];
     int *texMtxSrc = (int *)lbl_802FACF8;
 
@@ -178,8 +178,8 @@ void loadCpuLightTexMtxScaled(void) {
     texMtx[5] = texMtxSrc[5];
     texMtx[6] = texMtxSrc[6];
     texMtx[7] = texMtxSrc[7];
-    *(float *)&texMtx[0] = lbl_8055D148;
-    *(float *)&texMtx[6] = lbl_8055D148;
+    *(float *)&texMtx[0] = gCpuLightTexScale;
+    *(float *)&texMtx[6] = gCpuLightTexScale;
     GXLoadTexMtxImm((float *)texMtx, 0x1e, 1);
 }
 #pragma dont_inline on
@@ -1108,7 +1108,7 @@ void CpuLight_BeginIndirectPass(int arg0, int indTexSlot, int texSlot1, float li
     float powResult;
     fn_802DCAE4_GXColor col;
 
-    lbl_8055D148 = texScale;
+    gCpuLightTexScale = texScale;
     cpulightResetGxCache();
     if (texSlot1 != -2) {
         bindTextureSlotToUnit(texSlot1, 1);
