@@ -1732,56 +1732,60 @@ extern s32 handleGlobalKeyInput(void);
     return result;
 }
 
-/* CodeWarrior delete-destructor helper: when the object is non-null and count is positive, free it via fn_80128668 (operator delete, MemFreeRing mode 3), then return it. */ s32 destroyObjectIfRequested(s32 ptr, s32 count) {
+/* CodeWarrior delete-destructor helpers: each frees the object via fn_80128668
+ * (operator delete, MemFreeRing mode 3) when it is non-null and its flag word is
+ * positive, then returns the object.  They are byte-identical twins that differ
+ * only in parameter names, kept separate because each is a distinct symbol. */
+s32 destroyObjectIfRequested(s32 ptr, s32 count) {
     if (ptr != 0 && count > 0) {
         fn_80128668();
     }
     return ptr;
 }
 
-/* CodeWarrior delete-destructor helper: when the object is non-null and count is positive, free it via fn_80128668 (operator delete, MemFreeRing mode 3), then return it. */ s32 destroyObjectIfCounted(s32 ptr, s32 count) {
+s32 destroyObjectIfCounted(s32 ptr, s32 count) {
     if (ptr != 0 && count > 0) {
         fn_80128668();
     }
     return ptr;
 }
 
-/* CodeWarrior delete-destructor helper: when the object is non-null and shouldDelete is positive, free it via fn_80128668 (operator delete, MemFreeRing mode 3), then return it. */ s32 destroyObjectOnDeleteRequest(s32 ptr, s32 shouldDelete) {
+s32 destroyObjectOnDeleteRequest(s32 ptr, s32 shouldDelete) {
     if (ptr != 0 && shouldDelete > 0) {
         fn_80128668();
     }
     return ptr;
 }
 
-/* CodeWarrior delete-destructor helper: when the object is non-null and shouldDestroy is positive, free it via fn_80128668 (operator delete, MemFreeRing mode 3), then return it. */ s32 freeObjectWhenFlaggedReturn(s32 object, s32 shouldDestroy) {
+s32 freeObjectWhenFlaggedReturn(s32 object, s32 shouldDestroy) {
     if (object != 0 && shouldDestroy > 0) {
         fn_80128668();
     }
     return object;
 }
 
-/* CodeWarrior delete-destructor helper: when the object is non-null and shouldDelete is positive, free it via fn_80128668 (operator delete, MemFreeRing mode 3), then return it. */ s32 freeObjectOnDeleteRequest(s32 object, s32 shouldDelete) {
+s32 freeObjectOnDeleteRequest(s32 object, s32 shouldDelete) {
     if (object != 0 && shouldDelete > 0) {
         fn_80128668();
     }
     return object;
 }
 
-/* CodeWarrior delete-destructor helper: when the object is non-null and deleteFlag is positive, free it via fn_80128668 (operator delete, MemFreeRing mode 3), then return it. */ s32 freeObjectIfFlagged(s32 object, s32 deleteFlag) {
+s32 freeObjectIfFlagged(s32 object, s32 deleteFlag) {
     if (object != 0 && deleteFlag > 0) {
         fn_80128668();
     }
     return object;
 }
 
-/* CodeWarrior delete-destructor helper: when the object is non-null and shouldDestroy is positive, free it via fn_80128668 (operator delete, MemFreeRing mode 3), then return it. */ s32 freeCppObjectIfFlaggedReturnObject(s32 object, s32 shouldDestroy) {
+s32 freeCppObjectIfFlaggedReturnObject(s32 object, s32 shouldDestroy) {
     if (object != 0 && shouldDestroy > 0) {
         fn_80128668();
     }
     return object;
 }
 
-/* CodeWarrior delete-destructor helper: when the object is non-null and count is positive, free it via fn_80128668 (operator delete, MemFreeRing mode 3), then return it. */ s32 destroyObjectIfCountPositive(s32 ptr, s32 count) {
+s32 destroyObjectIfCountPositive(s32 ptr, s32 count) {
     if (ptr != 0 && count > 0) {
         fn_80128668();
     }
