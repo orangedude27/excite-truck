@@ -368,9 +368,8 @@ void initVehicleNodePool(void) {
 }
 
 #pragma scheduling off
-/* Frees all nodes in the singly linked list whose head is stored in gCornerNodePool,
- * then frees the list head and clears the global pointer. */
-/* Frees every node in the singly linked list headed by gCornerNodePool, frees the head, and clears the global pointer. */ void freeNodeList(void) {
+/* Frees every node in the singly linked list headed by gCornerNodePool, frees the head, and clears the global pointer. */
+void freeNodeList(void) {
     struct { void *listHead; void *nextNode; void *node; } locals;
     locals.listHead = gCornerNodePool;
     if (locals.listHead != 0) {
