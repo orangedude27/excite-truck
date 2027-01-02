@@ -52,6 +52,6 @@ and narrows 16-bit samples to 8-bit ([convertPcm16To8](../src/auto/text_801166C8
 ## Timing
 
 [binkGetTimeMs](../src/auto/text_801166C8_.c "[[binkGetTimeMs]]") turns the console time (`OSGetTime`) into milliseconds against
-an epoch cached in `lbl_8055DEC0/lbl_8055DEC4`, using a fixed-point
-divide-by-60750 (tick rate) trick; frame-interval stats (longest/second-longest
-frame) are tracked by `binkTrackFrameInterval`.
+an epoch cached in `gBinkClockHi/gBinkClockLo` (0x8055DEC0/0x8055DEC4), using a
+fixed-point divide-by-60750 (tick rate) trick; frame-interval stats (longest/
+second-longest frame) are tracked by `binkTrackFrameInterval`.

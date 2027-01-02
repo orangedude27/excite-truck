@@ -718,12 +718,12 @@
   },
   "bink-movie-playback": {
    "title": "Bink movie playback",
-   "topic": "mechanics",
+   "topic": "other",
    "by": "api-qwen4-p3-high-1",
    "file": "docs/bink-movie-playback.md",
-   "updated_at": 1798874082.5419312,
+   "updated_at": 1798874316.7310004,
    "open_to_agents": true,
-   "sha256": "0609b22d54f75e9c3b5f052d4e9da5f09d900c57e844ae56b4880380c07dd4c8",
+   "sha256": "229d04089e116615da25abd7d60b0a7ccad6e957cc875b0e679fbbd99b7baa9d",
    "cites": {
     "BinkMgr_RefillStreams": {
      "code": "",
