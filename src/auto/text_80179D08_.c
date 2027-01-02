@@ -192,7 +192,7 @@ void noopStreamObjectStub(void) {
 
 }
 
-/* Intended names: fn_80179EE8 = destroyStreamObject (stream-object destructor),
+/* Intended names: fn_80179EE8 is the stream-object destructor (see below),
  * fn_80128668 = freeCppObject (frees a C++ "new" object via MemFreeRing, alloc
  * source 3).  rename_symbol is blocked while the unconfigured review-only file
  * src/game/iy_nw4r_snd.cpp still references the generated names (the tool
@@ -301,9 +301,10 @@ void fn_8017A028(void *o, const u16 *p, const u16 *q, s32 *r, s32 *s, f32 angle)
     f32 b[3];
     f32 x;
     f32 sn;
-    f32 sn_arm;
+    u8 *temp;
 
-    copyBytes((u8 *)mtxA.pos, (u8 *)p + 8, 12);
+    temp = (u8 *)p + 8;
+    copyBytes((u8 *)mtxA.pos, temp, 12);
     copyBytes((u8 *)mtxB.pos, (u8 *)q + 8, 12);
 
     {
@@ -345,6 +346,7 @@ void fn_8017A028(void *o, const u16 *p, const u16 *q, s32 *r, s32 *s, f32 angle)
     }
 
     {
+        f32 sn_arm;
         f32 x_arm;
         f32 mag = PSVECMag(a);
         if (mag > 0.0001f) {
