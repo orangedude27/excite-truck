@@ -481,8 +481,10 @@ void freePhysBlock(s32 block) {
 /* The game's C++ operator delete: releases an object that was allocated with plain
    `new` (allocation source id 3, see getAllocSourceName) by handing it to MemFreeRing,
    which picks the ring heap that owns the address before freeing. Callers pass the
-   object pointer here cast to an integer. Kept as fn_80128668 globally because most
-        of the game's units alias it locally under its operator-delete name. */
+       object pointer here cast to an integer. Kept as fn_80128668 globally because most
+         of the game's units alias it locally under its operator-delete name; a global
+         rename (e.g. to operatorDelete) was refused: it would rebuild 256 units, over
+         the 50-unit rename limit (same situation as fn_8000D838, docs fact 10). */
 void fn_80128668(s32 object) {
     MemFreeRing(object, 3);
 }
