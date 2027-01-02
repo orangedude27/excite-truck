@@ -281,14 +281,21 @@ fail:
 #pragma processor 750
 #pragma use_lmw_stmw off
 #pragma optimization_level 4
-void drawBinkMovieQuad(void *arg0, unsigned int arg1, unsigned int arg2, float f0, float f1, float f2, float f3, float f4) {
-    extern float lbl_8056510C, lbl_80565110, lbl_80565114, lbl_80565118, lbl_8056511C;
-    extern int lbl_802FAE40[];
-    extern float lbl_802FAE60[], lbl_804DB740[], lbl_804DB760[];
-    extern unsigned short lbl_805650F8, lbl_805650FA, lbl_805650FC, lbl_805650FE;
-    extern unsigned char lbl_80565100, lbl_80565101, lbl_80565102, lbl_80565103;
-    extern unsigned char lbl_80565104, lbl_80565105, lbl_80565106, lbl_80565107;
-    extern unsigned char lbl_80565108, lbl_80565109, lbl_8056510A, lbl_8056510B;
+/* Draws the current Bink movie frame as one GX textured quad: configures a
+ * 4-stage TEV/IndTex pipeline over the movie's texture objects, streams four
+ * vertices (position16 + alpha color + UV floats) straight to the FIFO, and
+ * rescales the movie's texture matrices by its frame size. `movie` is the Bink
+ * movie/ring object; frameWidth/frameHeight its pixel size; x0/y0 the top-left
+ * corner; scaleX/scaleY the per-axis size factors; globalAlpha the 0..1 opacity
+ * clamped to a byte for the vertex colors. */
+void drawBinkMovieQuad(void *movie, unsigned int frameWidth, unsigned int frameHeight, float x0, float y0, float scaleX, float scaleY, float globalAlpha) {
+    extern float alphaClampMax, alphaClampMin, alphaBias, alphaScale, lbl_8056511C;
+    extern int sIndTexMatrix[];
+    extern float sIdentityTexMatrix[], sTexMatrix0[], sTexMatrix1[];
+    extern unsigned short tevColor0, tevColor1, tevColor2, tevColor3;
+    extern unsigned char kColor0_0, kColor0_1, kColor0_2, kColor0_3;
+    extern unsigned char kColor1_0, kColor1_1, kColor1_2, kColor1_3;
+    extern unsigned char kColor2_0, kColor2_1, kColor2_2, kColor2_3;
     extern void GXSetVtxAttrFmt(int, int, int, int, int);
     extern void GXClearVtxDesc(void);
     extern void GXLoadTexObj(void *, int);
@@ -315,43 +322,43 @@ void drawBinkMovieQuad(void *arg0, unsigned int arg1, unsigned int arg2, float f
     extern void GXSetTexCoordGen2(int, int, int, int, int, int);
     extern void GXLoadTexMtxImm(float *, int, int);
     extern void GXBegin(int, int, int);
-    unsigned long r31;
-    register unsigned char r30;
-    short p1, p2, p3, p4;
+    unsigned long hasExtraTex;
+    register unsigned char alphaByte;
+    short xLeft, yTop, xRight, yBottom;
     float s0, t0, s1, t1;
 
-    if (f4 >= lbl_8056510C) r30 = 0xFF;
-    else if (f4 <= lbl_80565110) r30 = 0;
-    else r30 = (unsigned char)(lbl_80565114 + lbl_80565118 * f4);
-    switch (*(int *)((char *)arg0 + 0x140)) {
-    default: r31 = 1; break;
-    case 0: r31 = 0; break;
+    if (globalAlpha >= alphaClampMax) alphaByte = 0xFF;
+    else if (globalAlpha <= alphaClampMin) alphaByte = 0;
+    else alphaByte = (unsigned char)(alphaBias + alphaScale * globalAlpha);
+    switch (*(int *)((char *)movie + 0x140)) {
+    default: hasExtraTex = 1; break;
+    case 0: hasExtraTex = 0; break;
     }
-    *(int *)((char *)arg0 + *(int *)((char *)arg0 + 0x114) * 4 + 0x1D0) = 1;
+    *(int *)((char *)movie + *(int *)((char *)movie + 0x114) * 4 + 0x1D0) = 1;
     GXSetVtxAttrFmt(0, 9, 1, 3, 0);
     GXSetVtxAttrFmt(0, 0xB, 1, 5, 0);
     GXSetVtxAttrFmt(0, 0xD, 1, 4, 0);
     GXSetVtxAttrFmt(0, 0xE, 1, 4, 0);
     GXClearVtxDesc();
-    GXLoadTexObj((char *)arg0 + (*(int *)((char *)arg0 + 0x114) << 7), 0);
-    GXLoadTexObj((char *)arg0 + 0x190, 1);
-    GXLoadTexObj((char *)arg0 + 0x1B0, 2);
-    GXLoadTexObj((char *)arg0 + (*(int *)((char *)arg0 + 0x114) << 7) + 0x20, 3);
-    GXLoadTexObj((char *)arg0 + (*(int *)((char *)arg0 + 0x114) << 7) + 0x40, 4);
+    GXLoadTexObj((char *)movie + (*(int *)((char *)movie + 0x114) << 7), 0);
+    GXLoadTexObj((char *)movie + 0x190, 1);
+    GXLoadTexObj((char *)movie + 0x1B0, 2);
+    GXLoadTexObj((char *)movie + (*(int *)((char *)movie + 0x114) << 7) + 0x20, 3);
+    GXLoadTexObj((char *)movie + (*(int *)((char *)movie + 0x114) << 7) + 0x40, 4);
     GXSetVtxDesc(9, 1);
     GXSetVtxDesc(0xB, 1);
     GXSetVtxDesc(0xD, 1);
     GXSetVtxDesc(0xE, 1);
-    if (r31) GXLoadTexObj((char *)arg0 + (*(int *)((char *)arg0 + 0x114) << 7) + 0x60, 5);
+    if (hasExtraTex) GXLoadTexObj((char *)movie + (*(int *)((char *)movie + 0x114) << 7) + 0x60, 5);
     GXSetNumChans(1);
     GXSetNumTexGens(4);
     GXSetNumTevStages(4);
     GXSetNumIndStages(3);
     GXSetIndTexOrder(0, 1, 1);
     GXSetIndTexOrder(1, 2, 2);
-    if (r31) {
+    if (hasExtraTex) {
         GXSetBlendMode(1, 4, 5, 0);
-    } else if (r30 != 0xFF) {
+    } else if (alphaByte != 0xFF) {
         GXSetBlendMode(1, 4, 5, 0);
     } else {
         GXSetBlendMode(1, 1, 0, 0);
@@ -381,7 +388,7 @@ void drawBinkMovieQuad(void *arg0, unsigned int arg1, unsigned int arg2, float f
     GXSetTevAlphaIn(2, 4, 7, 7, 0);
     GXSetTevAlphaOp(2, 0, 0, 0, 1, 0);
     GXSetTevSwapMode(2, 0, 0);
-    if (r31) {
+    if (hasExtraTex) {
         GXSetTevIndirect(3, 0, 0, 7, 1, 0, 0, 0, 0, 0);
         GXSetTevOrder(3, 3, 5, 4);
         GXSetTevColorIn(3, 1, 0, 0xE, 0xF);
@@ -401,99 +408,99 @@ void drawBinkMovieQuad(void *arg0, unsigned int arg1, unsigned int arg2, float f
     }
     {
         unsigned short c[4];
-        c[0] = lbl_805650F8;
-        c[1] = lbl_805650FA;
-        c[2] = lbl_805650FC;
-        c[3] = lbl_805650FE;
-        GXSetTevColorS10(1, c, lbl_805650FC, lbl_805650FA, lbl_805650F8);
+        c[0] = tevColor0;
+        c[1] = tevColor1;
+        c[2] = tevColor2;
+        c[3] = tevColor3;
+        GXSetTevColorS10(1, c, tevColor2, tevColor1, tevColor0);
     }
     {
         unsigned char c[4];
-        c[0] = lbl_80565100;
-        c[1] = lbl_80565101;
-        c[2] = lbl_80565102;
-        c[3] = lbl_80565103;
-        GXSetTevKColor(0, c, lbl_80565102, lbl_80565101, lbl_80565100);
+        c[0] = kColor0_0;
+        c[1] = kColor0_1;
+        c[2] = kColor0_2;
+        c[3] = kColor0_3;
+        GXSetTevKColor(0, c, kColor0_2, kColor0_1, kColor0_0);
     }
     {
         unsigned char c[4];
-        c[0] = lbl_80565104;
-        c[1] = lbl_80565105;
-        c[2] = lbl_80565106;
-        c[3] = lbl_80565107;
-        GXSetTevKColor(1, c, lbl_80565106, lbl_80565105, lbl_80565104);
+        c[0] = kColor1_0;
+        c[1] = kColor1_1;
+        c[2] = kColor1_2;
+        c[3] = kColor1_3;
+        GXSetTevKColor(1, c, kColor1_2, kColor1_1, kColor1_0);
     }
     {
         unsigned char c[4];
-        c[0] = lbl_80565108;
-        c[1] = lbl_80565109;
-        c[2] = lbl_8056510A;
-        c[3] = lbl_8056510B;
-        GXSetTevKColor(2, c, lbl_8056510A, lbl_80565109, lbl_80565108);
+        c[0] = kColor2_0;
+        c[1] = kColor2_1;
+        c[2] = kColor2_2;
+        c[3] = kColor2_3;
+        GXSetTevKColor(2, c, kColor2_2, kColor2_1, kColor2_0);
     }
     GXSetTevSwapModeTable(0, 0, 1, 2, 3);
-    GXSetIndTexMtx(1, lbl_802FAE40, 4);
-    s0 = (float)(*(unsigned int *)((char *)arg0 + 0x104) >> 3) / (float)*(unsigned int *)((char *)arg0 + 0x180);
-    t0 = (float)*(unsigned int *)((char *)arg0 + 0x108) / (float)*(unsigned int *)((char *)arg0 + 0x184);
-    s1 = (float)(*(unsigned int *)((char *)arg0 + 0x10C) >> 3) / (float)*(unsigned int *)((char *)arg0 + 0x188);
-    t1 = (float)*(unsigned int *)((char *)arg0 + 0x110) / (float)*(unsigned int *)((char *)arg0 + 0x18C);
-    lbl_804DB740[0] = s0;
-    lbl_804DB740[5] = t0;
-    lbl_804DB760[0] = s1;
-    lbl_804DB760[5] = t1;
+    GXSetIndTexMtx(1, sIndTexMatrix, 4);
+    s0 = (float)(*(unsigned int *)((char *)movie + 0x104) >> 3) / (float)*(unsigned int *)((char *)movie + 0x180);
+    t0 = (float)*(unsigned int *)((char *)movie + 0x108) / (float)*(unsigned int *)((char *)movie + 0x184);
+    s1 = (float)(*(unsigned int *)((char *)movie + 0x10C) >> 3) / (float)*(unsigned int *)((char *)movie + 0x188);
+    t1 = (float)*(unsigned int *)((char *)movie + 0x110) / (float)*(unsigned int *)((char *)movie + 0x18C);
+    sTexMatrix0[0] = s0;
+    sTexMatrix0[5] = t0;
+    sTexMatrix1[0] = s1;
+    sTexMatrix1[5] = t1;
     GXSetTexCoordGen2(0, 1, 4, 0x1E, 0, 0x7D);
     GXSetTexCoordGen2(1, 1, 4, 0x21, 0, 0x7D);
     GXSetTexCoordGen2(2, 1, 4, 0x24, 0, 0x7D);
     GXSetTexCoordGen2(3, 1, 5, 0x27, 0, 0x7D);
-    GXLoadTexMtxImm(lbl_802FAE60, 0x1E, 1);
-    GXLoadTexMtxImm(lbl_804DB740, 0x21, 1);
-    GXLoadTexMtxImm(lbl_804DB760, 0x24, 1);
-    GXLoadTexMtxImm(lbl_802FAE60, 0x27, 1);
+    GXLoadTexMtxImm(sIdentityTexMatrix, 0x1E, 1);
+    GXLoadTexMtxImm(sTexMatrix0, 0x21, 1);
+    GXLoadTexMtxImm(sTexMatrix1, 0x24, 1);
+    GXLoadTexMtxImm(sIdentityTexMatrix, 0x27, 1);
     GXBegin(0x80, 0, 4);
-    p1 = f0;
-    p2 = f1;
-    p3 = (short)(p1 + (int)((float)arg1 * f2));
-    p4 = (short)(p2 + (int)((float)arg2 * f3));
-    *(volatile short *)0xCC008000 = p1;
-    *(volatile short *)0xCC008000 = p2;
+    xLeft = x0;
+    yTop = y0;
+    xRight = (short)(xLeft + (int)((float)frameWidth * scaleX));
+    yBottom = (short)(yTop + (int)((float)frameHeight * scaleY));
+    *(volatile short *)0xCC008000 = xLeft;
+    *(volatile short *)0xCC008000 = yTop;
     *(volatile short *)0xCC008000 = 0;
-    *(volatile unsigned char *)0xCC008000 = r30;
-    *(volatile unsigned char *)0xCC008000 = r30;
-    *(volatile unsigned char *)0xCC008000 = r30;
-    *(volatile unsigned char *)0xCC008000 = r30;
+    *(volatile unsigned char *)0xCC008000 = alphaByte;
+    *(volatile unsigned char *)0xCC008000 = alphaByte;
+    *(volatile unsigned char *)0xCC008000 = alphaByte;
+    *(volatile unsigned char *)0xCC008000 = alphaByte;
     *(volatile float *)0xCC008000 = 0.0f;
     *(volatile float *)0xCC008000 = 0.0f;
     *(volatile float *)0xCC008000 = 0.0f;
     *(volatile float *)0xCC008000 = 0.0f;
-    *(volatile short *)0xCC008000 = p3;
-    *(volatile short *)0xCC008000 = p2;
+    *(volatile short *)0xCC008000 = xRight;
+    *(volatile short *)0xCC008000 = yTop;
     *(volatile short *)0xCC008000 = 0;
-    *(volatile unsigned char *)0xCC008000 = r30;
-    *(volatile unsigned char *)0xCC008000 = r30;
-    *(volatile unsigned char *)0xCC008000 = r30;
-    *(volatile unsigned char *)0xCC008000 = r30;
+    *(volatile unsigned char *)0xCC008000 = alphaByte;
+    *(volatile unsigned char *)0xCC008000 = alphaByte;
+    *(volatile unsigned char *)0xCC008000 = alphaByte;
+    *(volatile unsigned char *)0xCC008000 = alphaByte;
     *(volatile float *)0xCC008000 = 1.0f;
     *(volatile float *)0xCC008000 = 0.0f;
     *(volatile float *)0xCC008000 = 1.0f;
     *(volatile float *)0xCC008000 = 0.0f;
-    *(volatile short *)0xCC008000 = p3;
-    *(volatile short *)0xCC008000 = p4;
+    *(volatile short *)0xCC008000 = xRight;
+    *(volatile short *)0xCC008000 = yBottom;
     *(volatile short *)0xCC008000 = 0;
-    *(volatile unsigned char *)0xCC008000 = r30;
-    *(volatile unsigned char *)0xCC008000 = r30;
-    *(volatile unsigned char *)0xCC008000 = r30;
-    *(volatile unsigned char *)0xCC008000 = r30;
+    *(volatile unsigned char *)0xCC008000 = alphaByte;
+    *(volatile unsigned char *)0xCC008000 = alphaByte;
+    *(volatile unsigned char *)0xCC008000 = alphaByte;
+    *(volatile unsigned char *)0xCC008000 = alphaByte;
     *(volatile float *)0xCC008000 = 1.0f;
     *(volatile float *)0xCC008000 = 1.0f;
     *(volatile float *)0xCC008000 = 1.0f;
     *(volatile float *)0xCC008000 = 1.0f;
-    *(volatile short *)0xCC008000 = p1;
-    *(volatile short *)0xCC008000 = p4;
+    *(volatile short *)0xCC008000 = xLeft;
+    *(volatile short *)0xCC008000 = yBottom;
     *(volatile short *)0xCC008000 = 0;
-    *(volatile unsigned char *)0xCC008000 = r30;
-    *(volatile unsigned char *)0xCC008000 = r30;
-    *(volatile unsigned char *)0xCC008000 = r30;
-    *(volatile unsigned char *)0xCC008000 = r30;
+    *(volatile unsigned char *)0xCC008000 = alphaByte;
+    *(volatile unsigned char *)0xCC008000 = alphaByte;
+    *(volatile unsigned char *)0xCC008000 = alphaByte;
+    *(volatile unsigned char *)0xCC008000 = alphaByte;
     *(volatile float *)0xCC008000 = 0.0f;
     *(volatile float *)0xCC008000 = 1.0f;
     *(volatile float *)0xCC008000 = 0.0f;
