@@ -215,7 +215,7 @@ extern "C" void *gCareerManager;
 extern "C" char lbl_80347E50[];
 extern "C" char sBronzeText;
 extern "C" char sSilverText;
-extern "C" char lbl_8055C7A8;
+extern "C" char sGoldText;
 extern "C" char lbl_8055C7B0;
 extern "C" char lbl_8055C7B8;
 extern "C" char lbl_8055C7C0;
@@ -245,7 +245,7 @@ extern "C" void initCareerManager(void) {
     ((InitObj *)gCareerManager)->v1(base+0x68, base+0x58, 1);
     ((InitObj *)gCareerManager)->v1(&sBronzeText, base+0x78, 0);
     ((InitObj *)gCareerManager)->v1(&sSilverText, base+0x78, 1);
-    ((InitObj *)gCareerManager)->v1(&lbl_8055C7A8, base+0x78, 2);
+    ((InitObj *)gCareerManager)->v1(&sGoldText, base+0x78, 2);
     ((InitObj *)gCareerManager)->v1(base+0x88, base+0x78, 3);
     ((InitObj *)gCareerManager)->v1(&lbl_8055C7B0, base+0x78, 4);
     ((InitObj *)gCareerManager)->v1(base+0x94, base+0x78, 5);
