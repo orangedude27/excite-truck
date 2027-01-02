@@ -347,6 +347,8 @@ void *fn_801AE180(void) {
     return &chunk->elems[chunk->count++];
 }
  #pragma scheduling on
+/* Creates the empty VehicleNode pool (head = NULL, allocation tag lbl_8055A8B8)
+   used by fn_801AE180 to hand out VehicleNode chunks during track-load init. */
 void initVehicleNodePool(void) {
     void *result = (void *)operatorNew(8, &lbl_8033596C);
     if (result != NULL) {
