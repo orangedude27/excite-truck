@@ -1668,53 +1668,292 @@ extern "C" s32 getShapeMatrix(void *obj) {
     return ((s32 *)obj)[0xC / 4];
 }
 
+static inline s32 isCarBody(void *body) {
+    if (body != NULL) {
+        switch (*(s32 *)((u8 *)body + 0x10)) {
+        case 0x4E434152:
+        case 0x43415220:
+        case 0x41434152:
+        case 0x50434152:
+            return 1;
+        }
+    }
+    return 0;
+}
+
 extern f32 lbl_80562340, lbl_80562344, lbl_8055A4C0;
 extern "C" f32 PSVECSquareDistance(const Vec *, const Vec *);
-extern "C" void fn_8019BD54(void *arg0, void *arg1, s32 arg2, s32 arg3) {
-    Vec *point = (Vec *)arg2;
-    f32 sp8C, sp90, sp94;
-    f32 sp98, sp9C, spA0, spA4, spA8, spAC, spB0, spB4, spB8, spBC, spC0, spC4;
-    f32 sp68, sp6C, sp70, sp74, sp78, sp7C;
-    f32 f1, f0_2, f2, f6, f7, f0;
-    void *mat = *(void **)((char *)arg1 + 0);
-    void *(*getMat)(void *) = *(void *(*)(void *))((char *)mat + 0x50);
-    void *m = getMat(arg1);
-    if (arg2 == 0) {
-        f1 = PSVECSquareDistance((const Vec *)((char *)arg0 + 0x34), (const Vec *)((char *)m + 0x24));
+extern "C" s32 fn_8019BD54(void *arg0, void *arg1, s32 arg2_raw, s32 arg3_raw) {
+    struct Mtx34Local {
+        f32 m[12];
+    };
+    const f32 *arg2 = (const f32 *)arg2_raw;
+    const f32 *arg3 = (const f32 *)arg3_raw;
+    Mtx34Local mat;
+    Vec center;
+    Vec worldPt;
+    Vec localPt;
+    Vec spherePos;
+    Vec velA;
+    Vec velB;
+    Vec relVel;
+    Vec prevPos;
+    Vec toBox;
+    Vec delta;
+    Vec normal;
+    Vec offset;
+    f32 distSq;
+    f32 sumR;
+
+    if (arg2 == NULL) {
+        const f32 *m = (const f32 *)((Fn8019EA7CDispatch *)arg1)->Get();
+        distSq = PSVECSquareDistance((const Vec *)((u8 *)arg0 + 0x34), (const Vec *)(m + 9));
     } else {
-        sp8C = point->z * *(f32 *)((char *)m + 0x18) + (point->x * *(f32 *)((char *)m + 0) + point->y * *(f32 *)((char *)m + 0xC));
-        sp90 = point->z * *(f32 *)((char *)m + 0x1C) + (point->x * *(f32 *)((char *)m + 4) + point->y * *(f32 *)((char *)m + 0x10));
-        sp94 = point->z * *(f32 *)((char *)m + 0x20) + (point->x * *(f32 *)((char *)m + 8) + point->y * *(f32 *)((char *)m + 0x14));
-        sp8C += *(f32 *)((char *)m + 0x24);
-        sp90 += *(f32 *)((char *)m + 0x28);
-        sp94 += *(f32 *)((char *)m + 0x2C);
-        f1 = PSVECSquareDistance((const Vec *)((char *)arg0 + 0x34), (const Vec *)&sp8C);
-        (void)sp90; (void)sp94;
+        const f32 *m = (const f32 *)((Fn8019EA7CDispatch *)arg1)->Get();
+        f32 *dst = &center.x;
+        if (dst == arg2) {
+            f32 x = arg2[0];
+            f32 y = arg2[1];
+            f32 z = arg2[2];
+            dst[0] = z * m[6] + (x * m[0] + y * m[3]);
+            dst[1] = z * m[7] + (x * m[1] + y * m[4]);
+            dst[2] = z * m[8] + (x * m[2] + y * m[5]);
+        } else {
+            dst[0] = arg2[2] * m[6] + (arg2[0] * m[0] + arg2[1] * m[3]);
+            dst[1] = arg2[2] * m[7] + (arg2[0] * m[1] + arg2[1] * m[4]);
+            dst[2] = arg2[2] * m[8] + (arg2[0] * m[2] + arg2[1] * m[5]);
+        }
+        center.x += m[9];
+        center.y += m[10];
+        center.z += m[11];
+        distSq = PSVECSquareDistance((const Vec *)((u8 *)arg0 + 0x34), &center);
     }
-    f0_2 = *(f32 *)((char *)arg1 + 0x30) + *(f32 *)((char *)arg0 + 0x24);
-    if (f1 > f0_2 * f0_2) return;
-    sp98 = *(f32 *)((char *)m + 0); sp9C = *(f32 *)((char *)m + 4); spA0 = *(f32 *)((char *)m + 8);
-    spA4 = *(f32 *)((char *)m + 0xC); spA8 = *(f32 *)((char *)m + 0x10); spAC = *(f32 *)((char *)m + 0x14);
-    spB0 = *(f32 *)((char *)m + 0x18); spB4 = *(f32 *)((char *)m + 0x1C); spB8 = *(f32 *)((char *)m + 0x20);
-    spBC = *(f32 *)((char *)m + 0x24); spC0 = *(f32 *)((char *)m + 0x28); spC4 = *(f32 *)((char *)m + 0x2C);
-    sp68 = *(f32 *)((char *)arg0 + 0x34);
-    f2 = sp68 - spBC;
-    sp6C = *(f32 *)((char *)arg0 + 0x38);
-    f6 = sp6C - spC0;
-    f7 = *(f32 *)((char *)arg0 + 0x3C) - spC4;
-    sp70 = *(f32 *)((char *)arg0 + 0x3C);
-    f1 = f7 * spA0 + (f2 * sp98 + f6 * sp9C);
-    sp74 = f1;
-    sp78 = f7 * spAC + (f2 * spA4 + f6 * spA8);
-    sp7C = f7 * spB8 + (f2 * spB0 + f6 * spB4);
-    f0 = *(f32 *)((char *)arg1 + 0x24);
-    if (sp74 > f0) sp74 = f0; else if (sp74 < -f0) sp74 = -f0;
-    f0 = *(f32 *)((char *)arg1 + 0x28);
-    if (sp78 > f0) sp78 = f0; else if (sp78 < -f0) sp78 = -f0;
-    f0 = *(f32 *)((char *)arg1 + 0x2C);
-    if (sp7C > f0) sp7C = f0; else if (sp7C < -f0) sp7C = -f0;
-    (void)sp70; (void)sp74; (void)sp78; (void)sp7C; (void)lbl_80562340;
-    (void)lbl_80562344; (void)lbl_8055A4C0; (void)mslSqrt;
+
+    sumR = *(f32 *)((u8 *)arg1 + 0x30) + *(f32 *)((u8 *)arg0 + 0x24);
+    if (distSq > sumR * sumR) {
+        return 0;
+    }
+
+    mat = *(const Mtx34Local *)((Fn8019EA7CDispatch *)arg1)->Get();
+    if (arg2 != NULL) {
+        f32 *dst = &offset.x;
+        if (dst == arg2) {
+            f32 x = arg2[0];
+            f32 y = arg2[1];
+            f32 z = arg2[2];
+            dst[0] = z * mat.m[6] + (x * mat.m[0] + y * mat.m[3]);
+            dst[1] = z * mat.m[7] + (x * mat.m[1] + y * mat.m[4]);
+            dst[2] = z * mat.m[8] + (x * mat.m[2] + y * mat.m[5]);
+        } else {
+            dst[0] = arg2[2] * mat.m[6] + (arg2[0] * mat.m[0] + arg2[1] * mat.m[3]);
+            dst[1] = arg2[2] * mat.m[7] + (arg2[0] * mat.m[1] + arg2[1] * mat.m[4]);
+            dst[2] = arg2[2] * mat.m[8] + (arg2[0] * mat.m[2] + arg2[1] * mat.m[5]);
+        }
+        mat.m[9] += offset.x;
+        mat.m[10] += offset.y;
+        mat.m[11] += offset.z;
+    }
+
+    void *bodyA = *(void **)((u8 *)arg0 + 4);
+    void *bodyB = *(void **)((u8 *)arg1 + 4);
+    u32 inside = 0;
+
+    spherePos.x = *(f32 *)((u8 *)arg0 + 0x34);
+    spherePos.y = *(f32 *)((u8 *)arg0 + 0x38);
+    spherePos.z = *(f32 *)((u8 *)arg0 + 0x3C);
+    {
+        f32 dx = spherePos.x - mat.m[9];
+        f32 dy = spherePos.y - mat.m[10];
+        f32 dz = spherePos.z - mat.m[11];
+        localPt.x = dz * mat.m[2] + (dx * mat.m[0] + dy * mat.m[1]);
+        localPt.y = dz * mat.m[5] + (dx * mat.m[3] + dy * mat.m[4]);
+        localPt.z = dz * mat.m[8] + (dx * mat.m[6] + dy * mat.m[7]);
+    }
+
+    if (arg3 == NULL || (localPt.x * arg3[0]) > s_floatZero || (f32)__fabs(arg3[1]) > *(f32 *)((u8 *)arg1 + 0x28)) {
+        f32 ex = *(f32 *)((u8 *)arg1 + 0x24);
+        if (localPt.x > ex) {
+            localPt.x = ex;
+        } else if (localPt.x < -ex) {
+            localPt.x = -ex;
+        } else {
+            inside |= 1;
+        }
+    }
+
+    {
+        f32 ey = *(f32 *)((u8 *)arg1 + 0x28);
+        if (localPt.y > ey) {
+            localPt.y = ey;
+        } else if (localPt.y < -ey) {
+            localPt.y = -ey;
+        } else {
+            inside |= 2;
+        }
+    }
+
+    {
+        s32 flags = *(s32 *)((u8 *)arg1 + 0x34);
+        if ((flags & 1) && localPt.z > *(f32 *)((u8 *)arg1 + 0x2C)) {
+            return 0;
+        }
+        if ((flags & 2) && localPt.z < -*(f32 *)((u8 *)arg1 + 0x2C)) {
+            return 0;
+        }
+    }
+
+    {
+        f32 ez = *(f32 *)((u8 *)arg1 + 0x2C);
+        if (localPt.z > ez) {
+            localPt.z = ez;
+        } else if (localPt.z < -ez) {
+            localPt.z = -ez;
+        } else {
+            inside |= 4;
+        }
+    }
+
+    if (inside == 7) {
+        if (bodyA != NULL) {
+            velocityAtPoint((s32)bodyA, &velA, (s32)&spherePos);
+        } else {
+            velA.x = s_floatZero;
+            velA.y = s_floatZero;
+            velA.z = s_floatZero;
+        }
+        if (bodyB != NULL) {
+            velocityAtPoint((s32)bodyB, &velB, (s32)&spherePos);
+        } else {
+            velB.x = s_floatZero;
+            velB.y = s_floatZero;
+            velB.z = s_floatZero;
+        }
+        relVel.x = velA.x - velB.x;
+        relVel.y = velA.y - velB.y;
+        relVel.z = velA.z - velB.z;
+        prevPos.x = spherePos.x + relVel.x * lbl_80562340;
+        prevPos.y = spherePos.y + relVel.y * lbl_80562340;
+        prevPos.z = spherePos.z + relVel.z * lbl_80562340;
+        toBox.x = mat.m[9] - spherePos.x;
+        toBox.y = mat.m[10] - spherePos.y;
+        toBox.z = mat.m[11] - spherePos.z;
+        if (PSVECDotProduct(&toBox, &relVel) > lbl_805622D4) {
+            f32 dx = prevPos.x - mat.m[9];
+            f32 dy = prevPos.y - mat.m[10];
+            f32 dz = prevPos.z - mat.m[11];
+            localPt.x = dz * mat.m[2] + (dx * mat.m[0] + dy * mat.m[1]);
+            localPt.y = dz * mat.m[5] + (dx * mat.m[3] + dy * mat.m[4]);
+            localPt.z = dz * mat.m[8] + (dx * mat.m[6] + dy * mat.m[7]);
+        }
+    }
+
+    {
+        f32 *dst = &worldPt.x;
+        const f32 *src = &localPt.x;
+        if (dst == src) {
+            f32 x = src[0];
+            f32 y = src[1];
+            f32 z = src[2];
+            dst[0] = z * mat.m[6] + (x * mat.m[0] + y * mat.m[3]);
+            dst[1] = z * mat.m[7] + (x * mat.m[1] + y * mat.m[4]);
+            dst[2] = z * mat.m[8] + (x * mat.m[2] + y * mat.m[5]);
+        } else {
+            dst[0] = src[2] * mat.m[6] + (src[0] * mat.m[0] + src[1] * mat.m[3]);
+            dst[1] = src[2] * mat.m[7] + (src[0] * mat.m[1] + src[1] * mat.m[4]);
+            dst[2] = src[2] * mat.m[8] + (src[0] * mat.m[2] + src[1] * mat.m[5]);
+        }
+        worldPt.x += mat.m[9];
+        worldPt.y += mat.m[10];
+        worldPt.z += mat.m[11];
+    }
+
+    delta.x = worldPt.x - spherePos.x;
+    delta.y = worldPt.y - spherePos.y;
+    delta.z = worldPt.z - spherePos.z;
+    f32 dist = (f32)mslSqrt(PSVECDotProduct(&delta, &delta));
+    if (dist < lbl_80562308) {
+        return 0;
+    }
+
+    f32 pen = lbl_80562300 + (-dist + *(f32 *)((u8 *)arg0 + 0x24));
+    if (pen > s_floatZero) {
+        f32 inv = sNegOne / dist;
+        f32 f30 = s_floatZero;
+        f32 f29 = s_floatZero;
+        normal.x = delta.x * inv;
+        normal.y = delta.y * inv;
+        normal.z = delta.z * inv;
+
+        if (bodyB != NULL && bodyA != NULL) {
+            s32 f1 = *(s32 *)((u8 *)arg1 + 0x1C);
+            s32 f0 = *(s32 *)((u8 *)arg0 + 0x1C);
+            s32 mask = (((((u32)~(f1 ^ f0) >> 2U) & 1) * -1) & 2) | 1;
+            s32 b1 = (f1 & mask) != 0;
+            s32 b0 = (f0 & mask) != 0;
+            s32 hit = 0;
+            if (b1) {
+                s32 carA = 0;
+                if (bodyA != NULL) {
+                    switch (*(s32 *)((u8 *)bodyA + 0x10)) {
+                    case 0x4E434152:
+                    case 0x43415220:
+                    case 0x41434152:
+                    case 0x50434152:
+                        carA = 1;
+                        break;
+                    }
+                }
+                if (carA) {
+                    hit = 1;
+                }
+            }
+            if (!hit && b0) {
+                s32 carB = 0;
+                if (bodyB != NULL) {
+                    switch (*(s32 *)((u8 *)bodyB + 0x10)) {
+                    case 0x4E434152:
+                    case 0x43415220:
+                    case 0x41434152:
+                    case 0x50434152:
+                        carB = 1;
+                        break;
+                    }
+                }
+                if (carB) {
+                    hit = 1;
+                }
+            }
+            if (hit) {
+                f32 scale = lbl_8055A4C0;
+                f32 t = lbl_80562344 * (PSVECDotProduct((const Vec *)((u8 *)bodyA + 0x54), (const Vec *)((u8 *)bodyB + 0x54)) - fltHalf);
+                f32 clamped = s_floatOne;
+                if (!(clamped < t)) {
+                    clamped = t;
+                }
+                if (!(clamped > s_floatZero)) {
+                    clamped = s_floatZero;
+                }
+                scale *= clamped;
+                if (b0) {
+                    f30 = scale;
+                }
+                if (b1) {
+                    f29 = scale;
+                }
+            }
+        }
+
+        if (bodyA != NULL) {
+            resolveShapeContact(arg0, arg1, &worldPt, &normal, 0, 0, pen, f30, f29);
+        } else {
+            normal.x *= sNegOne;
+            normal.y *= sNegOne;
+            normal.z *= sNegOne;
+            resolveShapeContact(arg1, arg0, &worldPt, &normal, 0, 0, pen, f29, f30);
+        }
+        return 1;
+    }
+    return 0;
 }
 
 #pragma push
