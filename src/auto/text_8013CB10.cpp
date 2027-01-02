@@ -37,13 +37,13 @@ struct SubArray8013D2C4 {
 /* Circular queue of 12-byte records (ZoneMaster::rb, ZoneMaster+0xC0): the
  * read index is `tail`, the write index `head`, and both wrap at `cap`.
  * ringBufPop pops the oldest record, ringBufPeek looks `n` records ahead. */
-struct RingBuf8013D2C4 {
+struct TimeBonusRingBuf {
     void *ptr;
     s32 cap;
     s32 head;
     s32 tail;
     u8 storage[0x64];
-    inline RingBuf8013D2C4() : ptr(storage), cap(8), head(0), tail(0) {}
+    inline TimeBonusRingBuf() : ptr(storage), cap(8), head(0), tail(0) {}
     inline void init() {
         head = 0;
         cap = 8;
@@ -62,7 +62,6 @@ struct RingBuf8013D2C4 {
         return (s32)base + index * 12;
     }
 };
-typedef struct RingBuf8013D2C4 TimeBonusRingBuf;
 extern "C" s32 createSoundObject(void *, s32);
 extern "C" void Abend_Panic(const char *, ...);
 struct Sub134_8013D2C4 {
