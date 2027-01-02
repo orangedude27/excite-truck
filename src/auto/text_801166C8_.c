@@ -412,7 +412,7 @@ u32 multiplyDivide(s32 arg0, s32 arg1, s32 arg2) {
 
 extern s64 OSGetTime(void);
 extern s32 gBinkClockHi;
-extern u32 lbl_8055DEC4;
+extern u32 gBinkClockLo;
 #pragma dont_inline on
 s32 binkGetTimeMs(void) {
     u64 time = (u64)OSGetTime();
@@ -421,11 +421,11 @@ s32 binkGetTimeMs(void) {
     u64 delta;
     u64 quotient;
     u64 remainder;
-    if (((s64)gBinkClockHi * 0x100000000LL + (u32)lbl_8055DEC4) == 0) {
-        lbl_8055DEC4 = (u32)time;
+    if (((s64)gBinkClockHi * 0x100000000LL + (u32)gBinkClockLo) == 0) {
+        gBinkClockLo = (u32)time;
         gBinkClockHi = (s32)(time >> 32);
     }
-    saved_low = *(volatile u32 *)&lbl_8055DEC4;
+    saved_low = *(volatile u32 *)&gBinkClockLo;
     saved_high = *(volatile u32 *)&gBinkClockHi;
     delta = time - (((u64)saved_high << 32) | saved_low);
     quotient = (u32)(delta >> 32) * 70699U;
