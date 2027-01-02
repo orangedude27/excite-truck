@@ -6495,7 +6495,7 @@ extern f32 lbl_80561230;
    (indexed from the table's tail). */
 void fftInverseTransformTail(s32 length, u8 *samples, void *twiddle) {
     f32 *a = (f32 *)samples;
-    u8 *ab = samples;
+    u8 *sampleBytes = samples;
     f32 *w = (f32 *)twiddle;
     s32 j, j0, j1, j2, j3, k, m, mh;
     s32 off_m, off_m_1, off_m2, off_m2_1, off_m3, off_m3_1;
@@ -6516,22 +6516,22 @@ void fftInverseTransformTail(s32 length, u8 *samples, void *twiddle) {
     off_m_1 = (j1 + 1) << 2;
     off_m3_1 = (j3 + 1) << 2;
 
-    x0r = a[0] + *(f32 *)(ab + off_m2);
-    x0i = -a[1] - *(f32 *)(ab + off_m2_1);
-    x1r = a[0] - *(f32 *)(ab + off_m2);
-    x1i = -a[1] + *(f32 *)(ab + off_m2_1);
-    x2r = *(f32 *)(ab + off_m) + *(f32 *)(ab + off_m3);
-    x2i = *(f32 *)(ab + off_m_1) + *(f32 *)(ab + off_m3_1);
-    x3r = *(f32 *)(ab + off_m) - *(f32 *)(ab + off_m3);
-    x3i = *(f32 *)(ab + off_m_1) - *(f32 *)(ab + off_m3_1);
+    x0r = a[0] + *(f32 *)(sampleBytes + off_m2);
+    x0i = -a[1] - *(f32 *)(sampleBytes + off_m2_1);
+    x1r = a[0] - *(f32 *)(sampleBytes + off_m2);
+    x1i = -a[1] + *(f32 *)(sampleBytes + off_m2_1);
+    x2r = *(f32 *)(sampleBytes + off_m) + *(f32 *)(sampleBytes + off_m3);
+    x2i = *(f32 *)(sampleBytes + off_m_1) + *(f32 *)(sampleBytes + off_m3_1);
+    x3r = *(f32 *)(sampleBytes + off_m) - *(f32 *)(sampleBytes + off_m3);
+    x3i = *(f32 *)(sampleBytes + off_m_1) - *(f32 *)(sampleBytes + off_m3_1);
     a[0] = x0r + x2r;
     a[1] = x0i - x2i;
-    *(f32 *)(ab + off_m) = x0r - x2r;
-    *(f32 *)(ab + off_m_1) = x0i + x2i;
-    *(f32 *)(ab + off_m2) = x1r + x3i;
-    *(f32 *)(ab + off_m2_1) = x1i + x3r;
-    *(f32 *)(ab + off_m3) = x1r - x3i;
-    *(f32 *)(ab + off_m3_1) = x1i - x3r;
+    *(f32 *)(sampleBytes + off_m) = x0r - x2r;
+    *(f32 *)(sampleBytes + off_m_1) = x0i + x2i;
+    *(f32 *)(sampleBytes + off_m2) = x1r + x3i;
+    *(f32 *)(sampleBytes + off_m2_1) = x1i + x3r;
+    *(f32 *)(sampleBytes + off_m3) = x1r - x3i;
+    *(f32 *)(sampleBytes + off_m3_1) = x1i - x3r;
 
     wn4r = w[1];
     csc1 = w[2];
@@ -6663,26 +6663,26 @@ void fftInverseTransformTail(s32 length, u8 *samples, void *twiddle) {
         s32 o2i = (j2 - 1) << 2;
         s32 o3i = (j3 - 1) << 2;
 
-        x0r = *(f32 *)(ab + o0) + *(f32 *)(ab + o2);
-        x0i = -*(f32 *)(ab + o0i) - *(f32 *)(ab + o2i);
-        x1r = *(f32 *)(ab + o0) - *(f32 *)(ab + o2);
-        x1i = -*(f32 *)(ab + o0i) + *(f32 *)(ab + o2i);
-        x2r = *(f32 *)(ab + o1) + *(f32 *)(ab + o3);
-        x2i = *(f32 *)(ab + o1i) + *(f32 *)(ab + o3i);
-        x3r = *(f32 *)(ab + o1) - *(f32 *)(ab + o3);
-        x3i = *(f32 *)(ab + o1i) - *(f32 *)(ab + o3i);
-        *(f32 *)(ab + o0) = x0r + x2r;
-        *(f32 *)(ab + o0i) = x0i - x2i;
-        *(f32 *)(ab + o1) = x0r - x2r;
-        *(f32 *)(ab + o1i) = x0i + x2i;
+        x0r = *(f32 *)(sampleBytes + o0) + *(f32 *)(sampleBytes + o2);
+        x0i = -*(f32 *)(sampleBytes + o0i) - *(f32 *)(sampleBytes + o2i);
+        x1r = *(f32 *)(sampleBytes + o0) - *(f32 *)(sampleBytes + o2);
+        x1i = -*(f32 *)(sampleBytes + o0i) + *(f32 *)(sampleBytes + o2i);
+        x2r = *(f32 *)(sampleBytes + o1) + *(f32 *)(sampleBytes + o3);
+        x2i = *(f32 *)(sampleBytes + o1i) + *(f32 *)(sampleBytes + o3i);
+        x3r = *(f32 *)(sampleBytes + o1) - *(f32 *)(sampleBytes + o3);
+        x3i = *(f32 *)(sampleBytes + o1i) - *(f32 *)(sampleBytes + o3i);
+        *(f32 *)(sampleBytes + o0) = x0r + x2r;
+        *(f32 *)(sampleBytes + o0i) = x0i - x2i;
+        *(f32 *)(sampleBytes + o1) = x0r - x2r;
+        *(f32 *)(sampleBytes + o1i) = x0i + x2i;
         x0r = x1r + x3i;
         x0i = x1i + x3r;
-        *(f32 *)(ab + o2) = wk1r * x0r - wk1i * x0i;
-        *(f32 *)(ab + o2i) = wk1r * x0i + wk1i * x0r;
+        *(f32 *)(sampleBytes + o2) = wk1r * x0r - wk1i * x0i;
+        *(f32 *)(sampleBytes + o2i) = wk1r * x0i + wk1i * x0r;
         x0r = x1r - x3i;
         x0i = x1i - x3r;
-        *(f32 *)(ab + o3) = wk3r * x0r + wk3i * x0i;
-        *(f32 *)(ab + o3i) = wk3r * x0i - wk3i * x0r;
+        *(f32 *)(sampleBytes + o3) = wk3r * x0r + wk3i * x0i;
+        *(f32 *)(sampleBytes + o3i) = wk3r * x0i - wk3i * x0r;
     }
 
     {
@@ -6695,26 +6695,26 @@ void fftInverseTransformTail(s32 length, u8 *samples, void *twiddle) {
         s32 o2i = (j2 + 1) << 2;
         s32 o3i = (j3 + 1) << 2;
 
-        x0r = *(f32 *)(ab + o0) + *(f32 *)(ab + o2);
-        x0i = -*(f32 *)(ab + o0i) - *(f32 *)(ab + o2i);
-        x1r = *(f32 *)(ab + o0) - *(f32 *)(ab + o2);
-        x1i = -*(f32 *)(ab + o0i) + *(f32 *)(ab + o2i);
-        x2r = *(f32 *)(ab + o1) + *(f32 *)(ab + o3);
-        x2i = *(f32 *)(ab + o1i) + *(f32 *)(ab + o3i);
-        x3r = *(f32 *)(ab + o1) - *(f32 *)(ab + o3);
-        x3i = *(f32 *)(ab + o1i) - *(f32 *)(ab + o3i);
-        *(f32 *)(ab + o0) = x0r + x2r;
-        *(f32 *)(ab + o0i) = x0i - x2i;
-        *(f32 *)(ab + o1) = x0r - x2r;
-        *(f32 *)(ab + o1i) = x0i + x2i;
+        x0r = *(f32 *)(sampleBytes + o0) + *(f32 *)(sampleBytes + o2);
+        x0i = -*(f32 *)(sampleBytes + o0i) - *(f32 *)(sampleBytes + o2i);
+        x1r = *(f32 *)(sampleBytes + o0) - *(f32 *)(sampleBytes + o2);
+        x1i = -*(f32 *)(sampleBytes + o0i) + *(f32 *)(sampleBytes + o2i);
+        x2r = *(f32 *)(sampleBytes + o1) + *(f32 *)(sampleBytes + o3);
+        x2i = *(f32 *)(sampleBytes + o1i) + *(f32 *)(sampleBytes + o3i);
+        x3r = *(f32 *)(sampleBytes + o1) - *(f32 *)(sampleBytes + o3);
+        x3i = *(f32 *)(sampleBytes + o1i) - *(f32 *)(sampleBytes + o3i);
+        *(f32 *)(sampleBytes + o0) = x0r + x2r;
+        *(f32 *)(sampleBytes + o0i) = x0i - x2i;
+        *(f32 *)(sampleBytes + o1) = x0r - x2r;
+        *(f32 *)(sampleBytes + o1i) = x0i + x2i;
         x0r = x1r + x3i;
         x0i = x1i + x3r;
-        *(f32 *)(ab + o2) = wn4r * (x0r - x0i);
-        *(f32 *)(ab + o2i) = wn4r * (x0i + x0r);
+        *(f32 *)(sampleBytes + o2) = wn4r * (x0r - x0i);
+        *(f32 *)(sampleBytes + o2i) = wn4r * (x0i + x0r);
         x0r = x1r - x3i;
         x0i = x1i - x3r;
-        *(f32 *)(ab + o3) = -wn4r * (x0r + x0i);
-        *(f32 *)(ab + o3i) = -wn4r * (x0i - x0r);
+        *(f32 *)(sampleBytes + o3) = -wn4r * (x0r + x0i);
+        *(f32 *)(sampleBytes + o3i) = -wn4r * (x0i - x0r);
     }
 
     {
@@ -6727,26 +6727,26 @@ void fftInverseTransformTail(s32 length, u8 *samples, void *twiddle) {
         s32 o2i = (j2 + 3) << 2;
         s32 o3i = (j3 + 3) << 2;
 
-        x0r = *(f32 *)(ab + o0) + *(f32 *)(ab + o2);
-        x0i = -*(f32 *)(ab + o0i) - *(f32 *)(ab + o2i);
-        x1r = *(f32 *)(ab + o0) - *(f32 *)(ab + o2);
-        x1i = -*(f32 *)(ab + o0i) + *(f32 *)(ab + o2i);
-        x2r = *(f32 *)(ab + o1) + *(f32 *)(ab + o3);
-        x2i = *(f32 *)(ab + o1i) + *(f32 *)(ab + o3i);
-        x3r = *(f32 *)(ab + o1) - *(f32 *)(ab + o3);
-        x3i = *(f32 *)(ab + o1i) - *(f32 *)(ab + o3i);
-        *(f32 *)(ab + o0) = x0r + x2r;
-        *(f32 *)(ab + o0i) = x0i - x2i;
-        *(f32 *)(ab + o1) = x0r - x2r;
-        *(f32 *)(ab + o1i) = x0i + x2i;
+        x0r = *(f32 *)(sampleBytes + o0) + *(f32 *)(sampleBytes + o2);
+        x0i = -*(f32 *)(sampleBytes + o0i) - *(f32 *)(sampleBytes + o2i);
+        x1r = *(f32 *)(sampleBytes + o0) - *(f32 *)(sampleBytes + o2);
+        x1i = -*(f32 *)(sampleBytes + o0i) + *(f32 *)(sampleBytes + o2i);
+        x2r = *(f32 *)(sampleBytes + o1) + *(f32 *)(sampleBytes + o3);
+        x2i = *(f32 *)(sampleBytes + o1i) + *(f32 *)(sampleBytes + o3i);
+        x3r = *(f32 *)(sampleBytes + o1) - *(f32 *)(sampleBytes + o3);
+        x3i = *(f32 *)(sampleBytes + o1i) - *(f32 *)(sampleBytes + o3i);
+        *(f32 *)(sampleBytes + o0) = x0r + x2r;
+        *(f32 *)(sampleBytes + o0i) = x0i - x2i;
+        *(f32 *)(sampleBytes + o1) = x0r - x2r;
+        *(f32 *)(sampleBytes + o1i) = x0i + x2i;
         x0r = x1r + x3i;
         x0i = x1i + x3r;
-        *(f32 *)(ab + o2) = wk1i * x0r - wk1r * x0i;
-        *(f32 *)(ab + o2i) = wk1i * x0i + wk1r * x0r;
+        *(f32 *)(sampleBytes + o2) = wk1i * x0r - wk1r * x0i;
+        *(f32 *)(sampleBytes + o2i) = wk1i * x0i + wk1r * x0r;
         x0r = x1r - x3i;
         x0i = x1i - x3r;
-        *(f32 *)(ab + o3) = wk3i * x0r + wk3r * x0i;
-        *(f32 *)(ab + o3i) = wk3i * x0i - wk3r * x0r;
+        *(f32 *)(sampleBytes + o3) = wk3i * x0r + wk3r * x0i;
+        *(f32 *)(sampleBytes + o3i) = wk3i * x0i - wk3r * x0r;
     }
 }
 
