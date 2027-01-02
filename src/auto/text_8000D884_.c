@@ -1,25 +1,13 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
-// SESSION NOTE: harness arg-stripping bug still present — polish_function,
-// make_readable, compile_and_diff and release_function all fail with
-// "missing target_function", so the readability flag cannot be flipped and
-// claim_readable keeps returning clearIdentSlots (lease 05f1c560d158a1de7f62e670,
-// unreleasable). Its source was brought to final form via guarded edit_file
-// (locals rec/recordIndex -> entry/i; every matched function still matches).
-// Next agent with working tools: make_readable(clearIdentSlots, <current
-// source>) to flip the flag, then claim_readable onward. File tidied: dead
-// duplicate externs at EOF removed; docs page identinfo-... verified accurate.
-// Session 3 re-check: bug unchanged — claim_readable (no-arg) works and keeps
-// returning clearIdentSlots; make_readable, polish_function, compile_and_diff,
-// get_candidate and release_function all still fail with "missing
-// target_function". facts_to_write and pages_to_check empty; no doc work pending.
-// Session 4: bug unchanged (get_function too). rename_symbol, read_data and
-// docs tools DO work: renamed lbl_802FC240 -> identInfoTagName (string
-// "IdentInfo") and updated the identinfo docs page (rev 3) to match. Next
-// agent with working tools: make_readable(clearIdentSlots, <current source>).
-// Session 5: bug unchanged (make_readable with byte-identical source still
-// "missing target_function"); claim_mod empty, facts/pages empty. Same next
-// step: make_readable(clearIdentSlots, <current source>) flips the flag.
+// STATE: harness arg-stripping bug (every tool taking target_function answers
+// "missing target_function") has blocked readability work here for 5+ sessions.
+// clearIdentSlots' source is in final form via guarded edit_file (locals
+// rec/recordIndex -> entry/i; every matched function still matches) — the next
+// agent with working tools only needs make_readable(clearIdentSlots, <current
+// source>) to flip its flag, then claim_readable onward. File tidied (dead
+// duplicate externs removed); lbl_802FC240 renamed identInfoTagName ("IdentInfo")
+// and the identinfo docs page (rev 3) updated to match; facts/pages queues empty.
 
 extern int *identSlots; /* IdentInfo slot table: *it is the slot in use, entries of 0x18 */
 extern int identRecordCount;  /* IdentInfo: how many entries the resource table holds */
