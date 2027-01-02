@@ -23,7 +23,7 @@ struct Header
 #pragma push
 #pragma opt_propagation off
 #pragma scheduling 603
-void fn_80131444(void)
+void initLocaleMessageStrings(void)
 {
   unsigned char *upper;
   unsigned char *base = lbl_80423040;
