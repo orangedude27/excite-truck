@@ -1317,7 +1317,7 @@ void drSwapSurfaceExt1A(void *surf) {
     }
 }
 
-extern const char lbl_8034C3B4[];
+extern const char sColorFacingSurfMsg[];
 extern f32 lbl_80565010;
 extern f32 lbl_80565014;
 /* Convert a loaded surface record to the runtime layout: drPrepareSurfRecord byte-swaps
@@ -1355,7 +1355,7 @@ void drConvertSurfData(s32 surfRaw, s32 modelBase) {
             if ((entries[0xC] != 0x4C && entries[0xC] != 0x4D) || entries[0xD] != 0) goto done;
             entries += 0x10;
         }
-        Abend_Panic(lbl_8034C3B4);
+        Abend_Panic(sColorFacingSurfMsg);
         surf->type = 0x1A;
         entries = surf->entries;
         for (i = 0; i < surf->count; ++i) {
