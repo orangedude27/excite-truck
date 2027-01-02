@@ -51,7 +51,7 @@ uses, so a port can read a table slot directly:
 | +0x28 | display name, 0x40 bytes — the `name2` element when present, else `name` |
 | +0x68, +0x6C | the two sort keys [compareEveRecords](../src/auto/text_800126CC_.c "[[compareEveRecords]]") orders by (both set to 1 here) |
 | +0x70 | number of contest entries this event appended (max 0x40, and at least 1) |
-| +0x74 | car class from the `car class` element ([getCarClassTypeByName](../src/auto/text_8013C748_.c "[[getCarClassTypeByName]]")); 6 means "no chassis" and panics, absent means 1 |
+| +0x74 | car class, read from the element at `evesValStrings+0x18C` and resolved by [getCarClassTypeByName](../src/auto/text_8013C748_.c "[[getCarClassTypeByName]]"); 6 means "no chassis" and panics, an absent element means 1 |
 | +0x78 | the event value: `kDefaultEveEventValue` (12.0f) |
 | +0x7C | the prize-list node; each prize's chassis class is validated and at most 8 are allowed |
 | +0x80 | the parsed source node (the value-file object) |
@@ -70,10 +70,10 @@ One entry per `contest` child of an event, appended in child order:
 | +0x04 | the owning event's id |
 | +0x08 | the course's own event id (`findEventIdByName` of its `eve` element), which [getRaceEventDisplayName](../src/auto/text_80007D94_.c "[[getRaceEventDisplayName]]") turns into the display name |
 | +0x0C | laps (`laps`, default 0) |
-| +0x10 | the course length/round count read from the `evesValStrings+0x25C` element (default 8, panic above 8) |
-| +0x14 | driver mask: the raw element value, or `1 << (n-1)` when the `evesValStrings+0x250` element gives a driver count, then OR-ed with the event's own mask and cleared by the `evesValStrings+0x3D0` element |
-| +0x18 | rounds (default 1) |
-| +0x1C | purse (default 1000) |
+| +0x10 | a second count, read from the element at `evesValStrings+0x25C` (default 8, panic above 8) — the element's own name is not yet identified |
+| +0x14 | driver mask: the `evesValStrings+0x2C8` element, or `1 << (n-1)` when the `evesValStrings+0x250` element gives a count, then OR-ed with the event's own mask and cleared by the `evesValStrings+0x3D0` element |
+| +0x18 | rounds (`rounds`, default 1) |
+| +0x1C | purse (`purse`, default 1000) |
 | +0x20 | the contest's value-file object |
 | +0x24 | in-use flag: 1 while the entry holds a contest, cleared by [applyMyoEventCounts](../src/auto/text_800126CC_.c "[[applyMyoEventCounts]]") |
 
