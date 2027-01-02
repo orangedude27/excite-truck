@@ -375,7 +375,7 @@ extern "C" s32 getStatTableValue(void);
 extern "C" void formatTenthsTime(void *, s32, f32);
 extern "C" f32 measureStyledTextWidth(void *, const char *);
 extern "C" void hudDrawWidgetPair(void *, const char *, const char *, s32);
-extern "C" f32 lbl_805614C0, lbl_805614D0, lbl_8056150C, lbl_80561588, lbl_805615AC;
+extern "C" f32 lbl_805614C0, lbl_805614D0, lbl_8056150C, k6Point75Seconds, lbl_805615AC;
 class TPathDocument {
 public:
     virtual void *find(const char *);
@@ -3002,7 +3002,7 @@ extern "C" void *nextArrayItemWrapped(void *, void *);
 extern "C" void initCarEntryFromModel(void *, u8 *);
 extern "C" u8 *findCarNextCheckpoint(u8 *, s32);
 extern "C" f32 getCurrentGameTime(void);
-extern "C" f32 kZeroScalar, lbl_80561498, timeBonusCap, lbl_80561588;
+extern "C" f32 kZeroScalar, lbl_80561498, timeBonusCap, k6Point75Seconds;
 extern "C" u8 lbl_8055E1BC;
 extern "C" u8 lbl_8042FB3C[];
 #pragma scheduling on
@@ -3022,7 +3022,7 @@ extern "C" void updateChallengeManager(char *manager) {
     s32 i;
     u8 *self = (u8 *)manager;
     f32 greenFlagTime = getGreenFlagTimeRemaining();
-    if (*(u8 *)(self + 0x258) == 0 && greenFlagTime < lbl_80561588) {
+    if (*(u8 *)(self + 0x258) == 0 && greenFlagTime < k6Point75Seconds) {
         *(u8 *)(self + 0x258) = 1;
         if (*(void **)(self + 0x254) != 0 && isSceneActive() == 0) {
             u8 *scene = *(u8 **)(self + 0x254);
@@ -4351,7 +4351,7 @@ extern "C" s32 drawZoneHudInfoPanels(void *hudObj, s32 playerIndex) {
     char *base=(char *)zoneHudLayout;
     f32 tTotal,tFadeOut1,elapsed,tFadeIn1,tFadeOut2,tFadeIn2,tFadeStart;
     elapsed=*(f32 *)((u8 *)getGameStateSub()+0x10);
-    tTotal=lbl_80561588;
+    tTotal=k6Point75Seconds;
     tFadeOut1=tTotal-lbl_805614C0;
     tFadeIn1=tFadeOut1-lbl_80561550;
     tFadeOut2=tFadeIn1-lbl_805615AC;
@@ -5102,7 +5102,7 @@ extern "C" int fn_801433A8(unsigned char *self, int unused, int event)
     char *base=(char *)zoneHudLayout;
     f32 tTotal,tFadeOut1,elapsed,tFadeIn1,tFadeOut2,tFadeIn2,tFadeStart;
     elapsed=*(f32 *)((u8 *)getGameStateSub()+0x10);
-    tTotal=lbl_80561588;
+    tTotal=k6Point75Seconds;
     tFadeOut1=tTotal-lbl_805614C0;
     tFadeIn1=tFadeOut1-lbl_80561550;
     tFadeOut2=tFadeIn1-lbl_805615AC;
