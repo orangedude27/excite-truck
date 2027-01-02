@@ -538,7 +538,7 @@ extern const char lbl_8034B094[];
 extern const char lbl_8034B124[];
 extern void gxCanvasAlphaBlit16to16();
 extern void gxCanvasAlphaBlit32to32();
-extern void fn_802C4388();
+extern void gxCanvasAlphaBlit32to16();
 extern void gxCanvasAlphaBlit16to16(s32,s32,s32,s32,s32,s32,s32,s32);
 extern void gxCanvasAlphaBlit32to32(s32,s32,s32,s32,s32,s32,s32,s32);
 /* Alpha-blit the rectangle (srcLeft,srcTop)-(srcRight,srcBottom) of srcCanvas onto
@@ -566,7 +566,7 @@ extern void gxCanvasAlphaBlit32to32(s32,s32,s32,s32,s32,s32,s32,s32);
         is16Bit = 0;
         if (*(s8 *)dstCanvas != CANVAS_FORMAT_RGBA && *(s8 *)dstCanvas != CANVAS_FORMAT_NONE) is16Bit = 1;
         if (is16Bit) {
-            fn_802C4388(srcCanvas,srcLeft,srcTop,srcRight,srcBottom,dstCanvas,dstLeft,dstTop);
+            gxCanvasAlphaBlit32to16(srcCanvas,srcLeft,srcTop,srcRight,srcBottom,dstCanvas,dstLeft,dstTop);
             return;
         }
     }
@@ -1046,7 +1046,7 @@ void gxCanvasAlphaBlit16to16(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s
   }
 }
 #pragma pop
-void fn_802C4388(int src, s32 x, s32 y, s32 x2, s32 y2, s32 dst, s32 dx, s32 dy)
+void gxCanvasAlphaBlit32to16(int src, s32 x, s32 y, s32 x2, s32 y2, s32 dst, s32 dx, s32 dy)
 {
   s32 w;
   s32 h;
