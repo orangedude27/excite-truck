@@ -2359,7 +2359,7 @@ void updateCameraPerFrame(char *cam, unsigned char *useViewIndex, int camIndex)
   }
   if (updateArenaEventCamera(cam, camIndex) == 0)
   {
-    int mode = *((int *) (cam + 0x10));
+    int mode = ((Camera *) cam)->mode;
     switch (mode)
     {
       case 0:
