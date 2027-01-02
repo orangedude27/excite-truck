@@ -1921,7 +1921,7 @@ extern "C" int lbl_802FA848;
 extern "C" int gUiMenuState;
 extern "C" float sFiveFloat_80564204, sFillComplete, sZeroFloat_80564200, sThirtyFloat_80564208;
 extern "C" unsigned char lbl_80348738[];
-extern "C" char lbl_8055C818[8];
+extern "C" char sSlashText[8];
 extern "C" void *selectedEbiEntry;
 extern "C" void formatGroupedInt(char *, int, const char *);
 extern "C" void *__AXGetStackHead(void);
@@ -2046,7 +2046,7 @@ extern "C" int buildEbiRecordListItem(int *arg0, void *arg1, int *arg2, void *ar
             const char *src = ((const char *(*)(void *))vt[10])(child);
             formatGroupedInt((char *)o + 0x6C, 0x1E, src);
             {
-                char *d = (char *)o + 0x6C; const char *s = lbl_8055C818; int n = 0x1E;
+                char *d = (char *)o + 0x6C; const char *s = sSlashText; int n = 0x1E;
                 while (*d != 0) { n--; d++; }
                 if (n > 0) { while ((*d++ = *s++) != 0) { if (--n <= 0) { d[-1] = 0; break; } } }
             }
@@ -2105,7 +2105,7 @@ extern "C" int buildEbiRecordListItem(int *arg0, void *arg1, int *arg2, void *ar
             const char *src = ((const char *(*)(void *))vt[10])(child);
             formatGroupedInt((char *)o + 0x6C, 0x1E, src);
             {
-                char *d = (char *)o + 0x6C; const char *s = lbl_8055C818; int n = 0x1E;
+                char *d = (char *)o + 0x6C; const char *s = sSlashText; int n = 0x1E;
                 while (*d != 0) { n--; d++; }
                 if (n > 0) { while ((*d++ = *s++) != 0) { if (--n <= 0) { d[-1] = 0; break; } } }
             }
@@ -2164,7 +2164,7 @@ extern "C" int buildEbiRecordListItem(int *arg0, void *arg1, int *arg2, void *ar
             const char *src = ((const char *(*)(void *))vt[10])(child);
             formatGroupedInt((char *)o + 0x6C, 0x1E, src);
             {
-                char *d = (char *)o + 0x6C; const char *s = lbl_8055C818; int n = 0x1E;
+                char *d = (char *)o + 0x6C; const char *s = sSlashText; int n = 0x1E;
                 while (*d != 0) { n--; d++; }
                 if (n > 0) { while ((*d++ = *s++) != 0) { if (--n <= 0) { d[-1] = 0; break; } } }
             }
@@ -2223,7 +2223,7 @@ extern "C" int buildEbiRecordListItem(int *arg0, void *arg1, int *arg2, void *ar
             const char *src = ((const char *(*)(void *))vt[10])(child);
             formatGroupedInt((char *)o + 0x6C, 0x1E, src);
             {
-                char *d = (char *)o + 0x6C; const char *s = lbl_8055C818; int n = 0x1E;
+                char *d = (char *)o + 0x6C; const char *s = sSlashText; int n = 0x1E;
                 while (*d != 0) { n--; d++; }
                 if (n > 0) { while ((*d++ = *s++) != 0) { if (--n <= 0) { d[-1] = 0; break; } } }
             }
@@ -2282,7 +2282,7 @@ extern "C" int buildEbiRecordListItem(int *arg0, void *arg1, int *arg2, void *ar
             const char *src = ((const char *(*)(void *))vt[10])(child);
             formatGroupedInt((char *)o + 0x6C, 0x1E, src);
             {
-                char *d = (char *)o + 0x6C; const char *s = lbl_8055C818; int n = 0x1E;
+                char *d = (char *)o + 0x6C; const char *s = sSlashText; int n = 0x1E;
                 while (*d != 0) { n--; d++; }
                 if (n > 0) { while ((*d++ = *s++) != 0) { if (--n <= 0) { d[-1] = 0; break; } } }
             }
@@ -2366,7 +2366,7 @@ extern "C" int buildEbiRecordListItem(int *arg0, void *arg1, int *arg2, void *ar
                 formatGroupedInt((char *)rec + 0x6C, 0x1E, src);
                 {
                     char *d = (char *)rec + 0x6C;
-                    const char *s = lbl_8055C818;
+                    const char *s = sSlashText;
                     int n = 0x1E;
                     while (*d != 0) { n--; d++; }
                     if (n > 0) { while ((*d++ = *s++) != 0) { if (--n <= 0) { d[-1] = 0; break; } } }
@@ -3700,7 +3700,7 @@ void setupEbiEntry(void *arg0) {
             c = (Child *)*(void **)(p + 0x60);
             if (c) {
                 formatGroupedInt((char *)(p + 0x6c), 0x1e, (const char *)c->v8());
-                s = lbl_8055C818;
+                s = sSlashText;
                 n = 0x1e;
                 d = (char *)(p + 0x6c);
                 while (*d != 0) { --n; ++d; }
@@ -3813,7 +3813,7 @@ void updateEbiEntry(void *arg0) {
     extern void *__AXGetStackHead(void);
     extern int stricmp(const char *, ...);
     extern void *selectedEbiEntry;
-    extern char lbl_8055C818[8];
+    extern char sSlashText[8];
     extern char gCareerUiStrings[];
     unsigned char *b = (unsigned char *)arg0;
     char *base = gCareerUiStrings;
@@ -3913,7 +3913,7 @@ void updateEbiEntry(void *arg0) {
         int v28;
         if (*(void **)(b + 0x60) != 0) {
             formatGroupedInt((char *)(b + 0x6C), 0x1E, (*(Child **)(b + 0x60))->text());
-            s = lbl_8055C818;
+            s = sSlashText;
             count = 0x1E;
             d = (char *)(b + 0x6C);
             while (*d != 0) { count--; d++; }
