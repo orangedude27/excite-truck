@@ -2040,7 +2040,7 @@ void Camera_InitMode20Transform(void) {
 #pragma push
 #pragma processor 750
 extern int isArenaEventSlotInUse(int);
-extern float lbl_80563C40, SHAKE_EASE, lbl_80563CA4, lbl_80563CA8, lbl_80563CAC, lbl_80563CB0, lbl_80563CB4, lbl_80563CB8;
+extern float lbl_80563C40, SHAKE_EASE, ORBIT_B_RADIUS, lbl_80563CA8, lbl_80563CAC, lbl_80563CB0, lbl_80563CB4, lbl_80563CB8;
  extern float dotProduct3(float,float,float,float,float,float);
    #pragma inline_depth(3)
   #pragma always_inline on
@@ -2136,7 +2136,7 @@ void fn_80268E94(void *arg0, int arg1)
         strength = (*((float *) (((char *) arg0) + 0x154))) * weight;
         if (strength > SHAKE_EASE)
         {
-          float f = lbl_80563CA4;
+          float f = ORBIT_B_RADIUS;
           float s, y1, z1, s3, x1, r;
           freq = lbl_80563CA8 * (lbl_80563CAC * elapsed);
           s = sin(freq * f);
@@ -2244,7 +2244,7 @@ extern void fn_80275B9C(void *, float, float, float);
 extern void fn_80277A14(void *, int);
 extern void Abend_Panic(char *, ...);
 extern int isCrowdCheerCameraMode(int);
-extern float SHAKE_GAIN, SHAKE_EASE, ORBIT_A_RADIUS, ORBIT_A_HEIGHT, ORBIT_SPIN_RATE, ORBIT_C_RATE, ORBIT_C_RATE_SLOPE, ORBIT_C_HEIGHT, ORBIT_C_HEIGHT_SLOPE, ORBIT_C_RADIUS, ORBIT_C_RADIUS_SLOPE, lbl_80563CE4, lbl_80563CE8, lbl_80563CEC, lbl_80563CF0, lbl_8055C4B0, lbl_80563CA4;
+extern float SHAKE_GAIN, SHAKE_EASE, ORBIT_A_RADIUS, ORBIT_A_HEIGHT, ORBIT_SPIN_RATE, ORBIT_C_RATE, ORBIT_C_RATE_SLOPE, ORBIT_C_HEIGHT, ORBIT_C_HEIGHT_SLOPE, ORBIT_C_RADIUS, ORBIT_C_RADIUS_SLOPE, lbl_80563CE4, lbl_80563CE8, lbl_80563CEC, lbl_80563CF0, lbl_8055C4B0, ORBIT_B_RADIUS;
 #pragma scheduling invalid_target
 void updateCameraPerFrame(char *p, unsigned char *flag, int arg)
 {
@@ -2476,7 +2476,7 @@ void updateCameraPerFrame(char *p, unsigned char *flag, int arg)
         break;
 
       case 30:
-        fn_80275B9C(p, lbl_80563CA4, lbl_80563CE4, ORBIT_SPIN_RATE);
+        fn_80275B9C(p, ORBIT_B_RADIUS, lbl_80563CE4, ORBIT_SPIN_RATE);
         break;
 
       case 31:
