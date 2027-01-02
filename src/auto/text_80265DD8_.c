@@ -2334,9 +2334,9 @@ void updateCameraPerFrame(Camera *cam, unsigned char *useViewIndex, int camIndex
     cam->b139 = 1;
     cam->reset = 1;
   }
-  if ((((Camera *) cam)->reset) != 0)
+  if ((cam->reset) != 0)
   {
-    invalidateIndex((int *) &((Camera *) cam)->h1EC);
+    invalidateIndex((int *) &cam->h1EC);
   }
   cam->v040.x = cam->xform0C0.pos.x;
   cam->v040.y = cam->xform0C0.pos.y;
