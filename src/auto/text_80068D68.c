@@ -25020,6 +25020,12 @@ extern u8 rfc_validate_fcs();
 extern char sBadLength1Str[];
 __declspec(section ".sdata") extern char lbl_80559090[];
 __declspec(section ".sdata") extern char lbl_80559098[];
+/* Parses one received RFCOMM frame in place: decodes the address octet (DLCI in the low
+   6 bits, command/response bit) and the control octet with its EA bits, reads the 1- or
+   2-octet length field, trims the header (and the credit octet when a UIH frame carries the
+   P/F bit) off the BT_HDR, validates the frame check sequence and dispatches on the control
+   field: SABM 0x2F -> 0, UA 0x63 -> 1, DM 0x0F -> 2, DISC 0x43 -> 3, UIH 0xEF -> 4.
+   Returns 0x32 for a malformed frame, a bad FCS or a credit-flow violation. */
 s32 rfc_parse_data(void *arg0, void *arg1, u8 *arg2) {
     struct BufView { u8 pad0[2]; u16 len; u16 offset; u16 pad6; u8 data[1]; };
     struct BufView *buf = (struct BufView *)arg2;
