@@ -3380,7 +3380,7 @@ extern "C" void setChallengeTimedOutText(char *row) {
  * wrapping at `cap`, or 0 once n reaches the number of queued records
  * ((cap + head - tail) % cap).  Unlike ringBufPop it does not step the read
  * index, so a caller can look at the oldest queued record without consuming it. */
-/* Ring-buffer peek: returns a pointer to the record n entries past the read index, 0 if none queued. */ extern "C" s32 ringBufPeek(RingBuf8013D2C4 *rb, s32 n) {
+/* Ring-buffer peek: returns a pointer to the record n entries past the read index, 0 if none queued. */ extern "C" s32 ringBufPeek(TimeBonusRingBuf *rb, s32 n) {
     s32 tail = rb->tail;
     s32 capacity = rb->cap;
     s32 count = capacity + (rb->head - tail);
