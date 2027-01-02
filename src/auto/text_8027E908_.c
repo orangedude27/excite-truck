@@ -926,7 +926,7 @@ int runEntryPageMenu(int *selection, void *collection) {
     extern int sPath1Label, sPath2Label, sPath3Label, sPath4Label, sPath5Label;
     extern int gSavedListEntry, gReturnToEntry;
     extern void *gPendingUnlockEntry;
-    extern unsigned char lbl_8055F6A0;
+    extern unsigned char gAdvanceSelectionPending;
     extern float sFourFloat_805641F8, sFillComplete, sZeroFloat_80564200;
     extern int getLocalizedText(int);
     extern int activateSelectedEntryTrail(void), goBackToListEntry(void), returnToPageEntry(void), prevEntryOnPage(void);
@@ -1258,8 +1258,8 @@ int runEntryPageMenu(int *selection, void *collection) {
     stack.menu.header[4] = *(int *)(constants + 0x118);
     stack.menu.footer[4] = ((int *)&gUiMenuState)[4];
     stack.menu.header[1] = (int)stack.menu.entries;
-    if (lbl_8055F6A0 != 0) {
-        lbl_8055F6A0 = 0;
+    if (gAdvanceSelectionPending != 0) {
+        gAdvanceSelectionPending = 0;
     *(char *)(state + 0x70) = 0;
     index = *selection;
     if (index >= 0 && index < gUiEntryList.count) {
@@ -1916,7 +1916,7 @@ extern "C" FN81138_RET playSelectionAndUnlockTrails(void) {
 
 #pragma cplusplus on
 extern "C" unsigned char sUiListStateVtable[];
-extern "C" unsigned char lbl_8055F6A0;
+extern "C" unsigned char gAdvanceSelectionPending;
 extern "C" int lbl_802FA848;
 extern "C" int gUiMenuState;
 extern "C" float sFiveFloat_80564204, sFillComplete, sZeroFloat_80564200, sThirtyFloat_80564208;
@@ -2007,7 +2007,7 @@ extern "C" int buildEbiRecordListItem(int *arg0, void *arg1, int *arg2, void *ar
             *(volatile int *)(sp + 0x260) = 0;
             *(volatile unsigned char *)(sp + 0x25B) = 1;
             *(volatile unsigned char *)(sp + 0x26C) = 1;
-            lbl_8055F6A0 = 0;
+            gAdvanceSelectionPending = 0;
         }
     }
     if (((unsigned char *)arg2)[0x10] != 0) *(volatile unsigned char *)(sp + 0x26C) = 1;
