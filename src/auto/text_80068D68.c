@@ -2,13 +2,14 @@ static unsigned char s_wudRegHidDesc[0x1A0] = { 1 };
 static unsigned char s_wudRegCntName[0x438] = { 1 };
 static char s_wudRegFmt1[0x18] = " ";
 static char s_wudRegFmt2[0x10] = " ";
-static unsigned char s_wudCB_bss[0x6C8];
 static struct {
+    unsigned char cb[0x6C8];
     unsigned char alarm[0x30];
     unsigned char scArray[0x468];
-} s_wudAlarm_bss_blk;
-#define s_wudAlarm_bss (s_wudAlarm_bss_blk.alarm)
-#define s_wudScArray_bss (s_wudAlarm_bss_blk.scArray)
+} s_wudCB_bss_blk;
+#define s_wudCB_bss (s_wudCB_bss_blk.cb)
+#define s_wudAlarm_bss (s_wudCB_bss_blk.alarm)
+#define s_wudScArray_bss (s_wudCB_bss_blk.scArray)
 static unsigned char s_wudDiscResp_bss[0x108];
 static unsigned char s_wudWork_bss[0x60];
 static struct {
@@ -1607,8 +1608,9 @@ void wudSyncDeviceFiber(void) {
             OSRestoreInterrupts(interrupts);
             interval = (timer_state == 3) ? 4 : 2;
             {
-                WUDBlock *cb = (WUDBlock *)s_wudCB_bss;
+                WUDBlock *cb;
                 interrupts = OSDisableInterrupts();
+                cb = (WUDBlock *)s_wudCB_bss;
                 timer_state = cb->b[0x665];
                 OSRestoreInterrupts(interrupts);
                 if (timer_state == 4) {
@@ -1637,10 +1639,9 @@ void wudSyncDeviceFiber(void) {
     }
     case 0x10: {
         WUDWork *info = (WUDWork *)s_wudWork_bss;
-        u8 v = info->b[0x5B];
         u8 result;
         info->b[0x59] = 1;
-        switch (v) {
+        switch (info->b[0x5B]) {
         case 0: case 2: case 4: case 5:
             if (s_wudCB_bss[0x669] == 0) {
                 wudRemoveDevice(info->b + 0x40);
