@@ -185,12 +185,12 @@ extern void fn_802A9090();
 extern s32 mrModelCreateFromPath(s32, s32, s32);
 extern s32 RegisterTextureByName(void *, s32);
 extern void resetZoneLiteDisplay(void);
+/* If Zone-Lite mode is active: record the flag, derive the side normal from the
+ * track-crossing plane normal, create the four track-part models, rebuild the
+ * light plane, and register the zonelite texture. */
 #pragma scheduling invalid_target
 #pragma dont_inline on
 void initZoneLiteDisplay(void) {
-    /* If Zone-Lite mode is active: record the flag, derive the side normal from
-     * the track-crossing plane normal, create the four track-part models,
-     * rebuild the light plane, and register the zonelite texture. */
     f32 planeY;
     f32 planeX;
     u8 active;
