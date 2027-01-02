@@ -1978,6 +1978,8 @@ extern "C" void fn_8014D918(void *arg0, s32 arg1, s32 arg2) {
  * sound-debug sub-object (+0x6C) from the race state (+0x68), then push the
  * car's elapsed race time -- the state's end time minus its unclamped length,
  * never negative -- to the awards handler for that player. */
+#pragma push
+#pragma dont_inline on
 void latchCarFinish(void *car) {
     f32 zero;
     f32 clampedLength;
@@ -1990,6 +1992,7 @@ void latchCarFinish(void *car) {
     if (zero > clampedLength) clampedLength = zero; else clampedLength = clampedLength;
     pushAwardsRaceTimeIfEnabled(*(void **)car, 0, *(f32 *)((u8 *)raceState + 0x8DC) - clampedLength);
 }
+#pragma pop
 
 extern int pushAwardsRaceTimeIfEnabled();
 #pragma cplusplus on
