@@ -8,7 +8,7 @@ extern s32 lbl_8055E1DC;
 extern s32 lbl_8042FB88[];
 void fn_8000D838(void *);
 
-void fn_80144DE0(void) {
+void initUnitStateDefaults4DE0(void) {
     fn_8000D838(&lbl_8055E1D0);
     lbl_8042FB88[0] = 0;
     lbl_8042FB88[1] = 0x7B;
