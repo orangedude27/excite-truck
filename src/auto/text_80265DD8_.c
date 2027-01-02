@@ -2784,9 +2784,9 @@ void resetCameraFollowState(void *subject) {
 }
 #pragma pop
     extern void computeCameraTransformForMode(int, unsigned int, int *, float *);
-/* Tail-call thunk that forwards cameraIndex, modeSelector, outTransform and outFov unchanged to computeCameraTransformForMode. */ void computeCameraTransformForModeThunk(int cameraIndex, unsigned int modeSelector, int *outTransform, float *outFov) {
-    /* Tail-call the shared routine that copies record `index` from the transform
-       table, applies the `selector` operation, and returns a 3x4 matrix + scalar. */
+/* Tail-call thunk that forwards cameraIndex, modeSelector, outTransform and outFov
+ * unchanged to computeCameraTransformForMode. */
+void computeCameraTransformForModeThunk(int cameraIndex, unsigned int modeSelector, int *outTransform, float *outFov) {
     computeCameraTransformForMode(cameraIndex, modeSelector, outTransform, outFov);
 }
 
