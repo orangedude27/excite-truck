@@ -108,8 +108,8 @@ void gxCanvasCreateDefault(void *canvas, s32 width, s32 height) {
    set the stride, and reset the clip rect. */
 void gxCanvasInit(void *canvas, s32 width, s32 height, s8 fmt) {
     s32 prod = width * height;
-    ((u8 *)canvas)[1] = 0x82;
     *(s8 *)canvas = fmt;
+    ((u8 *)canvas)[1] = 0x82;
     *(void **)((u8 *)canvas + 4) = taggedMemAlloc(&lbl_8055D000, prod * ((fmt == 5) ? 4 : 2));
     *(s32 *)((u8 *)canvas + 8) = width;
     *(s32 *)((u8 *)canvas + 0xC) = height;
@@ -536,10 +536,10 @@ void gxCanvasBlitRect(s32 srcCanvas, s32 srcLeft, s32 srcTop, s32 srcRight, s32 
 #pragma pop
 extern const char lbl_8034B094[];
 extern const char lbl_8034B124[];
-extern void fn_802C4108();
+extern void gxCanvasAlphaBlit16to16();
 extern void fn_802C4610();
 extern void fn_802C4388();
-extern void fn_802C4108(s32,s32,s32,s32,s32,s32,s32,s32);
+extern void gxCanvasAlphaBlit16to16(s32,s32,s32,s32,s32,s32,s32,s32);
 extern void fn_802C4610(s32,s32,s32,s32,s32,s32,s32,s32);
 /* Alpha-blit the rectangle (srcLeft,srcTop)-(srcRight,srcBottom) of srcCanvas onto
  * dstCanvas at (dstLeft,dstTop), picking the routine that matches the two pixel
@@ -554,7 +554,7 @@ extern void fn_802C4610(s32,s32,s32,s32,s32,s32,s32,s32);
         is16Bit = 0;
         if (*(s8 *)dstCanvas != CANVAS_FORMAT_RGBA && *(s8 *)dstCanvas != CANVAS_FORMAT_NONE) is16Bit = 1;
         if (is16Bit) {
-            fn_802C4108(srcCanvas,srcLeft,srcTop,srcRight,srcBottom,dstCanvas,dstLeft,dstTop);
+            gxCanvasAlphaBlit16to16(srcCanvas,srcLeft,srcTop,srcRight,srcBottom,dstCanvas,dstLeft,dstTop);
             return;
         }
     }
@@ -950,7 +950,7 @@ void gxCanvasAlphaBlitWhole(GxCanvas *canvas, s32 dstX, s32 dstY) {
 
 #pragma push
 #pragma scheduling on
-void fn_802C4108(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7)
+void gxCanvasAlphaBlit16to16(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7)
 {
   s32 sp1C;
   s32 sp18;
