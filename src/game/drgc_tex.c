@@ -41,7 +41,7 @@ extern char lbl_8055D110[4];
 extern void *operatorNewArray(void *, void *);
 extern char sDrHandleTexName[4];
 extern void *drAllocTexSlot(void *queue);
-extern char lbl_8034C4F8[];
+extern char sRawTextureFailMsg[];
 extern char lbl_8034C528[];
 extern void selectHeapRing(void);
 extern void *taggedMemAlloc(void *, int);
@@ -458,7 +458,7 @@ void *drCreateColorTexture(void *objSrc, void *nameSrc)
     }
     else
     {
-      Abend_Panic(lbl_8034C4F8);
+      Abend_Panic(sRawTextureFailMsg);
     }
     texture = *((void **) (((char *) obj) + 0x30));
     switch ((int) texture)
