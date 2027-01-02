@@ -1920,7 +1920,7 @@ extern "C" unsigned char gAdvanceSelectionPending;
 extern "C" int lbl_802FA848;
 extern "C" int gUiMenuState;
 extern "C" float sFiveFloat_80564204, sFillComplete, sZeroFloat_80564200, sThirtyFloat_80564208;
-extern "C" unsigned char lbl_80348738[];
+extern "C" unsigned char sRecordEntryDestructVtable[];
 extern "C" char sSlashText[8];
 extern "C" void *selectedEbiEntry;
 extern "C" void formatGroupedInt(char *, int, const char *);
@@ -2031,7 +2031,7 @@ extern "C" int buildEbiRecordListItem(int *arg0, void *arg1, int *arg2, void *ar
         rec->unk24 = 2;
         rec->unk20 = 0;
         rec->unk44 = 0;
-        rec->vtable = lbl_80348738;
+        rec->vtable = sRecordEntryDestructVtable;
         rec->child = 0;
         pool[count] = (void *)o;
         *(int *)(base + 0xE4) = count + 1;
@@ -2090,7 +2090,7 @@ extern "C" int buildEbiRecordListItem(int *arg0, void *arg1, int *arg2, void *ar
         rec->unk24 = 2;
         rec->unk20 = 0;
         rec->unk44 = 0;
-        rec->vtable = lbl_80348738;
+        rec->vtable = sRecordEntryDestructVtable;
         rec->child = 0;
         pool[count] = (void *)o;
         *(int *)(base + 0xE4) = count + 1;
@@ -2149,7 +2149,7 @@ extern "C" int buildEbiRecordListItem(int *arg0, void *arg1, int *arg2, void *ar
         rec->unk24 = 2;
         rec->unk20 = 0;
         rec->unk44 = 0;
-        rec->vtable = lbl_80348738;
+        rec->vtable = sRecordEntryDestructVtable;
         rec->child = 0;
         pool[count] = (void *)o;
         *(int *)(base + 0xE4) = count + 1;
@@ -2208,7 +2208,7 @@ extern "C" int buildEbiRecordListItem(int *arg0, void *arg1, int *arg2, void *ar
         rec->unk24 = 2;
         rec->unk20 = 0;
         rec->unk44 = 0;
-        rec->vtable = lbl_80348738;
+        rec->vtable = sRecordEntryDestructVtable;
         rec->child = 0;
         pool[count] = (void *)o;
         *(int *)(base + 0xE4) = count + 1;
@@ -2267,7 +2267,7 @@ extern "C" int buildEbiRecordListItem(int *arg0, void *arg1, int *arg2, void *ar
         rec->unk24 = 2;
         rec->unk20 = 0;
         rec->unk44 = 0;
-        rec->vtable = lbl_80348738;
+        rec->vtable = sRecordEntryDestructVtable;
         rec->child = 0;
         pool[count] = (void *)o;
         *(int *)(base + 0xE4) = count + 1;
@@ -2504,7 +2504,7 @@ int safeDeleteObject19(int object, int deleteFlag) {
    current selection, clear the flags the list walks, mark it destroyed (state24 = 1) and,
    when shouldFree is above 0, hand the entry's memory back to the allocator. */
 void *destroyEbiRecordItem(struct EbiListItem *entry, int shouldFree) {
-#define sDestructorVtable lbl_80348738 /* destructor vtable of a record-list entry */
+#define sDestructorVtable sRecordEntryDestructVtable /* destructor vtable of a record-list entry */
 #define sSelectedEntry selectedEbiEntry /* the entry the list currently shows as selected */
     int index;
     int count;
@@ -2551,7 +2551,7 @@ void *destroyEbiRecordEntry(struct EbiListItem *entry, int shouldFree) {
     int index;
     int count;
     if (entry != 0) {
-        *(void **)entry = lbl_80348738;
+        *(void **)entry = sRecordEntryDestructVtable;
         if (selectedEbiEntry == entry) selectedEbiEntry = 0;
         index = fn_80283814_find(EBI_ITEMS, entry, (int)EBI_ITEM_COUNT);
         if (index != -1 && index >= 0 && index < (count = *(volatile int *)&EBI_ITEM_COUNT)) {
