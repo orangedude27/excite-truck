@@ -340,7 +340,7 @@ extern "C" void fn_8001DAE8_2(void *, f32);
 extern "C" s32 gZoneEffectColors[6];
 struct S6_8013D18C { s32 v[6]; };
 extern "C" void **operatorNew(s32, void *);
-extern "C" f32 lbl_80561498;
+extern "C" f32 kHalfScalar;
 extern "C" f32 kZeroScalar;
 extern "C" f32 lbl_805614AC;
 extern "C" f32 s_floatEpsilon[];
@@ -593,7 +593,7 @@ extern "C" void renderRectToTopLeft(void *arg0) {
     RenderRect *rect = (RenderRect *)arg0;
 
     sizeX = rect->sizeX;
-    half = lbl_80561498;
+    half = kHalfScalar;
     sizeY = rect->sizeY;
     rect->x = rect->x - sizeX * half;
     rect->y = rect->y - sizeY * half;
@@ -663,8 +663,8 @@ __repair_addr = (char *)(p + 0x94);
     dir.y = end0.y - end1.y;
 
     bool closerTo0 = (d0.x * d0.x + d0.y * d0.y) < (d1.x * d1.x + d1.y * d1.y);
-    f32 ext0 = closerTo0 ? (lbl_80561498 * *(f32 *)((u8 *)arg0 + 0x128)) : kZeroScalar;
-    f32 ext1 = !closerTo0 ? (lbl_80561498 * *(f32 *)((u8 *)arg0 + 0x128)) : kZeroScalar;
+    f32 ext0 = closerTo0 ? (kHalfScalar * *(f32 *)((u8 *)arg0 + 0x128)) : kZeroScalar;
+    f32 ext1 = !closerTo0 ? (kHalfScalar * *(f32 *)((u8 *)arg0 + 0x128)) : kZeroScalar;
 
     f32 len = (f32)((f64 (*)(f64))mslSqrt)(dir.y * dir.y + dir.x * dir.x);
     f32 minLen = (lbl_805614A8 > len) ? lbl_805614A8 : len;
@@ -717,16 +717,16 @@ __repair_addr = (char *)(p + 0x94);
         f32 p1, p0;
         p1 = *(f32 *)(obj + 0x14);
         p0 = *(f32 *)(obj + 0x8);
-        center.z = p0 + lbl_80561498 * (p1 - p0);
+        center.z = p0 + kHalfScalar * (p1 - p0);
         p1 = *(f32 *)(obj + 0x10);
         p0 = *(f32 *)(obj + 0x4);
-        center.y = p0 + lbl_80561498 * (p1 - p0);
+        center.y = p0 + kHalfScalar * (p1 - p0);
         p1 = *(f32 *)(obj + 0xc);
         p0 = *(f32 *)(obj + 0x0);
-        center.x = p0 + lbl_80561498 * (p1 - p0);
+        center.x = p0 + kHalfScalar * (p1 - p0);
 
         f32 dist = PSQUATMultiply(obj, obj + 0xc);
-        f32 halfDist = dist * lbl_80561498;
+        f32 halfDist = dist * kHalfScalar;
 
         mid.y = *(f32 *)(obj + 0x20);
         mid.x = center.x;
@@ -966,7 +966,7 @@ extern "C" void *fn_8013D2C4(void *arg0, void *arg1) {
         Abend_Panic(base + 0xCC, buf);
         *(s32 *)(self + 0x64) = 0;
     }
-    addFloatSliderRow(base + 0xE8, lbl_8042FB3C + 0x24, lbl_80561498, lbl_805614C8, lbl_805614CC);
+    addFloatSliderRow(base + 0xE8, lbl_8042FB3C + 0x24, kHalfScalar, lbl_805614C8, lbl_805614CC);
     addFloatSliderRow(base + 0xFC, lbl_8042FB3C + 0x20, lbl_805614CC, lbl_805614C4, lbl_805614CC);
     addFloatSliderRow(base + 0x110, lbl_8042FB3C + 0x1C, lbl_805614CC, lbl_805614D0, lbl_805614CC);
     addFloatSliderRow(base + 0x120, lbl_8042FB3C + 0x18, lbl_805614C4, lbl_805614D4, lbl_805614C4);
@@ -1295,7 +1295,7 @@ extern "C" void PSQUATMultiply_v(const Quaternion* a, const Quaternion* b, Quate
 static inline f32 PSQUATMultiply_f32(void *a, void *b) {
     return PSQUATMultiply(a, b);
 }
-extern "C" f32 lbl_80561498, kZeroScalar;
+extern "C" f32 kHalfScalar, kZeroScalar;
 #pragma push
 #pragma processor 750
 /* Rescale a path node's two edge points about their midpoint by `scale` (normalized by PSQUATMultiply), swapping the endpoints. */ extern "C" void scalePathNode(void *node, float scale)
@@ -1312,9 +1312,9 @@ extern "C" f32 lbl_80561498, kZeroScalar;
   p0y = p[1];
   p1x = p[3];
   p0x = p[0];
-  float midz = p0z + (lbl_80561498 * (p1z - p0z));
-  float midy = p0y + (lbl_80561498 * (p1y - p0y));
-  float midx = p0x + (lbl_80561498 * (p1x - p0x));
+  float midz = p0z + (kHalfScalar * (p1z - p0z));
+  float midy = p0y + (kHalfScalar * (p1y - p0y));
+  float midx = p0x + (kHalfScalar * (p1x - p0x));
   *((float *) (&s[8])) = midz;
   *((float *) (&s[6])) = midx;
   *((float *) (&s[7])) = midy;
@@ -1750,7 +1750,7 @@ extern "C" void fn_8013ED74(void *arg0) {
             b = 0;
             a = 0;
             pos = DrawList_getCurrentMatrix();
-            spread = lbl_80561498;
+            spread = kHalfScalar;
             i = 0;
             do {
                 s32 ok = 1;
@@ -1835,7 +1835,7 @@ extern f32 lbl_80561530;
 extern f32 lbl_80561538;
 extern f32 kHudAlphaMax;
 extern f32 kHudAlphaSlope;
-extern f32 lbl_80561498;
+extern f32 kHalfScalar;
 extern f32 timeBonusCap;
 extern f32 lbl_80561500;
 extern "C" void setFloatField(void *, f32);
@@ -2104,7 +2104,7 @@ extern "C" void fn_8013F580(void *arg0, void *arg1, void *arg2) {
             if (item) {
                 f32 scaledSize;
                 draw = *(DrawStyle *)item;
-                scaledSize = draw.size * lbl_80561498;
+                scaledSize = draw.size * kHalfScalar;
                 *(f32 *)&draw.b[0] -= scaledSize * (f32)*(s32 *)(other + 0x74);
                 for (i = 0; i < *(s32 *)(other + 0x74); ++i) {
                     drawLerpedIcon((s32)&draw, (s32)icon, -1, -1, *(s32 *)(self + 0xAC), opacity);
@@ -2522,7 +2522,7 @@ extern f32 getCurrentGameTime(void);
             if (*(s32 *)((u8 *)item + 0x60) > 0) {
                 f32 delta = getCurrentGameTime() - *(f32 *)((u8 *)item + 0xDC);
                 f32 x = *(f32 *)((u8 *)item + 0xD8);
-                f32 scaled = x * lbl_80561498;
+                f32 scaled = x * kHalfScalar;
                 f32 ratio = ((delta - kZeroScalar)) / (scaled - kZeroScalar);
                 f32 v = lbl_805614AC;
                 v = (v < ratio) ? v : ratio;
@@ -2530,7 +2530,7 @@ extern f32 getCurrentGameTime(void);
                 drawLerpedIcon((s32)sp58, (s32)sp8, -1, 0xFFFFFF, *(s32 *)((u8 *)obj + 0xAC), kZeroScalar + (v * lbl_805614AC));
                 delta = getCurrentGameTime() - *(f32 *)((u8 *)item + 0xDC);
                 x = *(f32 *)((u8 *)item + 0xD8);
-                scaled = x * lbl_80561498;
+                scaled = x * kHalfScalar;
                 ratio = (delta - scaled) / (x - scaled);
                 v = lbl_805614AC;
                 v = (v < ratio) ? v : ratio;
@@ -2735,7 +2735,7 @@ extern "C" void fn_80140D1C(void *arg0, void *arg1, void *arg2)
 #define dashStr lbl_80559D84
 #define zeroF kZeroScalar
 #define oneF lbl_805614AC
-#define bonusBaseF lbl_80561498
+#define bonusBaseF kHalfScalar
 #define gameTimeNow sCurrentGameTime
 #define msgLoadedFlag lbl_8055E1C8
 #define messageMgr lbl_8042FB78
@@ -3002,7 +3002,7 @@ extern "C" void *nextArrayItemWrapped(void *, void *);
 extern "C" void initCarEntryFromModel(void *, u8 *);
 extern "C" u8 *findCarNextCheckpoint(u8 *, s32);
 extern "C" f32 getCurrentGameTime(void);
-extern "C" f32 kZeroScalar, lbl_80561498, timeBonusCap, k6Point75Seconds;
+extern "C" f32 kZeroScalar, kHalfScalar, timeBonusCap, k6Point75Seconds;
 extern "C" u8 lbl_8055E1BC;
 extern "C" u8 lbl_8042FB3C[];
 #pragma scheduling on
@@ -3131,7 +3131,7 @@ case 0: break;
                             }
                             }
                         }
-                        f32 spinFloor = isSpinning((u8 *)getRegisteredObject(i)) != 0 ? lbl_80561498 : kZeroScalar;
+                        f32 spinFloor = isSpinning((u8 *)getRegisteredObject(i)) != 0 ? kHalfScalar : kZeroScalar;
                         *(f32 *)(entry + 0x108) = floatMax(spinFloor, *(f32 *)(entry + 0x108) - decayRate);
                         if (suddenDeathAdjustLevel(entry, negTimeBonusDecayPerFrame) == 0 && ((s32 (*)(void *))isSoundObjectPlaying)((void *)*(s32 *)(self + 0x27C)) == 0)
                             invalidateWidget((void *)*(s32 *)(self + 0x27C));
@@ -3524,9 +3524,9 @@ extern "C" void updateRecordTimeBonus(void *arg0, void *arg1) {
         f32 current = *(f32 *)(lbl_8042FB3C + 0x1C);
         f32 rounded;
         if (!(current < kZeroScalar)) {
-            rounded = lbl_80561498 + current;
+            rounded = kHalfScalar + current;
         } else {
-            rounded = current - lbl_80561498;
+            rounded = current - kHalfScalar;
         }
         n = (s32)rounded;
     } else {
@@ -3540,9 +3540,9 @@ extern "C" void updateRecordTimeBonus(void *arg0, void *arg1) {
         f32 scaled = prod * (f32)*(s32 *)(row + 0xC);
         f32 adj;
         if (scaled < kZeroScalar) {
-            adj = scaled - lbl_80561498;
+            adj = scaled - kHalfScalar;
         } else {
-            adj = lbl_80561498 + scaled;
+            adj = kHalfScalar + scaled;
         }
         m = adj;
     }
@@ -3572,9 +3572,9 @@ extern "C" void updateRecordTimeBonus(void *arg0, void *arg1) {
         f32 current = *(f32 *)(lbl_8042FB3C + 0x1C);
         f32 rounded;
         if (!(current < kZeroScalar)) {
-            rounded = lbl_80561498 + current;
+            rounded = kHalfScalar + current;
         } else {
-            rounded = current - lbl_80561498;
+            rounded = current - kHalfScalar;
         }
         n2 = (s32)rounded;
     } else {
@@ -3714,11 +3714,11 @@ if (0) goto __repair_rows;
   value = ((0, first * scale)) * (second = (f32) (*((s32 *) (item + 0xC))));
   if (value < kZeroScalar)
   {
- do { out = value - lbl_80561498; } while (0);
+ do { out = value - kHalfScalar; } while (0);
   }
   else
   {
-    out = lbl_80561498 + value;
+    out = kHalfScalar + value;
   }
   return (s32) out;
 }
@@ -3746,9 +3746,9 @@ if (0) goto __repair_rows;
         f32 current = gTimeBonus.bonusX;
         f32 rounded;
         if (!(current < kZeroScalar)) {
-            rounded = lbl_80561498 + current;   /* 0.5f: round to nearest */
+            rounded = kHalfScalar + current;   /* 0.5f: round to nearest */
         } else {
-            rounded = current - lbl_80561498;
+            rounded = current - kHalfScalar;
         }
         return (s32)rounded;
     }
@@ -4380,7 +4380,7 @@ extern "C" s32 drawZoneHudInfoPanels(void *hudObj, s32 playerIndex) {
                 { int cword; int bword; bword=*(volatile int *)((char *)src+4); cword=*(volatile int *)((char *)src+8); *(int *)&local.b=bword; local.c=cword; }
                 local.d=src->d;local.size=src->size;
                 local.f=src->f;local.g=src->g;local.h=src->h;
-                *(f32 *)&local.b-=lbl_80561498*measureStyledTextWidth(&local,text);
+                *(f32 *)&local.b-=kHalfScalar*measureStyledTextWidth(&local,text);
                 hudPrintFormatted(&local,detailHandle,text,HudEase(fade));
             }
         }
@@ -4404,7 +4404,7 @@ extern "C" s32 drawZoneHudInfoPanels(void *hudObj, s32 playerIndex) {
                 { int cword; int bword; bword=*(volatile int *)((char *)src+4); cword=*(volatile int *)((char *)src+8); *(int *)&local.b=bword; local.c=cword; }
                 local.d=src->d;local.size=src->size;
                 local.f=src->f;local.g=src->g;local.h=src->h;
-                *(f32 *)&local.b+=lbl_80561498*measureStyledTextWidth(&local,text);
+                *(f32 *)&local.b+=kHalfScalar*measureStyledTextWidth(&local,text);
                 hudPrintFormatted(&local,detailHandle,text,HudEase(fade));
             }
         }
@@ -4931,7 +4931,7 @@ extern "C" void drawLerpedIcon(s32, s32, s32, s32, s32, f32);
     }
     if (inWindow != 0) {
         /* Progress past the window's half way point, kept in 0..1. */
-        elapsed = (getTimerFraction((f32 *)(gate + 0xC8)) - lbl_80561498) / lbl_80561498; /* 0.5 */
+        elapsed = (getTimerFraction((f32 *)(gate + 0xC8)) - kHalfScalar) / kHalfScalar; /* 0.5 */
         growth = lbl_805614AC; /* 1.0 */
         growth = growth < elapsed ? growth : elapsed;
         growth = growth > kZeroScalar ? growth : kZeroScalar;
@@ -5020,7 +5020,7 @@ extern "C" int fn_801433A8(unsigned char *self, int unused, int event)
     direction[0] = *((float *) (object + 0x118));
     direction[1] = *((float *) (object + 0x120));
     unsigned char *vectors = *((unsigned char **) ((*((unsigned char **) ((*((unsigned char **) (self + 0x64))) + 4))) + 4));
-    float scale = lbl_80561498 * PSQUATMultiply(vectors, vectors + 0xC);
+    float scale = kHalfScalar * PSQUATMultiply(vectors, vectors + 0xC);
     float sum = (direction[1] * direction[1]) + (((0, new_var = direction[0])) * direction[0]);
     float length = (float) mslSqrt(sum);
     if (!(((float) __fabs(length)) <= s_floatEpsilon[0]))
@@ -5131,7 +5131,7 @@ extern "C" int fn_801433A8(unsigned char *self, int unused, int event)
                 { int cword; int bword; bword=*(volatile int *)((char *)src+4); cword=*(volatile int *)((char *)src+8); *(int *)&local.b=bword; local.c=cword; }
                 local.d=src->d;local.size=src->size;
                 local.f=src->f;local.g=src->g;local.h=src->h;
-                *(f32 *)&local.b-=lbl_80561498*measureStyledTextWidth(&local,text);
+                *(f32 *)&local.b-=kHalfScalar*measureStyledTextWidth(&local,text);
                 hudPrintFormatted(&local,detailHandle,text,HudEase(fade));
             }
         }
@@ -5155,7 +5155,7 @@ extern "C" int fn_801433A8(unsigned char *self, int unused, int event)
                 { int cword; int bword; bword=*(volatile int *)((char *)src+4); cword=*(volatile int *)((char *)src+8); *(int *)&local.b=bword; local.c=cword; }
                 local.d=src->d;local.size=src->size;
                 local.f=src->f;local.g=src->g;local.h=src->h;
-                *(f32 *)&local.b+=lbl_80561498*measureStyledTextWidth(&local,text);
+                *(f32 *)&local.b+=kHalfScalar*measureStyledTextWidth(&local,text);
                 hudPrintFormatted(&local,detailHandle,text,HudEase(fade));
             }
         }
