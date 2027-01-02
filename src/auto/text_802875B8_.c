@@ -110,7 +110,6 @@ extern void initStuntCarEffects(void);
 extern void commitPrimaryEmitterList(void);
 typedef struct Obj { void **vtable; } Obj;
 /* Zero the 3-word object header and free the object (MemFreeRing id 3) when shouldDelete is set. */ void* resetAndFreeObject(void* object, s32 shouldDelete) {
-    /* Clears a 3-word object header and frees it when requested (global destructor). */
     if (object != 0) {
         if (object != 0) {
             *(s32 *)object = 0;
