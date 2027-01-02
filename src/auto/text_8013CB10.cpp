@@ -3003,157 +3003,165 @@ extern "C" f32 kZeroScalar, lbl_80561498, lbl_805614FC, lbl_80561588;
 extern "C" u8 lbl_8055E1BC;
 extern "C" u8 lbl_8042FB3C[];
 #pragma scheduling on
-extern "C" void updateChallengeManager(char *arg0) {
-    u8 *tab;
-    u8 *cfg;
-    s32 flag;
-    u8 *e;
+/** Per-frame update of the challenge manager.  Fires the intro flag once the
+ * green-flag countdown drops below the threshold, then - while the manager's
+ * v9 gate is clear - walks every enabled, unfinished challenge record: spawns
+ * its car at the next checkpoint node when missing, advances it through
+ * checkpoints (banking time bonuses through the +0xC0 ring buffer), decays its
+ * timer and finishes records that ran out of time, passed the last zone or
+ * were skipped, with the award and results-overlay texts.  Otherwise it counts
+ * the results-overlay delay (+0x250) down and refreshes its row at zero. */
+extern "C" void updateChallengeManager(char *manager) {
+    u8 *volumeTable;
+    u8 *bonusParams;
+    s32 noZonesLeft;
+    u8 *entry;
     s32 i;
-    u8 *self = (u8 *)arg0;
-    f32 t = getGreenFlagTimeRemaining();
-    if (*(u8 *)(self + 0x258) == 0 && t < lbl_80561588) {
+    u8 *self = (u8 *)manager;
+    f32 greenFlagTime = getGreenFlagTimeRemaining();
+    if (*(u8 *)(self + 0x258) == 0 && greenFlagTime < lbl_80561588) {
         *(u8 *)(self + 0x258) = 1;
         if (*(void **)(self + 0x254) != 0 && isSceneActive() == 0) {
-            u8 *c = *(u8 **)(self + 0x254);
-            c[0x49] = 1;
-            c[0x4B] = 0;
-            c[0x4A] = 0;
+            u8 *scene = *(u8 **)(self + 0x254);
+            scene[0x49] = 1;
+            scene[0x4B] = 0;
+            scene[0x4A] = 0;
         }
     }
     if (((ZoneV9_80141574 *)self)->v9() == 0) {
-        f32 f31 = kZeroScalar;
-        f32 f30;
-        f32 f29 = lbl_8056158C;
-        cfg = lbl_8042FB3C;
-        tab = lbl_802F93B0;
+        f32 zero = kZeroScalar;
+        f32 now;
+        f32 decayRate = lbl_8056158C;
+        bonusParams = lbl_8042FB3C;
+        volumeTable = lbl_802F93B0;
         for (i = 0; i < *(s32 *)(self + 0xBC); i++) {
-            e = getItemRecord(self, i);
-            f30 = getCurrentGameTime();
-            if (*(u8 *)(e + 0x118) != 0 && *(s32 *)(e + 0x11C) != 1) {
-                if (getGreenFlagTimeRemaining() <= f31) {
-                    if (((s32 (*)(void *, f32))entryGateAlwaysOpen)(self, f30) == 0 && *(void **)(e + 0x104) == 0 && getEntryInfoValue(i) > 0) {
-                        *(void **)(e + 0x104) = findCarNextCheckpoint((u8 *)self, i);
-                        initCarEntryFromModel(e, (u8 *)getRegisteredObject(i));
+            entry = getItemRecord(self, i);
+            now = getCurrentGameTime();
+            if (*(u8 *)(entry + 0x118) != 0 && *(s32 *)(entry + 0x11C) != 1) {
+                if (getGreenFlagTimeRemaining() <= zero) {
+                    if (((s32 (*)(void *, f32))entryGateAlwaysOpen)(self, now) == 0 && *(void **)(entry + 0x104) == 0 && getEntryInfoValue(i) > 0) {
+                        *(void **)(entry + 0x104) = findCarNextCheckpoint((u8 *)self, i);
+                        initCarEntryFromModel(entry, (u8 *)getRegisteredObject(i));
                     }
-                    flag = 0;
-                    if (*(void **)(e + 0x104) != 0) {
-                        if (*(f32 *)(e + 0x84) < f31)
-                            *(f32 *)(e + 0x84) = f30;
-                        if (*(u8 *)(*(u8 **)(e + 0x104) + 0x1E) != 0) {
-                            switch (testCheckpointCrossing(e, i)) {
+                    noZonesLeft = 0;
+                    if (*(void **)(entry + 0x104) != 0) {
+                        if (*(f32 *)(entry + 0x84) < zero)
+                            *(f32 *)(entry + 0x84) = now;
+                        if (*(u8 *)(*(u8 **)(entry + 0x104) + 0x1E) != 0) {
+                            switch (testCheckpointCrossing(entry, i)) {
 case 0: break;
 
                             case 1:
-                                *(void **)(e + 0x104) = nextArrayItemWrapped(self, *(void **)(e + 0x104));
+                                *(void **)(entry + 0x104) = nextArrayItemWrapped(self, *(void **)(entry + 0x104));
                                 break;
                             case 2: {
-                                void *r = ringBufPushSlot(self + 0xC0);
-                                *(f32 *)((u8 *)r + 4) = *(f32 *)(cfg + 0x38);
-                                *(f32 *)((u8 *)r + 0) = f30;
-                                *(void **)((u8 *)r + 8) = *(void **)(e + 0x104);
-                                *(s32 *)(e + 0x110) = *(s32 *)(e + 0x110) + 1;
-                                *(s32 *)(e + 0x10C) = *(s32 *)(e + 0x10C) + 1;
-                                *(void **)(e + 0x104) = nextArrayItemWrapped(self, *(void **)(e + 0x104));
-                                s32 idx = clampS32(ringBufCount((RingBuf8013D2C4 *)(self + 0xC0)) - 1, 0, 4);
-                                setSoundObjectVolume2((void *)*(s32 *)(self + 0x274), *(f32 *)(tab + idx * 4));
+                                void *rec = ringBufPushSlot(self + 0xC0);
+                                *(f32 *)((u8 *)rec + 4) = *(f32 *)(bonusParams + 0x38);
+                                *(f32 *)((u8 *)rec + 0) = now;
+                                *(void **)((u8 *)rec + 8) = *(void **)(entry + 0x104);
+                                *(s32 *)(entry + 0x110) = *(s32 *)(entry + 0x110) + 1;
+                                *(s32 *)(entry + 0x10C) = *(s32 *)(entry + 0x10C) + 1;
+                                *(void **)(entry + 0x104) = nextArrayItemWrapped(self, *(void **)(entry + 0x104));
+                                s32 volumeIndex = clampS32(ringBufCount((RingBuf8013D2C4 *)(self + 0xC0)) - 1, 0, 4);
+                                setSoundObjectVolume2((void *)*(s32 *)(self + 0x274), *(f32 *)(volumeTable + volumeIndex * 4));
                                 invalidateWidget((void *)*(s32 *)(self + 0x274));
                                 break;
-                            }
+                                }
                             }
                         } else {
-                            switch (testCheckpointCrossing(e, i)) {
+                            switch (testCheckpointCrossing(entry, i)) {
 case 0: break;
 
                             case 1: {
-                                updateCarEntryState(e);
-                                *(f32 *)(e + 0x108) = floatMax(floatMin(*(f32 *)(e + 0x108), lbl_805614FC), *(f32 *)(e + 0x108) - *(f32 *)(cfg + 0x34));
-                                *(void **)(e + 0x104) = nextArrayItemWrapped(self, *(void **)(e + 0x104));
-                                s32 c = *(s32 *)(e + 0xC);
-                                *(s32 *)(e + 0xC) = c + 1;
-                                if (isTimerRunning(e + 0xA8) == 0)
+                                updateCarEntryState(entry);
+                                *(f32 *)(entry + 0x108) = floatMax(floatMin(*(f32 *)(entry + 0x108), lbl_805614FC), *(f32 *)(entry + 0x108) - *(f32 *)(bonusParams + 0x34));
+                                *(void **)(entry + 0x104) = nextArrayItemWrapped(self, *(void **)(entry + 0x104));
+                                s32 passCount = *(s32 *)(entry + 0xC);
+                                *(s32 *)(entry + 0xC) = passCount + 1;
+                                if (isTimerRunning(entry + 0xA8) == 0)
                                     invalidateWidget((void *)*(s32 *)(self + 0x27C));
                                 if (isTimerRunning(self + 0x84) != 0)
-                                    *(f32 *)(self + 0x9C) = *(f32 *)(self + 0x9C) + *(f32 *)(cfg + 0x34);
+                                    *(f32 *)(self + 0x9C) = *(f32 *)(self + 0x9C) + *(f32 *)(bonusParams + 0x34);
                                 else {
                                     startTimer(self + 0x84);
-                                    *(f32 *)(self + 0x9C) = *(f32 *)(cfg + 0x34);
+                                    *(f32 *)(self + 0x9C) = *(f32 *)(bonusParams + 0x34);
                                 }
                                 break;
                             }
                             case 2: {
-                                if (*(s32 *)(e + 0xE8) == *(s32 *)(e + 0x100) && getTimeBonusScore(self, e) == getZoneEntryBonusScore(self, *(s32 *)(self + 0x68))) {
-                                    *(s32 *)(e + 0x100) = *(s32 *)(e + 0x100) + 1;
+                                if (*(s32 *)(entry + 0xE8) == *(s32 *)(entry + 0x100) && getTimeBonusScore(self, entry) == getZoneEntryBonusScore(self, *(s32 *)(self + 0x68))) {
+                                    *(s32 *)(entry + 0x100) = *(s32 *)(entry + 0x100) + 1;
                                 } else {
-                                    if (*(s32 *)(e + 0x100) > 0)
-                                        startTimer(e + 0xD0);
-                                    *(s32 *)(e + 0x100) = 0;
+                                    if (*(s32 *)(entry + 0x100) > 0)
+                                        startTimer(entry + 0xD0);
+                                    *(s32 *)(entry + 0x100) = 0;
                                 }
-                                recordCarEntryCheckpoint(e);
-                                updateRecordTimeBonus(self, e);
-                                if (*(s32 *)(e + 0xE8) == *(s32 *)(cfg + 4)) {
-                                    s32 n = (s32)((u8 *)*(void **)(e + 0x104) - *(u8 **)(getCurrentZoneEntry(self) + 4)) / 36;
-                                    flag = advanceToNextZone(self) == 0;
-                                    if (*(s32 *)(e + 0x100) == *(s32 *)(cfg + 4)) {
-                                        s32 fc = *(s32 *)(e + 0xFC);
-                                        *(s32 *)(e + 0xFC) = fc + 1;
+                                recordCarEntryCheckpoint(entry);
+                                updateRecordTimeBonus(self, entry);
+                                if (*(s32 *)(entry + 0xE8) == *(s32 *)(bonusParams + 4)) {
+                                    s32 nodeSkip = (s32)((u8 *)*(void **)(entry + 0x104) - *(u8 **)(getCurrentZoneEntry(self) + 4)) / 36;
+                                    noZonesLeft = advanceToNextZone(self) == 0;
+                                    if (*(s32 *)(entry + 0x100) == *(s32 *)(bonusParams + 4)) {
+                                        s32 fc = *(s32 *)(entry + 0xFC);
+                                        *(s32 *)(entry + 0xFC) = fc + 1;
                                         startTimer(self + 0x74);
                                     }
-                                    ((void (*)(void *, void *))getZoneState28Copy)(e + 0x64, e + 0x48);
+                                    ((void (*)(void *, void *))getZoneState28Copy)(entry + 0x64, entry + 0x48);
                                     invalidateWidget((void *)*(s32 *)(self + 0x278));
-                                    resetZoneEntryCounters(e);
-                                    *(void **)(e + 0x104) = (void *)(*(u8 **)(getCurrentZoneEntry(self) + 4) + n * 0x24);
-                                    *(void **)(e + 0x104) = nextArrayItemWrapped(self, *(void **)(e + 0x104));
+                                    resetZoneEntryCounters(entry);
+                                    *(void **)(entry + 0x104) = (void *)(*(u8 **)(getCurrentZoneEntry(self) + 4) + nodeSkip * 0x24);
+                                    *(void **)(entry + 0x104) = nextArrayItemWrapped(self, *(void **)(entry + 0x104));
                                 } else {
-                                    *(void **)(e + 0x104) = nextArrayItemWrapped(self, *(void **)(e + 0x104));
+                                    *(void **)(entry + 0x104) = nextArrayItemWrapped(self, *(void **)(entry + 0x104));
                                     invalidateWidget((void *)*(s32 *)(self + 0x270));
                                 }
-                                f32 f2 = *(f32 *)(getCurrentZoneEntry(self) + 8);
-                                f32 f28 = *(f32 *)(cfg + 0x28) * f2;
-                                *(f32 *)(e + 0x108) = *(f32 *)(e + 0x108) + f28;
+                                f32 entryTimeScale = *(f32 *)(getCurrentZoneEntry(self) + 8);
+                                f32 timeBonus = *(f32 *)(bonusParams + 0x28) * entryTimeScale;
+                                *(f32 *)(entry + 0x108) = *(f32 *)(entry + 0x108) + timeBonus;
                                 if (isTimerRunning(self + 0x7C) != 0)
-                                    *(f32 *)(self + 0x98) = *(f32 *)(self + 0x98) + f28;
+                                    *(f32 *)(self + 0x98) = *(f32 *)(self + 0x98) + timeBonus;
                                 else {
                                     startTimer(self + 0x7C);
-                                    *(f32 *)(self + 0x98) = f28;
+                                    *(f32 *)(self + 0x98) = timeBonus;
                                 }
                                 break;
                             }
                             }
                         }
-                        f32 vf = isSpinning((u8 *)getRegisteredObject(i)) != 0 ? lbl_80561498 : kZeroScalar;
-                        *(f32 *)(e + 0x108) = floatMax(vf, *(f32 *)(e + 0x108) - f29);
-                        if (suddenDeathAdjustLevel(e, lbl_80561590) == 0 && ((s32 (*)(void *))isSoundObjectPlaying)((void *)*(s32 *)(self + 0x27C)) == 0)
+                        f32 spinFloor = isSpinning((u8 *)getRegisteredObject(i)) != 0 ? lbl_80561498 : kZeroScalar;
+                        *(f32 *)(entry + 0x108) = floatMax(spinFloor, *(f32 *)(entry + 0x108) - decayRate);
+                        if (suddenDeathAdjustLevel(entry, lbl_80561590) == 0 && ((s32 (*)(void *))isSoundObjectPlaying)((void *)*(s32 *)(self + 0x27C)) == 0)
                             invalidateWidget((void *)*(s32 *)(self + 0x27C));
-                        if (lbl_8055E1BC == 0 && isNearlyZero(*(f32 *)(e + 0x108)) != 0)
-                            *(f32 *)(e + 0x94) = f31;
+                        if (lbl_8055E1BC == 0 && isNearlyZero(*(f32 *)(entry + 0x108)) != 0)
+                            *(f32 *)(entry + 0x94) = zero;
                         if (ringBufPeek((RingBuf8013D2C4 *)(self + 0xC0), 0) != 0) {
                             while (ringBufPeek((RingBuf8013D2C4 *)(self + 0xC0), 0) != 0 &&
-                                   hasElapsedAtLeastOneSecond((f32 *)ringBufPeek((RingBuf8013D2C4 *)(self + 0xC0), 0), f30) != 0) {
-                                f32 add = *(f32 *)((u8 *)ringBufPeek((RingBuf8013D2C4 *)(self + 0xC0), 0) + 4);
-                                *(f32 *)(self + 0x94) = *(f32 *)(self + 0x94) + add;
+                                   hasElapsedAtLeastOneSecond((f32 *)ringBufPeek((RingBuf8013D2C4 *)(self + 0xC0), 0), now) != 0) {
+                                f32 bonusAdd = *(f32 *)((u8 *)ringBufPeek((RingBuf8013D2C4 *)(self + 0xC0), 0) + 4);
+                                *(f32 *)(self + 0x94) = *(f32 *)(self + 0x94) + bonusAdd;
                                 ringBufPop((RingBuf8013D2C4 *)(self + 0xC0));
                             }
-                            if (*(f32 *)(self + 0x94) > f31)
+                            if (*(f32 *)(self + 0x94) > zero)
                                 startTimer(self + 0x8C);
                         } else if (isTimerRunning(self + 0x8C) == 0) {
-                            *(f32 *)(self + 0x94) = f31;
+                            *(f32 *)(self + 0x94) = zero;
                         }
                     }
                     if (isTimerRunning(self + 0x74) != 0 && isTimerRunning(self + 0x6C) != 0)
                         startTimer(self + 0x6C);
-                    if (flag != 0 || isNearlyZero(*(f32 *)(e + 0x94)) != 0 ||
-                        *(s32 *)(cfg + 0x14) == *(s32 *)(self + 0x68) || *(s32 *)(e + 0x124) < 0) {
-                        if (isNearlyZero(*(f32 *)(e + 0x94)) != 0)
+                    if (noZonesLeft != 0 || isNearlyZero(*(f32 *)(entry + 0x94)) != 0 ||
+                        *(s32 *)(bonusParams + 0x14) == *(s32 *)(self + 0x68) || *(s32 *)(entry + 0x124) < 0) {
+                        if (isNearlyZero(*(f32 *)(entry + 0x94)) != 0)
                             setChallengeTimedOutText((char *)(self + 0x134));
                         else
                             setChallengeCompleteTexts((char *)(self + 0x134));
-                        *(s32 *)(e + 0x11C) = 1;
-                        *(f32 *)(e + 0x120) = f30;
-                        *(s32 *)(e + 0x114) = (s32)floorFloat(*(f32 *)(e + 0x108));
-                        *(s32 *)(e + 0x10C) += *(s32 *)(e + 0x114);
-                        pushAwardIfEnabled(i, *(s32 *)(e + 0x10C), getGradeRank(*(s32 *)(e + 0x10C)));
-                        pushAwardsRaceTimeIfEnabled(i, 1, *(f32 *)(e + 0x108));
-                        if (*(u8 *)(e + 0x118) != 0)
+                        *(s32 *)(entry + 0x11C) = 1;
+                        *(f32 *)(entry + 0x120) = now;
+                        *(s32 *)(entry + 0x114) = (s32)floorFloat(*(f32 *)(entry + 0x108));
+                        *(s32 *)(entry + 0x10C) += *(s32 *)(entry + 0x114);
+                        pushAwardIfEnabled(i, *(s32 *)(entry + 0x10C), getGradeRank(*(s32 *)(entry + 0x10C)));
+                        pushAwardsRaceTimeIfEnabled(i, 1, *(f32 *)(entry + 0x108));
+                        if (*(u8 *)(entry + 0x118) != 0)
                             updateRecordTotalScore(self, i);
                     }
                 }
@@ -3161,10 +3169,10 @@ case 0: break;
             setZoneEntryFirstWord(self, i);
         }
     } else {
-        f32 f0 = *(f32 *)(self + 0x250) - lbl_8056158C;
-        f32 v = kZeroScalar;
-        v = v > f0 ? v : f0;
-        *(f32 *)(self + 0x250) = v;
+        f32 countdownDelta = *(f32 *)(self + 0x250) - lbl_8056158C;
+        f32 clamped = kZeroScalar;
+        clamped = clamped > countdownDelta ? clamped : countdownDelta;
+        *(f32 *)(self + 0x250) = clamped;
         if ((f32)__fabs((f64)(*(f32 *)(self + 0x250))) <= s_floatEpsilon[0]) {
             s32 slot = getVehicleSlotIndex(0);
             updateResultsOverlayRow(self + 0x134, (void *)(*(u8 **)(self + 0xB8) + slot * 0x12C));
