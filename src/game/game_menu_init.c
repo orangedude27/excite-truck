@@ -295,9 +295,7 @@ extern int fn_80028F94(char*, const char*, int);
     return 1;
 }
 
-/* Initialize the game/menu subsystems in boot order (core services, resources/UI, audio/DSP, game modules), register the scene callbacks, then finalize; paired with ShutdownGameMenuSubsystems. */ /* Initialize the game/menu subsystems in boot order (core services, resources/UI, audio/DSP, game modules), register the scene callbacks, then finalize setup; paired with ShutdownGameMenuSubsystems's shutdown. */ void InitGameMenuSubsystems(void) {
-    /* Runs the main game/menu initialization sequence: core subsystems, resources/UI,
-       audio/DSP, game modules, then registers scene/callback handlers and finalizes setup. */
+/* Initialize the game/menu subsystems in boot order (core services, resources/UI, audio/DSP, game modules), register the scene callbacks, then finalize setup; paired with ShutdownGameMenuSubsystems's shutdown. */ void InitGameMenuSubsystems(void) {
     void* menuDataBlock = lbl_802FAEA0;
     KERNEL_GetTimeMs();
     LoadInitTableResources();
