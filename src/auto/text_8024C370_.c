@@ -619,7 +619,7 @@ int fn_8024CC54(void *out, void *arg1, int arg2)
     }
     return ret;
 }
-extern char sOverwriteProfileQuestion[];
+extern char sOverwriteProfileQuestion_unused_check[];
 extern char sCreateProfileTitle[];
 /* Confirmation callback for the new-profile slot dialog (passed to
  * pickNewProfileSlot's slot-select runner): return 1 and skip the prompt when
@@ -633,7 +633,7 @@ int confirmProfileOverwrite(void) {
     void *createProfileTitle;
     if (((int (*)(void))isIdentSlotEmpty)() != 0)
         return 1;
-    overwritePrompt = sOverwriteProfileQuestion;
+    overwritePrompt = sOverwriteProfileQuestion_unused_check;
     createProfileTitle = sCreateProfileTitle;
     return ((int (*)(void *, void *, int))showConfirmBox)(createProfileTitle, overwritePrompt, 0);
 }
