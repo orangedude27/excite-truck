@@ -3913,6 +3913,9 @@ struct ModelGroupList { u8 pad0[0x2C]; f32 lo; f32 hi; };
 extern "C" u8 *getRegisteredObject(s32);
 extern "C" u32 findLastPathNodeAtOrBefore(u8 *, f32);
 extern "C" void *mrModelGetInstanceGroupList(s32);
+/* The checkpoint node the car should target next: the path node at or before
+ * the car's progress position (manager+0x270 model, +0x48), advanced one node
+ * and wrapped to the zone entry's node-array start past the last node. */
 extern "C" u8 *findCarNextCheckpoint(u8 *arg0, s32 arg1) {
     struct Object {
         virtual void f0();
