@@ -5814,7 +5814,7 @@ extern f64 lbl_80561228;
     }
 }
 
-extern void fn_80121C68(s32, void *, void *);
+extern void fftForwardTransformTail(s32, void *, void *);
 extern void fftSplitRecursive(s32, void *, s32, void *);
 extern void fftSplitRecursiveMirror(s32, void *, s32, void *);
 extern void fftSplitFlatLoops(s32, void *, s32, void *);
@@ -5834,7 +5834,7 @@ extern void fftRadix2Butterfly(void *);
     register s32 quarter;
     if (length > 0x20) {
         quarter = length >> 2;
-        fn_80121C68(length, samples, (u8 *)w + (nw - quarter) * 4);
+        fftForwardTransformTail(length, samples, (u8 *)w + (nw - quarter) * 4);
         if (length > 0x200) {
             fftSplitRecursive(quarter, samples, nw, w);
             fftSplitRecursiveMirror(quarter, (u8 *)samples + quarter * 4, nw, w);
@@ -6219,7 +6219,7 @@ void reorderFFT16Result(void *data) {
 
 extern float lbl_80561218;
 extern float lbl_80561230;
-void fn_80121C68(s32 n, void *arg1, void *arg2) {
+void fftForwardTransformTail(s32 n, void *arg1, void *arg2) {
     f32 *a = (f32 *)arg1;
     u8 *ab = (u8 *)arg1;
     f32 *w = (f32 *)arg2;
@@ -8535,8 +8535,10 @@ void fn_80125CC8(u8 *dst, s32 dst_stride, s16 *in, s32 quant_idx, u8 *src, s32 s
     s32 temp[64];
     s32 *quant = (s32 *)(lbl_802F7A40 + (quant_idx << 8));
     s32 *out = temp;
-    s32 i;
-    s32 a0, a1, a2, a3;
+    u32 i;
+    s32 a0, a2, a3;
+    s32 a1_1;
+    s32 a1_2;
     s32 b0, b1, b2, b3;
     s32 c0, c1, c2, c3;
     s32 d0, d1, d2, d3;
@@ -8558,22 +8560,22 @@ void fn_80125CC8(u8 *dst, s32 dst_stride, s16 *in, s32 quant_idx, u8 *src, s32 s
             out++;
             continue;
         }
-        a0 = (in[0] * quant[0]) >> 11;
-        a1 = (in[16] * quant[16]) >> 11;
+        a1_1 = (in[0] * quant[0]); a0 = a1_1 >> 11;
+        a1_1 = (in[16] * quant[16]) >> 11;
         a2 = (in[32] * quant[32]) >> 11;
         a3 = (in[48] * quant[48]) >> 11;
         b0 = a0 + a2;
         b1 = a0 - a2;
-        b2 = a1 + a3;
-        b3 = (((a1 - a3) * 0xB50) >> 11) - b2;
+        b2 = (a3) + (a1_1);
+        b3 = (((a1_1 - a3) * 0xB50) >> 11) - b2;
         c0 = b0 + b2;
         c3 = b0 - b2;
         c1 = b1 + b3;
         c2 = b1 - b3;
 
         d0 = (in[8] * quant[8]) >> 11;
-        d1 = (in[24] * quant[24]) >> 11;
         d2 = (in[40] * quant[40]) >> 11;
+        d1 = (in[24] * quant[24]) >> 11;
         d3 = (in[56] * quant[56]) >> 11;
         e0 = d2 - d1;
         e1 = d2 + d1;
@@ -8606,20 +8608,19 @@ void fn_80125CC8(u8 *dst, s32 dst_stride, s16 *in, s32 quant_idx, u8 *src, s32 s
     out = temp;
     for (i = 0; i < 8; i++) {
         a0 = out[0];
-        a1 = out[2];
         a2 = out[4];
         a3 = out[6];
         b0 = a0 + a2;
         b1 = a0 - a2;
-        b2 = a1 + a3;
-        b3 = (((a1 - a3) * 0xB50) >> 11) - b2;
+        b2 = (a1_2 = out[2]) + a3;
+        b3 = (((a1_2 - a3) * 0xB50) >> 11) - b2;
         c0 = b0 + b2;
         c3 = b0 - b2;
         c1 = b1 + b3;
         c2 = b1 - b3;
 
-        d2 = out[5];
         d1 = out[3];
+        d2 = out[5];
         d0 = out[1];
         d3 = out[7];
         e0 = d2 - d1;
@@ -8645,162 +8646,235 @@ void fn_80125CC8(u8 *dst, s32 dst_stride, s16 *in, s32 quant_idx, u8 *src, s32 s
         dst[3] = src[3] + (((c3 - f0) + 0x7F) >> 8);
         dst[4] = src[4] + (((c3 + f0) + 0x7F) >> 8);
 
-        dst += dst_stride;
-        src += src_stride;
         out += 8;
+        src += src_stride;
+        dst += dst_stride;
     }
 }
-#pragma pop
+#pragma opt_dead_code on
+#pragma opt_common_subs on
+#pragma opt_lifetimes on
+#pragma scheduling 750
 void fn_80126018(void *arg0, BitReader8011 *arg1) {
-    s16 coef[64] = {0};
-    u8 pad[0x44];
-    u8 huff[6];
-    u32 count = arg1->count;
-    u32 *next = arg1->next;
-    u32 value = arg1->value;
-    s32 bits, lv, n;
-    u32 bit, top, mask, hmask;
-    u8 *outp = huff, *p, *end;
-    u32 sym, w, r22, sg, cv, bb;
+    s16 coef[64];
+    u8 queue[0x94];
+    u32 count;
+    u32 *next;
+    u32 value;
+    u32 bits;
+    s32 lv;
+    u32 n;
+    s32 bit;
+    u32 top, mask, hmask, rem31;
+    u8 *outp, *p, *end;
+    u32 w, r22, sg, bb;
+    s32 cv;
+    u32 *zp;
+    s32 i;
 
-#define RDBIT(b) do { if (count == 0) { b = *next++; count = 31; value = b >> 1; } else { b = value; value >>= 1; count--; } } while (0)
+    zp = (u32 *)coef;
+    i = 16;
+    do {
+        zp[0] = 0;
+        zp[1] = 0;
+        zp += 2;
+    } while (--i != 0);
+
+    count = arg1->count;
+    next = arg1->next;
+    value = arg1->value;
+
+#define RDBIT(b) do { \
+    if (count == 0) { \
+        b = *next++; \
+        count = 31; \
+        value = b >> 1; \
+    } else { \
+        b = value; \
+        value >>= 1; \
+        count--; \
+    } \
+} while (0)
+
 #define RDCOEF(off) do { \
     if (count == 0) { \
         w = *next++; \
-        if (!(w & 1)) { sg = 0; r22 = w >> 1; count = 0x1F - n; value = w >> (n + 1); } \
-        else { sg = 1; value = w >> 1; count = 0x1F; } \
-    } else { \
-        if (!(value & 1)) { \
-            count--; \
-            if (count < (u32)n) { w = *next++; r22 = (value >> 1) | (w << count); value = w >> (n - count); count = (count + 0x20) - n; } \
-            else { r22 = value >> 1; value = value >> (n + 1); count -= n; } \
+        if (!(w & 1)) { \
+            r22 = w >> 1; \
+            count = rem31; \
+            value = w >> (n + 1); \
             sg = 0; \
-        } else { value >>= 1; sg = 1; } \
+        } else { \
+            value = w >> 1; \
+            count = 0x1F; \
+            sg = 1; \
+        } \
+    } else { \
+        count--; \
+        if (!(value & 1)) { \
+            if (count < n) { \
+                w = *next++; \
+                r22 = (value >> 1) | (w << count); \
+                value = w >> (n - count); \
+                count = (count + 0x20) - n; \
+            } else { \
+                r22 = value >> 1; \
+                value >>= (n + 1); \
+                count -= n; \
+            } \
+            sg = 0; \
+        } else { \
+            value >>= 1; \
+            sg = 1; \
+        } \
     } \
-    if (sg) { *--outp = (u8)(((sym + (off)) * 4) + 3); } \
-    else { cv = bit | (r22 & mask); if (r22 & top) cv = (u32)-(s32)cv; coef[sym + (off)] = (s16)cv; } \
+    if (sg) { \
+        *--outp = (u8)(((h + (off)) << 2) + 3); \
+    } else { \
+        cv = bit | (s32)(r22 & mask); \
+        if (r22 & top) { \
+            cv = -cv; \
+        } \
+        (&coef[h])[off] = (s16)cv; \
+    } \
 } while (0)
+
 #define RDSIGN(off) do { \
     RDBIT(bb); \
-    if (bb & 1) { *--outp = (u8)(((sym + (off)) * 4) + 3); } \
-    else { RDBIT(bb); coef[sym + (off)] = (s16)(-(bb & 1) | 1); } \
+    if (bb & 1) { \
+        *--outp = (u8)(((h + (off)) << 2) + 3); \
+    } else { \
+        RDBIT(bb); \
+        (&coef[h])[off] = (s16)(-(s32)(bb & 1) | 1); \
+    } \
 } while (0)
 
     if (count < 4) {
         w = *next++;
-        bits = (s32)((value | (w << count)) & 0xF);
+        bits = (value | (w << count)) & 0xF;
         value = w >> (4 - count);
         count += 28;
     } else {
-        bits = (s32)(value & 0xF);
+        bits = value & 0xF;
         value >>= 4;
         count -= 4;
     }
 
-    outp[0] = 0x10; outp[1] = 0x60; outp[2] = 0xB0;
-    outp[3] = 0x07; outp[4] = 0x0B; outp[5] = 0x0F;
+    outp = queue + 0x44;
+    outp[0] = 0x10;
+    outp[1] = 0x60;
+    outp[2] = 0xB0;
+    outp[3] = 0x07;
+    outp[4] = 0x0B;
+    outp[5] = 0x0F;
 
     end = outp + 6;
-    lv = bits - 1;
+    lv = (s32)bits - 1;
     n = bits;
-    bit = 1U << lv;
+    bit = 1 << lv;
 
     if (bits > 1) {
-      do {
-        top = 1U << (n - 1);
-        mask = top - 1;
-        hmask = 0xFFFFFFFFU >> (32 - n);
-        p = outp;
-        while (p < end) {
-          u32 h = *p;
-          if (h == 0) { p++; continue; }
-          RDBIT(bb);
-          if (!(bb & 1)) { p++; continue; }
-          switch (h & 3) {
-          case 0:
-            sym = h >> 2;
-            *p = (u8)(((sym + 4) * 4) + 1);
-            RDCOEF(0); RDCOEF(1); RDCOEF(2); RDCOEF(3);
-            p++;
-            break;
-          case 1:
-            sym = h >> 2;
-            *p = (u8)((sym * 4) + 2);
-            end[0] = (u8)(((sym + 4) * 4) + 2);
-            end[1] = (u8)(((sym + 8) * 4) + 2);
-            end[2] = (u8)(((sym + 0xC) * 4) + 2);
-            end += 3;
-            p++;
-            break;
-          case 2:
-            *p = 0;
-            sym = h >> 2;
-            p++;
-            RDCOEF(0); RDCOEF(1); RDCOEF(2); RDCOEF(3);
-            break;
-          case 3:
-            sym = h >> 2;
-            if (count < (u32)n) {
-                w = *next++;
-                r22 = hmask & (value | (w << count));
-                value = w >> (n - count);
-                count = (count + 0x20) - n;
-            } else {
-                r22 = hmask & value;
-                value >>= n;
-                count -= n;
+        do {
+            top = 1U << (n - 1);
+            rem31 = 0x1F - n;
+            mask = top - 1;
+            hmask = 0xFFFFFFFFU >> (32 - n);
+            p = outp;
+            while (p < end) {
+                u32 h = *p;
+                if (h != 0) {
+                    RDBIT(bb);
+                    if (bb & 1) {
+                        switch (h & 3) {
+                        case 0:
+                            h >>= 2;
+                            *p = (u8)(((h + 4) << 2) + 1);
+                            goto read4;
+                        case 1:
+                            h >>= 2;
+                            *p = (u8)((h << 2) + 2);
+                            end[0] = (u8)(((h + 4) << 2) + 2);
+                            end[1] = (u8)(((h + 8) << 2) + 2);
+                            end[2] = (u8)(((h + 12) << 2) + 2);
+                            end += 3;
+                            continue;
+                        case 2:
+                            *p = 0;
+                            h >>= 2;
+                            p++;
+                        read4:
+                            RDCOEF(0);
+                            RDCOEF(1);
+                            RDCOEF(2);
+                            RDCOEF(3);
+                            continue;
+                        case 3:
+                            if (count < n) {
+                                w = *next++;
+                                r22 = hmask & (value | (w << count));
+                                value = w >> (n - count);
+                                count = (count + 0x20) - n;
+                            } else {
+                                r22 = hmask & value;
+                                value >>= n;
+                                count -= n;
+                            }
+                            cv = bit | (s32)(r22 & mask);
+                            if (r22 & top) {
+                                cv = -cv;
+                            }
+                            *p = 0;
+                            coef[h >> 2] = (s16)cv;
+                            break;
+                        }
+                    }
+                }
+                p++;
             }
-            cv = bit | (r22 & mask);
-            if (r22 & top) cv = (u32)-(s32)cv;
-            *p = 0;
-            coef[(sym >> 1) & 0x7FFFFFFE] = (s16)cv;
-            p++;
-            break;
-          }
-        }
-        bit >>= 1;
-        n--;
-        lv--;
-      } while (lv != 0);
+            bit >>= 1;
+            n--;
+        } while (--lv != 0);
     }
 
     if (bits != 0) {
         p = outp;
         while (p < end) {
-          u32 h = *p;
-          if (h == 0) { p++; continue; }
-          RDBIT(bb);
-          if (!(bb & 1)) { p++; continue; }
-          switch (h & 3) {
-          case 0:
-            sym = h >> 2;
-            *p = (u8)(((sym + 4) * 4) + 1);
-            RDSIGN(0); RDSIGN(1); RDSIGN(2); RDSIGN(3);
+            u32 h = *p;
+            if (h != 0) {
+                RDBIT(bb);
+                if (bb & 1) {
+                    switch (h & 3) {
+                    case 0:
+                        h >>= 2;
+                        *p = (u8)(((h + 4) << 2) + 1);
+                        goto read4_sign;
+                    case 1:
+                        h >>= 2;
+                        *p = (u8)((h << 2) + 2);
+                        end[0] = (u8)(((h + 4) << 2) + 2);
+                        end[1] = (u8)(((h + 8) << 2) + 2);
+                        end[2] = (u8)(((h + 12) << 2) + 2);
+                        end += 3;
+                        continue;
+                    case 2:
+                        *p = 0;
+                        h >>= 2;
+                        p++;
+                    read4_sign:
+                        RDSIGN(0);
+                        RDSIGN(1);
+                        RDSIGN(2);
+                        RDSIGN(3);
+                        continue;
+                    case 3:
+                        RDBIT(bb);
+                        *p = 0;
+                        coef[h >> 2] = (s16)(-(s32)(bb & 1) | 1);
+                        break;
+                    }
+                }
+            }
             p++;
-            break;
-          case 1:
-            sym = h >> 2;
-            *p = (u8)((sym * 4) + 2);
-            end[0] = (u8)(((sym + 4) * 4) + 2);
-            end[1] = (u8)(((sym + 8) * 4) + 2);
-            end[2] = (u8)(((sym + 0xC) * 4) + 2);
-            end += 3;
-            p++;
-            break;
-          case 2:
-            *p = 0;
-            sym = h >> 2;
-            p++;
-            RDSIGN(0); RDSIGN(1); RDSIGN(2); RDSIGN(3);
-            break;
-          case 3:
-            sym = h >> 2;
-            RDBIT(bb);
-            *p = 0;
-            coef[(sym >> 1) & 0x7FFFFFFE] = (s16)(-(bb & 1) | 1);
-            p++;
-            break;
-          }
         }
     }
 
@@ -8839,8 +8913,10 @@ void fn_80126018(void *arg0, BitReader8011 *arg1) {
     *(s32 *)((u8 *)arg0 + 0x74) = *(s32 *)&coef[42];
     *(s32 *)((u8 *)arg0 + 0x78) = *(s32 *)&coef[58];
     *(s32 *)((u8 *)arg0 + 0x7C) = *(s32 *)&coef[62];
+#undef RDBIT
+#undef RDCOEF
+#undef RDSIGN
 }
-
 /* RB8011(out): pull one bit off the BitReader8011 stream into (out). */
 #define RB8011(out) do { \
     if (var_r27 == 0) { \
