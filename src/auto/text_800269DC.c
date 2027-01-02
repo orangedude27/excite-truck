@@ -179,7 +179,7 @@ char *double2hex_80025D1C(long double num, char *buff, print_format format);
                 long_double_num = va_arg(arg, double);
             }
 
-            if (!(buff_ptr = float2str(long_double_num, buff + 512, format))) {
+            if (!(buff_ptr = float2str_8002620C(long_double_num, buff + 512, format))) {
                 goto conversion_error;
             }
 
