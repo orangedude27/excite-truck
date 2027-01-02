@@ -322,6 +322,30 @@ extern void *memset(void *, int, unsigned int);
 extern char *strncpy(char *, const char *, unsigned int);
 extern int stricmp(const char *, const char *);
 extern void fillEveRecord(void *, int, void *, void *);
+/* Offsets into the eves.val string pool (evesValStrings); names reflect how
+ * fillEveRecord uses each string, not the (unreadable) pool text. */
+#define EVE_STR_UNKNOWN_TRACK_PANIC   0x168 /* panic: track name not in gRaceEvents */
+#define EVE_STR_CAR_CLASS_FIELD       0x18C /* field naming the event's car class */
+#define EVE_STR_CAR_CLASS_PANIC       0x198 /* panic: class resolved to "no chassis" (6) */
+#define EVE_STR_PRIZE_FIELD           0x1C8 /* child list holding the prize entries */
+#define EVE_STR_PRIZE_CHASSIS_PANIC   0x1D8 /* panic: prize chassis unknown (class 6) */
+#define EVE_STR_PRIZE_COUNT_PANIC     0x208 /* panic: more than 8 prizes */
+#define EVE_STR_EVENT_FIELD           0x244 /* field naming the contest's event */
+#define EVE_STR_DRIVER_BIT_FIELD      0x250 /* driver bit index (1 << (n-1)) */
+#define EVE_STR_CONTEST_COUNT_FIELD   0x25C /* count stored at contest +0x10, max 8 */
+#define EVE_STR_SOLO_FIELD_A          0x268 /* one of a pair: exactly one must be set */
+#define EVE_STR_SOLO_FIELD_B          0x278 /* ... the other of the pair */
+#define EVE_STR_SOLO_PANIC            0x284 /* panic: pair check failed on the event */
+#define EVE_STR_MASK_SOURCE_FIELD     0x2C8 /* driver-mask value (-1 = derive from bit) */
+#define EVE_STR_CONTEST_FULL_PANIC    0x2D8 /* panic: contest table full (>= 0xFA) */
+#define EVE_STR_CONTEST_LIMIT_PANIC   0x31C /* panic: >= 0x40 contests on one event */
+#define EVE_STR_UNKNOWN_EVENT_PANIC   0x360 /* panic: event id resolved to 0 */
+#define EVE_STR_MISSING_EVENT_PANIC   0x388 /* panic: contest has no event field */
+#define EVE_STR_CONTEST_COUNT_PANIC   0x3B0 /* panic: contest count field > 8 */
+#define EVE_STR_MASK_CLEAR_FIELD      0x3D0 /* bits cleared from the driver mask */
+#define EVE_STR_CONTEST_SOLO_PANIC    0x3E8 /* panic: pair check failed on a contest */
+#define EVE_STR_CONTEST_COUNT2_PANIC  0x428 /* panic: count*2 > 8 for event flag 0x400 */
+#define EVE_STR_NO_CONTEST_PANIC      0x468 /* panic: event ended up with no contests */
 #define H2(o, k) ((int (*)(void *, char *))*(void **)((char *)*(void **)(o) + 0xC))((o), (k))
 #define H3(o, k, v) ((int (*)(void *, char *, int))*(void **)((char *)*(void **)(o) + 0xC))((o), (k), (v))
 #pragma cplusplus on
