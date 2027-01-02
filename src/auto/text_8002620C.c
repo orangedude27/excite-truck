@@ -49,7 +49,7 @@ char *float2str_8002620C(long double num, char *buff, print_format format)
 
     radix_marker = *(unsigned char*)__lconv.decimal_point;
 
-    if (format.precision > 509) {
+    if (format.precision > MAX_FLOAT_PRECISION) {
         return 0;
     }
 
