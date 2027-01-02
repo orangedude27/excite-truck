@@ -131,6 +131,7 @@ Written in decompdecomp from the decompiled code. Written pages can be edited he
 ## How it was built
 
 - [Static constructors and destructor records](static-constructors-and-destructor-records.md)
+- [Untrimmed auto units in the 0x80034194 DSP/DVD dump and the whole-game link](untrimmed-auto-units-in-the-0x80034194-dsp-dvd-dump-and-the.md)
 
 ## Everything else
 
