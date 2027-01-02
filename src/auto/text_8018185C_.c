@@ -1315,7 +1315,6 @@ extern "C" void resetVehicleState(void *veh) {
 extern int isTipsOverlayShown(void);
 extern void getCSRecordBase(int, int *);
 extern float PSVECDotProduct(const void *, const void *);
-extern float lbl_80561CAC, lbl_80561CD0, lbl_80561D9C;
 extern float lbl_80561CAC, lbl_80561CD0, lbl_80561D9C, gInvulnSoundTimers;
 extern void applySpinImpulse(void *, void *);
 extern float lbl_80561DA0, lbl_80561CDC, lbl_80561CD8;
@@ -3207,12 +3206,8 @@ void fn_8018B0D8(void *arg0, const void *arg1, const void *arg2, int *arg3, int 
     signed char b17;
     unsigned char *src, *dst;
     float spC, sp8;
-    int temp;
-    int temp2;
 
-    temp2 = (*(unsigned short *)((char *)arg2 + 0x3A) >> 9) & 1;
-    temp = temp2;
-    bit = temp;
+    bit = (*(unsigned short *)((char *)arg2 + 0x3A) >> 9) & 1;
     if (bit != 0) {
         fn_8017D160(arg0, (unsigned char *)arg1, (unsigned char *)arg1, arg3, arg4, farg0);
     } else {
@@ -3223,16 +3218,15 @@ void fn_8018B0D8(void *arg0, const void *arg1, const void *arg2, int *arg3, int 
     {
         unsigned short x = *(unsigned short *)((char *)arg2 + 0x20);
         float z = lbl_80561CAC;
-        float sc = lbl_80561F54;
         float one = lbl_80561CD0;
         *(float *)((char *)arg0 + 0x25D4) = *(float *)((char *)arg0 + 0x25CC) = *(float *)((char *)arg0 + 0x25D8) = mag;
-        t = (one < (((float)x - z) / sc)) ? one : (((float)x - z) / sc);
+        t = (one < (((float)x - z) / 65535.0f)) ? one : (((float)x - z) / 65535.0f);
         t = (t > lbl_80561CAC) ? t : lbl_80561CAC;
         v1 = lbl_80561F58 + t * lbl_80561F5C;
     }
     {
         unsigned short x = *(unsigned short *)((char *)arg1 + 0x20);
-        t = (lbl_80561CD0 < (((float)x - lbl_80561CAC) / lbl_80561F54)) ? lbl_80561CD0 : (((float)x - lbl_80561CAC) / lbl_80561F54);
+        t = (lbl_80561CD0 < (((float)x - lbl_80561CAC) / 65535.0f)) ? lbl_80561CD0 : (((float)x - lbl_80561CAC) / 65535.0f);
         t = (t > lbl_80561CAC) ? t : lbl_80561CAC;
         v2 = lbl_80561F58 + t * lbl_80561F5C;
     }
@@ -3240,13 +3234,13 @@ void fn_8018B0D8(void *arg0, const void *arg1, const void *arg2, int *arg3, int 
 
     {
         unsigned char x = *(unsigned char *)((char *)arg2 + 0x22);
-        t = (lbl_80561CD0 < (((float)x - lbl_80561CAC) / lbl_80561F60)) ? lbl_80561CD0 : (((float)x - lbl_80561CAC) / lbl_80561F60);
+        t = (lbl_80561CD0 < (((float)x - lbl_80561CAC) / 255.0f)) ? lbl_80561CD0 : (((float)x - lbl_80561CAC) / 255.0f);
         t = (t > lbl_80561CAC) ? t : lbl_80561CAC;
         v1 = lbl_80561F64 + t * lbl_80561E60;
     }
     {
         unsigned char x = *(unsigned char *)((char *)arg1 + 0x22);
-        t = (lbl_80561CD0 < (((float)x - lbl_80561CAC) / lbl_80561F60)) ? lbl_80561CD0 : (((float)x - lbl_80561CAC) / lbl_80561F60);
+        t = (lbl_80561CD0 < (((float)x - lbl_80561CAC) / 255.0f)) ? lbl_80561CD0 : (((float)x - lbl_80561CAC) / 255.0f);
         t = (t > lbl_80561CAC) ? t : lbl_80561CAC;
         v2 = lbl_80561F64 + t * lbl_80561E60;
     }
@@ -3256,13 +3250,13 @@ void fn_8018B0D8(void *arg0, const void *arg1, const void *arg2, int *arg3, int 
     tc = *(unsigned char *)((char *)arg1 + 0x3C);
     if (tc != 0) {
         if (bit != 0) {
-            t = (lbl_80561CD0 < (((float)tc - lbl_80561CAC) / lbl_80561F60)) ? lbl_80561CD0 : (((float)tc - lbl_80561CAC) / lbl_80561F60);
+            t = (lbl_80561CD0 < (((float)tc - lbl_80561CAC) / 255.0f)) ? lbl_80561CD0 : (((float)tc - lbl_80561CAC) / 255.0f);
             t = (t > lbl_80561CAC) ? t : lbl_80561CAC;
         } else {
             unsigned char bb = *(unsigned char *)((char *)arg2 + 0x3C);
-            t = (lbl_80561CD0 < (((float)bb - lbl_80561CAC) / lbl_80561F60)) ? lbl_80561CD0 : (((float)bb - lbl_80561CAC) / lbl_80561F60);
+            t = (lbl_80561CD0 < (((float)bb - lbl_80561CAC) / 255.0f)) ? lbl_80561CD0 : (((float)bb - lbl_80561CAC) / 255.0f);
             t = (t > lbl_80561CAC) ? t : lbl_80561CAC;
-            t = (lbl_80561CD0 < (((float)tc - lbl_80561CAC) / lbl_80561F60)) ? lbl_80561CD0 : (((float)tc - lbl_80561CAC) / lbl_80561F60);
+            t = (lbl_80561CD0 < (((float)tc - lbl_80561CAC) / 255.0f)) ? lbl_80561CD0 : (((float)tc - lbl_80561CAC) / 255.0f);
             t = (t > lbl_80561CAC) ? t : lbl_80561CAC;
         }
     }
@@ -3275,13 +3269,13 @@ void fn_8018B0D8(void *arg0, const void *arg1, const void *arg2, int *arg3, int 
         *(float *)((char *)arg0 + 0x251C) = *(float *)((char *)arg0 + 0x24A8) = z;
         *(float *)((char *)arg0 + 0x25E8) = *(float *)((char *)arg0 + 0x25F8) = one;
         *(float *)((char *)arg0 + 0x2434) = *(float *)((char *)arg0 + 0x23C0) = prod;
-        t = (one < (((float)x - z) / lbl_80561F60)) ? one : (((float)x - z) / lbl_80561F60);
+        t = (one < (((float)x - z) / 255.0f)) ? one : (((float)x - z) / 255.0f);
         t = (t > lbl_80561CAC) ? t : lbl_80561CAC;
         v1 = lbl_80561CAC + t * lbl_80561CD0;
     }
     {
         unsigned char x = *(unsigned char *)((char *)arg1 + 0x23);
-        t = (lbl_80561CD0 < (((float)x - lbl_80561CAC) / lbl_80561F60)) ? lbl_80561CD0 : (((float)x - lbl_80561CAC) / lbl_80561F60);
+        t = (lbl_80561CD0 < (((float)x - lbl_80561CAC) / 255.0f)) ? lbl_80561CD0 : (((float)x - lbl_80561CAC) / 255.0f);
         t = (t > lbl_80561CAC) ? t : lbl_80561CAC;
         v2 = lbl_80561CAC + t * lbl_80561CD0;
     }
@@ -3289,13 +3283,13 @@ void fn_8018B0D8(void *arg0, const void *arg1, const void *arg2, int *arg3, int 
 
     {
         unsigned char x = *(unsigned char *)((char *)arg2 + 0x24);
-        t = (lbl_80561CD0 < (((float)x - lbl_80561CAC) / lbl_80561F60)) ? lbl_80561CD0 : (((float)x - lbl_80561CAC) / lbl_80561F60);
+        t = (lbl_80561CD0 < (((float)x - lbl_80561CAC) / 255.0f)) ? lbl_80561CD0 : (((float)x - lbl_80561CAC) / 255.0f);
         t = (t > lbl_80561CAC) ? t : lbl_80561CAC;
         v1 = lbl_80561CAC + t * lbl_80561CD0;
     }
     {
         unsigned char x = *(unsigned char *)((char *)arg1 + 0x24);
-        t = (lbl_80561CD0 < (((float)x - lbl_80561CAC) / lbl_80561F60)) ? lbl_80561CD0 : (((float)x - lbl_80561CAC) / lbl_80561F60);
+        t = (lbl_80561CD0 < (((float)x - lbl_80561CAC) / 255.0f)) ? lbl_80561CD0 : (((float)x - lbl_80561CAC) / 255.0f);
         t = (t > lbl_80561CAC) ? t : lbl_80561CAC;
         v2 = lbl_80561CAC + t * lbl_80561CD0;
     }
@@ -3309,30 +3303,20 @@ void fn_8018B0D8(void *arg0, const void *arg1, const void *arg2, int *arg3, int 
     p6 = (unsigned char *)arg1 + 0x26;
     p7 = (unsigned char *)arg2 + 0x26;
     {
-        float cn100 = lbl_80561EE4;
-        float c200 = lbl_80561D28;
-        float c2pi = lbl_80561E6C;
-        float cpi = lbl_80561E70;
-        float cn2pi = lbl_80561F68;
-        float c4pi = lbl_80561F6C;
-        float c2 = lbl_80561CD8;
-        float c255 = lbl_80561F60;
         float c0 = lbl_80561CAC;
         float c1 = lbl_80561CD0;
-        float c10 = lbl_80561D34;
         for (i = 0; i < 4; i++) {
-            
             {
                 unsigned char x = *(p7 + 2);
-                t = (c1 < (((float)x - c0) / c255)) ? c1 : (((float)x - c0) / c255);
+                t = (c1 < (((float)x - c0) / 255.0f)) ? c1 : (((float)x - c0) / 255.0f);
                 t = (t > c0) ? t : c0;
-                v1 = c0 + t * c2;
+                v1 = c0 + t * 2.0f;
             }
             {
                 unsigned char x = *(p6 + 2);
-                t = (c1 < (((float)x - c0) / c255)) ? c1 : (((float)x - c0) / c255);
+                t = (c1 < (((float)x - c0) / 255.0f)) ? c1 : (((float)x - c0) / 255.0f);
                 t = (t > c0) ? t : c0;
-                v2 = c0 + t * c2;
+                v2 = c0 + t * 2.0f;
             }
             v1 = v2 + farg0 * (v1 - v2);
             *(float *)(p5 + 0xC) = v1;
@@ -3340,50 +3324,52 @@ void fn_8018B0D8(void *arg0, const void *arg1, const void *arg2, int *arg3, int 
 
             {
                 unsigned char x = *(p6 + 0);
-                t = (c1 < (((float)x - c0) / c255)) ? c1 : (((float)x - c0) / c255);
+                t = (c1 < (((float)x - c0) / 255.0f)) ? c1 : (((float)x - c0) / 255.0f);
                 t = (t > c0) ? t : c0;
-                v2 = cn2pi + t * c4pi;
+                v2 = -6.28318548f + t * 12.56637096f;
             }
             {
                 unsigned char x = *(p7 + 0);
-                t = (c1 < (((float)x - c0) / c255)) ? c1 : (((float)x - c0) / c255);
+                t = (c1 < (((float)x - c0) / 255.0f)) ? c1 : (((float)x - c0) / 255.0f);
                 t = (t > c0) ? t : c0;
-                v1 = cn2pi + t * c4pi;
+                v1 = -6.28318548f + t * 12.56637096f;
             }
-            if (v1 <= v2) {
-                if ((v2 - v1) > cpi) {
-                v1 += c2pi;
-            }
+            if (v1 > v2) {
+                if ((v1 - v2) > 3.14159274f) {
+                    v2 += 6.28318548f;
+                }
             } else {
-                if ((v1 - v2) > cpi) v2 += c2pi;
+                if ((v2 - v1) > 3.14159274f) {
+                    v1 += 6.28318548f;
+                }
             }
             *(float *)(p5 + 8) = v2 + farg0 * (v1 - v2);
 
             {
                 unsigned char x = *(p7 + 1);
-                t = (c1 < (((float)x - c0) / c255)) ? c1 : (((float)x - c0) / c255);
+                t = (c1 < (((float)x - c0) / 255.0f)) ? c1 : (((float)x - c0) / 255.0f);
                 t = (t > c0) ? t : c0;
-                v1 = cn100 + t * c200;
+                v1 = -100.0f + t * 200.0f;
             }
             {
                 unsigned char x = *(p6 + 1);
-                t = (c1 < (((float)x - c0) / c255)) ? c1 : (((float)x - c0) / c255);
+                t = (c1 < (((float)x - c0) / 255.0f)) ? c1 : (((float)x - c0) / 255.0f);
                 t = (t > c0) ? t : c0;
-                v2 = cn100 + t * c200;
+                v2 = -100.0f + t * 200.0f;
             }
             *(float *)(p5 + 0) = v2 + farg0 * (v1 - v2);
 
             {
                 unsigned char x = *(p7 + 3);
-                t = (c1 < (((float)x - c0) / c255)) ? c1 : (((float)x - c0) / c255);
+                t = (c1 < (((float)x - c0) / 255.0f)) ? c1 : (((float)x - c0) / 255.0f);
                 t = (t > c0) ? t : c0;
-                v1 = c0 + t * c10;
+                v1 = c0 + t * 10.0f;
             }
             {
                 unsigned char x = *(p6 + 3);
-                t = (c1 < (((float)x - c0) / c255)) ? c1 : (((float)x - c0) / c255);
+                t = (c1 < (((float)x - c0) / 255.0f)) ? c1 : (((float)x - c0) / 255.0f);
                 t = (t > c0) ? t : c0;
-                v2 = c0 + t * c10;
+                v2 = c0 + t * 10.0f;
             }
             *(float *)(p5 + 0x68) = v2 + farg0 * (v1 - v2);
 
