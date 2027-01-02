@@ -4611,7 +4611,7 @@ extern void hudDrawWidgetPair(s32, void *, void *, s32);
  * draw while elapsed x is below their window end and fade out on their own sub-window; the
  * countdown timer draws while x < 4.4 s. Skipped while a challenge sub-task is active.
  * Always returns 1. */
-extern "C" s32 drawRaceStartInfoPanels(s32 timesBase, s32 playerConfig) {
+extern "C" s32 drawRaceStartInfoPanels(s32 raceTimes, s32 playerConfig) {
     struct RaceLayout { virtual void d0(); virtual s32 getElement(void *); };
     u8 *layoutDescs = hiScoreTargetStrings;
     u8 rankText[0x20];
@@ -4704,7 +4704,7 @@ extern "C" s32 drawRaceStartInfoPanels(s32 timesBase, s32 playerConfig) {
         { s32 obj; if (GetRacerCount() == 2) obj = *(volatile long *)&raceLayout2P; else obj = *(volatile long *)&raceLayout1P; diffDetail = ((RaceLayout *)obj)->getElement(layoutDescs + 0xC90); }
         { s32 obj; if (GetRacerCount() == 2) obj = *(volatile long *)&raceLayout2P; else obj = *(volatile long *)&raceLayout1P; diffTarget = ((RaceLayout *)obj)->getElement(layoutDescs + 0x344); }
         if (panelObj != 0 && detailObj != 0 && diffDetail != 0 && diffTarget != 0) {
-            timeDiff = *(f32 *)(timesBase + 0x8DC) - *(f32 *)(timesBase + 0x8D4);
+            timeDiff = *(f32 *)(raceTimes + 0x8DC) - *(f32 *)(raceTimes + 0x8D4);
             clampedDiff = sZeroShared;
             clampedDiff = (clampedDiff > timeDiff) ? clampedDiff : timeDiff;
             fade = (fadeCursor < kNegativeOne) ? kNegativeOne : (fadeCursor > sOneScale) ? sOneScale : (fadeCursor > sZeroShared) ? (fadeCursor * (-2.0f * fadeCursor * fadeCursor) + 3.0f * fadeCursor * fadeCursor) : (fadeCursor * (-2.0f * fadeCursor * fadeCursor) - 3.0f * fadeCursor * fadeCursor);
