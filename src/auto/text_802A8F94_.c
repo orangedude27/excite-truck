@@ -327,10 +327,7 @@ void updateZoneLiteSelectionState(void)
 }
 #pragma push
 #pragma opt_propagation off
-/* Clear gZoneLitePlayerState (the .data pair at 0x804BD790; not the per-frame
- * s_zoneLiteState used by updateZoneLiteSelectionState): for both player slots set
- * carKind/displayKind/lastValue to -1 and timeLeft to 0.0f. Called at the end
- * of initZoneLiteDisplay, after the display models are created. */
+  /* Clears gZoneLitePlayerState (the .data pair at 0x804BD790, not the per-frame s_zoneLiteState used by updateZoneLiteSelectionState): sets carKind/displayKind/lastValue to -1 and timeLeft to 0.0f for both player slots. Called at the end of initZoneLiteDisplay, after the display models are created. */
 void resetZoneLiteDisplay(void) {
     int player;
     for (player = 0; player < 2; player++) {
