@@ -2316,14 +2316,14 @@ void updateCameraPerFrame(char *cam, unsigned char *useViewIndex, int camIndex)
       { float y, x, m2, m5, m8, z; m5 = mtx[5]; y = offVec[1]; m2 = mtx[2]; x = offVec[0]; m8 = mtx[8]; z = offVec[2]; rot[2] = (z * m8) + ((x * m2) + (y * m5)); }
     }
   }
-  *((float *) (cam + 0xe4)) = (*((float *) (cam + 0xe4))) + rot[0];
-  *((float *) (cam + 0xe8)) = (*((float *) (cam + 0xe8))) + rot[1];
-  *((float *) (cam + 0xec)) = (*((float *) (cam + 0xec))) + rot[2];
+  ((Camera *) cam)->xform0C0.pos.x = (((Camera *) cam)->xform0C0.pos.x) + rot[0];
+  ((Camera *) cam)->xform0C0.pos.y = (((Camera *) cam)->xform0C0.pos.y) + rot[1];
+  ((Camera *) cam)->xform0C0.pos.z = (((Camera *) cam)->xform0C0.pos.z) + rot[2];
   /* A change of mode or of followed subject that is not the specific 4 <-> 0x19 swap asks for a full
    * camera re-init next frame (reset flag +0x138). */
-  if ((((*((int *) (cam + 0x10))) != (*((int *) (cam + 4)))) && (((*((int *) (cam + 0x10))) != 4) || ((*((int *) (cam + 4))) != 0x19))) && (((*((int *) (cam + 4))) != 4) || ((*((int *) (cam + 0x10))) != 0x19)))
+  if (((((Camera *) cam)->mode != ((Camera *) cam)->command) && ((((Camera *) cam)->mode != 4) || (((Camera *) cam)->command != 0x19))) && ((((Camera *) cam)->command != 4) || (((Camera *) cam)->mode != 0x19)))
   {
-    *((unsigned char *) (cam + 0x138)) = 1;
+    ((Camera *) cam)->reset = 1;
   }
   advanceRegionGroupCursor(cam);
   if ((*((unsigned int *) &((Camera *) cam)->w144)) != (*((unsigned int *) &((Camera *) cam)->subjectObject)))
