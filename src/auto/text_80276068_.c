@@ -214,6 +214,9 @@ extern void Abend_Log(const char *, ...);
 #pragma processor 750
 #pragma use_lmw_stmw off
 unsigned int fn_8027656C(void *arg0, void *arg1, unsigned int arg2) {
+    float z;
+    float w;
+    float yy;
     struct CameraBlendLocal {
         unsigned char active;
         float quatFrom[4];
@@ -236,12 +239,10 @@ unsigned int fn_8027656C(void *arg0, void *arg1, unsigned int arg2) {
     t = getCameraBlendFactor(arg2);
     if (((struct CameraBlendLocal *)cameraBlendRecords)[arg2].mode != 0x22) {
         float (*m)[3];
-        float trace;
         computeCameraTransformForModeThunk(arg2, ((struct CameraBlendLocal *)cameraBlendRecords)[arg2].mode, (float *)mat, &scalar);
         m = mat;
-        trace = (m[0][0] + m[1][1]) + m[2][2];
-        if (trace > 0.0f) {
-            float root = (float)mslSqrt(1.0f + trace);
+        if (((m[0][0] + m[1][1]) + m[2][2]) > 0.0f) {
+            float root = (float)mslSqrt(1.0f + ((m[0][0] + m[1][1]) + m[2][2]));
             float inv = 0.5f / root;
             ((struct CameraBlendLocal *)cameraBlendRecords)[arg2].quatTo[3] = 0.5f * root;
             ((struct CameraBlendLocal *)cameraBlendRecords)[arg2].quatTo[0] = inv * (m[1][2] - m[2][1]);
@@ -275,33 +276,34 @@ unsigned int fn_8027656C(void *arg0, void *arg1, unsigned int arg2) {
 
     if (t >= 1.0f || t < 0.0f) {
         float *outm = (float *)arg0;
-        float x, y, z, w;
+        float x, y;
         float x2, y2, z2;
-        float xx, yy, zz, xy, xz, yz, wx, wy, wz;
+        float xx, xy, xz, yz, wx, wy, wz;
+        float temp;
         if (t < 0.0f) {
             Abend_Log(lbl_80347384);
         }
-        x = ((struct CameraBlendLocal *)cameraBlendRecords)[arg2].quatTo[0];
+        temp = (((struct CameraBlendLocal *)cameraBlendRecords)[arg2].quatTo)[0];
+        x = temp;
+        z = (((struct CameraBlendLocal *)cameraBlendRecords)[arg2].quatTo[2]);
         y = ((struct CameraBlendLocal *)cameraBlendRecords)[arg2].quatTo[1];
-        z = ((struct CameraBlendLocal *)cameraBlendRecords)[arg2].quatTo[2];
         w = ((struct CameraBlendLocal *)cameraBlendRecords)[arg2].quatTo[3];
         x2 = x + x;
         y2 = y + y;
         z2 = z + z;
         xx = x * x2;
         yy = y * y2;
-        zz = z * z2;
         wx = w * x2;
         yz = y * z2;
-        outm[0] = 1.0f - (yy + zz);
-        outm[4] = 1.0f - (xx + zz);
+        outm[0] = 1.0f - (yy + (z * z2));
+        outm[4] = 1.0f - (xx + (z * z2));
         outm[8] = 1.0f - (xx + yy);
         outm[7] = yz - wx;
-        outm[5] = yz + wx;
-        wy = w * y2;
-        xz = x * z2;
+        outm[5] = (wx) + (yz);
+        wy = y2 * w;
+        xz = z2 * x;
         wz = w * z2;
-        xy = x * y2;
+        xy = y2 * x;
         outm[6] = xz + wy;
         outm[2] = xz - wy;
         outm[3] = xy - wz;
@@ -313,10 +315,10 @@ unsigned int fn_8027656C(void *arg0, void *arg1, unsigned int arg2) {
         ((struct CameraBlendLocal *)cameraBlendRecords)[arg2].active = 0;
     } else {
         float *outm = (float *)arg0;
-        float x, y, z, w;
+        float x, y;
         float x2, y2, z2;
-        float xx, yy, zz, xy, xz, yz, wx, wy, wz;
-        float lx, ly, lz;
+        float xx, xy, xz, yz, wx, wy, wz;
+        float lx, lz;
         if (t < -1.0f) {
             s = -1.0f;
         } else if (t > 1.0f) {
@@ -329,39 +331,37 @@ unsigned int fn_8027656C(void *arg0, void *arg1, unsigned int arg2) {
         slerpQuat(quat, ((struct CameraBlendLocal *)cameraBlendRecords)[arg2].quatFrom, ((struct CameraBlendLocal *)cameraBlendRecords)[arg2].quatTo, s);
         x = quat[0];
         y = quat[1];
-        z = quat[2];
         w = quat[3];
-        x2 = x + x;
         y2 = y + y;
-        z2 = z + z;
-        xx = x * x2;
         yy = y * y2;
-        zz = z * z2;
+        z = quat[2];
+        z2 = z + z;
+        z = z * z2;
+        outm[0] = 1.0f - (yy + z);
+        x2 = x + x;
         wx = w * x2;
-        yz = y * z2;
-        outm[0] = 1.0f - (yy + zz);
-        outm[4] = 1.0f - (xx + zz);
-        outm[8] = 1.0f - (xx + yy);
-        outm[7] = yz - wx;
-        outm[5] = yz + wx;
         wy = w * y2;
+        w = w * z2;
+        outm[1] = (xy = x * y2) + w;
         xz = x * z2;
-        wz = w * z2;
-        xy = x * y2;
-        outm[6] = xz + wy;
         outm[2] = xz - wy;
-        outm[3] = xy - wz;
-        outm[1] = xy + wz;
+        outm[3] = xy - w;
+        xx = x * x2;
+        outm[4] = 1.0f - (xx + z);
+        yz = y * z2;
+        outm[5] = yz + wx;
+        outm[6] = xz + wy;
+        outm[7] = yz - wx;
+        outm[8] = 1.0f - (xx + yy);
         lz = ((struct CameraBlendLocal *)cameraBlendRecords)[arg2].posFrom[2] + s * (((struct CameraBlendLocal *)cameraBlendRecords)[arg2].posTo[2] - ((struct CameraBlendLocal *)cameraBlendRecords)[arg2].posFrom[2]);
-        ly = ((struct CameraBlendLocal *)cameraBlendRecords)[arg2].posFrom[1] + s * (((struct CameraBlendLocal *)cameraBlendRecords)[arg2].posTo[1] - ((struct CameraBlendLocal *)cameraBlendRecords)[arg2].posFrom[1]);
         lx = ((struct CameraBlendLocal *)cameraBlendRecords)[arg2].posFrom[0] + s * (((struct CameraBlendLocal *)cameraBlendRecords)[arg2].posTo[0] - ((struct CameraBlendLocal *)cameraBlendRecords)[arg2].posFrom[0]);
-        tmp[0] = lx;
-        tmp[1] = ly;
-        tmp[2] = lz;
-        outm[11] = tmp[2];
-        outm[10] = tmp[1];
-        outm[9] = tmp[0];
+        tmp[0] = (((struct CameraBlendLocal *)cameraBlendRecords)[arg2].posFrom[1] + s * (((struct CameraBlendLocal *)cameraBlendRecords)[arg2].posTo[1] - ((struct CameraBlendLocal *)cameraBlendRecords)[arg2].posFrom[1]));
+        tmp[1] = lz;
+        tmp[2] = lx;
+        outm[11] = tmp[1];
+        outm[10] = tmp[0];
         *(float *)arg1 = ((struct CameraBlendLocal *)cameraBlendRecords)[arg2].fovFrom + s * (((struct CameraBlendLocal *)cameraBlendRecords)[arg2].fovTo - ((struct CameraBlendLocal *)cameraBlendRecords)[arg2].fovFrom);
+        outm[9] = tmp[2];
     }
 }
 
@@ -584,8 +584,7 @@ void setCurrentCameraByName(char *name, int blend) {
 }
 
 #pragma push
-#pragma opt_propagation on
-#pragma auto_inline off
+#pragma opt_propagation off
 #pragma cplusplus on
 #pragma processor 750
 #pragma use_lmw_stmw off
@@ -663,29 +662,24 @@ extern "C" void copyCameraSourceState(int arg0) {
         ShortWithOp unk_1EC;
         Sub38_C unk_1F0;
     };
-    struct CameraBlendBlock {
-        unsigned char pad_000[0xF08];
-        CameraSourceState states[4];
-        Mtx34_C targets[4];
-        float timers[4];
-    };
 
-    CameraBlendBlock *block = (CameraBlendBlock *)&cameraBlendRecords;
+    unsigned char *base = cameraBlendRecords;
     CameraSourceState *src = (CameraSourceState *)getCameraByIndex(arg0);
-    block->states[arg0] = *src;
-    block->timers[arg0] = 0.0f;
+    CameraSourceState *states = (CameraSourceState *)(base + 0xF08);
+    states[arg0] = *src;
+    ((float *)(base + 0x1868))[arg0] = 0.0f;
 
-    Mtx34_C v1 = block->states[arg0].mtx_58;
-    if (!isCameraModeWithSourceState(block->states[arg0].unk_14) ||
+    Mtx34_C v1 = states[arg0].mtx_58;
+    if (!isCameraModeWithSourceState(states[arg0].unk_14) ||
         *(int *)((char *)src->unk_140 + 0x24) == 0) {
-        block->states[arg0].unk_14 = 4;
+        states[arg0].unk_14 = 4;
         float t = getCameraPitchForModeThunk(4, 0.0f);
-        v1.pos.x = block->states[arg0].mtx_C0.pos.x + block->states[arg0].mtx_C0.fwd.x * t;
-        v1.pos.y = block->states[arg0].mtx_C0.pos.y + block->states[arg0].mtx_C0.fwd.y * t;
-        v1.pos.z = block->states[arg0].mtx_C0.pos.z + block->states[arg0].mtx_C0.fwd.z * t;
-        v1.fwd.x = block->states[arg0].mtx_C0.fwd.x;
-        v1.fwd.y = block->states[arg0].mtx_C0.fwd.y;
-        v1.fwd.z = block->states[arg0].mtx_C0.fwd.z;
+        v1.pos.x = states[arg0].mtx_C0.pos.x + states[arg0].mtx_C0.fwd.x * t;
+        v1.pos.y = states[arg0].mtx_C0.pos.y + states[arg0].mtx_C0.fwd.y * t;
+        v1.pos.z = states[arg0].mtx_C0.pos.z + states[arg0].mtx_C0.fwd.z * t;
+        v1.fwd.x = states[arg0].mtx_C0.fwd.x;
+        v1.fwd.y = states[arg0].mtx_C0.fwd.y;
+        v1.fwd.z = states[arg0].mtx_C0.fwd.z;
         v1.up.x = 0.0f;
         v1.up.y = 1.0f;
         v1.up.z = 0.0f;
@@ -695,7 +689,7 @@ extern "C" void copyCameraSourceState(int arg0) {
         PSVECNormalize(&v1.up, &v1.up);
     }
 
-    Mtx34_C v2 = block->states[arg0].mtx_C0;
+    Mtx34_C v2 = states[arg0].mtx_C0;
     v2.up.x = 0.0f;
     v2.up.y = 1.0f;
     v2.up.z = 0.0f;
@@ -709,7 +703,7 @@ extern "C" void copyCameraSourceState(int arg0) {
     PSVECCrossProduct(&v2.right, &v2.up, &v2.fwd);
     PSVECNormalize(&v2.fwd, &v2.fwd);
 
-    invalidateIndex(&block->states[arg0].unk_1EC);
+    invalidateIndex(&states[arg0].unk_1EC);
 
     Mtx34_C blendTarget;
     Mtx33_C trans;
@@ -752,13 +746,14 @@ extern "C" void copyCameraSourceState(int arg0) {
         blendTarget.fwd.x = 0.0f;   blendTarget.fwd.y = 0.0f;   blendTarget.fwd.z = 1.0f;
     }
 
-    Mtx34_C *target = &block->targets[arg0];
-    transformPoint(&target->pos, &blendTarget.pos, &v2);
+    Mtx34_C *target = &((Mtx34_C *)(base + 0x17A8))[arg0];
+    Vec *targetPos = &target->pos;
+    transformPoint(targetPos, &blendTarget.pos, &v2);
     mat33Mul(target, &blendTarget, &v2);
     trans = *(Mtx33_C *)&v1;
     transpose3x3Matrix(&trans);
     mat33Mul(target, target, &trans);
-    transformVecByMatrix(&target->pos, &target->pos, &v1);
+    transformVecByMatrix(targetPos, targetPos, &v1);
     setupCameraBlendRecord(&src->mtx_58, &blendTarget, src->unk_BC, 0.017453292f * params[6], 2.0f, arg0, 0x22);
 }
 #pragma pop
@@ -901,7 +896,7 @@ int getCameraEntryTransform(void *name, void *outCamera, float *outFov) {
 
 #pragma use_lmw_stmw off
 #pragma processor 750
-void fn_80277A14(void *arg0, int arg1) {
+void placeCameraMode32(void *arg0, int arg1) {
     struct Mat3 { float m[9]; };
     struct Vec3 { float v[3]; };
     struct CamPose { struct Mat3 rot; struct Vec3 pos; };

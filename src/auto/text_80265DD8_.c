@@ -2241,7 +2241,7 @@ extern void placeCameraMode26(void *);
 extern void updateCameraFromRegionGroupThunk(int, void *);
 extern void placeCameraFromRegionGroup(void *, int);
 extern void placeOrbitCamera(void *, float, float, float);
-extern void fn_80277A14(void *, int);
+extern void placeCameraMode32(void *, int);
 extern void Abend_Panic(char *, ...);
 extern int isCrowdCheerCameraMode(int);
 extern float SHAKE_GAIN, SHAKE_EASE, ORBIT_A_RADIUS, ORBIT_A_HEIGHT, ORBIT_SPIN_RATE, ORBIT_C_RATE, ORBIT_C_RATE_SLOPE, ORBIT_C_HEIGHT, ORBIT_C_HEIGHT_SLOPE, ORBIT_C_RADIUS, ORBIT_C_RADIUS_SLOPE, ORBIT_B_HEIGHT, CHEER_MAG_SCALE, CHEER_RAMP, CHEER_VOL_MIN, CROWD_MAG_SCALE, ORBIT_B_RADIUS;
@@ -2489,7 +2489,7 @@ void updateCameraPerFrame(char *cam, unsigned char *useViewIndex, int camIndex)
         break;
 
       case 32:
-        fn_80277A14(cam, camIndex);
+        placeCameraMode32(cam, camIndex);
         break;
 
       case 33:
