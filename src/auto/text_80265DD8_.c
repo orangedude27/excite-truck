@@ -2221,7 +2221,7 @@ void fn_80268E94(void *arg0, int arg1)
   }
 }
 
-extern float SHAKE_GAIN, SHAKE_EASE, ORBIT_A_RADIUS, ORBIT_A_HEIGHT, ORBIT_SPIN_RATE, ORBIT_C_RATE, ORBIT_C_RATE_SLOPE, ORBIT_C_HEIGHT, ORBIT_C_HEIGHT_SLOPE, ORBIT_C_RADIUS, ORBIT_C_RADIUS_SLOPE, ORBIT_B_HEIGHT, CHEER_MAG_SCALE, CHEER_RAMP, lbl_80563CF0, CROWD_MAG_SCALE;
+extern float SHAKE_GAIN, SHAKE_EASE, ORBIT_A_RADIUS, ORBIT_A_HEIGHT, ORBIT_SPIN_RATE, ORBIT_C_RATE, ORBIT_C_RATE_SLOPE, ORBIT_C_HEIGHT, ORBIT_C_HEIGHT_SLOPE, ORBIT_C_RADIUS, ORBIT_C_RADIUS_SLOPE, ORBIT_B_HEIGHT, CHEER_MAG_SCALE, CHEER_RAMP, CHEER_VOL_MIN, CROWD_MAG_SCALE;
 extern char lbl_80346848[];
 extern void advanceRegionGroupCursor(void *);
 extern int fn_8026A698(void *, int);
@@ -2244,7 +2244,7 @@ extern void fn_80275B9C(void *, float, float, float);
 extern void fn_80277A14(void *, int);
 extern void Abend_Panic(char *, ...);
 extern int isCrowdCheerCameraMode(int);
-extern float SHAKE_GAIN, SHAKE_EASE, ORBIT_A_RADIUS, ORBIT_A_HEIGHT, ORBIT_SPIN_RATE, ORBIT_C_RATE, ORBIT_C_RATE_SLOPE, ORBIT_C_HEIGHT, ORBIT_C_HEIGHT_SLOPE, ORBIT_C_RADIUS, ORBIT_C_RADIUS_SLOPE, ORBIT_B_HEIGHT, CHEER_MAG_SCALE, CHEER_RAMP, lbl_80563CF0, CROWD_MAG_SCALE, ORBIT_B_RADIUS;
+extern float SHAKE_GAIN, SHAKE_EASE, ORBIT_A_RADIUS, ORBIT_A_HEIGHT, ORBIT_SPIN_RATE, ORBIT_C_RATE, ORBIT_C_RATE_SLOPE, ORBIT_C_HEIGHT, ORBIT_C_HEIGHT_SLOPE, ORBIT_C_RADIUS, ORBIT_C_RADIUS_SLOPE, ORBIT_B_HEIGHT, CHEER_MAG_SCALE, CHEER_RAMP, CHEER_VOL_MIN, CROWD_MAG_SCALE, ORBIT_B_RADIUS;
 #pragma scheduling invalid_target
 void updateCameraPerFrame(char *p, unsigned char *flag, int arg)
 {
@@ -2515,7 +2515,7 @@ void updateCameraPerFrame(char *p, unsigned char *flag, int arg)
     f4 = f30 * f4;
     f3 = ((((lbl_80563C6C - (f31 - (*((float *) (p + 0x158))))) / lbl_80563C6C) < lbl_80563C28)) ? (lbl_80563C28) : ((((lbl_80563C6C - (f31 - (*((float *) (p + 0x158))))) / lbl_80563C6C) > lbl_80563C2C) ? (lbl_80563C2C) : ((((lbl_80563C6C - (f31 - (*((float *) (p + 0x158))))) / lbl_80563C6C) > lbl_80563C20) ? ((((lbl_80563C6C - (f31 - (*((float *) (p + 0x158))))) / lbl_80563C6C) * ((lbl_80563C30 * ((lbl_80563C6C - (f31 - (*((float *) (p + 0x158))))) / lbl_80563C6C)) * ((lbl_80563C6C - (f31 - (*((float *) (p + 0x158))))) / lbl_80563C6C))) + ((lbl_80563C34 * ((lbl_80563C6C - (f31 - (*((float *) (p + 0x158))))) / lbl_80563C6C)) * ((lbl_80563C6C - (f31 - (*((float *) (p + 0x158))))) / lbl_80563C6C))) : ((((lbl_80563C6C - (f31 - (*((float *) (p + 0x158))))) / lbl_80563C6C) * ((lbl_80563C30 * ((lbl_80563C6C - (f31 - (*((float *) (p + 0x158))))) / lbl_80563C6C)) * ((lbl_80563C6C - (f31 - (*((float *) (p + 0x158))))) / lbl_80563C6C))) - ((lbl_80563C34 * ((lbl_80563C6C - (f31 - (*((float *) (p + 0x158))))) / lbl_80563C6C)) * ((lbl_80563C6C - (f31 - (*((float *) (p + 0x158))))) / lbl_80563C6C)))));
     thresh = (*((float *) (p + 0x154))) * f3;
-    if ((f4 > lbl_80563CF0) && (f4 > thresh))
+    if ((f4 > CHEER_VOL_MIN) && (f4 > thresh))
     {
       *((float *) (p + 0x158)) = f31;
       *((float *) (p + 0x154)) = f4;
