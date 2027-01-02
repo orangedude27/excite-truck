@@ -4502,7 +4502,6 @@ extern int hideActiveWindowGroup(int);
 #pragma cplusplus off
 #pragma cplusplus on
 /* Vtable thunk: forward the black plane's virtual v4() to its front sub-object (m_a). */ extern "C" void forwardTBlackPlaneSubV4(void* plane) {
-    /* Forward to virtual method v4 of the title black plane's sub-object. */
     ((ebi::title::TBlackPlane*)plane)->m_a->v4();
 }
 #pragma cplusplus on
