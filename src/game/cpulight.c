@@ -30,7 +30,7 @@ extern void gxSetIndirectTexture(int, int, float, float);
 typedef struct { unsigned char r, g, b, a; } fn_802DCAE4_GXColor;
 extern void GXSetTevKColor(int, fn_802DCAE4_GXColor);
 
-extern unsigned char lbl_8055FEC0;
+extern unsigned char gCpuLightIndirectPassActive;
 extern int gGxDrawSyncCount;
 extern void gxInitRenderState(void);
 extern void GXSetTevKAlphaSel(int, int);
@@ -1115,7 +1115,7 @@ void CpuLight_BeginIndirectPass(int arg0, int indTexSlot, int texSlot1, float li
     }
     cpulightSetupGxForMode(2);
     if (indTexSlot != -2) {
-        lbl_8055FEC0 = 1;
+        gCpuLightIndirectPassActive = 1;
         base = lbl_80565050 * lightLevel;
         logDiff = (float)mslLog2(lbl_80565058) - (float)mslLog2(base);
         magnitude = (float)ceil(lbl_80565060 + (float)__fabs(logDiff));
@@ -1164,7 +1164,7 @@ void CpuLight_BeginIndirectPass(int arg0, int indTexSlot, int texSlot1, float li
  * off and leave tev stage 0 sampling directly. */
 void CpuLight_EndIndirectPass(void) {
     /* Whether CpuLight_BeginIndirectPass left an indirect-texture pass running. */
-#define indirectPassRunning lbl_8055FEC0
+#define indirectPassRunning gCpuLightIndirectPassActive
 #define ClearIndTexMtxFlag gxClearIndTexMtxFlag /* gRenderRequest[13]: indirect tex matrix loaded */
 #define ForgetPositionArray CpuLight_InvalidatePositionArray /* cached position array + vertex count */
 #define BindTextureSlot bindTextureSlotToUnit /* (texture handle, texcoord slot) */
