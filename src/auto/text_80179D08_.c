@@ -192,12 +192,14 @@ void noopStreamObjectStub(void) {
 
 }
 
-/* Intended names: destroyStreamObject is the stream-object destructor (see below),
- * fn_80128668 = freeCppObject (frees a C++ "new" object via MemFreeRing, alloc
- * source 3).  rename_symbol is blocked while the unconfigured review-only file
- * src/game/iy_nw4r_snd.cpp still references the generated names (the tool
- * rewrites it on disk, then ninja fails on its missing build rule); the alias
- * below keeps fn_80128668 readable while the exported symbols stay generated. */
+/* Naming status: destroyStreamObject (fn_80179EE8, stream-object destructor below)
+ * is renamed; fn_80128668 = freeCppObject (frees a C++ "new" object via
+ * MemFreeRing, alloc source 3) stays generated: a global rename was refused
+ * because it would rebuild 256 units, over the 50-unit limit, and the
+ * unconfigured review-only file src/game/iy_nw4r_snd.cpp still references the
+ * generated names (the tool rewrites it on disk, then ninja fails on its
+ * missing build rule); the alias below keeps fn_80128668 readable while the
+ * exported symbols stay generated. */
 #define freeCppObject fn_80128668
 
 #pragma dont_inline on
