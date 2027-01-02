@@ -45,7 +45,7 @@ extern char sRawTextureFailMsg[];
 extern char sRenderTagName[];
 extern void selectHeapRing(void);
 extern void *taggedMemAlloc(void *, int);
-extern char lbl_8034C4DC[];
+extern char sLutDataName[];
 extern char lbl_8034C4E8[];
 extern void setHeapPendingSize(int);
 extern void GXInitTexObjCI(void *, void *, unsigned short, unsigned short, int, int, int, int, int);
@@ -396,7 +396,7 @@ copied_name:
     srcClut = *(int *)(*(char **)((char *)desc + 0x2C));
     setHeapPendingSize(0x20);
     clutBytes = clutEntries * 2;
-    *(void **)((char *)record + 0x70) = operatorNewArray((void *)clutBytes, lbl_8034C4DC);
+    *(void **)((char *)record + 0x70) = operatorNewArray((void *)clutBytes, sLutDataName);
     setHeapPendingSize(0x20);
     cursor = (char *)operatorNewArray((void *)clutBytes, lbl_8034C4E8);
     *(void **)((char *)record + 0xC4) = cursor;
