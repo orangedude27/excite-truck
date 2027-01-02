@@ -1678,6 +1678,10 @@ typedef struct Bink {
 extern s32 binkChangePause(void*, s32);
 extern s32 binkUnregisterTickListeners(s32, s32, s32, s32, s32);
 extern void binkFreeFrameTexture();
+/* Shut a Bink movie down: pause it, unregister its two tick listeners (clearing
+ * the shared gBinkTick when it freed itself), close and free every frame, release
+ * the file buffer or file handle, free the texture layout, then zero and free
+ * the movie object. */
 void binkClose(Bink *bink) {
     s32 offset;
     s32 i;
