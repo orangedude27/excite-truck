@@ -3367,7 +3367,7 @@ extern "C" void setChallengeTimedOutText(char *row) {
         entry = 0;
     } else {
         entry = (void *)((s32)rb->ptr +
-                         ((capacity + ((volatile RingBuf8013D2C4 *)rb)->tail) % capacity) * 12);
+                         ((capacity + ((volatile TimeBonusRingBuf *)rb)->tail) % capacity) * 12);
     }
     if (entry != 0) {
         rb->tail = (((volatile RingBuf8013D2C4 *)rb)->tail + 1) % ((volatile RingBuf8013D2C4 *)rb)->cap;
