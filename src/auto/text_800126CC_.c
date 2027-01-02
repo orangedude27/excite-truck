@@ -631,7 +631,9 @@ extern "C" void initEveValueFields(int rootHandle, int panicContext) {
 #pragma cplusplus reset
 
 #pragma cplusplus on
-/* Panics with "Eve: <owner> shouldn't have a <field> field" if the checker accepts fieldName. */ extern "C" void assertEveFieldAbsent(char *fieldName, void *fieldChecker, char *ownerName) {
+/* Panics with "Eve: <owner> shouldn't have a <field> field" if the checker accepts
+ * fieldName. */
+extern "C" void assertEveFieldAbsent(char *fieldName, void *fieldChecker, char *ownerName) {
     /* Reports an error if the checker accepts fieldName: ownerName should not have that field. */
     struct FieldCheckerVTable {
         virtual int f0();
