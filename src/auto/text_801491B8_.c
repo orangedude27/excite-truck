@@ -1538,7 +1538,7 @@ extern s32 initLocalizedMessage(void *, void *);
 extern s32 isArenaEventSlotInUse(s32);
 extern u8 lbl_8042FCB4[], lbl_8042FCC0[], lbl_8042FCCC[], lbl_8042FCD8[], lbl_8042FCE4[], lbl_8042FCF0[], lbl_8042FCFC[];
 extern u8 lbl_8055E25C, lbl_8055E25D, lbl_8055E25E, lbl_8055E25F, lbl_8055E260, lbl_8055E261, lbl_8055E262;
-extern f32 lbl_80561680, lbl_80561684, sZeroPointThree, lbl_80561690, sZeroPointEight, lbl_80561698, lbl_8056169C;
+extern f32 sFour, lbl_80561684, sZeroPointThree, lbl_80561690, sZeroPointEight, lbl_80561698, lbl_8056169C;
 extern f64 lbl_805616B0;
 extern u8 lbl_802F9410[];
 extern s32 lbl_802F9458[];
@@ -1605,7 +1605,7 @@ extern "C" s32 fn_8014CA48(s32 a0, s32 a1, s32 a2) {
     initTreeIterator(it, p8 + 0x124C, 0);
     f24 = sOneScale;
     f26 = sZeroPointFive;
-    f25 = lbl_80561680;
+    f25 = sFour;
 
     while (getIteratorCurrentNode(it) != 0) {
         if (getEventCount((void *)iterGetCurrentNodeD(it)) > f26) {
@@ -1718,7 +1718,7 @@ extern "C" s32 fn_8014CA48(s32 a0, s32 a1, s32 a2) {
                     copyDrawDesc(&r170, t);
                     if (found != 0) {
                         copyDrawRectDescriptor(&r198, found);
-                        r198.x = r198.x - r198.w * sZeroPointFive - lbl_80561680 * r198.w * sZeroPointFive;
+                        r198.x = r198.x - r198.w * sZeroPointFive - sFour * r198.w * sZeroPointFive;
                         r170.w = f28 * lerpFloat(r198.w, r170.w, f24);
                         r170.h = f28 * lerpFloat(r198.h, r170.h, f24);
                         r170.y = r170.y - sZeroPointFive * r170.h;
