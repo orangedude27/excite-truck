@@ -2697,7 +2697,7 @@ extern "C" void fn_80140D1C(void *arg0, void *arg1, void *arg2)
     drawPointBillboards(((u8 *) arg0) + 0x280, (s32) st.buf, st.idx, *((s32 *) (((u8 *) arg0) + 0x288)));
     st.idx = 0;
   }
-  RingBuf8013D2C4 *rb = (RingBuf8013D2C4 *)(((u8 *)arg0) + 0xC0);
+  TimeBonusRingBuf *rb = (TimeBonusRingBuf *)(((u8 *)arg0) + 0xC0);
   for (i = 0; rb->peek(i) != 0; i++)
   {
     fn_80140B98(arg0, *(void **)(rb->peek(i) + 8), 4);
