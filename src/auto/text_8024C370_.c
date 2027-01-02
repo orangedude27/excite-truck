@@ -959,7 +959,7 @@ extern char lbl_8055C098[1], lbl_8055C0A0[1], lbl_8055C0A8[1];
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
-void fn_8024D810(void *arg0)
+void drawNameEntryGridKeypad(void *arg0)
 {
   float x;
   float y;
