@@ -72,7 +72,7 @@ extern void KERNEL_PlatExitProcess(s32);
 extern void* exitCallbackGroups[];
 extern u8 lbl_802F6A40[];
 extern u8 binkLastError[];
-extern u32 lbl_80559950;
+extern u32 gAxfxBufferCapacity;
 extern void *gAxfxPendingSize;
 extern u32 gAxfxBufferCount;
 extern void **gAxfxBufferPtrs;
@@ -5486,13 +5486,13 @@ typedef struct { u32 old; u32 cur; } Idx8011FC2C;
 void fn_8011FE20(u32 **arg0, u32 arg1) {
     void *newBuffer;
     void *newSizes;
-    if (lbl_80559950 == gAxfxBufferCount) {
-        newBuffer = axfxAllocBlock(lbl_80559950 << 4);
-        newSizes = (u8 *)newBuffer + (lbl_80559950 << 3);
-        memcpy(newBuffer, gAxfxBufferPtrs, lbl_80559950 << 2);
-        memcpy(newSizes, gAxfxBufferSizes, lbl_80559950 << 2);
-        lbl_80559950 <<= 1;
-        if (lbl_80559950 != 0x40) {
+    if (gAxfxBufferCapacity == gAxfxBufferCount) {
+        newBuffer = axfxAllocBlock(gAxfxBufferCapacity << 4);
+        newSizes = (u8 *)newBuffer + (gAxfxBufferCapacity << 3);
+        memcpy(newBuffer, gAxfxBufferPtrs, gAxfxBufferCapacity << 2);
+        memcpy(newSizes, gAxfxBufferSizes, gAxfxBufferCapacity << 2);
+        gAxfxBufferCapacity <<= 1;
+        if (gAxfxBufferCapacity != 0x40) {
             axfxFreeBlock(gAxfxBufferPtrs);
         }
         gAxfxBufferPtrs = (void **)newBuffer;
