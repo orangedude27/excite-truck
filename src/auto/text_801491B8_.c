@@ -3972,7 +3972,7 @@ extern f32 dotProduct3(f32,f32,f32,f32,f32,f32);
 extern s32 KERNEL_GetTimeMs(void);
 extern void MRModel_SetInstanceTransform(s32,f32*), MRModel_SubmitInstanceWithTexture(s32,f32*,s32);
 extern s32 targetModelTexture, targetModelHandle;
-extern f32 sTwoPi,sZeroPointFive,sOneScale,lbl_805616FC,lbl_80561700;
+extern f32 sTwoPi,sZeroPointFive,sOneScale,sZeroPointSevenFive,lbl_80561700;
 extern f64 sOneDouble,lbl_80561708;
 #pragma push
 #pragma dont_inline off
@@ -4007,7 +4007,7 @@ void drawTargetModelInstances(void *positionPtr, s32 useTexture, s32 useRealtime
 
     angleFast = sTwoPi * (f32)fmodThunk(sOnePointFive * time, sOneDouble);
     angleSlow = sTwoPi * (f32)fmodThunk(sZeroPointFive * time, sOneDouble);
-    scaleSize = lbl_805616FC;
+    scaleSize = sZeroPointSevenFive;
 
     handlePtr = &targetModelHandle;
 
@@ -4091,7 +4091,7 @@ void drawTargetModelInstances(void *positionPtr, s32 useTexture, s32 useRealtime
     c = (f32)cos(angleSlow);
     s = (f32)sin(angleSlow);
 
-    scaleSize *= lbl_805616FC;
+    scaleSize *= sZeroPointSevenFive;
 
     altMatrix[0] = sOneScale;
     altMatrix[1] = sZeroShared;
@@ -4119,7 +4119,7 @@ void drawTargetModelInstances(void *positionPtr, s32 useTexture, s32 useRealtime
         MatrixMul80151E60(matrix, scaleMatrix, matrix);
     }
 
-    scaleSize *= lbl_805616FC;
+    scaleSize *= sZeroPointSevenFive;
 
     scale[1] = sZeroShared;
     scale[0] = scaleSize;
@@ -4170,7 +4170,7 @@ void drawTargetModelInstances(void *positionPtr, s32 useTexture, s32 useRealtime
         MatrixMul80151E60(matrix, rotationMatrix, matrix);
     }
 
-    scaleSize *= lbl_805616FC;
+    scaleSize *= sZeroPointSevenFive;
 
     scale[1] = sZeroShared;
     scale[0] = scaleSize;
@@ -4188,7 +4188,7 @@ void drawTargetModelInstances(void *positionPtr, s32 useTexture, s32 useRealtime
         MatrixMul80151E60(matrix, scaleMatrix, matrix);
     }
 
-    scaleSize *= lbl_805616FC;
+    scaleSize *= sZeroPointSevenFive;
 
     scale[1] = sZeroShared;
     scale[0] = scaleSize;
