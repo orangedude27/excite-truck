@@ -1,31 +1,16 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
-typedef struct decform {
-    char style;
-    char pad;
-    short digits;
-} decform;
+#include "types.h"
+#include <ansi_fp.h>
+#include <locale.h>
+#include <string.h>
 
-typedef struct decimal {
-    char sign;
-    char unk;
-    short exp;
-    struct {
-        unsigned char length;
-        unsigned char text[36];
-    } sig;
-} decimal;
+#include <MSL/print_format.h>
 
-typedef struct print_format {
-    unsigned char flags;
-    unsigned char sign_options;
-    unsigned char pad2;
-    unsigned char alternate_form;
-    unsigned char pad4;
-    unsigned char conversion_char;
-    unsigned char pad6[6];
-    int precision;
-} print_format;
+extern struct lconv lbl_802FE6A0;
+#define __lconv lbl_802FE6A0
+
+#define MAX_FLOAT_PRECISION 509 // most characters the %e/%f/%g float buffer can hold
 
 typedef struct CtypeTable {
     char pad[8];
@@ -37,20 +22,21 @@ typedef struct LocaleData {
     CtypeTable *ctype;
 } LocaleData;
 
-extern char *lbl_802FE6A0[4];
 extern LocaleData __current_locale;
 
+// MSL's isupper(), inlined: the ctype table marks uppercase letters with bit 9.
 static inline int my_isupper(int c)
 {
     return (c < 0 || c >= 256) ? 0 : (__current_locale.ctype->map[c] & 0x200);
 }
-#define MY_ISUPPER(c) my_isupper(c)
 
 static const char *volatile force_pool[] = { "0x0p0" };
 
-void __num2dec(const decform *, double, decimal *);
 void round_decimal(decimal *, int);
 
+// MSL printf's "%e"/"%E"/"%f"/"%F"/"%g"/"%G" conversion: renders num into the
+// buffer that ends at buff, built backwards from the end, and returns the
+// first character written (0 when the precision is too large for the buffer).
 char *float2str_8002620C(long double num, char *buff, print_format format)
 {
     decimal dec;
@@ -61,7 +47,7 @@ char *float2str_8002620C(long double num, char *buff, print_format format)
     int int_digits, frac_digits;
     int radix_marker;
 
-    radix_marker = *(unsigned char *)lbl_802FE6A0[0];
+    radix_marker = *(unsigned char*)__lconv.decimal_point;
 
     if (format.precision > 509) {
         return 0;
