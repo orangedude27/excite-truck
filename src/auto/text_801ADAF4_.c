@@ -306,6 +306,9 @@ extern "C" void updateVehicleNodeForces(VehicleNode *node, VehicleBody *veh) {
     *(f32 *)((u8 *)obj + 0x24) = zeroVec.z;
 }
 
+/* Allocates one node from the sNodeListHead pool: grows a fresh 64-element
+   chunk (zeroed pos/acc, default force/limit scales) when the head chunk is
+   full, then returns and count-increments the next element. */
 void *allocNodeFromPool(void) {
     struct NodePool {
         struct NodeChunk {
