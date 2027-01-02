@@ -1307,6 +1307,109 @@
     }
    }
   },
+  "challenge-manager-per-frame-checkpoint-progress-time-bonuses": {
+   "title": "Challenge manager: per-frame checkpoint progress, time bonuses and challenge completion",
+   "topic": "mechanics",
+   "by": "api-qwen4-p3-high-1",
+   "file": "docs/challenge-manager-per-frame-checkpoint-progress-time-bonuses.md",
+   "updated_at": 1798862406.640949,
+   "open_to_agents": true,
+   "sha256": "f6fffd163428056bdcd0b7f9adf941d00f75fa442b7dc2c2061841dc5a056c70",
+   "cites": {
+    "advanceToNextZone": {
+     "code": "",
+     "matched": true
+    },
+    "entryGateAlwaysOpen": {
+     "code": "",
+     "matched": true
+    },
+    "findCarNextCheckpoint": {
+     "code": "",
+     "matched": false
+    },
+    "getGreenFlagTimeRemaining": {
+     "code": "",
+     "matched": true
+    },
+    "getItemRecord": {
+     "code": "",
+     "matched": true
+    },
+    "getTimeBonusScore": {
+     "code": "",
+     "matched": true
+    },
+    "getZoneEntryBonusScore": {
+     "code": "",
+     "matched": false
+    },
+    "getZoneState28Copy": {
+     "code": "",
+     "matched": true
+    },
+    "hasElapsedAtLeastOneSecond": {
+     "code": "",
+     "matched": true
+    },
+    "initTimeBonusParams": {
+     "code": "",
+     "matched": true
+    },
+    "isSceneActive": {
+     "code": "",
+     "matched": true
+    },
+    "nextArrayItemWrapped": {
+     "code": "",
+     "matched": true
+    },
+    "pushAwardIfEnabled": {
+     "code": "",
+     "matched": true
+    },
+    "pushAwardsRaceTimeIfEnabled": {
+     "code": "",
+     "matched": true
+    },
+    "resetZoneEntryCounters": {
+     "code": "",
+     "matched": true
+    },
+    "ringBufPop": {
+     "code": "",
+     "matched": true
+    },
+    "setChallengeCompleteTexts": {
+     "code": "",
+     "matched": true
+    },
+    "setChallengeTimedOutText": {
+     "code": "",
+     "matched": true
+    },
+    "testCheckpointCrossing": {
+     "code": "",
+     "matched": false
+    },
+    "updateChallengeManager": {
+     "code": "",
+     "matched": true
+    },
+    "updateRecordTimeBonus": {
+     "code": "",
+     "matched": false
+    },
+    "updateRecordTotalScore": {
+     "code": "",
+     "matched": true
+    },
+    "updateResultsOverlayRow": {
+     "code": "",
+     "matched": true
+    }
+   }
+  },
   "collision-shape-creation-ring-tube-sphr-box-polyvol": {
    "title": "Collision shape creation (RING, TUBE, SPHR, BOX, polyvol)",
    "topic": "mechanics",
