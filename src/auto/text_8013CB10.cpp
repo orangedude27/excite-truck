@@ -2984,7 +2984,7 @@ extern "C" f32 floorFloat(f32);
 extern "C" void setChallengeCompleteTexts(char *);
 extern "C" void setChallengeTimedOutText(char *);
 extern "C" s32 hasElapsedAtLeastOneSecond(f32 *, f32);
-extern "C" void *ringBufPop(RingBuf8013D2C4 *);
+extern "C" void *ringBufPop(TimeBonusRingBuf *);
 extern "C" s32 isNearlyZero(f32);
 extern "C" u8 isSoundObjectPlaying(void *);
 extern "C" s32 suddenDeathAdjustLevel(void *, f32);
