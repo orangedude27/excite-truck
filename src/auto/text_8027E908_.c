@@ -422,7 +422,7 @@ extern "C" void showCareerDifficultyUnlockPopup(int arg0) {
     extern void boundedSprintf(char *, int, const char *, ...);
     extern int getLocalizedText(int);
     extern int sDifficultyPopupHeaderWords[];
-    extern int lbl_802FA898[];
+    extern int sDifficultyPopupExtraWords[];
     extern char sCareerDifficultyUnlockedEventPath[];
     extern char sEventPathCongratulationsText[];
     extern char gLocalizedTextBuffer[];
@@ -465,10 +465,10 @@ extern "C" void showCareerDifficultyUnlockPopup(int arg0) {
     arr[0] = *atable++;
     arr[2] = atable[1];
     arr[1] = atable[0];
-    d1 = lbl_802FA898[1];
-    d2 = lbl_802FA898[2];
-    d3 = lbl_802FA898[3];
-    d4 = lbl_802FA898[4];
+    d1 = sDifficultyPopupExtraWords[1];
+    d2 = sDifficultyPopupExtraWords[2];
+    d3 = sDifficultyPopupExtraWords[3];
+    d4 = sDifficultyPopupExtraWords[4];
     b0 = ((int *)&gUiMenuState)[0];
     temp = (int *)&gUiMenuState;
     b1 = temp[1];
