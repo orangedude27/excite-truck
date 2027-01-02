@@ -6,7 +6,7 @@ typedef int M2C_UNK;
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((char *)(expr) + (offset)))
 typedef struct { void *pad[6]; void (*call)(void *, f32); } Vtbl18_80149F2C;
 extern f32 lbl_80561654, lbl_80561658, sOnePointTwoFive, lbl_80561660, lbl_80561664;
-extern f32 lbl_80561668, sZeroPointOne, sTwo, lbl_80561674, lbl_80561678, lbl_8056167C;
+extern f32 lbl_80561668, sZeroPointOne, sTwo, sThree, lbl_80561678, lbl_8056167C;
 extern f32 sZeroShared, sOneScale, sTimerStep;
 extern f32 lbl_80559EB8;
 extern void fn_801683F4(void *, s32);
@@ -1629,7 +1629,7 @@ extern "C" s32 fn_8014CA48(s32 a0, s32 a1, s32 a2) {
                         for (f28 = sZeroShared; f28 <= getEventCount((void *)iterGetCurrentNodeD(it)); f28 += f24) {
                             f27 = clampFloat(getEventCount((void *)iterGetCurrentNodeD(it)) - f28, sZeroShared, sOneScale);
                             copyDrawRectDescriptor(&r148, &r120);
-                            scaleRectAboutCenter(&r148, remapRange(sZeroShared, sOneScale, lbl_80561674, sOneScale, f27));
+                            scaleRectAboutCenter(&r148, remapRange(sZeroShared, sOneScale, sThree, sOneScale, f27));
                             r148.mode = 2;
                             ((s32 (*)(s32, s32, f32))lerpPackedColor)(0xFFFFFF, 0x7FFFFFFF, f27);
                             if (floatEqualEpsilon(f27, sOneScale) != 0) {
@@ -1678,7 +1678,7 @@ extern "C" s32 fn_8014CA48(s32 a0, s32 a1, s32 a2) {
                     tx = (Text *)mgr->text(((Strings *)strings)->s0);
                     if (tx != 0) {
                         CopyTextEntry(&tA0, tx);
-                        tA0.scale = remapRange(sZeroShared, sOneScale, lbl_80561674 * tA0.scale, tA0.scale, f24);
+                        tA0.scale = remapRange(sZeroShared, sOneScale, sThree * tA0.scale, tA0.scale, f24);
                         f24 = lerpFloat(sZeroShared, sOneScale, f24);
                         tA0.color = packRGBAColor((u8)(lbl_80561690 * f24),
                             ((u8 (*)(s32))getRedChannelBits16)(col), ((u8 (*)(s32))getGreenChannel)(col), ((u8 (*)(s32))getRedChannel)(col));
@@ -6265,7 +6265,7 @@ extern f32 getGlobalTimeScale(void);
 extern f32 sOneScale;
 extern f32 sTimerStep;
 extern f32 lbl_80561654, lbl_80561658, sOnePointTwoFive, lbl_80561660, lbl_80561664;
-extern f32 lbl_80561668, sZeroPointOne, sTwo, lbl_80561674, lbl_80561678, lbl_8056167C;
+extern f32 lbl_80561668, sZeroPointOne, sTwo, sThree, lbl_80561678, lbl_8056167C;
 extern f32 lbl_80559EB8;
 extern void fn_801683F4(void *, s32);
 extern f32 floorFloat(f32);
