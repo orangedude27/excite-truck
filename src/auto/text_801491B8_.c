@@ -3356,7 +3356,7 @@ struct EntryV_80150BDC : EntryBase_80150BDC {
     }
 #pragma always_inline off
 };
-#pragma dont_inline on
+#pragma dont_inline off
 extern "C" void fn_80150BDC(const void *arg0) {
     char *b = (char *)arg0;
     f32 f29 = sTimerStep, f30 = sOneScale, f31 = sZeroShared;
