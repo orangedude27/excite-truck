@@ -79,7 +79,7 @@ void loadCareerResources(void) { loadModeResources(0x130); }
 void loadDemoResources(void) { loadModeResources(0x132); }
 
 /* Initialize/load the resource set for the given game mode id (tail-call to loadModeResources). */
-/* Initialize/load the resource set for the given game mode id (tail-call to loadModeResources). */ void loadModeResourcesThunk(int modeId) {
+void loadModeResourcesThunk(int modeId) {
     loadModeResources(modeId);
 }
 
