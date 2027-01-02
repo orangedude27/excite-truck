@@ -131,7 +131,8 @@ float ticksToSeconds(int nowTick, int startTick) {
 // matched functions (constructNetCar, constructSplinePoint, initCameraFields,
 // tickGapToTime) — the guard verifies. Do not "clean" it.
 #pragma scheduling invalid_target
-/* Time between two tick stamps on the spline's time base: ticksToSeconds turns the gap into seconds, then splineTimeScale rescales it. slerpMoveRotation divides two of these to get a 0..1 blend weight, and the spline evaluation uses them as segment times. */ float tickGapToTime(int endTick, int startTick) {
+/* Time between two tick stamps on the spline's time base: ticksToSeconds turns the gap into seconds, then splineTimeScale rescales it. slerpMoveRotation divides two of these to get a 0..1 blend weight, and the spline evaluation uses them as segment times. */
+float tickGapToTime(int endTick, int startTick) {
     return (splineTimeScale * ticksToSeconds(endTick, startTick)) / secondsPerTick;
 }
 #pragma scheduling on
