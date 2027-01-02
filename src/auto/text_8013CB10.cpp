@@ -2997,7 +2997,7 @@ extern "C" s32 ringBufCount(RingBuf8013D2C4 *);
 extern "C" void *ringBufPushSlot(void *);
 extern "C" void *nextArrayItemWrapped(void *, void *);
 extern "C" void initCarEntryFromModel(void *, u8 *);
-extern "C" u8 *fn_80142C9C(u8 *, s32);
+extern "C" u8 *findCarNextCheckpoint(u8 *, s32);
 extern "C" f32 getCurrentGameTime(void);
 extern "C" f32 kZeroScalar, lbl_80561498, lbl_805614FC, lbl_80561588;
 extern "C" u8 lbl_8055E1BC;
@@ -3032,7 +3032,7 @@ extern "C" void updateChallengeManager(char *arg0) {
             if (*(u8 *)(e + 0x118) != 0 && *(s32 *)(e + 0x11C) != 1) {
                 if (getGreenFlagTimeRemaining() <= f31) {
                     if (((s32 (*)(void *, f32))entryGateAlwaysOpen)(self, f30) == 0 && *(void **)(e + 0x104) == 0 && getEntryInfoValue(i) > 0) {
-                        *(void **)(e + 0x104) = fn_80142C9C((u8 *)self, i);
+                        *(void **)(e + 0x104) = findCarNextCheckpoint((u8 *)self, i);
                         initCarEntryFromModel(e, (u8 *)getRegisteredObject(i));
                     }
                     flag = 0;
@@ -3896,7 +3896,7 @@ struct ModelGroupList { u8 pad0[0x2C]; f32 lo; f32 hi; };
 extern "C" u8 *getRegisteredObject(s32);
 extern "C" u32 findLastPathNodeAtOrBefore(u8 *, f32);
 extern "C" void *mrModelGetInstanceGroupList(s32);
-extern "C" u8 *fn_80142C9C(u8 *arg0, s32 arg1) {
+extern "C" u8 *findCarNextCheckpoint(u8 *arg0, s32 arg1) {
     struct Object {
         virtual void f0();
         virtual void f1();
