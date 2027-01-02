@@ -2,7 +2,7 @@ extern int lbl_8055F5B0;
 extern int lbl_8055F5C4;
 void *getCameraByIndex(int);
 extern float lbl_805640A0, lbl_805640A4, lbl_805640A8, lbl_805640AC;
-extern void fn_8026E22C(float *, void *, void *, float);
+extern void blendCameraTransforms(float *, void *, void *, float);
 extern void boundedSprintf(char *, int, const char *, ...);
 extern void gxSetTileGrid(int, int, int);
 extern void requestScreenshot(char *, int);
@@ -213,7 +213,7 @@ void updateCscriptMovieCamera(void *arg0) {
         fraction=(float)(now-first->frame)/denominator;
         fraction = lbl_805640A4 < fraction ? lbl_805640A4 : fraction;
         fraction = fraction > lbl_805640A8 ? fraction : lbl_805640A8;
-        fn_8026E22C((float *)(obj+0x58),first,next,fraction);
+        blendCameraTransforms((float *)(obj+0x58),first,next,fraction);
         nextvalue=next->value;
         v=first->value;
         *(float *)(obj+0xbc)=v+fraction*(nextvalue-v);

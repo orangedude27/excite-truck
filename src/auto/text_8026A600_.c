@@ -71,7 +71,7 @@ extern double atan2Thunk(float, float);
 extern int collisionRaycast(void *, void *, void *, void *, void *, void *, int);
 extern int fn_801EA03C(void *, void *);
 extern void setGlobalTimeScale(float);
-extern void fn_8026E22C(void *, void *, void *, float);
+extern void blendCameraTransforms(void *, void *, void *, float);
 extern double atan();
 extern double fabs(double);
 extern double __fabs(double);
@@ -368,7 +368,7 @@ int updateArenaEventCamera(void *arg0, int arg1) {
             f29 = u * a - b * u;
         }
 
-        fn_8026E22C((char *)p + 0x58, e + 4, &xform, f29);
+        blendCameraTransforms((char *)p + 0x58, e + 4, &xform, f29);
         *(float *)(p + 0xBC) = *(float *)(e + 0x34) + f29 * (lbl_80563D5C - *(float *)(e + 0x34));
         *(int *)(p + 0x10) = 5;
         *(int *)(e + 0x68) = gFrameCount;

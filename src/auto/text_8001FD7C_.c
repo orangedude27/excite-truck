@@ -121,7 +121,7 @@ extern float lbl_805604E0;
 extern void findDecalTrackCrossing(float*, float*, float);
 extern double cos(double);
 extern float queryGroundHeight(float, float, float, float, float, float, float);
-extern void fn_8026E22C(float*, void*, void*, float);
+extern void blendCameraTransforms(float*, void*, void*, float);
 extern void orthonormalizeBasis(float*);
 extern double lbl_805604E8;
 void restartPhysicsFade(void);
@@ -534,7 +534,7 @@ void buildTipsViewMatrix(void* viewMatrix, float* outFov) {
             }
             var_f31 = var_f1;
         }
-        fn_8026E22C(mat, temp_r28, (char*)temp_r28 + 0x30, var_f31);
+        blendCameraTransforms(mat, temp_r28, (char*)temp_r28 + 0x30, var_f31);
         orthonormalizeBasis(mat);
         var_f1 = *(float*)&((char*)temp_r28)[0x60] + var_f31 * (*(float*)&((char*)temp_r28)[0x64] - *(float*)&((char*)temp_r28)[0x60]);
     }

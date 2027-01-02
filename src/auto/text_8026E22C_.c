@@ -45,7 +45,7 @@ extern double __fabs(double);
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
-void fn_8026E22C(float *out, const float *a, const float *b, float t) {
+void blendCameraTransforms(float *out, const float *a, const float *b, float t) {
     float q[4], av[4], bv[4];
     mtx_to_quat((float (*)[3])a, av);
     mtx_to_quat((float (*)[3])b, bv);

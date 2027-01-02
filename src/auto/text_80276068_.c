@@ -934,7 +934,7 @@ void placeCameraMode32(void *arg0, int arg1) {
     extern int modeTimerPastIntro(void);
     extern float queryGroundHeight(float, float);
     extern void updateCameraPerFrameThunk(void *, signed char *, int);
-    extern void fn_8026E22C(void *, void *, void *, float);
+    extern void blendCameraTransforms(void *, void *, void *, float);
     extern void buildLookAtMatrixCore(void *, void *, void *, void *, float);
     extern float getCameraBlendFactor(int);
 
@@ -1085,7 +1085,7 @@ void placeCameraMode32(void *arg0, int arg1) {
     buildLookAtMatrixCore(sp90, spB4, (char *)arg0 + 0xE4, sp18, 0.0f);
 
     fov = 1.0471976f;
-    fn_8026E22C(&spC0, lbl_804A0C60[arg1].f58, sp90, f31);
+    blendCameraTransforms(&spC0, lbl_804A0C60[arg1].f58, sp90, f31);
     f1 = lbl_804A0C60[arg1].fBC;
     fov = f1 + f31 * (fov - f1);
     if (getActiveRacerCount() == 2) {
