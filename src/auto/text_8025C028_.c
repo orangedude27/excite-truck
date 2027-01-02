@@ -292,6 +292,16 @@ scan_check:
         if (c != 0) goto copy_dec;
     }
 }
+static inline int findCarIcon_8025C204(void *arr, const char *name) {
+    int k;
+    int off = 0;
+    for (k = 0; k < *(int *)((char *)arr + 4); k++, off += 0x38) {
+        if (stricmp(*(char **)arr + off, name) == 0) {
+            return k;
+        }
+    }
+    return -1;
+}
 #pragma push
 #pragma processor 750
 #pragma paired_single off
