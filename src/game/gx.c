@@ -1109,7 +1109,7 @@ int HomeMenu_drawUIAndFlush(void) {
     extern int lbl_8055FD38;
     extern unsigned char lbl_8055FD34;
     extern int gGxTimeoutTimeMs;
-    extern char lbl_8034C058[];
+    extern char sAbortFrameWarningMsg[];
     extern void HomeMenu_setupGXForOverlay(void);
     extern int KERNEL_GetTimeMs(void);
     #define sGxSyncDone gGxSyncDone
@@ -1142,7 +1142,7 @@ int HomeMenu_drawUIAndFlush(void) {
     sGxBusy = 1;
     while (*(volatile unsigned char *)&sGxSyncDone == 0) {
         if (*(volatile int *)&sGxTimeout > 10) {
-            OSReport(lbl_8034C058);
+            OSReport(sAbortFrameWarningMsg);
             gxReportGPStatus();
             GXReinit();
             gxSetPerformanceMetrics(1);
