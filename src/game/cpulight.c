@@ -771,18 +771,18 @@ extern int __cntlzw(unsigned int);
 #pragma push
 #pragma optimization_level 3
 #pragma cplusplus on
-extern "C" void fn_802DC71C(int arg0, int arg1) {
+extern "C" void fn_802DC71C(int handle, int slot) {
     extern void GXLoadTexObj(void *, int);
     int useAlt;
     void *tex1;
     int wrapS;
     cpulightResetGxCache();
     gCpuLightLastDrawSurf = 0;
-    bindTextureSlotToUnit(arg1, 1);
+    bindTextureSlotToUnit(slot, 1);
     buildViewXform();
     tex1 = gCpuLightTextures[1];
     useAlt = *((unsigned char *)tex1 + 0xCC);
-    *(bool *)&gCpuLightSpriteBatchMode = (*((unsigned char *)((void *(*)(int))cpuLightLookupIdentityStub)(arg0) + 8) == 0x1D);
+    *(bool *)&gCpuLightSpriteBatchMode = (*((unsigned char *)((void *(*)(int))cpuLightLookupIdentityStub)(handle) + 8) == 0x1D);
     wrapS = GXGetTexObjWrapS((unsigned char *)gCpuLightTextures[0] + 0x24);
     *(bool *)&gCpuLightClampWrapS = (wrapS == 0x200);
     GXLoadTexObj((unsigned char *)gCpuLightTextures[0] + 0x24, 0);
