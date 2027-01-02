@@ -168,7 +168,7 @@ struct ZoneMaster {
     void *b4;
     void *b8;
     s32 bc;
-    RingBuf8013D2C4 rb;
+    TimeBonusRingBuf rb;
     s32 f130;
     Sub134_8013D2C4 sub;
     u8 pad23C[0x18];
