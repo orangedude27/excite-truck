@@ -629,13 +629,13 @@ extern char sCreateProfileTitle[];
 #pragma push
 #pragma opt_propagation off
 int confirmProfileOverwrite(void) {
-    void *bodyText;
-    void *title;
+    void *overwritePrompt;
+    void *createProfileTitle;
     if (((int (*)(void))isIdentSlotEmpty)() != 0)
         return 1;
-    bodyText = sOverwriteProfileQuestion;
-    title = sCreateProfileTitle;
-    return ((int (*)(void *, void *, int))showConfirmBox)(title, bodyText, 0);
+    overwritePrompt = sOverwriteProfileQuestion;
+    createProfileTitle = sCreateProfileTitle;
+    return ((int (*)(void *, void *, int))showConfirmBox)(createProfileTitle, overwritePrompt, 0);
 }
 #pragma pop
 /* "New profile" action: run the slot-select dialog with the overwrite prompt (confirmProfileOverwrite) and store the chosen slot in *selectedSlot (0 = cancelled). */ int pickNewProfileSlot(int *selectedSlot) {
