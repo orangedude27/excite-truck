@@ -149,7 +149,6 @@ extern "C" f32 getLfoWaveVelocityScale(void*);
 extern "C" void cutTreeOnHit(void**, s32);
 
 extern "C" void applySphereInfluence(void*, void*);
-extern "C" void fn_8019BD54(void*, void*, s32, s32);
 extern "C" void applyBoxInfluence(void*, void*, s32, s32);
 extern "C" void resolveSphereContact(void*, void*, s32, s32);
 extern "C" void testShapeNodeContact(void*, s32);
