@@ -15,6 +15,15 @@
 //   read_file, edit_file, rename_symbol, search_code, file_status,
 //   resolve_addresses, read_data, docs/search_docs, facts_to_write,
 //   pages_to_check. Docs and mod queues are empty; every doc page is current.
+// - Comment hygiene (this session, all guard-verified, no code touched): the
+//   accumulated per-session blockage log was compacted to this STATE block, every
+//   `/* ... */ void f()` run-on description was moved onto its own lines above the
+//   signature (integrateAccelerationAxis, ticksToSeconds, tickGapToTime, lerpVec3,
+//   constructSplinePoint, noopTaskInitializer, initCameraFields,
+//   destroyNetCar, setCameraMoveRunning, updateCameraMoveFollow,
+//   updateCameraImmediately), and constructNetCar/updateCameraImmediately now
+//   carry real block comments above the signature instead of notes inside the
+//   body. Match count unchanged at 15/20.
 // - Leases held and unsettleable: ticksToSeconds (token
 //   ca3270dba0adaf1dd6c93280) and cameraMoveHasTimeLeft (token
 //   f6202d88fc065d04a77e9a98). They block claim_readable and release_function is
