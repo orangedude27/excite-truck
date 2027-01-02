@@ -10,7 +10,7 @@ extern void Abend_Panic(const char *, ...);
 extern s32 getBoneHandleAllocStatus(void);
 extern void drApplySurfStateCommand(void *);
 extern const char sDxlNoMatrixMsg[];
-extern const char lbl_8034C334[];
+extern const char sUnhandledVertexFmtMsg[];
 typedef struct CacheEntry {
     u32 id;
     u8 key;
@@ -1101,7 +1101,7 @@ void drDrawSurfVertexFormat(const void *surf) {
     case 13: drDrawSurfLayout23(surface); break;
     case 19: Abend_Panic(sDxlNoMatrixMsg); break;
     case 20: drDrawSurfLayout30(surface); break;
-    default: Abend_Panic(lbl_8034C334, layout); break;
+    default: Abend_Panic(sUnhandledVertexFmtMsg, layout); break;
     }
 }
 #pragma pop
