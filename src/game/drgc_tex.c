@@ -1010,7 +1010,7 @@ extern unsigned int gGxDrawSyncCount;
 
 extern void *gEnvMapTexRecord;
 extern void *gLightmapTexRecord;
-extern char lbl_8034C5F0[];
+extern char sEnvmapLutDisallowMsg[];
 extern char sLightmapAlphaPanicMsg[];
 extern char sLightmapLutPanicMsg[];
 extern unsigned char gRenderRequest[12];
@@ -1033,7 +1033,7 @@ extern void setEnvMapTexture(void *);
 void setEnvMapTexture(void *texRecord) {
     DrTexRecord *record;
     gEnvMapTexRecord = texRecord;
-    if (((DrTexRecord *)texRecord)->rgbClut != 0) Abend_Panic(lbl_8034C5F0, texRecord);
+    if (((DrTexRecord *)texRecord)->rgbClut != 0) Abend_Panic(sEnvmapLutDisallowMsg, texRecord);
     record = (DrTexRecord *)texRecord;
     GXLoadTexObj(record->texObj, DRTEXMAP_ENV);
     if (record->hasAlphaTex != 0) GXLoadTexObj(record->alphaTexObj, DRTEXMAP_ENV_ALPHA);
