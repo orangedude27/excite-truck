@@ -5709,7 +5709,11 @@ void fftRealPairFold(s32, f32 *, s32, f32 *);
     }
 }
 
-void buildTwiddleTable(s32 n, s32 *info, f32 *table)
+/* Builds the multi-stage twiddle table for the complex FFT stages of fftReal/fftDct
+   over 4*n floats: header[0]=n, header[1]=1; the base stage stores interleaved
+   cos/sin pairs at angles (pi/4)*i/half and 3*(pi/4)*i/half plus 0.5/cos correction
+   entries, then each later stage is filled by copying the previous stage forward. */
+void buildTwiddleTable(s32 length, s32 *header, f32 *table)
 {
   register s32 i;
   register s32 stage;
@@ -5720,13 +5724,13 @@ void buildTwiddleTable(s32 n, s32 *info, f32 *table)
   f32 angle;
   f32 stage_scale;
   f32 stage_zero;
-  info[0] = n;
-  info[1] = 1;
-  if (n <= 2)
+  header[0] = length;
+  header[1] = 1;
+  if (length <= 2)
   {
     return;
   }
-  half = n >> 1;
+  half = length >> 1;
   angle = lbl_80561214 / ((f32) half);
   endpoint = (f32) cos((f64) (angle * ((f32) half)));
   table[0] = lbl_80561218;
