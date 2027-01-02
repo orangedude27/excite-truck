@@ -9560,31 +9560,31 @@ void btm_read_local_version_complete(UINT8 *p, UINT16 evt_len) {
 
 extern char btmSetAfhChannelsLogStr[];
 extern void btmSecDevReset(void);
-void btm_read_local_features_complete(u8 *arg0, u16 arg1) {
+void btm_read_local_features_complete(u8 *features, u16 arg1) {
     register u8 *cb;
     register u8 *strings;
-    register u8 temp_r29;
-    register void (*temp_r28)(s32);
-    register u8 temp_r27;
-    register u8 temp_r0;
+    register u8 oldMapHigh;
+    register void (*pendingCallback)(s32);
+    register u8 oldMapLow;
+    register u8 featureByte;
     u8 flags;
     cb = btmControlBlock;
     strings = (u8 *)btmSetAfhChannelsLogStr;
-    temp_r28 = *(void (**)(s32))(cb + 0x58C);
+    pendingCallback = *(void (**)(s32))(cb + 0x58C);
     *(void (**)(s32))(cb + 0x58C) = 0;
-    if (arg0[0] == 0) {
+    if (features[0] == 0) {
         cb[0x64E] = 5;
-        temp_r0 = arg0[1];
-        cb[0x640] = temp_r0;
-        cb[0x641] = arg0[2];
-        cb[0x642] = arg0[3];
-        cb[0x643] = arg0[4];
-        cb[0x644] = arg0[5];
-        cb[0x645] = arg0[6];
-        cb[0x646] = arg0[7];
-        cb[0x647] = arg0[8];
+        featureByte = features[1];
+        cb[0x640] = featureByte;
+        cb[0x641] = features[2];
+        cb[0x642] = features[3];
+        cb[0x643] = features[4];
+        cb[0x644] = features[5];
+        cb[0x645] = features[6];
+        cb[0x646] = features[7];
+        cb[0x647] = features[8];
         *(u16 *)(btmControlBlock + 0x654) = 0x18;
-        if (temp_r0 & 1) *(u16 *)(btmControlBlock + 0x654) |= 0xC00;
+        if (featureByte & 1) *(u16 *)(btmControlBlock + 0x654) |= 0xC00;
         if (cb[0x640] & 2) *(u16 *)(btmControlBlock + 0x654) |= 0xC000;
         if ((*(u8 *)(btmControlBlock + 0x636)) >= 3) {
             if (!(cb[0x643] & 2)) *(u16 *)(btmControlBlock + 0x654) |= 0x1102;
@@ -9607,15 +9607,15 @@ void btm_read_local_features_complete(u8 *arg0, u16 arg1) {
         if (cb[0x644] & 2) *(u16 *)(btmControlBlock + 0x656) |= 0x20;
         if (*(u16 *)(btmControlBlock + 0x656) & 0x38) {
             (*(u8 *)(btmControlBlock + 0x1908)) = 1;
-            temp_r0 = cb[0x645];
-            if (temp_r0 & 0x20) {
-                if (!(temp_r0 & 0x80)) *(u16 *)(btmControlBlock + 0x656) |= 0x100;
+            featureByte = cb[0x645];
+            if (featureByte & 0x20) {
+                if (!(featureByte & 0x80)) *(u16 *)(btmControlBlock + 0x656) |= 0x100;
             } else {
                 *(u16 *)(btmControlBlock + 0x656) |= 0x140;
             }
-            temp_r0 = *(volatile u8 *)(cb + 0x645);
-            if (temp_r0 & 0x40) {
-                if (!(temp_r0 & 0x80)) *(u16 *)(btmControlBlock + 0x656) |= 0x200;
+            featureByte = *(volatile u8 *)(cb + 0x645);
+            if (featureByte & 0x40) {
+                if (!(featureByte & 0x80)) *(u16 *)(btmControlBlock + 0x656) |= 0x200;
             } else {
                 *(u16 *)(btmControlBlock + 0x656) |= 0x280;
             }
@@ -9630,18 +9630,18 @@ void btm_read_local_features_complete(u8 *arg0, u16 arg1) {
         if (cb[0x641] & 1) *(u16 *)(btmControlBlock + 0x4C4) |= 8;
         else *(u16 *)(btmControlBlock + 0x4C4) &= 0xFFFFFFF7;
         btmSecDevReset();
-        temp_r29 = (*(u8 *)(btmControlBlock + 0x27BE));
-        if (temp_r29 != 0xFF) {
-            temp_r27 = (*(u8 *)(btmControlBlock + 0x27BD));
+        oldMapHigh = (*(u8 *)(btmControlBlock + 0x27BE));
+        if (oldMapHigh != 0xFF) {
+            oldMapLow = (*(u8 *)(btmControlBlock + 0x27BD));
             (*(u8 *)(btmControlBlock + 0x27BE)) = 0xFF;
             (*(u8 *)(btmControlBlock + 0x27BD)) = 0xFF;
             if ((*(u8 *)(btmControlBlock + 0x27C0)) >= 3) {
-                ((void (*)(u32, void *, u8, u8, u8, u8))bteLogMsg4)(0xD0002, strings + 0, temp_r27, 0xFF, temp_r29, 0xFF);
+                ((void (*)(u32, void *, u8, u8, u8, u8))bteLogMsg4)(0xD0002, strings + 0, oldMapLow, 0xFF, oldMapHigh, 0xFF);
             }
             flags = *(u8 *)(btmControlBlock + 0x645);
-            if (((flags & 8) || (*(u8 *)(btmControlBlock + 0x644) & 0x10) || (flags & 0x10)) && (((*(u8 *)(btmControlBlock + 0x27BD)) != temp_r27) || ((*(u8 *)(btmControlBlock + 0x27BE)) != temp_r29)) && btsnd_hcic_set_afh_channels(temp_r27, temp_r29)) {
-                (*(u8 *)(btmControlBlock + 0x27BD)) = temp_r27;
-                (*(u8 *)(btmControlBlock + 0x27BE)) = temp_r29;
+            if (((flags & 8) || (*(u8 *)(btmControlBlock + 0x644) & 0x10) || (flags & 0x10)) && (((*(u8 *)(btmControlBlock + 0x27BD)) != oldMapLow) || ((*(u8 *)(btmControlBlock + 0x27BE)) != oldMapHigh)) && btsnd_hcic_set_afh_channels(oldMapLow, oldMapHigh)) {
+                (*(u8 *)(btmControlBlock + 0x27BD)) = oldMapLow;
+                (*(u8 *)(btmControlBlock + 0x27BE)) = oldMapHigh;
             }
         }
         if (cb[0x643] & 0x40) BTM_SetInquiryMode(1);
@@ -9649,7 +9649,7 @@ void btm_read_local_features_complete(u8 *arg0, u16 arg1) {
         BTM_SetInquiryScanType(1);
         if (*(void (**)(s32))(btmControlBlock + 0x568) != 0) (*(void (**)(s32))(btmControlBlock + 0x568))(0);
     }
-    if (temp_r28 != 0) temp_r28(0);
+    if (pendingCallback != 0) pendingCallback(0);
 }
 
 void btsndHcicWriteInquiryScanType(void *pCmdBuf, u8 scanType) {
