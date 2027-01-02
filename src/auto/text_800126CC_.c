@@ -323,8 +323,9 @@ extern void fillEveRecord(void *, int, void *, void *);
  * is zeroed first, then: +0 event id, +4 league enum, +8 track name (0x20 bytes,
  * panics when findRaceEventIndex does not know it), +0x28 event name (0x40 bytes),
  * +0x68/+0x6C version flags (both 1), +0x70 number of contest children, +0x74 car
- * class (6 = "no chassis", panics), +0x78 a default 12.0f, +0x7C the prize list
- * node and +0x80 the parsed source node.
+ * class (6 = "no chassis", panics), +0x78 the event value (kDefaultEveEventValue,
+ * 12.0, until classifyCurrentEventValue buckets it against the 16.0 threshold),
+ * +0x7C the prize list node and +0x80 the parsed source node.
  *
  * Everything else comes through the source node's virtuals: the event name (the
  * "name2" override when present), the car class by name, the prize list (each
