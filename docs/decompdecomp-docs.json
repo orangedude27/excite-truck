@@ -8826,6 +8826,40 @@
     }
    }
   },
+  "1746551e2c44480b921e052b4e7a7363": {
+   "basis": "matched",
+   "page": "identinfo-the-memory-card-profile-identity-slot-system",
+   "status": "proposed",
+   "created_at": 1798856354.845903,
+   "updated_at": 1798856354.845903,
+   "written": false,
+   "aside": "",
+   "by": "api-qwen4-p2-high-1",
+   "text": "Profile menu actions in text_8024C370_.c: \"New profile\" ([[pickNewProfileSlot]]) runs the slot-select dialog with the [[confirmProfileOverwrite]] callback, which skips the prompt for an empty slot ([[isIdentSlotEmpty]]) and otherwise shows the \"Create Profile\" / overwrite question box ([[showConfirmBox]]); \"Use existing profile\" ([[selectSaveSlotForExistingProfile]]) runs the same dialog with no confirmation callback.",
+   "evidence": "src/auto/text_8024C370_.c: pickNewProfileSlot passes confirmProfileOverwrite to the slot-select runner fn_8024CC54; confirmProfileOverwrite (0x8024CEF0) calls isIdentSlotEmpty then showConfirmBox(sCreateProfileTitle, sOverwriteProfileQuestion, 0); selectSaveSlotForExistingProfile passes callback 0.",
+   "cites": {
+    "confirmProfileOverwrite": {
+     "code": "",
+     "matched": true
+    },
+    "isIdentSlotEmpty": {
+     "code": "",
+     "matched": true
+    },
+    "pickNewProfileSlot": {
+     "code": "",
+     "matched": true
+    },
+    "selectSaveSlotForExistingProfile": {
+     "code": "",
+     "matched": true
+    },
+    "showConfirmBox": {
+     "code": "",
+     "matched": true
+    }
+   }
+  },
   "2ef4cf8b28784a5685629d2e893cb6bd": {
    "basis": "matched",
    "page": "action-sequences-actseq-val-and-the-ase-elements",
