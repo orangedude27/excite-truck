@@ -887,7 +887,7 @@ static void round_decimal(decimal* dec, int new_length) {
     dec->sig.length = new_length;
 }
 
-static char* float2str(long double num, char* buff, print_format format) {
+static char* formatFloat(long double num, char* buff, print_format format) {
     decimal dec;
     decform form;
     char* p;
@@ -1272,7 +1272,7 @@ static int __pformatter(void* (*WriteProc)(void*, const char*, size_t), void* Wr
                 long_double_num = va_arg(arg, double);
             }
 
-            if (!(buff_ptr = float2str(long_double_num, buff + 512, format))) {
+            if (!(buff_ptr = formatFloat(long_double_num, buff + 512, format))) {
                 goto conversion_error;
             }
 

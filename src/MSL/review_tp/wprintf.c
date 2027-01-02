@@ -763,7 +763,7 @@ void round_decimal(decimal* dec, int new_length) {
     dec->sig.length = new_length;
 }
 
-wchar_t* float2str(double num, wchar_t* buff, print_format format) {
+wchar_t* formatFloat(double num, wchar_t* buff, print_format format) {
     wchar_t out_buf[0x100];
     decimal dec;
     decform form;
@@ -1127,7 +1127,7 @@ int __wpformatter(int (*write_proc)(wString* dst, const void* data, size_t len),
                 long_double_num = va_arg(args, double);
             }
 
-            if (!(buff_ptr = float2str(long_double_num, buff + 512, format))) {
+            if (!(buff_ptr = formatFloat(long_double_num, buff + 512, format))) {
                 goto conversion_error;
             }
 
