@@ -2669,24 +2669,24 @@ extern int pendingTrackDeltas[];
     *(float *)(viewMatrix + 12) = angle;
 }
 #pragma cplusplus reset
-/* Return the index of the object the given camera is following (Camera.subject). */
-/* Return the index of the object the given camera is following (Camera.subject at +0x20). */ int getCameraSubject(int cameraIndex) {
+/* Return the index of the object the given camera is following (Camera.subject at +0x20). */
+int getCameraSubject(int cameraIndex) {
     return ((Camera *)getCameraRecord(cameraIndex))->subject;
 }
 void *getCameraRecord();
-/* Return the active mode (Camera.mode) of the given camera: 0..0x21, 10 = unset. */
-/* Return the active mode (Camera.mode at +0x10) of the given camera: 0..0x21, 10 = unset. */ int getCameraMode(int cameraIndex) {
+/* Return the active mode (Camera.mode at +0x10) of the given camera: 0..0x21, 10 = unset. */
+int getCameraMode(int cameraIndex) {
     return ((Camera *)getCameraRecord(cameraIndex))->mode;
 }
-/* Return a pointer to the primary camera's transform matrix (camera 0); callers
-   use its +0x24 position as the world-space reference for distance sorting and
-   marker fading. */
-/* Return the primary camera's transform; callers use its +0x24 position for distance sorting and marker fading. */ int getPrimaryCameraTransform(void) {
+/* Return a pointer to the primary camera's transform matrix (camera 0); callers use
+   its +0x24 position as the world-space reference for distance sorting and marker
+   fading. */
+int getPrimaryCameraTransform(void) {
     return (int)&((Camera *)getCameraRecord())->transform;
 }
-/* Returns lbl_8055F488 (sSpinActive): nonzero while a camera spin
- * (Camera_updateReplaySpin) is in progress. */
-/* Returns the camera spin-active flag: nonzero while Camera_updateReplaySpin is turning a camera. */ char isReplaySpinActive(void) {
+/* Returns lbl_8055F488: nonzero while a camera spin (Camera_updateReplaySpin) is in
+ * progress. */
+char isReplaySpinActive(void) {
     return lbl_8055F488;
 }
 
