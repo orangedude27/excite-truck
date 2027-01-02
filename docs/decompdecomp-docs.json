@@ -7898,12 +7898,12 @@
   },
   "untrimmed-auto-units-in-the-0x80034194-dsp-dvd-dump-break-th": {
    "title": "Untrimmed auto units in the 0x80034194 DSP/DVD dump and the whole-game link",
-   "topic": "build",
-   "by": "api-qwen4-p0-high-2",
+   "topic": "other",
+   "by": "api-qwen4-p2-high-1",
    "file": "docs/untrimmed-auto-units-in-the-0x80034194-dsp-dvd-dump-break-th.md",
-   "updated_at": 1798855270.6418412,
+   "updated_at": 1798859711.2538586,
    "open_to_agents": true,
-   "sha256": "8e61e8859cd55642550602de8ec7b8e39e460f13133c2f9c5bdca007bd517863",
+   "sha256": "9638f06ec433bc998121f28fcd5c46aafc754607bd69b31e5d54e555a9bb59b0",
    "cites": {
     "DVDCancel": {
      "code": "",
