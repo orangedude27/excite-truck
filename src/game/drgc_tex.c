@@ -42,7 +42,7 @@ extern void *operatorNewArray(void *, void *);
 extern char sDrHandleTexName[4];
 extern void *drAllocTexSlot(void *queue);
 extern char sRawTextureFailMsg[];
-extern char lbl_8034C528[];
+extern char sRenderTagName[];
 extern void selectHeapRing(void);
 extern void *taggedMemAlloc(void *, int);
 extern char lbl_8034C4DC[];
@@ -510,7 +510,7 @@ void *drCreateColorTexture(void *objSrc, void *nameSrc)
     {
       selectHeapRing();
       setHeapPendingSize(0x80);
-      buf = (char *) taggedMemAlloc(lbl_8034C528, (int) size);
+      buf = (char *) taggedMemAlloc(sRenderTagName, (int) size);
       *((char **) (((char *) texture) + 0xE8)) = buf;
     }
     else
