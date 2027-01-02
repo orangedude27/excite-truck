@@ -342,9 +342,6 @@ float getLfoAwareTruckTuningValue(void) {
 }
 
 #pragma dont_inline getDirtyTruckBaseScale
-/* Return truck tuning parameter [3] from the shared "dirty"/interpolated
- * parameter table sDirtyTruckParams; updateTruckDirtySpeed uses it as the base scale when
- * blending an object's value at +0x258C. */
 /* Return truck tuning parameter [3] from the shared "dirty"/interpolated parameter table sDirtyTruckParams; updateTruckDirtySpeed uses it as the base scale when blending an object's value at +0x258C. */ float getDirtyTruckBaseScale(void) { return sDirtyTruckParams[3]; }
 
 static inline void init_tuning_blocks_80181AFC(float *p, float *q, float *r) {
