@@ -3315,7 +3315,7 @@ s32 deleteTextEntryRecord(s32, s32);
 
 #pragma pop
 #pragma push
-extern f32 sTwoPi, lbl_805616E0, sEightSeconds, lbl_805616E8, kNegativeOne;
+extern f32 sTwoPi, sPiOverSix, sEightSeconds, lbl_805616E8, kNegativeOne;
 extern f32 lbl_805616F8, lbl_80559EC8;
 extern f64 lbl_805616F0;
 extern double sin(double), cos(double), floor(double);
@@ -3340,7 +3340,7 @@ static inline void fn_80150BDC_PlaceEffect(void *e, f32 one, f32 zero) {
 void fn_80150BDC(const void *arg0) {
     char *b = (char *)arg0;
     f32 f29 = sTimerStep, f30 = sOneScale, f31 = sZeroShared;
-    f32 f28 = lbl_805616E0, f27 = sTwoPi;
+    f32 f28 = sPiOverSix, f27 = sTwoPi;
     s32 r30, r31, played;
     void *r25, *r23, *r26;
     f32 f0, f1, f2, f26, f25;
