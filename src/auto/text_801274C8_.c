@@ -55,7 +55,7 @@ extern s32 lbl_8055DF28_unused;
 extern s32 lbl_8055DF2C;
 extern s32 soundFrameCounter;
 extern s32 Profiler_MarkActiveChannels(void);
-extern void fn_8012766C(void);
+extern void clearSoundSystemState(void);
 extern u32 gProfilerFrameCount;
 extern u64 lbl_8055DF38;
 extern s32 lbl_8055DF3C;
@@ -118,9 +118,9 @@ extern u64 KERNEL_GetTimeUs(void);
     Abend_Log(messages + 0xD0);
 }
 
-void fn_8012766C(void) {
+void clearSoundSystemState(void) {
     u8 *base = gProfilerChannels;
-    u8 *r3 = base + 0;
+    u8 *r3 = &base[0];
     u8 *r5;
     s32 i;
     s32 idx;
@@ -186,17 +186,16 @@ void fn_8012766C(void) {
     lbl_8055DF28 = 0;
     lbl_8055DF38 = 0;
 
-    idx = 0;
-    for (i = 0; i < 2; i++, idx += 7) {
-        if (r5[0x00] != 0) **(u32**)(r5 + 0x24) = 0;
-        if (r5[0x2C] != 0) **(u32**)(r5 + 0x50) = 0;
-        if (r5[0x58] != 0) **(u32**)(r5 + 0x7C) = 0;
-        if (r5[0x84] != 0) **(u32**)(r5 + 0xA8) = 0;
-        if (r5[0xB0] != 0) **(u32**)(r5 + 0xD4) = 0;
-        if (r5[0xDC] != 0) **(u32**)(r5 + 0x100) = 0;
-        if (r5[0x108] != 0) **(u32**)(r5 + 0x12C) = 0;
-        if (r5[0x134] != 0) **(u32**)(r5 + 0x158) = 0;
-        r5 += 0x160;
+    for (i = 0; i < 2; i++) {
+        u8 *p = base + 0x490 + i * 0x160;
+        if (p[0x00] != 0) **(u32**)(p + 0x24) = 0;
+        if (p[0x2C] != 0) **(u32**)(p + 0x50) = 0;
+        if (p[0x58] != 0) **(u32**)(p + 0x7C) = 0;
+        if (p[0x84] != 0) **(u32**)(p + 0xA8) = 0;
+        if (p[0xB0] != 0) **(u32**)(p + 0xD4) = 0;
+        if (p[0xDC] != 0) **(u32**)(p + 0x100) = 0;
+        if (p[0x108] != 0) **(u32**)(p + 0x12C) = 0;
+        if (p[0x134] != 0) **(u32**)(p + 0x158) = 0;
     }
 
     lbl_8055DF40 = KERNEL_GetTimeMs();
@@ -210,7 +209,7 @@ void fn_8012766C(void) {
 
 #pragma scheduling on
 /* Reset the sound system: clear all channel/group state, then mark the active channels and groups. */ void resetSoundSystem(void* alarm) {
-#define clearSoundSystem fn_8012766C
+#define clearSoundSystem clearSoundSystemState
 #define markActiveSoundChannels Profiler_MarkActiveChannels
     /* Reset the sound system: clear all channel/group state, then mark the active channels and groups. */
     clearSoundSystem();
