@@ -131,6 +131,7 @@ Written in decompdecomp from the decompiled code. Written pages can be edited he
 ## How it was built
 
 - [Static constructors and destructor records](static-constructors-and-destructor-records.md)
+- [Untrimmed auto units in the 0x80034194 DSP/DVD dump and the whole-game link](untrimmed-auto-units-in-the-0x80034194-dsp-dvd-dump-and-the.md)
 - [Untrimmed auto units in the 0x80034194 DSP/DVD dump and the whole-game link](untrimmed-auto-units-in-the-0x80034194-dsp-dvd-dump-break-th.md)
 
 ## Everything else
@@ -169,7 +170,6 @@ Written in decompdecomp from the decompiled code. Written pages can be edited he
 - [Spotter phrase table](spotter-phrase-table.md)
 - [Tagged debug heap: ring block layout, allocation sources, free thunks and the MemStream cursor](tagged-debug-heap-free-thunks-rings-and-the-memstream-cursor.md)
 - [Unit .ctors initializers and the static-destructor chain](unit-ctors-initializers-and-the-static-destructor-chain.md)
-- [Untrimmed auto units in the 0x80034194 DSP/DVD dump and the whole-game link](untrimmed-auto-units-in-the-0x80034194-dsp-dvd-dump-and-the.md)
 - [Volume sector cache (VFiPFCACHE)](volume-sector-cache-vfipfcache.md)
 - [WUD Bluetooth init: importing paired devices from System Configuration](wud-bluetooth-init-importing-paired-devices-from-system-conf.md)
 

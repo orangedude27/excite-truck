@@ -7879,38 +7879,18 @@
   },
   "untrimmed-auto-units-in-the-0x80034194-dsp-dvd-dump-and-the": {
    "title": "Untrimmed auto units in the 0x80034194 DSP/DVD dump and the whole-game link",
-   "topic": "other",
-   "by": "api-qwen4-p1-high-2",
+   "topic": "build",
+   "by": "api-qwen4-p0-high-2",
    "file": "docs/untrimmed-auto-units-in-the-0x80034194-dsp-dvd-dump-and-the.md",
-   "updated_at": 1798855231.7077155,
+   "updated_at": 1798855305.5142956,
    "open_to_agents": true,
-   "sha256": "34961e0479806bc7d3d5ee2711ece2064fa4735a3276a1d3aaf3b44590d6c8c3",
+   "sha256": "282782ab03925c1cf50530e3bb85b8fbefb980e47c08d3d35ee5719362a620f0",
    "cites": {
-    "DVDCancel": {
-     "code": "",
-     "matched": true
-    },
     "DVDCancelAsyncCore": {
      "code": "",
      "matched": true
     },
-    "DVDReadPrio": {
-     "code": "",
-     "matched": true
-    },
-    "cbForCancel": {
-     "code": "",
-     "matched": true
-    },
-    "dvdCancelAll": {
-     "code": "",
-     "matched": true
-    },
     "onDiscHeaderReadComplete": {
-     "code": "",
-     "matched": true
-    },
-    "stateCoverClosed": {
      "code": "",
      "matched": true
     }
