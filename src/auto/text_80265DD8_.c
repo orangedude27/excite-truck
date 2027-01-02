@@ -2227,7 +2227,7 @@ extern void advanceRegionGroupCursor(void *);
 extern int fn_8026A698(void *, int);
 extern void captureCscriptKeyframe(void *);
 extern void Camera_updateReplaySpin(void *);
-extern void fn_802704E4(void *);
+extern void placeCameraMode9(void *);
 extern void placeCameraMode10And16(int, void *);
 extern void applyFlippedTransform(void *);
 extern void fn_8027847C(void *);
@@ -2376,7 +2376,7 @@ void updateCameraPerFrame(char *cam, unsigned char *useViewIndex, int camIndex)
         break;
 
       case 9:
-        fn_802704E4(cam);
+        placeCameraMode9(cam);
         break;
 
       case 10:

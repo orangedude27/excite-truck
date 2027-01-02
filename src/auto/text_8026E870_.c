@@ -867,9 +867,9 @@ void *arg2;
             f32 x, y, z;
             Abend_Log(lbl_80346AE0, arg1, arg0, 0xB);
             car->v114 = car->vE4;
-            x = car->v114.x + car->vD8.x * -10.0f;
-            y = car->v114.y + car->vD8.y * -10.0f;
-            z = car->v114.z + car->vD8.z * -10.0f;
+            x = car->v114.x + -10.0f * car->vD8.x;
+            y = car->v114.y + -10.0f * car->vD8.y;
+            z = car->v114.z + -10.0f * car->vD8.z;
             *(Mat3x3 *)car->mF0 = *(Mat3x3 *)car->mC0;
             car->v114.x = x;
             car->v114.y = y;
@@ -1023,8 +1023,8 @@ void *arg2;
     {
         f32 f6 = -sp8;
         car->v7C.x = car->vE4.x + sp30.x * f6;
-        car->v7C.z = car->vE4.z + sp30.z * f6;
         car->v7C.y = car->vE4.y + sp30.y * f6;
+        car->v7C.z = car->vE4.z + sp30.z * f6;
         car->v7C.y += f30;
         sp24 = car->v7C;
     }
@@ -1117,7 +1117,7 @@ extern f32 lbl_80563F24;
 extern f32 lbl_80563F28;
 #pragma push
 #pragma processor 750
-void fn_802704E4(Car *car) {
+void placeCameraMode9(Car *car) {
     f32 f0;
     register f32 f7;
     Vec sp48;
