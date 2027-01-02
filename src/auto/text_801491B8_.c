@@ -6,7 +6,7 @@ typedef int M2C_UNK;
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((char *)(expr) + (offset)))
 typedef struct { void *pad[6]; void (*call)(void *, f32); } Vtbl18_80149F2C;
 extern f32 lbl_80561654, lbl_80561658, sOnePointTwoFive, lbl_80561660, lbl_80561664;
-extern f32 lbl_80561668, lbl_8056166C, lbl_80561670, lbl_80561674, lbl_80561678, lbl_8056167C;
+extern f32 lbl_80561668, sZeroPointOne, lbl_80561670, lbl_80561674, lbl_80561678, lbl_8056167C;
 extern f32 sZeroShared, sOneScale, sTimerStep;
 extern f32 lbl_80559EB8;
 extern void fn_801683F4(void *, s32);
@@ -3414,7 +3414,7 @@ void fn_80150BDC(const void *arg0) {
     {
         char *r28 = b + 0x9E4, *r31p = b;
         s32 r29, r22;
-        f32 ff30 = sZeroShared, ff29 = lbl_8056166C;
+        f32 ff30 = sZeroShared, ff29 = sZeroPointOne;
         for (r29 = 0; r29 < gCarCount; r29++, r28 += 0xC0, r31p += 0x1C) {
             fn_80149F2C(r28, b + 0x14, b + 0x220);
             if (isDeitySlotFinished(r29) == 0) {
@@ -6265,7 +6265,7 @@ extern f32 getGlobalTimeScale(void);
 extern f32 sOneScale;
 extern f32 sTimerStep;
 extern f32 lbl_80561654, lbl_80561658, sOnePointTwoFive, lbl_80561660, lbl_80561664;
-extern f32 lbl_80561668, lbl_8056166C, lbl_80561670, lbl_80561674, lbl_80561678, lbl_8056167C;
+extern f32 lbl_80561668, sZeroPointOne, lbl_80561670, lbl_80561674, lbl_80561678, lbl_8056167C;
 extern f32 lbl_80559EB8;
 extern void fn_801683F4(void *, s32);
 extern f32 floorFloat(f32);
