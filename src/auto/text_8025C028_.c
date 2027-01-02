@@ -608,5 +608,6 @@ void fn_8025C204(int arg0, int arg1) {
     objs[1].vtable = lbl_803453B8; ((void (*)(void *))releaseArtSet)(objs[1].f28);
     objs[0].vtable = lbl_803453B8; ((void (*)(void *))releaseArtSet)(objs[0].f28);
 }
+#pragma pop
 
 #pragma pop
