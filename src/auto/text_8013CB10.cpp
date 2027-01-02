@@ -3360,7 +3360,7 @@ extern "C" void setChallengeTimedOutText(char *row) {
  * 12-byte records oldest first: this takes the one at the read index and steps
  * the read index on. It returns 0 once head has caught up with tail, which is
  * how the caller knows the buffer has run dry (updateChallengeManager loops on it). */
-/* Pop ZoneMaster's ring buffer: return the oldest 12-byte record and advance the read index, or 0 if empty. */ extern "C" void *ringBufPop(RingBuf8013D2C4 *rb) {
+/* Pop ZoneMaster's ring buffer: return the oldest 12-byte record and advance the read index, or 0 if empty. */ extern "C" void *ringBufPop(TimeBonusRingBuf *rb) {
     s32 capacity = rb->cap;
     void *entry;
     if ((capacity + (rb->head - rb->tail)) % capacity <= 0) {
