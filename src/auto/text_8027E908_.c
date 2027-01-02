@@ -662,7 +662,7 @@ extern "C" void showCareerRecordPopup(Fn8027F288Obj *arg0, Fn8027F288Obj *arg1) 
     extern int hideActiveWindowGroup(int);
     extern int showActiveWindowGroup(int);
     extern char gCareerUiStrings[];
-    extern char lbl_802FA8D8[];
+    extern char sNocupUnlockTitle[];
     extern int lbl_802FA93C[];
     extern int sTitleFieldName, sMessageFieldName, sPathLabel, sBlankText;
     extern float sFourFloat_805641F8, sFillComplete, sZeroFloat_80564200;
@@ -738,7 +738,7 @@ extern "C" void showCareerRecordPopup(Fn8027F288Obj *arg0, Fn8027F288Obj *arg1) 
         frame.widget.unkCC = ((GetByte0)(*(void ***)frame.widget.object)[10])(frame.widget.object);
     }
     { struct Raw64 { char b[0x64]; } *d = (struct Raw64 *)frame.buf20;
-      struct Raw64 *s = (struct Raw64 *)lbl_802FA8D8; *d = *s; }
+      struct Raw64 *s = (struct Raw64 *)sNocupUnlockTitle; *d = *s; }
 
     if (arg1 != 0)
         boundedSprintf(frame.buf20, 0x64, strings + 0x4D8,
