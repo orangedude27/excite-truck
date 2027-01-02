@@ -5483,7 +5483,11 @@ typedef struct { u32 old; u32 cur; } Idx8011FC2C;
     return result;
 }
 
-void axfxRegisterSubBuffer(u32 **arg0, u32 arg1) {
+/* Register one AXFX sub-buffer request: grow the request arrays
+   (gAxfxBufferPtrs/gAxfxBufferSizes, capacity gAxfxBufferCapacity) when full, round
+   `size` up to a 32-byte boundary that also aligns the pending total, and record the
+   size plus the caller's pointer slot for axfxAllocBufferBlock to fill in later. */
+void axfxRegisterSubBuffer(u32 **slot, u32 size) {
     void *newBuffer;
     void *newSizes;
     if (gAxfxBufferCapacity == gAxfxBufferCount) {
@@ -5498,11 +5502,11 @@ void axfxRegisterSubBuffer(u32 **arg0, u32 arg1) {
         gAxfxBufferPtrs = (void **)newBuffer;
         gAxfxBufferSizes = (u32 *)newSizes;
     }
-    arg1 = (arg1 + 0x1F) & ~0x1F;
-    arg1 += (((((u32)gAxfxPendingSize / 32) % 32) + 33 - ((arg1 / 32) % 32)) % 32) * 32;
-    gAxfxPendingSize = (void *)((u32)gAxfxPendingSize + arg1);
-    gAxfxBufferSizes[gAxfxBufferCount] = arg1;
-    gAxfxBufferPtrs[gAxfxBufferCount++] = arg0;
+    size = (size + 0x1F) & ~0x1F;
+    size += (((((u32)gAxfxPendingSize / 32) % 32) + 33 - ((size / 32) % 32)) % 32) * 32;
+    gAxfxPendingSize = (void *)((u32)gAxfxPendingSize + size);
+    gAxfxBufferSizes[gAxfxBufferCount] = size;
+    gAxfxBufferPtrs[gAxfxBufferCount++] = slot;
 }
 
 extern void *gAxfxPendingSize;
