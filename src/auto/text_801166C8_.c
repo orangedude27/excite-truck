@@ -2,7 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 #include <types.h>
 typedef struct { f32 x, y; } V2_80121848;
-extern void fn_8012440C(void *, void *);
+extern void fftSplitMirrorKernel(void *, void *);
 extern void fftSplitSwapKernel(void *, void *);
 extern f64 cos(f64);
 extern f64 sin(f64);
@@ -7392,7 +7392,7 @@ void fftSplitCore(s32 count, void *out, s32 twiddleBaseIndex, void *twiddleBase)
         twiddlesA = (u8 *)twiddleTable + ((twiddleBaseIndex - 8) * 4);
         fft32Butterfly(out, twiddlesA);
         twiddlesB = (u8 *)twiddleTable + ((twiddleBaseIndex - 0x20) * 4);
-        fn_8012440C((u8 *)out + 0x80, twiddlesB);
+        fftSplitMirrorKernel((u8 *)out + 0x80, twiddlesB);
         fft32Butterfly((u8 *)out + 0x100, twiddlesA);
         fft32Butterfly((u8 *)out + 0x180, twiddlesA);
         return;
@@ -7404,7 +7404,7 @@ void fftSplitCore(s32 count, void *out, s32 twiddleBaseIndex, void *twiddleBase)
         fftSplitDirectKernel((u8 *)out + 0xC0, twiddles);
     }
 }
-extern void fn_8012440C(void *, void *);
+extern void fftSplitMirrorKernel(void *, void *);
 extern void fftSplitSwapKernel(void *, void *);
 /* Mirror-branch twin of fftSplitCore: run the four quarter-size butterfly kernels over dst (count 0x40 or 0x80) with the mirrored twiddle branch on quarters 1 and 3. */ void fftSplitCoreMirror(s32 count, void *dst, s32 srcIndex, void *src) {
     /* Apply one of two DCT/transform kernels to dst based on count, using src at the given index offsets. */
@@ -7415,9 +7415,9 @@ extern void fftSplitSwapKernel(void *, void *);
         twiddlesA = (u8 *)twiddleTable + ((srcIndex - 8) * 4);
         fft32Butterfly(dst, twiddlesA);
         twiddlesB = (u8 *)twiddleTable + ((srcIndex - 0x20) * 4);
-        fn_8012440C((u8 *)dst + 0x80, twiddlesB);
+        fftSplitMirrorKernel((u8 *)dst + 0x80, twiddlesB);
         fft32Butterfly((u8 *)dst + 0x100, twiddlesA);
-        fn_8012440C((u8 *)dst + 0x180, twiddlesB);
+        fftSplitMirrorKernel((u8 *)dst + 0x180, twiddlesB);
         return;
     } else {
         void *twiddles = (u8 *)twiddleTable + ((srcIndex - 0x10) * 4);
@@ -7602,7 +7602,7 @@ extern void fftSplitSwapKernel(void *, void *);
 #pragma opt_lifetimes on
 #pragma opt_dead_code on
 #pragma opt_common_subs on
-void fn_8012440C(void *arg0, void *arg1) {
+void fftSplitMirrorKernel(void *arg0, void *arg1) {
     f32 *a = (f32 *)arg0;
     f32 *w = (f32 *)arg1;
     f32 wn4r, wk1r, wk1i, wk2r, wk2i, wk3r, wk3i;
