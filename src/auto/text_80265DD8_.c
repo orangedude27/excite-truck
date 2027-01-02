@@ -2352,7 +2352,7 @@ void updateCameraPerFrame(Camera *cam, unsigned char *useViewIndex, int camIndex
     bounded = (bounded < target) ? (bounded) : (target);
     if ((((Camera *) cam)->reset == 0) && (((Camera *) cam)->b139 == 0))
     {
-      ((Camera *) cam)->f13C = (((Camera *) cam)->f13C) + (SHAKE_EASE * (bounded - (((Camera *) cam)->f13C)));
+              cam->f13C = (cam->f13C) + (SHAKE_EASE * (bounded - (cam->f13C)));
     }
     else
     {
