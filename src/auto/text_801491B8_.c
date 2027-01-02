@@ -6,7 +6,7 @@ typedef int M2C_UNK;
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((char *)(expr) + (offset)))
 typedef struct { void *pad[6]; void (*call)(void *, f32); } Vtbl18_80149F2C;
 extern f32 lbl_80561654, lbl_80561658, sOnePointTwoFive, lbl_80561660, lbl_80561664;
-extern f32 lbl_80561668, sZeroPointOne, lbl_80561670, lbl_80561674, lbl_80561678, lbl_8056167C;
+extern f32 lbl_80561668, sZeroPointOne, sTwo, lbl_80561674, lbl_80561678, lbl_8056167C;
 extern f32 sZeroShared, sOneScale, sTimerStep;
 extern f32 lbl_80559EB8;
 extern void fn_801683F4(void *, s32);
@@ -250,7 +250,7 @@ extern u8 hiScoreTargetStrings[];
 extern void *getValueFile(void *);
 extern void releaseValueFile(void *);
 extern void *operatorNewArray(s32, void *);
-extern f32 sZeroPointFive, sOneScale, lbl_80561670, lbl_805616C8;
+extern f32 sZeroPointFive, sOneScale, sTwo, lbl_805616C8;
 extern f64 sOneDouble;
 extern f64 fmodThunk(f64, f64);
 extern s32 hudDrawWidgetArt(void *, void *, void *, s32);
@@ -1958,7 +1958,7 @@ extern "C" void fn_8014D918(void *arg0, s32 arg1, s32 arg2) {
             v.w6 = ((s32 (*)(s32, s32, f32))lerpPackedColor)(v.w6 & 0xFFFFFF, v.w6, sZeroShared + x * sOneScale);
         } else {
             f32 *pa = (f32 *)a, *pb = (f32 *)b, *pv = (f32 *)&v;
-            f32 x = lbl_80561670 * time - sOneScale;
+            f32 x = sTwo * time - sOneScale;
             f32 y = sOneScale - x;
             f32 w = x * x;
             f32 h = y * y;
@@ -6265,7 +6265,7 @@ extern f32 getGlobalTimeScale(void);
 extern f32 sOneScale;
 extern f32 sTimerStep;
 extern f32 lbl_80561654, lbl_80561658, sOnePointTwoFive, lbl_80561660, lbl_80561664;
-extern f32 lbl_80561668, sZeroPointOne, lbl_80561670, lbl_80561674, lbl_80561678, lbl_8056167C;
+extern f32 lbl_80561668, sZeroPointOne, sTwo, lbl_80561674, lbl_80561678, lbl_8056167C;
 extern f32 lbl_80559EB8;
 extern void fn_801683F4(void *, s32);
 extern f32 floorFloat(f32);
