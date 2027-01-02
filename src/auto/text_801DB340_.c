@@ -93,9 +93,9 @@ static inline int sample_tile(int x, int y, float *out_h, int *out_type, void *a
     divX = x / 32;
     divY = y / 32;
     tileX = divX - gGroundMinX;
+    tileZ = divY - gGroundMinZ;
     remX = x - divX * 32;
     remZ = y - divY * 32;
-    tileZ = divY - gGroundMinZ;
     if (tileX < 0 || tileZ < 0) {
         node = 0;
     } else if (tileX >= 0x60 || tileZ >= 0x60) {
@@ -117,8 +117,8 @@ static inline int sample_tile(int x, int y, float *out_h, int *out_type, void *a
         layer = *(char **)((char *)gGroundDesc + 0x20) + next * 0x810;
         while (layer != 0) {
             GroundLayer *overlay = (GroundLayer *)layer;
-            unsigned short sample = overlay->samples[remX][remZ];
-            h += terrainWeights[overlay->tableIndex] * (overlay->baseHeight + overlay->heightScale * (float)sample);
+            float layerH = overlay->baseHeight + overlay->heightScale * (float)overlay->samples[remX][remZ];
+            h += terrainWeights[overlay->tableIndex] * layerH;
             next = overlay->next;
             layer = next >= 0 ? *(char **)((char *)gGroundDesc + 0x20) + next * 0x810 : 0;
         }
