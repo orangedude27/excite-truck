@@ -2239,7 +2239,7 @@ extern void setCameraMode22Preset(void *);
 extern int getActivePhysicsCommandFlags(void);
 extern void placeCameraMode26(void *);
 extern void updateCameraFromRegionGroupThunk(int, void *);
-extern void fn_80273604(void *, int);
+extern void placeCameraFromRegionGroup(void *, int);
 extern void fn_80275B9C(void *, float, float, float);
 extern void fn_80277A14(void *, int);
 extern void Abend_Panic(char *, ...);
@@ -2430,19 +2430,19 @@ void updateCameraPerFrame(char *cam, unsigned char *useViewIndex, int camIndex)
         break;
 
       case 12:
-        fn_80273604(cam, 1);
+        placeCameraFromRegionGroup(cam, 1);
         break;
 
       case 13:
-        fn_80273604(cam, 2);
+        placeCameraFromRegionGroup(cam, 2);
         break;
 
       case 14:
-        fn_80273604(cam, 3);
+        placeCameraFromRegionGroup(cam, 3);
         break;
 
       case 15:
-        fn_80273604(cam, 4);
+        placeCameraFromRegionGroup(cam, 4);
         break;
 
       case 19:

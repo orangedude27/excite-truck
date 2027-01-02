@@ -1933,7 +1933,7 @@ typedef struct RegionGroup {
 } RegionGroup;
 
 /* One region record of the table at 0x80346BA0 (0x28 bytes): the kind of region it is --
- * fn_80273604 switches on it (0, 2, 4, 5, 7 and 0x22) --, where and how big it is, and
+ * placeCameraFromRegionGroup switches on it (0, 2, 4, 5, 7 and 0x22) --, where and how big it is, and
  * two per-record flags whose meaning the readers only show through the bit masks they
  * build (getEventRegionFlags reports 0x1 when flag24 is clear and 0x4 when flag25 is). */
 typedef struct RegionRecord {
@@ -2007,7 +2007,7 @@ done:
     }
 }
 
-void fn_80273604(void *arg0, s32 arg1)
+void placeCameraFromRegionGroup(void *arg0, s32 arg1)
 {
   extern float PSVECMag(float *);
   extern double sin(float);
