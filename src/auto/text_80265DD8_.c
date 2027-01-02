@@ -2470,12 +2470,12 @@ void updateCameraPerFrame(char *cam, unsigned char *useViewIndex, int camIndex)
         placeCameraFromRegionGroup(cam, 4);
         break;
 
-      case 19:
-        {
-          R9_80267EF8 *s = (R9_80267EF8 *) sMode19Transform;
-          *((R9_80267EF8 *) ((Camera *) cam)->transform.m) = *s;
-          ((Camera *) cam)->transform.pos = *((V3_80267EF8 *) ((char *) s + 0x24));
-        }
+              case 19:
+          {
+            R9_80267EF8 *preset = (R9_80267EF8 *) sMode19Transform;
+            *((R9_80267EF8 *) ((Camera *) cam)->transform.m) = *preset;
+            ((Camera *) cam)->transform.pos = *((V3_80267EF8 *) ((char *) preset + 0x24));
+          }
         break;
 
       case 20:
