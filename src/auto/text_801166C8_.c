@@ -5597,7 +5597,7 @@ typedef void (*FreeHook)(void *block);
     }
 }
 
-void fn_80120834(s32, s32 *, f32 *);
+void buildTwiddleTable(s32, s32 *, f32 *);
 void buildFFTTrigTable(s32, s32 *, f32 *);
 void fftForwardTransform(s32, void *, s32, s32, void *);
 void fftInverseRadix4Core(s32, void *, s32, s32, void *);
@@ -5613,7 +5613,7 @@ void fftFinalCombine(s32, f32 *, s32, f32 *);
     size1 = *(s32 *)table;
     if (length > size1 * 4) {
         size1 = length >> 2;
-        fn_80120834(size1, (s32 *)table, (f32 *)work);
+        buildTwiddleTable(size1, (s32 *)table, (f32 *)work);
     }
     size2 = *(s32 *)(table + 4);
     if (length > size2 * 4) {
@@ -5654,7 +5654,7 @@ void fftFinalCombine(s32, f32 *, s32, f32 *);
 void fftRealPairFold(s32, f32 *, s32, f32 *);
 /* Ooura in-place real FFT/DCT of count floats in data: sign >= 0 is forward,
  * sign < 0 is inverse.  info holds the twiddle/cosine table sizes and a
- * bit-reversal map; work holds the tables.  fn_80120834/buildFFTTrigTable build them,
+ * bit-reversal map; work holds the tables.  buildTwiddleTable/buildFFTTrigTable build them,
  * fftForwardTransform/fftInverseRadix4Core are the complex-FFT stages, and fftRealForwardFold/
  * fftFinalCombine/fftRealPairFold are the real-FFT folds; the two-point passes apply
  * the DCT symmetry. */
@@ -5668,7 +5668,7 @@ void fftRealPairFold(s32, f32 *, s32, f32 *);
     twiddleLen = *(s32 *)params;
     if (count > twiddleLen * 4) {
         twiddleLen = count >> 2;
-        fn_80120834(twiddleLen, (s32 *)params, (f32 *)tables);
+        buildTwiddleTable(twiddleLen, (s32 *)params, (f32 *)tables);
     }
     cosLen = *(s32 *)(params + 4);
     if (count > cosLen) {
@@ -5709,7 +5709,7 @@ void fftRealPairFold(s32, f32 *, s32, f32 *);
     }
 }
 
-void fn_80120834(s32 n, s32 *info, f32 *table)
+void buildTwiddleTable(s32 n, s32 *info, f32 *table)
 {
   register s32 i;
   register s32 stage;
