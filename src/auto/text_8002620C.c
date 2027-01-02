@@ -217,7 +217,7 @@ char *float2str_8002620C(long double num, char *buff, print_format format)
         if ((int_digits = dec.exp + 1) < 0)
             int_digits = 0;
 
-        if (int_digits + frac_digits > 509)
+        if (int_digits + frac_digits > MAX_FLOAT_PRECISION)
             return 0;
 
         q = (char *)dec.sig.text + dec.sig.length;
