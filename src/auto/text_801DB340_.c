@@ -112,12 +112,15 @@ static inline int sample_tile(int x, int y, float *out_h, int *out_type, void *a
         return 0;
     }
     next = *(int *)(node + 0x890);
-    h = *(float *)(node + 0) + *(float *)(node + 4) * (float)*(unsigned short *)((remX * 64 + (remZ * 2 + node)) + 8);
+    h = ((GroundLayer *)node)->baseHeight + ((GroundLayer *)node)->heightScale * (float)((GroundLayer *)node)->samples[remX][remZ];
     if (next >= 0) {
         layer = *(char **)((char *)gGroundDesc + 0x20) + next * 0x810;
         while (layer != 0) {
-            h += terrainWeights[*(int *)(layer + 0x808)] * (*(float *)(layer + 0) + *(float *)(layer + 4) * (float)*(unsigned short *)(((remX * 64 + remZ * 2) + layer) + 8));
-            next = *(int *)(layer + 0x80C);
+            GroundLayer *overlay = (GroundLayer *)layer;
+            int weightIndex = overlay->tableIndex;
+            unsigned short heightSample = overlay->samples[remX][remZ];
+            h += terrainWeights[weightIndex] * (overlay->baseHeight + overlay->heightScale * (float)heightSample);
+            next = overlay->next;
             layer = next >= 0 ? *(char **)((char *)gGroundDesc + 0x20) + next * 0x810 : 0;
         }
     }
@@ -534,20 +537,18 @@ int buildProceduralGround(void)
         int dz = col - 128;
         for (row = 0; row < gFlatHeightmap[1]; row++) {
             int dx = row - 128;
-            float amp;
             double val = lbl_80562B84;
             float factor = 1.0f;
             float dx2 = (float)dx * (float)dx;
             float dz2 = (float)dz * (float)dz;
             float radius = dz2 + dx2;
-            int width;
-            int octave;
             if (radius > 1314.0625f && radius < 2025.0f) {
                 radius = (float)mslSqrt(radius);
                 if (radius > 40.625f) {
                     radius = 40.625f - (radius - 40.625f);
                 }
-                radius = (radius - 36.25f) / 1.875f;
+                radius = radius - 36.25f;
+                radius = radius / 1.875f;
                 if (1.0f < radius) {
                     radius = 1.0f;
                 }
@@ -555,16 +556,18 @@ int buildProceduralGround(void)
                 radius *= (0.8f - 1.0f);
                 factor = 1.0f + radius;
             }
-            width = gFlatHeightmap[0];
-            amp = 15.0f;
-            octave = width / 2;
-            while (octave > 16) {
-                val = (float)val + amp * (1.0f + (float)sin(6.2831855f * ((float)(col * 2) / (float)octave)));
-                val = (float)val + amp * (1.0f + (float)cos(6.2831855f * ((float)(row * 2) / (float)octave)));
-                amp *= 0.6f * factor;
-                octave /= 2;
+            {
+                int width = gFlatHeightmap[0];
+                float amp = 15.0f;
+                int octave = width / 2;
+                while (octave > 16) {
+                    val = (float)val + amp * (1.0f + (float)sin(6.2831855f * ((float)(col * 2) / (float)octave)));
+                    val = (float)val + amp * (1.0f + (float)cos(6.2831855f * ((float)(row * 2) / (float)octave)));
+                    amp *= 0.6f * factor;
+                    octave /= 2;
+                }
+                ((float *)gFlatHeightmap[2])[width * row + col] = (float)val;
             }
-            ((float *)gFlatHeightmap[2])[width * row + col] = (float)val;
         }
     }
 
