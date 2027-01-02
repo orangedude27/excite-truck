@@ -37,7 +37,7 @@ extern unsigned short GXGetTexObjWrapS(void *);
 extern unsigned short GXGetTexObjWrapT(void *);
 extern void *memset(void *, int, unsigned int);
 extern void *memcpy(void *, const void *, unsigned int);
-extern char lbl_8055D110[4];
+extern char sTmpTx8Name[4];
 extern void *operatorNewArray(void *, void *);
 extern char sDrHandleTexName[4];
 extern void *drAllocTexSlot(void *queue);
@@ -714,7 +714,7 @@ void prepareC4TextureForGx(void *textureSource, int formatTag) {
 
   setHeapPendingSize(0x20);
   size = (halfw = ((unsigned short) width) / 2) * height;
-  tmp = (unsigned char *) operatorNewArray((void *) size, lbl_8055D110);
+  tmp = (unsigned char *) operatorNewArray((void *) size, sTmpTx8Name);
   memcpy(tmp, p, (unsigned int) size);
   for (y = 0; (0 + 1) <= (height & 0xFFFFu); y++)
   {
