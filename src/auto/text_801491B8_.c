@@ -3574,6 +3574,7 @@ extern "C" void fn_80150BDC(const void *arg0) {
     }
 }
 #pragma cplusplus off
+#pragma dont_inline on
 /* Constant-zero stub: always reports false / no value (likely a registered callback). */
 /* Constant-zero stub (li r3,0; blr); no direct C callers, so it is only reachable through a registered callback/table. */ s32 alwaysFalseHook(void) { return 0; }
 
