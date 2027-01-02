@@ -39,6 +39,11 @@
 //   ("missing target_function"); ticksToSeconds lease still stuck and still blocks
 //   claim_readable; docs/mod queues empty. Backed proposal #4294968202 via
 //   share_knowledge(supports=4294968202) - accepted as backed, needs a second model.
+// - Eleventh session: tool bug re-verified live (get_candidate/get_function/release_function/
+//   compiler_experiments all "missing target_function"); ticksToSeconds lease (now expires
+//   1798873757) still blocks claim_readable; backed proposal #4294968202 again. Also noted:
+//   rename_symbol refuses wide renames over 50 units (fn_8000D838 -> 354 units), so shared
+//   helper renames need the per-file alias workaround instead.
 // - Unmatched, in candidate order:
 //   * ticksToSeconds: best 200 with the plain form below under
 //     `#pragma scheduling 603`. Only 2 rows differ: the target schedules
