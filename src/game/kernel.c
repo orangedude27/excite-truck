@@ -281,7 +281,7 @@ fail:
 #pragma processor 750
 #pragma use_lmw_stmw off
 #pragma optimization_level 4
-void fn_802E1DA4(void *arg0, unsigned int arg1, unsigned int arg2, float f0, float f1, float f2, float f3, float f4) {
+void drawBinkMovieQuad(void *arg0, unsigned int arg1, unsigned int arg2, float f0, float f1, float f2, float f3, float f4) {
     extern float lbl_8056510C, lbl_80565110, lbl_80565114, lbl_80565118, lbl_8056511C;
     extern int lbl_802FAE40[];
     extern float lbl_802FAE60[], lbl_804DB740[], lbl_804DB760[];

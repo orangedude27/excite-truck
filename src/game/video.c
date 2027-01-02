@@ -1142,7 +1142,7 @@ extern void DrawList_SubmitTriangles(void *, s32, u16 *, s32, u16, u16, u16, u16
 extern void gxSetGlobalAlpha(f32);
 extern void gxInitRenderState(void);
 extern void KERNEL_GetTimeMs(void);
-extern void fn_802E1DA4(void *, u32, u32, f32, f32, f32, f32, f32);
+extern void drawBinkMovieQuad(void *, u32, u32, f32, f32, f32, f32, f32);
 extern const u16 lbl_802FAE28[];
 extern const u8 lbl_805650C8, lbl_805650C9, lbl_805650CA, lbl_805650CB;
 extern const f32 lbl_805650CC, lbl_805650D0, lbl_805650D4, lbl_805650D8, lbl_805650DC, lbl_805650E0;
@@ -1200,7 +1200,7 @@ void drawBinkMovieFrame(f32 p0, f32 p1, f32 p2, f32 p3, void *arg0)
     GXSetColorUpdate(1);
     GXSetAlphaCompare(7, 0, 1, 0, 0);
     temp_r3 = *((u32 **) (((u8 *) temp_r31) + 4));
-    fn_802E1DA4(((u8 *) temp_r31) + 0x50, temp_r3[0], temp_r3[1], p0, p1, p2, p3, lbl_805650D8);
+    drawBinkMovieQuad(((u8 *) temp_r31) + 0x50, temp_r3[0], temp_r3[1], p0, p1, p2, p3, lbl_805650D8);
     gxSetGlobalAlpha(lbl_805650D8);
     GXSetTevSwapMode(0, 0, 0);
     GXSetTevSwapMode(1, 0, 0);
