@@ -272,7 +272,7 @@ extern s32 getRecordEntryCount(void);
 extern f32 getGameTimeSeconds(void);
 extern void applyEffectTimeline(void *);
 extern void __array_delete(void *, void *, s32, s32);
-extern f32 sZeroShared, sOnePointFive, lbl_805616C0, lbl_805616C4;
+extern f32 sZeroShared, sOnePointFive, sEightPointFive, lbl_805616C4;
 extern u8 lbl_8032E190[];
 extern s32 freeObjectIfRequested(s32, s32);
 extern void fn_80128668(void *);
@@ -1848,7 +1848,7 @@ extern "C" void showTargetScorePanel(void *context, s32 param) {
             void *target = *(void **)((u8 *)slotState + 8);
             f32 values[4];
             values[0] = sOnePointFive; /* 1.5 */
-            values[1] = lbl_805616C0; /* 8.5 */
+            values[1] = sEightPointFive; /* 8.5 */
             values[2] = lbl_805616C4; /* 39.0 */
             values[3] = sZeroShared; /* 0.0 */
             if (target != 0) {
