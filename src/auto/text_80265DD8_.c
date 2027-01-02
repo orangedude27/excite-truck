@@ -2329,8 +2329,8 @@ void updateCameraPerFrame(char *cam, unsigned char *useViewIndex, int camIndex)
   if ((*((unsigned int *) &((Camera *) cam)->w144)) != (*((unsigned int *) &((Camera *) cam)->subjectObject)))
   {
     *((int *) &((Camera *) cam)->w144) = *((int *) &((Camera *) cam)->subjectObject);
-    *((unsigned char *) (cam + 0x139)) = 1;
-    *((unsigned char *) (cam + 0x138)) = 1;
+    ((Camera *) cam)->b139 = 1;
+    ((Camera *) cam)->reset = 1;
   }
   if ((((Camera *) cam)->reset) != 0)
   {
