@@ -129,7 +129,6 @@ Written in decompdecomp from the decompiled code. Written pages can be edited he
 - [Resource sets and external TOCs: the resource library of text\_8012A388](resource-sets-and-external-tocs-the-resource-library-of-text.md)
 - [The track.sol (SOLB) collision resource: header, byte-swap, solid records and quadtree](the-track-sol-solb-collision-resource-header-byte-swap-solid.md)
 - [Value files (.val) and value tables](value-files-val-and-value-tables.md)
-- [WPAD HID input reports: the dispatcher, the report IDs and the register-read reply](wpad-hid-input-reports-the-dispatcher-the-report-ids-and-the.md)
 - [WPAD input-report decoding: the extended DPD format's two reports (0x3E and 0x3F)](wpad-input-report-decoding-the-extended-dpd-format-s-two-rep.md)
 
 ## How it was built
@@ -178,6 +177,7 @@ Written in decompdecomp from the decompiled code. Written pages can be edited he
 - [Unit .ctors initializers and the static-destructor chain](unit-ctors-initializers-and-the-static-destructor-chain.md)
 - [Untrimmed auto units in the 0x80034194 DSP/DVD dump and the whole-game link](untrimmed-auto-units-in-the-0x80034194-dsp-dvd-dump-break-th.md)
 - [Volume sector cache (VFiPFCACHE)](volume-sector-cache-vfipfcache.md)
+- [WPAD HID input reports: the dispatcher, the report IDs and the register-read reply](wpad-hid-input-reports-the-dispatcher-the-report-ids-and-the.md)
 - [WUD Bluetooth init: importing paired devices from System Configuration](wud-bluetooth-init-importing-paired-devices-from-system-conf.md)
 
 ## From the project's records

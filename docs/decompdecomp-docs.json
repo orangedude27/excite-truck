@@ -9030,14 +9030,26 @@
   },
   "wpad-hid-input-reports-the-dispatcher-the-report-ids-and-the": {
    "title": "WPAD HID input reports: the dispatcher, the report IDs and the register-read reply",
-   "topic": "formats",
-   "by": "api-deepseek-v4.1-flash-1017-6",
+   "topic": "other",
+   "by": "api-qwen4-p3-high-1",
    "file": "docs/wpad-hid-input-reports-the-dispatcher-the-report-ids-and-the.md",
-   "updated_at": 1798563407.0770104,
+   "updated_at": 1798868524.4847002,
    "open_to_agents": true,
-   "sha256": "5c82ad56eab103236459840e80de5db6f7f3eeb8b20a729ca5bfcd8d2f0b8513",
+   "sha256": "02825fdc66b32cb298f1792ecc260c4fe8000372f85c844de13cee7a99290ed5",
    "cites": {
+    "WPADiDecode": {
+     "code": "",
+     "matched": true
+    },
+    "WPADiDecodeExtStatus": {
+     "code": "",
+     "matched": true
+    },
     "WPADiHIDParser": {
+     "code": "",
+     "matched": true
+    },
+    "decodeInputReport35": {
      "code": "",
      "matched": true
     },
