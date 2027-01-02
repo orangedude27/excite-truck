@@ -178,7 +178,7 @@ void File_checkOpenFiles(void) {
     } while (i < 16);
 }
 #pragma scheduling on
-extern char lbl_8034CF98[];
+extern char sTooManyFilesMsg[];
 /* AllocFileSlot: find a free slot in the open-file table, store the name and handle there, and return its index (or -1/panic if full). */ s32 AllocOpenFileSlot(const char *name, s32 fileHandle) {
     /* Allocate a free slot in the open-file table: copy the name, store the
      * associated handle, and return its index, or -1 if the table is full. */
@@ -200,7 +200,7 @@ extern char lbl_8034CF98[];
         scan += 0x28;
         slotIndex++;
     }
-    Abend_Panic(lbl_8034CF98, name);
+    Abend_Panic(sTooManyFilesMsg, name);
     return -1;
 }
 
