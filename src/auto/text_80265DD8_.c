@@ -2040,7 +2040,7 @@ void Camera_InitMode20Transform(void) {
 #pragma push
 #pragma processor 750
 extern int isArenaEventSlotInUse(int);
-extern float lbl_80563C40, lbl_80563CA0, lbl_80563CA4, lbl_80563CA8, lbl_80563CAC, lbl_80563CB0, lbl_80563CB4, lbl_80563CB8;
+extern float lbl_80563C40, SHAKE_EASE, lbl_80563CA4, lbl_80563CA8, lbl_80563CAC, lbl_80563CB0, lbl_80563CB4, lbl_80563CB8;
  extern float dotProduct3(float,float,float,float,float,float);
    #pragma inline_depth(3)
   #pragma always_inline on
@@ -2134,7 +2134,7 @@ void fn_80268E94(void *arg0, int arg1)
           weight = (t * p) - ((3.0f * t) * t);
         }
         strength = (*((float *) (((char *) arg0) + 0x154))) * weight;
-        if (strength > lbl_80563CA0)
+        if (strength > SHAKE_EASE)
         {
           float f = lbl_80563CA4;
           float s, y1, z1, s3, x1, r;
@@ -2221,7 +2221,7 @@ void fn_80268E94(void *arg0, int arg1)
   }
 }
 
-extern float SHAKE_GAIN, lbl_80563CA0, lbl_80563CC0, lbl_80563CC4, lbl_80563CC8, lbl_80563CCC, lbl_80563CD0, lbl_80563CD4, lbl_80563CD8, lbl_80563CDC, lbl_80563CE0, lbl_80563CE4, lbl_80563CE8, lbl_80563CEC, lbl_80563CF0, lbl_8055C4B0;
+extern float SHAKE_GAIN, SHAKE_EASE, lbl_80563CC0, lbl_80563CC4, lbl_80563CC8, lbl_80563CCC, lbl_80563CD0, lbl_80563CD4, lbl_80563CD8, lbl_80563CDC, lbl_80563CE0, lbl_80563CE4, lbl_80563CE8, lbl_80563CEC, lbl_80563CF0, lbl_8055C4B0;
 extern char lbl_80346848[];
 extern void advanceRegionGroupCursor(void *);
 extern int fn_8026A698(void *, int);
@@ -2244,7 +2244,7 @@ extern void fn_80275B9C(void *, float, float, float);
 extern void fn_80277A14(void *, int);
 extern void Abend_Panic(char *, ...);
 extern int isCrowdCheerCameraMode(int);
-extern float SHAKE_GAIN, lbl_80563CA0, lbl_80563CC0, lbl_80563CC4, lbl_80563CC8, lbl_80563CCC, lbl_80563CD0, lbl_80563CD4, lbl_80563CD8, lbl_80563CDC, lbl_80563CE0, lbl_80563CE4, lbl_80563CE8, lbl_80563CEC, lbl_80563CF0, lbl_8055C4B0, lbl_80563CA4;
+extern float SHAKE_GAIN, SHAKE_EASE, lbl_80563CC0, lbl_80563CC4, lbl_80563CC8, lbl_80563CCC, lbl_80563CD0, lbl_80563CD4, lbl_80563CD8, lbl_80563CDC, lbl_80563CE0, lbl_80563CE4, lbl_80563CE8, lbl_80563CEC, lbl_80563CF0, lbl_8055C4B0, lbl_80563CA4;
 #pragma scheduling invalid_target
 void updateCameraPerFrame(char *p, unsigned char *flag, int arg)
 {
@@ -2320,7 +2320,7 @@ void updateCameraPerFrame(char *p, unsigned char *flag, int arg)
     f3 = (f3 < t) ? (f3) : (t);
     if (((*((unsigned char *) (p + 0x138))) == 0) && ((*((unsigned char *) (p + 0x139))) == 0))
     {
-      *((float *) (p + 0x13c)) = (*((float *) (p + 0x13c))) + (lbl_80563CA0 * (f3 - (*((float *) (p + 0x13c)))));
+      *((float *) (p + 0x13c)) = (*((float *) (p + 0x13c))) + (SHAKE_EASE * (f3 - (*((float *) (p + 0x13c)))));
     }
     else
     {
