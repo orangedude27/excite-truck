@@ -3,8 +3,12 @@ static unsigned char s_wudRegCntName[0x438] = { 1 };
 static char s_wudRegFmt1[0x18] = " ";
 static char s_wudRegFmt2[0x10] = " ";
 static unsigned char s_wudCB_bss[0x6C8];
-static unsigned char s_wudAlarm_bss[0x30];
-static unsigned char s_wudScArray_bss[0x468];
+static struct {
+    unsigned char alarm[0x30];
+    unsigned char scArray[0x468];
+} s_wudAlarm_bss_blk;
+#define s_wudAlarm_bss (s_wudAlarm_bss_blk.alarm)
+#define s_wudScArray_bss (s_wudAlarm_bss_blk.scArray)
 static unsigned char s_wudDiscResp_bss[0x108];
 static unsigned char s_wudWork_bss[0x60];
 static struct {
@@ -1542,6 +1546,8 @@ s32 wudHandlePairingDone(void) {
     return 0;
 }
 
+#pragma push
+#pragma opt_common_subs off
 void wudSyncDeviceFiber(void) {
     u8 temp;
     typedef struct { u8 b[0x6C8]; } WUDBlock;
@@ -1586,8 +1592,8 @@ void wudSyncDeviceFiber(void) {
     }
     case 4: {
         u8 result = 1;
-        WUDDiscResp *dev = (WUDDiscResp *)s_wudDiscResp_bss;
         if (gWudFoundCount) {
+            WUDDiscResp *dev = (WUDDiscResp *)s_wudDiscResp_bss;
             if (memcmp(dev->b + 6, strings + 0x1A0, 0x10) == 0 && (s8)gWudFoundRssi > (s8)state->b[0x68B]) {
                 result = 5;
             }
@@ -1600,14 +1606,17 @@ void wudSyncDeviceFiber(void) {
             timer_state = temp;
             OSRestoreInterrupts(interrupts);
             interval = (timer_state == 3) ? 4 : 2;
-            interrupts = OSDisableInterrupts();
-            timer_state = state->b[0x665];
-            OSRestoreInterrupts(interrupts);
-            if (timer_state == 4) {
+            {
+                WUDBlock *cb = (WUDBlock *)s_wudCB_bss;
                 interrupts = OSDisableInterrupts();
-                timer_state = state->b[0x664];
+                timer_state = cb->b[0x665];
                 OSRestoreInterrupts(interrupts);
-                if (timer_state == 4) state->b[0xC] = 0xE;
+                if (timer_state == 4) {
+                    interrupts = OSDisableInterrupts();
+                    timer_state = cb->b[0x664];
+                    OSRestoreInterrupts(interrupts);
+                    if (timer_state == 4) cb->b[0xC] = 0xE;
+                }
             }
             OSCreateAlarm((OSAlarm *)s_wudAlarm_bss);
             OSSetAlarm((OSAlarm *)s_wudAlarm_bss, (s64)(interval * ((*(u32 *)0x800000F8) >> 2)), (OSAlarmHandler)wudSyncAlarmHandler);
@@ -1633,7 +1642,7 @@ void wudSyncDeviceFiber(void) {
         info->b[0x59] = 1;
         switch (v) {
         case 0: case 2: case 4: case 5:
-            if (state->b[0x669] == 0) {
+            if (s_wudCB_bss[0x669] == 0) {
                 wudRemoveDevice(info->b + 0x40);
                 result = 0x11;
             } else {
@@ -1643,7 +1652,7 @@ void wudSyncDeviceFiber(void) {
             break;
         case 1: case 3:
             WUDiMoveBottomSmpDevInfoPtr_8006B98C(info->b);
-            wudRemoveDevice(**(u8 ***)(state->b + 0x18) + 0x40);
+            wudRemoveDevice(**(u8 ***)(s_wudCB_bss + 0x18) + 0x40);
             result = 0x11;
             break;
         default:
@@ -1655,11 +1664,10 @@ void wudSyncDeviceFiber(void) {
     }
     case 0x11: {
         WUDWork *info = (WUDWork *)s_wudWork_bss;
-        WUDDiscResp *dev = (WUDDiscResp *)s_wudDiscResp_bss;
         info->b[0x59] = 1;
         info->b[0x5B] = (state->b[0x669] != 0);
-        memcpy(info->b + 0x40, dev->b, 6);
-        memcpy(info->b, dev->b + 6, 0x40);
+        memcpy(info->b + 0x40, s_wudDiscResp_bss, 6);
+        memcpy(info->b, s_wudDiscResp_bss + 6, 0x40);
         memset(info->b + 0x46, 0, 0x10);
         state->b[0xC] = 0xF;
         return;
@@ -1854,7 +1862,7 @@ void wudSyncDeviceFiber(void) {
         return;
     }
 }
-
+#pragma pop
 extern u8 wudFiberStack[];
 extern void wudSyncDeviceFiber(void);
 extern void deleteAllDevicesFiber(void);
