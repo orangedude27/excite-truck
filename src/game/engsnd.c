@@ -43,79 +43,90 @@ extern f32 lbl_80563248, lbl_8056324C, lbl_80563250, lbl_80563254;
 #pragma use_lmw_stmw off
 #pragma opt_loop_invariants off
 #pragma scheduling invalid_target
-/* Build an engine-sound collection for car object arg0: allocate 0x158 bytes, install the
+/* Build an engine-sound collection for car object `car`: allocate 0x158 bytes, install the
  * collection vtable (lbl_8033C1E0), register updateEngineSoundLevel once (refcount
  * lbl_8055EDBC), then walk the "engine" value-file section creating one sound entry per
  * matching item with its speed/rpm window and volume-fade config. Returns 0 on OOM. */
-extern "C" void *createEngineSoundCollection(void *arg0) {
+extern "C" void *createEngineSoundCollection(void *car) {
     extern void *createSound3D(void *, s32, void *, void *);
     extern void *createSoundObject(void *, s32);
-    struct Block { void *entry; f32 f04,f08,f0c,f10,f14,f18,f1c,f20,f24,f28,f2c,f30; };
-    struct MyClass { void *vtable; Block blocks[6]; s32 count; void *arg0; f32 f144,f148,f14c,f150,f154; };
     struct M2CKeyObject { virtual void *f2(const char *); virtual void *f3(); virtual void *f4(); virtual void *f5(); virtual void *f6(const char *, s32); };
     struct M2CManager { virtual void *f2(const char *); virtual void *f3(s32); };
     struct M2CItem { virtual const char *f2(); virtual void *f3(); virtual void *f4(); virtual void *f5(const char *); virtual void *f6(); virtual void *f7(); virtual void *f8(); virtual f32 f9(const char *); virtual void *f10(); virtual void *f11(); virtual void *f12(); virtual void *f13(); virtual void *f14(); virtual void *f15(); virtual void *f16(); virtual void *f17(); virtual void *f18(); virtual void *f19(); virtual void *f20(); virtual void *f21(); virtual void *f22(); virtual void *f23(const char *); };
     struct M2CValues { virtual void *f2(); virtual void *f3(); virtual void *f4(); virtual void *f5(); virtual void *f6(); virtual void *f7(); virtual void *f8(); virtual f64 f9(const char *); virtual f32 f10(const char *, f32); };
-    MyClass *result; s32 index; void *manager; void *item; void *text; void *vals; void *object; Block *b_entry; f64 temp_f1;
-    f32 e, d, c, b, a, y, x;
+    struct Block {
+        void *entry; f32 f04,f08,f0c,f10,f14,f18,f1c,f20,f24,f28,f2c,f30;
+        inline void init(void *item, void *owner, void *car, void *&text) {
+            void *e; void *obj; f32 v0, v1, v2, v3, v4, d;
+            memset(this, 0, 0x34);
+            text = ((M2CItem *)item)->f5((const char *)&lbl_8055B52C);
+            obj = M2C_FIELD(owner, void **, 0x140);
+            if (M2C_FIELD(obj, s32 *, 0x1F0) != 0x50) { e = createSound3D(text, 3, (u8 *)obj + 0x118, (u8 *)car + 0x60); entry = e; }
+            else {
+                e = createSoundObject(text, 2);
+                if (e != 0) {
+                    if (getPlayerEntryCount() == 2) {
+                        if ((M2C_FIELD(M2C_FIELD(owner, void **, 0x140), u8 *, 0x260) & 3) == 0) {
+                            if (-1.0f != M2C_FIELD(e, f32 *, 0x64)) { M2C_FIELD(e, u8 *, 0x6C) = 1; M2C_FIELD(e, f32 *, 0x64) = -1.0f; }
+                        } else if (1.0f != M2C_FIELD(e, f32 *, 0x64)) { M2C_FIELD(e, u8 *, 0x6C) = 1; M2C_FIELD(e, f32 *, 0x64) = 1.0f; }
+                    }
+                    if (0.0f != M2C_FIELD(e, f32 *, 0x68)) { M2C_FIELD(e, u8 *, 0x6D) = 1; M2C_FIELD(e, f32 *, 0x68) = 0.0f; }
+                }
+                entry = e;
+            }
+            f30 = 0.0f;
+            e = entry;
+            if (e == 0) { Abend_Log((const char *)&lbl_8033C208, text); M2C_FIELD(owner, s32 *, 0x13C)--; }
+            else {
+                M2C_FIELD(e, s32 *, 0x10) = M2C_FIELD(car, s32 *, 0x1EC);
+                text = ((M2CItem *)item)->f23((const char *)&lbl_8033C1FC);
+                v0 = ((M2CValues *)text)->f10((const char *)&lbl_8055B508, lbl_8056323C);
+                v1 = ((M2CValues *)text)->f10((const char *)&lbl_8055B510, lbl_80563248);
+                v2 = ((M2CValues *)text)->f10((const char *)&lbl_8055B514, lbl_8056324C);
+                v3 = ((M2CValues *)text)->f10((const char *)&lbl_8055B518, lbl_80563250);
+                v4 = ((M2CValues *)text)->f10((const char *)&lbl_8055B51C, lbl_80563254);
+                f1c = v3; f20 = v2;
+                d = 1.0f / (v3 - v4); f24 = d; f28 = 1.0f / (v1 - v2); f2c = v0;
+                text = ((M2CItem *)item)->f23((const char *)&lbl_8055B528);
+                v0 = ((M2CValues *)text)->f10((const char *)&lbl_8055B508, lbl_8056323C);
+                v1 = ((M2CValues *)text)->f10((const char *)&lbl_8055B510, lbl_80563248);
+                v2 = ((M2CValues *)text)->f10((const char *)&lbl_8055B514, lbl_8056324C);
+                v3 = ((M2CValues *)text)->f10((const char *)&lbl_8055B518, lbl_80563250);
+                v4 = ((M2CValues *)text)->f10((const char *)&lbl_8055B51C, lbl_80563254);
+                f08 = v3; f0c = v2;
+                d = 1.0f / (v3 - v4); f10 = d; f14 = 1.0f / (v1 - v2); f18 = v0;
+                f04 = 1.0f / ((M2CItem *)item)->f9((const char *)&lbl_8033C1F0);
+            }
+        }
+    };
+    struct MyClass {
+        void *vtable; Block blocks[6]; s32 count; void *car; f32 f144,f148,f14c,f150,f154;
+        inline void addBlock(void *item, void *car) {
+            void *text;
+            blocks[count++].init(item, this, car, text);
+        }
+    };
+    MyClass *result; s32 index; void *manager; void *item; void *vals; void *object; f64 temp_f1;
     result = (MyClass *)operatorNew(0x158, (const char *)&lbl_8055B500);
     if (result != 0) {
         result->vtable = (void *)&lbl_8033C1E0;
         if (lbl_8055EDBC == 0) { sEngineSoundLevel = sZeroFloatConst; addBgCallback((void *)updateEngineSoundLevel, (const char *)&lbl_8055B520); }
         lbl_8055EDBC++;
-        result->arg0 = arg0; result->count = 0;
-        object = M2C_FIELD(M2C_FIELD(arg0, void **, 0x26C), void **, 0x2134);
+        result->car = car; result->count = 0;
+        object = M2C_FIELD(M2C_FIELD(car, void **, 0x26C), void **, 0x2134);
         object = ((M2CKeyObject *)object)->f2((const char *)&lbl_8033C248);
         ((M2CKeyObject *)object)->f6((const char *)&lbl_8033C238, lbl_8055B4F8);
         manager = getValueFile();
         vals = ((M2CManager *)manager)->f2((const char *)&lbl_8055B53C);
         result->f14c = ((M2CValues *)vals)->f10((const char *)&lbl_8033C22C, lbl_8056323C);
-        result->f144 = ((M2CValues *)vals)->f9((const char *)&lbl_8033C21C);
-        result->f148 = 0.9f * result->f144;
+        temp_f1 = ((M2CValues *)vals)->f9((const char *)&lbl_8033C21C);
+        result->f144 = temp_f1;
+        result->f148 = 0.9f * (f32)temp_f1;
         index = 0;
         goto loop_test;
 loop_body:
         if (strcmp(((M2CItem *)item)->f2(), (const char *)&lbl_8055B534) == 0) {
-            b_entry = &result->blocks[result->count++];
-            memset(b_entry, 0, 0x34);
-            text = ((M2CItem *)item)->f5((const char *)&lbl_8055B52C);
-            void *entry; void *obj = result->arg0;
-            if (M2C_FIELD(obj, s32 *, 0x1F0) != 0x50) { entry = createSound3D(text, 3, (u8 *)obj + 0x118, (u8 *)arg0 + 0x60); b_entry->entry = entry; }
-            else {
-                entry = createSoundObject(text, 2);
-                if (entry != 0) {
-                    if (getPlayerEntryCount() == 2) {
-                        if ((M2C_FIELD(result->arg0, u8 *, 0x260) & 3) == 0) {
-                            if (-1.0f != M2C_FIELD(entry, f32 *, 0x64)) { M2C_FIELD(entry, u8 *, 0x6C) = 1; M2C_FIELD(entry, f32 *, 0x64) = -1.0f; }
-                        } else if (1.0f != M2C_FIELD(entry, f32 *, 0x64)) { M2C_FIELD(entry, u8 *, 0x6C) = 1; M2C_FIELD(entry, f32 *, 0x64) = 1.0f; }
-                    }
-                    if (0.0f != M2C_FIELD(entry, f32 *, 0x68)) { M2C_FIELD(entry, u8 *, 0x6D) = 1; M2C_FIELD(entry, f32 *, 0x68) = 0.0f; }
-                }
-                b_entry->entry = entry;
-            }
-            b_entry->f30 = 0.0f;
-            entry = b_entry->entry;
-            if (entry == 0) { Abend_Log((const char *)&lbl_8033C208, text); result->count--; }
-            else {
-                M2C_FIELD(entry, s32 *, 0x10) = M2C_FIELD(arg0, s32 *, 0x1EC);
-                text = ((M2CItem *)item)->f23((const char *)&lbl_8033C1FC);
-                y = ((M2CValues *)text)->f10((const char *)&lbl_8055B508, lbl_8056323C);
-                x = ((M2CValues *)text)->f10((const char *)&lbl_8055B510, lbl_80563248);
-                a = ((M2CValues *)text)->f10((const char *)&lbl_8055B514, lbl_8056324C);
-                b = ((M2CValues *)text)->f10((const char *)&lbl_8055B518, lbl_80563250);
-                c = ((M2CValues *)text)->f10((const char *)&lbl_8055B51C, lbl_80563254);
-                b_entry->f1c = b; b_entry->f20 = a;
-                d = 1.0f / (b - c); b_entry->f24 = d; b_entry->f28 = 1.0f / (x - a); b_entry->f2c = y;
-                text = ((M2CItem *)item)->f23((const char *)&lbl_8055B528);
-                e = ((M2CValues *)text)->f10((const char *)&lbl_8055B508, lbl_8056323C);
-                a = ((M2CValues *)text)->f10((const char *)&lbl_8055B510, lbl_80563248);
-                x = ((M2CValues *)text)->f10((const char *)&lbl_8055B514, lbl_8056324C);
-                b = ((M2CValues *)text)->f10((const char *)&lbl_8055B518, lbl_80563250);
-                c = ((M2CValues *)text)->f10((const char *)&lbl_8055B51C, lbl_80563254);
-                b_entry->f08 = b; b_entry->f0c = x;
-                d = 1.0f / (b - c); b_entry->f10 = d; b_entry->f14 = 1.0f / (a - x); b_entry->f18 = e;
-                b_entry->f04 = 1.0f / ((M2CItem *)item)->f9((const char *)&lbl_8033C1F0);
-            }
+            result->addBlock(item, car);
         }
         index++;
 loop_test:
