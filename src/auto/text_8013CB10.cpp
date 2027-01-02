@@ -12,7 +12,7 @@ extern "C" s32 isSceneActive(void);
 extern "C" s32 getVehicleSlotIndex(s32);
 extern "C" void pushAwardIfEnabled(s32, s32, s32);
 extern "C" void pushAwardsRaceTimeIfEnabled(s32, s32, f32);
-extern "C" f32 lbl_8056158C, lbl_80561590;
+extern "C" f32 timeBonusDecayPerFrame, lbl_80561590;
 extern "C" f32 s_floatEpsilon[];
 extern "C" u8 lbl_802F93B0[];
 struct SubArray8013D2C4 {
@@ -3034,7 +3034,7 @@ extern "C" void updateChallengeManager(char *manager) {
     if (((ZoneV9_80141574 *)self)->v9() == 0) {
         f32 zero = kZeroScalar;
         f32 now;
-        f32 decayRate = lbl_8056158C;
+        f32 decayRate = timeBonusDecayPerFrame;
         bonusParams = lbl_8042FB3C;
         volumeTable = lbl_802F93B0;
         for (i = 0; i < *(s32 *)(self + 0xBC); i++) {
@@ -3172,7 +3172,7 @@ case 0: break;
             setZoneEntryFirstWord(self, i);
         }
     } else {
-        f32 countdownDelta = *(f32 *)(self + 0x250) - lbl_8056158C;
+        f32 countdownDelta = *(f32 *)(self + 0x250) - timeBonusDecayPerFrame;
         f32 clamped = kZeroScalar;
         clamped = clamped > countdownDelta ? clamped : countdownDelta;
         *(f32 *)(self + 0x250) = clamped;
