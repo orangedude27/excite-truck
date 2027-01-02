@@ -4535,8 +4535,6 @@ miss:
 /* Return 1 if every item in `list` passes its virtual readiness check (vtable
  * slot 0x40), or 0 on the first item that returns 0. */
 extern "C" int allListItemsReady(void *itemList) {
-    /* Return 1 if every item in the list passes its virtual readiness check,
-     * or 0 on the first item that returns 0. */
     class ItemList {
     public:
         virtual void v0();
