@@ -1538,7 +1538,7 @@ extern s32 initLocalizedMessage(void *, void *);
 extern s32 isArenaEventSlotInUse(s32);
 extern u8 lbl_8042FCB4[], lbl_8042FCC0[], lbl_8042FCCC[], lbl_8042FCD8[], lbl_8042FCE4[], lbl_8042FCF0[], lbl_8042FCFC[];
 extern u8 lbl_8055E25C, lbl_8055E25D, lbl_8055E25E, lbl_8055E25F, lbl_8055E260, lbl_8055E261, lbl_8055E262;
-extern f32 lbl_80561680, lbl_80561684, lbl_8056168C, lbl_80561690, lbl_80561694, lbl_80561698, lbl_8056169C;
+extern f32 lbl_80561680, lbl_80561684, lbl_8056168C, lbl_80561690, sZeroPointEight, lbl_80561698, lbl_8056169C;
 extern f64 lbl_805616B0;
 extern u8 lbl_802F9410[];
 extern s32 lbl_802F9458[];
@@ -1686,7 +1686,7 @@ extern "C" s32 fn_8014CA48(s32 a0, s32 a1, s32 a2) {
                     }
                 } else {
                     Text *ta, *tb;
-                    f24 = remapRange(lbl_80561694, sOneScale, lbl_80561648, sOneScale, f24);
+                    f24 = remapRange(sZeroPointEight, sOneScale, lbl_80561648, sOneScale, f24);
                     ta = (Text *)mgr->text((void *)names.a);
                     tb = (Text *)mgr->text((void *)names.b);
                     if (ta != 0 && tb != 0) {
@@ -4600,7 +4600,7 @@ extern s32 findLapNumberElement(s32);
 extern void setLapReadout(s32, s32, s32);
 extern void writeTextNumber(void *, s32, s32);
 extern void *getDifficultySceneType(void);
-extern f32 sEightSeconds, lbl_80561694, lbl_8056168C, lbl_80561710, sOneScale, lbl_80561648, lbl_805616B8, lbl_805616BC, lbl_80561674, lbl_8056163C;
+extern f32 sEightSeconds, sZeroPointEight, lbl_8056168C, lbl_80561710, sOneScale, lbl_80561648, lbl_805616B8, lbl_805616BC, lbl_80561674, lbl_8056163C;
 #pragma cplusplus off
 extern void hudDrawWidgetPair(s32, void *, void *, s32);
 #pragma cplusplus off
@@ -4633,13 +4633,13 @@ extern "C" s32 drawRaceStartInfoPanels(s32 arg0, s32 arg1) {
     s32 r27;
     void *p = getGameStateSub();
     smooth = sEightSeconds;
-    v1 = smooth - lbl_80561694;
+    v1 = smooth - sZeroPointEight;
     v2 = v1 - lbl_8056168C;
     v3 = v2 - lbl_80561710;
-    v4 = v3 - lbl_80561694;
+    v4 = v3 - sZeroPointEight;
     v5 = v4 - lbl_8056168C;
     v6 = v5 - lbl_80561710;
-    v7 = v6 - lbl_80561694;
+    v7 = v6 - sZeroPointEight;
     v9 = v7 - lbl_8056168C;
     x = *(f32 *)((u8 *)p + 0x10);
     { s32 obj; if (GetRacerCount() == 2) obj = *(volatile long *)&raceLayout2P; else obj = *(volatile long *)&raceLayout1P; r28 = ((Dummy *)obj)->method(strings + 0xC34); }
