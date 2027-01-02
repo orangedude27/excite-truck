@@ -50,7 +50,7 @@ extern void GXLoadTexObj(void *, int);
 extern float gCpuLightTexScale;
 extern float lbl_80565040, lbl_80565044, lbl_80565048, lbl_8056504C;
 extern unsigned char cpuLightParams[];
-extern unsigned char lbl_802FACF8[];
+extern unsigned char sCpuLightTexMtx0Template[];
 extern unsigned char sTexMtx2x4Template[];
 extern unsigned char gCpuLightTwoPassAlpha, gAlphaCompareRef;
 #pragma scheduling invalid_target
@@ -165,10 +165,10 @@ void loadCpuLightTexMtxScaled(void) {
     GXLoadTexMtxImm((float *)texMtx, 0x1e, 1);
 }
 #pragma scheduling on
-/* Load texture matrix 0x1E (GX_MTX2x4) from the lbl_802FACF8 template (translation 0.5, 0.5), setting X/Y scale to gCpuLightTexScale (1.0f). */
-/* Load texture matrix 0x1E (GX_MTX2x4) from the lbl_802FACF8 template (translation 0.5, 0.5), setting X/Y scale to gCpuLightTexScale (1.0f). */ void CpuLight_LoadTexMtx0(void) {
+/* Load texture matrix 0x1E (GX_MTX2x4) from the sCpuLightTexMtx0Template template (translation 0.5, 0.5), setting X/Y scale to gCpuLightTexScale (1.0f). */
+/* Load texture matrix 0x1E (GX_MTX2x4) from the sCpuLightTexMtx0Template template (translation 0.5, 0.5), setting X/Y scale to gCpuLightTexScale (1.0f). */ void CpuLight_LoadTexMtx0(void) {
     int texMtx[8];
-    int *texMtxSrc = (int *)lbl_802FACF8;
+    int *texMtxSrc = (int *)sCpuLightTexMtx0Template;
 
     texMtx[0] = texMtxSrc[0];
     texMtx[1] = texMtxSrc[1];
