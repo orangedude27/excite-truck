@@ -3074,7 +3074,7 @@ case 0: break;
                             }
                         } else {
                             switch (testCheckpointCrossing(entry, i)) {
-                              case 0: break;
+                                                            case 0: break;
 
                               case 1: {
                                 updateCarEntryState(entry);
