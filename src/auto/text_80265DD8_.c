@@ -181,7 +181,7 @@ extern float lbl_80563C9C;
 extern char sMode20Transform[];
 extern void freeNewArrayBlock(void);
 extern void destroySubobject(void *, int);
-extern void fn_80268BD4(void *, int, float, float);
+extern void buildPathFrameTransform(void *, int, float, float);
 
 extern char lbl_8055F488;
 extern float cameraScaleMultiplier;
@@ -1933,7 +1933,7 @@ struct InputVec {
 };
 #pragma push
 #pragma processor 750
-void fn_80268BD4(void *out, int arg1, float t, float angle)
+void buildPathFrameTransform(void *out, int arg1, float t, float angle)
 {
   const float *inp = (const float *) arg1;
   const float *b = *((const float *const *) (((const char *) inp) + 0x14));
@@ -1981,9 +1981,9 @@ void fn_80268BD4(void *out, int arg1, float t, float angle)
   PSVECCrossProduct(((char *) out) + 0xC, ((char *) out) + 0x18, out);
 }
 #pragma pop
-/* Initialize a temporary object, apply fn_80268BD4 using sMode19Transform and the context value at +0x1C
+/* Initialize a temporary object, apply buildPathFrameTransform using sMode19Transform and the context value at +0x1C
    with constant parameters lbl_80563C20/lbl_80563C98, then release its resource and destroy the object. */
-/* Camera boot helper: init a temporary line sampler, build a spline frame basis with fn_80268BD4 from the path data and the sampler's +0x1C parameter, then release its resource and destroy it. */ void CameraInitSplineSampler(void) {
+/* Camera boot helper: init a temporary line sampler, build a spline frame basis with buildPathFrameTransform from the path data and the sampler's +0x1C parameter, then release its resource and destroy it. */ void CameraInitSplineSampler(void) {
     struct Object {
         char pad2c[0x2C];
         void *context;
@@ -1993,7 +1993,7 @@ void fn_80268BD4(void *out, int arg1, float t, float angle)
         int field58;
     } object;
     initLineSampler(&object, 0, 0);
-    fn_80268BD4(sMode19Transform, *(int *)((char *)object.context + 0x1C), lbl_80563C20, lbl_80563C98);
+    buildPathFrameTransform(sMode19Transform, *(int *)((char *)object.context + 0x1C), lbl_80563C20, lbl_80563C98);
     if (object.resource != 0) {
         ((void (*)(int))freeNewArrayBlock)(object.resource);
     }
@@ -2004,7 +2004,7 @@ void fn_80268BD4(void *out, int arg1, float t, float angle)
 void Camera_InitMode20Transform(void) {
     /* Build the mode-20 camera transform: sample the camera path at the current
      * distance, fall back to the path's first node when the sample has none, hand
-     * node/fraction/view angle to the transform builder fn_80268BD4, then release
+     * node/fraction/view angle to the transform builder buildPathFrameTransform, then release
      * the sampler's sample buffer and destroy it. */
     #pragma push
     #pragma scheduling 603
@@ -2028,7 +2028,7 @@ void Camera_InitMode20Transform(void) {
     if (sample.node == 0) {
         sample.node = *(int *)((char *)sampler.path + 0x1C);
     }
-    fn_80268BD4(sMode20Transform, sample.node, sample.fraction, lbl_80563C9C);
+    buildPathFrameTransform(sMode20Transform, sample.node, sample.fraction, lbl_80563C9C);
     if (sampler.sampleBuffer != 0) {
         ((void (*)(int))freeNewArrayBlock)(sampler.sampleBuffer);
     }
@@ -2619,7 +2619,7 @@ extern float aiCountToDistance(float);
 extern void samplePathAtDistance(int *, void *, float);
 extern void freeNewArrayBlock(void);
 extern void destroySubobject(void *, int);
-extern void fn_80268BD4(void *, int, float, float);
+extern void buildPathFrameTransform(void *, int, float, float);
 extern float lbl_80563C28;
 extern float lbl_80563C9C;
 extern char sMode20Transform[];
