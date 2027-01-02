@@ -6696,7 +6696,7 @@ void decodeInputReport35(s32 chan, u8 *data)
     u8 _head[0xA0];
     u8 rxBufs[2][RX_BUFFER_SIZE];
     u8 _gap160[0x780 - 0x160];
-    u32 UNK_0x780;
+    u32 extReportEnabled;            /* 0x780 report[3] bit1: extension sends data */
     u8 _gap784[0x788 - 0x784];
     u32 extDisconnected;
     u8 _gap78C[0x7B4 - 0x78C];
@@ -6710,11 +6710,11 @@ void decodeInputReport35(s32 chan, u8 *data)
     s32 status;
     u8 _gap800;
     u8 extType;
-    u8 UNK_0x802;
+    u8 clReportFormat;               /* 0x802 Classic report variant 1/2/3 */
     u8 _gap803[0x806 - 0x803];
     u8 rxBufIndex;
     u8 _gap807[0x851 - 0x807];
-    u8 UNK_0x851;
+    u8 calibCaptured;                /* 0x851 set once the first report's calibration centers are stored */
   } CBView;
   CBView *cb;
   volatile s8 *buf;
@@ -6764,7 +6764,7 @@ void decodeInputReport35(s32 chan, u8 *data)
   }
   memcpy(gWPADRawExtScratch, data + 6, 0x10);
   WPADiDecode(chan, data + 6, 0x10, 0);
-  if (cb->UNK_0x780 != 0)
+  if (cb->extReportEnabled != 0)
   {
     if (cb->extType == 1)
     {
@@ -6775,9 +6775,9 @@ void decodeInputReport35(s32 chan, u8 *data)
       fs->fsAccY = (s16) (((s16) (((s16) (((s16) (data[9] << 2)) & (~3))) | (((s16) (data[11] >> 4)) & 3))) - cb->extCalib.fs.accY0g);
       fs->fsAccZ = (s16) (((s16) (((s16) (((s16) (data[10] << 2)) & (~3))) | (data[11] >> 6))) - cb->extCalib.fs.accZ0g);
       fs->button |= ((~data[11]) & 3) << 13;
-      if (cb->UNK_0x851 == 0)
+      if (cb->calibCaptured == 0)
       {
-        cb->UNK_0x851 = 1;
+        cb->calibCaptured = 1;
         cb->extCalib.fs.stickXCenter = fs->fsStickX;
         cb->extCalib.fs.stickYCenter = fs->fsStickY;
       }
@@ -6813,7 +6813,7 @@ void decodeInputReport35(s32 chan, u8 *data)
     else
       if (cb->extType == 2)
     {
-      switch (cb->UNK_0x802)
+      switch (cb->clReportFormat)
       {
         case 1:
           cl = (WPADCLStatus *) cb->rxBufs[cb->rxBufIndex];
@@ -6862,9 +6862,9 @@ void decodeInputReport35(s32 chan, u8 *data)
 
       }
 
-      if (cb->UNK_0x851 == 0)
+      if (cb->calibCaptured == 0)
       {
-        cb->UNK_0x851 = 1;
+        cb->calibCaptured = 1;
         cb->extCalib.cl.lStickXCenter = cl->clLStickX;
         cb->extCalib.cl.lStickYCenter = cl->clLStickY;
         cb->extCalib.cl.rStickXCenter = cl->clRStickX;
