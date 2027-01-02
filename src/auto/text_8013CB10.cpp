@@ -603,7 +603,7 @@ extern "C" f32 lbl_805614A8;
 extern "C" f32 lbl_805614B0;
 extern "C" f32 PSQUATMultiply(void *, void *);
 #pragma processor 750
-extern "C" s32 fn_8013CBC0(void *arg0, s32 arg1) {
+extern "C" s32 testCheckpointCrossing(void *arg0, s32 arg1) {
 char *__repair_addr;
 
     struct Vec2 { f32 x, y; };
@@ -2970,7 +2970,7 @@ extern "C" f32 floatMax(f32, f32);
 extern "C" f32 floatMin(f32, f32);
 extern "C" void updateCarEntryState(void *);
 extern "C" void fn_801421D8(void *, void *);
-extern "C" s32 fn_8013CBC0(void *, s32);
+extern "C" s32 testCheckpointCrossing(void *, s32);
 extern "C" s32 getEntryInfoValue(s32);
 extern "C" void setZoneEntryFirstWord(void *, s32);
 extern "C" u32 updateResultsOverlayRow(void *, void *);
@@ -3040,7 +3040,7 @@ extern "C" void updateChallengeManager(char *arg0) {
                         if (*(f32 *)(e + 0x84) < f31)
                             *(f32 *)(e + 0x84) = f30;
                         if (*(u8 *)(*(u8 **)(e + 0x104) + 0x1E) != 0) {
-                            switch (fn_8013CBC0(e, i)) {
+                            switch (testCheckpointCrossing(e, i)) {
 case 0: break;
 
                             case 1:
@@ -3061,7 +3061,7 @@ case 0: break;
                             }
                             }
                         } else {
-                            switch (fn_8013CBC0(e, i)) {
+                            switch (testCheckpointCrossing(e, i)) {
 case 0: break;
 
                             case 1: {
