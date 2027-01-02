@@ -884,17 +884,17 @@ extern "C" void runEventScreen(void *listBuilder, int screenIndex)
     virtual void v3();
     virtual void v4();
     virtual void v5();
-    virtual int vfunc_20();
+    virtual int menuKey();
     virtual void v7();
-    virtual int vfunc_28();
+    virtual int state();
     virtual void v9();
     virtual void v10();
     virtual void v11();
-    virtual int vfunc_38();
+    virtual int rankValue();
     virtual void v13();
-    virtual int vfunc_40();
+    virtual int flag40();
     virtual void v15();
-    virtual int vfunc_48();
+    virtual int flag48();
   };
   class Item {
   public:
@@ -904,9 +904,9 @@ extern "C" void runEventScreen(void *listBuilder, int screenIndex)
     virtual void v3();
     virtual int getSubCount();
     virtual Sub *getSub(int idx);
-    virtual int vfunc_20();
+    virtual int valid();
     virtual void v7();
-    virtual int vfunc_28();
+    virtual int state();
   };
   class List {
   public:
@@ -918,9 +918,9 @@ extern "C" void runEventScreen(void *listBuilder, int screenIndex)
   class Handle {
   public:
     virtual void release(int flag);
-    virtual void vfunc_0c(int a, int b, int c);
-    virtual void vfunc_10(int a, int b);
-    virtual int vfunc_14();
+    virtual void add(int a, int b, int c);
+    virtual void setSlot(int a, int b);
+    virtual int count();
   };
 
   int loopIndex;
@@ -990,26 +990,26 @@ extern "C" void runEventScreen(void *listBuilder, int screenIndex)
       for (loopIndex = 0; loopIndex < eventList->getCount(); loopIndex++)
       {
         item = eventList->getItem(loopIndex);
-        selValue = item->vfunc_20();
+        selValue = item->valid();
         allValidBefore = ((allValidBefore != 0) && (selValue != 0)) ? (1) : (0);
         for (subLoop = 0; subLoop < item->getSubCount(); subLoop++)
         {
           sub = item->getSub(subLoop);
-          if (menuValue == sub->vfunc_20())
+          if (menuValue == sub->menuKey())
           {
             itemIndex = loopIndex;
             subIndex = subLoop;
-            beforeFlag40 = sub->vfunc_40();
-            beforeFlag48 = sub->vfunc_48();
+            beforeFlag40 = sub->flag40();
+            beforeFlag48 = sub->flag48();
             beforeValid = selValue;
-            beforeState = item->vfunc_28();
+            beforeState = item->state();
           }
         }
       }
 
       tmpItem = eventList->getItem(itemIndex);
       tmpSub = tmpItem->getSub(subIndex);
-      stateBefore = tmpSub->vfunc_28();
+      stateBefore = tmpSub->state();
       __repair_phase_bab1 = areAllListEntriesValid(eventList);
       unlockInfo = (int) getVehicleByNumber(vehicleParam);
       unlockableBefore = 0;
@@ -1027,7 +1027,7 @@ extern "C" void runEventScreen(void *listBuilder, int screenIndex)
       ((void (*)(int, int)) initLeagueEntry)(((int (*)(void)) getInputNibble)(), 0);
       setExcitePointsCapped(((int (*)(int)) checkPlayerGroupListValid)(0) == 0);
       tmpItem = eventList->getItem(itemIndex);
-      if (tmpItem->vfunc_20() != 0)
+      if (tmpItem->valid() != 0)
       {
         selValue = 0;
       }
@@ -1035,13 +1035,13 @@ extern "C" void runEventScreen(void *listBuilder, int screenIndex)
       {
         tmpItem = eventList->getItem(itemIndex);
         tmpSub = tmpItem->getSub(subIndex);
-        selValue = tmpSub->vfunc_38();
+        selValue = tmpSub->rankValue();
       }
       else
       {
         tmpItem = eventList->getItem(itemIndex);
         tmpSub = tmpItem->getSub(subIndex);
-        selValue = tmpSub->vfunc_38();
+        selValue = tmpSub->rankValue();
       }
       gRankOverride = (void *) selValue;
       memset(resultBuf, 0, 0xB0);
@@ -1056,7 +1056,7 @@ extern "C" void runEventScreen(void *listBuilder, int screenIndex)
         updateCareerResults();
         tmpItem = eventList->getItem(itemIndex);
         tmpSub = tmpItem->getSub(subIndex);
-        stateAfter = tmpSub->vfunc_28();
+        stateAfter = tmpSub->state();
         unlockableAfter = 0;
         if ((recordFlagClear != 0) && (isUnlockableWithinLimits(unlockInfo + 0x2C) != 0))
         {
@@ -1069,15 +1069,15 @@ extern "C" void runEventScreen(void *listBuilder, int screenIndex)
         recordList = (Handle *) constructChassisList(2);
         if ((unlockableBefore == 0) && (unlockableAfter != 0))
         {
-          recordList->vfunc_0c(getUnlockableValue((char *) (unlockInfo + 0x2C)), 1, 0);
+          recordList->add(getUnlockableValue((char *) (unlockInfo + 0x2C)), 1, 0);
           unlockInfo = showUnlockableStatusMessage(((char *) unlockInfo) + 0x2C);
-          recordList->vfunc_10(recordList->vfunc_14() - 1, unlockInfo);
+          recordList->setSlot(recordList->count() - 1, unlockInfo);
         }
         if ((unlockBusyFlag == 0) && (isCarUnlockPending() != 0))
         {
-          recordList->vfunc_0c(getAllExtremesChassisUnlocked(), 1, 0);
+          recordList->add(getAllExtremesChassisUnlocked(), 1, 0);
           unlockBusyFlag = displayCarUnlockStatusMessage();
-          recordList->vfunc_10(recordList->vfunc_14() - 1, unlockBusyFlag);
+          recordList->setSlot(recordList->count() - 1, unlockBusyFlag);
         }
         buildAndPlaySequenceBuffer(achievements[1], achievements[2], recordList, &trackParam);
         if (recordList != 0)
@@ -1090,14 +1090,14 @@ extern "C" void runEventScreen(void *listBuilder, int screenIndex)
         {
           tmpItem = eventList->getItem(itemIndex);
           tmpSub = tmpItem->getSub(subIndex);
-          afterFlag40 = tmpSub->vfunc_40();
+          afterFlag40 = tmpSub->flag40();
           tmpItem = eventList->getItem(itemIndex);
           tmpSub = tmpItem->getSub(subIndex);
-          afterFlag48 = tmpSub->vfunc_48();
+          afterFlag48 = tmpSub->flag48();
           tmpItem = eventList->getItem(itemIndex);
-          afterValid = tmpItem->vfunc_20();
+          afterValid = tmpItem->valid();
           tmpItem = eventList->getItem(itemIndex);
-          loopIndex = tmpItem->vfunc_28();
+          loopIndex = tmpItem->state();
           itemIndex = areAllListEntriesValid(eventList);
           allValidAfter = 1;
           for (loopJ = 0; loopJ < eventList->getCount(); loopJ++)
@@ -1107,7 +1107,7 @@ extern "C" void runEventScreen(void *listBuilder, int screenIndex)
             if (pendingFlag)
             {
               tmpItem = eventList->getItem(loopJ);
-              itemValid = tmpItem->vfunc_20();
+              itemValid = tmpItem->valid();
               if (itemValid != 0)
               {
                 allValidAfter = 1;
