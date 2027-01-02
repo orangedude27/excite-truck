@@ -2969,7 +2969,7 @@ extern "C" void fn_801421C84(void *, s32);
 extern "C" f32 floatMax(f32, f32);
 extern "C" f32 floatMin(f32, f32);
 extern "C" void updateCarEntryState(void *);
-extern "C" void fn_801421D8(void *, void *);
+extern "C" void updateRecordTimeBonus(void *, void *);
 extern "C" s32 testCheckpointCrossing(void *, s32);
 extern "C" s32 getEntryInfoValue(s32);
 extern "C" void setZoneEntryFirstWord(void *, s32);
@@ -3089,7 +3089,7 @@ case 0: break;
                                     *(s32 *)(e + 0x100) = 0;
                                 }
                                 recordCarEntryCheckpoint(e);
-                                fn_801421D8(self, e);
+                                updateRecordTimeBonus(self, e);
                                 if (*(s32 *)(e + 0xE8) == *(s32 *)(cfg + 4)) {
                                     s32 n = (s32)((u8 *)*(void **)(e + 0x104) - *(u8 **)(getCurrentZoneEntry(self) + 4)) / 36;
                                     flag = advanceToNextZone(self) == 0;
@@ -3485,7 +3485,7 @@ done:
 extern "C" f32 getCurrentGameTime(void);
 extern "C" u8 lbl_8042FB3C[];
 #pragma scheduling on
-extern "C" void fn_801421D8(void *arg0, void *arg1) {
+extern "C" void updateRecordTimeBonus(void *arg0, void *arg1) {
     u8 *a = (u8 *)arg0;
     u8 *b = (u8 *)arg1;
     s32 m, n2;
