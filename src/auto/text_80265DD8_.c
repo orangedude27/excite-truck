@@ -2550,17 +2550,17 @@ void updateCameraPerFrame(Camera *cam, unsigned char *useViewIndex, int camIndex
       request = (request < target) ? (request) : (target);
       request = ramp * request;
     bounded = ((((HALF_SECOND - (now - (((Camera *) cam)->startTime))) / HALF_SECOND) < FLOAT_MINUS_ONE)) ? (FLOAT_MINUS_ONE) : ((((HALF_SECOND - (now - (((Camera *) cam)->startTime))) / HALF_SECOND) > FLOAT_ONE) ? (FLOAT_ONE) : ((((HALF_SECOND - (now - (((Camera *) cam)->startTime))) / HALF_SECOND) > FLOAT_ZERO) ? ((((HALF_SECOND - (now - (((Camera *) cam)->startTime))) / HALF_SECOND) * ((FLOAT_MINUS_TWO * ((HALF_SECOND - (now - (((Camera *) cam)->startTime))) / HALF_SECOND)) * ((HALF_SECOND - (now - (((Camera *) cam)->startTime))) / HALF_SECOND))) + ((FLOAT_THREE * ((HALF_SECOND - (now - (((Camera *) cam)->startTime))) / HALF_SECOND)) * ((HALF_SECOND - (now - (((Camera *) cam)->startTime))) / HALF_SECOND))) : ((((HALF_SECOND - (now - (((Camera *) cam)->startTime))) / HALF_SECOND) * ((FLOAT_MINUS_TWO * ((HALF_SECOND - (now - (((Camera *) cam)->startTime))) / HALF_SECOND)) * ((HALF_SECOND - (now - (((Camera *) cam)->startTime))) / HALF_SECOND))) - ((FLOAT_THREE * ((HALF_SECOND - (now - (((Camera *) cam)->startTime))) / HALF_SECOND)) * ((HALF_SECOND - (now - (((Camera *) cam)->startTime))) / HALF_SECOND)))));
-    thresh = (((Camera *) cam)->volume) * bounded;
-    if ((request > CHEER_VOL_MIN) && (request > thresh))
-    {
-      ((Camera *) cam)->startTime = now;
-      ((Camera *) cam)->volume = request;
+          thresh = (cam->volume) * bounded;
+      if ((request > CHEER_VOL_MIN) && (request > thresh))
+      {
+        cam->startTime = now;
+        cam->volume = request;
+      }
     }
-  }
-  else
-  {
-    ((Camera *) cam)->volume = ((Camera *) cam)->startTime = FLOAT_ZERO;
-  }
+    else
+    {
+      cam->volume = cam->startTime = FLOAT_ZERO;
+    }
 }
 void computeCameraTransformForMode(int idx, unsigned int sel, int *out, float *outf) {
 #pragma use_lmw_stmw off
