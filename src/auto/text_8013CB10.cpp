@@ -2988,7 +2988,7 @@ extern "C" void resetZoneEntryCounters(void *);
 extern "C" ZoneState28 getZoneState28Copy(ZoneState28);
 extern "C" s32 advanceToNextZone(void *);
 extern "C" void recordCarEntryCheckpoint(void *);
-extern "C" s32 fn_801427DC(void *, s32);
+extern "C" s32 getZoneEntryBonusScore(void *, s32);
 extern "C" s32 getTimeBonusScore(void *, void *);
 extern "C" void invalidateWidget(void *);
 extern "C" void setSoundObjectVolume2(void *, f32);
@@ -3081,7 +3081,7 @@ case 0: break;
                                 break;
                             }
                             case 2: {
-                                if (*(s32 *)(e + 0xE8) == *(s32 *)(e + 0x100) && getTimeBonusScore(self, e) == fn_801427DC(self, *(s32 *)(self + 0x68))) {
+                                if (*(s32 *)(e + 0xE8) == *(s32 *)(e + 0x100) && getTimeBonusScore(self, e) == getZoneEntryBonusScore(self, *(s32 *)(self + 0x68))) {
                                     *(s32 *)(e + 0x100) = *(s32 *)(e + 0x100) + 1;
                                 } else {
                                     if (*(s32 *)(e + 0x100) > 0)
@@ -3678,7 +3678,7 @@ extern "C" void updateRecordTimeBonus(void *arg0, void *arg1) {
   extern "C" f32 lbl_8042FB3C_arr[8];
 #pragma push
 #pragma processor 750
-extern "C" s32 fn_801427DC(void *arg0, s32 arg1)
+extern "C" s32 getZoneEntryBonusScore(void *arg0, s32 arg1)
 {
   u8 *table;
   f32 scale;
