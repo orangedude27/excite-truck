@@ -8304,7 +8304,10 @@ void idct8x8Block(void *outp, void *stridep, void *inp, void *quantp) {
 
 #pragma push
 #pragma use_lmw_stmw on
-void idct8x8BlockAlt(void *arg0, s32 arg1, void *arg2, void *arg3) {
+/* Register-schedule twin of idct8x8Block (same 8x8 IDCT: dequantize with >>11
+   scaling, row pass into a temporary, column pass): 8-bit pixels at `dst` with
+   `stride` byte intervals, s16 `coefficients`, s32 `quantTable`. */
+void idct8x8BlockAlt(void *dst, s32 stride, void *coefficients, void *quantTable) {
     s32 sp8[64];
     s32 *var_r12;
     s32 *var_r4;
@@ -8397,11 +8400,11 @@ s32 __repair_phase_temp_r24;
     u8 *var_r3;
     s16 *var_r5;
     s32 *var_r6;
-    var_r3 = (u8 *)arg0;
-    var_r5 = (s16 *)arg2;
-    var_r6 = (s32 *)arg3;
-    var_r31 = var_r3 + arg1;
-    temp_r30 = arg1 * 2;
+    var_r3 = (u8 *)dst;
+    var_r5 = (s16 *)coefficients;
+    var_r6 = (s32 *)quantTable;
+    var_r31 = var_r3 + stride;
+    temp_r30 = stride * 2;
     var_r12 = sp8;
     for (var_ctr = 0; var_ctr < 8; var_ctr++) {
         temp_r7 = var_r5[8];
