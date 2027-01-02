@@ -11,6 +11,13 @@ game for units that are already LINKED, so **every** guarded edit to a linked un
 project-wide, comment-only ones included. Edits on the not-yet-linked unit
 `src/auto/text_80034194.c` do land ("every matched function still matches").
 
+**Latest re-verification (readability session):** a readability edit on `src/auto/text_80089E20.c`
+(numeric `case` labels replaced by the `CST_*` enum names already declared in that file) was
+rejected with the identical 8 multiply-defined symbols in `text_80039424.o` and rolled back; the
+matching C is intact. The `target_function`-stripping bug also stands (`polish_function`,
+`get_candidate`, `get_function` all answer `bad arguments ... missing target_function`), so the
+readability change could not be routed through the function-scoped tools either.
+
 ## The three copies
 
 The whole `0x80034194`-`0x80039CE0` DSP/DVD region exists as three near-identical files
@@ -63,9 +70,10 @@ functions use, and declare the callees above and below the range as `extern`), o
   `release_function`, `add_note` and `propose_change` all answer `bad arguments ... missing
   target_function`, so no readable flag can be set and `claim_readable` keeps returning the same
   function (its lease is not renewed, so it expires on its own). `propose_change` confirmed
-  affected this session, which closes the "boundary tools as the fix" route as well.
+  affected, which closes the "boundary tools as the fix" route as well.
 - Working tools: `read_file`, `search_code`, `edit_file` (non-linked units only), `file_status`,
-  `get_claims`, `claim_readable`, `resolve_addresses`, docs tools.
+  `get_claims`, `claim_readable`, `claim_function` (reserves a lease but is a dead end),
+  `resolve_addresses`, docs tools.
 - `rename_symbol` is effectively blocked for anything duplicated across the DSP/DVD and FFT
   units, because a rename rebuilds the linked units too and the link is red.
 
