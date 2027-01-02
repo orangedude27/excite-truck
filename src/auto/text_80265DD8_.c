@@ -2425,9 +2425,9 @@ void updateCameraPerFrame(Camera *cam, unsigned char *useViewIndex, int camIndex
       case 21:
         applyCameraViewMatrix(cam);
         zero = FLOAT_ZERO;
-        ((Camera *) cam)->v120[0] = zero;
-        ((Camera *) cam)->v120[1] = zero;
-        ((Camera *) cam)->v120[2] = zero;
+        cam->v120[0] = zero;
+        cam->v120[1] = zero;
+        cam->v120[2] = zero;
         *useViewIndex = 1;
         break;
 
