@@ -443,7 +443,7 @@ extern void *arenaOverlayVtable[];
 extern void *replayOverlayVtable[];
 extern void *closureOverlayVtable[];
 extern void *postRaceOverlayVtable[];
-extern u8 lbl_802FB640[], sPopup1ArtName[], sUielemsArtName[];
+extern u8 sResmenuLytValName[], sPopup1ArtName[], sUielemsArtName[];
 #pragma cplusplus on
 #pragma push
 #pragma optimize_for_size on
@@ -554,7 +554,7 @@ extern "C" void buildHudOverlays(void) {
             *(void **)object_8 = resultsOverlayVTable;
             *(void **)((u8 *)object_8 + 0x14) = ArtSetGet(sUielemsArtName);
             *(void **)((u8 *)object_8 + 0x18) = ArtSetGet(sPopup1ArtName);
-            *(void **)((u8 *)object_8 + 0x1C) = createSaveObject(lbl_802FB640);
+            *(void **)((u8 *)object_8 + 0x1C) = createSaveObject(sResmenuLytValName);
             ((Dummy *)object_8)->v5();
         }
         *(void **)((u8 *)gOverlayManager + 0x5C) = object_8;
