@@ -393,11 +393,11 @@ void drDrawSurfLayout19(struct SurfDraw *surface) {
 #pragma scheduling invalid_target
 /* Layout-21 drawer: displace each 0x1C-byte vertex along two gSurfAngleTable
  * directions (indices +0x18/+0x19) with the s16 weights at +0xC..+0x17. */
-void drDrawSurfLayout21(void *arg0)
+void drDrawSurfLayout21(void *layout)
 {
     f32 __repair_pin_0 = .0039215686f;
-  s32 count = *((s32 *) (((u8 *) arg0) + 0x1C));
-  u8 *src = *((u8 **) (((u8 *) arg0) + 0x20));
+  s32 count = *((s32 *) (((u8 *) layout) + 0x1C));
+  u8 *src = *((u8 **) (((u8 *) layout) + 0x20));
   f32 b[3];
   f32 *base = (f32 *) gxAllocDisplayListBuffer(count * 12);
   u32 i;
@@ -437,9 +437,9 @@ void drDrawSurfLayout21(void *arg0)
     }
 
     GXSetArray(9, base, 0xC);
-    GXSetArray(0xB, *((void **) (((u8 *) arg0) + 0x24)), 2);
-    GXSetArray(0xD, *((void **) (((u8 *) arg0) + 0x28)), 4);
-    GXCallDisplayList(*((void **) (((u8 *) arg0) + 0x30)), *((u32 *) (((u8 *) arg0) + 0x2C)));
+    GXSetArray(0xB, *((void **) (((u8 *) layout) + 0x24)), 2);
+    GXSetArray(0xD, *((void **) (((u8 *) layout) + 0x28)), 4);
+    GXCallDisplayList(*((void **) (((u8 *) layout) + 0x30)), *((u32 *) (((u8 *) layout) + 0x2C)));
   }
 }
 
