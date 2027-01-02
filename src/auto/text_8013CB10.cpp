@@ -14,7 +14,7 @@ extern "C" void pushAwardIfEnabled(s32, s32, s32);
 extern "C" void pushAwardsRaceTimeIfEnabled(s32, s32, f32);
 extern "C" f32 timeBonusDecayPerFrame, negTimeBonusDecayPerFrame;
 extern "C" f32 s_floatEpsilon[];
-extern "C" u8 lbl_802F93B0[];
+extern "C" u8 bonusBankVolumeLevels[];
 struct SubArray8013D2C4 {
     void **ptr;
     s32 count;
@@ -3036,7 +3036,7 @@ extern "C" void updateChallengeManager(char *manager) {
         f32 now;
         f32 decayRate = timeBonusDecayPerFrame;
         bonusParams = gTimeBonusParams;
-        volumeTable = lbl_802F93B0;
+        volumeTable = bonusBankVolumeLevels;
         for (i = 0; i < *(s32 *)(self + 0xBC); i++) {
             entry = getItemRecord(self, i);
             now = getCurrentGameTime();
