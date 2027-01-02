@@ -3315,7 +3315,7 @@ s32 deleteTextEntryRecord(s32, s32);
 
 #pragma pop
 #pragma push
-extern f32 sTwoPi, lbl_805616E0, lbl_805616E4, lbl_805616E8, lbl_805616B8;
+extern f32 sTwoPi, lbl_805616E0, sEightSeconds, lbl_805616E8, lbl_805616B8;
 extern f32 lbl_805616F8, lbl_80559EC8;
 extern f64 lbl_805616F0;
 extern double sin(double), cos(double), floor(double);
@@ -3392,7 +3392,7 @@ void fn_80150BDC(const void *arg0) {
 
     played = 0;
     f29 = getGreenFlagTimeRemaining();
-    if (*(u8 *)(b + 0x450) == 0 && f29 < lbl_805616E4) {
+    if (*(u8 *)(b + 0x450) == 0 && f29 < sEightSeconds) {
         *(u8 *)(b + 0x450) = 1;
         if (*(void **)(b + 0x44C) != 0 && isChallengeTaskActive() == 0 && getRecordPlayerCount() == 1 && isSceneActive() == 0) {
             void *p = *(void **)(b + 0x44C);
@@ -4600,7 +4600,7 @@ extern s32 findLapNumberElement(s32);
 extern void setLapReadout(s32, s32, s32);
 extern void writeTextNumber(void *, s32, s32);
 extern void *getDifficultySceneType(void);
-extern f32 lbl_805616E4, lbl_80561694, lbl_8056168C, lbl_80561710, sOneScale, lbl_80561648, lbl_805616B8, lbl_805616BC, lbl_80561674, lbl_8056163C;
+extern f32 sEightSeconds, lbl_80561694, lbl_8056168C, lbl_80561710, sOneScale, lbl_80561648, lbl_805616B8, lbl_805616BC, lbl_80561674, lbl_8056163C;
 #pragma cplusplus off
 extern void hudDrawWidgetPair(s32, void *, void *, s32);
 #pragma cplusplus off
@@ -4632,7 +4632,7 @@ extern "C" s32 drawRaceStartInfoPanels(s32 arg0, s32 arg1) {
     s32 r28;
     s32 r27;
     void *p = getGameStateSub();
-    smooth = lbl_805616E4;
+    smooth = sEightSeconds;
     v1 = smooth - lbl_80561694;
     v2 = v1 - lbl_8056168C;
     v3 = v2 - lbl_80561710;
