@@ -8680,7 +8680,7 @@ void fn_80125CC8(u8 *dst, s32 dst_stride, s16 *in, s32 quant_idx, u8 *src, s32 s
 #pragma opt_common_subs on
 #pragma opt_lifetimes on
 #pragma scheduling 750
-void fn_80126018(void *arg0, BitReader8011 *arg1) {
+void decodeCoefficientBlock(void *arg0, BitReader8011 *arg1) {
     s16 coef[64];
     u8 queue[0x94];
     u32 count;
