@@ -20,6 +20,12 @@ extern unsigned int lbl_8055E0F4;
       `*(volatile unsigned int *)&staticDtorListEnd = STATIC_DTOR_LIST_END;`
       written BEFORE `lbl_8055E0F4 = END_OF_TABLE_SENTINEL;` (target wants the F4
       store first), or `#pragma scheduling off` around the two stores.
+      Exact target schedule (m2c-screen/functions/2148764592/comparison.json):
+      bl fn_8000D838 / lis r0,0x7f00 / stw r0,lbl_8055E0F4 / lwz r0,0x14(r1) /
+      lis r3,0xffff / stw r3,lbl_8055E0F0 / mtlr r0 / blr -- r3 (0xffff) is the
+      return value too, one materialization; F4 store comes BEFORE the LR restore.
+      Untested: `unsigned int v = STATIC_DTOR_LIST_END;
+      staticDtorListEnd = v; return v;` to force the single materialization.
    2) .ctors: file_status says ".ctors differs (< the original's, missing from
       yours; > only yours: _ctor_fn_80138BB0_0; | different)" — the original HAS a
       word at 0x802ED188 whose value differs from this function pointer. Siblings
