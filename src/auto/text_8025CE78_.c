@@ -57,7 +57,7 @@ typedef struct { int v[5]; } FlowDesc_8025CE78;
 #define sp40 low.f40
 #define desc low.fd
 #define DS(off) desc[(((off) - 0xB8) >> 2)]
-#define APPEND(v) { int *_d = (int *)(long)gRecordUiDescriptor; ((int *)_d[6])[_d[7]++] = (v); }
+#define APPEND(v) { int *_d = (int *)(long)gRecordUiDescriptor; int _i = _d[7]; int *_a = (int *)_d[6]; _d[7] = _i + 1; _a[_i] = (v); }
 #pragma use_lmw_stmw off
 void fn_8025CE78(void)
 {
