@@ -23,7 +23,7 @@ extern void Camera_InitSplineCursor(void *);
  * dot(point - origin, direction).  The difference is built on the stack as a
  * plain 3-float vector before PSVECDotProduct; the camera code calls it with a
  * terrain ray hit, the ray's start and the ray's (normalised) direction to get
- * the distance the ray travelled (fn_8026A698). */
+ * the distance the ray travelled (updateArenaEventCamera). */
 float pointDistanceAlongDirection(const float *point, const float *origin, const float *direction) {
     float diff[3];
     float xOffset = point[0];
@@ -114,7 +114,7 @@ static inline void Mtx3MultVec_8026A698(const float *m, const float *v, float *o
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
-int fn_8026A698(void *arg0, int arg1) {
+int updateArenaEventCamera(void *arg0, int arg1) {
     char *p = (char *)arg0;
     char *o = *(char **)(p + 0x140);
     char *e = (char *)arenaEventSlots + arg1 * 0x6C;

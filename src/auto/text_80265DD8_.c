@@ -2224,7 +2224,7 @@ void fn_80268E94(void *arg0, int arg1)
 extern float SHAKE_GAIN, SHAKE_EASE, ORBIT_A_RADIUS, ORBIT_A_HEIGHT, ORBIT_SPIN_RATE, ORBIT_C_RATE, ORBIT_C_RATE_SLOPE, ORBIT_C_HEIGHT, ORBIT_C_HEIGHT_SLOPE, ORBIT_C_RADIUS, ORBIT_C_RADIUS_SLOPE, ORBIT_B_HEIGHT, CHEER_MAG_SCALE, CHEER_RAMP, CHEER_VOL_MIN, CROWD_MAG_SCALE;
 extern char sUnrecognizedCameraTypePanicMsg[];
 extern void advanceRegionGroupCursor(void *);
-extern int fn_8026A698(void *, int);
+extern int updateArenaEventCamera(void *, int);
 extern void captureCscriptKeyframe(void *);
 extern void Camera_updateReplaySpin(void *);
 extern void placeCameraMode9(void *);
@@ -2332,7 +2332,7 @@ void updateCameraPerFrame(char *cam, unsigned char *useViewIndex, int camIndex)
       *((float *) (cam + 0x13c)) = f3;
     }
   }
-  if (fn_8026A698(cam, camIndex) == 0)
+  if (updateArenaEventCamera(cam, camIndex) == 0)
   {
     int mode = *((int *) (cam + 0x10));
     switch (mode)
