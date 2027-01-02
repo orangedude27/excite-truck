@@ -2340,7 +2340,7 @@ void updateCameraPerFrame(Camera *cam, unsigned char *useViewIndex, int camIndex
   }
   cam->v040.x = cam->xform0C0.pos.x;
   cam->v040.y = cam->xform0C0.pos.y;
-  ((Camera *) cam)->v040.z = ((Camera *) cam)->xform0C0.pos.z;
+  cam->v040.z = cam->xform0C0.pos.z;
   if (isPhysicsReady() == 0)
   {
     /* Shake amount (+0x13C): SHAKE_GAIN times the followed truck's current speed, clamped to 1.
