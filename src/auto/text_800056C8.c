@@ -169,7 +169,8 @@ void setAllPlayerHudOverlays(s32 overlay) {
     }
 }
 #pragma pop
-/* Bind the active player index, car slot/entry/id pointers and HUD flags in gSessionState; update arena car state when the arena overlay is active. */ void selectPlayerSession(s32 playerIdx) {
+/* Bind the active player index, car slot/entry/id pointers and HUD flags in gSessionState; update arena car state when the arena overlay is active. */
+void selectPlayerSession(s32 playerIdx) {
     u32 *sessionWords;
     void *carEntry;
     s32 carId;
