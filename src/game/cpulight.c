@@ -910,7 +910,12 @@ extern float lbl_80565040, lbl_80565044, lbl_80565048, lbl_8056504C;
 #pragma push
 #pragma small_data off
 extern unsigned char gCpuLightBillboardBatch[];
-void queueLightSprite(void *arg0, void *arg1, float farg0) {
+/** Queues a CPU light sprite: in batch mode it appends the light's transform words to
+ * gCpuLightBillboardBatch and flushes the whole batch as a GX display list once full;
+ * otherwise it draws the sprite immediately from the CPU light texture.
+ * `handle` is the light state, `transform` holds its texture coords (+0x24/+0x2C),
+ * `farg0` is the light's alpha/intensity. */
+void queueLightSprite(void *handle, void *transform, float farg0) {
     unsigned char *g;
     void *data;
     float *coordOut;
@@ -932,8 +937,8 @@ void queueLightSprite(void *arg0, void *arg1, float farg0) {
     unsigned int *dstWords;
     unsigned int *srcWords;
 
-    input = arg1;
-    state = arg0;
+    input = transform;
+    state = handle;
     alpha = farg0;
     if (gCpuLightSpriteBatchMode != 0) {
         g = gCpuLightBillboardBatch;
