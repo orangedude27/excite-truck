@@ -5,7 +5,7 @@
 
 extern s32 operatorNew(s32, void *);
 extern void fn_80128668(void *);
-extern void *sNodeListHead;
+extern void *gCornerNodePool;
 extern char sCornerAllocName[];
 extern void *sCornersName;
 extern const f32 floatZeroPointZero;
@@ -306,7 +306,7 @@ extern "C" void updateVehicleNodeForces(VehicleNode *node, VehicleBody *veh) {
     *(f32 *)((u8 *)obj + 0x24) = zeroVec.z;
 }
 
-/* Allocates one node from the sNodeListHead pool: grows a fresh 64-element
+/* Allocates one node from the gCornerNodePool pool: grows a fresh 64-element
    chunk (zeroed pos/acc, default force/limit scales) when the head chunk is
    full, then returns and count-increments the next element. */
 void *allocNodeFromPool(void) {
@@ -320,7 +320,7 @@ void *allocNodeFromPool(void) {
     } *pool;
     struct NodeChunk *chunk;
 
-    pool = (struct NodePool *)sNodeListHead;
+    pool = (struct NodePool *)gCornerNodePool;
     if (pool->head == 0 || pool->head->count == 64) {
         chunk = (struct NodeChunk *)operatorNew(sizeof(struct NodeChunk), pool->tag);
         if (chunk != 0) {
@@ -364,15 +364,15 @@ void initVehicleNodePool(void) {
         pool->head = 0;
         pool->tag = &sCornersName;
     }
-    sNodeListHead = pool;
+    gCornerNodePool = pool;
 }
 
 #pragma scheduling off
-/* Frees all nodes in the singly linked list whose head is stored in sNodeListHead,
+/* Frees all nodes in the singly linked list whose head is stored in gCornerNodePool,
  * then frees the list head and clears the global pointer. */
-/* Frees every node in the singly linked list headed by sNodeListHead, frees the head, and clears the global pointer. */ void freeNodeList(void) {
+/* Frees every node in the singly linked list headed by gCornerNodePool, frees the head, and clears the global pointer. */ void freeNodeList(void) {
     struct { void *listHead; void *nextNode; void *node; } locals;
-    locals.listHead = sNodeListHead;
+    locals.listHead = gCornerNodePool;
     if (locals.listHead != 0) {
         while ((locals.node = *(void *volatile *)locals.listHead) != 0) {
             locals.nextNode = *(void **)locals.node;
@@ -381,6 +381,6 @@ void initVehicleNodePool(void) {
         }
         fn_80128668(locals.listHead);
     }
-    sNodeListHead = 0;
+    gCornerNodePool = 0;
 }
 #pragma scheduling on
