@@ -2273,9 +2273,9 @@ void updateCameraPerFrame(char *cam, unsigned char *useViewIndex, int camIndex)
   char *subject = (char *) ((Camera *) cam)->subjectObject;
   float rot[3];
   float *offVec = (float *) (subject + 0x30);
-  float t;
-  float f3;
-  float f4;
+  float target;
+  float bounded;
+  float request;
   float ramp;
   float now;
   float magScale;
@@ -2344,17 +2344,17 @@ void updateCameraPerFrame(char *cam, unsigned char *useViewIndex, int camIndex)
     /* Shake amount (+0x13C): SHAKE_GAIN times the followed truck's current speed, clamped to 1.
      * While the camera is not being (re)set the value eases toward that target, after a reset it
      * snaps to it. */
-    t = (*((float *) ((char *) ((Camera *) cam)->subjectObject + 0x25d4)));
-    t = SHAKE_GAIN * t;
-    f3 = FLOAT_ONE;
-    f3 = (f3 < t) ? (f3) : (t);
+    target = (*((float *) ((char *) ((Camera *) cam)->subjectObject + 0x25d4)));
+    target = SHAKE_GAIN * target;
+    bounded = FLOAT_ONE;
+    bounded = (bounded < target) ? (bounded) : (target);
     if ((((Camera *) cam)->reset == 0) && (((Camera *) cam)->b139 == 0))
     {
-      ((Camera *) cam)->f13C = (((Camera *) cam)->f13C) + (SHAKE_EASE * (f3 - (((Camera *) cam)->f13C)));
+      ((Camera *) cam)->f13C = (((Camera *) cam)->f13C) + (SHAKE_EASE * (bounded - (((Camera *) cam)->f13C)));
     }
     else
     {
-      ((Camera *) cam)->f13C = f3;
+      ((Camera *) cam)->f13C = bounded;
     }
   }
   if (updateArenaEventCamera(cam, camIndex) == 0)
@@ -2538,21 +2538,21 @@ void updateCameraPerFrame(char *cam, unsigned char *useViewIndex, int camIndex)
      * (+0x154) while it beats the current one; that level's timestamp is +0x158. */
     now = sCurrentGameTime;
     magScale = CHEER_MAG_SCALE * CROWD_MAG_SCALE;
-    f4 = FLOAT_ONE;
-    f4 = (f4 < (((((Camera *) cam)->f1F0[0]) - now) / ((now - CHEER_RAMP) - now))) ? (f4) : ((((((Camera *) cam)->f1F0[0]) - now) / ((now - CHEER_RAMP) - now)));
-    f4 = (f4 > FLOAT_ZERO) ? (f4) : (FLOAT_ZERO);
-    ramp = FLOAT_ZERO + (f4 * FLOAT_ONE);
-    t = PSVECMag(((char *) ((Camera *) cam)->subjectObject) + 0x26b4);
-    t = t * magScale;
-    f4 = CHEER_RAMP;
-    f4 = (f4 < t) ? (f4) : (t);
-    f4 = ramp * f4;
-    f3 = ((((HALF_SECOND - (now - (((Camera *) cam)->startTime))) / HALF_SECOND) < FLOAT_MINUS_ONE)) ? (FLOAT_MINUS_ONE) : ((((HALF_SECOND - (now - (((Camera *) cam)->startTime))) / HALF_SECOND) > FLOAT_ONE) ? (FLOAT_ONE) : ((((HALF_SECOND - (now - (((Camera *) cam)->startTime))) / HALF_SECOND) > FLOAT_ZERO) ? ((((HALF_SECOND - (now - (((Camera *) cam)->startTime))) / HALF_SECOND) * ((FLOAT_MINUS_TWO * ((HALF_SECOND - (now - (((Camera *) cam)->startTime))) / HALF_SECOND)) * ((HALF_SECOND - (now - (((Camera *) cam)->startTime))) / HALF_SECOND))) + ((FLOAT_THREE * ((HALF_SECOND - (now - (((Camera *) cam)->startTime))) / HALF_SECOND)) * ((HALF_SECOND - (now - (((Camera *) cam)->startTime))) / HALF_SECOND))) : ((((HALF_SECOND - (now - (((Camera *) cam)->startTime))) / HALF_SECOND) * ((FLOAT_MINUS_TWO * ((HALF_SECOND - (now - (((Camera *) cam)->startTime))) / HALF_SECOND)) * ((HALF_SECOND - (now - (((Camera *) cam)->startTime))) / HALF_SECOND))) - ((FLOAT_THREE * ((HALF_SECOND - (now - (((Camera *) cam)->startTime))) / HALF_SECOND)) * ((HALF_SECOND - (now - (((Camera *) cam)->startTime))) / HALF_SECOND)))));
-    thresh = (((Camera *) cam)->volume) * f3;
-    if ((f4 > CHEER_VOL_MIN) && (f4 > thresh))
+    request = FLOAT_ONE;
+    request = (request < (((((Camera *) cam)->f1F0[0]) - now) / ((now - CHEER_RAMP) - now))) ? (request) : ((((((Camera *) cam)->f1F0[0]) - now) / ((now - CHEER_RAMP) - now)));
+    request = (request > FLOAT_ZERO) ? (request) : (FLOAT_ZERO);
+    ramp = FLOAT_ZERO + (request * FLOAT_ONE);
+    target = PSVECMag(((char *) ((Camera *) cam)->subjectObject) + 0x26b4);
+    target = target * magScale;
+    request = CHEER_RAMP;
+    request = (request < target) ? (request) : (target);
+    request = ramp * request;
+    bounded = ((((HALF_SECOND - (now - (((Camera *) cam)->startTime))) / HALF_SECOND) < FLOAT_MINUS_ONE)) ? (FLOAT_MINUS_ONE) : ((((HALF_SECOND - (now - (((Camera *) cam)->startTime))) / HALF_SECOND) > FLOAT_ONE) ? (FLOAT_ONE) : ((((HALF_SECOND - (now - (((Camera *) cam)->startTime))) / HALF_SECOND) > FLOAT_ZERO) ? ((((HALF_SECOND - (now - (((Camera *) cam)->startTime))) / HALF_SECOND) * ((FLOAT_MINUS_TWO * ((HALF_SECOND - (now - (((Camera *) cam)->startTime))) / HALF_SECOND)) * ((HALF_SECOND - (now - (((Camera *) cam)->startTime))) / HALF_SECOND))) + ((FLOAT_THREE * ((HALF_SECOND - (now - (((Camera *) cam)->startTime))) / HALF_SECOND)) * ((HALF_SECOND - (now - (((Camera *) cam)->startTime))) / HALF_SECOND))) : ((((HALF_SECOND - (now - (((Camera *) cam)->startTime))) / HALF_SECOND) * ((FLOAT_MINUS_TWO * ((HALF_SECOND - (now - (((Camera *) cam)->startTime))) / HALF_SECOND)) * ((HALF_SECOND - (now - (((Camera *) cam)->startTime))) / HALF_SECOND))) - ((FLOAT_THREE * ((HALF_SECOND - (now - (((Camera *) cam)->startTime))) / HALF_SECOND)) * ((HALF_SECOND - (now - (((Camera *) cam)->startTime))) / HALF_SECOND)))));
+    thresh = (((Camera *) cam)->volume) * bounded;
+    if ((request > CHEER_VOL_MIN) && (request > thresh))
     {
       ((Camera *) cam)->startTime = now;
-      ((Camera *) cam)->volume = f4;
+      ((Camera *) cam)->volume = request;
     }
   }
   else
