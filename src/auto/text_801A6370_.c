@@ -26,11 +26,11 @@
 //   body. Match count unchanged at 15/20.
 // - Leases held and unsettleable (release_function is broken): ticksToSeconds
 //   (token fb414f6ba68691be948b5e2c; expires 1798873267 — do NOT call
-//   claim_function on it, that RENEWS the lease) and drawBinkMovieQuad at
-//   0x802E1DA4 in src/game/kernel.c
-//   (token 1da515026e5869f672b87d85, from claim_readable; its source has been
-//   fully readable for several sessions - only the flag/lease is stuck). Both
-//   block claim_readable; they must expire or be cleared app-side. Do NOT call
+//   claim_function on it, that RENEWS the lease). The drawBinkMovieQuad lease at
+//   0x802E1DA4 in src/game/kernel.c (token 1da515026e5869f672b87d85) no longer
+//   appears in get_claims — cleared/expired. The remaining lease still blocks
+//   claim_readable (refused even past its expiry timestamp, so likely stuck); it
+//   must expire or be cleared app-side. Do NOT call
 //   claim_function while a lease is held - it RENEWS the lease; claim_readable
 //   refusals do not renew. Backing the tool-bug proposal via share_knowledge was
 //   refused again ("Finding #1 is no longer active"); needs a user-side refresh.
