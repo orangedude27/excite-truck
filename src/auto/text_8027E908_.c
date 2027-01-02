@@ -3637,11 +3637,11 @@ extern "C" void drawCareerIconRing(void *widget) {
 #pragma pop
 
 #pragma cplusplus off
-extern char lbl_8055C86C;
+extern char sNameNumberFormat;
 static inline void fn_802857A8_post(void *entry, const char *name) {
     /* Formats a message naming `name` and this entry's 1-based slot in the entry list, then posts it. */
     char text[0x64];
-    boundedSprintf(text, 0x64, &lbl_8055C86C, name,
+    boundedSprintf(text, 0x64, &sNameNumberFormat, name,
                 fn_80283814_find((void **)ebiEntryList[0], entry, ebiEntryList[1]) + 1);
     activateTrailByName(text);
     addAnimToWaitFor(text);
@@ -3651,7 +3651,7 @@ static inline void fn_802857A8_post(void *entry, const char *name) {
 #pragma cplusplus off
 #pragma dont_inline getCareerManager
 void setupEbiEntry(void *arg0) {
-    extern char lbl_8055C86C;
+    extern char sNameNumberFormat;
     extern unsigned int ebiEntryList[];
     extern char gCareerUiStrings[];
     char *base = gCareerUiStrings;
@@ -3725,7 +3725,7 @@ void setupEbiEntry(void *arg0) {
                     if (c->v14() != 0) {
                         ((Drawer *)getCareerManager())->v12(base + 0x1bc);
                         s = base + 0xb00;
-                        boundedSprintf(tmp0, 0x64, &lbl_8055C86C, s,
+                        boundedSprintf(tmp0, 0x64, &sNameNumberFormat, s,
                             fn_80283814_find((void **)ebiEntryList[0], p, ebiEntryList[1]) + 1);
                         activateTrailByName(tmp0);
                         addAnimToWaitFor(tmp0);
@@ -3736,7 +3736,7 @@ void setupEbiEntry(void *arg0) {
                     if (c->v16() != 0) {
                         ((Drawer *)getCareerManager())->v12(base + 0x1e0);
                         s = base + 0xb10;
-                        boundedSprintf(tmp1, 0x64, &lbl_8055C86C, s,
+                        boundedSprintf(tmp1, 0x64, &sNameNumberFormat, s,
                             fn_80283814_find((void **)ebiEntryList[0], p, ebiEntryList[1]) + 1);
                         activateTrailByName(tmp1);
                         addAnimToWaitFor(tmp1);
@@ -3753,14 +3753,14 @@ void setupEbiEntry(void *arg0) {
                         if (!mode) {
                             ((Drawer *)getCareerManager())->v12(base + 0x1a0);
                             s = base + 0xb24;
-                            boundedSprintf(tmp2, 0x64, &lbl_8055C86C, s,
+                            boundedSprintf(tmp2, 0x64, &sNameNumberFormat, s,
                                 fn_80283814_find((void **)ebiEntryList[0], p, ebiEntryList[1]) + 1);
                             activateTrailByName(tmp2);
                             addAnimToWaitFor(tmp2);
                         } else {
                             ((Drawer *)getCareerManager())->v12(base + 0x180);
                             s = base + 0xb30;
-                            boundedSprintf(tmp3, 0x64, &lbl_8055C86C, s,
+                            boundedSprintf(tmp3, 0x64, &sNameNumberFormat, s,
                                 fn_80283814_find((void **)ebiEntryList[0], p, ebiEntryList[1]) + 1);
                             activateTrailByName(tmp3);
                             addAnimToWaitFor(tmp3);
@@ -3790,11 +3790,11 @@ void setupEbiEntry(void *arg0) {
 }
 
 #pragma cplusplus off
-extern char lbl_8055C86C;
+extern char sNameNumberFormat;
 /* Formats a message naming `name` and this entry's 1-based slot in the entry list, then posts it. */
 static inline void fn_80285CB8_post(void *entry, const char *name) {
     char text[0x64];
-    boundedSprintf(text, 0x64, &lbl_8055C86C, name,
+    boundedSprintf(text, 0x64, &sNameNumberFormat, name,
                 fn_80283814_find((void **)ebiEntryList[0], entry, ebiEntryList[1]) + 1);
     activateTrailByName(text);
     addAnimToWaitFor(text);
