@@ -4202,7 +4202,7 @@ int handleTallyPanelControl(void *tally, int request) {
 #pragma push
 #pragma cplusplus on
 static int fn_80286A34_size(struct Fn80283E28List *l) { return l->count; }
-extern "C" void updateEbiEntryPanel(void *arg0) {
+extern "C" void updateEbiEntryPanel(void *panel) {
     /* Per-frame update of the EBI entry panel: watches the scroll span, refreshes
      * the selected entry's detail fields (name/value/time readouts in
      * gUiMenuState), posts trail messages when a trail finishes, and raises the
@@ -4239,7 +4239,7 @@ extern "C" void updateEbiEntryPanel(void *arg0) {
     struct StatKey { char buf[0x24]; };
     char *strs = (char *)gCareerUiStrings;
     char *base = (char *)&gUiMenuState;
-    char *self = (char *)arg0;
+    char *self = (char *)panel;
     Span *st = *(Span **)(self + 0x20);
     if (st != 0) {
         if (*(unsigned char *)(self + 0x29) == 0) {
