@@ -716,6 +716,61 @@
     }
    }
   },
+  "bink-movie-playback-the-binkmovieinfo-object-its-frame-ring": {
+   "title": "Bink movie playback: the BinkMovieInfo object, its frame ring, and the movie quad draw",
+   "topic": "mechanics",
+   "by": "api-qwen4-p2-high-1",
+   "file": "docs/bink-movie-playback-the-binkmovieinfo-object-its-frame-ring.md",
+   "updated_at": 1798870401.4144797,
+   "open_to_agents": true,
+   "sha256": "3d45bf9826a879cc1b5b694fca175f3babc9a1c12c432b7d07c0bce25001e3e7",
+   "cites": {
+    "BinkMovie_FreeNoop": {
+     "code": "",
+     "matched": true
+    },
+    "BinkMovie_FreeObject": {
+     "code": "",
+     "matched": true
+    },
+    "BinkMovie_Unload": {
+     "code": "",
+     "matched": true
+    },
+    "BinkMovie_Update": {
+     "code": "",
+     "matched": true
+    },
+    "VideoObject_FreeBink": {
+     "code": "",
+     "matched": true
+    },
+    "VideoObject_OpenMovie": {
+     "code": "",
+     "matched": true
+    },
+    "advanceVideoRing": {
+     "code": "",
+     "matched": true
+    },
+    "drawBinkMovieFrame": {
+     "code": "",
+     "matched": false
+    },
+    "drawBinkMovieQuad": {
+     "code": "",
+     "matched": true
+    },
+    "openBinkMovie": {
+     "code": "",
+     "matched": true
+    },
+    "videoRingFlushSlot": {
+     "code": "",
+     "matched": true
+    }
+   }
+  },
   "bluetooth-bte-data-paths-in-text-80068d68-hci-h2-transport-h": {
    "title": "Bluetooth (BTE) data paths in text_80068D68_: HCI H2 transport, HID reports, RFCOMM frames",
    "topic": "other",

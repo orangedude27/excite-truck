@@ -11,6 +11,7 @@ Written in decompdecomp from the decompiled code. Written pages can be edited he
 - [Audio effect gain ramps: threshold envelopes, ramp steps and the 12.20 ramp tables](audio-effect-gain-ramps-threshold-envelopes-ramp-steps-and-t.md)
 - [AXFX exponential reverb (REVERBHI\_EXP)](axfx-exponential-reverb-reverbhi-exp.md)
 - [Ball bodies: allocation, spawn, follow modes, stepping and destruction](ball-bodies-allocation-spawn-follow-modes-stepping-and-destr.md)
+- [Bink movie playback: the BinkMovieInfo object, its frame ring, and the movie quad draw](bink-movie-playback-the-binkmovieinfo-object-its-frame-ring.md)
 - [Boat Models on the Stage](boat-models-on-the-stage.md)
 - [BoneHandleAlloc: deferred bone-table writes via a bump arena](bonehandlealloc-deferred-bone-table-writes-via-a-bump-arena.md)
 - [Bonus listener notification list: bonusListenerList and the bonus-event dispatch](bonus-listener-notification-list-bonuslistenerlist-and-the-b.md)
