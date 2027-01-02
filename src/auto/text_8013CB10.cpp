@@ -3003,7 +3003,7 @@ extern "C" f32 kZeroScalar, lbl_80561498, lbl_805614FC, lbl_80561588;
 extern "C" u8 lbl_8055E1BC;
 extern "C" u8 lbl_8042FB3C[];
 #pragma scheduling on
-extern "C" void fn_80141574(char *arg0) {
+extern "C" void updateChallengeManager(char *arg0) {
     u8 *tab;
     u8 *cfg;
     s32 flag;
@@ -3346,7 +3346,7 @@ extern "C" void setChallengeTimedOutText(char *row) {
 /* ZoneMaster's ring buffer (ZoneMaster::rb, at ZoneMaster+0xC0) hands out its
  * 12-byte records oldest first: this takes the one at the read index and steps
  * the read index on. It returns 0 once head has caught up with tail, which is
- * how the caller knows the buffer has run dry (fn_80141574 loops on it). */
+ * how the caller knows the buffer has run dry (updateChallengeManager loops on it). */
 /* Pop ZoneMaster's ring buffer: return the oldest 12-byte record and advance the read index, or 0 if empty. */ extern "C" void *ringBufPop(RingBuf8013D2C4 *rb) {
     s32 capacity = rb->cap;
     void *entry;
