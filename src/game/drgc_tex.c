@@ -46,7 +46,7 @@ extern char sRenderTagName[];
 extern void selectHeapRing(void);
 extern void *taggedMemAlloc(void *, int);
 extern char sLutDataName[];
-extern char lbl_8034C4E8[];
+extern char sAlphaLutDataName[];
 extern void setHeapPendingSize(int);
 extern void GXInitTexObjCI(void *, void *, unsigned short, unsigned short, int, int, int, int, int);
 extern void GXInitTlutObj(void *, void *, int, unsigned short);
@@ -398,7 +398,7 @@ copied_name:
     clutBytes = clutEntries * 2;
     *(void **)((char *)record + 0x70) = operatorNewArray((void *)clutBytes, sLutDataName);
     setHeapPendingSize(0x20);
-    cursor = (char *)operatorNewArray((void *)clutBytes, lbl_8034C4E8);
+    cursor = (char *)operatorNewArray((void *)clutBytes, sAlphaLutDataName);
     *(void **)((char *)record + 0xC4) = cursor;
     *((char *)record + 0xCC) = 1;
     *(int *)((char *)record + 0xD8) = srcClut;
