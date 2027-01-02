@@ -3032,7 +3032,7 @@ extern "C" void updateChallengeManager(char *manager) {
             scene[0x4A] = 0;
         }
     }
-    if (((ZoneV9_80141574 *)self)->v9() == 0) {
+    if (((ChallengeManagerVTable *)self)->v9() == 0) {
         f32 zero = kZeroScalar;
         f32 now;
         f32 decayRate = timeBonusDecayPerFrame;
