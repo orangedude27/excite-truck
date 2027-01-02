@@ -1685,22 +1685,21 @@ extern void binkFreeFrameTexture();
 void binkClose(Bink *bink) {
     s32 offset;
     s32 i;
-    s32 tick;
+    s32 sharedTick;
     s32 status;
     register s32 zero = 0;
-    s32 localNode;
+    s32 localTickNode;
 
-    /* BinkClose: shut a movie down. */
     if (bink == 0) return;
     binkChangePause(bink, 1); /* BinkChangePause(bink, TRUE) */
-    localNode = (s32)&bink->localNode;
+    localTickNode = (s32)&bink->localNode;
     if (bink->frameCount != zero)
-        tick = *(s32*)&gBinkTick; /* the shared Bink tick object */
+        sharedTick = *(s32*)&gBinkTick;
     else
-        tick = 0;
+        sharedTick = 0;
     /* Unlink both tick nodes; bit 1 is set when the shared tick, having no
      * listener left, cancelled its alarm and freed itself. */
-    status = binkUnregisterTickListeners(zero, localNode, tick, (s32)&bink->tickNode, 1);
+    status = binkUnregisterTickListeners(zero, localTickNode, sharedTick, (s32)&bink->tickNode, 1);
     switch (status) {
     case 2:
         goto status2;
