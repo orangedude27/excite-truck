@@ -924,7 +924,7 @@ int runEntryPageMenu(int *selection, void *collection) {
     extern char gCareerUiStrings[];
     extern int dbgEmptyLabel, sEmptyLabel, sBlankText;
     extern int sPath1Label, sPath2Label, sPath3Label, sPath4Label, sPath5Label;
-    extern int gSavedListEntry, lbl_8055F690;
+    extern int gSavedListEntry, gReturnToEntry;
     extern void *gPendingUnlockEntry;
     extern unsigned char lbl_8055F6A0;
     extern float sFourFloat_805641F8, sFillComplete, sZeroFloat_80564200;
@@ -1313,7 +1313,7 @@ int runEntryPageMenu(int *selection, void *collection) {
     gSelectedEntry = 0;
     gUiEntryList.count = 0;
     gSavedListEntry = 0;
-    lbl_8055F690 = 0;
+    gReturnToEntry = 0;
     *(char *)(state + 0x70) = 0;
     gPendingUnlockEntry = 0;
     widget = &stack.widgets[4];
@@ -1545,7 +1545,7 @@ extern "C" int activateSelectedEntryTrail(void) {
         }
     };
     extern int gSavedListEntry;                  /* the entry of page 0, the list */
-    extern int lbl_8055F690;                  /* the page entry to come back to */
+    extern int gReturnToEntry;                  /* the page entry to come back to */
     extern unsigned char gShownSelectionText[];      /* text shown for the selection */
     int i;
     int index;
@@ -1558,7 +1558,7 @@ extern "C" int activateSelectedEntryTrail(void) {
     if ((*(Object **)((char *)gSelectedEntry + 0x60))->getKey() == 0)
         goto done;                            /* the list entry itself: no further back */
 
-    lbl_8055F690 = gSelectedEntry;              /* remember where to come back to */
+    gReturnToEntry = gSelectedEntry;              /* remember where to come back to */
     if (gSavedListEntry == 0) {                  /* find the list entry once */
         for (i = 0; i < gUiEntryList.count; i++) {
             void *entry = gUiEntryList.items[i];
@@ -1603,7 +1603,7 @@ done:
     return 0;
 }
 #pragma scheduling on
-/* Return to the remembered page entry (lbl_8055F690): save the current
+/* Return to the remembered page entry (gReturnToEntry): save the current
    selection, select that entry in the list and copy its text for display. */
 /* Menu action: return to the remembered page entry, reselect it in the widget list, and copy its text into the menu's display buffer. */ extern "C" int returnToPageEntry(void) {
     class Object {
@@ -1625,7 +1625,7 @@ done:
         }
     };
     extern int gSavedListEntry;                  /* the entry of page 0, the list */
-    extern int lbl_8055F690;                  /* the page entry to come back to */
+    extern int gReturnToEntry;                  /* the page entry to come back to */
     extern unsigned char gShownSelectionText[];      /* text shown for the selection */
     int i;
     int index;
@@ -1639,21 +1639,21 @@ done:
         goto done;
 
     gSavedListEntry = gSelectedEntry;              /* remember the current selection */
-    if (lbl_8055F690 == 0) {
+    if (gReturnToEntry == 0) {
         for (i = 0; i < gUiEntryList.count; i++) {
             void *entry = gUiEntryList.items[i];
             Object *o = *(Object **)((char *)entry + 0x60);
             if (o != 0 && o->getKey() != 0) {
-                lbl_8055F690 = (int)entry;
+                gReturnToEntry = (int)entry;
                 break;
             }
         }
     }
-    if (*(volatile int *)&lbl_8055F690 == 0)
+    if (*(volatile int *)&gReturnToEntry == 0)
         goto done;
 
     {
-        index = ItemFinder::indexOf((void *)lbl_8055F690);
+        index = ItemFinder::indexOf((void *)gReturnToEntry);
         gShownSelectionText[0] = 0;                  /* the shown text goes with the selection */
         if (index < 0 || index >= *(volatile int *)&gUiEntryList.count)
             goto clear;
