@@ -376,7 +376,8 @@ extern int defaultProxer;
  * settings - the floats at 0xD, 0x9 and 0x11 and the id at 0x15 unless it is
  * -1 - to the camera and its slot record, notes the slot with the array
  * manager (sortProxerRowIndices) and updates the camera at once (updateCameraImmediately), unless
- * the camera has only just been started. */ extern "C" void updateCameraMoveFollow(void *self) {
+ * the camera has only just been started. */
+extern "C" void updateCameraMoveFollow(void *self) {
     char *camera = (char *)self;
     int gameState = *(int *)(camera + 0x2610);
     *(char *)(camera + 0x1e9) = 0;
