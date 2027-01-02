@@ -32,6 +32,10 @@
 //   compiler_experiments all "missing target_function"). Also noted: rename_symbol refuses
 //   wide renames over 50 units (fn_8000D838 -> 354 units), so shared helper renames need
 //   the per-file alias workaround instead.
+// - Twelfth session: tool bug re-verified (get_candidate/release_function "missing
+//   target_function"); MY ticksToSeconds lease (token fb414f6b..., expires 1798873757)
+//   still blocks claim_readable this session; proposal #4294968202 already accepted;
+//   docs/mod queues empty; this file is fully named/commented - no file polish left.
 // - Unmatched, in candidate order:
 //   * ticksToSeconds: best 200 with the plain form below under
 //     `#pragma scheduling 603`. Only 2 rows differ: the target schedules
