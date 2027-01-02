@@ -62,6 +62,7 @@ struct RingBuf8013D2C4 {
         return (s32)base + index * 12;
     }
 };
+typedef struct RingBuf8013D2C4 TimeBonusRingBuf;
 extern "C" s32 createSoundObject(void *, s32);
 extern "C" void Abend_Panic(const char *, ...);
 struct Sub134_8013D2C4 {
