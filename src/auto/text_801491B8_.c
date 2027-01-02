@@ -6,7 +6,7 @@ typedef int M2C_UNK;
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((char *)(expr) + (offset)))
 typedef struct { void *pad[6]; void (*call)(void *, f32); } Vtbl18_80149F2C;
 extern f32 lbl_80561654, lbl_80561658, sOnePointTwoFive, lbl_80561660, lbl_80561664;
-extern f32 lbl_80561668, sZeroPointOne, sTwo, sThree, sTwentyFive, lbl_8056167C;
+extern f32 lbl_80561668, sZeroPointOne, sTwo, sThree, sTwentyFive, sFortyFourPointFourFourFourFour;
 extern f32 sZeroShared, sOneScale, sTimerStep;
 extern f32 lbl_80559EB8;
 extern void fn_801683F4(void *, s32);
@@ -6265,7 +6265,7 @@ extern f32 getGlobalTimeScale(void);
 extern f32 sOneScale;
 extern f32 sTimerStep;
 extern f32 lbl_80561654, lbl_80561658, sOnePointTwoFive, lbl_80561660, lbl_80561664;
-extern f32 lbl_80561668, sZeroPointOne, sTwo, sThree, sTwentyFive, lbl_8056167C;
+extern f32 lbl_80561668, sZeroPointOne, sTwo, sThree, sTwentyFive, sFortyFourPointFourFourFourFour;
 extern f32 lbl_80559EB8;
 extern void fn_801683F4(void *, s32);
 extern f32 floorFloat(f32);
