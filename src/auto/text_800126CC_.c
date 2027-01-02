@@ -286,7 +286,7 @@ extern int getCarClassTypeByName(void);
 extern int findChassisClassType(int chassisName);
 extern void assertEveFieldAbsent(char *fieldName, void *fieldChecker, char *ownerName);
 extern int findEventIdByName(void);
-extern float lbl_8056035C;
+extern float kDefaultEveEventValue;
 extern char strEveFieldLeague[];
 extern char strEveFieldTrack[];
 extern char strEveFieldName2[];
@@ -446,7 +446,7 @@ extern "C" void fillEveRecord(void *record, int eventId, void *srcNode, void *pa
   {
     *((int *)(rec + 0x74)) = 1;
   }
-  *((float *)(rec + 0x78)) = lbl_8056035C;
+  *((float *)(rec + 0x78)) = kDefaultEveEventValue;
   *((void **)(rec + 0x7C)) = ((EveVT *)srcNode)->v5C(eveStrings + 0x1C8);
   if ((*((void **)(rec + 0x7C))) != 0)
   {
