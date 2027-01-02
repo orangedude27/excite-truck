@@ -72,7 +72,7 @@ s32 isZoneLiteModeActive(void) {
 }
 
 #pragma dont_inline on
-void fn_802A9090(f32 *pos, f32 *dir)
+void updateZoneLiteOrientation(f32 *pos, f32 *dir)
 {
   struct V2
   {
@@ -181,7 +181,7 @@ extern volatile f32 gZoneLitePlaneNormal[2];
 extern char sZoneLiteTextureName[];
 extern s32 isResourceRegistered(s32);
 extern void findDecalTrackCrossing(void *, void *);
-extern void fn_802A9090();
+extern void updateZoneLiteOrientation();
 extern s32 mrModelCreateFromPath(s32, s32, s32);
 extern s32 RegisterTextureByName(void *, s32);
 extern void resetZoneLiteDisplay(void);
@@ -215,7 +215,7 @@ void initZoneLiteDisplay(void) {
             i++;
             slot += 2;
         } while (i < 4U);
-        fn_802A9090(&gZoneLiteCrossPos, &gZoneLitePlaneNormal);
+        updateZoneLiteOrientation(&gZoneLiteCrossPos, &gZoneLitePlaneNormal);
         gZoneLiteForceSlot = 0;
         gZoneLiteTextureId = RegisterTextureByName(sZoneLiteTextureName, 0);
         resetZoneLiteDisplay();
@@ -339,10 +339,10 @@ void resetZoneLiteDisplay(void) {
     }
 }
 #pragma pop
-/* Tail-call thunk to fn_802A9090: updates the ZoneLite display orientation from a
+/* Tail-call thunk to updateZoneLiteOrientation: updates the ZoneLite display orientation from a
  * (pos, dir) pair projected onto the terrain. */
 void zoneLiteOrientationUpdateThunk(f32 *pos, f32 *dir) {
-    fn_802A9090(pos, dir);
+    updateZoneLiteOrientation(pos, dir);
 }
 
 /* Set the global flag read when choosing a model slot in zone-lite mode. */
