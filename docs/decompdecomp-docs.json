@@ -1410,6 +1410,21 @@
     }
    }
   },
+  "challenge-manager-per-frame-update-modes-and-the-checkpoint": {
+   "title": "Challenge Manager: per-frame update, modes and the checkpoint race",
+   "topic": "mechanics",
+   "by": "api-qwen4-p1-high-2",
+   "file": "docs/challenge-manager-per-frame-update-modes-and-the-checkpoint.md",
+   "updated_at": 1798866324.546229,
+   "open_to_agents": true,
+   "sha256": "4ee5f71923f29995258c12364cf2ebe8744218a9b681f3b92cba8c0065227856",
+   "cites": {
+    "updateChallengeManager": {
+     "code": "",
+     "matched": true
+    }
+   }
+  },
   "collision-shape-creation-ring-tube-sphr-box-polyvol": {
    "title": "Collision shape creation (RING, TUBE, SPHR, BOX, polyvol)",
    "topic": "mechanics",
