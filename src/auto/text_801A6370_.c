@@ -233,7 +233,8 @@ void resetCarPoseAndInitCameraFields(void *object) {
 }
 
 #pragma opt_propagation off
-/* Reset the camera's followed move record and its runtime state: clear the 0x2700 record buffer, zero the move state/timer and the pose scalars (0x2708-0x2734, with 0x2738/0x273C at 1.0), clear the last game state (0x2778 = 4) and stamp the state-entry time (0x277C), then mark the move running if it is flagged as attached. */ void initCameraFields(void *camera) {
+/* Reset the camera's followed move record and its runtime state: clear the 0x2700 record buffer, zero the move state/timer and the pose scalars (0x2708-0x2734, with 0x2738/0x273C at 1.0), clear the last game state (0x2778 = 4) and stamp the state-entry time (0x277C), then mark the move running if it is flagged as attached. */
+void initCameraFields(void *camera) {
     *(int *)((char *)camera + 0x2778) = 4;
     *(void **)((char *)camera + 0x277C) = KERNEL_GetTimeMs();
     *(float *)((char *)camera + 0x273C) = 1.0f;
