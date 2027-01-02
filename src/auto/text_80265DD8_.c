@@ -2221,7 +2221,7 @@ void fn_80268E94(void *arg0, int arg1)
   }
 }
 
-extern float SHAKE_GAIN, SHAKE_EASE, ORBIT_A_RADIUS, ORBIT_A_HEIGHT, ORBIT_SPIN_RATE, ORBIT_C_RATE, lbl_80563CD0, lbl_80563CD4, lbl_80563CD8, lbl_80563CDC, lbl_80563CE0, lbl_80563CE4, lbl_80563CE8, lbl_80563CEC, lbl_80563CF0, lbl_8055C4B0;
+extern float SHAKE_GAIN, SHAKE_EASE, ORBIT_A_RADIUS, ORBIT_A_HEIGHT, ORBIT_SPIN_RATE, ORBIT_C_RATE, ORBIT_C_RATE_SLOPE, lbl_80563CD4, lbl_80563CD8, lbl_80563CDC, lbl_80563CE0, lbl_80563CE4, lbl_80563CE8, lbl_80563CEC, lbl_80563CF0, lbl_8055C4B0;
 extern char lbl_80346848[];
 extern void advanceRegionGroupCursor(void *);
 extern int fn_8026A698(void *, int);
@@ -2244,7 +2244,7 @@ extern void fn_80275B9C(void *, float, float, float);
 extern void fn_80277A14(void *, int);
 extern void Abend_Panic(char *, ...);
 extern int isCrowdCheerCameraMode(int);
-extern float SHAKE_GAIN, SHAKE_EASE, ORBIT_A_RADIUS, ORBIT_A_HEIGHT, ORBIT_SPIN_RATE, ORBIT_C_RATE, lbl_80563CD0, lbl_80563CD4, lbl_80563CD8, lbl_80563CDC, lbl_80563CE0, lbl_80563CE4, lbl_80563CE8, lbl_80563CEC, lbl_80563CF0, lbl_8055C4B0, lbl_80563CA4;
+extern float SHAKE_GAIN, SHAKE_EASE, ORBIT_A_RADIUS, ORBIT_A_HEIGHT, ORBIT_SPIN_RATE, ORBIT_C_RATE, ORBIT_C_RATE_SLOPE, lbl_80563CD4, lbl_80563CD8, lbl_80563CDC, lbl_80563CE0, lbl_80563CE4, lbl_80563CE8, lbl_80563CEC, lbl_80563CF0, lbl_8055C4B0, lbl_80563CA4;
 #pragma scheduling invalid_target
 void updateCameraPerFrame(char *p, unsigned char *flag, int arg)
 {
@@ -2464,7 +2464,7 @@ void updateCameraPerFrame(char *p, unsigned char *flag, int arg)
       {
         float a, b, c;
         m = lbl_80563C20;
-        c = ORBIT_C_RATE + (m * lbl_80563CD0);
+        c = ORBIT_C_RATE + (m * ORBIT_C_RATE_SLOPE);
         b = lbl_80563CD4 + (m * lbl_80563CD8);
         a = lbl_80563CDC + (m * lbl_80563CE0);
         fn_80275B9C(p, a, b, c);
