@@ -1117,6 +1117,9 @@ extern f32 lbl_80563F24;
 extern f32 lbl_80563F28;
 #pragma push
 #pragma processor 750
+/* Camera mode 9 (follow camera): builds a smoothed look direction from the car toward a point above it,
+ * places the camera behind that at a distance scaled by the car's speed, keeps it above the ground and
+ * hands position/target to the look-at builder; the FOV comes from scaleScalarByCameraPitch. */
 void placeCameraMode9(Car *car) {
     f32 f0;
     register f32 f7;
