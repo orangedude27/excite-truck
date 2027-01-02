@@ -208,7 +208,7 @@ extern "C" void *destroyStreamObject(void *obj, s32 shouldFree) {
     struct ChildDummy {
         virtual void dispose(s32) = 0;
     };
-    u8 *cursor;
+    u8 *childCursor;
     void *child;
     s32 index;
 
@@ -218,14 +218,14 @@ extern "C" void *destroyStreamObject(void *obj, s32 shouldFree) {
      * through MemFreeRing when shouldFree > 0.  Returns obj. */
     if (obj != NULL) {
         *(s32 *)obj = (s32)&sStreamObjectVtable[0];
-        cursor = (u8 *)obj;
+        childCursor = (u8 *)obj;
         index = 0;
         goto check;
     loop:
-        child = *(void **)(cursor + 0x14);
+        child = *(void **)(childCursor + 0x14);
         if (child != NULL)
             ((ChildDummy *)child)->dispose(1);
-        cursor += 4;
+        childCursor += 4;
         index += 1;
     check:
         if (index < *(s32 *)((u8 *)obj + 0x28))
