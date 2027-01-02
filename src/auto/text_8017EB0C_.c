@@ -7,7 +7,7 @@ extern int lbl_804348C0[];
 extern int lbl_8055E4A0;
 extern int lbl_8055E4A4;
 extern int lbl_8055E4A8;
-void fn_8017EB0C(void)
+void initUnitStateDefaultsEB0C(void)
 {
   int v;
   fn_8000D838(&lbl_8055E498);
