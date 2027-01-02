@@ -149,7 +149,7 @@ static struct Fn80283E28Obj *fn_80283E28_get(struct Fn80283E28List *l, int i) {
     if (i >= 0 && i < l->count && l->items[i]->sub != 0) return l->items[i];
     return 0;
 }
-extern char lbl_8034862C[];
+extern char sEventPathNoBestText[];
 extern int gSelectedRecordId;
 extern int fn_80128668();
 extern void initCareerManager(void);
@@ -2766,7 +2766,7 @@ extern "C" int selectNextEbiRecord(void) {
                     getStatCurrentValue(tmp);
                     formatTime(base + 0x140, 0x14, 3);
                 } else {
-                    s = (const char *)getLocalizedText((int)lbl_8034862C);
+                    s = (const char *)getLocalizedText((int)sEventPathNoBestText);
                     d = base + 0x140;
                     n = 0x14;
                     goto copyIcon;
@@ -2868,7 +2868,7 @@ extern "C" int selectPreviousEbiRecord(void) {
                     getStatCurrentValue(tmp);
                     formatTime(base + 0x140, 0x14, 3);
                 } else {
-                    s = (const char *)getLocalizedText((int)lbl_8034862C);
+                    s = (const char *)getLocalizedText((int)sEventPathNoBestText);
                     d = base + 0x140;
                     n = 0x14;
                     goto copyIcon;
@@ -4421,7 +4421,7 @@ static inline void fn_80286A34_select(int idx) {
                 getStatCurrentValue(tmp);
                 formatTime(base + 0x140, 0x14, 3);
             } else {
-                s = (char *)getLocalizedText((int)lbl_8034862C);
+                s = (char *)getLocalizedText((int)sEventPathNoBestText);
                 d = base + 0x140;
                 for (c = 0x14;;) { char ch = *s++; *d++ = ch; if (ch == 0) break; if (--c <= 0) { d[-1] = 0; break; } }
             }
