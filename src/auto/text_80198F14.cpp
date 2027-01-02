@@ -1668,21 +1668,6 @@ extern "C" s32 getShapeMatrix(void *obj) {
     return ((s32 *)obj)[0xC / 4];
 }
 
-#pragma always_inline on
-static inline s32 isCarBody(void *body) {
-    if (body != NULL) {
-        switch (*(s32 *)((u8 *)body + 0x10)) {
-        case 0x4E434152:
-        case 0x43415220:
-        case 0x41434152:
-        case 0x50434152:
-            return 1;
-        }
-    }
-    return 0;
-}
-#pragma always_inline reset
-
 extern f32 lbl_80562340, lbl_80562344, lbl_8055A4C0;
 extern "C" f32 PSVECSquareDistance(const Vec *, const Vec *);
 extern "C" s32 fn_8019BD54(void *arg0, void *arg1, s32 arg2_raw, s32 arg3_raw) {
@@ -1795,9 +1780,9 @@ extern "C" s32 fn_8019BD54(void *arg0, void *arg1, s32 arg2_raw, s32 arg3_raw) {
     void *bodyB = *(void **)((u8 *)arg1 + 4);
     u32 inside = 0;
 
-    spherePos.x = *(f32 *)((u8 *)arg0 + 0x34);
-    spherePos.y = *(f32 *)((u8 *)arg0 + 0x38);
-    spherePos.z = *(f32 *)((u8 *)arg0 + 0x3C);
+    spherePos.x = ((f32 *)arg0)[0x34 / 4];
+    spherePos.y = ((f32 *)arg0)[0x38 / 4];
+    spherePos.z = ((f32 *)arg0)[0x3C / 4];
     {
         f32 dx = spherePos.x - mat[9];
         f32 dy = spherePos.y - mat[10];
@@ -1941,20 +1926,54 @@ extern "C" s32 fn_8019BD54(void *arg0, void *arg1, s32 arg2_raw, s32 arg3_raw) {
         if (bodyB != NULL && bodyA != NULL) {
             s32 f1 = *(s32 *)((u8 *)arg1 + 0x1C);
             s32 f0 = *(s32 *)((u8 *)arg0 + 0x1C);
-            s32 mask = ((f1 & 4) == (f0 & 4)) ? 3 : 1;
+            s32 mask = (-(s32)(((u32)~(f1 ^ f0) >> 2U) & 1U) & 2) | 1;
             s32 b1 = (f1 & mask) != 0;
             s32 b0 = (f0 & mask) != 0;
-            if ((b1 && isCarBody(bodyA)) || (b0 && isCarBody(bodyB))) {
-                f32 scale = lbl_8055A4C0;
-                f32 t = lbl_80562344 * (PSVECDotProduct((const Vec *)((u8 *)bodyA + 0x54), (const Vec *)((u8 *)bodyB + 0x54)) - fltHalf);
-                f32 clamped = (s_floatOne < t) ? s_floatOne : t;
-                clamped = (clamped > s_floatZero) ? clamped : s_floatZero;
-                scale *= clamped;
-                if (b0) {
-                    f30 = scale;
+            if (b1) {
+                s32 okA;
+                if (bodyA == NULL) goto carA_false;
+                switch (*(s32 *)((u8 *)bodyA + 0x10)) {
+                case 0x4E434152:
+                case 0x43415220:
+                case 0x41434152:
+                case 0x50434152:
+                    okA = 1;
+                    break;
+                default:
+                carA_false:
+                    okA = 0;
+                    break;
                 }
-                if (b1) {
-                    f29 = scale;
+                if (okA != 0) goto car_hit;
+            }
+            if (b0) {
+                s32 okB;
+                if (bodyB == NULL) goto carB_false;
+                switch (*(s32 *)((u8 *)bodyB + 0x10)) {
+                case 0x4E434152:
+                case 0x43415220:
+                case 0x41434152:
+                case 0x50434152:
+                    okB = 1;
+                    break;
+                default:
+                carB_false:
+                    okB = 0;
+                    break;
+                }
+                if (okB != 0) {
+                car_hit:
+                    f32 scale = lbl_8055A4C0;
+                    f32 t = lbl_80562344 * (PSVECDotProduct((const Vec *)((u8 *)bodyA + 0x54), (const Vec *)((u8 *)bodyB + 0x54)) - fltHalf);
+                    f32 clamped = (s_floatOne < t) ? s_floatOne : t;
+                    clamped = (clamped > s_floatZero) ? clamped : s_floatZero;
+                    scale *= clamped;
+                    if (b0) {
+                        f30 = scale;
+                    }
+                    if (b1) {
+                        f29 = scale;
+                    }
                 }
             }
         }
