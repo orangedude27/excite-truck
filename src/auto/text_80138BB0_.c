@@ -35,7 +35,13 @@ extern unsigned int lbl_8055E0F4;
    do NOT call claim_function/claim_readable while holding it — polling may renew the
    lease; only time releases it. After the harness fix: compile_and_diff from the 406
    baseline (77fb4735b25b) and settle the .ctors word. */
-/* TOOL STATE (re-verified next session): release_function(move_on) still fails
+/* TOOL STATE (re-verified again, later session): get_candidate, release_function
+   (move_on + token) and claim_readable all still fail/refuse; lease on
+   registerDtor_8055E0E8 (expires_at 1798875543) held the session's only claim,
+   claim_readable and claim_mod confirmed nothing else claimable; docs/facts all
+   current. No compile possible; next session: retry release once the lease has
+   expired, then claim_readable.
+   Older TOOL STATE (re-verified next session): release_function(move_on) still fails
    with "bad arguments: missing target_function"; claim_readable is refused while
    the lease is held and does NOT renew it (expires_at unchanged across polls), so
    only waiting for expires_at releases the lease. The target_function-stripping bug still stands
