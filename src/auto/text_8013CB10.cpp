@@ -3496,6 +3496,10 @@ done:
 extern "C" f32 getCurrentGameTime(void);
 extern "C" u8 lbl_8042FB3C[];
 #pragma scheduling on
+/* Recomputes a challenge record's time-bonus rank from the current game time
+ * and the zone entry's bonus fields: sets the record's state word at +0 to
+ * 3 (rank matches), 2 (rank positive) or 1, and copies the zone entry's
+ * fields into record+0x5C/+0x48/+0x4C. */
 extern "C" void updateRecordTimeBonus(void *arg0, void *arg1) {
     u8 *a = (u8 *)arg0;
     u8 *b = (u8 *)arg1;
