@@ -1294,6 +1294,9 @@ extern void transformPoint(void *, void *, void *);
 extern void mat33Mul(void *, void *, void *);
 extern void buildLookAtMatrixCore(f32 *, f32 *, f32 *, f32 *);
 #pragma opt_common_subs off
+/* Camera mode 17 (debug/free camera): builds the camera transform from the shared sCurrentDebugMatrix
+ * (look-at the subject in mode 3, transform a point in mode 4, plain copy otherwise), clears the sound
+ * points, publishes the FOV and snapshots the transform into lbl_8049A1C0. */
 void applyDebugCameraTransform(void *arg0) {
     typedef struct { u32 v[8]; } Block8;
     typedef struct { u32 v[2]; } Block2;
