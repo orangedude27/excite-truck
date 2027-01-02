@@ -213,7 +213,7 @@ extern "C" void *createUIObjects(void);
 extern "C" const char *getEventNameById(unsigned int);
 extern "C" void *gCareerManager;
 extern "C" char lbl_80347E50[];
-extern "C" char lbl_8055C798;
+extern "C" char sBronzeText;
 extern "C" char lbl_8055C7A0;
 extern "C" char lbl_8055C7A8;
 extern "C" char lbl_8055C7B0;
@@ -243,7 +243,7 @@ extern "C" void initCareerManager(void) {
     idName = getEventNameById(0x180302);
     ((InitObj *)gCareerManager)->v1(idName, base+0x58, 2);
     ((InitObj *)gCareerManager)->v1(base+0x68, base+0x58, 1);
-    ((InitObj *)gCareerManager)->v1(&lbl_8055C798, base+0x78, 0);
+    ((InitObj *)gCareerManager)->v1(&sBronzeText, base+0x78, 0);
     ((InitObj *)gCareerManager)->v1(&lbl_8055C7A0, base+0x78, 1);
     ((InitObj *)gCareerManager)->v1(&lbl_8055C7A8, base+0x78, 2);
     ((InitObj *)gCareerManager)->v1(base+0x88, base+0x78, 3);
