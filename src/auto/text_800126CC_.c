@@ -45,7 +45,6 @@ typedef struct VT_8001335C {
 typedef struct Obj_8001335C { VT_8001335C *vt; } Obj_8001335C;
 #define VCALL_8001335C(o, slot) ((Vfn_8001335C)((*(void ***)(o))[slot]))
 #pragma scheduling invalid_target
-/* Look up mode info entry by id in modeInfoTable (5 entries * 0x14); abort if not found. */
 /* Look up the mode-info entry for a mode id in modeInfoTable (5 entries of 0x14
  * bytes); panic if the id is not found. */
 void *lookupModeInfoEntry(int modeId) DECOMP_DONT_INLINE {
