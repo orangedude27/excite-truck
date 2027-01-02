@@ -171,7 +171,7 @@ char *float2str_8002620C(long double num, char *buff, print_format format)
         *--p = sign;
         *--p = format.conversion_char;
 
-        if (buff - p + format.precision > 509) {
+        if (buff - p + format.precision > MAX_FLOAT_PRECISION) {
             return 0;
         }
 
