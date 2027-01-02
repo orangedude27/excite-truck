@@ -330,11 +330,12 @@ void drawBinkMovieQuad(void *movie, unsigned int frameWidth, unsigned int frameH
     if (globalAlpha >= alphaClampMax) alphaByte = 0xFF;
     else if (globalAlpha <= alphaClampMin) alphaByte = 0;
     else alphaByte = (unsigned char)(alphaBias + alphaScale * globalAlpha);
-    switch (*(int *)((char *)movie + 0x140)) {
+    switch (*(int *)((char *)movie + 0x140)) {  /* +0x140: extra overlay-texture layer flag; 0 = none */
     default: hasExtraTex = 1; break;
     case 0: hasExtraTex = 0; break;
     }
-    *(int *)((char *)movie + *(int *)((char *)movie + 0x114) * 4 + 0x1D0) = 1;
+    /* mark the current video-ring slot's buffer flag (+0x1D0) used: its decoded payload is live */
+    *(int *)((char *)movie + *(int *)((char *)movie + 0x114) * 4 + 0x1D0) = 1;  /* +0x114: current slot index */
     GXSetVtxAttrFmt(0, 9, 1, 3, 0);
     GXSetVtxAttrFmt(0, 0xB, 1, 5, 0);
     GXSetVtxAttrFmt(0, 0xD, 1, 4, 0);
