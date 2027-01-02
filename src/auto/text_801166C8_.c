@@ -24,7 +24,7 @@ extern void BinkMgr_RefillStreams(void*);
  * source buffer (+0x2C start, +0x30 end, +0x38 cursor), a byte counter (+0x40),
  * a 16->8-bit sample flag (+0x44) and thresholds (+0x48/+0x54/+0x58). */
 #define STREAM_AT(m, off) ((u8 *)((off) + *(s32 *)((m) + 0x2F0)))
-extern s32 lbl_8055DED4;
+extern s32 gBinkTick;
 extern u32 binkTickTryLock(s32, void *);
 extern void *memcpy(void *, const void *, u32);
 
@@ -556,7 +556,7 @@ extern void memset(void *, int, unsigned int);
     s32 dstPtr;
     u32 size;
     if (*(s32 *)(*(u8 **)(base + 0x2F0) + (*(u32 *)(base + 0x2E8) - 1) * 0x17C) != 0 &&
-        binkTickTryLock(lbl_8055DED4, base + 0x340) != 0) {
+        binkTickTryLock(gBinkTick, base + 0x340) != 0) {
         for (i = 0, entryOff = 0; i < *(u32 *)(base + 0x2E8); entryOff += 0x17C, i++) {
             while (((s32 (*)(void *))*(u32 *)(*(u8 **)(base + 0x2F0) + entryOff))(*(u8 **)(base + 0x2F0) + entryOff) != 0 &&
                    (*(u32 *)(STREAM_AT(base, entryOff) + 0x40) > *(u32 *)(STREAM_AT(base, entryOff) + 0x54) ||
@@ -598,7 +598,7 @@ extern void memset(void *, int, unsigned int);
                 ((void (*)(void *, u32))*(u32 *)(STREAM_AT(base, entryOff) + 8))(*(u8 **)(base + 0x2F0) + entryOff, size);
             }
         }
-        binkTickUnlock(lbl_8055DED4, base + 0x340);
+        binkTickUnlock(gBinkTick, base + 0x340);
     }
 }
 
@@ -828,7 +828,7 @@ extern s32 lbl_80559938;
 extern s32 lbl_8055993C;
 extern s32 lbl_80559940;
 extern u32 lbl_8055DEDC;
-extern s32 lbl_8055DED4;
+extern s32 gBinkTick;
 extern void *createVoiceDelayEffect(u32, s32, s32);
 extern void *createTickObject(s32);
 extern void registerTickListener(void *, void *, s32, s32);
@@ -1333,13 +1333,13 @@ err_free_alloc:
         if (allocated->field_2E8 != 0) {
             allocated->field_288 = 1;
             if (*(s32 *)(allocated->field_2F0 + 0x60) == 0) {
-                if (lbl_8055DED4 == 0) {
-                    lbl_8055DED4 = (s32)createTickObject(-0xD);
-                    if (lbl_8055DED4 != 0)
+                if (gBinkTick == 0) {
+                    gBinkTick = (s32)createTickObject(-0xD);
+                    if (gBinkTick != 0)
                         releaseTickObject();
                 }
-                if (lbl_8055DED4 != 0)
-                    registerTickListener((void *)(u32)lbl_8055DED4, allocated->field_340,
+                if (gBinkTick != 0)
+                    registerTickListener((void *)(u32)gBinkTick, allocated->field_340,
                                 (s32)binkTickCheck, (s32)binkTickRefill);
             }
         }
@@ -1366,7 +1366,7 @@ extern signed long OSDisableInterrupts(void);
 extern void OSRestoreInterrupts(signed long);
 extern void* memcpy(void*, const void*, unsigned long);
 extern void memset(void*, int, unsigned int);
-extern signed long lbl_8055DED4;
+extern signed long gBinkTick;
 #pragma use_lmw_stmw on
 signed long fn_801186B8(void* arg0) {
     signed long n;
@@ -1440,7 +1440,7 @@ signed long fn_801186B8(void* arg0) {
                     unsigned char* dst = list;
                     amount = *(signed long*)dst;
                     dst += 4;
-                    if (needClose == 0) { needClose = 1; binkTickLock(lbl_8055DED4, m + 0x340); }
+                    if (needClose == 0) { needClose = 1; binkTickLock(gBinkTick, m + 0x340); }
                     while (amount != 0) {
                         signed long spC;
                         signed long sp8;
@@ -1481,7 +1481,7 @@ signed long fn_801186B8(void* arg0) {
                 }
                 list = list + first;
             }
-            if (needClose != 0) binkTickUnlock(lbl_8055DED4, m + 0x340);
+            if (needClose != 0) binkTickUnlock(gBinkTick, m + 0x340);
         }
         {
             signed long t;
@@ -1583,7 +1583,7 @@ extern s32 BinkMgr_SetStreamsPlaying(void*, s32);
         if (needsResync != 0) {
             value = *(s32*)((u8*)bink + 0x2EC);
             *(s32*)((u8*)bink + 0x2EC) = value + 1;    /* resyncs done so far */
-            binkTickLock(lbl_8055DED4, (u8*)bink + 0x340);   /* lock the Bink tick */
+            binkTickLock(gBinkTick, (u8*)bink + 0x340);   /* lock the Bink tick */
             BinkMgr_SetStreamsPlaying(bink, 0);                          /* pause its streams */
             for (;;) {
                 frameOrTarget = *(u32*)((u8*)bink + 0x138);
@@ -1598,7 +1598,7 @@ extern s32 BinkMgr_SetStreamsPlaying(void*, s32);
                 *(s32*)((u8*)bink + 0x328) = 0;
                 *(s32*)((u8*)bink + 0x330) = 0;
                 BinkMgr_SetStreamsPlaying(bink, 1);                      /* streams running again */
-                binkTickUnlock(lbl_8055DED4, (u8*)bink + 0x340);
+                binkTickUnlock(gBinkTick, (u8*)bink + 0x340);
                 break;
             }
         }
@@ -1691,7 +1691,7 @@ void binkClose(Bink *bink) {
     binkChangePause(bink, 1); /* BinkChangePause(bink, TRUE) */
     localNode = (s32)&bink->localNode;
     if (bink->frameCount != zero)
-        tick = *(s32*)&lbl_8055DED4; /* the shared Bink tick object */
+        tick = *(s32*)&gBinkTick; /* the shared Bink tick object */
     else
         tick = 0;
     /* Unlink both tick nodes; bit 1 is set when the shared tick, having no
@@ -1707,10 +1707,10 @@ void binkClose(Bink *bink) {
     }
     goto status_done;
 status2:
-    lbl_8055DED4 = 0;
+    gBinkTick = 0;
     goto status_done;
 status3:
-    lbl_8055DED4 = 0;
+    gBinkTick = 0;
 status_done:
     i = 0;
     offset = 0;
@@ -1812,7 +1812,7 @@ s32 binkChangePause(void *bink, s32 paused) {
     }
 
     movie->paused = paused;
-    binkTickLock(lbl_8055DED4, &movie->tickNode);
+    binkTickLock(gBinkTick, &movie->tickNode);
 
     frameIndex = 0;
     frameOffset = 0;
@@ -1823,7 +1823,7 @@ s32 binkChangePause(void *bink, s32 paused) {
         frameIndex++;
     }
 
-    binkTickUnlock(lbl_8055DED4, &movie->tickNode);
+    binkTickUnlock(gBinkTick, &movie->tickNode);
     if (*(s32 *)((u8 *)bink + 0x258) != 0 &&
         movie->frameCount != 0) {
         BinkMgr_RefillStreams(bink);
@@ -1884,7 +1884,7 @@ s32 BinkMgr_SetStreamsPlaying(void *mgr, s32 start) {
         if (PLAYER_SETPLAY(playerOffset) != 0) {
             if (lockHeld == 0) {
                 lockHeld = 1;
-                binkTickLock(lbl_8055DED4,
+                binkTickLock(gBinkTick,
                     (void *)((s32)mgr + 0x340));
             }
             playing = (*(s32 (**)(void *, s32))(
@@ -1926,7 +1926,7 @@ s32 BinkMgr_SetStreamsPlaying(void *mgr, s32 start) {
             goto loop_body;
         }
         if (lockHeld != 0) {
-            binkTickUnlock(lbl_8055DED4, (u8 *)mgr + 0x340);
+            binkTickUnlock(gBinkTick, (u8 *)mgr + 0x340);
         }
     }
     return anyPlaying;
