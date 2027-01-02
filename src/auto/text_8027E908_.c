@@ -923,7 +923,7 @@ int runEntryPageMenu(int *selection, void *collection) {
     };
     extern char lbl_80347E50[];
     extern int dbgEmptyLabel, sEmptyLabel, sBlankText;
-    extern int lbl_8055C7F0, lbl_8055C7F8, lbl_8055C800, lbl_8055C808, lbl_8055C810;
+    extern int sPath1Label, lbl_8055C7F8, lbl_8055C800, lbl_8055C808, lbl_8055C810;
     extern int lbl_8055F68C, lbl_8055F690;
     extern void *gPendingUnlockEntry;
     extern unsigned char lbl_8055F6A0;
@@ -1084,7 +1084,7 @@ int runEntryPageMenu(int *selection, void *collection) {
     stack.menu.entries[1].flags = (int)(0);
     stack.menu.entries[1].id = (int)(0);
     stack.menu.entries[2].type = (int)(5);
-    stack.menu.entries[2].label = (void *)(&lbl_8055C7F0);
+    stack.menu.entries[2].label = (void *)(&sPath1Label);
     stack.menu.entries[2].value = (void *)(&stack.widgets[0].vtable);
     stack.menu.entries[2].flags = (int)(0);
     stack.menu.entries[2].id = (int)(0);
