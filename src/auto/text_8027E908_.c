@@ -2929,7 +2929,7 @@ extern "C" void *memset(void *, int, unsigned int);
    available one), apply the options' state-byte effects while walking the list,
    and store the chosen value back through selectedValue; returns 1 when the
    selection changed, 0 when an effect consumed it (e.g. credits start). */
-extern "C" int selectMenuItemValue(int *selectedValue, void *itemList, const int *optionsIn, const void *arg3) {
+extern "C" int selectMenuItemValue(int *selectedValue, void *itemList, const int *optionsIn, const void *reserved) {
     class Child {
     public:
         virtual void f0(); virtual void f1(); virtual void f2(); virtual void f3();
