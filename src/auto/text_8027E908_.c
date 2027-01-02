@@ -153,7 +153,7 @@ extern char sEventPathNoBestText[];
 extern int gSelectedRecordId;
 extern int fn_80128668();
 extern void initCareerManager(void);
-extern char lbl_80348798[];
+extern char sEbiListWidgetVtable[];
 extern unsigned int gSelectedEntry;
  struct Fn8027F834List { void **items; int count; int pad[2]; };
  extern struct Fn8027F834List gUiEntryList;
@@ -716,7 +716,7 @@ extern "C" void showCareerRecordPopup(Fn8027F288Obj *arg0, Fn8027F288Obj *arg1) 
     frame.widget.unk24 = two;
     frame.widget.unk20 = zero;
     frame.widget.unk44 = zero;
-    frame.widget.vtable = (void *)lbl_80348798;
+    frame.widget.vtable = (void *)sEbiListWidgetVtable;
     frame.widget.object = 0;
     frame.widget.unk64 = zero;
     frame.widget.unk70 = zero;
@@ -833,7 +833,7 @@ extern "C" void showCareerRecordPopup(Fn8027F288Obj *arg0, Fn8027F288Obj *arg1) 
 
     if (rr != 0) showActiveWindowGroup(0x1F);
 
-    frame.widget.vtable = (void *)lbl_80348798;
+    frame.widget.vtable = (void *)sEbiListWidgetVtable;
     if (gSelectedEntry == (unsigned int)&frame.widget) gSelectedEntry = 0;
     {
         void **p = *(void ***)(state + 0x50);
@@ -877,10 +877,10 @@ static inline int fn_8027F834_find(void **p, void *value, int count) {
     return -1;
 }
 
-#define WIDGET_VTABLE lbl_80348798
+#define WIDGET_VTABLE sEbiListWidgetVtable
 #define WIDGET_LIST gUiEntryList
 #define SELECTED_WIDGET gSelectedEntry
-/* Destructor of an ebi list widget (this is slot 0 of the vtable at lbl_80348798):
+/* Destructor of an ebi list widget (this is slot 0 of the vtable at sEbiListWidgetVtable):
    restore the plain widget vtable, drop the widget from the live-widget list, clear
    the selection when it was the selected widget, mark it destroyed (state24 = 1)
    and, when the flag is above 0, hand its memory back to the allocator. */
@@ -953,7 +953,7 @@ int runEntryPageMenu(int *selection, void *collection) {
     mode = ((GetInt)(*(void ***)object)[5])(object);
     defaultScale = sFourFloat_805641F8;
     defaultValue = sFillComplete;
-    widgetVtable = lbl_80348798;
+    widgetVtable = sEbiListWidgetVtable;
     index = gUiEntryList.count;
     storage = gUiEntryList.items;
     stack.widgets[0].unk14 = 0;
