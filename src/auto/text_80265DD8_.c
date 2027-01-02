@@ -2268,7 +2268,7 @@ extern float SHAKE_GAIN, SHAKE_EASE, ORBIT_A_RADIUS, ORBIT_A_HEIGHT, ORBIT_SPIN_
  * setupCameraForMode(7), 32 placeCameraMode32; anything else panics.
  * updateArenaEventCamera runs before the dispatch and keeps the frame for
  * itself (slow-motion event camera) when it returns nonzero. */
-void updateCameraPerFrame(char *cam, unsigned char *useViewIndex, int camIndex)
+void updateCameraPerFrame(Camera *cam, unsigned char *useViewIndex, int camIndex)
 {
   char *subject = (char *) ((Camera *) cam)->subjectObject;
   float rot[3];
