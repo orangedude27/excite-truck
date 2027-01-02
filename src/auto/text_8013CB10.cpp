@@ -230,7 +230,7 @@ extern "C" void *fn_80145E70(const char *);
 extern "C" void *createSaveObject(const char *);
 extern "C" void **getRaceStateBlock(void);
 extern "C" u8 *getContestSlotEntry(void *);
-extern "C" s32 fn_80171698(void);
+extern "C" s32 createZoneEffectsManager(void);
 extern "C" s32 AXGetStudio(void);
 extern "C" void *getQuietValueFile(const char *);
 extern "C" void releaseValueFile(void *);
@@ -935,7 +935,7 @@ extern "C" void *fn_8013D2C4(void *arg0, void *arg1) {
     *(s32 *)(self + 0x60) = 0;
     u8 *mgr = getContestSlotEntry(*getRaceStateBlock());
     if (((V30 *)*(void **)(mgr + 0x20))->v30(base + 0x88, 1) != 0) {
-        *(s32 *)(self + 0x60) = fn_80171698();
+        *(s32 *)(self + 0x60) = createZoneEffectsManager();
     }
     mgr = getContestSlotEntry(*getRaceStateBlock());
     s32 res18 = ((V18 *)*(void **)(mgr + 0x20))->v18(base + 0x98, &lbl_80559D20);
@@ -2234,6 +2234,7 @@ extern "C" u8 lbl_8055E1BC;
 extern "C" s32 lbl_8055E1C4;
 extern "C" f32 lbl_8056156C, lbl_80561570, lbl_80561574, lbl_80561578, lbl_8056157C, lbl_80561580;
 extern "C" void fn_8013FDB0(void *arg0, void *arg1, void *arg2) {
+s32 *temp;
 #pragma dont_inline on
 #define DRAW(tex, mode, x, y, c1, c2) updateDrawListActiveFlag(tex, mode, x, y, kZeroScalar, c1, c2)
     extern f32 lbl_80559D68, lbl_80559D70, lbl_80559D78;
@@ -2250,13 +2251,14 @@ extern "C" void fn_8013FDB0(void *arg0, void *arg1, void *arg2) {
         void *node;
         f32 x, y, h, w;
         s32 tex;
-        DrawList_ResetAndBeginMode2(*(s32 *)(a + 0xA0));
+        temp = (s32 *)(a + 0xA0);
+        DrawList_ResetAndBeginMode2(*temp);
         if (beginDrawListPass(0x10) == 0) return;
         node = ((VStr *)*(void **)(a + 0x54))->get(base + 0x464);
         x = toCenteredScreenX(*(f32 *)((char *)node + 4));
         y = layoutYToScreenY(*(f32 *)((char *)node + 8));
-        h = *(f32 *)((char *)node + 0x14);
         w = *(f32 *)((char *)node + 0x10);
+        h = *(f32 *)((char *)node + 0x14);
         DRAW(-1, 0, x, y, lbl_8056156C, lbl_80561570);
         DRAW(-1, 0, x, y - h, lbl_8056156C, lbl_80561570);
         DRAW(-1, 1, x + w, y, lbl_8056156C, lbl_80561570);
@@ -2325,8 +2327,8 @@ extern "C" void fn_8013FDB0(void *arg0, void *arg1, void *arg2) {
         }
         {
             f32 f30 = getCurrentGameTime();
-            register const s32 *tbl = (const s32 *)lbl_802F93C4;
-            register f32 f31 = lbl_805614AC;
+            const s32 *tbl = (const s32 *)lbl_802F93C4;
+            f32 f31 = lbl_805614AC;
             f32 f26 = kZeroScalar;
             s32 k = 0;
             s32 count, head, cap;
@@ -2922,7 +2924,7 @@ extern "C" void *RegisterTextureByName(const char *, s32);
 /* ZoneTextures::init -- load the zone system's two effect textures by name
  * through the texture manager (RegisterTextureByName(path, type) opens a ".tex" in the
  * 0x200-entry texture table) and keep the slots it hands back; returns the
- * pair. ZoneMaster owns one at +0x280, fn_80171698's object one at +0xA14. */
+ * pair. ZoneMaster owns one at +0x280, createZoneEffectsManager's object one at +0xA14. */
 extern "C" void *loadZoneEffectTextures(void *self) {
     #define LoadTexture RegisterTextureByName
     #define zoneLiteTexName lbl_8032CAA0
@@ -4502,6 +4504,8 @@ extern "C" f32 lbl_805615B4;
    0x14-byte name buffers and the formatted time/difficulty fields, then adds the
    animation by name and creates the state's six sound objects. */
 void initArtAnimState(void *arg0) {
+int __repair_literal;
+
     struct Obj {
         u8 pad0[0xC];
         void *f0C;
@@ -4584,7 +4588,9 @@ void initArtAnimState(void *arg0) {
     src = (const char *)&lbl_80559D94;
     n = 0x14;
     while ((*dst_1++ = *src++) != 0) {
-        if (--n <= 0) {
+__repair_literal = 0;
+
+        if (--n <= __repair_literal) {
             dst_1[-1] = 0;
             break;
         }

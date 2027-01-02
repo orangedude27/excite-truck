@@ -16,8 +16,8 @@ extern "C" void loadZoneEffectTextures(void *);
 extern "C" void registerPhysicsStateListenerThunk(void *);
 extern "C" char lbl_80330EC8[];
 extern "C" char lbl_80330ED8[];
-void *fn_80171698(void) {
-#pragma scheduling invalid_target
+extern "C" void *createZoneEffectsManager(void) {
+#pragma scheduling 603
     extern void *operatorNew(int, void *);
     extern void loadZoneEffectTextures(void *);
     extern void registerPhysicsStateListenerThunk(void *);
@@ -57,8 +57,8 @@ void *fn_80171698(void) {
             s32 temp;
             hi = ((diff = (s32)(end - start)) + 0x27); n = hi / 40;
             temp = n + 1;
-            m = temp;
-            if (m > 8) {
+            temp = temp;
+            if (temp > 8) {
                 check = 0;
                 if (start <= end) {
                     flag = 1;
@@ -66,24 +66,24 @@ void *fn_80171698(void) {
                         ((diff + 0x27) & (s32)0x80000000) != 0)
                         flag = 0;
                     if (flag != 0)
-                        check = flag;
+                        check = 1;
                 }
                 if (check != 0) {
                     n = n & (s32)0x80000000;
                     flag = 1;
-                    if (n == 0 && n != (m & (s32)0x80000000))
+                    if (n == 0 && n != (temp & (s32)0x80000000))
                         flag = 0;
                     if (flag != 0)
                         loadZoneEffectTextures((char *)obj + 0xA14);
                 }
             }
         }
-    }
-    {
-        void *p = (void *)obj;
-        if (obj != 0)
-            p = (char *)obj + 4;
-        registerPhysicsStateListenerThunk(p);
+        {
+            void *p = (void *)obj;
+            if (obj != 0)
+                p = (char *)obj + 4;
+            registerPhysicsStateListenerThunk(p);
+        }
     }
     return (void *)obj;
 }
