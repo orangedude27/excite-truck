@@ -6,7 +6,7 @@
 extern s32 operatorNew(s32, void *);
 extern void fn_80128668(void *);
 extern void *sNodeListHead;
-extern char lbl_8033596C[];
+extern char sCornerAllocName[];
 extern void *lbl_8055A8B8;
 extern const f32 floatZeroPointZero;
 extern const f32 lbl_8056254C;
@@ -353,7 +353,7 @@ void *allocNodeFromPool(void) {
 /* Creates the empty VehicleNode pool (head = NULL, allocation tag lbl_8055A8B8)
    used by allocNodeFromPool to hand out VehicleNode chunks during track-load init. */
 void initVehicleNodePool(void) {
-    void *pool = (void *)operatorNew(8, &lbl_8033596C);
+    void *pool = (void *)operatorNew(8, &sCornerAllocName);
     if (pool != NULL) {
         *(s32 *)pool = 0;
         *(void **)((u8 *)pool + 4) = &lbl_8055A8B8;
