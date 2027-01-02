@@ -6227,9 +6227,9 @@ void reorderFFT16Result(void *data) {
 
 extern float lbl_80561218;
 extern float lbl_80561230;
-/* Tail stage of the forward radix-4 FFT over `length` floats in `samples`: folds the
-   buffer in place against its mid/half/quarter offsets, then sweeps four-wide butterfly
-   groups using the complex twiddles read from `twiddle` (indexed from the table's tail). */
+/** Tail stage of the forward radix-4 FFT over `length` floats in `samples`: folds the
+    buffer in place against its mid/half/quarter offsets, then sweeps four-wide butterfly
+    groups using the complex twiddles read from `twiddle` (indexed from the table's tail). */
 void fftForwardTransformTail(s32 length, void *samples, void *twiddle) {
     f32 *a = (f32 *)samples;
     u8 *ab = (u8 *)samples;
